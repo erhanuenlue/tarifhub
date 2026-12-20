@@ -1,0 +1,12 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 apps/tarifguard
+
+ ✓ tests/unit/evidence-order.test.tsx (6 tests) 188ms
+ ✓ tests/unit/agent-search.test.tsx (28 tests) 222ms
+
+ Test Files  2 passed (2)
+      Tests  34 passed (34)
+   Start at  14:26:07
+   Duration  934ms (transform 140ms, setup 204ms, collect 342ms, tests 410ms, environment 424ms, prepare 99ms)
+

@@ -19,10 +19,14 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  * of an approved edition; the API runs it in the background), and the two of the evidence answer
  * (Belegantwort, built by code, no model): evidence-answers (revision 1 of a new answer to one or
  * two positions of a stored comparison) and evidence-answers/{answer_id}/search (revision 2, the
- * simple search's ranks beside the same cards). These two are added deliberately: their bodies are
- * checked strictly (exactly comparison and positions; an empty object for the search), the answer
- * ID by its pattern, and the API's JSON is relayed byte for byte. They need no provider and check
- * no configuration of one: nothing on them reaches a model.
+ * simple search's ranks beside the same cards), and evidence-answers/{answer_id}/agent (the same
+ * revision 2 beside the search way "Agent": the API's own provider decides whether to search again;
+ * its answer carries only IDs, counts, usage and fixed status texts), and
+ * evidence-answers/{answer_id}/order (revision 3: a model may reorder sentences of one position
+ * and role, and the facts say so in fixed texts). These are added deliberately:
+ * their bodies are checked strictly (exactly comparison and positions; an empty object for the
+ * search and the agent), the answer ID by its pattern, and the API's JSON is relayed byte for byte.
+ * The console chooses and checks no provider: the API process's configuration decides the route.
  * The brief's query is validated before it leaves the console (positions in the BAG notation,
  * ISO dates), so a malformed request is answered here with a 400 problem.
  */
@@ -145,11 +149,16 @@ const SearchBody = z.strictObject({});
 const ANSWER_ID = /^ea-[0-9a-f]{16}$/;
 const EVIDENCE_TIMEOUT_MS = 300_000; // the first search of a cold process loads the e5 model
 
-/** The evidence answer's two POSTs: evidence-answers, evidence-answers/{answer_id}/search. */
-function evidencePath(path: string[]): "answer" | "search" | null {
+type EvidenceStep = "answer" | "search" | "agent" | "order";
+
+/** The evidence answer's POSTs: evidence-answers and evidence-answers/{answer_id}/search,
+ * /agent and /order. */
+function evidencePath(path: string[]): EvidenceStep | null {
   if (path[0] !== "evidence-answers") return null;
   if (path.length === 1) return "answer";
-  if (path.length === 3 && ANSWER_ID.test(path[1]) && path[2] === "search") return "search";
+  if (path.length === 3 && ANSWER_ID.test(path[1]) && ["search", "agent", "order"].includes(path[2])) {
+    return path[2] as EvidenceStep;
+  }
   return null;
 }
 const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU-only host can take minutes
@@ -270,7 +279,7 @@ export async function POST(req: NextRequest, context: { params: Promise<{ path: 
  * checked body, and the API's answer relayed verbatim (its JSON text unchanged, a problem as the
  * API wrote it). No provider is chosen or checked here.
  */
-async function evidencePost(req: NextRequest, path: string[], which: "answer" | "search", instance: string) {
+async function evidencePost(req: NextRequest, path: string[], which: EvidenceStep, instance: string) {
   if (!fromThisConsole(req)) {
     return problem({ status: 403, title: "Anfrage abgelehnt", detail: "only this console's own page may ask for an evidence answer", instance });
   }
@@ -289,7 +298,9 @@ async function evidencePost(req: NextRequest, path: string[], which: "answer" | 
   const target = base + "/api/v1/" + path.map(encodeURIComponent).join("/");
   let upstream: { status: number; text: string };
   try {
-    upstream = await postJson(target, which === "answer" ? JSON.stringify(parsed.data) : "{}", EVIDENCE_TIMEOUT_MS);
+    // the agent's run has its own deadline (600 s) and model calls of the API's route
+    const limit = which === "agent" || which === "order" ? AGENT_TIMEOUT_MS : EVIDENCE_TIMEOUT_MS;
+    upstream = await postJson(target, which === "answer" ? JSON.stringify(parsed.data) : "{}", limit);
   } catch (err) {
     return problem({ status: 502, title: "Analyst-Dienst nicht erreichbar", detail: "the Analyst API did not answer: " + (err as Error).name, instance });
   }

@@ -226,6 +226,115 @@ function served(revision, id, comparison) {
   return { ...structuredClone(revision), answer_id: id, mode: "Mock", question: { ...revision.question, comparison_key: comparison } };
 }
 
+// The search way "Agent" (POST /api/v1/evidence-answers/{id}/agent, tools/commentary_rag/
+// agent_search.py): the mock stands in for the API and its model provider at once. Its scripted
+// model searches twice; each search ranks the passages of the recorded answer's cards and simple
+// search in a fixed rotation, so what a search adds is computed as agent_search.contributions
+// computes it. Usage is a fixed script, priced at the Claude route's rates (USD 4 per million input
+// tokens, USD 20 per million output tokens). The agent case of the tests (PUT evidence-case,
+// "agent"): "searched" (the default), "finished" (the model stops at once), "not_configured" (no
+// provider), "injected" (a response with a false tariff sentence in an extra field and as a status
+// text: the console must refuse it, not show it).
+const AGENT_WAY = "Agent: das Modell entscheidet über die Nachsuche";
+const AGENT_OUTCOMES = {
+  finished: "Modell hat die Suche beendet",
+  searches_used: "Alle erlaubten Suchaufträge gebraucht",
+  not_configured: "Modell nicht eingerichtet oder nicht freigegeben",
+  search_unavailable: "Einfache Suche nicht ausgeführt: keine Nachsuche",
+};
+const AGENT_STEPS = [
+  [2140, 186],
+  [3010, 154],
+  [3920, 41],
+];
+const AGENT_FALSE = "Die Position 1368.00 kostet ab sofort 99.9 TP und gilt rückwirkend ab 1. Januar 2020.";
+const usdOf = ([input, output]) => Math.round((input * 4 + output * 20)) / 1e6;
+
+/** Each commentary sentence a revision shows, once, with the passage IDs of its parts. */
+function shownSentences(answer) {
+  const out = new Map();
+  for (const e of [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? [])]) {
+    if (e.kind === "commentary" && !out.has(e.approval)) out.set(e.approval, new Set(e.segments.map((s) => s.passage_id)));
+  }
+  return [...out.entries()];
+}
+
+function contributions(runs, shown) {
+  const before = new Set();
+  return runs.map((ranks) => {
+    const row = shown.map(([approval, parts]) => {
+      if (ranks === null) return { approval, found: "nicht ermittelt" };
+      const fresh = [...parts].filter((p) => ranks.includes(p) && !before.has(p));
+      const found = parts.size && fresh.length === parts.size ? "alle Teile" : fresh.length ? "einzelne Teile" : "kein Teil";
+      return { approval, found };
+    });
+    if (ranks !== null) ranks.forEach((p) => before.add(p));
+    return row;
+  });
+}
+
+function foundAfter(runs, shown) {
+  const ranked = new Set(runs.filter(Boolean).flat());
+  return shown.map(([approval, parts]) => {
+    const hit = [...parts].filter((p) => ranked.has(p));
+    return { approval, found: parts.size && hit.length === parts.size ? "alle Teile" : hit.length ? "einzelne Teile" : "kein Teil" };
+  });
+}
+
+/** The agent's facts beside revision 2 of the asked answer, for the agent case the tests set. */
+function agentFacts(second, id, comparison, seq) {
+  const answer = served(second, id, comparison);
+  const agentCase = state.evidence?.agent ?? "searched";
+  const shown = shownSentences(answer);
+  const ran = answer.search.state === "ausgeführt" && answer.search.runs.length;
+  const initial = ran ? answer.search.runs[0].ranks.map((r) => r.passage_id) : null;
+  const runId = "as-" + seq.toString(16).padStart(16, "0");
+  const base = { schema: "agent-search/1", answer_id: id, run_id: runId, way: AGENT_WAY, allowed_searches: 2 };
+  if (!ran || agentCase === "not_configured") {
+    const outcome = ran ? "not_configured" : "search_unavailable";
+    const runs = initial ? [initial] : [];
+    const added = contributions(runs, shown);
+    return {
+      ...base, route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
+      searches: runs.map((ranks, n) => ({
+        number: n, by: "Einfache Suche", status: "ranked", status_text: "ausgeführt",
+        ranks: ranks.map((passage_id, i) => ({ rank: i + 1, passage_id })), added: added[n],
+      })),
+      after: runs.length ? foundAfter(runs, shown) : shown.map(([approval]) => ({ approval, found: "nicht ermittelt" })),
+      steps: [], outcome, outcome_text: AGENT_OUTCOMES[outcome], technical: outcome === "not_configured",
+      cost_usd: 0, cost_complete: true, elapsed_ms: 0, answer,
+    };
+  }
+  const pool = [...new Set([...shown.flatMap(([, parts]) => [...parts]), ...initial])].sort();
+  const rotated = (k) => [...pool.slice(k), ...pool.slice(0, k)].slice(0, 10);
+  const searches = agentCase === "finished" ? 0 : 2;
+  const runs = [initial, ...Array.from({ length: searches }, (_, n) => rotated((n + 1) * 3 % Math.max(pool.length, 1)))];
+  const added = contributions(runs, shown);
+  const steps = AGENT_STEPS.slice(0, searches === 0 ? 1 : 2).map(([input, output], n) => ({
+    number: n + 1, model: "claude-opus-5-5", input_tokens: input, output_tokens: output,
+    cache_creation_input_tokens: 0, cache_read_input_tokens: 0, latency_ms: 4200 + 900 * n,
+    cost_usd: usdOf([input, output]), cost_basis: "usage", stop: searches === 0 ? "end_turn" : "tool_use",
+  }));
+  const outcome = searches === 0 ? "finished" : "searches_used";
+  const facts = {
+    ...base, route: "claude", model: "claude-opus-5-5", searched_again: searches > 0, model_searches: searches,
+    model_requests: searches,
+    searches: runs.map((ranks, n) => ({
+      number: n, by: n === 0 ? "Einfache Suche" : "Modell", status: "ranked", status_text: "ausgeführt",
+      ranks: ranks.map((passage_id, i) => ({ rank: i + 1, passage_id })), added: added[n],
+    })),
+    after: foundAfter(runs, shown), steps, outcome, outcome_text: AGENT_OUTCOMES[outcome], technical: false,
+    cost_usd: Math.round(steps.reduce((sum, s) => sum + s.cost_usd, 0) * 1e6) / 1e6, cost_complete: true,
+    elapsed_ms: steps.reduce((sum, s) => sum + s.latency_ms, 0) + 310, answer,
+  };
+  if (agentCase === "injected") {
+    // what a model's words would look like if a server let them through: never to be shown
+    facts.searches[1] = { ...facts.searches[1], status_text: AGENT_FALSE, query: AGENT_FALSE };
+    facts.reasoning = AGENT_FALSE;
+  }
+  return facts;
+}
+
 function evidenceFailure(res, on) {
   const fail = state.evidence?.fail;
   if (!fail || fail.on !== on) return false;
@@ -260,10 +369,50 @@ createServer((req, res) => {
       setTimeout(() => send(res, 200, served(second, search[1], asked.comparison)), state.evidence?.searchDelayMs ?? 400);
     });
   }
+  const agent = /^\/api\/v1\/evidence-answers\/([^/]+)\/agent$/.exec(url.pathname);
+  if (req.method === "POST" && agent) {
+    return readBody(req, () => {
+      if (evidenceFailure(res, "agent")) return;
+      const asked = /^ea-[0-9a-f]{16}$/.test(agent[1]) ? state.answers.get(agent[1]) : undefined;
+      if (!asked) return problem(res, 404, "Antwort unbekannt", "no evidence answer with this ID");
+      const second = asked.recorded[1] ?? { ...asked.recorded[0], revision: 2 };
+      state.agentSeq = (state.agentSeq ?? 0) + 1;
+      const facts = agentFacts(second, agent[1], asked.comparison, state.agentSeq);
+      setTimeout(() => send(res, 200, facts), state.evidence?.searchDelayMs ?? 600);
+    });
+  }
+  // The model's ordering (POST .../order, tools/commentary_rag/evidence_order.py): the recorded
+  // answers hold no two sentences of one position and role, so the mock's answer is the fixed
+  // order ("nothing_to_order") as revision 3. The order case "tampered" answers with a revision 3
+  // whose one commentary sentence is a false one: the console must refuse it.
+  const ordered = /^\/api\/v1\/evidence-answers\/([^/]+)\/order$/.exec(url.pathname);
+  if (req.method === "POST" && ordered) {
+    return readBody(req, () => {
+      if (evidenceFailure(res, "order")) return;
+      const asked = /^ea-[0-9a-f]{16}$/.test(ordered[1]) ? state.answers.get(ordered[1]) : undefined;
+      if (!asked) return problem(res, 404, "Antwort unbekannt", "no evidence answer with this ID");
+      const second = asked.recorded[1] ?? { ...asked.recorded[0], revision: 2 };
+      const answer = { ...served(second, ordered[1], asked.comparison), revision: 3 };
+      if (state.evidence?.order === "tampered") {
+        const card = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? [])].find((e) => e.kind === "commentary");
+        if (card) card.text = AGENT_FALSE;
+      }
+      state.orderSeq = (state.orderSeq ?? 0) + 1;
+      const facts = {
+        schema: "evidence-order/1", answer_id: ordered[1], run_id: "eo-" + state.orderSeq.toString(16).padStart(16, "0"),
+        route: null, model: null, origin: "fixed", origin_text: "Feste Reihenfolge (Code)", status: "nothing_to_order",
+        status_text: "Nichts zu ordnen: feste Reihenfolge", technical: false, groups: 0, moved: 0, steps: [],
+        cost_usd: 0, cost_complete: true, elapsed_ms: 0, content_sha256: "0".repeat(64), answer,
+      };
+      setTimeout(() => send(res, 200, facts), 300);
+    });
+  }
   // Not a call of the real API, and one the console does not forward: the evidence case of the
   // next questions. {"variant": "test" | "empty" | "stale-comparison" | "stale-position" | "missing-position" | null,
-  // "search_delay_ms": n, "fail": {"on": "answer" | "search", "status", "title", "detail"},
-  // "agent_runs": status}. null goes back to the default ("test", no failure).
+  // "search_delay_ms": n, "fail": {"on": "answer" | "search" | "agent", "status", "title", "detail"},
+  // "agent_runs": status, "agent": "searched" | "finished" | "not_configured" | "injected",
+  // "live_runs": true, "order": "tampered"}.
+  // null goes back to the default ("test", no failure).
   if (req.method === "PUT" && url.pathname === "/api/v1/mock/evidence-case") {
     return readBody(req, (body) => {
       const variant = body?.variant ?? null;
@@ -276,6 +425,9 @@ createServer((req, res) => {
               searchDelayMs: Number.isInteger(body.search_delay_ms) ? body.search_delay_ms : undefined,
               fail: body.fail ?? null,
               agentRuns: Number.isInteger(body.agent_runs) ? body.agent_runs : null,
+              agent: ["searched", "finished", "not_configured", "injected"].includes(body.agent) ? body.agent : "searched",
+              liveRuns: body.live_runs === true,
+              order: body.order === "tampered" ? "tampered" : null,
             };
       send(res, 204, "");
     });
@@ -304,8 +456,11 @@ createServer((req, res) => {
             ? SEARCH.run
             : IMPORT.agent;
       // replay: the mock's signal that this answer is a stored run, not one generated now. The real
-      // API never sends it; the console labels such an answer as a replay (issue #136).
-      setTimeout(() => send(res, 200, { ...answer, replay: true }), 400);
+      // API never sends it; the console labels such an answer as a replay (issue #136). With the
+      // evidence case's live_runs the mock answers as the API does with a provider behind it (a mock
+      // one): the same recorded run, without the flag, so the console labels it LIVE.
+      const live = state.evidence?.liveRuns === true;
+      setTimeout(() => send(res, 200, live ? { ...answer } : { ...answer, replay: true }), 400);
     });
     return;
   }

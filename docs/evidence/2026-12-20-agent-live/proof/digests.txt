@@ -1,0 +1,34 @@
+Die vier Exporte von tools/commentary_rag/decision_export.py, SHA-256 (shasum -a 256), 20. Dezember 2026.
+Befehl: python tools/commentary_rag/decision_export.py export --write <Ordner>, dann shasum -a 256 <Ordner>/*.json
+
+Spalten:
+  vorher   Code von a913cad0 (vor den Korrekturen), 14:20 MEZ
+  nachher  Arbeitsbaum, der um 14:33 MEZ als f3018137 und 5d8a0ca6 committet wurde, 14:32 MEZ
+  jetzt    Arbeitsbaum des Korrektur-Commits dieser Runde auf 7f391dbc (Python-Code wie 7f391dbc), 15:53 MEZ
+  Basis    docs/evidence/2026-12-18-demo-core/decisions/digests.json, Seite "new"
+
+decisions.json
+  vorher   77857c6c555daea703b959bccd1cbdbcbe15a1c7cd94d03a0298554e193d67da
+  nachher  77857c6c555daea703b959bccd1cbdbcbe15a1c7cd94d03a0298554e193d67da
+  jetzt    77857c6c555daea703b959bccd1cbdbcbe15a1c7cd94d03a0298554e193d67da
+  Basis    77857c6c555daea703b959bccd1cbdbcbe15a1c7cd94d03a0298554e193d67da
+live.json
+  vorher   be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2
+  nachher  be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2
+  jetzt    be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2
+  Basis    be5aebbac09e418ca1f69c5a1f8771a46b0caaa0d8bd31c34704b829c05269f2
+enforced.json
+  vorher   bd8b19be9e448aeaf2b34d55c205ba587b0832c18366266b2e1ca0bb40de8a33
+  nachher  bd8b19be9e448aeaf2b34d55c205ba587b0832c18366266b2e1ca0bb40de8a33
+  jetzt    bd8b19be9e448aeaf2b34d55c205ba587b0832c18366266b2e1ca0bb40de8a33
+  Basis    bd8b19be9e448aeaf2b34d55c205ba587b0832c18366266b2e1ca0bb40de8a33
+sets.json
+  vorher   2023a774f20b07f2842353f8bb1f5da739ad40a8fa2bd408e799a5499fcd1c4c
+  nachher  2023a774f20b07f2842353f8bb1f5da739ad40a8fa2bd408e799a5499fcd1c4c
+  jetzt    2023a774f20b07f2842353f8bb1f5da739ad40a8fa2bd408e799a5499fcd1c4c
+  Basis    2023a774f20b07f2842353f8bb1f5da739ad40a8fa2bd408e799a5499fcd1c4c
+
+Ergebnis: in allen vier Dateien vorher = nachher = jetzt = Basis.
+Danach, mit demselben Befehl: auf dem Commit 482968ef (16:04 MEZ) und auf dem Merge von main 39821915 (16:05 MEZ) wieder
+alle vier gleich der Basis.
+Die Exporte selbst (zusammen 5.5 MB) sind nicht committet; ihre Digests genügen zum Vergleich.

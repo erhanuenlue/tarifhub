@@ -1,0 +1,1683 @@
+[33mThe CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.[39m
+
+ RUN  v2.1.9 apps/tarifguard
+
+ ❯ tests/unit/evidence-order.test.tsx (6 tests | 1 failed) 193ms
+   × the order's facts and content > refuses a total off by a micro-dollar or less, and a cost finer than a micro-dollar 9ms
+     → expected { schema: 'evidence-order/1', …(17) } to be null
+ ❯ tests/unit/agent-search.test.tsx (28 tests | 3 failed) 241ms
+   × the strict schema of the agent's facts > refuses a total one micro-dollar above the steps' sum 8ms
+     → expected { schema: 'agent-search/1', …(19) } to be null
+   × the strict schema of the agent's facts > refuses a total half a micro-dollar above the steps' sum 3ms
+     → expected { schema: 'agent-search/1', …(19) } to be null
+   × the strict schema of the agent's facts > refuses a step cost finer than a micro-dollar 4ms
+     → expected { schema: 'agent-search/1', …(19) } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/agent-search.test.tsx > the strict schema of the agent's facts > refuses a total one micro-dollar above the steps' sum
+ FAIL  tests/unit/agent-search.test.tsx > the strict schema of the agent's facts > refuses a total half a micro-dollar above the steps' sum
+ FAIL  tests/unit/agent-search.test.tsx > the strict schema of the agent's facts > refuses a step cost finer than a micro-dollar
+AssertionError: expected { schema: 'agent-search/1', …(19) } to be null
+
+- Expected: 
+null
+
++ Received: 
+Object {
+  "after": Array [
+    Object {
+      "approval": "TEST-block1-edc1f020a919:Z25",
+      "found": "alle Teile",
+    },
+    Object {
+      "approval": "TEST-block1-edc1f020a919:Z17",
+      "found": "alle Teile",
+    },
+    Object {
+      "approval": "TEST-block1-edc1f020a919:Z13",
+      "found": "alle Teile",
+    },
+    Object {
+      "approval": "TEST-block1-edc1f020a919:Z33",
+      "found": "alle Teile",
+    },
+  ],
+  "allowed_searches": 2,
+  "answer": Object {
+    "answer_id": "ea-9038ea2723734c00",
+    "created_at": "2026-12-20T00:53:36+00:00",
+    "mode": "Mock",
+    "model": "ohne Modell",
+    "notices": Array [],
+    "pair": Object {
+      "elements": Array [
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33",
+          "bridges": Array [
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 1368.00 steht im Satz",
+              "position": "1368.00",
+              "sources": Array [],
+              "text": null,
+            },
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 4700.00 steht im Satz",
+              "position": "4700.00",
+              "sources": Array [],
+              "text": null,
+            },
+          ],
+          "changes": Array [
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "1368.00",
+              "to_edition": "2026-07-01",
+            },
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "4700.00",
+              "to_edition": "2026-07-01",
+            },
+          ],
+          "found": "alle Teile",
+          "kind": "commentary",
+          "positions": Array [
+            "1368.00",
+            "4700.00",
+          ],
+          "role": "zusammenhang",
+          "role_heading": "Zusammenhang der beiden Positionen",
+          "segments": Array [
+            Object {
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "end": 932,
+              "occurrence": 0,
+              "page": 6,
+              "passage_id": "2026-07-01/p6/s2.5/2",
+              "section": "2.5",
+              "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+              "start": 694,
+            },
+          ],
+          "sources": Array [
+            Object {
+              "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+              "cells": Array [],
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "find": Array [
+                "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+              ],
+              "kind": "commentary_pdf",
+              "label": "Kommentar des BAG (PDF)",
+              "mode": "text",
+              "occurrence": 0,
+              "page": 6,
+              "position": null,
+            },
+          ],
+          "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+        },
+        Object {
+          "code": "no_history",
+          "column": null,
+          "kind": "notice",
+          "position": null,
+          "reference": null,
+          "text": "Keine freigegebene Vorgeschichte vorhanden",
+        },
+      ],
+      "positions": Array [
+        "1368.00",
+        "4700.00",
+      ],
+    },
+    "positions": Array [
+      Object {
+        "current": true,
+        "elements": Array [
+          Object {
+            "change": Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "1368.00",
+              "to_edition": "2026-07-01",
+            },
+            "difference": "+5.0",
+            "difference_label": "berechnet",
+            "from_edition": "2026-01-01",
+            "from_value": "59.4",
+            "frozen": Array [
+              Object {
+                "edition": "2026-01-01",
+                "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef",
+                "version": 1,
+              },
+              Object {
+                "edition": "2026-07-01",
+                "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c",
+                "version": 2,
+              },
+            ],
+            "kind": "value",
+            "position": "1368.00",
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11",
+                "cells": Array [],
+                "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "1368.00",
+                  "59.4",
+                  "64.4",
+                ],
+                "kind": "amendment_pdf",
+                "label": "Amtliche Änderung (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 11,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320",
+                "cells": Array [],
+                "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                "edition": "2026-01-01",
+                "find": Array [
+                  "1368.00",
+                  "59.4",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 320,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320",
+                "cells": Array [],
+                "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "1368.00",
+                  "64.4",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 320,
+                "position": null,
+              },
+            ],
+            "state": "geändert",
+            "to_edition": "2026-07-01",
+            "to_value": "64.4",
+            "unit": "TP",
+          },
+          Object {
+            "code": "no_reason",
+            "column": null,
+            "kind": "notice",
+            "position": "1368.00",
+            "reference": null,
+            "text": "Kein freigegebener Grund vorhanden",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z25",
+            "bridges": Array [
+              Object {
+                "kind": "b",
+                "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+                "position": "1368.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                    "cells": [Array],
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "mode": "text",
+                    "occurrence": 0,
+                    "page": 6,
+                    "position": null,
+                  },
+                ],
+                "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "inkrafttreten",
+            "role_heading": "Inkrafttreten",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 532,
+                "occurrence": 0,
+                "page": 7,
+                "passage_id": "2026-07-01/p7/s2.5/1",
+                "section": "2.5",
+                "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd",
+                "start": 485,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 7,
+                "position": null,
+              },
+            ],
+            "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z17",
+            "bridges": Array [
+              Object {
+                "kind": "a",
+                "label": "Die Nummer 1368.00 steht im Satz",
+                "position": "1368.00",
+                "sources": Array [],
+                "text": null,
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "vorgeschichte",
+            "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 341,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/2",
+                "section": "2.5",
+                "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+                "start": 0,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+          },
+        ],
+        "position": "1368.00",
+      },
+      Object {
+        "current": true,
+        "elements": Array [
+          Object {
+            "change": Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "4700.00",
+              "to_edition": "2026-07-01",
+            },
+            "difference": "-5.0",
+            "difference_label": "berechnet",
+            "from_edition": "2026-01-01",
+            "from_value": "21.6",
+            "frozen": Array [
+              Object {
+                "edition": "2026-01-01",
+                "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db",
+                "version": 1,
+              },
+              Object {
+                "edition": "2026-07-01",
+                "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75",
+                "version": 2,
+              },
+            ],
+            "kind": "value",
+            "position": "4700.00",
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25",
+                "cells": Array [],
+                "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "4700.00",
+                  "21.6",
+                  "16.6",
+                ],
+                "kind": "amendment_pdf",
+                "label": "Amtliche Änderung (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 25,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377",
+                "cells": Array [],
+                "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                "edition": "2026-01-01",
+                "find": Array [
+                  "4700.00",
+                  "21.6",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 1377,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384",
+                "cells": Array [],
+                "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "4700.00",
+                  "16.6",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 1384,
+                "position": null,
+              },
+            ],
+            "state": "geändert",
+            "to_edition": "2026-07-01",
+            "to_value": "16.6",
+            "unit": "TP",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z13",
+            "bridges": Array [
+              Object {
+                "kind": "c",
+                "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+                "position": "4700.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": null,
+                    "cells": [Array],
+                    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "mode": "cells",
+                    "occurrence": null,
+                    "page": null,
+                    "position": "4700.00",
+                  },
+                ],
+                "text": "Auftragstaxe ",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "4700.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "kein Teil",
+            "kind": "commentary",
+            "positions": Array [
+              "4700.00",
+            ],
+            "role": "grund",
+            "role_heading": "Grund der Änderung",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 718,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/4",
+                "section": "2.5",
+                "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
+                "start": 410,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+          },
+          Object {
+            "code": "no_in_force",
+            "column": null,
+            "kind": "notice",
+            "position": "4700.00",
+            "reference": "Fassung vom 1. Juli 2026",
+            "text": "Kein Inkrafttreten für diese Änderung freigegeben",
+          },
+          Object {
+            "code": "no_history",
+            "column": null,
+            "kind": "notice",
+            "position": "4700.00",
+            "reference": null,
+            "text": "Keine freigegebene Vorgeschichte vorhanden",
+          },
+        ],
+        "position": "4700.00",
+      },
+    ],
+    "question": Object {
+      "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+      "from_edition": "2026-01-01",
+      "positions": Array [
+        "1368.00",
+        "4700.00",
+      ],
+      "to_edition": "2026-07-01",
+    },
+    "revision": 2,
+    "schema": "evidence-answer/1",
+    "search": Object {
+      "index_revision": 1,
+      "index_schema": "analyst_index_v3",
+      "runs": Array [
+        Object {
+          "positions": Array [
+            "1368.00",
+            "4700.00",
+          ],
+          "ranks": Array [
+            Object {
+              "passage_id": "2026-07-01/p4/s2.3/2",
+              "rank": 1,
+            },
+            Object {
+              "passage_id": "2026-07-01/p4/s2.4/1",
+              "rank": 2,
+            },
+            Object {
+              "passage_id": "2026-07-01/p7/s2.6/1",
+              "rank": 3,
+            },
+            Object {
+              "passage_id": "2026-07-01/p6/s2.5/5",
+              "rank": 4,
+            },
+            Object {
+              "passage_id": "2026-07-01/p7/s2.5/1",
+              "rank": 5,
+            },
+            Object {
+              "passage_id": "2026-07-01/p8/s4.1/1",
+              "rank": 6,
+            },
+            Object {
+              "passage_id": "2026-07-01/p4/s2.2/1",
+              "rank": 7,
+            },
+            Object {
+              "passage_id": "2026-07-01/p6/s2.5/2",
+              "rank": 8,
+            },
+            Object {
+              "passage_id": "2026-07-01/p3/s2.2/1",
+              "rank": 9,
+            },
+            Object {
+              "passage_id": "2026-07-01/p5/s2.4/3",
+              "rank": 10,
+            },
+          ],
+        },
+      ],
+      "state": "ausgeführt",
+      "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+    },
+  },
+  "answer_id": "ea-9038ea2723734c00",
+  "cost_complete": true,
+  "cost_usd": 0.027401,
+  "elapsed_ms": 9610,
+  "model": "claude-opus-5-5",
+  "model_requests": 2,
+  "model_searches": 1,
+  "outcome": "searches_used",
+  "outcome_text": "Alle erlaubten Suchaufträge gebraucht",
+  "route": "claude",
+  "run_id": "as-00000000000000a1",
+  "schema": "agent-search/1",
+  "searched_again": true,
+  "searches": Array [
+    Object {
+      "added": Array [
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z25",
+          "found": "alle Teile",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z17",
+          "found": "alle Teile",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z13",
+          "found": "alle Teile",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33",
+          "found": "alle Teile",
+        },
+      ],
+      "by": "Einfache Suche",
+      "number": 0,
+      "ranks": Array [
+        Object {
+          "passage_id": "2026-07-01/p4/s2.3/2",
+          "rank": 1,
+        },
+        Object {
+          "passage_id": "2026-07-01/p4/s2.4/1",
+          "rank": 2,
+        },
+        Object {
+          "passage_id": "2026-07-01/p7/s2.6/1",
+          "rank": 3,
+        },
+        Object {
+          "passage_id": "2026-07-01/p6/s2.5/5",
+          "rank": 4,
+        },
+        Object {
+          "passage_id": "2026-07-01/p7/s2.5/1",
+          "rank": 5,
+        },
+        Object {
+          "passage_id": "2026-07-01/p8/s4.1/1",
+          "rank": 6,
+        },
+        Object {
+          "passage_id": "2026-07-01/p4/s2.2/1",
+          "rank": 7,
+        },
+        Object {
+          "passage_id": "2026-07-01/p6/s2.5/2",
+          "rank": 8,
+        },
+        Object {
+          "passage_id": "2026-07-01/p3/s2.2/1",
+          "rank": 9,
+        },
+        Object {
+          "passage_id": "2026-07-01/p5/s2.4/3",
+          "rank": 10,
+        },
+      ],
+      "status": "ranked",
+      "status_text": "ausgeführt",
+    },
+    Object {
+      "added": Array [
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z25",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z17",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z13",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33",
+          "found": "kein Teil",
+        },
+      ],
+      "by": "Modell",
+      "number": 1,
+      "ranks": Array [
+        Object {
+          "passage_id": "2026-07-01/p9/s4.1/2",
+          "rank": 1,
+        },
+        Object {
+          "passage_id": "2026-07-01/p11/s5/fn3",
+          "rank": 2,
+        },
+      ],
+      "status": "ranked",
+      "status_text": "ausgeführt",
+    },
+    Object {
+      "added": Array [
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z25",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z17",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z13",
+          "found": "kein Teil",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33",
+          "found": "kein Teil",
+        },
+      ],
+      "by": "Modell",
+      "number": 2,
+      "ranks": Array [],
+      "status": "refused_repeat",
+      "status_text": "abgelehnt: Suche wiederholt",
+    },
+  ],
+  "steps": Array [
+    Object {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cost_basis": "usage",
+      "cost_usd": 0.01228,
+      "input_tokens": 2140,
+      "latency_ms": 4200,
+      "model": "claude-opus-5-5",
+      "number": 1,
+      "output_tokens": 186,
+      "stop": "tool_use",
+    },
+    Object {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cost_basis": "usage",
+      "cost_usd": 0.01512,
+      "input_tokens": 3010,
+      "latency_ms": 5100,
+      "model": "claude-opus-5-5",
+      "number": 2,
+      "output_tokens": 154,
+      "stop": "tool_use",
+    },
+  ],
+  "technical": false,
+  "way": "Agent: das Modell entscheidet über die Nachsuche",
+}
+
+ ❯ tests/unit/agent-search.test.tsx:94:36
+     92|     const facts = good();
+     93|     tamper(facts as never);
+     94|     expect(parseAgentFacts(facts)).toBeNull();
+       |                                    ^
+     95|   });
+     96| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/unit/evidence-order.test.tsx > the order's facts and content > refuses a total off by a micro-dollar or less, and a cost finer than a micro-dollar
+AssertionError: expected { schema: 'evidence-order/1', …(17) } to be null
+
+- Expected: 
+null
+
++ Received: 
+Object {
+  "answer": Object {
+    "answer_id": "ea-9038ea2723734c00",
+    "created_at": "2026-12-20T00:53:36+00:00",
+    "mode": "Mock",
+    "model": "ohne Modell",
+    "notices": Array [],
+    "pair": Object {
+      "elements": Array [
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33-zweiter",
+          "bridges": Array [
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 1368.00 steht im Satz",
+              "position": "1368.00",
+              "sources": Array [],
+              "text": null,
+            },
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 4700.00 steht im Satz",
+              "position": "4700.00",
+              "sources": Array [],
+              "text": null,
+            },
+          ],
+          "changes": Array [
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "1368.00",
+              "to_edition": "2026-07-01",
+            },
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "4700.00",
+              "to_edition": "2026-07-01",
+            },
+          ],
+          "found": "alle Teile",
+          "kind": "commentary",
+          "positions": Array [
+            "1368.00",
+            "4700.00",
+          ],
+          "role": "zusammenhang",
+          "role_heading": "Zusammenhang der beiden Positionen",
+          "segments": Array [
+            Object {
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "end": 932,
+              "occurrence": 0,
+              "page": 6,
+              "passage_id": "2026-07-01/p6/s2.5/2",
+              "section": "2.5",
+              "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+              "start": 694,
+            },
+          ],
+          "sources": Array [
+            Object {
+              "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+              "cells": Array [],
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "find": Array [
+                "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+              ],
+              "kind": "commentary_pdf",
+              "label": "Kommentar des BAG (PDF)",
+              "mode": "text",
+              "occurrence": 0,
+              "page": 6,
+              "position": null,
+            },
+          ],
+          "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht. (zweite Karte)",
+        },
+        Object {
+          "approval": "TEST-block1-edc1f020a919:Z33",
+          "bridges": Array [
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 1368.00 steht im Satz",
+              "position": "1368.00",
+              "sources": Array [],
+              "text": null,
+            },
+            Object {
+              "kind": "a",
+              "label": "Die Nummer 4700.00 steht im Satz",
+              "position": "4700.00",
+              "sources": Array [],
+              "text": null,
+            },
+          ],
+          "changes": Array [
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "1368.00",
+              "to_edition": "2026-07-01",
+            },
+            Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "4700.00",
+              "to_edition": "2026-07-01",
+            },
+          ],
+          "found": "alle Teile",
+          "kind": "commentary",
+          "positions": Array [
+            "1368.00",
+            "4700.00",
+          ],
+          "role": "zusammenhang",
+          "role_heading": "Zusammenhang der beiden Positionen",
+          "segments": Array [
+            Object {
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "end": 932,
+              "occurrence": 0,
+              "page": 6,
+              "passage_id": "2026-07-01/p6/s2.5/2",
+              "section": "2.5",
+              "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+              "start": 694,
+            },
+          ],
+          "sources": Array [
+            Object {
+              "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+              "cells": Array [],
+              "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+              "edition": "2026-07-01",
+              "find": Array [
+                "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+              ],
+              "kind": "commentary_pdf",
+              "label": "Kommentar des BAG (PDF)",
+              "mode": "text",
+              "occurrence": 0,
+              "page": 6,
+              "position": null,
+            },
+          ],
+          "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+        },
+        Object {
+          "code": "no_history",
+          "column": null,
+          "kind": "notice",
+          "position": null,
+          "reference": null,
+          "text": "Keine freigegebene Vorgeschichte vorhanden",
+        },
+      ],
+      "positions": Array [
+        "1368.00",
+        "4700.00",
+      ],
+    },
+    "positions": Array [
+      Object {
+        "current": true,
+        "elements": Array [
+          Object {
+            "change": Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "1368.00",
+              "to_edition": "2026-07-01",
+            },
+            "difference": "+5.0",
+            "difference_label": "berechnet",
+            "from_edition": "2026-01-01",
+            "from_value": "59.4",
+            "frozen": Array [
+              Object {
+                "edition": "2026-01-01",
+                "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef",
+                "version": 1,
+              },
+              Object {
+                "edition": "2026-07-01",
+                "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c",
+                "version": 2,
+              },
+            ],
+            "kind": "value",
+            "position": "1368.00",
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11",
+                "cells": Array [],
+                "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "1368.00",
+                  "59.4",
+                  "64.4",
+                ],
+                "kind": "amendment_pdf",
+                "label": "Amtliche Änderung (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 11,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320",
+                "cells": Array [],
+                "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                "edition": "2026-01-01",
+                "find": Array [
+                  "1368.00",
+                  "59.4",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 320,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320",
+                "cells": Array [],
+                "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "1368.00",
+                  "64.4",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 320,
+                "position": null,
+              },
+            ],
+            "state": "geändert",
+            "to_edition": "2026-07-01",
+            "to_value": "64.4",
+            "unit": "TP",
+          },
+          Object {
+            "code": "no_reason",
+            "column": null,
+            "kind": "notice",
+            "position": "1368.00",
+            "reference": null,
+            "text": "Kein freigegebener Grund vorhanden",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z25-zweiter",
+            "bridges": Array [
+              Object {
+                "kind": "b",
+                "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+                "position": "1368.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                    "cells": [Array],
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "mode": "text",
+                    "occurrence": 0,
+                    "page": 6,
+                    "position": null,
+                  },
+                ],
+                "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "inkrafttreten",
+            "role_heading": "Inkrafttreten",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 532,
+                "occurrence": 0,
+                "page": 7,
+                "passage_id": "2026-07-01/p7/s2.5/1",
+                "section": "2.5",
+                "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd",
+                "start": 485,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 7,
+                "position": null,
+              },
+            ],
+            "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft. (zweite Karte)",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z25",
+            "bridges": Array [
+              Object {
+                "kind": "b",
+                "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+                "position": "1368.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                    "cells": [Array],
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "mode": "text",
+                    "occurrence": 0,
+                    "page": 6,
+                    "position": null,
+                  },
+                ],
+                "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "inkrafttreten",
+            "role_heading": "Inkrafttreten",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 532,
+                "occurrence": 0,
+                "page": 7,
+                "passage_id": "2026-07-01/p7/s2.5/1",
+                "section": "2.5",
+                "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd",
+                "start": 485,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 7,
+                "position": null,
+              },
+            ],
+            "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z17-zweiter",
+            "bridges": Array [
+              Object {
+                "kind": "a",
+                "label": "Die Nummer 1368.00 steht im Satz",
+                "position": "1368.00",
+                "sources": Array [],
+                "text": null,
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "vorgeschichte",
+            "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 341,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/2",
+                "section": "2.5",
+                "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+                "start": 0,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei. (zweite Karte)",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z17",
+            "bridges": Array [
+              Object {
+                "kind": "a",
+                "label": "Die Nummer 1368.00 steht im Satz",
+                "position": "1368.00",
+                "sources": Array [],
+                "text": null,
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "1368.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "alle Teile",
+            "kind": "commentary",
+            "positions": Array [
+              "1368.00",
+            ],
+            "role": "vorgeschichte",
+            "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 341,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/2",
+                "section": "2.5",
+                "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+                "start": 0,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+          },
+        ],
+        "position": "1368.00",
+      },
+      Object {
+        "current": true,
+        "elements": Array [
+          Object {
+            "change": Object {
+              "field": "tax_points",
+              "from_edition": "2026-01-01",
+              "position": "4700.00",
+              "to_edition": "2026-07-01",
+            },
+            "difference": "-5.0",
+            "difference_label": "berechnet",
+            "from_edition": "2026-01-01",
+            "from_value": "21.6",
+            "frozen": Array [
+              Object {
+                "edition": "2026-01-01",
+                "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db",
+                "version": 1,
+              },
+              Object {
+                "edition": "2026-07-01",
+                "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75",
+                "version": 2,
+              },
+            ],
+            "kind": "value",
+            "position": "4700.00",
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25",
+                "cells": Array [],
+                "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "4700.00",
+                  "21.6",
+                  "16.6",
+                ],
+                "kind": "amendment_pdf",
+                "label": "Amtliche Änderung (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 25,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377",
+                "cells": Array [],
+                "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                "edition": "2026-01-01",
+                "find": Array [
+                  "4700.00",
+                  "21.6",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 1377,
+                "position": null,
+              },
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384",
+                "cells": Array [],
+                "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "4700.00",
+                  "16.6",
+                ],
+                "kind": "full_list_pdf",
+                "label": "Analysenliste (PDF)",
+                "mode": "row",
+                "occurrence": null,
+                "page": 1384,
+                "position": null,
+              },
+            ],
+            "state": "geändert",
+            "to_edition": "2026-07-01",
+            "to_value": "16.6",
+            "unit": "TP",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z13-zweiter",
+            "bridges": Array [
+              Object {
+                "kind": "c",
+                "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+                "position": "4700.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": null,
+                    "cells": [Array],
+                    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "mode": "cells",
+                    "occurrence": null,
+                    "page": null,
+                    "position": "4700.00",
+                  },
+                ],
+                "text": "Auftragstaxe ",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "4700.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "kein Teil",
+            "kind": "commentary",
+            "positions": Array [
+              "4700.00",
+            ],
+            "role": "grund",
+            "role_heading": "Grund der Änderung",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 718,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/4",
+                "section": "2.5",
+                "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
+                "start": 410,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments). (zweite Karte)",
+          },
+          Object {
+            "approval": "TEST-block1-edc1f020a919:Z13",
+            "bridges": Array [
+              Object {
+                "kind": "c",
+                "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+                "position": "4700.00",
+                "sources": Array [
+                  Object {
+                    "bag_url": null,
+                    "cells": [Array],
+                    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                    "edition": "2026-07-01",
+                    "find": [Array],
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "mode": "cells",
+                    "occurrence": null,
+                    "page": null,
+                    "position": "4700.00",
+                  },
+                ],
+                "text": "Auftragstaxe ",
+              },
+            ],
+            "changes": Array [
+              Object {
+                "field": "tax_points",
+                "from_edition": "2026-01-01",
+                "position": "4700.00",
+                "to_edition": "2026-07-01",
+              },
+            ],
+            "found": "kein Teil",
+            "kind": "commentary",
+            "positions": Array [
+              "4700.00",
+            ],
+            "role": "grund",
+            "role_heading": "Grund der Änderung",
+            "segments": Array [
+              Object {
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "end": 718,
+                "occurrence": 0,
+                "page": 6,
+                "passage_id": "2026-07-01/p6/s2.5/4",
+                "section": "2.5",
+                "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
+                "start": 410,
+              },
+            ],
+            "sources": Array [
+              Object {
+                "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6",
+                "cells": Array [],
+                "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                "edition": "2026-07-01",
+                "find": Array [
+                  "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+                ],
+                "kind": "commentary_pdf",
+                "label": "Kommentar des BAG (PDF)",
+                "mode": "text",
+                "occurrence": 0,
+                "page": 6,
+                "position": null,
+              },
+            ],
+            "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+          },
+          Object {
+            "code": "no_in_force",
+            "column": null,
+            "kind": "notice",
+            "position": "4700.00",
+            "reference": "Fassung vom 1. Juli 2026",
+            "text": "Kein Inkrafttreten für diese Änderung freigegeben",
+          },
+          Object {
+            "code": "no_history",
+            "column": null,
+            "kind": "notice",
+            "position": "4700.00",
+            "reference": null,
+            "text": "Keine freigegebene Vorgeschichte vorhanden",
+          },
+        ],
+        "position": "4700.00",
+      },
+    ],
+    "question": Object {
+      "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+      "from_edition": "2026-01-01",
+      "positions": Array [
+        "1368.00",
+        "4700.00",
+      ],
+      "to_edition": "2026-07-01",
+    },
+    "revision": 3,
+    "schema": "evidence-answer/1",
+    "search": Object {
+      "index_revision": 1,
+      "index_schema": "analyst_index_v3",
+      "runs": Array [
+        Object {
+          "positions": Array [
+            "1368.00",
+            "4700.00",
+          ],
+          "ranks": Array [
+            Object {
+              "passage_id": "2026-07-01/p4/s2.3/2",
+              "rank": 1,
+            },
+            Object {
+              "passage_id": "2026-07-01/p4/s2.4/1",
+              "rank": 2,
+            },
+            Object {
+              "passage_id": "2026-07-01/p7/s2.6/1",
+              "rank": 3,
+            },
+            Object {
+              "passage_id": "2026-07-01/p6/s2.5/5",
+              "rank": 4,
+            },
+            Object {
+              "passage_id": "2026-07-01/p7/s2.5/1",
+              "rank": 5,
+            },
+            Object {
+              "passage_id": "2026-07-01/p8/s4.1/1",
+              "rank": 6,
+            },
+            Object {
+              "passage_id": "2026-07-01/p4/s2.2/1",
+              "rank": 7,
+            },
+            Object {
+              "passage_id": "2026-07-01/p6/s2.5/2",
+              "rank": 8,
+            },
+            Object {
+              "passage_id": "2026-07-01/p3/s2.2/1",
+              "rank": 9,
+            },
+            Object {
+              "passage_id": "2026-07-01/p5/s2.4/3",
+              "rank": 10,
+            },
+          ],
+        },
+      ],
+      "state": "ausgeführt",
+      "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+    },
+  },
+  "answer_id": "ea-9038ea2723734c00",
+  "content_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "cost_complete": true,
+  "cost_usd": 0.0048005,
+  "elapsed_ms": 2200,
+  "groups": 3,
+  "model": "claude-opus-5-5",
+  "moved": 3,
+  "origin": "model",
+  "origin_text": "Reihenfolge vom Modell geordnet",
+  "route": "claude",
+  "run_id": "eo-00000000000000b1",
+  "schema": "evidence-order/1",
+  "status": "ordered",
+  "status_text": "Reihenfolge vom Modell, nur innerhalb gleicher Position und Rolle",
+  "steps": Array [
+    Object {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cost_basis": "usage",
+      "cost_usd": 0.0048,
+      "input_tokens": 900,
+      "latency_ms": 2100,
+      "model": "claude-opus-5-5",
+      "number": 1,
+      "output_tokens": 60,
+      "stop": "end_turn",
+    },
+  ],
+  "technical": false,
+}
+
+ ❯ tests/unit/evidence-order.test.tsx:77:81
+     75|   it("refuses a total off by a micro-dollar or less, and a cost finer …
+     76|     expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.00…
+     77|     expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.00…
+       |                                                                                 ^
+     78|     const finer = facts(swapped(second));
+     79|     finer.steps[0] = { ...finer.steps[0], cost_usd: 0.0048005 };
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 30 passed (34)
+   Start at  14:25:39
+   Duration  1.22s (transform 132ms, setup 340ms, collect 380ms, tests 434ms, environment 768ms, prepare 98ms)
+

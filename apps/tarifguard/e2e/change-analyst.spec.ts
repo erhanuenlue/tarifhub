@@ -379,7 +379,9 @@ test("the ad-hoc brief's answer without a source check: the official lines of it
   await expect(run.getByTestId("agent-gate-notice")).toHaveText(
     "Die Quellenprüfung lief nicht (kein Schlüssel für die Prüfmodelle). Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt; 3 von 3 Aussagen sind nicht übernommen.",
   );
-  await expect(run.locator(".ai-content")).toHaveCount(1);
+  // one AI surface with the run's text, and the run's own label (LIVE or GESPEICHERT) on another
+  await expect(run.locator(".ai-content:not(:has([data-testid=run-label]))")).toHaveCount(1);
+  await expect(run.getByTestId("run-label")).toHaveAttribute("data-origin", "GESPEICHERT");
   await expectAiLabelled(run.getByTestId("agent-nothing"), 1);
   await expect(run.getByTestId("agent-claim")).toHaveCount(0);
   await expect(run.getByTestId("agent-headline")).toHaveCount(0);
