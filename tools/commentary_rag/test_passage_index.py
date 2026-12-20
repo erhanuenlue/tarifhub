@@ -974,6 +974,7 @@ HANDBOOK = [
     ],
 ]
 HB_PASSAGES = ["p3/s1/1", "p3/s2/1", "p3/fn1"]
+BOTH = ["kommentar", "handbuch"]  # a supporting role is searched only when named
 
 
 def write_dates(path: Path, entries: list[dict], **top: object) -> Path:
@@ -1136,7 +1137,8 @@ def test_an_edition_or_a_date_selects_the_handbook_only_where_it_is_in_force(
     index.ingest([*commentaries, *handbook], exclusions=NONE)
 
     def editions(**where) -> set[str]:
-        return {h.edition for h in index.search("Auftragstaxe Tarif", k=20, **where).hits}
+        found = index.search("Auftragstaxe Tarif", k=20, roles=BOTH, **where).hits
+        return {h.edition for h in found}
 
     assert editions(editions=[JAN]) == {JAN}  # the handbook starts after 1 January
     assert editions(editions=[JUL]) == {JUL, HB}
@@ -1170,14 +1172,19 @@ def test_the_handbook_changes_no_commentary_ranking(open_index, tmp_path):
                         roles=["kommentar"],
                         **where,
                     )
+                    unnamed = index.search(  # no roles: the supporting role is not searched
+                        query, k=10, method=method, reranker=reranker, revision=2, **where
+                    )
                     assert before.hits
-                    assert [h.model_dump(exclude={"revision"}) for h in after.hits] == [
-                        h.model_dump(exclude={"revision"}) for h in before.hits
-                    ]
-                    assert after.notices == before.notices
+                    for later in (after, unnamed):
+                        assert [h.model_dump(exclude={"revision"}) for h in later.hits] == [
+                            h.model_dump(exclude={"revision"}) for h in before.hits
+                        ]
+                        assert later.notices == before.notices
                     compared += 1
     assert compared == 3 * len(retrieval.METHODS) * 4 * 2
-    assert "handbuch" in {h.role for h in index.search("Auftragstaxe", revision=2, k=20).hits}
+    both = index.search("Auftragstaxe", revision=2, k=20, roles=BOTH).hits
+    assert "handbuch" in {h.role for h in both}
 
 
 def test_the_seal_binds_the_handbook_path_without_reading_it(open_index, tmp_path):
@@ -1202,7 +1209,9 @@ def test_the_seal_binds_the_handbook_path_without_reading_it(open_index, tmp_pat
         (JUL, "added", None),
         (HB, "skipped_locked", "sealed"),
     ]
-    assert {h.role for h in index.search("Auftragstaxe Tarif", k=20).hits} == {"kommentar"}
+    assert {h.role for h in index.search("Auftragstaxe Tarif", k=20, roles=BOTH).hits} == {
+        "kommentar"
+    }
 
 
 def test_a_handbook_the_exclusion_list_locks_whole_is_skipped_unread(open_index, tmp_path):
@@ -1240,6 +1249,79 @@ def test_a_locked_section_or_page_of_the_handbook_takes_its_footnotes_too(
     found = index.search("Auftragstaxe Einleitung", roles=["handbuch"], k=20).hits
     assert [h.locator.removeprefix(f"handbuch/{HB}/") for h in found] == kept
     assert {h.role for h in index.search("Auftragstaxe", k=20).hits} >= {"kommentar"}
+
+
+# a section that runs on to page 4: its heading stands on page 3, above text or at the foot
+HB_RUNS_ON = [
+    *HANDBOOK[:2],
+    [
+        (56, "1 Einleitung"),
+        (56, "Dieses Handbuch erläutert die Analysenliste."),
+        (56, "2 Taxen der Laboratorien"),
+        (56, "Die Auftragstaxe 4700.00 wird pro Auftrag verrechnet."),
+        (530, "3"),
+    ],
+    [(56, "Sie gilt auch für eine Nachbestellung am selben Tag."), (530, "4")],
+]
+HB_AT_FOOT = [
+    *HANDBOOK[:2],
+    [
+        (56, "1 Einleitung"),
+        (56, "Dieses Handbuch erläutert die Analysenliste."),
+        (56, "2 Taxen der Laboratorien"),
+        (530, "3"),
+    ],
+    [(56, "Die Auftragstaxe 4700.00 gilt auch für eine Nachbestellung."), (530, "4")],
+]
+
+
+@pytest.mark.parametrize(
+    ("pages", "locked", "title"),
+    [
+        (HB_RUNS_ON, (), "Taxen der Laboratorien"),
+        (HB_RUNS_ON, (3,), None),
+        (HB_AT_FOOT, (), "Taxen der Laboratorien"),
+        (HB_AT_FOOT, (3,), None),
+    ],
+    ids=["runs-on", "runs-on-locked", "at-foot", "at-foot-locked"],
+)
+def test_a_passage_keeps_no_section_title_printed_on_a_locked_page(
+    open_index, tmp_path, pages, locked, title
+):
+    commentaries, handbook = with_handbook(tmp_path, (JUL, JULY), pages=pages)
+    entries = (
+        (pi.Exclusion(document_sha256=handbook[0].sha256, reason="test", pages=locked),)
+        if locked
+        else ()
+    )
+    exclusions = pi.ExclusionList(version=1, status="frozen", sealed_from=None, excluded=entries)
+    index = open_index()
+
+    index.ingest([*commentaries, *handbook], exclusions=exclusions)
+
+    found = index.search("Auftragstaxe Nachbestellung", roles=["handbuch"], k=20).hits
+    by_place = {h.locator.removeprefix(f"handbuch/{HB}/"): h for h in found}
+    assert (by_place["p4/s2/1"].section, by_place["p4/s2/1"].section_title) == ("2", title)
+    assert all(h.page == 4 for h in found) if locked else len(found) > 1
+    stored = index._db.rows("SELECT section_title FROM {p}passage WHERE page = %s", (4,))
+    assert [r["section_title"] for r in stored] == [title]
+
+
+def test_a_selection_the_handbook_leaves_empty_says_so(open_index, tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    for where in (
+        {"roles": ["kommentar"], "editions": [HB]},  # the label names no commentary
+        {"editions": [HB]},  # without roles the handbook is not searched
+        {"roles": ["handbuch"], "editions": [JAN]},  # not in force on 1 January
+        {"roles": ["handbuch"], "editions": [JUL], "as_of": "2026-03-01"},
+    ):
+        found = index.search("Auftragstaxe", **where)
+        assert not found.hits
+        assert [n.kind for n in found.notices] == ["no_documents"], where
+    assert index.search("Auftragstaxe", roles=["handbuch"], editions=[HB]).hits
 
 
 def test_the_dates_file_states_every_date_with_its_source(tmp_path):
@@ -1351,14 +1433,17 @@ def test_a_publication_bound_leaves_out_later_documents_and_keeps_unknown_dates_
     index.ingest([*commentaries, *handbook], exclusions=NONE)
 
     def roles(**bounds) -> set[str]:
-        return {h.role for h in index.search("Auftragstaxe Tarif", k=20, **bounds).hits}
+        found = index.search("Auftragstaxe Tarif", k=20, roles=BOTH, **bounds).hits
+        return {h.role for h in found}
 
     assert roles() == {"kommentar", "handbuch"}
     assert roles(published_by="2026-03-31") == {"kommentar"}  # unknown dates stay
     assert roles(published_by=HB_FROM) == {"kommentar", "handbuch"}
     assert roles(publication_known=True) == {"handbuch"}
     assert roles(published_by=HB_FROM, publication_known=True) == {"handbuch"}
-    empty = index.search("Tarif", published_by="2026-03-31", publication_known=True, k=5)
+    empty = index.search(
+        "Tarif", roles=BOTH, published_by="2026-03-31", publication_known=True, k=5
+    )
     assert empty.hits == []
     assert [(n.kind, n.text) for n in empty.notices] == [
         (
@@ -1381,7 +1466,8 @@ def test_a_recording_bound_keeps_what_the_index_held_by_that_day(open_index, tmp
     index.ingest([*commentaries, *handbook], exclusions=NONE)
 
     def roles(**bounds) -> set[str]:
-        return {h.role for h in index.search("Auftragstaxe Tarif", k=20, **bounds).hits}
+        found = index.search("Auftragstaxe Tarif", k=20, roles=BOTH, **bounds).hits
+        return {h.role for h in found}
 
     assert roles(recorded_by="2026-12-01") == {"kommentar"}
     assert roles(recorded_by="2026-12-02") == {"kommentar", "handbuch"}

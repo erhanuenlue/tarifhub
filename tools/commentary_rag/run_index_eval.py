@@ -25,7 +25,7 @@ passages that left them.
     HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT=<venv> uv run --project services/ingestion --frozen \\
         --extra ai --extra dev python tools/commentary_rag/run_index_eval.py \\
         --exclusions <list.json> --out <record.json> [--reranker BAAI/bge-reranker-v2-m3] \\
-        [--dates data/manifests/bag-al-index-dates.json --handbook \\
+        [--dates data/manifests/index-dates/bag-al-index-dates.json --handbook \\
          --roles kommentar --roles kommentar,handbuch --baseline <record.json>]
 
 The database URL is read from the environment variable and never printed or recorded.
@@ -232,10 +232,15 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
     roles: Sequence[str] | None = None,
 ) -> dict:
     """Rank and score every case in every mode and method among the documents of ``roles``
-    (every role when None); check each ranking over commentaries alone for parity."""
+    (when None, every role but the supporting ones, as the search takes them); check each
+    ranking over commentaries alone for parity."""
 
     corpus_editions = list(built.editions)
-    documents = [d for d in index.coverage().documents if roles is None or d.role in roles]
+    documents = [
+        d
+        for d in index.coverage().documents
+        if (d.role in roles if roles else d.role not in pi.SUPPORTING_ROLES)
+    ]
     snapshot_editions = sorted({d.edition for d in documents})
     # the in-memory retriever holds the commentaries only: parity is defined for them alone
     parity_defined = {d.role for d in documents} <= {"kommentar"}
@@ -827,7 +832,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--dates",
         type=Path,
-        help="the dates file (data/manifests/bag-al-index-dates.json): every source needs an entry",
+        help="the dates file (data/manifests/index-dates/bag-al-index-dates.json): every source needs an entry",
     )
     parser.add_argument(
         "--handbook",

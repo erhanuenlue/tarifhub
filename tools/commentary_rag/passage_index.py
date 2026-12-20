@@ -1395,8 +1395,11 @@ class PassageIndex:
         )
         for item in parsed.values():
             item.excluded = exclusions.parts_of(item.source.sha256)
+            first = _first_pages(item.pieces)
             item.kept = [
-                p
+                replace(p, section_title=None)
+                if _title_maybe_locked(p.section, p.page, first, item.excluded)
+                else p
                 for p in item.pieces
                 if not _locked_part(p.section, p.page, item.excluded)
             ]
@@ -2145,7 +2148,10 @@ class PassageIndex:
         """The top ``k`` passages for ``query`` among the selected documents of a revision.
 
         ``editions`` and ``roles`` restrict the documents (an edition also selects the supporting
-        documents in force on its first effective date); ``as_of`` keeps those in force on that
+        documents in force on its first effective date). Without ``roles`` the search takes every
+        role but the supporting ones: a supporting role is searched only when ``roles`` names it,
+        so a revision with the handbook answers a search without roles as one without it would.
+        ``as_of`` keeps those in force on that
         date (from the first effective date to the next one of a document of the same role in
         the revision). ``published_by`` leaves out the documents published after that date; a
         document without a known publication date stays, unless ``publication_known`` (which
@@ -2310,6 +2316,8 @@ class PassageIndex:
                         ),
                     )
                 )
+        else:  # a supporting role is searched only when named
+            selected = [d for d in selected if d["role"] not in SUPPORTING_ROLES]
         published_by, publication_known, recorded_by = dated
         if published_by is not None or publication_known:
             before = selected
@@ -2428,6 +2436,13 @@ class PassageIndex:
                             ),
                         )
                     )
+        if documents and not selected and not notices:  # never silently empty
+            notices.append(
+                Notice(
+                    kind="no_documents",
+                    text=f"Keine Dokumente mit den gewählten Filtern in Revision {revision}.",
+                )
+            )
         return {d["document_sha256"]: d for d in selected}, notices
 
     def _candidates(self, revision: int, selected: dict[str, dict]) -> dict[str, dict]:
@@ -2736,6 +2751,28 @@ def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool
     if section is None:
         return bool(parts["sections"])
     return any(section == s or section.startswith(f"{s}.") for s in parts["sections"])
+
+
+def _first_pages(pieces: Sequence[_Piece]) -> dict[str | None, int]:
+    """The first page of each section's passages, locked ones included."""
+
+    first: dict[str | None, int] = {}
+    for p in pieces:
+        first[p.section] = min(first.get(p.section, p.page), p.page)
+    return first
+
+
+def _title_maybe_locked(
+    section: str | None, page: int, first: dict[str | None, int], parts: dict[str, list]
+) -> bool:
+    """Whether the section title a kept passage carries may be printed on a locked page: a
+    passage continuing its section from an earlier page carries the heading of that page. Fail
+    closed: true when a locked page lies anywhere from the page before the section's first
+    passage (where a heading at the foot of a page stands) to the page before this one."""
+
+    if section is None:
+        return False
+    return any(q in parts["pages"] for q in range(first[section] - 1, page))
 
 
 def _outcome(source: Source, action: str, **fields: object) -> DocumentOutcome:
