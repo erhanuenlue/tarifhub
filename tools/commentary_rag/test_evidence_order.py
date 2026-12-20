@@ -1,0 +1,172 @@
+"""The model's ordering of the evidence answer (evidence_order.py): a permutation, nothing else.
+
+The six prepared questions are the answers the real API recorded for the console
+(apps/tarifguard/tests/fixtures/evidence/test-*.json, revision 2). In each, every commentary card is
+given a second card of the same position and role (its approval marked), so that every block holds
+groups a model could order. The model is a scripted send port: no network, no provider.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import agent_search
+import evidence_answer
+import evidence_order
+import generation
+
+FIXTURES = Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
+SELECTIONS = ["pair-a", "pair-b", "4700.00", "1368.00", "1012.00", "1745.00"]
+FALSE = "Die Position 1368.00 kostet ab sofort 99.9 TP und gilt rückwirkend ab 1. Januar 2020."
+PRICING = generation.Pricing(
+    input=4.0, output=20.0, cache_write_5m=5.0, cache_write_1h=8.0, cache_read=0.2,
+    source="test prices", retrieved="2026-12-20",
+)
+
+
+def doubled(selection: str) -> evidence_answer.EvidenceAnswer:
+    """Revision 2 of the recorded answer, each commentary card followed by a second of its role."""
+    data = json.loads((FIXTURES / f"test-{selection}.json").read_text(encoding="utf-8"))[1]
+    for block in [*data["positions"], *([data["pair"]] if data["pair"] else [])]:
+        out = []
+        for element in block["elements"]:
+            out.append(element)
+            if element["kind"] == "commentary":
+                out.append({**element, "approval": element["approval"] + "-zweiter"})
+        block["elements"] = out
+    return evidence_answer.EvidenceAnswer.model_validate(data)
+
+
+def reply(text: str | None, stop: str = "end_turn", model: str = "claude-opus-5-5") -> str:
+    content = [{"type": "thinking", "thinking": "", "signature": "s"}]
+    if text is not None:
+        content.append({"type": "text", "text": text})
+    return json.dumps({"id": "msg", "type": "message", "role": "assistant", "model": model, "content": content,
+                       "stop_reason": stop, "usage": {"input_tokens": 900, "output_tokens": 60}})
+
+
+class Model:
+    """A scripted model: it answers each request with what ``answer(groups)`` makes of the offer."""
+
+    def __init__(self, answer):
+        self.answer = answer
+        self.bodies: list[dict] = []
+
+    def __call__(self, body: dict, timeout: float) -> agent_search.Reply:
+        """The scripted reply to the request's offered groups."""
+        self.bodies.append(body)
+        offered = json.loads(body["messages"][0]["content"].split("<gruppen>")[1].split("</gruppen>")[0])
+        made = self.answer(offered)
+        return made if isinstance(made, agent_search.Reply) else agent_search.Reply(status=200, text=made)
+
+
+def reverse(offered: list[dict]) -> str:
+    return reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]][::-1]}
+                                        for g in offered]}))
+
+
+def clock(step: float = 0.25):
+    now = [0.0]
+
+    def tick() -> float:
+        now[0] += step
+        return now[0]
+
+    return tick
+
+
+def order(answer, model, tmp_path, *, budget_s=600.0, limit=100.0, tick=None):  # noqa: PLR0913 - what a test varies
+    settings = agent_search.Settings(route="claude", model="claude-opus-5-5", effort="high", max_tokens=32_000,
+                                     timeout_s=600.0, budget_s=budget_s)
+    return evidence_order.run(
+        run_id="eo-0000000000000001", answer=answer, question="Was hat sich geändert?", send=model,
+        settings=settings, pricing=PRICING, books=agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=limit),
+        clock=tick or clock(),
+    )
+
+
+def sequence(answer: evidence_answer.EvidenceAnswer) -> list[list[str]]:
+    blocks = [*answer.positions, *([answer.pair] if answer.pair else [])]
+    return [[getattr(e, "approval", e.kind) for e in b.elements] for b in blocks]
+
+
+@pytest.mark.parametrize("selection", SELECTIONS)
+def test_a_complete_permutation_reorders_within_position_and_role_and_the_content_stays_the_same(selection, tmp_path):
+    answer = doubled(selection)
+    ordered, facts = order(answer, Model(reverse), tmp_path)
+    assert (facts.status, facts.origin) == ("ordered", "model")
+    assert facts.groups == facts.moved > 0
+    assert evidence_order.content_sha256(ordered) == evidence_order.content_sha256(answer)
+    # each pair of cards of one role changed places; every other element kept its slot
+    for before, after in zip(sequence(answer), sequence(ordered), strict=True):
+        assert sorted(before) == sorted(after) and before != after
+        for i, item in enumerate(before):
+            if not item.startswith(("TEST-", "REAL-")) and item != "commentary":
+                assert after[i] == item
+    assert ordered.model_dump(exclude={"positions", "pair"}) == answer.model_dump(exclude={"positions", "pair"})
+
+
+@pytest.mark.parametrize(
+    ("answer", "status"),
+    [
+        (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]][:1]} for g in o]})), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [g["items"][0]["id"]] * len(g["items"])} for g in o]})), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": ["k99"] + [i["id"] for i in g["items"]][1:]} for g in o]})), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]]} for g in o][1:]})), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]], "why": FALSE} for g in o]})), "not_a_permutation"),
+        (lambda o: reply(reverse(o) and json.loads(reverse(o))["content"][1]["text"] + " " + FALSE), "not_a_permutation"),
+        (lambda o: reply(FALSE), "not_a_permutation"),
+        (lambda o: json.dumps({**json.loads(reverse(o)), "content": [*json.loads(reverse(o))["content"], {"type": "text", "text": FALSE}]}), "not_a_permutation"),
+        (lambda o: reply(FALSE, stop="refusal"), "refused_by_model"),
+        (lambda o: reply(FALSE, stop="max_tokens"), "incomplete"),
+        (lambda o: reply(json.loads(reverse(o))["content"][1]["text"], model="claude-opus-5"), "model_mismatch"),
+        (lambda o: agent_search.Reply(status=None, text=None, failure="timeout"), "timeout"),
+        (lambda o: agent_search.Reply(status=529, text=None, failure="http"), "provider_error"),
+        (lambda o: "not json " + FALSE, "protocol_error"),
+    ],
+)
+def test_anything_but_a_complete_permutation_keeps_the_fixed_order_with_a_fixed_status(answer, status, tmp_path):
+    fixed = doubled("pair-a")
+    ordered, facts = order(fixed, Model(answer), tmp_path)
+    assert (facts.status, facts.origin, facts.status_text) == (status, "fixed", evidence_order.STATUS[status])
+    assert sequence(ordered) == sequence(fixed) and facts.moved == 0
+    assert FALSE not in facts.model_dump_json() and "99.9" not in ordered.model_dump_json()
+    assert FALSE not in (tmp_path / "ledger.jsonl").read_text(encoding="utf-8")
+
+
+def test_a_late_result_keeps_the_fixed_order(tmp_path):
+    fixed = doubled("1368.00")
+    ordered, facts = order(fixed, Model(reverse), tmp_path, budget_s=1.0, tick=clock(0.6))
+    assert (facts.status, facts.origin) == ("late", "fixed") and sequence(ordered) == sequence(fixed)
+    assert facts.steps[0].input_tokens == 900  # the call is accounted all the same
+
+
+def test_nothing_to_order_asks_no_model_and_a_full_budget_sends_nothing(tmp_path):
+    single = evidence_answer.EvidenceAnswer.model_validate(
+        json.loads((FIXTURES / "test-4700.00.json").read_text(encoding="utf-8"))[1])
+    model = Model(reverse)
+    _, facts = order(single, model, tmp_path)
+    assert (facts.status, facts.groups, facts.steps, model.bodies) == ("nothing_to_order", 0, [], [])
+    _, facts = order(doubled("4700.00"), model, tmp_path, limit=0.5)
+    assert (facts.status, facts.steps, model.bodies) == ("budget", [], [])
+
+
+def test_the_request_offers_only_ids_and_the_approved_texts_under_a_strict_schema(tmp_path):
+    answer = doubled("pair-a")
+    model = Model(reverse)
+    _, facts = order(answer, model, tmp_path)
+    (body,) = model.bodies
+    schema = body["output_config"]["format"]["schema"]
+    assert (body["output_config"]["effort"], body["thinking"], "tools" in body) == ("high", {"type": "adaptive"}, False)
+    assert schema["additionalProperties"] is False
+    assert facts.steps[0].cost_usd == 0.0048  # 900 x 4 / 1e6 + 60 x 20 / 1e6
+    offered = json.loads(body["messages"][0]["content"].split("<gruppen>")[1].split("</gruppen>")[0])
+    texts = {i["text"] for g in offered for i in g["items"]}
+    shown = {e.text for b in [*answer.positions, answer.pair] for e in b.elements if e.kind == "commentary"}
+    assert texts <= shown

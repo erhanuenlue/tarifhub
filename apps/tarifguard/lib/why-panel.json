@@ -1,0 +1,83 @@
+{
+  "sources": [
+    {
+      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
+      "sha256": "4778848fbd02748ce98e4f61a71ea3f4e39e70f3517be131605c0277414e1f3e"
+    },
+    {
+      "path": "docs/evidence/2026-12-18-pair-b/label-sheet-erhan.md",
+      "sha256": "19cba9c47278abef910b8a4be1e362d629fa19240493b9721028cc83c6f02be0"
+    }
+  ],
+  "z4": {
+    "answers": 20,
+    "reference": {
+      "ja": 16,
+      "teilweise": 4,
+      "nein": 0
+    },
+    "control_answers": 20,
+    "kappa_min": 0.6,
+    "false_acceptance_max": 0.2,
+    "judges": [
+      {
+        "kind": "reasoning",
+        "kappa": 0.69,
+        "control_ja": {
+          "count": 0,
+          "of": 20
+        },
+        "control_with_partly": {
+          "count": 2,
+          "of": 20
+        },
+        "meets": true
+      },
+      {
+        "kind": "reasoning",
+        "kappa": 0.41,
+        "control_ja": {
+          "count": 0,
+          "of": 17
+        },
+        "control_with_partly": {
+          "count": 0,
+          "of": 17
+        },
+        "meets": false
+      },
+      {
+        "kind": "typed",
+        "kappa": 0.26,
+        "control_ja": {
+          "count": 0,
+          "of": 20
+        },
+        "control_with_partly": {
+          "count": 4,
+          "of": 20
+        },
+        "meets": false
+      },
+      {
+        "kind": "typed",
+        "kappa": 0.13,
+        "control_ja": {
+          "count": 0,
+          "of": 20
+        },
+        "control_with_partly": {
+          "count": 4,
+          "of": 20
+        },
+        "meets": false
+      }
+    ]
+  },
+  "pair_b": {
+    "released": 71,
+    "belegt": 36,
+    "teilweise": 31,
+    "nicht_belegt": 4
+  }
+}

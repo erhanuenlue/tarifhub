@@ -78,6 +78,7 @@ from pydantic import BaseModel, Field
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import agent_search
 import analyst_store
 import analyst_trace as trace
 import answer_gate
@@ -87,6 +88,7 @@ import edition_import
 import evidence_agent
 import evidence_answer
 import evidence_cut
+import evidence_order
 import evidence_queries
 import evidence_search
 import generation
@@ -2884,7 +2886,19 @@ def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and se
     inputs: dict,
     search: evidence_answer.SearchInfo,
 ) -> dict:
-    built = evidence_answer.build(
+    built = _evidence_built(answer_id, revision, key, positions, inputs, search)
+    return built.model_dump(mode="json", by_alias=True)
+
+
+def _evidence_built(  # noqa: PLR0913 - the answer's identity, question, inputs and search
+    answer_id: str,
+    revision: int,
+    key: str,
+    positions: list[str],
+    inputs: dict,
+    search: evidence_answer.SearchInfo,
+) -> evidence_answer.EvidenceAnswer:
+    return evidence_answer.build(
         answer_id=answer_id,
         revision=revision,
         created_at=datetime.now(UTC).isoformat(timespec="seconds"),
@@ -2903,7 +2917,6 @@ def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and se
         search=search,
         lines=_evidence_lines(inputs["approved"]),
     )
-    return built.model_dump(mode="json", by_alias=True)
 
 
 @app.post(
@@ -2952,6 +2965,244 @@ def evidence_answer_search(
     else:
         search = _evidence_ranks(positions, inputs)
     return JSONResponse(_evidence(answer_id, 2, key, positions, inputs, search))
+
+
+@app.post(
+    "/api/v1/evidence-answers/{answer_id}/agent",
+    summary="The search way Agent: a model decides whether to search again; code reports the facts",
+    responses={404: {"model": Problem}, 409: {"model": Problem}},
+)
+def evidence_answer_agent(
+    answer_id: Annotated[str, PathParam(pattern=r"^ea-[0-9a-f]{16}$")],
+) -> JSONResponse:
+    """The simple search's revision 2 of the answer, and beside it the agent's search decision
+    (agent_search.SCHEMA): whether the model searched again, per search its status and ranked
+    passage IDs, what each search added for the sentences the answer shows, per model step the
+    usage the provider reported and its price. The answer is built before the model is asked and
+    is the same whatever it searches; no word the model wrote is in the response, a trace
+    attribute or the ledger. Without a provider, an e5 model or a simple search the cards stand
+    and a fixed outcome says why."""
+    with _EVIDENCE_LOCK:
+        asked = _EVIDENCE_ANSWERS.get(answer_id)
+    if asked is None:
+        raise _Refusal(404, "Antwort unbekannt", "no evidence answer with this ID")
+    key, positions = asked
+    inputs = _evidence_inputs(key, positions)
+    status = inputs["status"]
+    if status.comparison is not None:
+        search = evidence_answer.SearchInfo(state="nicht ermittelt")
+    else:
+        search = _evidence_ranks(positions, inputs)
+    answer = _evidence_built(answer_id, 2, key, positions, inputs, search)
+    run_id = f"as-{uuid.uuid4().hex[:16]}"
+    with trace.span(
+        "analyst.agent_search",
+        "AGENT",
+        **{"tarifhub.run_id": run_id, "tarifhub.answer_id": answer_id},
+    ) as root:
+        facts = _agent_search(run_id, positions, inputs, answer)
+        trace.annotate(
+            root,
+            **{
+                "tarifhub.outcome": facts.outcome,
+                "tarifhub.model_searches": facts.model_searches,
+                "tarifhub.steps": len(facts.steps),
+                "tarifhub.cost_usd": facts.cost_usd,
+            },
+        )
+    body = {
+        "schema": agent_search.SCHEMA,
+        "answer_id": answer_id,
+        **facts.model_dump(mode="json"),
+        "answer": answer.model_dump(mode="json", by_alias=True),
+    }
+    return JSONResponse(body)
+
+
+@app.post(
+    "/api/v1/evidence-answers/{answer_id}/order",
+    summary="Revision 3 of an evidence answer: a model may reorder sentences of one position and role",
+    responses={404: {"model": Problem}, 409: {"model": Problem}},
+)
+def evidence_answer_order(
+    answer_id: Annotated[str, PathParam(pattern=r"^ea-[0-9a-f]{16}$")],
+) -> JSONResponse:
+    """The simple search's answer as revision 3, its commentary sentences of one position (or the
+    pair) and one role in the order a model gave, if it gave a complete permutation of the IDs code
+    offered (evidence_order.py), else in the fixed order; beside it the facts (evidence_order.SCHEMA):
+    the order's origin, a fixed status, the step's usage and cost and the content's SHA-256, which
+    the ordering cannot change. The model's raw output is in no field, trace or ledger line."""
+    with _EVIDENCE_LOCK:
+        asked = _EVIDENCE_ANSWERS.get(answer_id)
+    if asked is None:
+        raise _Refusal(404, "Antwort unbekannt", "no evidence answer with this ID")
+    key, positions = asked
+    inputs = _evidence_inputs(key, positions)
+    if inputs["status"].comparison is not None:
+        search = evidence_answer.SearchInfo(state="nicht ermittelt")
+    else:
+        search = _evidence_ranks(positions, inputs)
+    answer = _evidence_built(answer_id, 3, key, positions, inputs, search)
+    run_id = f"eo-{uuid.uuid4().hex[:16]}"
+    with trace.span(
+        "analyst.evidence_order",
+        "CHAIN",
+        **{"tarifhub.run_id": run_id, "tarifhub.answer_id": answer_id},
+    ) as root:
+        ordered, facts = _evidence_order(run_id, inputs, answer)
+        trace.annotate(
+            root,
+            **{
+                "tarifhub.status": facts.status,
+                "tarifhub.groups": facts.groups,
+                "tarifhub.moved": facts.moved,
+                "tarifhub.cost_usd": facts.cost_usd,
+            },
+        )
+    body = {
+        "schema": evidence_order.SCHEMA,
+        "answer_id": answer_id,
+        **facts.model_dump(mode="json"),
+        "answer": ordered.model_dump(mode="json", by_alias=True),
+    }
+    return JSONResponse(body)
+
+
+def _evidence_order(
+    run_id: str, inputs: dict, answer: evidence_answer.EvidenceAnswer
+) -> tuple[evidence_answer.EvidenceAnswer, evidence_order.Facts]:
+    """The model's ordering of the answer, or the fixed order where no model is asked."""
+    if not evidence_order.groups(answer):
+        return answer, evidence_order.unavailable(
+            run_id=run_id, answer=answer, status="nothing_to_order"
+        )
+    try:
+        provider, client, config, books = _provider()
+    except _Refusal:
+        return answer, evidence_order.unavailable(
+            run_id=run_id, answer=answer, status="not_configured"
+        )
+    route = provider["route"]
+    settings = agent_search.Settings(
+        route=route,
+        model=config.model,
+        effort=config.effort if route == "claude" else None,
+        max_tokens=config.max_tokens,
+        timeout_s=config.timeout_s,
+        budget_s=AGENT_BUDGET_S,
+    )
+    current = [b.position for b in answer.positions if b.current] or answer.question.positions
+    return evidence_order.run(
+        run_id=run_id,
+        answer=answer,
+        question=change_brief.brief_question(current, date.fromisoformat(inputs["end"])),
+        send=agent_search.sender(client),
+        settings=settings,
+        pricing=books.pricing,
+        books=agent_search.Books(
+            path=books.ledger.parent / f"analyst-{route}-evidence-order-ledger.jsonl",
+            limit_usd=books.limit_usd,
+        ),
+        clock=time.monotonic,
+    )
+
+
+def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:
+    """Each commentary sentence the answer shows, once, with the passage IDs of its parts."""
+    blocks = [*answer.positions, *([answer.pair] if answer.pair else [])]
+    out: dict[str, frozenset[str]] = {}
+    for block in blocks:
+        for element in block.elements:
+            if isinstance(element, evidence_answer.CommentaryCard):
+                out.setdefault(
+                    element.approval, frozenset(s.passage_id for s in element.segments)
+                )
+    return list(out.items())
+
+
+def _agent_search(
+    run_id: str,
+    positions: list[str],
+    inputs: dict,
+    answer: evidence_answer.EvidenceAnswer,
+) -> agent_search.Facts:
+    """The agent's run over the simple search's ranking, or the fixed outcome that asks no model:
+    no simple search (its question, revision or recorded vector is not there), no provider, no
+    e5 model for the model's search words."""
+    shown = _shown(answer)
+    ran = answer.search.state == "ausgeführt" and answer.search.runs
+    if not ran:
+        return agent_search.unavailable(
+            run_id=run_id,
+            outcome="search_unavailable",
+            settings_route=None,
+            model=None,
+            initial=None,
+            shown=shown,
+        )
+    initial = [r.passage_id for r in answer.search.runs[0].ranks]
+    current = answer.search.runs[0].positions
+    try:
+        provider, client, config, books = _provider()
+    except _Refusal:
+        return agent_search.unavailable(
+            run_id=run_id,
+            outcome="not_configured",
+            settings_route=None,
+            model=None,
+            initial=initial,
+            shown=shown,
+        )
+    route = provider["route"]
+    try:
+        with _E5_LOCK:
+            e5 = _embedder()
+        index = _open_index(e5)
+    except (_Refusal, _INDEX_ERROR):
+        return agent_search.unavailable(
+            run_id=run_id,
+            outcome="search_model_unavailable",
+            settings_route=route,
+            model=config.model,
+            initial=initial,
+            shown=shown,
+        )
+    approved = inputs["approved"]
+    dates = _manifest_dates(approved)
+    editions = [d for d in dates if inputs["start"] < d <= inputs["end"]]
+    retriever = _Serialized(
+        product_index.IndexRetriever(index, inputs["revision"], lock=approved.lock)
+    )
+
+    def rank(query: str, chosen: list[str]) -> list[str]:
+        return [h.passage_id for h in retriever.rank(query, method="hybrid", editions=chosen)]
+
+    settings = agent_search.Settings(
+        route=route,
+        model=config.model,
+        effort=config.effort if route == "claude" else None,
+        max_tokens=config.max_tokens,
+        timeout_s=config.timeout_s,
+        budget_s=AGENT_BUDGET_S,
+    )
+    ledger = books.ledger.parent / f"analyst-{route}-agent-search-ledger.jsonl"
+    try:
+        return agent_search.run(
+            run_id=run_id,
+            question=change_brief.brief_question(current, date.fromisoformat(inputs["end"])),
+            editions=editions,
+            initial=initial,
+            records=inputs["records"],
+            rank=rank,
+            send=agent_search.sender(client),
+            settings=settings,
+            pricing=books.pricing,
+            books=agent_search.Books(path=ledger, limit_usd=books.limit_usd),
+            clock=time.monotonic,
+            shown=shown,
+        )
+    finally:
+        index.close()
 
 
 def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.SearchInfo:

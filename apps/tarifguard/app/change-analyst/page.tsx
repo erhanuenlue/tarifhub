@@ -1,10 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
+import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
+import { AGENT_UNREADABLE, type AgentFacts, parseAgentFacts, SEARCH_WAYS, type SearchWay } from "@/lib/agent-search";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
+import { OrderView } from "@/components/analyst/OrderView";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
+import { ORDER_UNREADABLE, ORDER_WAYS, type OrderFacts, type OrderWay, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 import {
   answersQuestion,
   type EvidenceAnswer,
@@ -28,8 +33,20 @@ import {
  * is the same answer with a higher revision. A new question discards the answer on screen, closes
  * the source drawer and drops every late response of an earlier one. A response that is not an
  * evidence answer to the question asked is never shown, only a fixed notice; a failed request shows
- * only the fixed title of its status. The old answer path is the separate comparison page
- * /change-analyst/vergleichsarm, which this page does not link to.
+ * only the fixed title of its status.
+ *
+ * The search way: "Einfache Suche" (the default) runs the simple search, no model. "Agent" asks the
+ * API for revision 2 beside the agent's search decision: a model (the API process's route, Claude
+ * API or the local model; the page chooses none) decides whether to search the commentary again.
+ * The page shows the answer of that response only if it is the same answer with a higher revision,
+ * and the decision only as the facts lib/agent-search.ts parsed: IDs, counters, ranks, usage, cost
+ * and fixed status texts, on the labelled AI surface. No word the model wrote reaches this page.
+ * The order: "Feste Reihenfolge" (the default) is the code's. "Modell ordnet" asks, after the
+ * search, for revision 3, in which a model may reorder the sentences of one position and role; the
+ * page shows it only if it is the same answer with a higher revision and says exactly what the
+ * answer on screen says (sameContent), and states the order's origin either way.
+ * The comparison path where a model writes the answer is the separate, marked page
+ * /change-analyst/vergleichsarm, linked below the form.
  */
 
 type Outcome = { kind: "body"; body: unknown } | { kind: "problem"; status: number };
@@ -53,7 +70,7 @@ function preferred(found: ComparisonInfo[]): string {
   return (found.find((c) => c.current !== false) ?? found[0])?.comparison_key ?? "";
 }
 
-type Phase = "idle" | "building" | "searching" | "done";
+type Phase = "idle" | "building" | "searching" | "ordering" | "done";
 
 export default function ChangeAnalystPage() {
   const [comparisons, setComparisons] = useState<ComparisonInfo[] | null>(null);
@@ -65,6 +82,12 @@ export default function ChangeAnalystPage() {
   const [searchFailure, setSearchFailure] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
   const [open, setOpen] = useState<SourceRef | null>(null);
+  const [way, setWay] = useState<SearchWay>("einfach");
+  const [facts, setFacts] = useState<AgentFacts | null>(null);
+  const [asked, setAsked] = useState<SearchWay>("einfach");
+  const [orderWay, setOrderWay] = useState<OrderWay>("fest");
+  const [order, setOrder] = useState<OrderFacts | null>(null);
+  const [orderFailure, setOrderFailure] = useState<string | null>(null);
   // the question on screen (every click makes a new one) and the answer it shows
   const ticket = useRef(0);
   const shown = useRef<EvidenceAnswer | null>(null);
@@ -93,8 +116,14 @@ export default function ChangeAnalystPage() {
     const mine = ++ticket.current;
     const comparison = key;
     const positions = selection.positions;
+    const chosen = way;
+    const ordering = orderWay;
     shown.current = null;
     setAnswer(null);
+    setFacts(null);
+    setOrder(null);
+    setOrderFailure(null);
+    setAsked(chosen);
     setFailure(null);
     setSearchFailure(null);
     setOpen(null);
@@ -121,16 +150,52 @@ export default function ChangeAnalystPage() {
     }
 
     setPhase("searching");
-    const second = await postJson("/api/analyst/evidence-answers/" + base.answer_id + "/search", {});
+    const step = chosen === "agent" ? "/agent" : "/search";
+    const second = await postJson("/api/analyst/evidence-answers/" + base.answer_id + step, {});
     if (mine !== ticket.current) return;
     if (second.kind === "problem") {
       setSearchFailure(problemTitle(second.status));
+    } else if (chosen === "agent") {
+      const decided = parseAgentFacts(second.body);
+      if (!decided || decided.answer_id !== base.answer_id || !answersQuestion(decided.answer, comparison, positions)) {
+        setSearchFailure(AGENT_UNREADABLE);
+      } else {
+        if (replaces(shown.current, decided.answer)) {
+          shown.current = decided.answer;
+          setAnswer(decided.answer);
+        }
+        setFacts(decided);
+      }
     } else {
       const next = parseEvidenceAnswer(second.body);
       if (!next || !answersQuestion(next, comparison, positions)) setSearchFailure(UNREADABLE);
       else if (replaces(shown.current, next)) {
         shown.current = next;
         setAnswer(next);
+      }
+    }
+    if (ordering === "modell" && shown.current) {
+      setPhase("ordering");
+      const third = await postJson("/api/analyst/evidence-answers/" + base.answer_id + "/order", {});
+      if (mine !== ticket.current) return;
+      const before = shown.current;
+      if (third.kind === "problem") {
+        setOrderFailure(problemTitle(third.status));
+      } else {
+        const ordered = parseOrderFacts(third.body);
+        if (
+          !ordered ||
+          ordered.answer_id !== base.answer_id ||
+          !answersQuestion(ordered.answer, comparison, positions) ||
+          !replaces(before, ordered.answer) ||
+          !sameContent(before, ordered.answer)
+        ) {
+          setOrderFailure(ORDER_UNREADABLE);
+        } else {
+          shown.current = ordered.answer;
+          setAnswer(ordered.answer);
+          setOrder(ordered);
+        }
       }
     }
     setPhase("done");
@@ -187,6 +252,50 @@ export default function ChangeAnalystPage() {
             ))}
           </select>
         </label>
+        <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="search-way">
+          <legend className="block text-xs font-medium text-muted">Suchweg</legend>
+          <div className="flex flex-wrap gap-4">
+            {SEARCH_WAYS.map((w) => (
+              <label key={w.id} className="inline-flex items-center gap-2 text-navy">
+                <input
+                  type="radio"
+                  name="search-way"
+                  value={w.id}
+                  checked={way === w.id}
+                  onChange={() => setWay(w.id)}
+                  data-testid={"way-" + w.id}
+                />
+                {w.label}
+              </label>
+            ))}
+          </div>
+          <p className="text-xs text-muted">
+            Einfache Suche: ohne Modell. Agent: ein Sprachmodell entscheidet, ob im Kommentar nachgesucht wird; die
+            Belegantwort bleibt dieselbe.
+          </p>
+        </fieldset>
+        <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="order-way">
+          <legend className="block text-xs font-medium text-muted">Reihenfolge</legend>
+          <div className="flex flex-wrap gap-4">
+            {ORDER_WAYS.map((w) => (
+              <label key={w.id} className="inline-flex items-center gap-2 text-navy">
+                <input
+                  type="radio"
+                  name="order-way"
+                  value={w.id}
+                  checked={orderWay === w.id}
+                  onChange={() => setOrderWay(w.id)}
+                  data-testid={"order-" + w.id}
+                />
+                {w.label}
+              </label>
+            ))}
+          </div>
+          <p className="text-xs text-muted">
+            Modell ordnet: ein Sprachmodell darf nur die Reihenfolge der Kommentarsätze gleicher Position und Rolle ändern;
+            jeder Inhalt bleibt Byte für Byte gleich.
+          </p>
+        </fieldset>
         <button
           type="submit"
           disabled={!key}
@@ -196,6 +305,13 @@ export default function ChangeAnalystPage() {
           Fragen
         </button>
       </form>
+
+      <p className="text-sm text-body" data-testid="comparison-link">
+        Vergleichsweg, in dem ein Modell die Antwort schreibt (KI-Text, gekennzeichnet):{" "}
+        <Link href="/change-analyst/vergleichsarm" className="text-blue underline underline-offset-2 hover:text-navy">
+          Modell schreibt (Vergleichsweg)
+        </Link>
+      </p>
 
       {comparisons !== null && comparisons.length === 0 ? (
         <p className="text-sm text-body" data-testid="no-comparison">
@@ -215,13 +331,25 @@ export default function ChangeAnalystPage() {
         </div>
       ) : null}
 
+      {answer ? <OrderView facts={order} /> : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
 
       {phase === "searching" ? (
         <p className="text-sm text-body" role="status" data-testid="search-running">
-          Die einfache Suche läuft…
+          {asked === "agent" ? "Der Agent entscheidet über die Nachsuche…" : "Die einfache Suche läuft…"}
         </p>
       ) : null}
+      {phase === "ordering" ? (
+        <p className="text-sm text-body" role="status" data-testid="order-running">
+          Das Modell ordnet die Kommentarsätze…
+        </p>
+      ) : null}
+      {orderFailure ? (
+        <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="order-failure" role="alert">
+          Reihenfolge: {orderFailure}
+        </p>
+      ) : null}
+      {facts ? <AgentSearchView facts={facts} /> : null}
       {searchFailure ? (
         <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="search-failure" role="alert">
           Suche: {searchFailure}

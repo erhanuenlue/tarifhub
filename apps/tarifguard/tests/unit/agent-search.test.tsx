@@ -1,0 +1,236 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+
+import ChangeAnalystPage from "@/app/change-analyst/page";
+import { AgentSearchView } from "@/components/analyst/AgentSearchView";
+import { AGENT_UNREADABLE, type AgentFacts, OUTCOMES, parseAgentFacts, usd } from "@/lib/agent-search";
+
+import { evidenceFixtures, type RecordedAnswer } from "../evidence-expect";
+
+/**
+ * The search way "Agent" in the console: the strict schema of lib/agent-search.ts accepts the facts
+ * the API reports and refuses every place a model's words could ride in (an extra field, a status
+ * or outcome text, a passage, model or approval ID with a sentence in it); the view shows the facts
+ * on the labelled AI surface; the product page runs the simple search by default and asks the
+ * agent only when the reader chose it, and shows a fixed notice in place of facts it cannot parse.
+ */
+const FIXTURES = evidenceFixtures();
+const COMPARISON = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6";
+const FALSE = "Die Position 1368.00 kostet ab sofort 99.9 TP und gilt rückwirkend ab 1. Januar 2020.";
+const clone = <T,>(value: T): T => structuredClone(value);
+
+/** Facts of a run that searched twice, beside revision 2 of a recorded answer (literal numbers). */
+function factsFor(second: RecordedAnswer, id = second.answer_id): AgentFacts {
+  const simple = second.search.runs[0].ranks.map((r) => ({ rank: r.rank, passage_id: r.passage_id }));
+  const approvals = [...second.positions.flatMap((b) => b.elements), ...(second.pair?.elements ?? [])].flatMap((e) =>
+    e.kind === "commentary" ? [e.approval] : [],
+  );
+  const added = (found: "alle Teile" | "kein Teil") => [...new Set(approvals)].map((approval) => ({ approval, found }));
+  return {
+    schema: "agent-search/1",
+    answer_id: id,
+    run_id: "as-00000000000000a1",
+    way: "Agent: das Modell entscheidet über die Nachsuche",
+    route: "claude",
+    model: "claude-opus-5-5",
+    searched_again: true,
+    model_searches: 2,
+    allowed_searches: 2,
+    searches: [
+      { number: 0, by: "Einfache Suche", status: "ranked", status_text: "ausgeführt", ranks: simple, added: added("alle Teile") },
+      {
+        number: 1, by: "Modell", status: "ranked", status_text: "ausgeführt",
+        ranks: [{ rank: 1, passage_id: "2026-07-01/p9/s4.1/2" }, { rank: 2, passage_id: "2026-07-01/p11/s5/fn3" }],
+        added: added("kein Teil"),
+      },
+      { number: 2, by: "Modell", status: "refused_repeat", status_text: "abgelehnt: Suche wiederholt", ranks: [], added: added("kein Teil") },
+    ],
+    after: added("alle Teile"),
+    steps: [
+      { number: 1, model: "claude-opus-5-5", input_tokens: 2140, output_tokens: 186, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, latency_ms: 4200, cost_usd: 0.01228, cost_basis: "usage", stop: "tool_use" },
+      { number: 2, model: "claude-opus-5-5", input_tokens: 3010, output_tokens: 154, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, latency_ms: 5100, cost_usd: 0.01512, cost_basis: "usage", stop: "tool_use" },
+    ],
+    outcome: "searches_used",
+    outcome_text: "Alle erlaubten Nachsuchen gebraucht",
+    technical: false,
+    cost_usd: 0.0274,
+    elapsed_ms: 9610,
+    answer: { ...clone(second), mode: "Mock", answer_id: id },
+  } as AgentFacts;
+}
+
+describe("the strict schema of the agent's facts", () => {
+  const good = () => factsFor(FIXTURES["test-pair-a"][1]);
+
+  it("accepts the facts of a run beside its answer", () => {
+    expect(parseAgentFacts(good())).not.toBeNull();
+  });
+
+  it.each([
+    ["an extra field at the top", (f: Record<string, unknown>) => (f.reasoning = FALSE)],
+    ["the model's search words in a search", (f: AgentFacts) => ((f.searches[1] as unknown as Record<string, unknown>).query = FALSE)],
+    ["a status text of its own", (f: AgentFacts) => (f.searches[1].status_text = FALSE)],
+    ["an outcome text of its own", (f: AgentFacts) => (f.outcome_text = FALSE)],
+    ["a sentence as a passage ID", (f: AgentFacts) => (f.searches[1].ranks[0].passage_id = FALSE)],
+    ["a sentence as the model ID", (f: AgentFacts) => (f.steps[0].model = FALSE)],
+    ["a sentence as an approval ID", (f: AgentFacts) => f.searches[0].added.length && (f.searches[0].added[0].approval = FALSE)],
+    ["a cost basis without its cost", (f: AgentFacts) => (f.steps[0].cost_usd = null)],
+    ["a technical flag the outcome does not give", (f: AgentFacts) => (f.technical = true)],
+    ["a model search not counted", (f: AgentFacts) => (f.model_searches = 1)],
+    ["the answer of another ID", (f: AgentFacts) => (f.answer.answer_id = "ea-ffffffffffffffff")],
+    ["an answer that claims a model", (f: AgentFacts) => ((f.answer as unknown as Record<string, unknown>).model = "claude-opus-5-5")],
+  ])("refuses %s", (_, tamper) => {
+    const facts = good();
+    tamper(facts as never);
+    expect(parseAgentFacts(facts)).toBeNull();
+  });
+
+  it("knows each outcome with its fixed text", () => {
+    expect(Object.keys(OUTCOMES)).toHaveLength(12);
+    expect(usd(0.0274)).toBe("USD 0.0274");
+    expect(usd(0)).toBe("USD 0.00");
+  });
+});
+
+describe("the view of the agent's facts", () => {
+  it("shows the search decision on the labelled AI surface, numbers and fixed texts only", () => {
+    const facts = parseAgentFacts(factsFor(FIXTURES["test-pair-a"][1]));
+    if (!facts) throw new Error("the facts do not parse");
+    const { container } = render(<AgentSearchView facts={facts} />);
+    const surface = container.querySelector(".ai-content");
+    expect(surface).not.toBeNull();
+    const view = within(surface as HTMLElement);
+    expect(view.getByTestId("agent-route").textContent).toBe("Claude API");
+    expect(view.getByTestId("agent-model").textContent).toBe("claude-opus-5-5");
+    expect(view.getByTestId("agent-searched-again").textContent).toBe("ja, 2 von 2 erlaubten Nachsuchen");
+    expect(view.getByTestId("agent-outcome").textContent).toBe("Alle erlaubten Nachsuchen gebraucht");
+    expect(view.getByTestId("agent-cost").textContent).toBe("USD 0.0274");
+    expect(view.getAllByTestId("agent-search").map((s) => s.getAttribute("data-status"))).toEqual(["ranked", "ranked", "refused_repeat"]);
+    expect(view.getAllByTestId("agent-search-status").map((s) => s.textContent)).toEqual(["ausgeführt", "ausgeführt", "abgelehnt: Suche wiederholt"]);
+    const steps = view.getAllByTestId("agent-step");
+    expect(steps.map((s) => within(s).getByTestId("step-input").textContent)).toEqual(["2140", "3010"]);
+    expect(steps.map((s) => within(s).getByTestId("step-output").textContent)).toEqual(["186", "154"]);
+    expect(steps.map((s) => within(s).getByTestId("step-cost").textContent)).toEqual(["USD 0.01228", "USD 0.01512"]);
+    expect(steps.map((s) => within(s).getByTestId("step-latency").textContent)).toEqual(["4200 ms", "5100 ms"]);
+  });
+
+  it("says a run without a model is a technical failure, not a result", () => {
+    const facts = factsFor(FIXTURES["test-1368.00"][1]);
+    const none = {
+      ...facts, route: null, model: null, searched_again: false, model_searches: 0, searches: [facts.searches[0]],
+      steps: [], outcome: "not_configured", outcome_text: OUTCOMES.not_configured, technical: true, cost_usd: 0, elapsed_ms: 0,
+    };
+    const parsed = parseAgentFacts(none);
+    if (!parsed) throw new Error("the facts do not parse");
+    render(<AgentSearchView facts={parsed} />);
+    expect(screen.getByTestId("agent-outcome").textContent).toBe(
+      "Modell nicht eingerichtet oder nicht freigegeben (technischer Fehler, kein Ergebnis)",
+    );
+    expect(screen.getByTestId("agent-no-steps").textContent).toBe("Kein Modellaufruf");
+  });
+});
+
+/* ---------------------------------------------------------------------------------------------
+ * The product page with the API stubbed
+ * ------------------------------------------------------------------------------------------- */
+
+type Reply = { ok: boolean; status: number; body: unknown };
+interface Pending {
+  url: string;
+  body: unknown;
+  resolve: (reply: Reply) => void;
+}
+
+function api() {
+  const pending: Pending[] = [];
+  const all: string[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string, init?: RequestInit) => {
+      all.push(url);
+      const respond = (r: Reply) => ({ ok: r.ok, status: r.status, json: async () => r.body });
+      if (url === "/api/analyst/comparisons") {
+        return Promise.resolve(
+          respond({ ok: true, status: 200, body: [{ comparison_key: COMPARISON, from_edition: "2026-01-01", to_edition: "2026-07-01", created_at: "2026-12-19", job_id: "imp-1", summary: {}, current: true }] }),
+        );
+      }
+      return new Promise((resolve) => pending.push({ url, body: init?.body ? JSON.parse(String(init.body)) : undefined, resolve: (r) => resolve(respond(r)) }));
+    }),
+  );
+  return { pending, all };
+}
+
+async function next(pending: Pending[], url: RegExp): Promise<Pending> {
+  await waitFor(() => expect(pending.some((p) => url.test(p.url))).toBe(true));
+  return pending.splice(pending.findIndex((p) => url.test(p.url)), 1)[0];
+}
+
+async function ask(pending: Pending[], selection: string, first: RecordedAnswer) {
+  fireEvent.change(screen.getByLabelText("Frage"), { target: { value: selection } });
+  fireEvent.click(screen.getByTestId("ask"));
+  await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...clone(first), mode: "Mock" } }));
+  await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
+}
+
+describe("the product page's search way", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("runs the simple search by default and never asks the agent", async () => {
+    const { pending, all } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    expect((screen.getByTestId("way-einfach") as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByTestId("way-agent") as HTMLInputElement).checked).toBe(false);
+    const [first, second] = FIXTURES["test-pair-a"];
+    await ask(pending, "pair-a", first);
+    await act(async () => (await next(pending, /\/search$/)).resolve({ ok: true, status: 200, body: { ...clone(second), mode: "Mock" } }));
+    await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2"));
+    expect(all.filter((u) => /\/agent/.test(u))).toEqual([]);
+    expect(screen.queryByTestId("agent-facts")).toBeNull();
+  });
+
+  it("with the agent chosen asks for its decision and shows revision 2 beside the facts", async () => {
+    const { pending, all } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("way-agent"));
+    const [first, second] = FIXTURES["test-pair-a"];
+    await ask(pending, "pair-a", first);
+    const agent = await next(pending, /\/agent$/);
+    expect(agent.body).toEqual({});
+    expect(agent.url).toBe("/api/analyst/evidence-answers/" + first.answer_id + "/agent");
+    await act(async () => agent.resolve({ ok: true, status: 200, body: factsFor(second) }));
+    await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2"));
+    expect(screen.getByTestId("agent-facts").closest(".ai-content")).not.toBeNull();
+    expect(screen.getByTestId("agent-not-evaluated").textContent).toBe(
+      "Nicht evaluiert: ob die Nachsuche des Agenten bessere Belege findet, ist nicht gemessen. Sie ändert keine gezeigte Aussage.",
+    );
+    expect(screen.getByTestId("agent-searched-again").textContent).toBe("ja, 2 von 2 erlaubten Nachsuchen");
+    expect(all.filter((u) => /\/search$|agent-runs/.test(u))).toEqual([]);
+  });
+
+  it("shows a fixed notice in place of facts it cannot parse, and none of their words", async () => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("way-agent"));
+    const [first, second] = FIXTURES["test-pair-a"];
+    await ask(pending, "pair-a", first);
+    const injected = factsFor(second) as unknown as Record<string, unknown>;
+    injected.reasoning = FALSE;
+    (injected.searches as Record<string, unknown>[])[1].status_text = FALSE;
+    await act(async () => (await next(pending, /\/agent$/)).resolve({ ok: true, status: 200, body: injected }));
+    expect((await screen.findByTestId("search-failure")).textContent).toBe("Suche: " + AGENT_UNREADABLE);
+    expect(document.body.textContent).not.toContain("99.9");
+    expect(document.body.textContent).not.toContain("rückwirkend");
+    expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1");
+    expect(screen.queryByTestId("agent-facts")).toBeNull();
+  });
+
+  it("links the marked comparison page where a model writes the answer", async () => {
+    api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    const link = within(screen.getByTestId("comparison-link")).getByRole("link", { name: "Modell schreibt (Vergleichsweg)" });
+    expect(link.getAttribute("href")).toBe("/change-analyst/vergleichsarm");
+  });
+});
