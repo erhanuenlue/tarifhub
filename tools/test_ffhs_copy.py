@@ -504,7 +504,8 @@ class SubmissionCheck(unittest.TestCase):
     def test_a_confirmed_boundary_is_stale(self):
         _, pattern, _, _ = self.rule("boundary-confirmed")
         self.assertTrue(pattern.search("Die Grenze wurde vor der Entwicklung mit dem " + "Dozenten best\u00e4tigt."))
-        self.assertTrue(pattern.search("The lecturer " + "confirmed the boundary at commit 530f850."))
+        who = "The lecturer"
+        self.assertTrue(pattern.search(f"{who} confirmed the boundary at commit 530f850."))
         self.assertFalse(pattern.search("the lecturer confirmed that the two variants are alternatives"))
 
     def test_a_missing_copy_tool_is_stale(self):
