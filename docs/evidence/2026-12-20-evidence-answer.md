@@ -71,6 +71,10 @@ Sechs Auswahlen liefen durch die echte Konsole und API, 6 von 6 bestanden. Vom K
 bis 959 ms, bis Revision 2 96 bis 984 ms. Alle Antworten, Zeiten, Revisionen und Bilder stehen in
 [rehearsal/probe.md](2026-12-20-evidence-answer/rehearsal/probe.md).
 
+Urteil des Autors zu beiden Paaransichten, 20. Dezember 2026, unverändert übernommen:
+
+> My verdict on both pair views: both are domain-correct and complete for the approved scope of block 1. Values, evidence, roles, relevance to the question and completeness are all correct; evidence links 28/28 (pair A) and 17/17 (pair B), all 45 opened and checked against the originals.
+
 ## Prüfung durch Codex
 
 - **Prüfung 1** (gpt-6.3-astra, ultra, read-only) der Änderung `5e1f13b..363259d`: 4 P1, 5 P2, 1 P3. Behoben wurden alle P1
@@ -95,8 +99,8 @@ playwright.analyst.config.ts e2e-live/evidence-answer.spec.ts`.
 
 ## Grenzen
 
-- Die Brückentitel zeigen den gespeicherten Text: Der Titel von Abschnitt 2.5 steht als «AcylCoADehydrogenase» da. Der
-  Bindestrich wurde nur im Satz T11 zurückgeholt, so wie es der Befund verlangte.
+- Der Titel von Abschnitt 2.5 lautet in der Brücke «Medium-Chain-AcylCoADehydrogenase». So druckt ihn das Original auf
+  Seite 6, und so steht die Bezeichnung in beiden Arbeitsmappen; die Brücke gibt ihn wörtlich wieder.
 - Die Antwort zeigt amtliche BAG-Werte mit SHA-256 des Originals und keine `record_hash`-Chips eingefrorener Datensätze.
 - Bei einem neuen Index oder neuen Fragen muss `evidence_queries.py record` einmal offline mit e5 laufen; bis dahin steht die
   Suche auf «nicht ermittelt».

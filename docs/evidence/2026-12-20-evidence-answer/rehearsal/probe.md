@@ -34,5 +34,6 @@ nicht abgelegt; geöffnet und geprüft wurden sie im selben Lauf.
 
 ## Urteil des Autors
 
-Noch offen: pro Karte «belegt» und «passt zur Frage», pro Paarantwort «vollständig». Das Urteil wird hier unverändert
-übernommen.
+Erhan Ünlü, 20. Dezember 2026, nach der Probe auf `381f6591`, unverändert übernommen:
+
+> My verdict on both pair views: both are domain-correct and complete for the approved scope of block 1. Values, evidence, roles, relevance to the question and completeness are all correct; evidence links 28/28 (pair A) and 17/17 (pair B), all 45 opened and checked against the originals.
