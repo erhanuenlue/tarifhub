@@ -21,6 +21,7 @@ import sys
 import uuid
 from array import array
 from collections.abc import Iterator
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 from urllib.parse import urlparse
@@ -34,6 +35,7 @@ import passage_index as pi
 import retrieval
 from tarifhub_ingest.embeddings.embedder import HashingEmbedder
 from test_corpus import make_pdf
+from test_handbook_passages import make_layout_pdf
 
 PG_URL = os.environ.get("TARIFHUB_PG_TEST_URL")
 ENGINES = ["sqlite"] + (["postgres"] if PG_URL else [])
@@ -289,7 +291,7 @@ def open_index(database) -> Iterator:
     opened: list[pi.PassageIndex] = []
 
     def make(
-        *, embedder=None, settings: pi.IndexSettings = SETTINGS
+        *, embedder=None, settings: pi.IndexSettings = SETTINGS, clock=lambda: NOW
     ) -> pi.PassageIndex:
         index = pi.PassageIndex.open(
             database,
@@ -297,7 +299,7 @@ def open_index(database) -> Iterator:
             count_passage_tokens=words,
             count_query_tokens=words,
             settings=settings,
-            clock=lambda: NOW,
+            clock=clock,
         )
         opened.append(index)
         return index
@@ -945,3 +947,480 @@ def test_an_as_of_date_selects_the_same_documents_in_any_iso_spelling(
     )
     found = index.search("Tarif", as_of=spelling, k=10)
     assert {h.edition for h in found.hits} == {JAN}
+
+
+# --------------------------------------------------------------------------- #
+# The handbook: a document of no edition, beside the commentaries (addendum 2026-12-20)
+# --------------------------------------------------------------------------- #
+
+HB, HB_FROM, HB_QUOTE = "handbuch-test", "2026-04-01", "Ausgabe vom 1. April 2026"
+HB_TITLE = f"HANDBUCH ZUR ANALYSENLISTE {HB_QUOTE}"
+HANDBOOK = [
+    [(56, "HANDBUCH ZUR ANALYSENLISTE"), (56, HB_QUOTE)],
+    [
+        (56, "Inhaltsübersicht"),
+        (56, "1 Einleitung ........................ 3"),
+        (56, "2 Taxen der Laboratorien ............ 3"),
+        (530, "2"),
+    ],
+    [
+        (56, "1 Einleitung"),
+        (56, "Dieses Handbuch erläutert die Analysenliste."),
+        (56, "2 Taxen der Laboratorien"),
+        (56, "Die Auftragstaxe 4700.00 wird pro Auftrag verrechnet."),
+        (56, "1"),
+        (60, "Faktenblatt zur Auftragstaxe."),
+        (530, "3"),
+    ],
+]
+HB_PASSAGES = ["p3/s1/1", "p3/s2/1", "p3/fn1"]
+
+
+def write_dates(path: Path, entries: list[dict], **top: object) -> Path:
+    path.write_text(
+        json.dumps({"kind": "index_dates", "version": 1, "documents": entries} | top),
+        encoding="utf-8",
+    )
+    return path
+
+
+def handbook_entry(path: str, data: bytes, **changes: object) -> dict:
+    """A dates entry filing a handbook under HB, valid and published from its title page date."""
+
+    stated = {"kind": "title_page", "quote": HB_QUOTE}
+    return {
+        "path": path,
+        "sha256": sha(data),
+        "publication_date": HB_FROM,
+        "publication_date_source": stated,
+        "edition": HB,
+        "effective_dates": [HB_FROM],
+        "effective_dates_source": stated,
+        "title": HB_TITLE,
+    } | changes
+
+
+def null_entry(source: pi.Source) -> dict:
+    return {
+        "path": source.document.path,
+        "sha256": source.sha256,
+        "publication_date": None,
+        "publication_date_source": None,
+        "checked": "its title page (test)",
+    }
+
+
+def write_handbook(
+    root: Path, pages=HANDBOOK, *, write: bool = True, **changes: object
+) -> tuple[Path, dict]:
+    """The handbook PDF (on disk only if ``write``), an AL manifest listing it as a supporting
+    document, and its dates entry."""
+
+    data = make_layout_pdf(pages)
+    relative = "data/raw/handbook/Handbuch.pdf"
+    if write:
+        (root / relative).parent.mkdir(parents=True, exist_ok=True)
+        (root / relative).write_bytes(data)
+    manifest = root / "data" / "manifests" / "hb.json"
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    workbook = {"kind": "full_list_xlsx", "path": "data/raw/hb.xlsx", "sha256": sha(b"hb")}
+    manifest.write_text(
+        json.dumps(
+            {
+                "manifest_version": 1,
+                "tariff_system": "EAL",
+                "editions": [{"effective_date": JUL, "documents": [workbook]}],
+                "supporting_documents": [
+                    {
+                        "kind": "handbook_pdf",
+                        "path": relative,
+                        "sha256": sha(data),
+                        "source_url": f"{BAG}Handbuch.pdf",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    return manifest, handbook_entry(relative, data, **changes)
+
+
+def with_handbook(
+    root: Path, *commentaries: tuple, pages=HANDBOOK, write: bool = True, **changes: object
+) -> tuple[list[pi.Source], list[pi.Source]]:
+    """The commentaries and the handbook as sources, each with the dates file's dates."""
+
+    found = sources(root, "a.json", *commentaries)
+    manifest, entry = write_handbook(root, pages, write=write, **changes)
+    dates = pi.load_index_dates(
+        write_dates(root / "dates.json", [*(null_entry(s) for s in found), entry])
+    )
+    return pi.with_dates(found, dates), pi.supporting_sources(manifest, dates)
+
+
+def test_a_role_is_admitted_only_for_the_document_kind_that_maps_to_it(open_index, tmp_path):
+    [july], [handbook] = with_handbook(tmp_path, (JUL, JULY))
+    index = open_index()
+
+    with pytest.raises(pi.PassageIndexError) as refused:
+        index.ingest(
+            [
+                replace(july, role="handbuch", edition=HB),
+                replace(handbook, role="kommentar", edition=JUL),
+            ],
+            exclusions=NONE,
+        )
+    assert refused.value.problems == (
+        f"{july.document.path}: a commentary_pdf document cannot be indexed as handbuch",
+        f"{handbook.document.path}: a handbook_pdf document cannot be indexed as kommentar",
+    )
+    with pytest.raises(pi.PassageIndexError, match="is no label of a supporting document"):
+        index.ingest([replace(handbook, edition=JUL)], exclusions=NONE)
+    assert index.revisions() == []
+
+
+def test_the_handbook_is_indexed_beside_the_commentaries_under_its_own_role(
+    open_index, tmp_path
+):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+
+    report = index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    assert [(d.role, d.edition, d.action) for d in report.documents] == [
+        ("kommentar", JAN, "added"),
+        ("kommentar", JUL, "added"),
+        ("handbuch", HB, "added"),
+    ]
+    found = index.search("Auftragstaxe 4700.00", roles=["handbuch"], k=10).hits
+    assert sorted(h.locator for h in found) == sorted(f"handbuch/{HB}/{p}" for p in HB_PASSAGES)
+    taxes = next(h for h in found if h.section == "2")
+    assert (taxes.section_title, taxes.page, taxes.page_label, taxes.codes) == (
+        "Taxen der Laboratorien",
+        3,
+        "3",
+        ("4700.00",),
+    )
+    assert (taxes.role, taxes.edition, taxes.publication_date, taxes.recorded_at) == (
+        "handbuch",
+        HB,
+        HB_FROM,
+        NOW.isoformat(),
+    )
+    assert (taxes.valid_from, taxes.valid_to) == (HB_FROM, None)
+    footnote = next(h for h in found if h.locator.endswith("/fn1"))
+    assert (footnote.section, footnote.text) == (None, "Faktenblatt zur Auftragstaxe.")
+    commentary = index.search("Auftragstaxe 4700.00", roles=["kommentar"], k=10).hits
+    assert commentary and {h.role for h in commentary} == {"kommentar"}
+    assert {h.publication_date for h in commentary} == {None}
+    # the handbook's start ends no commentary: validity runs within a role
+    january = index.search("Procalcitonin", editions=[JAN], k=1).hits[0]
+    assert (january.valid_from, january.valid_to) == (JAN, JUL)
+    cover = {d.edition: d for d in index.coverage().documents}
+    assert (cover[HB].role, cover[HB].passages, cover[HB].pages_with_passages) == (
+        "handbuch",
+        3,
+        [3],
+    )
+    assert cover[HB].pages_without_passages == {
+        corpus.FRONT_MATTER: [1],
+        corpus.TABLE_OF_CONTENTS: [2],
+    }
+
+
+def test_an_edition_or_a_date_selects_the_handbook_only_where_it_is_in_force(
+    open_index, tmp_path
+):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    def editions(**where) -> set[str]:
+        return {h.edition for h in index.search("Auftragstaxe Tarif", k=20, **where).hits}
+
+    assert editions(editions=[JAN]) == {JAN}  # the handbook starts after 1 January
+    assert editions(editions=[JUL]) == {JUL, HB}
+    assert editions(editions=[HB]) == {HB}
+    assert editions(as_of="2026-03-01") == {JAN}
+    assert editions(as_of="2026-05-01") == {JAN, HB}
+    assert editions(as_of="2026-08-01") == {JUL, HB}
+
+
+def test_the_handbook_changes_no_commentary_ranking(open_index, tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    index = open_index(settings=SETTINGS.model_copy(update={"rerank_top_n": 2}))
+    index.ingest(commentaries, exclusions=NONE)
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+    assert [r.revision for r in index.revisions()] == [1, 2]
+
+    compared = 0
+    for query in ("Auftragstaxe 4700.00", "Der Tarif sinkt", "Position 1779.00 kumulierbar"):
+        for method in retrieval.METHODS:
+            for where in ({}, {"editions": [JUL]}, {"editions": [JAN, JUL]}, {"as_of": "2026-05-01"}):
+                for reranker in (None, ReverseReranker()):
+                    before = index.search(
+                        query, k=10, method=method, reranker=reranker, revision=1, **where
+                    )
+                    after = index.search(
+                        query,
+                        k=10,
+                        method=method,
+                        reranker=reranker,
+                        revision=2,
+                        roles=["kommentar"],
+                        **where,
+                    )
+                    assert before.hits
+                    assert [h.model_dump(exclude={"revision"}) for h in after.hits] == [
+                        h.model_dump(exclude={"revision"}) for h in before.hits
+                    ]
+                    assert after.notices == before.notices
+                    compared += 1
+    assert compared == 3 * len(retrieval.METHODS) * 4 * 2
+    assert "handbuch" in {h.role for h in index.search("Auftragstaxe", revision=2, k=20).hits}
+
+
+def test_the_seal_binds_the_handbook_path_without_reading_it(open_index, tmp_path):
+    sealed = {"kind": "title_page", "quote": "Ausgabe vom 1. Januar 2027"}
+    commentaries, handbook = with_handbook(
+        tmp_path,
+        (JUL, JULY),
+        pages=[[(56, "HANDBUCH ZUR ANALYSENLISTE"), (56, sealed["quote"])], *HANDBOOK[1:]],
+        write=False,  # reading it would refuse the whole ingest
+        publication_date=SEALED,
+        publication_date_source=sealed,
+        effective_dates=[SEALED],
+        effective_dates_source=sealed,
+        title=f"HANDBUCH ZUR ANALYSENLISTE {sealed['quote']}",
+    )
+    exclusions = pi.load_exclusions(write_exclusions(tmp_path / "split.json", []))
+    index = open_index()
+
+    report = index.ingest([*commentaries, *handbook], exclusions=exclusions)
+
+    assert [(d.edition, d.action, d.reason) for d in report.documents] == [
+        (JUL, "added", None),
+        (HB, "skipped_locked", "sealed"),
+    ]
+    assert {h.role for h in index.search("Auftragstaxe Tarif", k=20).hits} == {"kommentar"}
+
+
+def test_a_handbook_the_exclusion_list_locks_whole_is_skipped_unread(open_index, tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JUL, JULY), write=False)
+    locked = pi.Exclusion(document_sha256=handbook[0].sha256, reason="test")
+    exclusions = pi.ExclusionList(
+        version=1, status="frozen", sealed_from=None, excluded=(locked,)
+    )
+
+    report = open_index().ingest([*commentaries, *handbook], exclusions=exclusions)
+
+    assert [(d.edition, d.action, d.reason) for d in report.documents] == [
+        (JUL, "added", None),
+        (HB, "skipped_locked", "test"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("parts", "kept"),
+    [({"sections": ("2",)}, ["p3/s1/1"]), ({"pages": (3,)}, [])],
+    ids=["section", "page"],
+)
+def test_a_locked_section_or_page_of_the_handbook_takes_its_footnotes_too(
+    open_index, tmp_path, parts, kept
+):
+    commentaries, handbook = with_handbook(tmp_path, (JUL, JULY))
+    locked = pi.Exclusion(document_sha256=handbook[0].sha256, reason="test", **parts)
+    exclusions = pi.ExclusionList(
+        version=1, status="frozen", sealed_from=None, excluded=(locked,)
+    )
+    index = open_index()
+
+    index.ingest([*commentaries, *handbook], exclusions=exclusions)
+
+    found = index.search("Auftragstaxe Einleitung", roles=["handbuch"], k=20).hits
+    assert [h.locator.removeprefix(f"handbuch/{HB}/") for h in found] == kept
+    assert {h.role for h in index.search("Auftragstaxe", k=20).hits} >= {"kommentar"}
+
+
+def test_the_dates_file_states_every_date_with_its_source(tmp_path):
+    good = handbook_entry("data/raw/x.pdf", b"x")
+
+    def load(*entries: dict, **top: object) -> pi.IndexDates:
+        return pi.load_index_dates(write_dates(tmp_path / "d.json", list(entries), **top))
+
+    assert load(good).entry(sha(b"x")).publication_date == HB_FROM
+    february = {"kind": "title_page", "quote": "Ausgabe vom 30. Februar 2026"}
+    for broken, message in (
+        ({"publication_date_source": None}, "come together, or neither"),
+        ({"publication_date": None}, "come together, or neither"),
+        ({"publication_date": "2026-04-02"}, "print the publication date"),
+        ({"publication_date_source": {"kind": "title_page", "quote": "Ausgabe 2026"}}, "print"),
+        ({"publication_date_source": {"kind": "file_time", "quote": HB_QUOTE}}, "title_page"),
+        ({"publication_date": "2026-02-30", "publication_date_source": february}, "range"),
+        ({"effective_dates": None}, "come together, or none"),
+        ({"effective_dates": ["2026-05-01"]}, "print the first effective date"),
+        ({"effective_dates": [HB_FROM, HB_FROM]}, "strictly increasing"),
+        ({"edition": "2026-04-01"}, "pattern"),
+        ({"derived_from": "the effective date"}, "Extra inputs"),
+    ):
+        with pytest.raises(pi.PassageIndexError, match=message):
+            load(good | broken)
+    unchecked = {
+        "path": "data/raw/y.pdf",
+        "sha256": sha(b"y"),
+        "publication_date": None,
+        "publication_date_source": None,
+    }
+    with pytest.raises(pi.PassageIndexError, match="says what was checked"):
+        load(unchecked)
+    with pytest.raises(pi.PassageIndexError, match="same sha256"):
+        load(good, good | {"path": "data/raw/z.pdf"})
+    with pytest.raises(pi.PassageIndexError, match="integer 1"):
+        load(good, version=True)
+    with pytest.raises(pi.PassageIndexError, match="dates file not found"):
+        pi.load_index_dates(tmp_path / "missing.json")
+
+
+def test_every_source_needs_its_own_entry_in_the_dates_file(tmp_path):
+    [july] = sources(tmp_path, "a.json", (JUL, JULY))
+
+    def dated(*entries: dict) -> list[pi.Source]:
+        dates = pi.load_index_dates(write_dates(tmp_path / "d.json", list(entries)))
+        return pi.with_dates([july], dates)
+
+    assert [(s.publication_date, s.publication_source) for s in dated(null_entry(july))] == [
+        (None, None)
+    ]
+    with pytest.raises(pi.PassageIndexError, match="no entry in the dates file"):
+        dated()
+    with pytest.raises(pi.PassageIndexError, match="names it at data/raw/other.pdf"):
+        dated(null_entry(july) | {"path": "data/raw/other.pdf"})
+    with pytest.raises(pi.PassageIndexError, match="files a document of an edition"):
+        dated(handbook_entry(july.document.path, make_pdf(JULY)))
+    manifest, entry = write_handbook(tmp_path)
+    unfiled = entry | dict.fromkeys(
+        ("edition", "effective_dates", "effective_dates_source", "title")
+    )
+    with pytest.raises(pi.PassageIndexError, match="states no label, effective dates"):
+        pi.supporting_sources(
+            manifest, pi.load_index_dates(write_dates(tmp_path / "e.json", [unfiled]))
+        )
+    assert pi.supporting_sources(manifest, pi.load_index_dates(write_dates(tmp_path / "f.json", [])), kinds=()) == []
+
+
+@pytest.mark.parametrize(
+    ("changes", "what"),
+    [
+        (
+            {
+                "publication_date": "2026-04-02",
+                "publication_date_source": {
+                    "kind": "title_page",
+                    "quote": "Ausgabe vom 2. April 2026",
+                },
+            },
+            "publication date",
+        ),
+        (
+            {
+                "effective_dates": ["2026-04-02"],
+                "effective_dates_source": {
+                    "kind": "title_page",
+                    "quote": "Ausgabe vom 2. April 2026",
+                },
+            },
+            "first effective date",
+        ),
+    ],
+    ids=["publication", "validity"],
+)
+def test_a_stated_date_must_stand_on_the_title_page(open_index, tmp_path, changes, what):
+    commentaries, handbook = with_handbook(tmp_path, (JUL, JULY), **changes)
+    index = open_index()
+
+    with pytest.raises(pi.PassageIndexError, match=f"its {what} is not on page 1"):
+        index.ingest([*commentaries, *handbook], exclusions=NONE)
+    assert index.revisions() == []
+
+
+def test_a_publication_bound_leaves_out_later_documents_and_keeps_unknown_dates_unless_asked(
+    open_index, tmp_path
+):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    def roles(**bounds) -> set[str]:
+        return {h.role for h in index.search("Auftragstaxe Tarif", k=20, **bounds).hits}
+
+    assert roles() == {"kommentar", "handbuch"}
+    assert roles(published_by="2026-03-31") == {"kommentar"}  # unknown dates stay
+    assert roles(published_by=HB_FROM) == {"kommentar", "handbuch"}
+    assert roles(publication_known=True) == {"handbuch"}
+    assert roles(published_by=HB_FROM, publication_known=True) == {"handbuch"}
+    empty = index.search("Tarif", published_by="2026-03-31", publication_known=True, k=5)
+    assert empty.hits == []
+    assert [(n.kind, n.text) for n in empty.notices] == [
+        (
+            "no_documents",
+            "Keine Dokumente mit bekanntem Veröffentlichungsdatum bis 2026-03-31 in Revision 1.",
+        )
+    ]
+    with pytest.raises(pi.PassageIndexError, match="published_by 'April' is not an ISO date"):
+        index.search("Tarif", published_by="April")
+    with pytest.raises(pi.PassageIndexError, match="publication_known must be True or False"):
+        index.search("Tarif", publication_known="yes")
+
+
+def test_a_recording_bound_keeps_what_the_index_held_by_that_day(open_index, tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    open_index(clock=lambda: datetime(2026, 12, 1, 23, 30, tzinfo=UTC)).ingest(
+        commentaries, exclusions=NONE
+    )
+    index = open_index()
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    def roles(**bounds) -> set[str]:
+        return {h.role for h in index.search("Auftragstaxe Tarif", k=20, **bounds).hits}
+
+    assert roles(recorded_by="2026-12-01") == {"kommentar"}
+    assert roles(recorded_by="2026-12-02") == {"kommentar", "handbuch"}
+    empty = index.search("Tarif", recorded_by="2026-11-30", k=5)
+    assert empty.hits == []
+    assert [(n.kind, n.text) for n in empty.notices] == [
+        ("no_documents", "Keine Dokumente bis 2026-11-30 in den Index aufgenommen (Revision 2).")
+    ]
+    with pytest.raises(pi.PassageIndexError, match="recorded_by '1.12.2026' is not an ISO date"):
+        index.search("Tarif", recorded_by="1.12.2026")
+
+
+def test_the_default_filters_select_what_the_search_selected_before(open_index, tmp_path):
+    index = open_index()
+    index.ingest(
+        sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY)), exclusions=NONE
+    )
+
+    for query in ("Auftragstaxe 4700.00", "Der Tarif sinkt"):
+        for method in retrieval.METHODS:
+            for where in ({}, {"editions": [JUL]}, {"as_of": "2026-03-01"}):
+                plain = index.search(query, k=10, method=method, **where)
+                neutral = index.search(
+                    query,
+                    k=10,
+                    method=method,
+                    roles=None,
+                    published_by=None,
+                    publication_known=False,
+                    recorded_by=None,
+                    **where,
+                )
+                # bounds that every document meets (an unknown publication date included)
+                wide = index.search(
+                    query,
+                    k=10,
+                    method=method,
+                    published_by="2999-12-31",
+                    recorded_by="2999-12-31",
+                    **where,
+                )
+                assert plain.hits and plain == neutral == wide

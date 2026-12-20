@@ -5,13 +5,17 @@ that this module creates; it touches neither db/schema.sql nor the tariff tables
 runs on one SQLite file, so the pilot's offline tests exercise every rule without a server.
 
 * A **document** is one set of verified bytes, keyed by SHA-256, with its BAG URL, role
-  (:data:`ROLES`), edition, effective dates, publication date (when known) and the time the
-  index first recorded it. New bytes at a URL already indexed are a correction: URL revision
-  N + 1, superseding the bytes before. Byte-identical bytes are a duplicate and change nothing.
+  (:data:`ROLES`), edition, effective dates, publication date (when a primary source states one:
+  the dates file, :class:`IndexDates`) and the time the index first recorded it. New bytes at a
+  URL already indexed are a correction: URL revision N + 1, superseding the bytes before.
+  Byte-identical bytes are a duplicate and change nothing. A document of a supporting role
+  (:data:`SUPPORTING_ROLES`, the handbook) belongs to no edition: it is filed under its own label
+  and the effective dates the dates file states for it.
 * A **passage** is one page-bounded piece of a document, cut by the commentary parser of
-  corpus.py. Its key is a content address (document hash prefix, page, section, piece number and
-  a hash prefix of the indexed text), so a row is written once and never updated. The exact
-  position codes it names (``NNNN.NN``) are stored as their own field.
+  corpus.py, or for the handbook by handbook_passages.py. Its key is a content address (document
+  hash prefix, page, section, piece number and a hash prefix of the indexed text), so a row is
+  written once and never updated. The exact position codes it names (``NNNN.NN``) are stored as
+  their own field.
 * An **embedding** is keyed by (hash of the embedded text, model): unchanged text is never
   embedded twice, across documents and revisions.
 * A **revision** is a snapshot, the set of documents and passages a search sees. An ingest
@@ -29,7 +33,7 @@ snapshot's settings, indexes locked sources, into a separate evaluation revision
 file's hash; the development pointer never moves there.
 
 Ranking happens in the application, over the candidates the database selects by revision,
-edition, role and validity: BM25 and e5 dense cosine through :class:`retrieval.Retriever` (the
+edition, role, validity and, when asked, publication and recording date: BM25 and e5 dense cosine through :class:`retrieval.Retriever` (the
 in-memory pilot's own code), fused by RRF, ties broken by the passage locator, optionally
 re-scored by a cross-encoder on the top N. Vectors are stored as float32, pgvector's precision.
 """
@@ -45,7 +49,7 @@ from array import array
 from collections import Counter
 from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Annotated, Any, Literal, Protocol
@@ -62,6 +66,7 @@ from pydantic import (
 )
 
 import corpus
+import handbook_passages
 import holdout
 import retrieval
 from tarifhub_ingest.ingestion import manifest as manifest_io
@@ -87,9 +92,12 @@ _KIND_ROLES = {
     "full_list_xlsx": "gesamtliste_xlsx",
     "handbook_pdf": "handbuch",
 }
-_PARSED_ROLES = frozenset(
-    {"kommentar"}
-)  # roles with a parser here: the commentary parser
+# roles with a parser here: the commentary parser (corpus.py) and the handbook cut
+# (handbook_passages.py); ingest admits a role only for the document kind that maps to it
+_PARSED_ROLES = frozenset({"kommentar", "handbuch"})
+# roles of documents that belong to no edition: filed under their own label (it begins with a
+# letter, so it never equals an edition date) and the effective dates the dates file states
+SUPPORTING_ROLES = frozenset({"handbuch"})
 NOT_MACHINE_READABLE = "nicht maschinell lesbar"
 LOCKED_PAGE = "locked by the exclusion list"
 NO_PASSAGE = "no passage"
@@ -145,10 +153,12 @@ def _digest(value: object) -> str:
 class Source:
     """One document to index: its manifest entry (path and pinned hash) and what it is.
 
-    ``edition`` is the edition date, or a commentary source ID such as ``2023-01-01-urgent``;
-    validity starts at the first of ``effective_dates``. ``title`` is the title a commentary
-    source manifest declares (checked against page 1); ``publication_date`` stays None unless
-    a source states it.
+    ``edition`` is the edition date, or a commentary source ID such as ``2023-01-01-urgent``, or
+    for a supporting document (the handbook) the label the dates file files it under; validity
+    starts at the first of ``effective_dates``. ``title`` is the title a commentary source
+    manifest or the dates file declares (checked against page 1); ``publication_date`` stays None
+    unless a primary source states it (:func:`with_dates`). ``publication_source`` and
+    ``validity_source`` say where a stated date is printed; ingest checks the quote on page 1.
     """
 
     root: Path
@@ -158,6 +168,8 @@ class Source:
     effective_dates: tuple[str, ...]
     title: str | None = None
     publication_date: str | None = None
+    publication_source: DateSource | None = None
+    validity_source: DateSource | None = None
 
     @property
     def sha256(self) -> str:
@@ -265,6 +277,216 @@ def sources_from_parsed(
     return sorted(
         found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path)
     )
+
+
+# --- the dates no manifest states ---------------------------------------------------------------
+
+INDEX_DATES_KIND = "index_dates"
+_GERMAN_MONTHS = (
+    "Januar",
+    "Februar",
+    "März",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Dezember",
+)
+_GERMAN_DATE = re.compile(r"\b(\d{1,2})\. (" + "|".join(_GERMAN_MONTHS) + r") (\d{4})\b")
+_Label = Annotated[str, StringConstraints(pattern=r"^[a-z][a-z0-9.-]{0,63}$")]
+
+
+def _printed_dates(quote: str) -> list[str]:
+    """The ISO dates a German quote prints (``1. Juli 2026``), in order."""
+
+    found = []
+    for day, month, year in _GERMAN_DATE.findall(corpus.normalize(quote)):
+        try:
+            found.append(date(int(year), _GERMAN_MONTHS.index(month) + 1, int(day)).isoformat())
+        except ValueError:
+            found.append(f"{day}. {month} {year} (no such day)")
+    return found
+
+
+def _calendar_date(value: str) -> str:
+    date.fromisoformat(value)  # a pattern-valid string can still name no day (2026-02-30)
+    return value
+
+
+class DateSource(BaseModel):
+    """Where a stated date is printed: a verbatim quote of the document's own dated title page,
+    which ingest finds on page 1 of the verified bytes or refuses."""
+
+    model_config = _STRICT
+
+    kind: Literal["title_page"]
+    quote: Annotated[str, StringConstraints(min_length=1, max_length=300)]
+
+
+class DocumentDates(BaseModel):
+    """What the index takes for one document that its manifest entry does not state.
+
+    ``publication_date`` comes from a primary source only (``publication_date_source``: the
+    document's own dated title page), never from an effective date or a file time; without one it
+    is null and ``checked`` says what was looked at. A document that belongs to no edition (the
+    handbook) also needs the label, effective dates and title the index files it under, and the
+    place its first effective date is printed.
+    """
+
+    model_config = _STRICT
+
+    path: str
+    sha256: _Sha256
+    publication_date: _IsoDate | None
+    publication_date_source: DateSource | None
+    checked: Annotated[str, StringConstraints(min_length=1, max_length=500)] | None = None
+    edition: _Label | None = None
+    effective_dates: tuple[_IsoDate, ...] | None = None
+    effective_dates_source: DateSource | None = None
+    title: Annotated[str, StringConstraints(min_length=1, max_length=1000)] | None = None
+
+    @model_validator(mode="after")
+    def _sourced(self) -> DocumentDates:
+        """Every date with its source, and the source printing exactly that date."""
+
+        if (self.publication_date is None) != (self.publication_date_source is None):
+            raise ValueError("a publication date and its source come together, or neither")
+        if self.publication_date is None and self.checked is None:
+            raise ValueError("a null publication date says what was checked")
+        if self.publication_date is not None:
+            _calendar_date(self.publication_date)
+            if _printed_dates(self.publication_date_source.quote) != [self.publication_date]:
+                raise ValueError("the quote must print the publication date, and no other")
+        filed = (self.edition, self.effective_dates, self.effective_dates_source, self.title)
+        if any(v is None for v in filed) and any(v is not None for v in filed):
+            raise ValueError(
+                "edition, effective dates, their source and title come together, or none"
+            )
+        if self.effective_dates is not None:
+            dates = [_calendar_date(d) for d in self.effective_dates]
+            if not dates or dates != sorted(set(dates)):
+                raise ValueError("effective dates: at least one, strictly increasing")
+            if _printed_dates(self.effective_dates_source.quote) != dates[:1]:
+                raise ValueError("the quote must print the first effective date, and no other")
+        return self
+
+
+class IndexDates(BaseModel):
+    """The dates file (``kind`` index_dates, version 1): one entry per document the index takes."""
+
+    model_config = _STRICT
+
+    kind: Literal["index_dates"]
+    version: Literal[1]
+    note: str | None = None
+    documents: tuple[DocumentDates, ...]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def _integer_version(cls, value: object) -> object:
+        if type(value) is not int:
+            raise ValueError("must be the integer 1")
+        return value
+
+    @model_validator(mode="after")
+    def _unique(self) -> IndexDates:
+        """One entry per document hash and per path."""
+
+        for name in ("sha256", "path"):
+            values = [getattr(d, name) for d in self.documents]
+            if len(set(values)) != len(values):
+                raise ValueError(f"two entries name the same {name}")
+        return self
+
+    def entry(self, sha256: str) -> DocumentDates | None:
+        """The entry of a document hash, or None."""
+
+        return next((d for d in self.documents if d.sha256 == sha256), None)
+
+
+def load_index_dates(path: Path) -> IndexDates:
+    """Read the dates file strictly; a missing or malformed file refuses (fails closed)."""
+
+    return _load_json_model(Path(path), IndexDates, "dates file")[0]
+
+
+def with_dates(sources: Sequence[Source], dates: IndexDates) -> list[Source]:
+    """``sources`` with the publication date (and where it is printed) the dates file states.
+
+    Every source needs the entry of its SHA-256 at its own path, so no date is guessed: a source
+    the file does not cover refuses. Only a supporting document may carry a filing label there.
+    """
+
+    problems, out = [], []
+    for s in sources:
+        entry = dates.entry(s.sha256)
+        if entry is None:
+            problems.append(f"{s.document.path}: no entry in the dates file")
+        elif entry.path != s.document.path:
+            problems.append(f"{s.document.path}: the dates file names it at {entry.path}")
+        elif entry.edition is not None and s.role not in SUPPORTING_ROLES:
+            problems.append(
+                f"{s.document.path}: the dates file files a document of an edition under "
+                f"{entry.edition}"
+            )
+        else:
+            out.append(
+                replace(
+                    s,
+                    publication_date=entry.publication_date,
+                    publication_source=entry.publication_date_source,
+                )
+            )
+    if problems:
+        raise PassageIndexError(problems)
+    return out
+
+
+def supporting_sources(
+    manifest_path: Path, dates: IndexDates, *, kinds: Sequence[str] = ("handbook_pdf",)
+) -> list[Source]:
+    """The supporting documents of ``kinds`` an AL manifest lists (the handbook: documents of no
+    edition), each filed under the label, effective dates and title the dates file states for it,
+    with its publication date. Reads no document; a document without such an entry refuses."""
+
+    try:
+        manifest, root = manifest_io._load(Path(manifest_path))
+    except manifest_io.ManifestError as exc:
+        raise PassageIndexError(list(exc.problems)) from None
+    problems, found = [], []
+    for d in manifest.supporting_documents:
+        if d.kind not in kinds:
+            continue
+        role, entry = _KIND_ROLES.get(d.kind), dates.entry(d.sha256)
+        if role not in SUPPORTING_ROLES:
+            problems.append(f"{d.path}: a {d.kind} is not a document of a supporting role")
+        elif entry is None or entry.edition is None:
+            problems.append(
+                f"{d.path}: the dates file states no label, effective dates and title for it"
+            )
+        elif entry.path != d.path:
+            problems.append(f"{d.path}: the dates file names it at {entry.path}")
+        else:
+            found.append(
+                Source(
+                    root,
+                    d,
+                    role,
+                    entry.edition,
+                    tuple(entry.effective_dates),
+                    entry.title,
+                    entry.publication_date,
+                    entry.publication_date_source,
+                    entry.effective_dates_source,
+                )
+            )
+    if problems:
+        raise PassageIndexError(problems)
+    return sorted(found, key=lambda s: (s.valid_from, s.edition, s.role, s.document.path))
 
 
 def _manifest_kind(path: Path) -> object:
@@ -1248,6 +1470,16 @@ class PassageIndex:
                 problems.append(f"{label}: unknown role {s.role!r}")
             elif s.role not in _PARSED_ROLES:
                 problems.append(f"{label}: no parser for role {s.role!r} yet")
+            elif _KIND_ROLES.get(s.document.kind) != s.role:
+                problems.append(
+                    f"{label}: a {s.document.kind} document cannot be indexed as {s.role}"
+                )
+            elif (s.role in SUPPORTING_ROLES) != s.edition[:1].isalpha():
+                problems.append(
+                    f"{label}: {s.edition!r} is no "
+                    + ("label of a supporting document" if s.role in SUPPORTING_ROLES
+                       else "edition")
+                )
             if not s.source_url:
                 problems.append(
                     f"{label}: a document without a source URL cannot be indexed"
@@ -1276,19 +1508,25 @@ class PassageIndex:
             if executable is None:
                 problems.append(f"{self._pdftotext} not found: install poppler")
                 break
-            pages, problem = corpus._extract_pages(executable, data)
+            # the handbook is read in layout (its cut needs each line's indentation)
+            handbook = source.role == "handbuch"
+            extract = handbook_passages.extract_pages if handbook else corpus._extract_pages
+            pages, problem = extract(executable, data)
             if problem:
                 problems.append(f"{source.document.path}: {problem}")
                 continue
-            if source.title is not None:
-                first = (
-                    corpus.normalize(" ".join(pages[0].splitlines())) if pages else ""
-                )
-                if corpus.normalize(source.title) not in first:
+            first = corpus.normalize(" ".join(pages[0].splitlines())) if pages else ""
+            if source.title is not None and corpus.normalize(source.title) not in first:
+                problems.append(f"{source.document.path}: the declared title is not on page 1")
+            for what, stated in (
+                ("publication date", source.publication_source),
+                ("first effective date", source.validity_source),
+            ):
+                if stated is not None and corpus.normalize(stated.quote) not in first:
                     problems.append(
-                        f"{source.document.path}: the declared title is not on page 1"
+                        f"{source.document.path}: the quote stating its {what} is not on page 1"
                     )
-            result = corpus._parse(
+            result = (handbook_passages.cut if handbook else corpus._parse)(
                 source.edition,
                 source.document,
                 source.sha256,
@@ -1900,15 +2138,24 @@ class PassageIndex:
         method: str = "hybrid",
         reranker: Reranker | None = None,
         permitted: Permitted | None = None,
+        published_by: str | None = None,
+        publication_known: bool = False,
+        recorded_by: str | None = None,
     ) -> SearchResult:
         """The top ``k`` passages for ``query`` among the selected documents of a revision.
 
-        ``editions`` and ``roles`` restrict the documents; ``as_of`` keeps those in force on that
-        date (from the first effective date to the next edition date in the revision). Without
-        ``revision``, the current development revision. A query over the model limit is
-        refused; a selection without passages comes back with notices, never silently empty.
-        ``permitted`` (hash, edition, effective dates) leaves out the documents it refuses before
-        any passage is read: to the search they are not in the index.
+        ``editions`` and ``roles`` restrict the documents (an edition also selects the supporting
+        documents in force on its first effective date); ``as_of`` keeps those in force on that
+        date (from the first effective date to the next one of a document of the same role in
+        the revision). ``published_by`` leaves out the documents published after that date; a
+        document without a known publication date stays, unless ``publication_known`` (which
+        also applies alone) asks for known dates only. ``recorded_by`` keeps the documents the
+        index first recorded on or before that date (UTC). The defaults select what the search
+        selected before these filters. Without ``revision``, the current development revision. A
+        query over the model limit is refused; a selection without passages comes back with
+        notices, never silently empty. ``permitted`` (hash, edition, effective dates) leaves out
+        the documents it refuses before any passage is read: to the search they are not in the
+        index.
         """
 
         problems = []
@@ -1923,12 +2170,18 @@ class PassageIndex:
             for r in roles or ()
             if r not in ROLES
         ]
-        if as_of is not None:
+        bounds = {"as_of": as_of, "published_by": published_by, "recorded_by": recorded_by}
+        for name, value in bounds.items():
+            if value is None:
+                continue
             try:
                 # compared as text with the ISO dates of the index: one spelling for every date
-                as_of = date.fromisoformat(as_of).isoformat()
-            except ValueError:
-                problems.append(f"as_of {as_of!r} is not an ISO date")
+                bounds[name] = date.fromisoformat(value).isoformat()
+            except (TypeError, ValueError):
+                problems.append(f"{name} {value!r} is not an ISO date")
+        as_of, published_by, recorded_by = bounds.values()
+        if type(publication_known) is not bool:
+            problems.append("publication_known must be True or False")
         if problems:
             raise PassageIndexError(problems)
         revision = (
@@ -1967,7 +2220,14 @@ class PassageIndex:
                     f"frozen settings fix the reranker to {settings.reranker!r}"
                 ]
             )
-        selected, notices = self._select(revision, editions, roles, as_of, permitted)
+        selected, notices = self._select(
+            revision,
+            editions,
+            roles,
+            as_of,
+            permitted,
+            dated=(published_by, publication_known, recorded_by),
+        )
         candidates = self._candidates(revision, selected)
         if not candidates:
             return SearchResult(revision=revision, hits=[], notices=notices)
@@ -1981,17 +2241,18 @@ class PassageIndex:
     def _documents_with_validity(
         self, revision: int, permitted=None
     ) -> list[dict[str, Any]]:
-        """The documents of a revision with their validity (from the whole revision's dates), each
-        with its page rows. ``permitted`` (sha256, edition, effective dates) -> bool decides from
-        the documents' metadata which ones are read at all: the page rows of the others are never
-        selected from the database."""
+        """The documents of a revision with their validity (from the dates of the revision's
+        documents of the same role: a commentary ends where the next commentary starts, the
+        handbook where the next handbook does), each with its page rows. ``permitted`` (sha256,
+        edition, effective dates) -> bool decides from the documents' metadata which ones are
+        read at all: the page rows of the others are never selected from the database."""
         documents, passages = self._snapshot(revision)
         counts: dict[str, int] = {}
         for sha in passages.values():
             counts[sha] = counts.get(sha, 0) + 1
-        starts = sorted(
-            {json.loads(d["effective_dates"])[0] for d in documents.values()}
-        )
+        starts_of: dict[str, set[str]] = {}
+        for d in documents.values():
+            starts_of.setdefault(d["role"], set()).add(json.loads(d["effective_dates"])[0])
         settings_sha = self._revision(revision)["settings_sha256"]
         out = []
         for sha, d in sorted(
@@ -2005,7 +2266,7 @@ class PassageIndex:
             dates = json.loads(d["effective_dates"])
             if permitted is not None and not permitted(sha, d["edition"], dates):
                 continue  # decided from its metadata: none of its rows is read
-            later = [s for s in starts if s > max(dates)]
+            later = sorted(s for s in starts_of[d["role"]] if s > max(dates))
             pages = [
                 {**row, "status": page_status(row["status"])}
                 for row in self._db.rows(
@@ -2025,7 +2286,15 @@ class PassageIndex:
             )
         return out
 
-    def _select(self, revision: int, editions, roles, as_of, permitted=None):
+    def _select(  # noqa: PLR0913 - one filter after the other, each with its notice
+        self,
+        revision: int,
+        editions,
+        roles,
+        as_of,
+        permitted=None,
+        dated: tuple[str | None, bool, str | None] = (None, False, None),
+    ):
         # validity as the whole revision has it; the documents not permitted stay unread
         documents = self._documents_with_validity(revision, permitted)
         notices: list[Notice] = []
@@ -2041,6 +2310,41 @@ class PassageIndex:
                         ),
                     )
                 )
+        published_by, publication_known, recorded_by = dated
+        if published_by is not None or publication_known:
+            before = selected
+            selected = [
+                d
+                for d in selected
+                if (d["publication_date"] is None and not publication_known)
+                or (
+                    d["publication_date"] is not None
+                    and (published_by is None or d["publication_date"] <= published_by)
+                )
+            ]
+            if before and not selected:
+                bound = f" bis {published_by}" if published_by is not None else ""
+                text = (
+                    f"Keine Dokumente mit bekanntem Veröffentlichungsdatum{bound}"
+                    if publication_known
+                    else f"Keine Dokumente veröffentlicht{bound}"
+                )
+                notices.append(
+                    Notice(kind="no_documents", text=f"{text} in Revision {revision}.")
+                )
+        if recorded_by is not None:
+            before = selected
+            selected = [d for d in selected if d["recorded_at"][:10] <= recorded_by]
+            if before and not selected:
+                notices.append(
+                    Notice(
+                        kind="no_documents",
+                        text=(
+                            f"Keine Dokumente bis {recorded_by} in den Index aufgenommen "
+                            f"(Revision {revision})."
+                        ),
+                    )
+                )
         if editions:
             for edition in dict.fromkeys(editions):
                 if not any(d["edition"] == edition for d in documents):
@@ -2051,7 +2355,24 @@ class PassageIndex:
                             text=f"Fassung {edition}: nicht im Index.",
                         )
                     )
-            selected = [d for d in selected if d["edition"] in editions]
+            # a supporting document (of no edition) applies to an edition it is in force on
+            starts = {
+                d["valid_from"]
+                for d in documents
+                if d["edition"] in editions and d["role"] not in SUPPORTING_ROLES
+            }
+            selected = [
+                d
+                for d in selected
+                if d["edition"] in editions
+                or (
+                    d["role"] in SUPPORTING_ROLES
+                    and any(
+                        d["valid_from"] <= day and (d["valid_to"] is None or day < d["valid_to"])
+                        for day in starts
+                    )
+                )
+            ]
         if as_of is not None:
             in_force = [
                 d
@@ -2407,12 +2728,14 @@ def page_status(status: str) -> str:
 
 def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool:
     """Whether a passage lies in a locked section (or below one: ``2`` covers ``2.5``) or on a
-    locked page."""
+    locked page. A passage without a section (a handbook footnote) cannot be placed in or out of
+    one: it is locked whenever any section of its document is (fail closed)."""
 
-    return page in parts["pages"] or (
-        section is not None
-        and any(section == s or section.startswith(f"{s}.") for s in parts["sections"])
-    )
+    if page in parts["pages"]:
+        return True
+    if section is None:
+        return bool(parts["sections"])
+    return any(section == s or section.startswith(f"{s}.") for s in parts["sections"])
 
 
 def _outcome(source: Source, action: str, **fields: object) -> DocumentOutcome:

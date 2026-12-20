@@ -6,17 +6,27 @@ skipping every source the exclusion list locks, then ranks each dev case through
 :meth:`passage_index.PassageIndex.search`: BM25, dense and hybrid, with the edition filter, over
 both 2026 editions, at the case's reference date (``as_of``, any edition) and over every edition
 of the development snapshot (no parity check there); hybrid also re-scored by the
-cross-encoder when ``--reranker`` names one. Every ranking is checked against
-retrieval.Retriever on the same corpus (parity), so a metric difference to the 14 November
-baseline cannot come from the index. Scores, per case and summed: Evidence Recall@5 and @10,
+cross-encoder when ``--reranker`` names one. Every ranking over commentaries alone is checked
+against retrieval.Retriever on the same corpus (parity), so a metric difference to the 14
+November baseline cannot come from the index. Scores, per case and summed: Evidence Recall@5 and @10,
 MRR@5, both-edition coverage@5, wrong-edition passages@5 and the temporal error rate@5 (validity
 on the reference date and admissible role, frozen in temporal_cases.json). The record also
 holds the ingest reports, coverage, skipped sources, timings and the environment. No LLM and no
 network: the models must be in the Hugging Face cache.
 
+``--dates`` gives every source the publication date the dates file states (ADR-031, addendum
+2026-12-20); ``--handbook`` adds the handbook bag-al.json lists as a supporting document, cut by
+handbook_passages.py. ``--roles`` (repeatable, comma-separated) measures once per role set on
+the same index; ``--baseline`` compares the commentary-only measurement ranking by ranking with
+an earlier record, and with a commentary-only and a wider role set the record counts, per
+ranking and per case, the passages of the other roles in the top 5 and 10 and the commentary
+passages that left them.
+
     HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT=<venv> uv run --project services/ingestion --frozen \\
         --extra ai --extra dev python tools/commentary_rag/run_index_eval.py \\
-        --exclusions <list.json> --out <record.json> [--reranker BAAI/bge-reranker-v2-m3]
+        --exclusions <list.json> --out <record.json> [--reranker BAAI/bge-reranker-v2-m3] \\
+        [--dates data/manifests/bag-al-index-dates.json --handbook \\
+         --roles kommentar --roles kommentar,handbuch --baseline <record.json>]
 
 The database URL is read from the environment variable and never printed or recorded.
 """
@@ -60,6 +70,7 @@ MODES = ("edition_filter", "no_filter", "as_of", "all_editions")
 VALUE_ROLES = ("änderung", "gesamtliste_pdf", "gesamtliste_xlsx")
 TOOL_FILES = (
     "passage_index.py",
+    "handbook_passages.py",
     "run_index_eval.py",
     "retrieval.py",
     "corpus.py",
@@ -218,11 +229,16 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
     temporal: dict,
     retriever: retrieval.Retriever,
     reranker: pi.Reranker | None = None,
+    roles: Sequence[str] | None = None,
 ) -> dict:
-    """Rank and score every case in every mode and method; check each ranking for parity."""
+    """Rank and score every case in every mode and method among the documents of ``roles``
+    (every role when None); check each ranking over commentaries alone for parity."""
 
     corpus_editions = list(built.editions)
-    snapshot_editions = sorted({d.edition for d in index.coverage().documents})
+    documents = [d for d in index.coverage().documents if roles is None or d.role in roles]
+    snapshot_editions = sorted({d.edition for d in documents})
+    # the in-memory retriever holds the commentaries only: parity is defined for them alone
+    parity_defined = {d.role for d in documents} <= {"kommentar"}
     edition_of = {p.passage_id: p.edition for p in built.passages}
     variants = [(m, None) for m in retrieval.METHODS]
     if reranker is not None:
@@ -249,6 +265,7 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
                 result = index.search(
                     case.question,
                     editions=editions,
+                    roles=roles,
                     as_of=as_of,
                     k=10,
                     method=method,
@@ -257,13 +274,14 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
                 latency = (time.perf_counter() - started) * 1000
                 top = [h.locator.removeprefix("kommentar/") for h in result.hits]
                 seen = {loc: h.edition for loc, h in zip(top, result.hits, strict=True)}
-                if ranker is None and mode != "all_editions":
+                if ranker is None and mode != "all_editions" and parity_defined:
                     in_force = sorted(
                         {
                             h.edition
                             for h in index.search(
                                 case.question,
                                 editions=editions,
+                                roles=roles,
                                 as_of=as_of,
                                 k=10_000,
                                 method=method,
@@ -302,6 +320,7 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
                         "case": case.case_id,
                         "mode": mode,
                         "method": method if ranker is None else "hybrid+rerank",
+                        "roles": None if roles is None else list(roles),
                         "editions": editions,
                         "as_of": as_of,
                         "top5": top[:5],
@@ -309,6 +328,7 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
                             {
                                 "locator": h.locator,
                                 "passage_key": h.passage_key,
+                                "role": h.role,
                                 "edition": h.edition,
                                 "page": h.page,
                                 "section": h.section,
@@ -343,6 +363,88 @@ def measure(  # noqa: PLR0913 - the index, the corpus it must match and the froz
             "equal": checked - len(mismatches),
             "mismatches": mismatches,
         },
+    }
+
+
+def _ranking_key(run: dict) -> tuple[str, str, str]:
+    return run["case"], run["mode"], run["method"]
+
+
+def same_rankings(baseline: Sequence[dict], runs: Sequence[dict]) -> dict:
+    """Each ranking of ``runs`` beside the baseline's of the same case, mode and method.
+
+    Equal when both list the same passages (locator and passage key) in the same order; the
+    scores are compared on the equal ones as well. Rankings either side lacks are listed.
+    """
+
+    before = {_ranking_key(r): r for r in baseline}
+    equal = scores_equal = 0
+    differing = []
+    for run in runs:
+        base = before.get(_ranking_key(run))
+        ours = [(h["locator"], h["passage_key"]) for h in run["hits"]]
+        theirs = None if base is None else [(h["locator"], h["passage_key"]) for h in base["hits"]]
+        if ours != theirs:
+            differing.append(
+                dict(zip(("case", "mode", "method"), _ranking_key(run), strict=True))
+                | {"run": ours, "baseline": theirs}
+            )
+            continue
+        equal += 1
+        scores_equal += [h["scores"] for h in run["hits"]] == [h["scores"] for h in base["hits"]]
+    return {
+        "rankings": len(runs),
+        "equal": equal,
+        "scores_equal": scores_equal,
+        "differing": differing,
+        "missing": [list(k) for k in sorted(set(before) - {_ranking_key(r) for r in runs})],
+    }
+
+
+def displacement(narrow: Sequence[dict], wide: Sequence[dict]) -> dict:
+    """What the wider role set changed in each ranking of the commentary-only one.
+
+    Per ranking (case, mode, method) and cut-off k in 5 and 10: the passages of other roles in the
+    wide top k, and the commentary passages of the narrow top k missing from the wide top k
+    (``displaced``; BM25's term statistics change with the pool, so a commentary may also leave
+    for another commentary). Per case and per (method, mode): how many rankings lost a
+    commentary passage at each cut-off, of how many.
+    """
+
+    before = {_ranking_key(r): r for r in narrow}
+    rankings = []
+    for run in wide:
+        base = before[_ranking_key(run)]
+        row = dict(zip(("case", "mode", "method"), _ranking_key(run), strict=True))
+        for k in (5, 10):
+            ours = [h["locator"] for h in run["hits"][:k]]
+            theirs = [h["locator"] for h in base["hits"][:k]]
+            row[f"other_roles{k}"] = sum(1 for h in run["hits"][:k] if h["role"] != "kommentar")
+            row[f"displaced{k}"] = sorted(set(theirs) - set(ours))
+        rankings.append(row)
+
+    def tally(group: Sequence[dict]) -> dict:
+        out = {"rankings": len(group)}
+        for k in (5, 10):
+            out[f"rankings_with_other_roles{k}"] = sum(1 for r in group if r[f"other_roles{k}"])
+            out[f"rankings_with_displaced{k}"] = sum(1 for r in group if r[f"displaced{k}"])
+            out[f"other_roles{k}_passages"] = sum(r[f"other_roles{k}"] for r in group)
+            out[f"displaced{k}_passages"] = sum(len(r[f"displaced{k}"]) for r in group)
+        return out
+
+    by_case: dict[str, list[dict]] = {}
+    by_run: dict[tuple[str, str], list[dict]] = {}
+    for row in rankings:
+        by_case.setdefault(row["case"], []).append(row)
+        by_run.setdefault((row["method"], row["mode"]), []).append(row)
+    return {
+        "rankings": rankings,
+        "per_case": {case: tally(group) for case, group in by_case.items()},
+        "per_method_mode": [
+            {"method": method, "mode": mode, **tally(group)}
+            for (method, mode), group in by_run.items()
+        ],
+        "total": tally(rankings),
     }
 
 
@@ -433,9 +535,12 @@ def _run(args: argparse.Namespace) -> dict:
         [pdftotext, "-v"], capture_output=True, text=True, check=False
     ).stderr.splitlines()[0]
     e5_revision = _cache_revision(run_eval.MODEL_ID)
+    chunker = f"corpus._parse, corpus.py sha256 {_sha256(HERE / 'corpus.py')}"
+    if args.handbook:
+        chunker += f"; handbook_passages.cut, handbook_passages.py sha256 {_sha256(HERE / 'handbook_passages.py')}"
     settings = pi.IndexSettings(
         parser=poppler,
-        chunker=f"corpus._parse, corpus.py sha256 {_sha256(HERE / 'corpus.py')}",
+        chunker=chunker,
         token_budget=args.token_budget,
         embedding_model=f"{run_eval.MODEL_ID}@{e5_revision}",
         model_limit=limit,
@@ -443,6 +548,14 @@ def _run(args: argparse.Namespace) -> dict:
     exclusions = pi.load_exclusions(args.exclusions)
     temporal = load_temporal(args.temporal, args.cases)
     sources = [s for m in MANIFESTS for s in pi.sources_from_manifest(REPO / m)]
+    dates = pi.load_index_dates(args.dates) if args.dates else None
+    if dates is not None:
+        sources = pi.with_dates(sources, dates)
+    if args.handbook:
+        sources += pi.supporting_sources(REPO / MANIFESTS[0], dates)
+    baseline = (
+        json.loads(args.baseline.read_text(encoding="utf-8")) if args.baseline else None
+    )
     reranker = (
         CrossEncoderReranker(args.reranker, _cache_revision(args.reranker))
         if args.reranker
@@ -523,11 +636,31 @@ def _run(args: argparse.Namespace) -> dict:
             and stored[e].passages == sum(1 for p in built.passages if p.edition == e)
             for e in BASELINE_EDITIONS
         )
-        measured = _timed(
-            "measure_s",
-            timings,
-            lambda: measure(index, built, cases, temporal, retriever, reranker),
-        )
+        if args.roles is None:
+            measured = _timed(
+                "measure_s",
+                timings,
+                lambda: measure(index, built, cases, temporal, retriever, reranker),
+            )
+        else:
+            measured = {
+                "measurements": [
+                    {
+                        "roles": roles,
+                        **_timed(
+                            f"measure_{'+'.join(roles)}_s",
+                            timings,
+                            lambda roles=roles: measure(
+                                index, built, cases, temporal, retriever, reranker, roles
+                            ),
+                        ),
+                    }
+                    for roles in args.roles
+                ]
+            }
+            measured |= _compared(measured["measurements"], baseline)
+        if baseline is not None and args.roles is None:
+            measured["comparison_to_baseline"] = same_rankings(baseline["runs"], measured["runs"])
         revisions = [r.model_dump() for r in index.revisions()]
         index.close()
     finally:
@@ -541,6 +674,22 @@ def _run(args: argparse.Namespace) -> dict:
         "database": database,
         "settings": settings.model_dump(mode="json"),
         "settings_sha256": settings.sha256(),
+        "dates_file": (
+            None
+            if args.dates is None
+            else {"path": str(args.dates), "sha256": _sha256(args.dates)}
+        ),
+        "handbook": args.handbook,
+        "baseline": (
+            None
+            if args.baseline is None
+            else {
+                "path": str(args.baseline),
+                "sha256": _sha256(args.baseline),
+                "label": baseline["label"],
+                "settings_sha256": baseline["settings_sha256"],
+            }
+        ),
         "exclusions": {
             "path": str(args.exclusions),
             "file_sha256": _sha256(args.exclusions),
@@ -557,6 +706,10 @@ def _run(args: argparse.Namespace) -> dict:
                 "sha256": s.sha256,
                 "source_url": s.source_url,
                 "path": s.document.path,
+                "publication_date": s.publication_date,
+                "publication_source": (
+                    None if s.publication_source is None else s.publication_source.model_dump()
+                ),
             }
             for s in sources
         ],
@@ -617,6 +770,33 @@ def _run(args: argparse.Namespace) -> dict:
     }
 
 
+def _compared(measurements: Sequence[dict], baseline: dict | None) -> dict:
+    """The commentary-only measurement beside the baseline's rankings, and what each wider role
+    set displaced from it."""
+
+    narrow = next((m for m in measurements if m["roles"] == ["kommentar"]), None)
+    out: dict = {}
+    if baseline is not None:
+        if narrow is None:
+            raise SystemExit("refused: --baseline needs a measurement with --roles kommentar")
+        out["comparison_to_baseline"] = same_rankings(baseline["runs"], narrow["runs"])
+    if narrow is not None:
+        out["displacement"] = [
+            {"roles": m["roles"], **displacement(narrow["runs"], m["runs"])}
+            for m in measurements
+            if m is not narrow
+        ]
+    return out
+
+
+def _roles(value: str) -> list[str]:
+    roles = [r.strip() for r in value.split(",") if r.strip()]
+    unknown = [r for r in roles if r not in pi.ROLES]
+    if not roles or unknown:
+        raise argparse.ArgumentTypeError(f"roles from {', '.join(pi.ROLES)}, comma-separated")
+    return roles
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument(
@@ -644,11 +824,34 @@ def main(argv: list[str] | None = None) -> int:
         "--sqlite", type=Path, help="use this SQLite file instead of PostgreSQL"
     )
     parser.add_argument("--keep-database", action="store_true")
+    parser.add_argument(
+        "--dates",
+        type=Path,
+        help="the dates file (data/manifests/bag-al-index-dates.json): every source needs an entry",
+    )
+    parser.add_argument(
+        "--handbook",
+        action="store_true",
+        help="also index the handbook bag-al.json lists (needs --dates)",
+    )
+    parser.add_argument(
+        "--roles",
+        type=_roles,
+        action="append",
+        help="measure among these roles (comma-separated; repeat for more measurements)",
+    )
+    parser.add_argument(
+        "--baseline",
+        type=Path,
+        help="an earlier record: compare the --roles kommentar measurement ranking by ranking",
+    )
     parser.add_argument("--label", default="Z1 passage index on the dev cases")
     parser.add_argument(
         "--source", default=None, help="what source tree ran, for the record"
     )
     args = parser.parse_args(argv)
+    if args.handbook and args.dates is None:
+        parser.error("--handbook needs --dates: the handbook is filed by its dates entry")
     if args.out.exists():  # recorded runs are evidence, never replaced
         raise SystemExit(
             f"refused: {args.out} already exists; write a new record instead"
@@ -659,13 +862,16 @@ def main(argv: list[str] | None = None) -> int:
     args.out.write_text(
         json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
     )
-    for row in record["summary"]:
-        print(json.dumps(row, ensure_ascii=False))
-    print(
-        json.dumps(
-            record["parity"] | {"mismatches": len(record["parity"]["mismatches"])}
-        )
-    )
+    for measured in record.get("measurements", [record]):
+        for row in measured["summary"]:
+            print(json.dumps({"roles": measured.get("roles")} | row, ensure_ascii=False))
+        parity = measured["parity"]
+        print(json.dumps(parity | {"mismatches": len(parity["mismatches"])}))
+    if "comparison_to_baseline" in record:
+        compared = record["comparison_to_baseline"]
+        print(json.dumps(compared | {"differing": len(compared["differing"])}))
+    for moved in record.get("displacement", []):
+        print(json.dumps({"roles": moved["roles"], **moved["total"]}))
     return 0
 
 

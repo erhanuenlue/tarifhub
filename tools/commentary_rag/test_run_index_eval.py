@@ -1,6 +1,7 @@
 """Offline tests for the Z1 measurement script (run_index_eval.py): the frozen temporal file,
-the temporal error count, the extra recall cut-off and one full measurement on a tiny synthetic
-corpus with the offline embedder, on SQLite (the recorded run uses PostgreSQL and e5)."""
+the temporal error count, the extra recall cut-off, one full measurement on a tiny synthetic
+corpus with the offline embedder, on SQLite (the recorded run uses PostgreSQL and e5), and the
+measurement by role set with the handbook beside the commentaries."""
 
 from __future__ import annotations
 
@@ -19,6 +20,7 @@ import passage_index as pi
 import retrieval
 import run_index_eval as rie
 from test_passage_index import (
+    HB,
     JAN,
     JANUARY,
     JUL,
@@ -28,6 +30,7 @@ from test_passage_index import (
     SETTINGS,
     Embedder,
     ReverseReranker,
+    with_handbook,
     words,
     write_manifest,
 )
@@ -214,3 +217,159 @@ def test_one_measurement_ranks_every_mode_and_checks_parity(tmp_path):
     assert (
         wide["temporal_validity_errors"] >= 1
     )  # the other edition's passages are not in force
+
+
+CASES = {
+    "cases": [
+        {
+            "id": "C1",
+            "question": "Was ändert sich per 1. Juli 2026 bei der Auftragstaxe 4700.00?",
+            "target_editions": [JUL],
+            "evidence": [
+                {"edition": JUL, "page": 3, "quote": "da die Auftragstaxe 4700.00 um 5 TP sinkt"}
+            ],
+        },
+        {
+            "id": "C2",
+            "question": "Wie hoch ist der Tarif der Position 1619.00 per 1. Januar 2026?",
+            "target_editions": [JAN],
+            "evidence": [],
+        },
+    ]
+}
+
+
+def test_a_measurement_by_role_keeps_every_commentary_ranking_and_counts_what_moved(tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
+    built = corpus.build_corpus(
+        tmp_path / "data" / "manifests" / "a.json",
+        count_passage_tokens=words,
+        token_budget=SETTINGS.token_budget,
+        model_limit=SETTINGS.model_limit,
+    )
+    cases_path = tmp_path / "cases.json"
+    cases_path.write_text(json.dumps(CASES), encoding="utf-8")
+    cases = evaluation.load_cases(cases_path, built)
+    temporal = {"cases": rie.derive_temporal(CASES)}
+    retriever = retrieval.Retriever(built.passages, embedder=Embedder())
+    index = pi.PassageIndex.open(
+        f"sqlite:///{tmp_path / 'i.db'}",
+        embedder=Embedder(),
+        count_passage_tokens=words,
+        count_query_tokens=words,
+        settings=SETTINGS,
+    )
+    index.ingest(commentaries, exclusions=NONE)
+    before = rie.measure(index, built, cases, temporal, retriever, ReverseReranker())
+    index.ingest([*commentaries, *handbook], exclusions=NONE)
+
+    narrow = rie.measure(index, built, cases, temporal, retriever, ReverseReranker(), ["kommentar"])
+    wide = rie.measure(
+        index, built, cases, temporal, retriever, ReverseReranker(), ["kommentar", "handbuch"]
+    )
+    index.close()
+
+    compared = rie.same_rankings(before["runs"], narrow["runs"])
+    assert compared["rankings"] == len(before["runs"]) == 32
+    assert (compared["equal"], compared["scores_equal"], compared["differing"]) == (32, 32, [])
+    assert compared["missing"] == []
+    assert narrow["parity"]["rankings_checked"] == 18 and narrow["parity"]["mismatches"] == []
+    # the in-memory retriever holds no handbook: no parity is claimed for the wider pool
+    assert wide["parity"]["rankings_checked"] == 0
+    assert {tuple(r["roles"]) for r in wide["runs"]} == {("kommentar", "handbuch")}
+    roles_seen = {h["role"] for r in wide["runs"] for h in r["hits"]}
+    assert roles_seen == {"kommentar", "handbuch"}
+    moved = rie.displacement(narrow["runs"], wide["runs"])
+    assert moved["total"]["rankings"] == 32
+    assert moved["total"]["other_roles10_passages"] == sum(
+        1 for r in wide["runs"] for h in r["hits"] if h["role"] == "handbuch"
+    )
+    for row in moved["rankings"]:
+        assert row["other_roles5"] <= 5 and all(loc.startswith("kommentar/") for loc in row["displaced5"])
+    # the January edition filter keeps the handbook (in force from April) out of C2's rankings
+    assert all(
+        row["other_roles10"] == 0
+        for row in moved["rankings"]
+        if row["case"] == "C2" and row["mode"] == "edition_filter"
+    )
+    assert set(moved["per_case"]) == {"C1", "C2"}
+    assert sum(t["rankings"] for t in moved["per_case"].values()) == 32
+    hb_hits = {h["locator"] for r in wide["runs"] for h in r["hits"] if h["role"] == "handbuch"}
+    assert hb_hits and all(loc.startswith(f"handbuch/{HB}/") for loc in hb_hits)
+
+
+def hits(*locators: str) -> list[dict]:
+    return [
+        {
+            "locator": loc,
+            "passage_key": f"key-{loc}",
+            "role": loc.split("/")[0],
+            "scores": {"bm25": 1.0, "dense": 0.5, "rrf": 0.1, "rerank": None},
+        }
+        for loc in locators
+    ]
+
+
+def test_rankings_are_compared_by_passage_and_order_and_displacement_is_counted_per_case():
+    base = [
+        {"case": "C1", "mode": "as_of", "method": "hybrid", "hits": hits("kommentar/a", "kommentar/b")},
+        {"case": "C2", "mode": "as_of", "method": "hybrid", "hits": hits("kommentar/c")},
+        {"case": "C3", "mode": "as_of", "method": "hybrid", "hits": hits("kommentar/d")},
+    ]
+    swapped = [dict(base[0], hits=hits("kommentar/b", "kommentar/a")), base[1]]
+
+    compared = rie.same_rankings(base, swapped)
+    assert (compared["rankings"], compared["equal"], compared["missing"]) == (
+        2,
+        1,
+        [["C3", "as_of", "hybrid"]],
+    )
+    assert compared["differing"][0]["case"] == "C1"
+    rescored = [dict(base[1], hits=[base[1]["hits"][0] | {"scores": {"bm25": 2.0}}])]
+    assert rie.same_rankings(base, rescored) | {"missing": []} == {
+        "rankings": 1,
+        "equal": 1,
+        "scores_equal": 0,
+        "differing": [],
+        "missing": [],
+    }
+
+    narrow = [dict(r, hits=hits(*[f"kommentar/{n}" for n in range(10)])) for r in base[:2]]
+    wide = [
+        dict(base[0], hits=hits("handbuch/x", *[f"kommentar/{n}" for n in range(9)])),
+        dict(base[1], hits=hits(*[f"kommentar/{n}" for n in range(10)])),
+    ]
+    moved = rie.displacement(narrow, wide)
+    first = moved["rankings"][0]
+    assert (first["other_roles5"], first["displaced5"], first["displaced10"]) == (
+        1,
+        ["kommentar/4"],
+        ["kommentar/9"],
+    )
+    assert moved["per_case"]["C1"]["rankings_with_displaced5"] == 1
+    assert moved["per_case"]["C2"] == {
+        "rankings": 1,
+        "rankings_with_other_roles5": 0,
+        "rankings_with_displaced5": 0,
+        "other_roles5_passages": 0,
+        "displaced5_passages": 0,
+        "rankings_with_other_roles10": 0,
+        "rankings_with_displaced10": 0,
+        "other_roles10_passages": 0,
+        "displaced10_passages": 0,
+    }
+    assert moved["total"]["displaced10_passages"] == 1
+
+
+def test_the_role_options_are_checked_before_anything_runs(tmp_path):
+    assert rie._roles("kommentar, handbuch") == ["kommentar", "handbuch"]
+    for bad in ("", "memo", "kommentar,memo"):
+        with pytest.raises(Exception, match="comma-separated"):
+            rie._roles(bad)
+    with pytest.raises(SystemExit):
+        rie.main(
+            ["--exclusions", str(tmp_path / "x.json"), "--out", str(tmp_path / "o.json"), "--handbook"]
+        )
+    assert not (tmp_path / "o.json").exists()
+    with pytest.raises(SystemExit, match="needs a measurement with --roles kommentar"):
+        rie._compared([{"roles": ["handbuch"], "runs": []}], {"runs": []})
