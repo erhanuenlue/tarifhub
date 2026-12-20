@@ -441,8 +441,14 @@ def _context(unit: ec.Unit) -> str:
 
 
 def _cards(brief: dict, rows: ea.RowReader) -> list[dict]:
+    """The cards the sheet prints beside the decisions: a text card with both wordings whole, not
+    its computed difference (the answer's, no input of a decision: a filled sheet keeps its
+    version)."""
     value = ea.value_card(brief, FROM, TO)
-    return [e.model_dump() for e in (value, *ea.text_cards(brief, FROM, TO, rows))]
+    return [
+        e.model_dump(exclude={"difference"}) if e.kind == "text" else e.model_dump()
+        for e in (value, *ea.text_cards(brief, FROM, TO, rows))
+    ]
 
 
 # --------------------------------------------------------------------------- #

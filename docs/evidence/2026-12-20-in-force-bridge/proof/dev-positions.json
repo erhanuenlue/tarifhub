@@ -1,0 +1,383 @@
+[
+ {
+  "position": "1006.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw.",
+    "problems": [
+     "Ende nach «bzw.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a",
+     "c"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Vitamin D"
+ },
+ {
+  "position": "1727.10",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw.",
+    "problems": [
+     "Ende nach «bzw.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a",
+     "c"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Holotranscobalamin (Holo TC)"
+ },
+ {
+  "position": "1749.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw.",
+    "problems": [
+     "Ende nach «bzw.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Vitamin B12 bzw. Cobalamin"
+ },
+ {
+  "position": "1245.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw.",
+    "problems": [
+     "Ende nach «bzw.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a",
+     "c"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "C-reaktives Protein (CRP)"
+ },
+ {
+  "position": "1314.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw.",
+    "problems": [
+     "Ende nach «bzw.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a",
+     "c"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Ferritin "
+ },
+ {
+  "position": "1374.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl.",
+    "problems": [
+     "Ende nach «inkl.» nicht sicher (Abkürzung)"
+    ],
+    "bridges": [
+     "a",
+     "c"
+    ],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1.",
+    "problems": [
+     "Ende nach «1.» nicht sicher (Zahl vor Grossbuchstaben)"
+    ],
+    "bridges": [],
+    "only_e": []
+   },
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten "
+ },
+ {
+  "position": "1446.10",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG"
+ },
+ {
+  "position": "1718.10",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Thyreotropin (TSH)"
+ },
+ {
+  "position": "3333.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Urin, nativ oder konserviert inkl. Keimzählung"
+ },
+ {
+  "position": "3396.00",
+  "brief": true,
+  "candidates": [
+   {
+    "section": "2.4",
+    "pages": [
+     5
+    ],
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "problems": [],
+    "bridges": [],
+    "only_e": []
+   }
+  ],
+  "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim"
+ }
+]

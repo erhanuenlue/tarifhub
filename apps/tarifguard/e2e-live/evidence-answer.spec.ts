@@ -113,9 +113,15 @@ for (const selection of SELECTIONS) {
         }
       } else {
         await expect(viewer.getByTestId("viewer-page")).toHaveText(new RegExp("^Seite " + source.page + " von \\d+$"), { timeout: 60_000 });
-        await expect(viewer.getByTestId("viewer-image").locator("img")).toBeVisible();
+        const image = viewer.getByTestId("viewer-image").locator("img");
+        await expect(image).toBeVisible();
+        // drawn, not only placed: the page image has loaded its pixels
+        await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0), {
+          timeout: 60_000,
+        }).toBe(true);
         await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
         await expect(viewer.getByTestId("viewer-mark").first()).toBeVisible();
+        await viewer.getByTestId("viewer-mark").first().scrollIntoViewIfNeeded(); // the shot shows the mark
       }
       await expect(viewer.getByTestId("viewer-error")).toHaveCount(0);
       await shot(page, `${selection.id}-source-${String(i + 1).padStart(2, "0")}.png`, false);

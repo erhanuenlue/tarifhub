@@ -90,6 +90,37 @@ describe("the strict schema of the evidence answer", () => {
     expect(parseEvidenceAnswer(answer)).toBeNull();
   });
 
+  it("shows the text card's computed difference and refuses words its cells do not hold", () => {
+    const answer = clone(FIXTURES["test-1012.00"][1]);
+    const view = within(show(answer));
+    expect(view.getByTestId("text-run").textContent).toBe("«01.02.2022» → «01.02.2026»");
+    expect(view.getByTestId("text-difference").textContent).toContain("berechnet");
+    const text = answer.positions[0].elements.find((e) => e.kind === "text") as {
+      difference: { state: string; runs: { before: string; after: string }[]; text: string | null };
+    };
+    const foreign = clone(answer);
+    (foreign.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference.runs[0].after = "01.07.2026";
+    expect(parseEvidenceAnswer(foreign)).toBeNull();
+    const free = clone(answer);
+    Object.assign((free.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference, {
+      state: "several", runs: [], text: "Ganz anders",
+    });
+    expect(parseEvidenceAnswer(free)).toBeNull();
+  });
+
+  it("states the check of each block and the case of each role notice, with counts only", () => {
+    const view = within(show(FIXTURES["test-4700.00"][1]));
+    const check = view.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
+    expect(check?.getAttribute("data-check")).toBe("incomplete");
+    const counts = within(check as HTMLElement).getAllByTestId("check-count").map((c) => c.textContent);
+    expect(counts[0]).toBe("16 gefunden");
+    for (const notice of view.getAllByTestId("notice-check")) expect(notice.getAttribute("data-check")).toBe("incomplete");
+    const empty = within(show(FIXTURES["empty-4700.00"][1]));
+    const unchecked = empty.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
+    expect(unchecked?.getAttribute("data-check")).toBe("not_checked");
+    expect(within(unchecked as HTMLElement).queryAllByTestId("check-count")).toHaveLength(0);
+  });
+
   it("refuses an answer that claims a model, another schema or a mode of its own", () => {
     const answer = FIXTURES["test-4700.00"][0];
     expect(parseEvidenceAnswer({ ...answer, model: "claude" })).toBeNull();

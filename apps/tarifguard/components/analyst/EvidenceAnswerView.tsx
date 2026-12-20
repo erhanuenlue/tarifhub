@@ -7,6 +7,7 @@ import {
   CHECK_HEADING,
   type CheckCountKey,
   type CommentaryCard,
+  DIFFERENCE_HEADING,
   type Element,
   type EvidenceAnswer,
   FOUND_LABEL,
@@ -201,6 +202,22 @@ function TextView({ card, onOpen }: { card: TextCard; onOpen: (source: SourceRef
       <p className="text-xs text-muted" data-testid="text-label">
         {card.label}
       </p>
+      <div className="space-y-1 text-sm text-body" data-testid="text-difference" data-state={card.difference.state}>
+        <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+          {DIFFERENCE_HEADING} <span className="chip-version">{card.difference.label}</span>
+        </p>
+        {card.difference.runs.length ? (
+          <ul className="space-y-0.5">
+            {card.difference.runs.map((run, i) => (
+              <li key={i} data-testid="text-run">
+                «{run.before}» → «{run.after}»
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p data-testid="text-difference-statement">{card.difference.text}</p>
+        )}
+      </div>
       <Sources sources={card.sources} onOpen={onOpen} />
     </article>
   );

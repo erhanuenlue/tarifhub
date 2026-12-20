@@ -30,6 +30,7 @@ what is shown.
 
 from __future__ import annotations
 
+import difflib
 import hashlib
 import re
 from collections.abc import Callable, Mapping, Sequence
@@ -240,6 +241,75 @@ class ValueCard(_Strict):
     sources: list[SourceRef]
 
 
+# a word of a text cell: letters and digits, joined by a stop, hyphen, slash or comma inside
+# (01.02.2026, B-CH, 42,5, www.bag.admin.ch/ref), or one sign of punctuation
+_WORD = re.compile(r"[^\W_]+(?:[.\-/,][^\W_]+)*|[^\w\s]|_")
+# the bound of a named difference: at most this many changed runs, each at most this many words
+# on either side; beyond it the card states that the wording differs in several places
+MAX_RUNS, MAX_RUN_WORDS = 3, 6
+DIFFERENCE_TEXTS = {
+    "several": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+    "same_words": "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+}
+
+
+class WordRun(_Strict):
+    """One changed run of words: as the earlier cell spells it, and as the later one does (empty
+    where words were only put in or only taken out)."""
+
+    before: str
+    after: str
+
+    @model_validator(mode="after")
+    def _short(self) -> WordRun:
+        if self.before == self.after:
+            raise ValueError("a run changes something")
+        if max(len(_WORD.findall(self.before)), len(_WORD.findall(self.after))) > MAX_RUN_WORDS:
+            raise ValueError("a run is short")
+        return self
+
+
+class TextDifference(_Strict):
+    """What changed between a text card's two wordings, computed word by word from the two cells
+    (``word_difference``): the changed runs where they are few and short, else a fixed statement."""
+
+    state: Literal["runs", "several", "same_words"]
+    runs: list[WordRun] = []
+    text: str | None = None
+    label: Literal["berechnet"] = "berechnet"
+
+    @model_validator(mode="after")
+    def _fixed(self) -> TextDifference:
+        if self.state == "runs":
+            if not 1 <= len(self.runs) <= MAX_RUNS or self.text is not None:
+                raise ValueError("a named difference has its runs, at most MAX_RUNS, and no statement")
+        elif self.runs or self.text != DIFFERENCE_TEXTS[self.state]:
+            raise ValueError("a difference not named by runs is the fixed statement of its state")
+        return self
+
+
+def word_difference(before: str, after: str) -> TextDifference:
+    """The difference of two wordings by words: a line break or other spacing is none. A run is
+    shown as its own cell spells it, its words from the first to the last changed one, spacing
+    made single."""
+    a, b = list(_WORD.finditer(before)), list(_WORD.finditer(after))
+    matcher = difflib.SequenceMatcher(None, [m.group() for m in a], [m.group() for m in b], autojunk=False)
+
+    def spelled(words: list, text: str) -> str:
+        return " ".join(text[words[0].start() : words[-1].end()].split()) if words else ""
+
+    runs = [
+        (spelled(a[i1:i2], before), spelled(b[j1:j2], after), max(i2 - i1, j2 - j1))
+        for tag, i1, i2, j1, j2 in matcher.get_opcodes()
+        if tag != "equal"
+    ]
+    if not runs:
+        return TextDifference(state="same_words", text=DIFFERENCE_TEXTS["same_words"])
+    if len(runs) > MAX_RUNS or any(n > MAX_RUN_WORDS for *_, n in runs):
+        return TextDifference(state="several", text=DIFFERENCE_TEXTS["several"])
+    return TextDifference(state="runs", runs=[WordRun(before=x, after=y) for x, y, _ in runs])
+
+
 class TextCard(_Strict):
     kind: Literal["text"] = "text"
     position: str
@@ -252,7 +322,14 @@ class TextCard(_Strict):
     label: Literal["Aus den beiden Listenfassungen übernommen"] = (
         "Aus den beiden Listenfassungen übernommen"
     )
+    difference: TextDifference  # computed from from_text and to_text, marked "berechnet"
     sources: list[SourceRef]
+
+    @model_validator(mode="after")
+    def _computed(self) -> TextCard:
+        if self.difference != word_difference(self.from_text, self.to_text):
+            raise ValueError("a text card's difference is the one its two wordings give")
+        return self
 
 
 class SegmentRef(_Strict):
@@ -611,6 +688,7 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
                 to_cell=sides[1][1],
                 from_text=sides[0][2],
                 to_text=sides[1][2],
+                difference=word_difference(sides[0][2], sides[1][2]),
                 sources=[
                     *printed,
                     *(

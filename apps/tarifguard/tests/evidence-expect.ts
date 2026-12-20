@@ -88,13 +88,21 @@ function card(block: string, e: Json): ExpectedCard {
         ],
         sources,
       };
-    case "text":
+    case "text": {
+      // the computed difference: each changed run as «before» → «after», or its fixed statement
+      const d = e.difference as { runs: { before: string; after: string }[]; text: string | null; label: string };
       return {
         block,
         kind: "text",
-        texts: [e.column, e.from_cell, e.to_cell, e.from_text, e.to_text, e.label].map(String),
+        texts: [
+          ...[e.column, e.from_cell, e.to_cell, e.from_text, e.to_text, e.label].map(String),
+          ...d.runs.map((r) => `«${r.before}» → «${r.after}»`),
+          ...(d.text !== null ? [d.text] : []),
+          d.label,
+        ],
         sources,
       };
+    }
     case "commentary": {
       const bridges = e.bridges as Json[];
       return {

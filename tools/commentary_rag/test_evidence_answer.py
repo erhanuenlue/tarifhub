@@ -343,6 +343,51 @@ def test_a_text_change_shows_the_workbooks_wording_with_both_cells() -> None:
     ]
 
 
+def test_a_text_card_names_the_changed_words_as_calculated_and_keeps_both_wordings_whole() -> None:
+    (block,) = answer(["1012.00"]).positions
+    text = block.elements[1]
+    assert (text.from_text, text.to_text) == (OLD_REF, NEW_REF)
+    assert text.difference.label == "berechnet"
+    assert (text.difference.state, [(r.before, r.after) for r in text.difference.runs]) == (
+        "runs", [("01.02.2022", "01.02.2026")],
+    )
+
+
+def runs(a: str, b: str) -> tuple[str, list[tuple[str, str]]]:
+    d = ea.word_difference(a, b)
+    return d.state, [(r.before, r.after) for r in d.runs]
+
+
+def test_the_difference_is_by_words_and_a_line_break_or_spacing_is_none() -> None:
+    assert runs(OLD_REF, OLD_REF) == ("same_words", [])
+    assert runs(OLD_REF, OLD_REF.replace(" an ", " an\n").replace(", ", ",  ")) == ("same_words", [])
+    # a word put in, a word taken out, a word replaced: each run as the cell spells it
+    assert runs("gültig ab 01.02.2022.", "gültig erst ab 01.02.2022.") == ("runs", [("", "erst")])
+    assert runs("der SVTM und der B-CH SRK", "der SVTM und SRK") == ("runs", [("der B-CH", "")])
+    assert runs("um CHF 10.- zu senken", "um CHF 5.- zu senken") == ("runs", [("10", "5")])  # «.» and «-» are equal
+
+
+def test_many_or_long_changes_give_the_fixed_statement_not_runs() -> None:
+    # the bound: at most 3 runs, each at most 6 words on either side
+    three = "a b c d e f g h i"
+    assert runs(three, "a X c d Y f g Z i")[0] == "runs"
+    assert runs(three, "X b X d X f X h i") == ("several", [])  # four runs
+    assert runs("a b c d e f g h", "a 1 2 3 4 5 6 h")[0] == "runs"  # one run of six words
+    assert runs("a b c d e f g h i", "a 1 2 3 4 5 6 7 i") == ("several", [])  # seven
+    whole = ea.word_difference(OLD_REF, "Die Bestimmung entfällt ersatzlos, siehe neue Fassung des Handbuchs zur Analysenliste.")
+    assert (whole.state, whole.runs, whole.text) == ("several", [], ea.DIFFERENCE_TEXTS["several"])
+
+
+def test_a_run_shows_only_words_its_own_cell_holds() -> None:
+    for a, b in ((OLD_REF, NEW_REF), ("Die Taxe 4700.00 sinkt", "Die Taxe 4700.00 steigt deutlich")):
+        for run in ea.word_difference(a, b).runs:
+            assert run.before in " ".join(a.split()) and run.after in " ".join(b.split())
+    with pytest.raises(ValueError):  # a statement of its own, or runs beside the fixed statement
+        ea.TextDifference(state="several", text="Anders formuliert")
+    with pytest.raises(ValueError):
+        ea.TextDifference(state="several", text=ea.DIFFERENCE_TEXTS["several"], runs=[ea.WordRun(before="a", after="b")])
+
+
 def test_a_text_card_names_the_amendment_only_where_the_brief_confirms_its_row() -> None:
     unconfirmed = briefs()
     unconfirmed["1012.00"]["item"]["checks"][0]["status"] = "to_check"

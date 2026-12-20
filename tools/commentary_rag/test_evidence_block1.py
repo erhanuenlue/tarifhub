@@ -275,6 +275,23 @@ def test_the_check_names_no_sentence_page_or_row_that_is_not_approved() -> None:
             assert all(isinstance(v, int) for v in dumped["counts"].values())
 
 
+@pytest.mark.parametrize(("position", "cell"), [("1012.00", "J8"), ("1745.00", "J526")])
+def test_the_text_card_names_the_one_date_that_changed_in_the_long_remark(position, cell) -> None:
+    (text,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "text"]
+    assert (text.from_cell, text.to_cell) == (cell, cell)
+    assert (text.difference.state, text.difference.label) == ("runs", "berechnet")
+    assert [(r.before, r.after) for r in text.difference.runs] == [("01.02.2022", "01.02.2026")]
+    # both wordings stay printed whole, as the hash-checked cells hold them
+    held = {sha: rows(sha, position)["Bemerkungen"][1] for sha in {s.document_sha256 for s in text.sources if s.cells}}
+    assert sorted(held.values()) == sorted([text.from_text, text.to_text])
+
+
+@pytest.mark.parametrize("position", approval_sheet.SINGLES)
+def test_the_sheet_s_cards_are_the_ones_its_state_holds_without_the_computed_difference(position) -> None:
+    # the filled sheet keeps its version: the answer's text difference is no input of a decision
+    assert approval_sheet._cards(INPUTS["briefs"][position], rows) == STATE["cards"][position]
+
+
 @pytest.mark.parametrize(("position", "page", "tax_points"), [("1012.00", 5, "15.4"), ("1745.00", 19, "6.5")])
 def test_the_text_cards_name_the_amendment_page_of_their_position(position, page, tax_points) -> None:
     (text,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "text"]

@@ -1,0 +1,6 @@
+pair-a explained ['A: TEST card Z05 with bridge e (in place of no_in_force)', 'A: sheet version', 'B: check per block', 'B: notice case', 'answer_id']
+pair-b explained ['A: sheet version', 'B: check per block', 'B: notice case', 'C: text difference', 'answer_id']
+4700.00 explained ['A: TEST card Z05 with bridge e (in place of no_in_force)', 'A: sheet version', 'B: check per block', 'B: notice case', 'answer_id']
+1368.00 explained ['A: sheet version', 'B: check per block', 'B: notice case', 'answer_id']
+1012.00 explained ['A: sheet version', 'B: check per block', 'B: notice case', 'C: text difference', 'answer_id']
+1745.00 explained ['A: sheet version', 'B: check per block', 'B: notice case', 'C: text difference', 'answer_id']

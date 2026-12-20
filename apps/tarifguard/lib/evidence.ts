@@ -13,6 +13,14 @@ export const EVIDENCE_SCHEMA = "evidence-answer/1";
 export const SEARCH_WAY = "Einfache Suche, 10 Passagen, keine Nachsuche";
 export const NO_MODEL = "ohne Modell";
 export const TEXT_LABEL = "Aus den beiden Listenfassungen übernommen";
+export const DIFFERENCE_HEADING = "Unterschied im Wortlaut";
+/** The fixed statements of a difference not named by runs (evidence_answer.DIFFERENCE_TEXTS). */
+export const DIFFERENCE_TEXTS = {
+  several: "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+  same_words: "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+} as const;
+/** The bound of a named difference (evidence_answer.MAX_RUNS): beyond it, the fixed statement. */
+export const MAX_RUNS = 3;
 
 /** The closed list of notices: a notice carries its code, and its text is the code's fixed one. */
 export const NOTICES = {
@@ -124,6 +132,22 @@ export interface ValueCard {
   sources: SourceRef[];
 }
 
+/** One changed run of words: as the earlier cell spells it, and as the later one ("" where words
+ * were only put in or only taken out). */
+export interface WordRun {
+  before: string;
+  after: string;
+}
+
+/** What changed between the two wordings, computed word by word by the server from the two cells:
+ * the runs where they are few and short, else a fixed statement; always marked "berechnet". */
+export interface TextDifference {
+  state: "runs" | "several" | "same_words";
+  runs: WordRun[];
+  text: string | null;
+  label: "berechnet";
+}
+
 export interface TextCard {
   kind: "text";
   position: string;
@@ -134,6 +158,7 @@ export interface TextCard {
   from_text: string;
   to_text: string;
   label: typeof TEXT_LABEL;
+  difference: TextDifference;
   sources: SourceRef[];
 }
 
@@ -306,18 +331,42 @@ const ValueCardSchema = z.strictObject({
   sources: z.array(SourceRefSchema),
 });
 
-const TextCardSchema = z.strictObject({
-  kind: z.literal("text"),
-  position: code,
-  change: ChangeIdSchema,
-  column: z.string(),
-  from_cell: z.string(),
-  to_cell: z.string(),
-  from_text: z.string(),
-  to_text: z.string(),
-  label: z.literal(TEXT_LABEL),
-  sources: z.array(SourceRefSchema),
-});
+const TextDifferenceSchema = z
+  .strictObject({
+    state: z.enum(["runs", "several", "same_words"]),
+    runs: z.array(z.strictObject({ before: z.string(), after: z.string() })).max(MAX_RUNS),
+    text: z.string().nullable(),
+    label: z.literal("berechnet"),
+  })
+  .refine(
+    (d) =>
+      d.state === "runs"
+        ? d.runs.length > 0 && d.text === null && d.runs.every((r) => r.before !== r.after)
+        : d.runs.length === 0 && d.text === DIFFERENCE_TEXTS[d.state],
+    { message: "a difference is its runs, or the fixed statement of its state" },
+  );
+
+/** Spacing made single, as the server compares the cells. */
+const single = (s: string) => s.split(/\s+/).filter(Boolean).join(" ");
+
+const TextCardSchema = z
+  .strictObject({
+    kind: z.literal("text"),
+    position: code,
+    change: ChangeIdSchema,
+    column: z.string(),
+    from_cell: z.string(),
+    to_cell: z.string(),
+    from_text: z.string(),
+    to_text: z.string(),
+    label: z.literal(TEXT_LABEL),
+    difference: TextDifferenceSchema,
+    sources: z.array(SourceRefSchema),
+  })
+  .refine(
+    (c) => c.difference.runs.every((r) => single(c.from_text).includes(r.before) && single(c.to_text).includes(r.after)),
+    { message: "a run shows only words its own cell holds" },
+  );
 
 const SegmentRefSchema = z.strictObject({
   document_sha256: sha,
