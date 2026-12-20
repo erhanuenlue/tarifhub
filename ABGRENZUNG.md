@@ -61,10 +61,10 @@ Eine Zeile je Ordner der obersten Ebene; die Summe entspricht `git diff --stat -
 | `prompts/` | übernommen | 21 | 21 | 0 | 0 | 0 | 0 | 0 |  |
 | `scripts/` | übernommen, angepasst | 5 | 5 | 0 | 2 | 0 | 15 | 6 |  |
 | `services/` | erweitert | 148 | 156 | 12 | 27 | 4 | 6076 | 336 | Dienste der Plattform |
-| `tools/` | erweitert | 18 | 310 | 292 | 8 | 0 | 199349 | 29 | Werkzeuge; darin der Change Analyst |
+| `tools/` | erweitert | 18 | 310 | 292 | 8 | 0 | 199350 | 29 | Werkzeuge; darin der Change Analyst |
 | `vault/` | erweitert | 18 | 19 | 1 | 1 | 0 | 22 | 0 |  |
 | Dateien im Wurzelverzeichnis | erweitert | 10 | 12 | 3 | 6 | 1 | 490 | 288 |  |
-| **Summe** | | 513 | 1695 | 1224 | 122 | 42 | 1024122 | 3513 | |
+| **Summe** | | 513 | 1695 | 1224 | 122 | 42 | 1024123 | 3513 | |
 
 Dateien im Wurzelverzeichnis heute: `.env.example`, `.gitignore`, `.gitleaks.toml`, `.gitleaksignore`, `.graphifyignore`, `.mcp.json`, `ABGRENZUNG.md`, `AGENTS.md`, `CLAUDE.md`, `LEARNINGS.md`, `LICENSE`, `README.md`.
 
@@ -92,7 +92,7 @@ Dateien im Wurzelverzeichnis heute: `.env.example`, `.gitignore`, `.gitleaks.tom
 | `tools/shipboard/` | übernommen, angepasst | 2 | 2 | 0 | 1 | 0 | 4 | 4 |  |
 | `tools/submission_check.py` | neu | 0 | 1 | 1 | 0 | 0 | 105 | 0 | prüft das Repository auf veraltete Aussagen |
 | `tools/switch_model.sh` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 15 | 14 |  |
-| `tools/test_ffhs_copy.py` | neu | 0 | 1 | 1 | 0 | 0 | 517 | 0 | Tests dazu |
+| `tools/test_ffhs_copy.py` | neu | 0 | 1 | 1 | 0 | 0 | 518 | 0 | Tests dazu |
 
 ## Nachprüfen
 
