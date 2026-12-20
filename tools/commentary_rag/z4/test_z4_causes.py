@@ -213,13 +213,13 @@ def test_a_filled_sheet_is_counted_per_cause_over_all_its_answers_together(tmp_p
     causes = json.loads((tmp_path / "causes.json").read_text(encoding="utf-8"))
     assert causes["counts"] == {"Quelle": 0, "Retrieval": 1, "Version": 0, "Extraktion": 1,
                                 "Schlussfolgerung": 2, "Richter": 0, "keine davon": 1}  # fmt: skip
-    assert causes["unit"] == {"answers": 5, "from_e1": {"teilweise": 4}, "post_hoc": ["Y06"]}
+    assert causes["unit"] == {"answers": 5, "from_e1": {"teilweise": 4}, "post_hoc": 1}
     assert causes["rater"] == "E1" and causes["assigned_on"] == "2099-01-02"
     assert causes["sheet_sha256"] == hashlib.sha256(sheet.read_bytes()).hexdigest()
     assert causes["definitions"] == [{"cause": c, "definition": d} for c, d in zc.CAUSES]
     assert causes["run_id"] == RUN
     text = (tmp_path / "causes.json").read_text(encoding="utf-8")
-    assert [w for w in ("Y01", "Y02", "Y04", "Y05", "Frage-", "F-erfunden", "p-1", "liest zu viel",
+    assert [w for w in ("Y01", "Y02", "Y04", "Y05", "Y06", "Frage-", "F-erfunden", "p-1", "liest zu viel",
                         "Frage unklar", "geheime") if w in text] == []  # fmt: skip
 
 
@@ -236,7 +236,8 @@ CHANGED = "refused: the rows differ from the 5 written ones (a row, an answer ID
         ([*VALID[:2], ("", ""), *VALID[3:]], {}, "refused: row 3: no cause"),
         ([*VALID[:3], ("keine davon", ""), VALID[4]], {}, "refused: row 4: 'keine davon' needs a remark"),
         ([("Extraktion", ""), *VALID[1:]], {},
-         "refused: row 1: 'Extraktion' on an answer without extractor"),
+         "refused: 'Extraktion' on an answer without extractor (rows not named: the sheet's column "
+         "extraktor shows them)"),
     ],
 )  # fmt: skip
 def test_a_sheet_filled_against_the_rules_is_refused_by_row_number(
@@ -313,4 +314,30 @@ def test_sources_whose_passage_keys_no_cell_was_ever_given_refuse_the_sheet(tmp_
     assert capsys.readouterr().out == (
         "refused: no passage key of a source was ever supplied in a cell of the run\n"
     )
+    assert not world["sheet"].exists()
+
+
+def test_neither_the_sheet_nor_the_count_is_written_into_the_run_folder(tmp_path: Path, capsys):
+    world, sheet = written(tmp_path)
+    fill(sheet, VALID)
+    key = (world["run"] / "key.json").read_bytes()
+    capsys.readouterr()
+
+    counted = count(world, sheet, world["run"] / "key.json")
+    sheet_code = zc.main(["sheet", str(world["run"]), *sheet_args(world), "--out",
+                          str(world["run"] / "ursachen")])  # fmt: skip
+
+    assert (counted, sheet_code) == (2, 2)
+    assert capsys.readouterr().out == "refused: the output lies in the run folder\n" * 2
+    assert (world["run"] / "key.json").read_bytes() == key
+    assert not (world["run"] / "ursachen").exists()
+
+
+def test_a_post_hoc_answer_given_twice_is_refused(tmp_path: Path, capsys):
+    world = invented(tmp_path)
+    args = [*sheet_args(world), "--post-hoc", "Y06:nein"]
+
+    code = zc.main(["sheet", str(world["run"]), *args, "--out", str(world["sheet"])])
+
+    assert code == 1 and capsys.readouterr().out == "stopped: ValueError\n"
     assert not world["sheet"].exists()

@@ -84,8 +84,9 @@ def booked(  # noqa: PLR0913
     ]  # fmt: skip
 
 
-def invented_run(root: Path) -> Path:
-    """A protected run folder in the shapes ``z4_run`` writes, every value invented."""
+def invented_run(root: Path, tier: str = "dev") -> Path:
+    """A run folder in the shapes ``z4_run`` writes, every value invented (two questions, so a
+    ``dev`` set: a protected run publishes whole variants of at least 20 cells)."""
 
     folder = root / "run"
     records, generator_book = [], [{"event": "pin", "ledger": "z4-ledger.jsonl",
@@ -105,7 +106,7 @@ def invented_run(root: Path) -> Path:
                      "cache_creation_input_tokens": 1, "thinking_tokens": 3}
             generator_book += booked(call_id, RUN, cost, usage, n * 10, n * 10 + 3)
         records.append({
-            "run_id": RUN, "set_id": "z4-erfunden-v1", "tier": "primary",
+            "run_id": RUN, "set_id": "z4-erfunden-v1", "tier": tier,
             "questions_sha256": QUESTIONS_SHA, "question_id": qid,
             "question_sha256": f"{qid}-hash".ljust(64, "0"), "family_id": f"F-erfunden-{qid[-1]}",
             "use_case": "UC1", "variant": variant, "repetition": 1,
@@ -132,7 +133,7 @@ def invented_run(root: Path) -> Path:
         "non_answers": [{"question_id": "Frage-2", "variant": "B", "repetition": 1,
                          "outcome": "invalid_answer", "detail": "schema_invalid"}]}))  # fmt: skip
     write(folder / "matrix" / "run.json", json.dumps({
-        "run_id": RUN, "set_id": "z4-erfunden-v1", "tier": "primary",
+        "run_id": RUN, "set_id": "z4-erfunden-v1", "tier": tier,
         "questions_sha256": QUESTIONS_SHA,
         "settings": {"decoding": {"max_output_tokens": 32000,
                                   "pinned": [["effort", "high"], ["thinking", "adaptive"]]}},
@@ -157,7 +158,7 @@ def invented_run(root: Path) -> Path:
     lines(folder / "books" / "z4-ledger.jsonl", generator_book)
     write(folder / "summary.json", json.dumps({
         "format": "tarifhub-z4-run/2", "run_id": RUN, "created_at": at(0),
-        "set": {"set_id": "z4-erfunden-v1", "tier": "primary", "questions_sha256": QUESTIONS_SHA},
+        "set": {"set_id": "z4-erfunden-v1", "tier": tier, "questions_sha256": QUESTIONS_SHA},
         "generator": {"family": "claude", "model": MODEL},
         "matrix": {"cells": 6, "outcomes": {"answer": 5, "invalid_answer": 1}, "stopped": None},
         "packet": {"sha256": "p" * 64, "answers": 2, "questions": ["Frage-1", "Frage-2"],
@@ -266,7 +267,7 @@ def test_the_generator_s_calls_tokens_cost_and_latency_are_summed_per_variant(tm
     assert total["passages_supplied_per_cell_median"] == 7.5
     assert total["extractor"] == {"passages": 15, "valid": 14, "records": 7, "errors": 1}
     assert usage["run_id"] == RUN
-    assert usage["set"] == {"set_id": "z4-erfunden-v1", "tier": "primary", "questions_sha256": QUESTIONS_SHA}
+    assert usage["set"] == {"set_id": "z4-erfunden-v1", "tier": "dev", "questions_sha256": QUESTIONS_SHA}
     assert usage["generator"] == {"model": MODEL, "effort": "high", "max_output_tokens": 32000}
     assert usage["extractor"] == "z3-regex"
 
@@ -476,3 +477,48 @@ def test_files_changed_since_a_time_are_counted_and_only_names_of_the_fixed_list
         "modified between 2096-10-02T07:16Z and 2096-10-02T07:16Z",
     ]
     assert "Frage-1" not in printed
+
+
+def test_a_protected_run_with_a_variant_of_fewer_than_20_cells_is_not_published(tmp_path: Path, capsys):
+    folder = invented_run(tmp_path, tier="primary")  # two cells per variant
+
+    code = zu.main(["usage", str(folder), "--out", str(tmp_path / "usage.json")])
+
+    assert code == 3
+    assert capsys.readouterr().out == (
+        "stopped: mismatch: cells of the smallest variant against the least a protected run "
+        "publishes: 2 against 20\n"
+    )
+    assert not (tmp_path / "usage.json").exists()
+
+
+def test_a_run_whose_variants_do_not_hold_every_planned_question_is_not_published(
+    tmp_path: Path, capsys
+):
+    folder = invented_run(tmp_path)
+    run_json = folder / "matrix" / "run.json"
+    run_json.write_text(run_json.read_text(encoding="utf-8").replace(
+        '"questions": ["Frage-1", "Frage-2"]', '"questions": ["Frage-1", "Frage-2", "Frage-3"]'),
+        encoding="utf-8")  # fmt: skip
+
+    code = zu.main(["usage", str(folder), "--out", str(tmp_path / "usage.json")])
+
+    assert code == 3
+    assert capsys.readouterr().out == "stopped: mismatch: A cells against the planned questions: 2 against 3\n"
+
+
+def test_tokens_that_disagree_with_the_books_stop_the_command(tmp_path: Path, capsys):
+    folder = invented_run(tmp_path)
+    records = folder / "matrix" / "records.jsonl"
+    rows = [json.loads(line) for line in records.read_text(encoding="utf-8").splitlines()]
+    rows[0]["calls"][0]["input_tokens"] += 1
+    lines(records, rows)
+    catalogue_unchanged = (folder / "matrix" / "catalogue.json").read_text(encoding="utf-8")
+
+    code = zu.main(["usage", str(folder), "--out", str(tmp_path / "usage.json")])
+
+    assert code == 3
+    assert capsys.readouterr().out == (
+        "stopped: mismatch: generator calls whose tokens the books settled otherwise: 0 against 1\n"
+    )
+    assert (folder / "matrix" / "catalogue.json").read_text(encoding="utf-8") == catalogue_unchanged

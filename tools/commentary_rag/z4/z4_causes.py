@@ -17,7 +17,9 @@ never per answer, per variant or per family; the rater's remarks stay in the she
   rows and their fixed columns as written, exactly one cause of the list per row, a remark
   where "keine davon" is chosen, "Extraktion" only on an answer of variant C) and writes the
   publishable count per cause with the sheet's SHA-256, the date and the definitions used. A
-  problem is printed by row number, never by answer. Before it writes, it checks that the
+  problem is printed by row number, never by answer, and "Extraktion" on an answer of another
+  variant without its row (a row number would tell which rows are of C). The post-hoc answers are
+  published as a number, not by ID. Before it writes, it checks that the
   counts, read with the verdicts per variant already published, do not fix the variant of a
   post-hoc answer (the one answer of the unit a published page names).
 
@@ -142,6 +144,8 @@ def rows(folder: Path, questions_path: Path, rating_path: Path, register_path: P
     if any(v not in VERDICTS for v in rated.values()):
         raise ValueError("a rating outside the codes")
     unit = [(aid, verdict) for aid, verdict in rated.items() if verdict != "ja"]
+    if len({aid for aid, _ in post_hoc}) != len(post_hoc):
+        raise ValueError("a post-hoc answer given twice")
     for aid, verdict in post_hoc:
         if aid in rated or verdict not in VERDICTS[1:]:
             raise ValueError("a post-hoc answer must lie outside the reference and not be ja")
@@ -232,7 +236,7 @@ def checked(fixed: Sequence[Mapping], definitions: Mapping, table: Sequence[Mapp
             f"the rows differ from the {len(fixed)} written ones (a row, an answer ID or a "
             "hint was changed)"
         )
-    names, problems = [name for name, _ in CAUSES], []
+    names, problems, wrong_extraction = [name for name, _ in CAUSES], [], False
     for n, (row, variant) in enumerate(zip(table, variants, strict=True), start=1):
         cause = row.get("ursache", "")
         if not cause:
@@ -242,7 +246,10 @@ def checked(fixed: Sequence[Mapping], definitions: Mapping, table: Sequence[Mapp
         elif cause == NONE_OF_THESE and not row.get("bemerkung"):
             problems.append(f"row {n}: '{NONE_OF_THESE}' needs a remark")
         elif cause == "Extraktion" and variant != "C":
-            problems.append(f"row {n}: 'Extraktion' on an answer without extractor")
+            wrong_extraction = True
+    if wrong_extraction:
+        problems.append("'Extraktion' on an answer without extractor (rows not named: the sheet's "
+                        "column extraktor shows them)")  # fmt: skip
     if problems:
         raise Refused("; ".join(problems))
     return [row["ursache"] for row in table]
@@ -269,7 +276,7 @@ def count(folder: Path, fixed: Sequence[Mapping], sheet: Path, post_hoc: Sequenc
         "rater": RATER,
         "assigned_on": date,
         "unit": {"answers": len(fixed), "from_e1": dict(sorted(from_e1.items())),
-                 "post_hoc": list(post_hoc)},  # fmt: skip
+                 "post_hoc": len(post_hoc)},  # fmt: skip
         "definitions": [{"cause": c, "definition": d} for c, d in CAUSES],
         "counts": counts,
         "sheet_sha256": hashlib.sha256(Path(sheet).read_bytes()).hexdigest(),
@@ -300,6 +307,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         post_hoc = [tuple(item.split(":", 1)) for item in args.post_hoc]
+        if args.folder.resolve() in [args.out.resolve(), *args.out.resolve().parents]:
+            raise Refused("the output lies in the run folder")
         if args.command == "sheet":
             fixed = rows(args.folder, args.questions, args.reference, args.register, post_hoc)
             out = zq.require_local(args.out)

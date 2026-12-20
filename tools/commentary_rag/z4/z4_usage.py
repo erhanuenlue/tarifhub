@@ -16,8 +16,11 @@ paths only, never a row, a question, an answer, a passage or an ID:
   generator's cells, outcomes, calls, tokens, cost, latency, searches, passages supplied and
   variant C's extractor counts; per judge model its calls, tokens, cost and seconds from
   reservation to settlement. Every published field is built here; nothing is copied through,
-  and the smallest unit is a whole variant. The sums are checked against the books, the
-  catalogue and the run's summary before anything is written.
+  and the smallest unit is a whole variant: every variant must hold every planned question, and
+  a set other than ``dev`` at least ``MIN_CELLS`` cells per variant. Before anything is written,
+  the generator's calls, tokens and cost are checked against the books and the summary, the
+  judges' calls and cost against the summary, and the outcomes and extractor errors against the
+  catalogue; latencies, searches and passages come from the cell records alone.
 
 An error is printed by its class only (``stopped: <class>``, exit 1): its message may quote a
 row of the run.
@@ -65,6 +68,7 @@ SETTLED = ("usage", "reservation")  # a call's basis once it is settled ("releas
 TIERS = ("primary", "retrospective", "dev")
 PLAIN = r"[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}"  # a model or set name
 SHA256 = r"[0-9a-f]{64}"
+MIN_CELLS = 20  # the smallest published unit of a protected run: a whole variant of its 20 questions
 COMMIT = r"[0-9a-f]{7,40}"
 
 
@@ -314,11 +318,19 @@ def _equal(check: str, one, other) -> None:
         raise Mismatch(check, one, other)
 
 
-def check(doc: Mapping, records: Sequence[Mapping], book: Mapping, summary: Mapping,
-          catalogue: Mapping) -> None:  # fmt: skip
-    """Every published sum against a second reading: the books, the summary, the catalogue."""
+def check(doc: Mapping, records: Sequence[Mapping], book: Mapping, summary: Mapping,  # noqa: PLR0913
+          catalogue: Mapping, planned: int) -> None:  # fmt: skip
+    """The unit of publication, and the sums against a second reading: the books, the summary,
+    the catalogue (``usage``'s docstring names which)."""
 
     run_id = doc["run_id"]
+    for v in VARIANTS:
+        _equal(f"{v} cells against the planned questions", doc["variants"][v]["cells"], planned)
+    if doc["set"]["tier"] != "dev":
+        smallest = min(doc["variants"][v]["cells"] for v in VARIANTS)
+        if smallest < MIN_CELLS:
+            raise Mismatch("cells of the smallest variant against the least a protected run "
+                           "publishes", smallest, MIN_CELLS)  # fmt: skip
     _equal("run ID against the summary", run_id, summary["run_id"])
     _equal("records of another run", 0, sum(r["run_id"] != run_id for r in records))
     total = doc["variants"]["total"]
@@ -334,6 +346,15 @@ def check(doc: Mapping, records: Sequence[Mapping], book: Mapping, summary: Mapp
         "generator calls whose cost the books settled otherwise",
         0,
         sum(int(c["cost_micro_usd"]) != int(book[i]["cost_micro_usd"]) for i, c in calls.items()),
+    )
+    _equal(
+        "generator calls whose tokens the books settled otherwise",
+        0,
+        sum(
+            (c.get("input_tokens"), c.get("output_tokens"))
+            != tuple((book[i].get("usage") or {}).get(k) for k in ("input_tokens", "output_tokens"))
+            for i, c in calls.items()
+        ),
     )
     _equal("generator cost against the summary", total["cost_micro_usd"],
            summary["cost"]["generator_micro_usd"])  # fmt: skip
@@ -413,7 +434,7 @@ def usage(folder: Path) -> dict:
         "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "run_code_commit": None if run["code_commit"] is None else _plain(run["code_commit"], COMMIT),
     }
-    check(doc, records, book, summary, catalogue)
+    check(doc, records, book, summary, catalogue, len(run["questions"]))
     return doc
 
 
