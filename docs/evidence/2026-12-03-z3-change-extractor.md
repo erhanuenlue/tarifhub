@@ -109,7 +109,9 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 
 ## Hand check
 
-`extractor_dataset.py check-sheet` writes one row per used label (train sentences with at most 3 codes and every dev sentence: 132 rows, 111 changes and 21 named-unchanged positions, with both spans as offsets and as text) and marks a deterministic 20 percent sample (27 rows, by SHA-256 of seed, sentence and position). Nothing is marked as checked. Every test gold span is to be checked by hand before the test run (ZB1); no test gold has been built.
+`extractor_dataset.py check-sheet` writes one row per used label (train sentences with at most 3 codes and every dev sentence: 132 rows, 111 changes and 21 named-unchanged positions, with both spans as offsets and as text) and marks a deterministic 20 percent sample per label kind, rounded up, by SHA-256 of seed, sentence and position: 28 rows, 23 of the 111 changes and 5 of the 21 named-unchanged positions. This page said 27 rows until 2026-12-19; the script marks 28. The 28 rows, each with its sentence, its label and both spans, and the points to check stand in the [hand-check sheet](2026-12-20-z3-label-hand-check.md); all are train (20) or dev (8) material of the frozen split.
+
+**The hand check is not done as of 2026-12-19.** No row is checked, so every label and span on this page is a silver label. Every test gold span is to be checked by hand before the test run (ZB1); no test gold has been built.
 
 ## Limits
 
@@ -118,6 +120,7 @@ No arm invented a position or a number. The regex arm's recall is 1 by construct
 - Evidence and reason spans are rule-based silver spans; evidence-span F1 measures agreement with rule E, not with hand spans. Character offsets are hard for the models: every evidence span the adapters gave was [0, 100], whatever the sentence, and the mean offset error of the few matched predictions is about 100 characters.
 - The frozen contract counts a string `art` as invalid; the diagnostic shows that this decides the base-versus-adapter ordering on dev.
 - The P13 dev-set families are train now, so the P13 dev comparison is no clean dev check (split worker, finding 2).
+- What changed against the plan of interim report 1 (record counts, test records, hand check, usage rights) is set out with its reason in [Changes since the interim reports](../method/changes-since-interim-reports.md).
 - The protocol was fixed before the first run and not tuned. A configuration that reproduces the training targets (chosen by a train-only criterion, for example the decision-token accuracy above) is untested; changing it now needs a recorded decision before any further dev comparison.
 
 ## Measurement logs
@@ -159,6 +162,8 @@ Each of these fits the measurements above; none was tested as a cause.
 - The training and validation loss fell while greedy decoding still chose the empty list: the loss is spread over the whole target, while the abstention is decided at one token (median margin -0.375 nats for seed 0).
 - The adapters may have learned to abstain where the sentence gives no cue: labels come from the list diff, and the sentence often does not say what changed (calibration above).
 - The three train answers where the GGUF exports differ from the native adapter: small numeric differences may flip a near tie at the abstention token.
+- The training set may be too small to move that decision: 66 sentences with 80 gold entries, where the literature names a few hundred to a few thousand examples for fine-tuning (Huyen, 2025, pp. 309, 335, 340; ZB4, 5.4).
+- The dev families carry one kind of change only (text, 17 of 17), so the dev comparison cannot show how the adapters treat the other three kinds.
 
 What would test the causes of the abstention is named under Limits: a configuration chosen by a train-only criterion, which needs a recorded decision before any further dev comparison.
 
@@ -166,18 +171,43 @@ What would test the causes of the abstention is named under Limits: a configurat
 
 Added 12 December 2026.
 
-- **Adapted modules:** the adapter configuration of the repeat run (`tools/commentary_rag/results/2026-12-12-z3-repeat/adapter-seed-0/adapter_config.json`) sets rank 8, scale 20, dropout 0, 8 layers and 66 training items and names no target modules; `extractor_mlx.py` calls `linear_to_lora_layers` without a `keys` entry, so the library default applies. The adapted module names are not recorded in the repository. Read from the source of mlx-lm 0.32.2, not from the adapter weights (which are not committed): without `keys`, `mlx_lm/tuner/utils.py` converts every linear and embedding module of the last `num_layers` decoder blocks, and a decoder block of `mlx_lm/models/qwen3.py` holds the linear modules `self_attn.q_proj`, `self_attn.k_proj`, `self_attn.v_proj`, `self_attn.o_proj`, `mlp.gate_proj`, `mlp.up_proj` and `mlp.down_proj` (no embedding). By that reading these seven projections in the last 8 blocks were adapted; the weights file of a run would confirm it.
+- **Adapted modules:** the adapter configuration of the repeat run (`tools/commentary_rag/results/2026-12-12-z3-repeat/adapter-seed-0/adapter_config.json`) sets rank 8, scale 20, dropout 0, 8 layers and 66 training items and names no target modules; `extractor_mlx.py` calls `linear_to_lora_layers` without a `keys` entry, so the library default applies. The adapted module names are not recorded in the repository. Read from the source of mlx-lm 0.32.2, not from the adapter weights (which are not committed): without `keys`, `mlx_lm/tuner/utils.py` converts every linear and embedding module of the last `num_layers` decoder blocks, and a decoder block of `mlx_lm/models/qwen3.py` holds the linear modules `self_attn.q_proj`, `self_attn.k_proj`, `self_attn.v_proj`, `self_attn.o_proj`, `mlp.gate_proj`, `mlp.up_proj` and `mlp.down_proj` (no embedding). By that reading these seven projections in the last 8 blocks were adapted; the weights file of a run would confirm it. Checked again on 2026-12-20: the repeat run's `adapter_config.json` and `train-log.json` name no module and no count of trainable parameters, and a search of this Apple M1 Pro (32 GB) on 2026-12-20 found the adapter weights of neither run, so the reading from the library source is all there is.
+
+## Labelling criteria
+
+Added 2026-12-19. Interim report 1 planned annotation guidelines (ZB1, 4.3, phase 1). No stand-alone guideline was written, and no reason was recorded at the time. The criteria the labels follow are written where they are applied:
+
+- the gold rules of the change records: the module docstring of `tools/commentary_rag/extractor_dataset.py` (rules 1 to 8 of the specification of 1 December 2026, the "stated number" test of `change_extractor.is_stated`, rules E and R for the spans), summarised under "Data" above;
+- the answer rubric of the commentary pilot: `tools/commentary_rag/rubric.json`, AI-drafted and still marked provisional;
+- the rating guide of the Z4 reference: `tools/commentary_rag/z4/BEWERTUNGSANLEITUNG.md`.
+
+The [hand-check sheet](2026-12-20-z3-label-hand-check.md) repeats, for the extractor labels, the points a checker decides on.
+
+## Usage rights of the BAG texts
+
+Added 2026-12-19. Interim report 1 planned to clarify the usage rights of the source texts before training and to document them (ZB1, 4.1, Table 3, and 6). That was not done before the training of 2 December 2026, and no reason was recorded at the time.
+
+The footer link "Rechtliches" of the BAG's website (https://www.bag.admin.ch/de) leads to the legal notice of the federal authorities, https://www.admin.ch/gov/de/start/rechtliches.html, retrieved on 2026-12-20. Its section on copyright, headed "Copyright, Bundesbehörden der Schweizerischen Eidgenossenschaft", says:
+
+> "Die auf den Websites der Bundesbehörden enthaltenen Informationen werden der Öffentlichkeit zugänglich gemacht. Durch das Herunterladen oder Kopieren von Inhalten, Bildern, Fotos oder anderen Dateien … werden keinerlei Rechte bezüglich der Inhalte übertragen."
+>
+> "Die Urheber- und alle anderen Rechte an Inhalten … auf den Websites der Bundesbehörden gehören ausschliesslich diesen oder den speziell genannten Rechtsinhabern. Für die Reproduktion jeglicher Elemente ist die schriftliche Zustimmung der Urheberrechtsträger im Voraus einzuholen."
+
+The BAG's own page behind its footer link "Impressum", "Ergänzende Informationen zur Datennutzung" (https://www.bag.admin.ch/de/ergaenzende-informationen-zur-datennutzung, published 24 March 2022, retrieved on 2026-12-20), says "Diese Webseite www.bag.admin.ch und deren Inhalt stellen wir ohne kommerzielles Interesse zur Verfügung." and states no terms for reuse. Neither page speaks of the published PDF documents in particular or of training a model.
+
+**Usage rights for training: not established.** The notice asks for written consent before any reproduction; none was requested, and none is recorded. Whether an exception in law covers the training or the quotations was not examined. What follows in the repository: the adapters and the dataset files are not published (the weights and the JSONL files are not committed; the records are rebuilt from the public documents by `tools/commentary_rag/probe_records/`), and the BAG sentences that this page, the hand-check sheet and other evidence pages quote for citations and checks stand under the same open question.
 
 ## Where each part is
 
-| Item asked for | Where |
-|---|---|
-| Code | `tools/commentary_rag/probe_records/` (records build), `extractor_dataset.py`, `change_extractor.py`, `extractor_mlx.py`, `extractor_dev_report.py`, `extractor_metrics.py`, `extractor_test_eval.py`, `extractor_export.py` (all under `tools/commentary_rag/`) |
-| Data provision | `tools/commentary_rag/probe_records/README.md` and `inputs.json` (the 53 public BAG documents with URL and SHA-256), `tools/commentary_rag/split/` (frozen split), section "Data" |
-| Settings | Section "Rendering, decoding and training", `tools/commentary_rag/extractor_h2_freeze.json`, `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` |
-| Measurement logs | `tools/commentary_rag/results/2026-12-12-z3-repeat/` (repeat run of 12 December 2026, section "Repeat run of 12 December 2026"); of the original run only the per-seed table remains, its run folder was not kept (section "Measurement logs") |
-| Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py`; the test evaluation (`extractor_test_eval.py`) is frozen and not run |
-| Plausible causes | Section "Plausible causes (not tested)" and "Limits" |
+| Item asked for | Where | What is missing |
+|---|---|---|
+| Code | `tools/commentary_rag/probe_records/` (records build), `extractor_dataset.py`, `change_extractor.py`, `extractor_mlx.py`, `extractor_dev_report.py`, `extractor_metrics.py`, `extractor_test_eval.py`, `extractor_export.py` (all under `tools/commentary_rag/`) | nothing |
+| Data provision | `tools/commentary_rag/probe_records/README.md` and `inputs.json` (the 53 public BAG documents with URL and SHA-256), `tools/commentary_rag/split/` (frozen split), section "Data" | the dataset files themselves (rebuilt byte for byte by the commands under Reproduce, not committed); the usage rights (section "Usage rights of the BAG texts": not established) |
+| Labelling criteria | Section "Labelling criteria" | a stand-alone annotation guideline |
+| Settings | Section "Rendering, decoding and training", `tools/commentary_rag/extractor_h2_freeze.json`, `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja` | the names of the adapted modules, read from the library source and not from a weights file (section "What this page does not yet record") |
+| Measurement logs | `tools/commentary_rag/results/2026-12-12-z3-repeat/` (repeat run of 12 December 2026, section "Repeat run of 12 December 2026") | the run folder of 2 December 2026, not kept (section "Measurement logs"); the adapter weights and dev answers of either run, hashed in `SHA256SUMS` but not committed |
+| Evaluation | Sections "Results on the dev families" and "Export", `extractor_metrics.py`, `extractor_dev_report.py` | the test gold, not built; the one-time test evaluation (`extractor_test_eval.py`), frozen and not run; the hand check of the silver labels, not done as of 2026-12-19 (section "Hand check") |
+| Interpretation | Sections "Plausible causes (not tested)" and "Limits" | a test of any cause: each is a hypothesis |
 
 ## Reproduce
 

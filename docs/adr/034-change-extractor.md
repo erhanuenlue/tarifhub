@@ -1,6 +1,6 @@
 # ADR-034: The change extractor is an experiment outside the value path, trained and served locally
 
-*Status: Proposed (kept deliberately: an experiment outside the value path; H2 is not decidable on the material so far and the hand check of the silver labels is open) · Date: 2026-12-02 · Decider: Erhan (+ analysis by a coding agent)*
+*Status: Proposed, implemented and measured on development data (state on 2026-12-19: the extractor, its frozen evaluation and the export are built; the dev comparison ran on 2 December 2026 and its repeat of 12 December 2026 gave the same recorded values; H2 is not decidable on the material so far; the test evaluation has not run; the hand check of the silver labels is not done; the usage rights of the BAG texts for training are not established, see the evidence page) · Date: 2026-12-02 · Decider: Erhan (+ analysis by a coding agent)*
 
 Evidence: [Z3 change extractor, matched base-versus-LoRA comparison](../evidence/2026-12-03-z3-change-extractor.md)
 
