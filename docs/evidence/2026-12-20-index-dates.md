@@ -107,7 +107,7 @@ One read-only Codex review (model `gpt-6.3-astra`, reasoning effort `ultra`, cod
 - **Two ingests at once** (P2): an undated ingest of the same bytes publishing between the dated ingest's check and its transaction turned the new date into a duplicate. **Correction** (`4512bd4`): the comparison runs again under the write lock. Test `test_a_date_stated_while_another_ingest_records_the_bytes_undated_is_refused`: red before (no refusal), green after.
 - **The measurements and the product index** (P3): the limits said every published measurement read through the product index, which `run_index_eval.py` does not. **Correction:** the limit and row Z-04 now say that the product searches through the product index and that only `run_index_eval.py` with `--dates` reads the dates file.
 
-**Recheck of the corrections only:** pending.
+**Recheck of the corrections only** (`f90c94f..61bbe9d`; model `gpt-6.3-astra`, reasoning effort `ultra`, codex-cli 0.179.0, read-only, with the changed files, the dates file, the page record and the three manifests): all three resolved, no new defect against the criteria. The recheck could not compare the printed sizes with the originals, which were not in its checkout; this record compares them in 17 of 17.
 
 ## Limits
 
