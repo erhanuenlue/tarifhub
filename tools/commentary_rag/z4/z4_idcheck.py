@@ -9,7 +9,8 @@ Two searches, each with the same search on its source as the positive control:
 
 An ID counts only as a whole token: not inside a longer name of letters, digits and
 underscores. The added lines are those of ``git diff`` from the merge base of ``--base`` to the
-work tree. The command prints numbers of IDs and lines only, never an ID; an error by its class.
+work tree; ``git diff`` does not see untracked files, so the check refuses to run while any
+exists. The command prints numbers of IDs and lines only, never an ID; an error by its class.
 """
 
 from __future__ import annotations
@@ -23,6 +24,10 @@ from collections.abc import Iterable
 from pathlib import Path
 
 LEDGERS = "books"
+
+
+class Untracked(Exception):
+    """Files git does not track lie in the work tree: their lines would go unsearched."""
 
 
 def _jsonl(path: Path) -> list[dict]:
@@ -47,6 +52,9 @@ def added_lines(repo: Path, base: str) -> tuple[str, int, int]:
         return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True,
                               text=True).stdout  # fmt: skip
 
+    untracked = git("ls-files", "--others", "--exclude-standard").splitlines()
+    if untracked:
+        raise Untracked(len(untracked))
     start = git("merge-base", base, "HEAD").strip()
     lines, files, current = [], set(), None
     for line in git("diff", "--unified=0", "--no-color", "--no-ext-diff", start).splitlines():
@@ -106,6 +114,9 @@ def main(argv: list[str] | None = None) -> int:
                 f"{label}: {sizes}{extra}; found in {where} (positive control): "
                 f"{len(found(every, control))} of {len(every)}; in the added lines: {hits}"
             )
+    except Untracked as error:
+        print(f"refused: {error.args[0]} untracked files; add or remove them first")
+        return 2
     except Exception as error:  # noqa: BLE001 - a message may quote an ID: the class only
         print(f"stopped: {type(error).__name__}")
         return 1

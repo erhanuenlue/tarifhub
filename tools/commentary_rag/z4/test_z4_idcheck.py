@@ -92,3 +92,15 @@ def test_a_change_without_any_id_counts_zero_everywhere(tmp_path: Path, capsys):
     assert out[1].endswith("in the added lines: 0 question IDs, 0 family IDs")
     assert out[2].endswith("in the added lines: 0 call IDs, 0 passage keys, 0 answer IDs")
     assert not any(word in "\n".join(out) for word in ("Y07", "pk-geheim", "Frage-7", CALL))
+
+
+def test_untracked_files_refuse_the_check_because_git_diff_does_not_see_them(tmp_path: Path, capsys):
+    w = world(tmp_path)
+    git(w["repo"], "switch", "-q", "-c", "change")
+    (w["repo"] / "neu.md").write_text("Y07\n", encoding="utf-8")
+
+    code = zi.main([str(w["run"]), "--freeze-record", str(w["record"]), "--base", "main",
+                    "--repo", str(w["repo"]), "--except", "Y58"])  # fmt: skip
+
+    assert code == 2
+    assert capsys.readouterr().out == "refused: 1 untracked files; add or remove them first\n"
