@@ -132,7 +132,8 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with th
     if next(iter(argv), "") != "record":
         print(__doc__)
         return 2
-    import analyst_store  # noqa: PLC0415 - the shell only
+    import analyst_api  # noqa: PLC0415 - the shell only
+    import analyst_store  # noqa: PLC0415
     import approval_sheet  # noqa: PLC0415
     import product_index  # noqa: PLC0415
     import run_question  # noqa: PLC0415
@@ -140,10 +141,17 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with th
     url = analyst_store.url_from_environment()
     if url is None:
         raise SystemExit("TARIFHUB_ANALYST_STORE_URL is not set")
+    # the lock of one approval of the served manifest, as the API applies it per request, before
+    # the comparison's index or dates are used (approval_sheet.load does the same)
+    approved = analyst_api.DOCUMENTS.approve()
     with analyst_store.Store(url) as store:
         comparison = store.comparison(approval_sheet.COMPARISON)
     if comparison is None:
         raise SystemExit("the prepared comparison is not in the store")
+    try:
+        analyst_api._refuse_locked(comparison, approved)
+    except analyst_api._Refusal as refusal:
+        raise SystemExit(f"refused: {refusal.title}") from None
     index_info = comparison["summary"]["index"]
     e5 = run_question._e5()
     index = product_index.open_index(url, e5)

@@ -273,3 +273,13 @@ def test_a_comparison_the_holdout_does_not_let_out_is_refused_before_a_brief_is_
     refused = api.post("/api/v1/evidence-answers", json={"comparison": stored, "positions": ["1368.00"]})
     assert refused.status_code == 409
     assert refused.json()["title"] == analyst_api._LOCKED_TITLE
+
+
+def test_the_query_recorder_refuses_a_comparison_the_holdout_does_not_let_out_before_it_is_used(stored, monkeypatch):
+    import approval_sheet  # noqa: PLC0415 - the recorder's comparison
+    import holdout  # noqa: PLC0415 - the lock this test closes
+
+    monkeypatch.setattr(holdout.Lock, "provenance", lambda self, sources: "locked")
+    monkeypatch.setattr(approval_sheet, "COMPARISON", stored)
+    with pytest.raises(SystemExit, match="^refused: " + analyst_api._LOCKED_TITLE):
+        evidence_queries.main(["record"])
