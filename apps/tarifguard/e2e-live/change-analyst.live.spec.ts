@@ -36,9 +36,9 @@ const shot = async (page: Page, name: string) => {
 const timings: Record<string, number> = {};
 
 test("UC1: two editions, three positions, every claim opens its original", async ({ page }) => {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await page.getByTestId("adhoc").locator("summary").click();
-  await expect(page.getByRole("heading", { name: "Change Analyst" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Vergleichsarm: alter Antwortweg");
   await expect(page.getByLabel("Von Fassung").locator("option")).toContainText(["1. Januar 2026", "1. Juli 2026"]);
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
   await page.getByLabel("Bis Fassung").selectOption("2026-07-01");
@@ -181,7 +181,7 @@ test("D1: a fresh answer names both official changes, cites the July relationshi
   // change, every denial is stopped by the release gate (e2e-live/denials.ts mirrors the service's rule; calibrated in
   // tests/unit/live-denials.test.ts).
   test.setTimeout(900_000);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await page.getByTestId("adhoc").locator("summary").click();
   await page.getByLabel("Von Fassung").selectOption("2026-01-01");
   await page.getByLabel("Bis Fassung").selectOption("2026-07-01");

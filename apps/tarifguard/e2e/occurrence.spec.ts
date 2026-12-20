@@ -18,7 +18,7 @@ const SENTENCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft.";
 async function openPosition(page: Page, code: string) {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: null } });
   expect(res.ok()).toBe(true);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const start = page.getByTestId("import-start");
   await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
   if (await start.isVisible()) await start.click();

@@ -1,0 +1,326 @@
+[
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-dcc4c014f1704950",
+  "revision": 1,
+  "created_at": "2026-12-20T00:53:38+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "4700.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausstehend",
+   "index_schema": null,
+   "index_revision": null,
+   "runs": []
+  },
+  "positions": [
+   {
+    "position": "4700.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "4700.00",
+      "change": {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "21.6",
+      "to_value": "16.6",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "-5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 25,
+        "find": [
+         "4700.00",
+         "21.6",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 1377,
+        "find": [
+         "4700.00",
+         "21.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 1384,
+        "find": [
+         "4700.00",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384"
+       }
+      ]
+     },
+     {
+      "kind": "notice",
+      "code": "no_reason",
+      "text": "Kein freigegebener Grund vorhanden",
+      "position": "4700.00",
+      "column": null,
+      "reference": null
+     },
+     {
+      "kind": "notice",
+      "code": "no_in_force",
+      "text": "Kein Inkrafttreten für diese Änderung freigegeben",
+      "position": "4700.00",
+      "column": null,
+      "reference": "Fassung vom 1. Juli 2026"
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "4700.00",
+      "column": null,
+      "reference": null
+     }
+    ]
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-dcc4c014f1704950",
+  "revision": 2,
+  "created_at": "2026-12-20T00:53:38+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "4700.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "4700.00"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p6/s2.5/5"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p3/s2.1/2"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p8/s4.2/1"
+      }
+     ]
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "4700.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "4700.00",
+      "change": {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "21.6",
+      "to_value": "16.6",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "-5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 25,
+        "find": [
+         "4700.00",
+         "21.6",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 1377,
+        "find": [
+         "4700.00",
+         "21.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 1384,
+        "find": [
+         "4700.00",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384"
+       }
+      ]
+     },
+     {
+      "kind": "notice",
+      "code": "no_reason",
+      "text": "Kein freigegebener Grund vorhanden",
+      "position": "4700.00",
+      "column": null,
+      "reference": null
+     },
+     {
+      "kind": "notice",
+      "code": "no_in_force",
+      "text": "Kein Inkrafttreten für diese Änderung freigegeben",
+      "position": "4700.00",
+      "column": null,
+      "reference": "Fassung vom 1. Juli 2026"
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "4700.00",
+      "column": null,
+      "reference": null
+     }
+    ]
+   }
+  ],
+  "pair": null,
+  "notices": []
+ }
+]

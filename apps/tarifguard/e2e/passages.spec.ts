@@ -13,7 +13,7 @@ const GENETIC = /\b62\d{2}\.\d{2}\b/; // the positions of footnote 1 of section 
 async function ask(page: Page): Promise<Locator> {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: "passages" } });
   expect(res.ok()).toBe(true);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const start = page.getByTestId("import-start");
   await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
   if (await start.isVisible()) await start.click();

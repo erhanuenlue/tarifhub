@@ -22,3 +22,13 @@ apps/tarifguard/tests/fixtures/analyst-demo.json:generic-api-key:10
 # allowlist in .gitleaks.toml does not match.
 docs/evidence/2026-12-18-pair-b/red/red-u-pytest.txt:generic-api-key:14
 docs/evidence/2026-12-18-pair-b/red/red-s-pytest.txt:generic-api-key:14
+
+# False positives (PR #220, evidence answer, 2026-12-20): two commits of the branch name the stored comparison's
+# SHA-256 key (ADR-035) in a code constant beside the word "KEY"; the constants are renamed since, so these two
+# commits alone carry the line and the squash commit carries none.
+6dab625b200f83805c64dc9125fae8dc6d70c373:tools/commentary_rag/approval_sheet.py:generic-api-key:44
+363259d5455865949fda224d20dfc440b9ba79a7:apps/tarifguard/tests/unit/evidence-answer.test.tsx:generic-api-key:29
+# The recorded block 1 inputs (generated once by evidence_fixtures.py block1) name a commentary passage by its
+# "passage_key" (document prefix, page, section, number, text hash); the one whose section carries no dot reads
+# to the rule as a token, not a secret.
+tools/commentary_rag/evidence_block1.json:generic-api-key:2443

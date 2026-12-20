@@ -22,7 +22,7 @@ const SECOND_CHECK = JSON.parse(
 async function ask(page: Page, name: string | null, position = "4700.00"): Promise<Locator> {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: name } });
   expect(res.ok()).toBe(true);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const start = page.getByTestId("import-start");
   await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
   if (await start.isVisible()) await start.click();

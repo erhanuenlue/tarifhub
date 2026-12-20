@@ -28,7 +28,7 @@ test.afterEach(async ({ request }) => {
 async function answered(page: import("@playwright/test").Page, name: string, codes: string[]) {
   const res = await page.request.put(`${MOCK_API}/api/v1/mock/agent-case`, { data: { case: "demo_" + name } });
   expect(res.ok()).toBe(true);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const start = page.getByTestId("import-start");
   await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
   if (await start.isVisible()) await start.click();

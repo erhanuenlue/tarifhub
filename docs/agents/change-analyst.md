@@ -337,6 +337,38 @@ The console's headline over a non-empty answer says only that each shown stateme
 no longer gives it; earlier run records keep it, and the reports read it as `brief_unconfirmed`. A kind the gate does not
 know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence: [2026-12-18](../evidence/2026-12-18-true-reason.md).
 
+### The evidence answer (Belegantwort): no model, no judge
+
+The product page `/change-analyst` answers with the evidence answer: `POST /api/v1/evidence-answers` with
+`{"comparison": "<key>", "positions": ["4700.00", "1368.00"]}` builds revision 1 (values, texts, approved sentences,
+fixed notices) from the stored comparison, its index revision and the checked originals; `POST
+/api/v1/evidence-answers/<answer_id>/search` adds the simple search's ranks as revision 2 (one hybrid ranking of 10
+passages for the question asked, a pair being one question; no follow-up search; it decides nothing shown). The
+question's vector is read from `tools/commentary_rag/evidence_queries.json`, recorded once offline with the index's e5
+model for exactly that index revision and its settings: at serve time no embedding model is loaded, and a question,
+index revision or setting the file does not hold gives the search state `nicht ermittelt`. No provider, key, release
+gate, judge or language model is on this path. The old answer path (`agent-runs`) is the comparison arm on
+`/change-analyst/vergleichsarm`.
+
+A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
+(`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's
+«SVMT» stays beside the lists' «SVTM»). The approval stays bound to the stored text and its SHA-256. A text card of the
+remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
+
+A commentary sentence is shown only with an approval in the approvals file (`TARIFHUB_EVIDENCE_APPROVALS`, in
+`environment.md`). The approval sheet and the file are written from the store, the index revision and the originals:
+
+```bash
+python tools/commentary_rag/approval_sheet.py build   # docs/evidence/2026-12-20-evidence-answer/approval-sheet.md
+python tools/commentary_rag/approval_sheet.py read    # the ticks into approvals.json
+python tools/commentary_rag/evidence_fixtures.py console   # the console's fixtures, TEST approvals only
+python tools/commentary_rag/evidence_fixtures.py block1    # tools/commentary_rag/evidence_block1.json for the tests
+python tools/commentary_rag/evidence_queries.py record     # the six questions' vectors, once, with the local e5 model
+```
+
+All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
+`record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
+
 ### Route C: the console's mock (stored fixtures, no model)
 
 ```bash

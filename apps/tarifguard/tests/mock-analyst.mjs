@@ -5,7 +5,7 @@
  * CI with no Python, no PDFs and no network. The LIVE test against the real API and originals is
  * e2e-live/ (playwright.analyst.config.ts). Port: MOCK_ANALYST_PORT or 8798.
  */
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 
 const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
@@ -58,7 +58,73 @@ const OCCURRENCE = JSON.parse(readFileSync(new URL("./fixtures/analyst-occurrenc
 const POSITIONS = { ...IMPORT.positions, [AMENDMENT.position.code]: AMENDMENT.position, ...OCCURRENCE.positions };
 const COUNTED = [...OCCURRENCE.pages, ...DEMO.pages];
 const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.page]: AMENDMENT.page };
-const state = { imports: 0, polls: 0, made: [], at: 0, agentCase: null };
+// The evidence answers (Belegantwort) of the real API, recorded from it (tools/commentary_rag/
+// evidence_fixtures.py): each file is [revision 1, revision 2] of one question (stale-comparison
+// only [revision 1]). "test-*" were recorded with TEST approvals, "empty-*" with none,
+// "stale-comparison" is an answer whose comparison is stale (one notice), "stale-position" the pair
+// 1368.00 + 4700.00 with 1368.00 stale, "missing-position" the same pair with no brief of 1368.00.
+// The mock serves them under a fresh answer ID per question,
+// as the API mints one, with mode "Mock" (the console shows the server's mode, never its own) and
+// the comparison asked for; nothing else of a recorded answer is changed.
+const EVIDENCE_DIR = new URL("./fixtures/evidence/", import.meta.url);
+const EVIDENCE = Object.fromEntries(
+  readdirSync(EVIDENCE_DIR)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, EVIDENCE_DIR), "utf8"))]),
+);
+const EVIDENCE_VARIANTS = ["test", "empty", "stale-comparison", "stale-position", "missing-position"];
+const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
+const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
+/** The recorded answer of a question in a variant ("test" when the tests set none). */
+function evidenceFixture(variant, positions) {
+  const asked = [...positions].sort().join("+");
+  const selection = PAIRS[asked] ?? asked;
+  if (PAIR_A_ONLY.includes(variant)) return selection === "pair-a" ? EVIDENCE[variant] : undefined;
+  return EVIDENCE[variant + "-" + selection];
+}
+/** Every source of a recorded answer, in its blocks, cards and bridges. */
+function evidenceSources(answer) {
+  const elements = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? []), ...answer.notices];
+  return elements.flatMap((e) => [
+    ...(e.sources ?? []).map((source) => ({ source, card: e })),
+    ...(e.bridges ?? []).flatMap((b) => b.sources.map((source) => ({ source, card: null }))),
+  ]);
+}
+const EVIDENCE_SOURCES = Object.values(EVIDENCE).flat().flatMap(evidenceSources);
+const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
+// A page view for every page place the recorded answers name: the asked mode, found, one box. A
+// stand-in, as the page image is: the real API's view of the place is its own (e2e-live/).
+const EVIDENCE_PAGES = new Map(
+  EVIDENCE_SOURCES.filter(({ source }) => source.mode !== "cells").map(({ source: s }) => [
+    placeKey(s.document_sha256, s.page, s.mode, s.find, s.mode === "text" ? s.occurrence : null),
+    {
+      sha256: s.document_sha256, page: s.page, pages: Math.max(999, s.page), width: 595, height: 842, mode: s.mode,
+      found: true, boxes: [{ x0: 0.08, y0: 0.42, x1: 0.92, y1: 0.47 }],
+      image: "/api/v1/sources/" + s.document_sha256 + "/pages/" + s.page + "/image",
+    },
+  ]),
+);
+// The workbook row of a text card's cell, where the captured brief holds no real view of it: the
+// cell of the column with the wording the card took from that edition (the card's own text).
+const EVIDENCE_CELLS = Object.fromEntries(
+  EVIDENCE_SOURCES.filter(({ source, card }) => source.mode === "cells" && card?.kind === "text").map(({ source: s, card }) => {
+    const from = s.edition === card.change.from_edition;
+    const cell = from ? card.from_cell : card.to_cell;
+    return [
+      s.document_sha256 + "/" + s.position,
+      {
+        sha256: s.document_sha256, edition: s.edition, sheet: "Deutsch", position: s.position, row: Number(cell.replace(/^[A-Z]+/, "")),
+        cells: [{ column: card.column, cell, raw: from ? card.from_text : card.to_text, contract_value: null }],
+      },
+    ];
+  }),
+);
+const state = {
+  imports: 0, polls: 0, made: [], at: 0, agentCase: null,
+  // the evidence case the tests set (PUT /api/v1/mock/evidence-case): its variant, a delay of the
+  // search, a problem in place of an answer, and the agent-runs route answering a status of its own
+  evidence: null, answers: new Map(), answerSeq: 0,
+};
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
 // comparison is listed as built by an earlier one (current: false); every later job changes nothing.
@@ -127,8 +193,96 @@ function problem(res, status, title, detail) {
   send(res, status, { type: "about:blank", title, status, detail }, "application/problem+json");
 }
 
+function readBody(req, then) {
+  let body = "";
+  req.on("data", (c) => (body += c));
+  req.on("end", () => {
+    let parsed;
+    try {
+      parsed = body ? JSON.parse(body) : undefined;
+    } catch {
+      parsed = undefined;
+    }
+    then(parsed);
+  });
+}
+
+const EVIDENCE_POSITION = /^\d{4}\.\d{2}$/;
+/** The question of an evidence answer, checked as the API checks it (analyst_api._evidence_question). */
+function evidenceQuestion(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) return null;
+  const keys = Object.keys(body).sort();
+  if (keys.join(",") !== "comparison,positions") return null;
+  const { comparison, positions } = body;
+  if (typeof comparison !== "string" || !/^[0-9a-f]{64}$/.test(comparison)) return null;
+  if (!Array.isArray(positions) || positions.length < 1 || positions.length > 2) return null;
+  if (!positions.every((p) => typeof p === "string" && EVIDENCE_POSITION.test(p))) return null;
+  if (new Set(positions).size !== positions.length) return null;
+  return { comparison, positions: [...positions].sort() };
+}
+
+/** A recorded revision as the mock serves it: the question's ID and comparison, mode "Mock". */
+function served(revision, id, comparison) {
+  return { ...structuredClone(revision), answer_id: id, mode: "Mock", question: { ...revision.question, comparison_key: comparison } };
+}
+
+function evidenceFailure(res, on) {
+  const fail = state.evidence?.fail;
+  if (!fail || fail.on !== on) return false;
+  problem(res, fail.status, fail.title, fail.detail);
+  return true;
+}
+
 createServer((req, res) => {
   const url = new URL(req.url, "http://mock");
+  if (req.method === "POST" && url.pathname === "/api/v1/evidence-answers") {
+    return readBody(req, (body) => {
+      if (evidenceFailure(res, "answer")) return;
+      const question = evidenceQuestion(body);
+      const refused = "name a stored comparison (64 hex digits) and one or two positions in the BAG notation";
+      if (!question) return problem(res, 422, "Auswahl nicht möglich", refused);
+      const recorded = evidenceFixture(state.evidence?.variant ?? "test", question.positions);
+      if (!recorded) return problem(res, 404, "Kein Mock-Fall", question.positions.join("+"));
+      state.answerSeq += 1;
+      const id = "ea-" + state.answerSeq.toString(16).padStart(16, "0");
+      state.answers.set(id, { recorded, comparison: question.comparison });
+      setTimeout(() => send(res, 200, served(recorded[0], id, question.comparison)), 150);
+    });
+  }
+  const search = /^\/api\/v1\/evidence-answers\/([^/]+)\/search$/.exec(url.pathname);
+  if (req.method === "POST" && search) {
+    return readBody(req, () => {
+      if (evidenceFailure(res, "search")) return;
+      const asked = /^ea-[0-9a-f]{16}$/.test(search[1]) ? state.answers.get(search[1]) : undefined;
+      if (!asked) return problem(res, 404, "Antwort unbekannt", "no evidence answer with this ID");
+      // a stale comparison runs no search: its revision 2 is revision 1 again, as on the API
+      const second = asked.recorded[1] ?? { ...asked.recorded[0], revision: 2 };
+      setTimeout(() => send(res, 200, served(second, search[1], asked.comparison)), state.evidence?.searchDelayMs ?? 400);
+    });
+  }
+  // Not a call of the real API, and one the console does not forward: the evidence case of the
+  // next questions. {"variant": "test" | "empty" | "stale-comparison" | "stale-position" | "missing-position" | null,
+  // "search_delay_ms": n, "fail": {"on": "answer" | "search", "status", "title", "detail"},
+  // "agent_runs": status}. null goes back to the default ("test", no failure).
+  if (req.method === "PUT" && url.pathname === "/api/v1/mock/evidence-case") {
+    return readBody(req, (body) => {
+      const variant = body?.variant ?? null;
+      if (variant !== null && !EVIDENCE_VARIANTS.includes(variant)) return problem(res, 404, "Kein Mock-Fall", String(variant));
+      state.evidence =
+        variant === null
+          ? null
+          : {
+              variant,
+              searchDelayMs: Number.isInteger(body.search_delay_ms) ? body.search_delay_ms : undefined,
+              fail: body.fail ?? null,
+              agentRuns: Number.isInteger(body.agent_runs) ? body.agent_runs : null,
+            };
+      send(res, 204, "");
+    });
+  }
+  if (req.method === "POST" && url.pathname === "/api/v1/agent-runs" && state.evidence?.agentRuns) {
+    return problem(res, state.evidence.agentRuns, "Agent nicht verfügbar", "the mock's agent-runs route is switched off");
+  }
   if (req.method === "POST" && url.pathname === "/api/v1/agent-runs") {
     let body = "";
     req.on("data", (c) => (body += c));
@@ -231,13 +385,15 @@ createServer((req, res) => {
   }
   if (parts[0] === "sources") {
     const [, sha, sub, page, last] = parts;
-    if (TAMPERED.has(sha)) return problem(res, 409, "Quelle weicht ab", "the local file's SHA-256 differs");
+    // the tampered sources are the old journey's control; while an evidence case is set, every
+    // original the recorded answers name is intact
+    if (TAMPERED.has(sha) && state.evidence === null) return problem(res, 409, "Quelle weicht ab", "the local file's SHA-256 differs");
     if (!sub) {
       res.writeHead(200, { "content-type": "application/pdf", "x-content-sha256": sha });
       return res.end("%PDF-1.4\n% mock original\n");
     }
     if (sub === "cells") {
-      const view = FIXTURE.cells[sha + "/" + url.searchParams.get("position")];
+      const view = FIXTURE.cells[sha + "/" + url.searchParams.get("position")] ?? EVIDENCE_CELLS[sha + "/" + url.searchParams.get("position")];
       return view ? send(res, 200, view) : problem(res, 404, "Position fehlt", "not in the fixture");
     }
     if (sub === "pages" && last === "image") return send(res, 200, pageImage(page), "image/svg+xml");
@@ -252,7 +408,10 @@ createServer((req, res) => {
           JSON.stringify(p.find) === JSON.stringify(url.searchParams.getAll("find")) &&
           String(p.occurrence ?? "") === (asked ?? ""),
       );
-      const view = counted?.view ?? own?.view ?? PAGES[sha + "/" + page];
+      const evidence = EVIDENCE_PAGES.get(
+        placeKey(sha, Number(page), url.searchParams.get("mode"), url.searchParams.getAll("find"), url.searchParams.get("occurrence")),
+      );
+      const view = counted?.view ?? own?.view ?? evidence ?? PAGES[sha + "/" + page];
       if (view) return send(res, 200, view);
       return send(res, 200, {
         sha256: sha, page: Number(page), pages: 999, width: 595, height: 842, mode: "none",

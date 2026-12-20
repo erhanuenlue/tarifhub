@@ -149,7 +149,7 @@ function page25(pdf: Buffer, testInfo: TestInfo): Buffer {
 }
 
 async function openPage25(page: Page): Promise<Locator> {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   await expect(page.getByTestId("edition-2026-01-01")).toContainText("importiert");
   await expect(page.getByTestId("edition-2026-07-01")).toBeVisible();
   if (await page.getByTestId("import-start").isVisible()) await page.getByTestId("import-start").click();

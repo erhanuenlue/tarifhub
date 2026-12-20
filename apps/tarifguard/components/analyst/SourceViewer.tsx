@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 import {
   type Anchor,
@@ -25,9 +25,28 @@ import {
  * with no link to it.
  */
 export function SourceViewer({ anchor, onClose }: { anchor: Anchor; onClose: () => void }) {
-  const [page, setPage] = useState<number | null>(anchor.page);
-  useEffect(() => setPage(anchor.page), [anchor]);
-  const marked = page === anchor.page;
+  const header = (
+    <>
+      <p className="text-xs font-medium uppercase tracking-wide text-muted">
+        {ROLE_LABELS[anchor.role] ?? anchor.role}
+      </p>
+      <h2 className="text-base font-semibold text-navy">
+        {CLAIM_LABELS[anchor.claim] ?? anchor.claim}, Fassung {longDate(anchor.edition)}
+      </h2>
+      <p className="font-mono text-xs text-muted" title={anchor.document_sha256}>
+        SHA-256 {anchor.document_sha256.slice(0, 16)}…
+      </p>
+    </>
+  );
+  return (
+    <SourceDrawer header={header} onClose={onClose}>
+      <OriginalPlace anchor={anchor} />
+    </SourceDrawer>
+  );
+}
+
+/** The drawer: a fixed header (what the original is) and the original below it. */
+export function SourceDrawer({ header, onClose, children }: { header: ReactNode; onClose: () => void; children: ReactNode }) {
   return (
     <div className="fixed inset-0 z-40 flex justify-end bg-ink-black/30" onClick={onClose}>
       <aside
@@ -38,17 +57,7 @@ export function SourceViewer({ anchor, onClose }: { anchor: Anchor; onClose: () 
         onClick={(event) => event.stopPropagation()}
       >
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-card px-5 py-4">
-          <div className="space-y-1">
-            <p className="text-xs font-medium uppercase tracking-wide text-muted">
-              {ROLE_LABELS[anchor.role] ?? anchor.role}
-            </p>
-            <h2 className="text-base font-semibold text-navy">
-              {CLAIM_LABELS[anchor.claim] ?? anchor.claim}, Fassung {longDate(anchor.edition)}
-            </h2>
-            <p className="font-mono text-xs text-muted" title={anchor.document_sha256}>
-              SHA-256 {anchor.document_sha256.slice(0, 16)}…
-            </p>
-          </div>
+          <div className="space-y-1">{header}</div>
           <button
             type="button"
             onClick={onClose}
@@ -57,14 +66,53 @@ export function SourceViewer({ anchor, onClose }: { anchor: Anchor; onClose: () 
             Schliessen
           </button>
         </header>
-        <div className="space-y-4 px-5 py-4">
-          {anchor.mode === "cells" ? (
-            <Cells anchor={anchor} />
-          ) : page !== null ? (
-            <Page anchor={anchor} page={page} marked={marked} onPage={setPage} />
-          ) : null}
-        </div>
+        <div className="space-y-4 px-5 py-4">{children}</div>
       </aside>
+    </div>
+  );
+}
+
+/**
+ * How the drawer shows a failed request. "problem": the API's own title and detail (the brief's
+ * drawer). "fixed": only the fixed title of its status (the evidence answer, which shows no text a
+ * service wrote: lib/evidence.ts problemTitle).
+ */
+export type ErrorText = "problem" | ((status: number) => string);
+
+/**
+ * The original of one anchor: its page with the marked place, or its workbook row. marks: the
+ * cells of the row to mark (the evidence answer names them); official: the BAG download of a
+ * workbook, linked beside the local copy.
+ */
+export function OriginalPlace({
+  anchor,
+  errors = "problem",
+  marks,
+  official,
+}: {
+  anchor: Anchor;
+  errors?: ErrorText;
+  marks?: string[];
+  official?: string | null;
+}) {
+  const [page, setPage] = useState<number | null>(anchor.page);
+  useEffect(() => setPage(anchor.page), [anchor]);
+  const marked = page === anchor.page;
+  if (anchor.mode === "cells") return <Cells anchor={anchor} errors={errors} marks={marks} official={official} />;
+  return page !== null ? <Page anchor={anchor} page={page} marked={marked} onPage={setPage} errors={errors} /> : null;
+}
+
+function ErrorBox({ error, errors }: { error: Problem; errors: ErrorText }) {
+  return (
+    <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="viewer-error">
+      {errors === "problem" ? (
+        <>
+          <p className="font-semibold">{error.title}</p>
+          <p>{error.detail}</p>
+        </>
+      ) : (
+        <p className="font-semibold">{errors(error.status)}</p>
+      )}
     </div>
   );
 }
@@ -74,11 +122,13 @@ function Page({
   page,
   marked,
   onPage,
+  errors,
 }: {
   anchor: Anchor;
   page: number;
   marked: boolean;
   onPage: (page: number) => void;
+  errors: ErrorText;
 }) {
   const [view, setView] = useState<PageView | null>(null);
   const [error, setError] = useState<Problem | null>(null);
@@ -98,7 +148,7 @@ function Page({
         const body = await res.json();
         if (!live) return;
         if (res.ok) setView(body as PageView);
-        else setError(body as Problem);
+        else setError({ ...(body as Problem), status: res.status });
       })
       .catch((err: Error) => live && setError({ title: "Nicht erreichbar", status: 0, detail: err.message }));
     return () => {
@@ -111,14 +161,7 @@ function Page({
   const local = "/api/analyst/sources/" + anchor.document_sha256 + "#page=" + page;
   const official = anchor.bag_url ? anchor.bag_url.replace(/#page=\d+$/, "") + "#page=" + page : null;
 
-  if (error) {
-    return (
-      <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="viewer-error">
-        <p className="font-semibold">{error.title}</p>
-        <p>{error.detail}</p>
-      </div>
-    );
-  }
+  if (error) return <ErrorBox error={error} errors={errors} />;
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
@@ -216,7 +259,17 @@ function Page({
   );
 }
 
-function Cells({ anchor }: { anchor: Anchor }) {
+function Cells({
+  anchor,
+  errors,
+  marks,
+  official,
+}: {
+  anchor: Anchor;
+  errors: ErrorText;
+  marks?: string[];
+  official?: string | null;
+}) {
   const [view, setView] = useState<CellsView | null>(null);
   const [error, setError] = useState<Problem | null>(null);
   useEffect(() => {
@@ -228,21 +281,14 @@ function Cells({ anchor }: { anchor: Anchor }) {
         const body = await res.json();
         if (!live) return;
         if (res.ok) setView(body as CellsView);
-        else setError(body as Problem);
+        else setError({ ...(body as Problem), status: res.status });
       })
       .catch((err: Error) => live && setError({ title: "Nicht erreichbar", status: 0, detail: err.message }));
     return () => {
       live = false;
     };
   }, [anchor]);
-  if (error) {
-    return (
-      <div className="blocked space-y-1 rounded-md px-4 py-3 text-sm" data-testid="viewer-error">
-        <p className="font-semibold">{error.title}</p>
-        <p>{error.detail}</p>
-      </div>
-    );
-  }
+  if (error) return <ErrorBox error={error} errors={errors} />;
   if (!view) return <p className="text-sm text-muted" data-testid="viewer-loading">Zeile wird gelesen…</p>;
   return (
     <div className="space-y-3" data-testid="cell-view">
@@ -262,7 +308,12 @@ function Cells({ anchor }: { anchor: Anchor }) {
         </thead>
         <tbody>
           {view.cells.map((cell) => (
-            <tr key={cell.cell} className="border-t border-line align-top" data-testid={"cell-" + cell.cell}>
+            <tr
+              key={cell.cell}
+              className={"border-t border-line align-top" + (marks?.includes(cell.cell) ? " bg-sky/10 outline outline-2 outline-sky" : "")}
+              data-testid={"cell-" + cell.cell}
+              data-marked={marks ? String(marks.includes(cell.cell)) : undefined}
+            >
               <td className="py-1.5 pr-3 text-body">{cell.column}</td>
               <td className="py-1.5 pr-3 font-mono text-navy">{cell.cell}</td>
               <td className="whitespace-pre-wrap break-words py-1.5 pr-3 font-mono text-xs text-body">
@@ -285,6 +336,16 @@ function Cells({ anchor }: { anchor: Anchor }) {
       >
         Arbeitsmappe herunterladen (lokal, hash-geprüft)
       </a>
+      {official ? (
+        <a
+          href={official}
+          target="_blank"
+          rel="noreferrer"
+          className="ml-4 text-sm text-blue underline underline-offset-2 hover:text-navy"
+        >
+          BAG-Original (bag.admin.ch)
+        </a>
+      ) : null}
     </div>
   );
 }

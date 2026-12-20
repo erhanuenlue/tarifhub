@@ -1,0 +1,432 @@
+import { z } from "zod";
+
+/**
+ * The evidence answer (Belegantwort) of the Change Analyst API: an answer that code builds from
+ * stored, checked evidence (tools/commentary_rag/evidence_answer.py, schema "evidence-answer/1").
+ * No model writes, orders or judges anything in it. The types below mirror that pydantic object
+ * field by field, and the zod schema refuses whatever it would refuse: an unknown field, a free
+ * notice text, a source label or role heading other than the fixed one. The console renders this
+ * view only from an object this schema parsed; anything else becomes one fixed notice.
+ */
+
+export const EVIDENCE_SCHEMA = "evidence-answer/1";
+export const SEARCH_WAY = "Einfache Suche, 10 Passagen, keine Nachsuche";
+export const NO_MODEL = "ohne Modell";
+export const TEXT_LABEL = "Aus den beiden Listenfassungen übernommen";
+
+/** The closed list of notices: a notice carries its code, and its text is the code's fixed one. */
+export const NOTICES = {
+  comparison_stale: "Vergleich veraltet: diese Antwort wird nicht aus ihm gebaut",
+  comparison_unknown: "Vergleich unbekannt",
+  position_stale: "Daten dieser Position veraltet: ihr Inhalt wird zurückgehalten",
+  position_missing: "Position nicht im Vergleich",
+  value_unconfirmed: "Taxpunkte nicht von beiden Listenfassungen und der Änderung bestätigt",
+  text_unconfirmed: "Text der Arbeitsmappe nicht bestätigt",
+  column_not_offered: "Spalte im Original hier nicht anzeigbar: Änderung offen",
+  no_reason: "Kein freigegebener Grund vorhanden",
+  no_in_force: "Kein Inkrafttreten für diese Änderung freigegeben",
+  no_connection: "Kein freigegebener Zusammenhang vorhanden",
+  no_history: "Keine freigegebene Vorgeschichte vorhanden",
+  approval_void: "Eine Freigabe passt nicht mehr zu den Quellen und wird nicht gezeigt",
+  pair_withheld: "Zusammenhang zurückgehalten: eine Position ist veraltet",
+  pair_missing: "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich",
+  search_unavailable: "Suche nicht ausgeführt",
+} as const;
+export type NoticeCode = keyof typeof NOTICES;
+
+export const SOURCE_LABELS = {
+  amendment_pdf: "Amtliche Änderung (PDF)",
+  full_list_pdf: "Analysenliste (PDF)",
+  full_list_xlsx: "Analysenliste (Arbeitsmappe)",
+  commentary_pdf: "Kommentar des BAG (PDF)",
+} as const;
+export type SourceKind = keyof typeof SOURCE_LABELS;
+
+export const ROLE_HEADINGS = {
+  grund: "Grund der Änderung",
+  inkrafttreten: "Inkrafttreten",
+  zusammenhang: "Zusammenhang der beiden Positionen",
+  vorgeschichte: "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+} as const;
+export type Role = keyof typeof ROLE_HEADINGS;
+
+export type Found = "alle Teile" | "einzelne Teile" | "kein Teil" | "nicht ermittelt";
+export type SearchState = "ausstehend" | "ausgeführt" | "nicht ermittelt";
+export type AnswerMode = "Mock" | "Wiedergabe" | "LIVE";
+
+export interface ChangeId {
+  position: string;
+  field: string;
+  from_edition: string;
+  to_edition: string;
+}
+
+export interface SourceRef {
+  kind: SourceKind;
+  label: string;
+  edition: string;
+  document_sha256: string;
+  mode: "row" | "text" | "cells";
+  page: number | null;
+  find: string[];
+  occurrence: number | null;
+  position: string | null;
+  cells: string[];
+  bag_url: string | null;
+}
+
+/** The frozen record a shown value comes from: edition, version and full record hash. */
+export interface FrozenRecord {
+  edition: string;
+  version: number;
+  record_hash: string;
+}
+
+export interface ValueCard {
+  kind: "value";
+  position: string;
+  change: ChangeId | null;
+  unit: "TP";
+  state: "geändert" | "unverändert";
+  from_value: string;
+  to_value: string;
+  from_edition: string;
+  to_edition: string;
+  difference: string | null;
+  difference_label: "berechnet" | null;
+  frozen: FrozenRecord[];
+  sources: SourceRef[];
+}
+
+export interface TextCard {
+  kind: "text";
+  position: string;
+  change: ChangeId;
+  column: string;
+  from_cell: string;
+  to_cell: string;
+  from_text: string;
+  to_text: string;
+  label: typeof TEXT_LABEL;
+  sources: SourceRef[];
+}
+
+export interface SegmentRef {
+  document_sha256: string;
+  edition: string;
+  section: string;
+  page: number;
+  occurrence: number;
+  passage_id: string;
+  start: number;
+  end: number;
+  sha256: string;
+}
+
+export interface Bridge {
+  kind: "a" | "b" | "c" | "d";
+  position: string;
+  label: string;
+  text: string | null;
+  sources: SourceRef[];
+}
+
+export interface CommentaryCard {
+  kind: "commentary";
+  role: Role;
+  role_heading: string;
+  positions: string[];
+  changes: ChangeId[];
+  text: string;
+  segments: SegmentRef[];
+  bridges: Bridge[];
+  sources: SourceRef[];
+  approval: string;
+  found: Found;
+}
+
+export interface Notice {
+  kind: "notice";
+  code: NoticeCode;
+  text: string;
+  position: string | null;
+  column: string | null;
+  reference: string | null;
+}
+
+export type Element = ValueCard | TextCard | CommentaryCard | Notice;
+
+export interface Question {
+  positions: string[];
+  from_edition: string;
+  to_edition: string;
+  comparison_key: string;
+}
+
+export interface Rank {
+  rank: number;
+  passage_id: string;
+}
+
+/** One search: the positions of the question asked (both of a pair: one question, one ranking). */
+export interface SearchRun {
+  positions: string[];
+  ranks: Rank[];
+}
+
+export interface SearchInfo {
+  way: typeof SEARCH_WAY;
+  state: SearchState;
+  index_schema: string | null;
+  index_revision: number | null;
+  runs: SearchRun[];
+}
+
+export interface PositionBlock {
+  position: string;
+  current: boolean;
+  elements: Element[];
+}
+
+export interface PairBlock {
+  positions: string[];
+  elements: Element[];
+}
+
+export interface EvidenceAnswer {
+  schema: typeof EVIDENCE_SCHEMA;
+  answer_id: string;
+  revision: number;
+  created_at: string;
+  mode: AnswerMode;
+  model: typeof NO_MODEL;
+  question: Question;
+  search: SearchInfo;
+  positions: PositionBlock[];
+  pair: PairBlock | null;
+  notices: Notice[];
+}
+
+/* ----------------------------------------------------------------------------------------------
+ * The strict schema: every object refuses unknown keys, every fixed value is a literal.
+ * -------------------------------------------------------------------------------------------- */
+
+const SHA = /^[0-9a-f]{64}$/;
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+export const BAG_CODE = /^\d{4}\.\d{2}$/;
+export const ANSWER_ID = /^ea-[0-9a-f]{16}$/;
+const REFERENCE = /^Fassung vom \d{1,2}\. [A-Za-zä]+ \d{4}$/;
+
+const code = z.string().regex(BAG_CODE);
+const edition = z.string().regex(ISO_DATE);
+const sha = z.string().regex(SHA);
+const count = z.number().int().nonnegative();
+
+const ChangeIdSchema = z.strictObject({
+  position: code,
+  field: z.string(),
+  from_edition: edition,
+  to_edition: edition,
+});
+
+const SourceRefSchema = z
+  .strictObject({
+    kind: z.enum(["amendment_pdf", "full_list_pdf", "full_list_xlsx", "commentary_pdf"]),
+    label: z.string(),
+    edition,
+    document_sha256: sha,
+    mode: z.enum(["row", "text", "cells"]),
+    page: z.number().int().positive().nullable(),
+    find: z.array(z.string()),
+    occurrence: count.nullable(),
+    position: code.nullable(),
+    cells: z.array(z.string().regex(/^[A-Z]{1,3}[1-9][0-9]*$/)),
+    bag_url: z.string().regex(/^https:\/\//).nullable(),
+  })
+  .refine((s) => s.label === SOURCE_LABELS[s.kind], { message: "a source's label is the fixed one of its kind" })
+  .refine((s) => (s.mode === "cells" ? s.position !== null && s.cells.length > 0 : s.page !== null), {
+    message: "a source names its page, or its workbook row and cells",
+  });
+
+const ValueCardSchema = z.strictObject({
+  kind: z.literal("value"),
+  position: code,
+  change: ChangeIdSchema.nullable(),
+  unit: z.literal("TP"),
+  state: z.enum(["geändert", "unverändert"]),
+  from_value: z.string(),
+  to_value: z.string(),
+  from_edition: edition,
+  to_edition: edition,
+  difference: z.string().nullable(),
+  difference_label: z.literal("berechnet").nullable(),
+  frozen: z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2),
+  sources: z.array(SourceRefSchema),
+});
+
+const TextCardSchema = z.strictObject({
+  kind: z.literal("text"),
+  position: code,
+  change: ChangeIdSchema,
+  column: z.string(),
+  from_cell: z.string(),
+  to_cell: z.string(),
+  from_text: z.string(),
+  to_text: z.string(),
+  label: z.literal(TEXT_LABEL),
+  sources: z.array(SourceRefSchema),
+});
+
+const SegmentRefSchema = z.strictObject({
+  document_sha256: sha,
+  edition,
+  section: z.string(),
+  page: z.number().int().positive(),
+  occurrence: count,
+  passage_id: z.string(),
+  start: count,
+  end: count,
+  sha256: sha,
+});
+
+const BridgeSchema = z.strictObject({
+  kind: z.enum(["a", "b", "c", "d"]),
+  position: code,
+  label: z.string(),
+  text: z.string().nullable(),
+  sources: z.array(SourceRefSchema),
+});
+
+const CommentaryCardSchema = z
+  .strictObject({
+    kind: z.literal("commentary"),
+    role: z.enum(["grund", "inkrafttreten", "zusammenhang", "vorgeschichte"]),
+    role_heading: z.string(),
+    positions: z.array(code),
+    changes: z.array(ChangeIdSchema),
+    text: z.string(),
+    segments: z.array(SegmentRefSchema),
+    bridges: z.array(BridgeSchema),
+    sources: z.array(SourceRefSchema),
+    approval: z.string(),
+    found: z.enum(["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]),
+  })
+  .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" });
+
+const NoticeSchema = z
+  .strictObject({
+    kind: z.literal("notice"),
+    code: z.enum(Object.keys(NOTICES) as [NoticeCode, ...NoticeCode[]]),
+    text: z.string(),
+    position: code.nullable(),
+    column: z.string().nullable(),
+    reference: z.string().regex(REFERENCE).nullable(),
+  })
+  .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" });
+
+const ElementSchema = z.discriminatedUnion("kind", [
+  ValueCardSchema,
+  TextCardSchema,
+  CommentaryCardSchema,
+  NoticeSchema,
+]);
+
+const SearchInfoSchema = z.strictObject({
+  way: z.literal(SEARCH_WAY),
+  state: z.enum(["ausstehend", "ausgeführt", "nicht ermittelt"]),
+  index_schema: z.string().nullable(),
+  index_revision: count.nullable(),
+  runs: z.array(
+    z.strictObject({
+      positions: z.array(code).min(1).max(2),
+      ranks: z.array(z.strictObject({ rank: z.number().int().positive(), passage_id: z.string() })).max(10),
+    }),
+  ),
+});
+
+export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
+  schema: z.literal(EVIDENCE_SCHEMA),
+  answer_id: z.string().regex(ANSWER_ID),
+  revision: z.number().int().positive(),
+  created_at: z.string(),
+  mode: z.enum(["Mock", "Wiedergabe", "LIVE"]),
+  model: z.literal(NO_MODEL),
+  question: z.strictObject({
+    positions: z.array(code).min(1).max(2),
+    from_edition: edition,
+    to_edition: edition,
+    comparison_key: sha,
+  }),
+  search: SearchInfoSchema,
+  positions: z.array(z.strictObject({ position: code, current: z.boolean(), elements: z.array(ElementSchema) })),
+  pair: z.strictObject({ positions: z.array(code), elements: z.array(ElementSchema) }).nullable(),
+  notices: z.array(NoticeSchema),
+});
+
+/** The answer, or null when the response is not an evidence answer of this schema. */
+export function parseEvidenceAnswer(raw: unknown): EvidenceAnswer | null {
+  const parsed = EvidenceAnswerSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+/** The answer is one to the question asked: the same comparison and the same positions (the
+ * server sorts them: a swapped order is the same question). */
+export function answersQuestion(answer: EvidenceAnswer, comparison: string, positions: string[]): boolean {
+  const asked = [...positions].sort();
+  const got = [...answer.question.positions].sort();
+  return (
+    answer.question.comparison_key === comparison &&
+    asked.length === got.length &&
+    asked.every((p, i) => p === got[i])
+  );
+}
+
+/** A later revision of the answer on screen: the same answer_id and a higher revision. */
+export function replaces(current: EvidenceAnswer | null, next: EvidenceAnswer): boolean {
+  return current !== null && next.answer_id === current.answer_id && next.revision > current.revision;
+}
+
+/* ----------------------------------------------------------------------------------------------
+ * What the page offers and the fixed texts it shows
+ * -------------------------------------------------------------------------------------------- */
+
+export interface Selection {
+  id: string;
+  label: string;
+  positions: string[];
+}
+
+/** The six prepared questions of the product page. */
+export const SELECTIONS: Selection[] = [
+  { id: "pair-a", label: "Paar 4700.00 + 1368.00", positions: ["4700.00", "1368.00"] },
+  { id: "pair-b", label: "Paar 1012.00 + 1745.00", positions: ["1012.00", "1745.00"] },
+  { id: "4700.00", label: "4700.00", positions: ["4700.00"] },
+  { id: "1368.00", label: "1368.00", positions: ["1368.00"] },
+  { id: "1012.00", label: "1012.00", positions: ["1012.00"] },
+  { id: "1745.00", label: "1745.00", positions: ["1745.00"] },
+];
+
+/** The fixed title of a failed request, by its status: an upstream problem's own title or detail
+ * is never shown on this page. Status 0: no answer at all (network, timeout). */
+export const PROBLEM_TITLES: Record<number, string> = {
+  0: "Analyst-Dienst nicht erreichbar",
+  400: "Anfrage ungültig",
+  403: "Anfrage abgelehnt",
+  404: "Antwort unbekannt",
+  409: "Gespeicherter Stand passt nicht",
+  422: "Anfrage ungültig",
+  500: "Fehler im Analyst-Dienst",
+  502: "Analyst-Dienst nicht erreichbar",
+  503: "Analyst-Dienst nicht bereit",
+};
+export const PROBLEM_FALLBACK = "Antwort nicht verfügbar";
+
+export function problemTitle(status: number): string {
+  return PROBLEM_TITLES[status] ?? PROBLEM_FALLBACK;
+}
+
+/** Shown in place of a response that is not an evidence answer of this schema, or not one to
+ * the question asked. */
+export const UNREADABLE = "Antwort nicht lesbar: sie entspricht nicht dem Format evidence-answer/1 und wird nicht gezeigt";
+
+export const FOUND_LABEL = "Von der Suche gefunden";

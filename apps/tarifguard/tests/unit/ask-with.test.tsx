@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/vergleichsarm/page";
 
 /**
  * The demo questions are pairs (4700.00 with 1368.00, 1012.00 with 1745.00): in the stored

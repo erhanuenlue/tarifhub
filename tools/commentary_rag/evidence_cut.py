@@ -1,0 +1,536 @@
+"""The cuts of the evidence answer: one sentence of the BAG commentary as data (Belegantwort, STEP 1.2).
+
+A brief entry holds a window and a start, not a whole sentence. This module reads the sentences
+from the product passages of one index revision (product_index.records) and keeps every part of a
+sentence as data: the document's SHA-256, the edition, the section, the page, the occurrence of the
+same words on that page, the passage, the span ``[start, end)`` in the passage text and the SHA-256
+of the part's UTF-8 text.
+
+The rules are about punctuation and the printed page, never about what a sentence means:
+
+* a section's first passage starts with its numbered heading, ``<section> <title>``; the heading is
+  its own unit (a bridge, never a candidate) and the body starts after it;
+* a sentence ends at ``.``, ``?`` or ``!`` before a space and a capital, a bullet or the end of the
+  passage, never inside «...», never after a one- or two-digit number before a month (a date), and
+  not certainly after a word of a few abbreviations or a lone capital (the unit is then uncertain);
+* a sentence that ends with ``:`` before a bullet opens a list: the list's items belong to it, and
+  a sentence after an item belongs to that item unless the page sets it at the start of a line left
+  of the items' text (a new paragraph, read from the PDF's lines: ``Layout``);
+* a passage that ends open goes on in the next main passage of its document and section, joined
+  with one space; footnote passages (``.../fnN``) are never cut or joined.
+
+Whatever is not certain is kept with its reason (``Unit.problems``) and is never offered for
+approval. ``checked`` then asks of each part that the words of its page spell it exactly, in
+order, with nothing between (a line-break hyphen may join or keep a word; a footnote mark between
+two words fails), and counts the occurrence of equal words on the page in reading order.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import re
+import subprocess
+import xml.etree.ElementTree as ET  # poppler's output on hash-checked bytes, as analyst_api reads it
+from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import dataclass, replace
+from typing import Literal, Protocol
+
+MONTHS = (
+    "Januar",
+    "Februar",
+    "März",
+    "April",
+    "Mai",
+    "Juni",
+    "Juli",
+    "August",
+    "September",
+    "Oktober",
+    "November",
+    "Dezember",
+)
+# words before a full stop that may abbreviate (the stop then ends nothing certain)
+ABBREVIATIONS = frozenset(
+    {
+        "abs",
+        "art",
+        "bst",
+        "bzw",
+        "ca",
+        "dr",
+        "evtl",
+        "inkl",
+        "lit",
+        "mio",
+        "mrd",
+        "nr",
+        "pos",
+        "prof",
+        "resp",
+        "st",
+        "usw",
+        "vgl",
+        "z.b",
+        "ziff",
+    }
+)
+_INDENT_SLACK = 2.0  # points: one line's x against another's
+_NS = "{http://www.w3.org/1999/xhtml}"
+
+
+@dataclass(frozen=True)
+class Segment:
+    """One part of a unit: a span of one passage's text."""
+
+    document_sha256: str
+    edition: str
+    section: str
+    page: int
+    passage_id: str
+    start: int
+    end: int
+    text: str
+    occurrence: int | None = None  # set by ``checked``: equal words before it on its page
+
+    @property
+    def sha256(self) -> str:
+        """SHA-256 of the segment's UTF-8 text."""
+        return hashlib.sha256(self.text.encode("utf-8")).hexdigest()
+
+
+@dataclass(frozen=True)
+class Unit:
+    """A heading, a sentence or a list with its items, as one or more segments in reading order."""
+
+    kind: Literal["heading", "sentence", "list"]
+    section: str
+    segments: tuple[Segment, ...]
+    problems: tuple[str, ...] = ()
+
+    @property
+    def text(self) -> str:
+        """The unit's segments, joined in reading order with one space."""
+        return " ".join(s.text for s in self.segments)
+
+    @property
+    def unit_id(self) -> str:
+        """The first segment's passage and start: stable for one index revision."""
+        first = self.segments[0]
+        return f"{first.passage_id}@{first.start}"
+
+
+class Layout(Protocol):
+    """Where a text begins on its page of the checked PDF."""
+
+    def start(self, document_sha256: str, page: int, text: str) -> tuple[bool, float] | None:
+        """(the text begins a line, the x of that line's first word), or None when its first
+        words are not found exactly once on the page."""
+
+
+# --------------------------------------------------------------------------- #
+# Pieces: one passage's text split at its certain ends
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class _Piece:
+    start: int
+    end: int
+    end_kind: Literal["stop", "colon", "open"]
+    bullet: bool
+    problems: tuple[str, ...]
+
+
+def _number(pid: str) -> tuple[int, int]:
+    """A main passage's place in its section's reading order: page, then its number."""
+    parts = pid.split("/")
+    return int(parts[1][1:]), int(parts[-1])
+
+
+def _footnote(pid: str) -> bool:
+    return pid.rsplit("/", 1)[-1].startswith("fn")
+
+
+def _word_before(text: str, i: int) -> str:
+    j = i
+    while j > 0 and not text[j - 1].isspace():
+        j -= 1
+    return text[j:i]
+
+
+def _pieces(text: str, start: int) -> list[_Piece]:
+    """The text from ``start`` cut at its certain ends."""
+    pieces: list[_Piece] = []
+    depth = 0
+    begin = start
+    while begin < len(text) and text[begin].isspace():
+        begin += 1
+    problems: list[str] = []
+    i = begin
+    while i < len(text):
+        ch = text[i]
+        if ch == "«":
+            depth += 1
+        elif ch == "»":
+            depth = max(0, depth - 1)
+        elif ch in ".?!:" and depth == 0:
+            after = i + 1
+            if after < len(text) and not text[after].isspace():
+                i += 1
+                continue
+            k = after
+            while k < len(text) and text[k].isspace():
+                k += 1
+            nxt = text[k] if k < len(text) else ""
+            if ch == ":":
+                if nxt in ("•", ""):  # a list follows, here or in the next passage
+                    pieces.append(_Piece(begin, after, "colon", text[begin] == "•", tuple(problems)))
+                    begin, problems = k, []
+                    i = k
+                    continue
+                i += 1
+                continue
+            if nxt and not (nxt.isupper() or nxt == "•" or nxt == "«"):
+                i += 1
+                continue
+            word = _word_before(text, i).lstrip("«(")
+            nxt_word = text[k:].split(" ", 1)[0].rstrip(",.;:")
+            if word.isdigit() and len(word) <= 2:
+                if nxt_word in MONTHS:
+                    i += 1
+                    continue  # "1. Juli": a date
+                problems.append(f"Ende nach «{word}.» nicht sicher (Zahl vor Grossbuchstaben)")
+            elif word.casefold().rstrip(".") in ABBREVIATIONS:
+                problems.append(f"Ende nach «{word}.» nicht sicher (Abkürzung)")
+            elif len(word) == 1 and word.isupper():
+                problems.append(f"Ende nach «{word}.» nicht sicher (einzelner Buchstabe)")
+            pieces.append(_Piece(begin, after, "stop", text[begin] == "•", tuple(problems)))
+            begin, problems = k, []
+            i = k
+            continue
+        i += 1
+    if begin < len(text):
+        pieces.append(_Piece(begin, len(text.rstrip()), "open", text[begin] == "•", tuple(problems)))
+    return pieces
+
+
+# --------------------------------------------------------------------------- #
+# Units: the pieces of one section joined in reading order
+# --------------------------------------------------------------------------- #
+
+
+def units(records: Mapping[str, dict], layout: Layout) -> list[Unit]:
+    """Every heading, sentence and list of the main passages of ``records``, per document and
+    section in reading order."""
+    sections: dict[tuple[str, str], list[dict]] = {}
+    for pid, rec in records.items():
+        if _footnote(pid) or not rec.get("section"):
+            continue
+        sections.setdefault((rec["document_sha256"], rec["section"]), []).append(rec)
+    out: list[Unit] = []
+    for (_, section), recs in sorted(
+        sections.items(), key=lambda kv: (kv[0][0], min(_number(r["passage_id"]) for r in kv[1]))
+    ):
+        out += _section_units(sorted(recs, key=lambda r: _number(r["passage_id"])), section, layout)
+    return out
+
+
+def _flow(recs: list[dict], section: str) -> tuple[list[Unit], list[tuple[dict, _Piece]]]:
+    """The section's heading and the pieces of its passages, in reading order."""
+    headings: list[Unit] = []
+    flow: list[tuple[dict, _Piece]] = []
+    for n, rec in enumerate(recs):
+        text, body = rec["text"], 0
+        if n == 0 and text.startswith(f"{section} "):
+            heading = f"{section} {rec.get('section_title') or ''}".rstrip()
+            if rec.get("section_title") and text.startswith(heading + " "):
+                headings.append(Unit("heading", section, (_segment(rec, section, 0, len(heading)),)))
+                body = len(heading) + 1
+            else:
+                headings.append(
+                    Unit(
+                        "heading",
+                        section,
+                        (_segment(rec, section, 0, len(section)),),
+                        ("Titel des Abschnitts nicht sicher vom Text getrennt",),
+                    )
+                )
+                body = len(section) + 1
+        flow += [(rec, p) for p in _pieces(text, body)]
+    return headings, flow
+
+
+def _section_units(recs: list[dict], section: str, layout: Layout) -> list[Unit]:
+    out, flow = _flow(recs, section)
+    last_on_page = {}
+    for rec in recs:
+        last_on_page[rec["page"]] = rec["passage_id"]
+    i = 0
+    while i < len(flow):
+        rec, piece = flow[i]
+        parts, problems = [(rec, piece)], list(piece.problems)
+        i += 1
+        # a sentence its page ends open goes on on the next page, in the section's next passage
+        while parts[-1][1].end_kind == "open":
+            here, _ = parts[-1]
+            nxt = flow[i] if i < len(flow) else None
+            if (
+                nxt is not None
+                and nxt[0] is not here
+                and nxt[0]["page"] > here["page"]
+                and last_on_page[here["page"]] == here["passage_id"]
+            ):
+                parts.append(nxt)
+                problems += nxt[1].problems
+                i += 1
+            else:
+                problems.append("Satz endet ohne Satzzeichen und geht auf keiner Folgeseite weiter")
+                break
+        kind: Literal["sentence", "list"] = "sentence"
+        if parts[-1][1].end_kind == "colon":
+            kind = "list"
+            bullet_x: float | None = None
+            while i < len(flow):
+                r, p = flow[i]
+                if not p.bullet and len(parts) == 1:
+                    break  # no list after the colon
+                if p.bullet:
+                    if bullet_x is None:
+                        at = layout.start(
+                            r["document_sha256"], r["page"], r["text"][p.start + 1 :].lstrip()
+                        )
+                        bullet_x = at[1] if at and at[0] else None
+                    parts.append(flow[i])
+                    problems += p.problems
+                    i += 1
+                    continue
+                # a sentence after an item is the item's unless the page starts a paragraph left
+                # of the items' text
+                at = layout.start(r["document_sha256"], r["page"], r["text"][p.start :])
+                if at is None or bullet_x is None:
+                    problems.append(
+                        f"Ende der Aufzählung auf S. {r['page']} nicht sicher: der Satz danach ist "
+                        "auf der Seite nicht eindeutig zu finden"
+                    )
+                    break
+                if at[0] and at[1] < bullet_x - _INDENT_SLACK:
+                    break
+                parts.append(flow[i])
+                problems += p.problems
+                i += 1
+            if len(parts) == 1:
+                problems.append("Doppelpunkt ohne folgende Aufzählung")
+        out.append(Unit(kind, section, _merged(parts, section), tuple(dict.fromkeys(problems))))
+    return sorted(out, key=lambda u: (_number(u.segments[0].passage_id), u.segments[0].start))
+
+
+def _segment(rec: dict, section: str, start: int, end: int) -> Segment:
+    return Segment(
+        document_sha256=rec["document_sha256"],
+        edition=rec["edition"],
+        section=section,
+        page=rec["page"],
+        passage_id=rec["passage_id"],
+        start=start,
+        end=end,
+        text=rec["text"][start:end],
+    )
+
+
+def _merged(parts: list[tuple[dict, _Piece]], section: str) -> tuple[Segment, ...]:
+    """Consecutive pieces of one passage as one segment (one span of that passage)."""
+    spans: list[tuple[dict, int, int]] = []
+    for rec, piece in parts:
+        if spans and spans[-1][0] is rec:
+            spans[-1] = (rec, spans[-1][1], piece.end)
+        else:
+            spans.append((rec, piece.start, piece.end))
+    return tuple(_segment(rec, section, start, end) for rec, start, end in spans)
+
+
+# --------------------------------------------------------------------------- #
+# The page check: the page's words spell each segment exactly
+# --------------------------------------------------------------------------- #
+
+
+def spelled(page_words: list[str], text: str) -> list[int]:
+    """The indices of the page's words from which they spell the text word by word, exactly and
+    with nothing between. A word that ends a line with a hyphen may join the next word without it
+    ("Emp-" + "fehlungen" is "Empfehlungen", "Neugeborenen-" + "Screening" also
+    "NeugeborenenScreening") or with it ("Neugeborenen-Screening"); every other word must be the
+    page's own, so a footnote mark between two words, or before the final stop, fails."""
+    wanted = text.split()
+    if not wanted:
+        return []
+    return [i for i in range(len(page_words)) if _match(page_words, i, wanted, 0)]
+
+
+def _match(page: list[str], i: int, wanted: list[str], j: int) -> bool:
+    while j < len(wanted):
+        if i >= len(page):
+            return False
+        word = page[i]
+        if word.endswith("-") and i + 1 < len(page) and len(word) > 1:
+            for joined in (word[:-1] + page[i + 1], word + page[i + 1]):
+                if joined == wanted[j] and _match(page, i + 2, wanted, j + 1):
+                    return True
+        if word != wanted[j]:
+            return False
+        i, j = i + 1, j + 1
+    return True
+
+
+def printed(lines: Sequence[Sequence[str]], text: str, occurrence: int = 0) -> str:
+    """The text as the page prints it, where the stored text lost a hyphen at a line break.
+
+    The passages joined a word that ends a line with a hyphen to the next line's first word and
+    dropped the hyphen ("Neugeborenen-" + "Screening" stored as "NeugeborenenScreening"). Where
+    the page spells the text (``spelled``, its ``occurrence``-th place, else its first) and such a
+    join continues with a capital letter, the hyphen is the page's own: a syllable break never
+    continues a word with a capital, so it stands again ("Neugeborenen-Screening"). A join that
+    continues in lower case was a syllable break and stays joined ("Empfehlungen"). Nothing else of
+    the text changes: no letter, no space, no other word. Where the page does not spell the text,
+    the stored text is returned as it is."""
+    words = [w for line in lines for w in line]
+    ends = set()
+    at = -1
+    for line in lines:
+        at += len(line)
+        if line:
+            ends.add(at)
+    wanted = text.split()
+    starts = [i for i in range(len(words)) if _match(words, i, wanted, 0)] if wanted else []
+    if not starts:
+        return text
+    path = _path(words, starts[occurrence] if 0 <= occurrence < len(starts) else starts[0], wanted, 0, ends)
+    if path is None:
+        return text
+    tokens = iter(path)
+    return re.sub(r"\S+", lambda m: next(tokens), text)
+
+
+def _path(page: list[str], i: int, wanted: list[str], j: int, ends: set[int]) -> list[str] | None:
+    """The wanted words as the page prints them (``_match``'s walk, keeping what it matched)."""
+    out: list[str] = []
+    while j < len(wanted):
+        if i >= len(page):
+            return None
+        word = page[i]
+        if word.endswith("-") and i + 1 < len(page) and len(word) > 1:
+            following = page[i + 1]
+            for joined, shown in (
+                (word[:-1] + following, word + following if i in ends and following[:1].isupper() else wanted[j]),
+                (word + following, word + following),
+            ):
+                if joined == wanted[j]:
+                    rest = _path(page, i + 2, wanted, j + 1, ends)
+                    if rest is not None:
+                        return [*out, shown, *rest]
+        if word != wanted[j]:
+            return None
+        out.append(wanted[j])
+        i, j = i + 1, j + 1
+    return out
+
+
+def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> list[Unit]:
+    """The units with each segment's occurrence on its page, and a problem for each segment the
+    page does not spell, or spells another number of times than the passages hold its words."""
+    cut = list(cut)
+    order: dict[tuple[str, int, tuple[str, ...]], list[tuple[int, int]]] = {}
+    for u, unit in enumerate(cut):
+        for s, seg in enumerate(unit.segments):
+            key = (seg.document_sha256, seg.page, tuple(seg.text.split()))
+            order.setdefault(key, []).append((u, s))
+    out = []
+    for u, unit in enumerate(cut):
+        problems = list(unit.problems)
+        segments = []
+        for s, seg in enumerate(unit.segments):
+            page = pages.get((seg.document_sha256, seg.page))
+            key = (seg.document_sha256, seg.page, tuple(seg.text.split()))
+            if page is None:
+                problems.append(f"S. {seg.page} des geprüften PDFs nicht lesbar")
+                segments.append(seg)
+                continue
+            found = spelled(page, seg.text)
+            same = order[key]
+            if not found:
+                problems.append(
+                    f"Seitenprüfung: die Wörter von S. {seg.page} ergeben den Text nicht genau "
+                    "(ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
+                )
+                segments.append(seg)
+            elif len(found) != len(same):
+                problems.append(
+                    f"Seitenprüfung: S. {seg.page} zeigt den Text {len(found)}-mal, die Passagen "
+                    f"{len(same)}-mal"
+                )
+                segments.append(seg)
+            else:
+                segments.append(replace(seg, occurrence=same.index((u, s))))
+        out.append(replace(unit, segments=tuple(segments), problems=tuple(dict.fromkeys(problems))))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# The checked PDF's pages, as poppler reads them from the verified bytes
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class _Line:
+    x0: float
+    words: tuple[str, ...]
+
+
+class PdfLayout:
+    """The words and lines of a checked PDF's pages (pdftotext -bbox-layout on the verified
+    bytes), by document SHA-256."""
+
+    def __init__(self, documents: Mapping[str, bytes]) -> None:
+        self._documents = dict(documents)
+        self._lines: dict[tuple[str, int], list[_Line]] = {}
+
+    def lines(self, document_sha256: str, page: int) -> list[_Line]:
+        """The page's lines in poppler's reading order, each with its left edge."""
+        key = (document_sha256, page)
+        if key not in self._lines:
+            data = self._documents[document_sha256]
+            result = subprocess.run(
+                ["pdftotext", "-f", str(page), "-l", str(page), "-bbox-layout", "-", "-"],
+                input=data,
+                capture_output=True,
+                check=False,
+                timeout=60,
+            )
+            if result.returncode != 0:
+                raise RuntimeError(f"pdftotext could not read page {page}")
+            root = ET.fromstring(result.stdout)
+            lines = [
+                _Line(
+                    float(line.get("xMin")),
+                    tuple(w.text or "" for w in line.iter(f"{_NS}word")),
+                )
+                for line in root.iter(f"{_NS}line")
+            ]
+            self._lines[key] = lines  # in poppler's reading order
+        return self._lines[key]
+
+    def words(self, document_sha256: str, page: int) -> list[str]:
+        """The page's words in reading order."""
+        return [w for line in self.lines(document_sha256, page) for w in line.words]
+
+    def start(self, document_sha256: str, page: int, text: str) -> tuple[bool, float] | None:
+        """Whether the text begins a line, and that line's left edge; None unless it starts once."""
+        lines = self.lines(document_sha256, page)
+        first = text.split()[:4]
+        if not first:
+            return None
+        flat = [(word, n, w) for n, line in enumerate(lines) for w, word in enumerate(line.words)]
+        words = [word for word, _, _ in flat]
+        hits = [i for i in range(len(words)) if _match(words, i, first, 0)]
+        if len(hits) != 1:
+            return None
+        _, n, w = flat[hits[0]]
+        return w == 0, lines[n].x0

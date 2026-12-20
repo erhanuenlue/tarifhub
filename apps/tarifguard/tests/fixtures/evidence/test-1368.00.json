@@ -1,0 +1,558 @@
+[
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-af14ddb8b2994f93",
+  "revision": 1,
+  "created_at": "2026-12-20T00:53:37+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "1368.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausstehend",
+   "index_schema": null,
+   "index_revision": null,
+   "runs": []
+  },
+  "positions": [
+   {
+    "position": "1368.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "1368.00",
+      "change": {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "59.4",
+      "to_value": "64.4",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "+5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 11,
+        "find": [
+         "1368.00",
+         "59.4",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "59.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320"
+       }
+      ]
+     },
+     {
+      "kind": "notice",
+      "code": "no_reason",
+      "text": "Kein freigegebener Grund vorhanden",
+      "position": "1368.00",
+      "column": null,
+      "reference": null
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 7,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p7/s2.5/1",
+        "start": 485,
+        "end": 532,
+        "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1368.00",
+        "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+        "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 6,
+          "find": [
+           "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 7,
+        "find": [
+         "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+       }
+      ],
+      "approval": "TEST-block1-edc1f020a919:Z25",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 0,
+        "end": 341,
+        "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "TEST-block1-edc1f020a919:Z17",
+      "found": "nicht ermittelt"
+     }
+    ]
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-af14ddb8b2994f93",
+  "revision": 2,
+  "created_at": "2026-12-20T00:53:37+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "1368.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "1368.00"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p7/s2.5/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p6/s2.5/5"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p5/s2.4/3"
+      }
+     ]
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "1368.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "1368.00",
+      "change": {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "59.4",
+      "to_value": "64.4",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "+5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 11,
+        "find": [
+         "1368.00",
+         "59.4",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "59.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320"
+       }
+      ]
+     },
+     {
+      "kind": "notice",
+      "code": "no_reason",
+      "text": "Kein freigegebener Grund vorhanden",
+      "position": "1368.00",
+      "column": null,
+      "reference": null
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 7,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p7/s2.5/1",
+        "start": 485,
+        "end": 532,
+        "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1368.00",
+        "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+        "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 6,
+          "find": [
+           "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 7,
+        "find": [
+         "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+       }
+      ],
+      "approval": "TEST-block1-edc1f020a919:Z25",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 0,
+        "end": 341,
+        "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "TEST-block1-edc1f020a919:Z17",
+      "found": "alle Teile"
+     }
+    ]
+   }
+  ],
+  "pair": null,
+  "notices": []
+ }
+]

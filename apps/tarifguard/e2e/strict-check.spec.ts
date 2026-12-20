@@ -94,7 +94,7 @@ async function answered(page: Page, name: string, codes: string[], change?: Chan
       await route.fulfill({ json: change(recorded) });
     });
   }
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/vergleichsarm");
   const start = page.getByTestId("import-start");
   await expect(start.or(page.getByTestId("comparison")).first()).toBeVisible(); // alone, or after another spec
   if (await start.isVisible()) await start.click();

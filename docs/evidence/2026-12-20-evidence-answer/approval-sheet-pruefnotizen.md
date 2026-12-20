@@ -1,0 +1,48 @@
+# Block 1 · Begründungen zum ausgefüllten Bogen
+
+**Prüfvorschlag** · Januar bis Juli 2026 · Fassung `block1-edc1f020a919`
+
+Von 28 prüfbaren Blöcken sind 18 zur Anzeige vorgeschlagen. Davon entfallen 7 auf die Vorgeschichte, 5 auf den Grund, 3 auf das Inkrafttreten und 3 auf den Zusammenhang. Bei 10 Blöcken passt keine der angebotenen Rollen zum Ziel. Die 8 gesperrten Blöcke blieben unverändert.
+
+## Entscheidungen nach Fundstelle
+
+Die Seiten beziehen sich auf den [BAG-Kommentar zur Änderung von Anhang 3 KLV per 1. Juli 2026](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf). Das Wort «Vorgeschichte» steht in der Tabelle für die vollständige Rolle «Vorgeschichte laut Kommentar, kein aktueller Entscheid».
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 3 · T18 | Z26, Z28 · Grund | Die neue Fassung des Referenzdokuments erklärt, weshalb sich das Versionsdatum in der Spalte Bemerkungen beider Positionen ändert. Die Taxpunkte bleiben gleich. |
+| 3 · T18 | Z36 · Zusammenhang | Der Satz nennt 1012.00 und 1745.00 ausdrücklich und ordnet beiden dieselbe Aktualisierung zu. |
+| 4 · T19 | Z27, Z29 · Inkrafttreten | Der erste Satz auf Seite 4 schliesst Abschnitt 2.2 ab. Der 1. Juli 2026 gilt für die Listenänderung. Der 1. Februar 2026 aus T18 bezeichnet die Version des Referenzdokuments. Derselbe Satz erscheint nochmals in Abschnitt 2.3. |
+| 4 · T01 | Z01 · Vorgeschichte | Der Runde Tisch empfahl eine Kürzung um CHF 10. Das EDI entschied anschliessend über einen anderen Betrag. |
+| 4 · T02 | Z02 · Grund | Das EDI begründet die Aufteilung der Einsparung mit dem Ziel, die Kosten verursachergerechter zu verteilen. Auf die Auftragstaxe entfallen CHF 5 pro Auftrag. |
+| 4 · T03 | Z03 · nicht zeigen | Die Senkung der Auftragstaxe erklärt die neue Obergrenze für zwei Zuschläge. Die Ursache der Senkung selbst bleibt offen. |
+| 6 · T06 | Z17 · Vorgeschichte | Das Labor beantragte die Erhöhung im Dezember 2024. Der Satz gibt die damalige Begründung der Antragstellenden wieder. |
+| 6 · T07 | Z18 · nicht zeigen | Der Satz beschreibt das Angebot des Labors. Den Bezug zur aktuellen Anpassung stellt erst die spätere Begründung her. |
+| 6 · T08 | Z19 · Vorgeschichte | Die Kalkulation betrifft den 2025 eingeführten Tarif von 1368.00. |
+| 6 · T08 | Z08, Z32 · nicht zeigen | Die 59.4 TP gehören allein zu 1368.00. Dass der Folgesatz auch 4700.00 nennt, erweitert den Gegenstand der Kalkulation nicht. |
+| 6 · T09 | Z09, Z20, Z33 · Vorgeschichte | Der Satz nennt beide früheren Einzelwerte und ihre gemeinsame Vergütung. Die spätere Gegenbewegung beider Tarife erklärt T14. |
+| 6 · T11 | Z21 · Vorgeschichte | Der Antrag zielt auf eine Erhöhung von 1368.00. Die Kürzung der Auftragstaxe um 10 TP ist die Annahme des Labors. |
+| 6 · T11 | Z11 · nicht zeigen | Für 4700.00 wäre die Zuordnung irreführend. Der Antrag betrifft die Anpassung des Screeningtarifs. |
+| 6 · T12 | Z12 · nicht zeigen | Der Mehraufwand beim Screening erklärt die besondere Situation dieses Labors. Daraus folgt kein Grund für die allgemeine Kürzung der Auftragstaxe. |
+| 6 · T13 | Z13 · nicht zeigen | Der Satz nennt den Beschluss und verweist auf Abschnitt 2.4. Für den Beschluss allein gibt es keine Rolle. |
+| 6 · T14 | Z14 · nicht zeigen | Die Kürzung von 4700.00 ist im Satz die Ursache für den Ausgleich bei 1368.00. Weshalb die Auftragstaxe sinkt, erklärt er nicht. |
+| 6 · T14 | Z22 · Grund, Z34 · Zusammenhang | Die Erhöhung von 1368.00 gleicht die tiefere Auftragstaxe aus. Die Gesamtvergütung soll gleich bleiben. Beide Nummern stehen im Satz. |
+| 6 und 7 · T15 | Z15 · nicht zeigen | Die beiden Argumente erklären die Sonderbehandlung des Screenings. Als Begründung der allgemeinen Senkung von 4700.00 würden sie die Aussage umkehren. |
+| 6 und 7 · T15 | Z23 · Grund, Z35 · Zusammenhang | «Dafür» bezieht sich auf den Ausgleich im vorangehenden T14. Deshalb ist für 1368.00 jeweils Brücke d mit T14 bestätigt. Z35 verwendet für 4700.00 zusätzlich die Bezeichnung «Auftragstaxe» als Brücke c. Beide Aufzählungspunkte auf Seite 7 sind enthalten. |
+| 7 · T17 | Z24 · nicht zeigen | Der 30. Juni 2028 begrenzt die Evaluation. Er sagt nichts über den Beginn der Tarifänderung aus. |
+| 7 · T16 | Z25 · Inkrafttreten | Der letzte Satz in Abschnitt 2.5 nennt den 1. Juli 2026. Der Abschnittstitel ordnet die Änderung 1368.00 zu. |
+
+## Abgleich der Positionskarten
+
+Die Seitenzahlen beziehen sich auf die deutsche Ausgabe. Die Spalten Januar und Juli nennen die Seite der jeweiligen Analysenliste. Das Änderungs-PDF trägt den Dateinamen `Anhang 3 KLV AL Änderungen_01.07.2026.pdf`.
+
+| Position | Januar | Juli | Änderungs-PDF | Geprüfte Angabe |
+| --- | ---: | ---: | ---: | --- |
+| 4700.00 | 1377 | 1384 | 25 | 21.6 → 16.6 TP. In der Juli-Arbeitsmappe steht auf Blatt Deutsch die Nummer in B1007 und die Bezeichnung in D1007. |
+| 1368.00 | 320 | 320 | 11 | 59.4 → 64.4 TP. |
+| 1012.00 | 71 | 71 | 5 | 15.4 TP unverändert. In beiden Arbeitsmappen steht die Bemerkung auf Blatt Deutsch in J8. |
+| 1745.00 | 593 | 593 | 19 | 6.5 TP unverändert. In beiden Arbeitsmappen steht die Bemerkung auf Blatt Deutsch in J526. |
+
+**Hinweise zur Wiedergabe.** Im Leitfaden fehlen die Seiten 5 und 19 des Änderungs-PDFs. An beiden Stellen ist die letzte Ziffer des Jahres 2022 gestrichen und durch eine 6 ersetzt. Die reine Textextraktion zieht beide Ziffern zusammen. Der Kommentar schreibt in T18 «SVMT», die Listen und Arbeitsmappen schreiben «SVTM». In T11 entfällt im Bogen der Bindestrich am Zeilenende von «Neugeborenen-Screening». Die Normalisierung folgt dem Leitfaden. Die Originaltexte im Bogen blieben unverändert.
+
+**Formale Prüfung.** Die 16 unterschiedlichen Sätze wurden mit den gespeicherten Passagen und den PDF-Seiten abgeglichen. Alle 28 Entscheidungen haben genau eine Rolle. Bei «nicht zeigen» ist nur dieses Kästchen markiert. Für die anderen 18 Blöcke sind Satzgrenzen und je eine Brücke pro Position bestätigt. Die 36 Prüfsummen im Bogen blieben unverändert.

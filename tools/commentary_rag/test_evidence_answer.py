@@ -1,0 +1,732 @@
+"""The evidence answer (evidence_answer.py): what code builds from stored, checked evidence, and
+what it never shows. The fixtures copy the stored comparison of 1 July 2026 for the two demo pairs
+(public BAG documents); every expectation below is written from those sources and from the test
+approvals, never read back from the object."""
+
+from __future__ import annotations
+
+import copy
+import hashlib
+import json
+import re
+import typing
+from pathlib import Path
+
+import evidence_answer as ea
+import pytest
+from pydantic import ValidationError
+
+JAN, JUL = "2026-01-01", "2026-07-01"
+KEY = "c0df10eb" + "0" * 56
+AMEND, LIST_JAN, LIST_JUL = "a" * 64, "b" * 64, "c" * 64
+WB_JAN, WB_JUL, COMMENT = "e" * 64, "f" * 64, "9" * 64
+URL = "https://www.bag.admin.ch/kommentar.pdf"
+
+
+def anchors(position: str, pages: dict[str, int], stated: dict[str, str]) -> list[dict]:
+    out = []
+    for claim, kind, edition, sha in (
+        ("official_amendment", "amendment_pdf", JUL, AMEND),
+        ("list_pdf_from", "full_list_pdf", JAN, LIST_JAN),
+        ("list_pdf_to", "full_list_pdf", JUL, LIST_JUL),
+    ):
+        out.append(
+            {
+                "position": position,
+                "claim": claim,
+                "edition": edition,
+                "document_sha256": sha,
+                "kind": kind,
+                "page": pages[claim],
+                "mode": "row",
+                "stated": stated[claim],
+                "bag_url": f"https://www.bag.admin.ch/{claim}.pdf#page={pages[claim]}",
+            }
+        )
+    for edition, sha in ((JAN, WB_JAN), (JUL, WB_JUL)):
+        out.append(
+            {
+                "position": position,
+                "claim": "workbook",
+                "edition": edition,
+                "document_sha256": sha,
+                "kind": "full_list_xlsx",
+                "page": None,
+                "mode": "cells",
+                "stated": None,
+            }
+        )
+    return out
+
+
+def payload(  # noqa: PLR0913 - one brief's fields
+    position, before, after, pages, *, text=None, version=5, designation="x") -> dict:
+    changed = before != after
+    stated = {
+        "official_amendment": f"{before} -> {after}" if changed else after,
+        "list_pdf_from": before,
+        "list_pdf_to": after,
+    }
+    checks = [
+        {"source": s, "edition": e, "status": "confirmed", "stated": stated[s], "page": pages[s]}
+        for s, e in (("official_amendment", JUL), ("list_pdf_from", JAN), ("list_pdf_to", JUL))
+    ]
+    return {
+        "item": {
+            "bag_code": position,
+            "status": "changed" if changed else "unchanged",
+            "designation": designation,
+            "changes": [{"field": "tax_points", "from_value": before, "to_value": after}]
+            if changed
+            else [],
+            "tax_point_steps": [{"edition": JUL, "from_value": before, "to_value": after}]
+            if changed
+            else [],
+            "text_changes": [text] if text else [],
+            "checks": checks,
+            "notes": [],
+            "open_points": [],
+            "coverage": [],
+        },
+        "anchors": anchors(position, pages, stated),
+        "records": [{"edition": JAN, "tax_points": before}, {"edition": JUL, "tax_points": after}],
+        "reason": {"brief_version": version, "status": "documented", "changes": []},
+    }
+
+
+OLD_REF = (
+    'Gemäss Referenzdokument "Transfusionsmedizinische Laboruntersuchungen an Patientenproben, '
+    'Empfehlungen der SVTM und der B-CH SRK", gültig ab 01.02.2022.'
+)
+NEW_REF = OLD_REF.replace("01.02.2022", "01.02.2026")
+
+
+def bemerkungen(cell: str) -> dict:
+    return {"column": "Bemerkungen", "from_cell": cell, "to_cell": cell, "from_text": OLD_REF, "to_text": NEW_REF}
+
+
+def briefs() -> dict[str, dict]:
+    return {
+        "4700.00": payload("4700.00", "21.6", "16.6", {"official_amendment": 25, "list_pdf_from": 1377, "list_pdf_to": 1384}, designation="Auftragstaxe"),
+        "1368.00": payload("1368.00", "59.4", "64.4", {"official_amendment": 11, "list_pdf_from": 320, "list_pdf_to": 320}),
+        "1012.00": payload("1012.00", "15.4", "15.4", {"official_amendment": 5, "list_pdf_from": 71, "list_pdf_to": 71}, text=bemerkungen("J8")),
+        "1745.00": payload("1745.00", "6.5", "6.5", {"official_amendment": 19, "list_pdf_from": 593, "list_pdf_to": 593}, text=bemerkungen("J526")),
+    }
+
+
+WORKBOOK = {
+    (WB_JAN, "1012.00"): {"Bemerkungen": ("J8", OLD_REF), "Bezeichnung": ("D8", "ABO/RH1 (D)-Antigen, Kontrolle")},
+    (WB_JUL, "1012.00"): {"Bemerkungen": ("J8", NEW_REF), "Bezeichnung": ("D8", "ABO/RH1 (D)-Antigen, Kontrolle")},
+    (WB_JAN, "1745.00"): {"Bemerkungen": ("J526", OLD_REF)},
+    (WB_JUL, "1745.00"): {"Bemerkungen": ("J526", NEW_REF)},
+    (WB_JUL, "4700.00"): {"Bezeichnung": ("D1384", "Auftragstaxe"), "Pos.-Nr.": ("B1384", "4700")},
+}
+
+
+def rows(sha: str, position: str):
+    return WORKBOOK.get((sha, position))
+
+
+HEADING_22 = "2.2 Positionen betreffend Immunhämatologie 1012.00, 1745.00: Aktualisierung des Referenzdokumentes"
+SENTENCE_22 = "Das Referenzdokument zu den Positionen 1012.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+DATE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+LAB = "Das Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP verrechnen."
+CUT = "Das EDI hat entschieden, den Tarif der Auftragstaxe um 5 TP zu reduzieren."
+IN_FORCE = "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+
+
+def rec(pid: str, text: str, section: str) -> dict:
+    return {
+        "passage_id": pid,
+        "edition": JUL,
+        "page": int(pid.split("/")[1][1:]),
+        "section": section,
+        "text": text,
+        "document_sha256": COMMENT,
+        "source_url": URL,
+    }
+
+
+RECORDS = {
+    r["passage_id"]: r
+    for r in (
+        rec("2026-07-01/p3/s2.2/1", f"{HEADING_22} {SENTENCE_22}", "2.2"),
+        rec("2026-07-01/p4/s2.2/1", DATE, "2.2"),
+        rec("2026-07-01/p4/s2.3/2", f"In der AL wird die Referenzierung angepasst. {DATE}", "2.3"),
+        rec("2026-07-01/p6/s2.5/2", f"Der Antrag kam 2024. {LAB}", "2.5"),
+        rec("2026-07-01/p6/s2.5/4", CUT, "2.5"),
+        rec("2026-07-01/p7/s2.5/1", IN_FORCE, "2.5"),
+    )
+}
+
+
+def seg(pid: str, text: str, occurrence: int = 0) -> dict:
+    record = RECORDS[pid]
+    start = record["text"].index(text)
+    return {
+        "document_sha256": COMMENT,
+        "edition": JUL,
+        "section": record["section"],
+        "page": record["page"],
+        "occurrence": occurrence,
+        "passage_id": pid,
+        "start": start,
+        "end": start + len(text),
+        "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(),
+    }
+
+
+def change(position: str, field: str) -> dict:
+    return {"position": position, "field": field, "from_edition": JAN, "to_edition": JUL}
+
+
+def sealed(row: dict) -> dict:
+    """The row with the hash of the whole sentence its segments make (approval_sheet.read's
+    ``text_sha256``)."""
+    text = " ".join(RECORDS[s["passage_id"]]["text"][s["start"] : s["end"]] for s in row["segments"])
+    return {**row, "text_sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+
+def approval(row_id, target, role, segments, bridges, changes) -> dict:  # noqa: PLR0913
+    return sealed(
+        {
+            "row_id": row_id,
+            "sheet": "test",
+            "status": "approved",
+            "comparison_key": KEY,
+            "target": target,
+            "role": role,
+            "changes": changes,
+            "segments": segments,
+            "bridges": bridges,
+        }
+    )
+
+
+WB_CELL = {"document_sha256": WB_JUL, "edition": JUL, "sheet": "Deutsch", "cell": "D1384", "position_cell": "B1384", "text": "Auftragstaxe"}
+GRUND_4700 = approval(
+    "Z01", ["4700.00"], "grund", [seg("2026-07-01/p6/s2.5/4", CUT)],
+    [{"kind": "c", "position": "4700.00", "cell": WB_CELL}], [change("4700.00", "tax_points")],
+)
+IN_FORCE_1368 = approval(
+    "Z02", ["1368.00"], "inkrafttreten", [seg("2026-07-01/p7/s2.5/1", IN_FORCE)],
+    [{"kind": "b", "position": "1368.00", "segments": [seg("2026-07-01/p6/s2.5/2", "Position 1368.00")]}],
+    [change("1368.00", "tax_points")],
+)
+PAIR_A = approval(
+    "Z03", ["1368.00", "4700.00"], "zusammenhang", [seg("2026-07-01/p6/s2.5/2", LAB)],
+    [{"kind": "a", "position": "1368.00"}, {"kind": "a", "position": "4700.00"}],
+    [change("1368.00", "tax_points"), change("4700.00", "tax_points")],
+)
+DATE_1012 = approval(
+    "Z04", ["1012.00"], "inkrafttreten", [seg("2026-07-01/p4/s2.2/1", DATE, 0)],
+    [{"kind": "b", "position": "1012.00", "segments": [seg("2026-07-01/p3/s2.2/1", HEADING_22)]}],
+    [change("1012.00", "text:Bemerkungen")],
+)
+
+
+def answer(  # noqa: PLR0913 - the answer's inputs
+    positions, *, approvals=(), brief=None, records=None, search=None, status=None, key=KEY):
+    data = brief or briefs()
+    asked = sorted(positions)
+    return ea.build(
+        answer_id="ea-test",
+        revision=1,
+        created_at="2026-12-20T00:00:00+00:00",
+        mode="Mock",
+        question=ea.Question(positions=asked, from_edition=JAN, to_edition=JUL, comparison_key=key),
+        status=status or ea.Currency(),
+        briefs={p: data.get(p) for p in asked},
+        records=records or RECORDS,
+        approvals={"rows": list(approvals)},
+        rows=rows,
+        search=search or ea.SearchInfo(state="ausstehend"),
+    )
+
+
+def shape(block) -> list[tuple]:
+    out = []
+    for e in block.elements:
+        if e.kind == "value":
+            out.append(("value", e.state, e.from_value, e.to_value, e.difference))
+        elif e.kind == "text":
+            out.append(("text", e.column, e.from_cell, e.to_cell))
+        elif e.kind == "commentary":
+            out.append(("commentary", e.role, e.text))
+        else:
+            out.append(("notice", e.code))
+    return out
+
+
+# --- VALUE --------------------------------------------------------------------------------
+
+
+def test_a_tax_point_step_shows_both_values_and_a_calculated_difference() -> None:
+    (block,) = answer(["4700.00"]).positions
+    value = block.elements[0]
+    assert (value.state, value.from_value, value.to_value) == ("geändert", "21.6", "16.6")
+    assert (value.difference, value.difference_label) == ("-5.0", "berechnet")
+    assert [(s.kind, s.edition, s.page) for s in value.sources] == [
+        ("amendment_pdf", JUL, 25),
+        ("full_list_pdf", JAN, 1377),
+        ("full_list_pdf", JUL, 1384),
+    ]
+
+
+def test_a_brief_that_claims_17_6_where_the_sources_confirm_15_4_gives_no_card() -> None:
+    forged = briefs()
+    forged["1012.00"]["records"][1]["tax_points"] = "17.6"
+    forged["1012.00"]["item"]["tax_point_steps"] = [{"edition": JUL, "from_value": "15.4", "to_value": "17.6"}]
+    (block,) = answer(["1012.00"], brief=forged).positions
+    assert not [e for e in block.elements if e.kind == "value"]
+    assert block.elements[0].code == "value_unconfirmed"
+    assert "17.6" not in answer(["1012.00"], brief=forged).model_dump_json()
+
+
+def test_unchanged_needs_two_equal_confirmed_values() -> None:
+    (block,) = answer(["1012.00"]).positions
+    assert shape(block)[0] == ("value", "unverändert", "15.4", "15.4", None)
+    unconfirmed = briefs()
+    unconfirmed["1012.00"]["item"]["checks"][1]["status"] = "not_checked"
+    (block,) = answer(["1012.00"], brief=unconfirmed).positions
+    assert shape(block)[0] == ("notice", "value_unconfirmed")
+
+
+def test_a_step_the_amendment_does_not_state_gives_no_card() -> None:
+    other = briefs()
+    other["4700.00"]["item"]["checks"][0]["stated"] = "21.6 -> 17.6"
+    (block,) = answer(["4700.00"], brief=other).positions
+    assert shape(block)[0] == ("notice", "value_unconfirmed")
+
+
+
+HASH_JAN, HASH_JUL = "21a2e844" + "0" * 56, "45897b85" + "f" * 56
+
+
+def frozen(data: dict, position: str, jul_hash: str | None = HASH_JUL) -> dict:
+    before, after = (r["tax_points"] for r in data[position]["records"])
+    data[position]["records"] = [
+        {"edition": JAN, "version": 1, "record_hash": HASH_JAN, "tax_points": before},
+        {"edition": JUL, "version": 2, "record_hash": jul_hash, "tax_points": after},
+    ]
+    return data
+
+
+def test_a_value_card_names_the_frozen_record_its_value_comes_from_in_each_edition() -> None:
+    for position in ("4700.00", "1012.00"):  # changed and unchanged
+        (block,) = answer([position], brief=frozen(briefs(), position)).positions
+        value = block.elements[0]
+        assert value.kind == "value"
+        assert [(f.edition, f.version, f.record_hash) for f in value.frozen] == [(JAN, 1, HASH_JAN), (JUL, 2, HASH_JUL)]
+
+
+def test_a_record_without_a_full_hash_keeps_its_value_but_shows_no_chip_for_it() -> None:
+    for spoilt in (None, "45897b85", HASH_JUL.upper()):
+        (block,) = answer(["4700.00"], brief=frozen(briefs(), "4700.00", spoilt)).positions
+        value = block.elements[0]
+        assert (value.from_value, value.to_value) == ("21.6", "16.6")
+        assert [(f.edition, f.version) for f in value.frozen] == [(JAN, 1)]
+
+# --- TEXT ---------------------------------------------------------------------------------
+
+
+def test_a_text_change_shows_the_workbooks_wording_with_both_cells() -> None:
+    (block,) = answer(["1012.00"]).positions
+    text = block.elements[1]
+    assert (text.kind, text.column, text.from_cell, text.to_cell) == ("text", "Bemerkungen", "J8", "J8")
+    assert (text.from_text, text.to_text) == (OLD_REF, NEW_REF)
+    assert "SVTM" in text.to_text  # as the list prints it
+    assert [(s.kind, s.document_sha256, s.mode, s.page, s.find, s.cells) for s in text.sources] == [
+        ("amendment_pdf", AMEND, "row", 5, ["1012.00", "15.4"], []),  # the official change's row
+        ("full_list_xlsx", WB_JAN, "cells", None, [], ["J8"]),
+        ("full_list_xlsx", WB_JUL, "cells", None, [], ["J8"]),
+    ]
+
+
+def test_a_text_card_names_the_amendment_only_where_the_brief_confirms_its_row() -> None:
+    unconfirmed = briefs()
+    unconfirmed["1012.00"]["item"]["checks"][0]["status"] = "to_check"
+    (block,) = answer(["1012.00"], brief=unconfirmed).positions
+    assert [s.kind for s in block.elements[1].sources] == ["full_list_xlsx", "full_list_xlsx"]
+
+
+def test_the_brief_s_copy_of_a_text_is_never_shown() -> None:
+    forged = briefs()
+    forged["1012.00"]["item"]["text_changes"][0]["to_text"] = "Die Position 1012.00 kostet neu 99.9 TP."
+    shown = answer(["1012.00"], brief=forged).model_dump_json()
+    assert "99.9" not in shown and NEW_REF.replace('"', '\\"') in shown
+
+
+def test_a_column_the_cell_reader_does_not_offer_is_reported_open() -> None:
+    other = briefs()
+    other["4700.00"]["item"]["text_changes"] = [
+        {"column": "Kumulierbarkeit", "from_cell": "K1", "to_cell": "K1", "from_text": "18", "to_text": "13"}
+    ]
+    (block,) = answer(["4700.00"], brief=other).positions
+    assert ("notice", "column_not_offered") in shape(block)
+    assert block.elements[1].column == "Kumulierbarkeit"
+
+
+# --- the fixed order and the notices, with no approval -------------------------------------
+
+
+EMPTY_A = {
+    "1368.00": [
+        ("value", "geändert", "59.4", "64.4", "+5.0"),
+        ("notice", "no_reason"),
+        ("notice", "no_in_force"),
+        ("notice", "no_history"),
+    ],
+    "4700.00": [
+        ("value", "geändert", "21.6", "16.6", "-5.0"),
+        ("notice", "no_reason"),
+        ("notice", "no_in_force"),
+        ("notice", "no_history"),
+    ],
+}
+EMPTY_B = {
+    p: [
+        ("value", "unverändert", v, v, None),
+        ("text", "Bemerkungen", c, c),
+        ("notice", "no_reason"),
+        ("notice", "no_in_force"),
+        ("notice", "no_history"),
+    ]
+    for p, v, c in (("1012.00", "15.4", "J8"), ("1745.00", "6.5", "J526"))
+}
+
+
+@pytest.mark.parametrize("expected", [EMPTY_A, EMPTY_B])
+def test_with_no_approval_each_position_shows_its_cards_and_the_role_notices(expected) -> None:
+    for position, elements in expected.items():
+        (block,) = answer([position]).positions
+        assert shape(block) == elements
+    built = answer(list(expected))
+    assert {b.position: shape(b) for b in built.positions} == expected
+    assert [(e.kind, e.code) for e in built.pair.elements] == [("notice", "no_connection"), ("notice", "no_history")]
+    in_force = [e for b in built.positions for e in b.elements if e.kind == "notice" and e.code == "no_in_force"]
+    assert {e.reference for e in in_force} == {"Fassung vom 1. Juli 2026"}
+
+
+# --- approvals ----------------------------------------------------------------------------
+
+
+def test_an_approved_reason_stands_under_its_role_with_its_bridge_and_source() -> None:
+    (block,) = answer(["4700.00"], approvals=[GRUND_4700]).positions
+    card = block.elements[1]
+    assert (card.kind, card.role_heading, card.text) == ("commentary", "Grund der Änderung", CUT)
+    assert [(b.kind, b.text) for b in card.bridges] == [("c", "Auftragstaxe")]
+    assert [(s.kind, s.page, s.find, s.occurrence) for s in card.sources] == [("commentary_pdf", 6, [CUT], 0)]
+    assert card.sources[0].bag_url == f"{URL}#page=6"
+
+
+def test_in_force_stands_only_beside_the_change_it_was_approved_for() -> None:
+    built = answer(["1368.00", "4700.00"], approvals=[IN_FORCE_1368])
+    shapes = {b.position: shape(b) for b in built.positions}
+    assert ("commentary", "inkrafttreten", IN_FORCE) in shapes["1368.00"]
+    assert ("commentary", "inkrafttreten", IN_FORCE) not in shapes["4700.00"]
+    assert ("notice", "no_in_force") in shapes["4700.00"]
+
+
+def test_a_pair_approval_shows_for_its_pair_in_either_order_and_nowhere_else() -> None:
+    pair = answer(["4700.00", "1368.00"], approvals=[PAIR_A])
+    swapped = answer(["1368.00", "4700.00"], approvals=[PAIR_A])
+    assert pair.model_dump() == swapped.model_dump()
+    assert [(e.kind, getattr(e, "text", None)) for e in pair.pair.elements][0] == ("commentary", LAB)
+    for single in ("4700.00", "1368.00"):
+        assert LAB not in answer([single], approvals=[PAIR_A]).model_dump_json()
+    other = answer(["4700.00", "1012.00"], approvals=[PAIR_A])
+    assert LAB not in other.model_dump_json()
+
+
+def test_a_connection_with_only_one_bridge_is_refused() -> None:
+    one = copy.deepcopy(PAIR_A)
+    one["bridges"] = one["bridges"][:1]
+    built = answer(["1368.00", "4700.00"], approvals=[one])
+    assert LAB not in built.model_dump_json()
+    assert ("notice", "approval_void") in [(e.kind, getattr(e, "code", None)) for e in built.pair.elements]
+
+
+@pytest.mark.parametrize(
+    "spoil",
+    [
+        lambda r: r["segments"][0].update(end=r["segments"][0]["end"] - 1),
+        lambda r: r["segments"][0].update(sha256="0" * 64),
+        lambda r: r["segments"][0].update(page=5),
+        lambda r: r["segments"][0].update(document_sha256="1" * 64),
+        lambda r: r.update(comparison_key="0" * 64),
+        lambda r: r["changes"][0].update(field="text:Bemerkungen"),
+    ],
+    ids=["span", "hash", "page", "document", "comparison", "change"],
+)
+def test_an_approval_whose_bound_value_changed_is_void(spoil) -> None:
+    row = copy.deepcopy(GRUND_4700)
+    spoil(row)
+    (block,) = answer(["4700.00"], approvals=[row]).positions
+    assert CUT not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+    assert shape(block)[1:] == [
+        ("notice", "no_reason"),
+        ("notice", "no_in_force"),
+        ("notice", "no_history"),
+        ("notice", "approval_void"),
+    ]
+
+
+def test_the_same_date_sentence_of_section_2_3_does_not_stand_for_the_one_of_2_2() -> None:
+    swapped = copy.deepcopy(DATE_1012)
+    swapped["segments"] = [seg("2026-07-01/p4/s2.3/2", DATE, 1) | {"section": "2.2"}]
+    (block,) = answer(["1012.00"], approvals=[swapped]).positions
+    assert ("commentary", "inkrafttreten", DATE) not in shape(block)
+    (good,) = answer(["1012.00"], approvals=[DATE_1012]).positions
+    assert ("commentary", "inkrafttreten", DATE) in shape(good)
+
+
+def test_a_bridge_that_no_longer_holds_voids_the_approval() -> None:
+    renamed = dict(WORKBOOK)
+    renamed[(WB_JUL, "4700.00")] = {"Bezeichnung": ("D1384", "Auftragsgebühr")}
+    built = ea.build(
+        answer_id="x", revision=1, created_at="t", mode="Mock",
+        question=ea.Question(positions=["4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+        status=ea.Currency(), briefs={"4700.00": briefs()["4700.00"]}, records=RECORDS,
+        approvals={"rows": [GRUND_4700]}, rows=lambda s, p: renamed.get((s, p)),
+        search=ea.SearchInfo(state="ausstehend"),
+    )
+    assert CUT not in built.model_dump_json()
+
+
+# --- currency -----------------------------------------------------------------------------
+
+
+def test_an_old_comparison_gives_only_its_notice() -> None:
+    stale = {"summary": {"index": {"schema": "analyst_index_v2"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(stale, briefs(), ["4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    built = answer(["4700.00"], status=status, approvals=[GRUND_4700])
+    assert (built.positions, built.pair, [n.code for n in built.notices]) == ([], None, ["comparison_stale"])
+
+
+def test_a_stale_position_is_withheld_with_its_search_and_the_pair_the_other_stays() -> None:
+    data = briefs()
+    data["1368.00"]["reason"]["brief_version"] = 4
+    current = {"summary": {"index": {"schema": "analyst_index_v3"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(current, data, ["1368.00", "4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    assert status.stale == ["1368.00"]
+    search = ea.SearchInfo(
+        state="ausgeführt",
+        runs=[  # a run whose question names the stale position goes with it
+            ea.SearchRun(positions=["1368.00", "4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")]),
+            ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p6/s2.5/4")]),
+        ],
+    )
+    built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A, IN_FORCE_1368, GRUND_4700], search=search)
+    stale, kept = built.positions
+    assert (stale.current, shape(stale)) == (False, [("notice", "position_stale")])
+    assert kept.current and ("commentary", "grund", CUT) in shape(kept)
+    assert [e.code for e in built.pair.elements] == ["pair_withheld"]
+    assert [r.positions for r in built.search.runs] == [["4700.00"]]
+    assert "p7/s2.5/1" not in built.model_dump_json()
+
+
+
+def test_a_missing_brief_gives_the_pair_its_own_reason_not_a_stale_one() -> None:
+    data = briefs()
+    del data["1368.00"]
+    current = {"summary": {"index": {"schema": "analyst_index_v3"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(current, data, ["1368.00", "4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    assert (status.missing, status.stale) == (["1368.00"], [])
+    built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A, GRUND_4700])
+    missing, kept = built.positions
+    assert (missing.current, shape(missing)) == (False, [("notice", "position_missing")])
+    assert kept.current
+    # the pair block names the same true reason as the position block: missing, not stale
+    assert [(e.code, e.text) for e in built.pair.elements] == [
+        ("pair_missing", "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich")
+    ]
+
+
+def test_a_pair_with_one_missing_and_one_stale_brief_names_both_reasons() -> None:
+    data = briefs()
+    del data["1368.00"]
+    data["4700.00"]["reason"]["brief_version"] = 4
+    current = {"summary": {"index": {"schema": "analyst_index_v3"}, "derivation": {"brief_version": 5}}}
+    status = ea.currency(current, data, ["1368.00", "4700.00"], schema="analyst_index_v3", brief_version=5, revision_held=True)
+    built = answer(["1368.00", "4700.00"], brief=data, status=status, approvals=[PAIR_A])
+    assert [shape(b) for b in built.positions] == [[("notice", "position_missing")], [("notice", "position_stale")]]
+    assert [e.code for e in built.pair.elements] == ["pair_missing", "pair_withheld"]
+
+# --- the search only reports ----------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("ranked", "found"),
+    [(["2026-07-01/p6/s2.5/4"], "alle Teile"), (["2026-07-01/p3/s2.2/1"], "kein Teil"), (None, "nicht ermittelt")],
+)
+def test_the_search_records_whether_it_found_an_approved_sentence_and_decides_nothing(ranked, found) -> None:
+    search = (
+        ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=n, passage_id=p) for n, p in enumerate(ranked, 1)])])
+        if ranked is not None
+        else ea.SearchInfo(state="nicht ermittelt")
+    )
+    (block,) = answer(["4700.00"], approvals=[GRUND_4700], search=search).positions
+    card = block.elements[1]
+    assert (card.text, card.found) == (CUT, found)
+
+
+def test_some_parts_found_is_said_so() -> None:
+    two = copy.deepcopy(GRUND_4700)
+    two["segments"] = [seg("2026-07-01/p6/s2.5/4", CUT), seg("2026-07-01/p7/s2.5/1", IN_FORCE)]
+    two = sealed(two)
+    search = ea.SearchInfo(state="ausgeführt", runs=[ea.SearchRun(positions=["4700.00"], ranks=[ea.Rank(rank=1, passage_id="2026-07-01/p7/s2.5/1")])])
+    (block,) = answer(["4700.00"], approvals=[two], search=search).positions
+    assert block.elements[1].found == "einzelne Teile"
+
+
+# --- the object ---------------------------------------------------------------------------
+
+
+def test_the_object_refuses_unknown_fields_and_free_notice_texts() -> None:
+    data = answer(["4700.00"]).model_dump(by_alias=True)
+    assert ea.EvidenceAnswer.model_validate(data).schema_ == "evidence-answer/1"
+    with pytest.raises(ValidationError):
+        ea.EvidenceAnswer.model_validate({**data, "facts": "Die Position kostet 99.9 TP."})
+    with pytest.raises(ValidationError):
+        ea.Notice(code="no_reason", text="Der Grund ist die Kostendämpfung.")
+    with pytest.raises(ValidationError):
+        ea.CommentaryCard.model_validate({**answer(["4700.00"], approvals=[GRUND_4700]).positions[0].elements[1].model_dump(), "role_heading": "Begründung"})
+
+
+FALSE = "Die Position 4700.00 kostet ab sofort 99.9 TP wegen eines Modells."
+
+
+def _fill(value, keep: set[str], path: str = ""):
+    """Every string of ``value`` replaced by the false sentence, except under the keys of ``keep``
+    (identities, hashes, editions, cells and the numbers the sources state)."""
+    if isinstance(value, dict):
+        return {k: v if k in keep else _fill(v, keep, f"{path}.{k}") for k, v in value.items()}
+    if isinstance(value, list):
+        return [_fill(v, keep, path) for v in value]
+    return FALSE if isinstance(value, str) else value
+
+
+KEEP = {
+    "bag_code", "position", "edition", "document_sha256", "claim", "kind", "mode", "page", "source",
+    "status", "stated", "tax_points", "from_value", "to_value", "column", "from_cell", "to_cell",
+    "field", "brief_version", "bag_url",
+}
+
+
+def test_a_false_sentence_in_every_free_text_field_of_the_inputs_is_shown_nowhere() -> None:
+    poisoned = {p: _fill(b, KEEP) for p, b in briefs().items()}
+    for one in poisoned.values():  # the free text the stored brief holds beside its data
+        one["item"]["notes"] = [FALSE]
+        one["item"]["open_points"] = [FALSE]
+        one["reason"]["changes"] = [{"label": FALSE, "reasons": [{"text": FALSE}]}]
+        one["recorded_answers"] = [{"claims": [FALSE]}]
+    records = {
+        pid: {**r, "text": r["text"] + " " + FALSE, "section_title": FALSE, "document_title": FALSE}
+        for pid, r in RECORDS.items()
+    }
+    for positions in (["4700.00"], ["1368.00", "4700.00"], ["1012.00", "1745.00"]):
+        shown = answer(positions, brief=poisoned, records=records, approvals=[GRUND_4700, PAIR_A, IN_FORCE_1368, DATE_1012])
+        text = shown.model_dump_json()
+        assert "99.9" not in text and "Modells" not in text
+
+
+def test_the_2_3_date_sentence_bound_consistently_still_does_not_carry_the_2_2_heading() -> None:
+    moved = copy.deepcopy(DATE_1012)
+    moved["segments"] = [seg("2026-07-01/p4/s2.3/2", DATE, 1)]  # a true place, of section 2.3
+    (block,) = answer(["1012.00"], approvals=[moved]).positions
+    assert ("commentary", "inkrafttreten", DATE) not in shape(block)
+    assert ("notice", "approval_void") in shape(block)
+
+
+def test_an_occurrence_the_passages_do_not_give_voids_the_approval() -> None:
+    wrong = copy.deepcopy(DATE_1012)
+    wrong["segments"][0]["occurrence"] = 1  # the 2.2 sentence is the first of the two on page 4
+    (block,) = answer(["1012.00"], approvals=[wrong]).positions
+    assert ("commentary", "inkrafttreten", DATE) not in shape(block)
+
+
+def test_a_sentence_next_to_another_passage_is_no_neighbour() -> None:
+    far = copy.deepcopy(GRUND_4700)
+    far["bridges"] = [
+        {"kind": "d", "position": "4700.00", "carries": "a", "segments": [seg("2026-07-01/p6/s2.5/2", LAB)]}
+    ]
+    (block,) = answer(["4700.00"], approvals=[far]).positions
+    assert CUT not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+
+
+def test_a_connection_belongs_to_a_pair_and_a_reason_to_one_position() -> None:
+    single = copy.deepcopy(GRUND_4700) | {"role": "zusammenhang"}
+    built = answer(["4700.00"], approvals=[single])
+    assert CUT not in built.model_dump_json()
+    pair = copy.deepcopy(PAIR_A) | {"role": "grund"}
+    built = answer(["1368.00", "4700.00"], approvals=[pair])
+    assert LAB not in built.model_dump_json()
+
+
+# --- review corrections: the whole sentence, a pair's roles ----------------------------------
+
+
+def test_an_approval_with_a_part_of_its_sentence_left_out_or_swapped_is_void() -> None:
+    two = sealed(copy.deepcopy(GRUND_4700) | {"segments": [seg("2026-07-01/p6/s2.5/4", CUT), seg("2026-07-01/p7/s2.5/1", IN_FORCE)]})
+    (block,) = answer(["4700.00"], approvals=[two]).positions
+    assert ("commentary", "grund", f"{CUT} {IN_FORCE}") in shape(block)
+    cut_short = copy.deepcopy(two)
+    cut_short["segments"] = cut_short["segments"][:1]  # every remaining segment still holds
+    (block,) = answer(["4700.00"], approvals=[cut_short]).positions
+    assert [e.code for e in block.elements if e.kind == "notice"][-1] == "approval_void"
+    assert CUT not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+    swapped = copy.deepcopy(GRUND_4700)
+    swapped["segments"] = [seg("2026-07-01/p7/s2.5/1", IN_FORCE)]  # another sentence, its own hashes
+    (block,) = answer(["4700.00"], approvals=[swapped]).positions
+    assert IN_FORCE not in json.dumps([e.model_dump() for e in block.elements], ensure_ascii=False)
+
+
+def test_a_pair_shows_its_approved_history_and_a_single_position_no_connection() -> None:
+    history = sealed(copy.deepcopy(PAIR_A) | {"role": "vorgeschichte"})
+    built = answer(["1368.00", "4700.00"], approvals=[history])
+    assert [(e.kind, getattr(e, "role", None) or e.code) for e in built.pair.elements] == [
+        ("notice", "no_connection"),
+        ("commentary", "vorgeschichte"),
+    ]
+    assert built.pair.elements[1].text == LAB
+    assert "approval_void" not in built.model_dump_json()
+    grund = sealed(copy.deepcopy(PAIR_A) | {"role": "grund"})
+    assert LAB not in answer(["1368.00", "4700.00"], approvals=[grund]).model_dump_json()
+
+
+def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored_text() -> None:
+    stored = "Das NeugeborenenScreening Labor (4700.00) beantragte die Erhöhung."  # the hyphen lost
+    pid = "2026-07-01/p6/s2.5/9"
+    records = dict(RECORDS) | {pid: rec(pid, stored, "2.5")}
+    digest = hashlib.sha256(stored.encode("utf-8")).hexdigest()
+    part = {"document_sha256": COMMENT, "edition": JUL, "section": "2.5", "page": 6, "occurrence": 0,
+            "passage_id": pid, "start": 0, "end": len(stored), "sha256": digest}
+    row = copy.deepcopy(GRUND_4700) | {"segments": [part], "bridges": [{"kind": "a", "position": "4700.00"}], "text_sha256": digest}
+    printed = [["Das", "Neugeborenen-"], ["Screening", "Labor", "(4700.00)", "beantragte", "die", "Erhö-"], ["hung."]]
+
+    def lines(sha: str, page: int):
+        return printed if (sha, page) == (COMMENT, 6) else None
+
+    built = ea.build(
+        answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+        question=ea.Question(positions=["4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+        status=ea.Currency(), briefs={"4700.00": briefs()["4700.00"]}, records=records,
+        approvals={"rows": [row]}, rows=rows, search=ea.SearchInfo(state="ausstehend"), lines=lines,
+    )
+    (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+    # the compound's hyphen stands again; the syllable break "Erhö-hung" stays joined
+    assert card.text == "Das Neugeborenen-Screening Labor (4700.00) beantragte die Erhöhung."
+    assert card.sources[0].find == [stored]  # the place is found by the stored text
+    assert card.segments[0].sha256 == digest  # and the approval stays bound to it
+
+
+# --- the console's copy of the closed lists -------------------------------------------------
+
+
+def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> None:
+    console = Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts"
+    block = re.search(r"export const NOTICES = \{(.*?)\} as const;", console.read_text(encoding="utf-8"), re.S)
+    assert block is not None
+    assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == ea.NOTICES
+    assert set(typing.get_args(ea.NoticeCode)) == set(ea.NOTICES)

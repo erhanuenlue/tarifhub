@@ -1,0 +1,361 @@
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+
+import ChangeAnalystPage from "@/app/change-analyst/page";
+import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
+import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
+import { type EvidenceAnswer, EvidenceAnswerSchema, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";
+
+import {
+  evidenceFixtures,
+  expectedApprovals,
+  expectedCards,
+  mismatches,
+  readCards,
+  type RecordedAnswer,
+} from "../evidence-expect";
+
+/**
+ * The evidence answer (Belegantwort) in the console: the strict schema of lib/evidence.ts accepts
+ * every answer the real API recorded (tests/fixtures/evidence) and refuses an unknown field or a
+ * free notice text; the view shows every card of every recorded answer in the server's order with
+ * the sources the fixture names (expectations from tests/evidence-expect.ts, derived from the
+ * fixture alone); and the product page shows revision 1, then revision 2 of the same answer only,
+ * drops late answers of an earlier question and never shows a text a service wrote in an error.
+ */
+const FIXTURES = evidenceFixtures();
+const ALL: [string, RecordedAnswer][] = Object.entries(FIXTURES).flatMap(([name, revisions]) =>
+  revisions.map((r) => [`${name} r${r.revision}`, r] as [string, RecordedAnswer]),
+);
+const COMPARISON = "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6";
+const clone = <T,>(value: T): T => structuredClone(value);
+
+function show(answer: unknown) {
+  const parsed = parseEvidenceAnswer(answer);
+  if (!parsed) throw new Error("the fixture does not parse");
+  const { container } = render(<EvidenceAnswerView answer={parsed} onOpen={() => undefined} />);
+  return container;
+}
+
+/** Throws with the list of differences when the view does not show what the fixture says. */
+function check(container: HTMLElement, recorded: RecordedAnswer) {
+  const wrong = mismatches(readCards(container), expectedCards(recorded));
+  if (wrong.length) throw new Error(wrong.join("\n"));
+}
+
+describe("the strict schema of the evidence answer", () => {
+  it.each(ALL)("accepts the recorded answer %s", (_, answer) => {
+    const parsed = EvidenceAnswerSchema.safeParse(answer);
+    expect(parsed.success, parsed.success ? "" : JSON.stringify(parsed.error.issues.slice(0, 3))).toBe(true);
+  });
+
+  it("refuses an unknown field, at the top and deep inside", () => {
+    const top = { ...clone(FIXTURES["test-pair-a"][1]), extra: 1 };
+    expect(parseEvidenceAnswer(top)).toBeNull();
+    const deep = clone(FIXTURES["test-pair-a"][1]) as unknown as EvidenceAnswer;
+    (deep.positions[0].elements[0] as unknown as { sources: Record<string, unknown>[] }).sources[0].note = "x";
+    expect(parseEvidenceAnswer(deep)).toBeNull();
+  });
+
+  it("refuses a free notice text, a free source label and a free role heading", () => {
+    const answer = clone(FIXTURES["test-pair-a"][1]);
+    const notices = answer.positions.flatMap((b) => b.elements).filter((e) => e.kind === "notice");
+    expect(notices.length).toBeGreaterThan(0);
+    const free = clone(answer);
+    const at = free.positions[0].elements.findIndex((e) => e.kind === "notice");
+    free.positions[0].elements[at] = { ...free.positions[0].elements[at], text: "Der Grund ist die Teuerung." };
+    expect(parseEvidenceAnswer(free)).toBeNull();
+
+    const label = clone(answer);
+    (label.positions[0].elements[0] as { sources: { label: string }[] }).sources[0].label = "Quelle";
+    expect(parseEvidenceAnswer(label)).toBeNull();
+
+    const heading = clone(answer);
+    const commentary = heading.positions[0].elements.find((e) => e.kind === "commentary") as { role_heading: string };
+    commentary.role_heading = "Warum";
+    expect(parseEvidenceAnswer(heading)).toBeNull();
+  });
+
+  it("refuses an answer that claims a model, another schema or a mode of its own", () => {
+    const answer = FIXTURES["test-4700.00"][0];
+    expect(parseEvidenceAnswer({ ...answer, model: "claude" })).toBeNull();
+    expect(parseEvidenceAnswer({ ...answer, schema: "evidence-answer/2" })).toBeNull();
+    expect(parseEvidenceAnswer({ ...answer, mode: "Konsole" })).toBeNull();
+    expect(parseEvidenceAnswer({ ...answer, answer_id: "ea-../x" })).toBeNull();
+  });
+
+  it("knows each notice code with its fixed text, as the fixtures carry them", () => {
+    for (const [, answer] of ALL) {
+      const all = [...answer.notices, ...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? [])];
+      for (const e of all.filter((x) => x.kind === "notice")) {
+        expect(NOTICES[e.code as keyof typeof NOTICES]).toBe(e.text);
+      }
+    }
+  });
+});
+
+describe("the view of the evidence answer", () => {
+  it.each(ALL)("shows every card of %s in the server's order, with the sources the fixture names", (_, answer) => {
+    check(show(answer), answer);
+  });
+
+  it("fails the comparison when one expected card is missing", () => {
+    const recorded = FIXTURES["test-pair-a"][1];
+    const mutated = clone(recorded);
+    const at = mutated.positions[1].elements.findIndex((e) => e.kind === "commentary");
+    expect(at).toBeGreaterThanOrEqual(0);
+    mutated.positions[1].elements.splice(at, 1);
+    expect(() => check(show(mutated), recorded)).toThrow(/cards shown/);
+  });
+
+  it("fails the comparison when one source opens another page", () => {
+    const recorded = FIXTURES["test-pair-b"][1];
+    const mutated = clone(recorded);
+    const value = mutated.positions[0].elements.find((e) => e.kind === "value") as { sources: { page: number }[] };
+    value.sources[0].page += 1;
+    expect(() => check(show(mutated), recorded)).toThrow(/sources/);
+  });
+
+  it("shows the question, the search way, the server's mode and «ohne Modell» in its header", () => {
+    const answer = { ...FIXTURES["test-pair-a"][0], mode: "Mock" };
+    const view = within(show(answer));
+    expect(view.getByTestId("answer-positions").textContent).toBe("Positionen 1368.00 und 4700.00");
+    expect(view.getByTestId("answer-editions").textContent).toBe("Fassung 1. Januar 2026 → Fassung 1. Juli 2026");
+    expect(view.getByTestId("answer-search-way").textContent).toBe("Einfache Suche, 10 Passagen, keine Nachsuche");
+    expect(view.getByTestId("answer-mode").textContent).toBe("Mock");
+    expect(view.getByTestId("answer-model").textContent).toBe("ohne Modell");
+  });
+
+  it("keeps only identifiers and numbers in its collapsed details", () => {
+    const answer = FIXTURES["test-pair-b"][1];
+    const container = show(answer);
+    const details = within(container).getByTestId("answer-details") as HTMLDetailsElement;
+    expect(details.open).toBe(false);
+    expect(within(details).getByTestId("detail-answer-id").textContent).toBe(answer.answer_id);
+    expect(within(details).getByTestId("detail-revision").textContent).toBe("2");
+    const approvals = expectedApprovals(answer);
+    expect(approvals.length).toBeGreaterThan(0);
+    for (const id of approvals) expect(within(details).getByTestId("detail-approvals").textContent).toContain(id);
+    const ranks = within(details).getAllByTestId("detail-rank").map((li) => li.textContent);
+    expect(ranks).toEqual(answer.search.runs.flatMap((run) => run.ranks.map((r) => `${r.rank}. ${r.passage_id}`)));
+    expect(details.textContent).not.toMatch(/Kandidat|offen|gesperrt|blockiert/i);
+  });
+
+  it("shows each official value in navy mono with the version and hash chips of its frozen records", () => {
+    for (const name of ["test-4700.00", "test-1012.00"]) {
+      const answer = FIXTURES[name][1];
+      const value = answer.positions[0].elements.find((e) => e.kind === "value") as { frozen: { edition: string; version: number; record_hash: string }[] };
+      expect(value.frozen.map((f) => f.edition)).toEqual(["2026-01-01", "2026-07-01"]);
+      const card = show(answer).querySelector('[data-kind="value"]') as HTMLElement;
+      expect(card.querySelectorAll('[data-testid="value-values"] .value-certified')).toHaveLength(2);
+      const chips = Array.from(card.querySelectorAll<HTMLElement>('[data-testid="frozen-record"]'));
+      expect(chips.map((c) => [c.dataset.edition, c.dataset.version, c.dataset.hash])).toEqual(
+        value.frozen.map((f) => [f.edition, String(f.version), f.record_hash]),
+      );
+      for (const [i, chip] of chips.entries()) {
+        expect(chip.querySelector(".chip-version")?.textContent).toBe("v" + value.frozen[i].version);
+        expect(chip.textContent).toContain(value.frozen[i].record_hash.slice(0, 12) + "…");
+      }
+    }
+  });
+
+  it("shows a missing brief's pair notice with its own fixed text", () => {
+    const answer = FIXTURES["missing-position"][1];
+    const cards = readCards(show(answer));
+    expect(cards.filter((c) => c.block === "pair").map((c) => c.text)).toEqual([NOTICES.pair_missing]);
+    const wrong = structuredClone(answer) as unknown as EvidenceAnswer;
+    (wrong.pair!.elements[0] as { text: string }).text = NOTICES.pair_withheld;
+    expect(parseEvidenceAnswer(wrong)).toBeNull();
+  });
+
+  it("shows a stale comparison as its one notice and nothing else", () => {
+    const answer = FIXTURES["stale-comparison"][0];
+    const container = show(answer);
+    const cards = readCards(container);
+    expect(cards.map((c) => [c.block, c.kind])).toEqual([["answer", "notice"]]);
+    expect(cards[0].text).toContain(NOTICES.comparison_stale);
+    expect(container.querySelectorAll('[data-testid="block"]')).toHaveLength(0);
+  });
+});
+
+describe("the drawer of an evidence source", () => {
+  const SOURCE: SourceRef = {
+    kind: "full_list_xlsx",
+    label: "Analysenliste (Arbeitsmappe)",
+    edition: "2026-07-01",
+    document_sha256: "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    mode: "cells",
+    page: null,
+    find: [],
+    occurrence: null,
+    position: "4700.00",
+    cells: ["B1007", "D1007"],
+    bag_url: "https://www.bag.admin.ch/x.xlsx",
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("opens the workbook row with the listed cells marked, under fixed labels only", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        asked.push(url);
+        const cells = ["B1007", "C1007", "D1007"].map((cell) => ({ column: cell[0], cell, raw: "x", contract_value: null }));
+        return { ok: true, status: 200, json: async () => ({ sha256: SOURCE.document_sha256, edition: "2026-07-01", sheet: "Deutsch", position: "4700.00", row: 1007, cells }) };
+      }),
+    );
+    render(<EvidenceSourceViewer source={SOURCE} onClose={() => undefined} />);
+    await screen.findByTestId("cell-view");
+    expect(asked).toEqual(["/api/analyst/sources/" + SOURCE.document_sha256 + "/cells?position=4700.00"]);
+    expect(screen.getByTestId("viewer-label").textContent).toBe("Analysenliste (Arbeitsmappe), Fassung 1. Juli 2026");
+    expect(screen.getByTestId("cell-B1007").getAttribute("data-marked")).toBe("true");
+    expect(screen.getByTestId("cell-C1007").getAttribute("data-marked")).toBe("false");
+    expect(screen.getByTestId("cell-D1007").getAttribute("data-marked")).toBe("true");
+    expect(screen.getByRole("link", { name: "BAG-Original (bag.admin.ch)" }).getAttribute("href")).toBe(SOURCE.bag_url);
+  });
+
+  it("asks for the page with the text and its occurrence, and shows only a fixed title on failure", async () => {
+    const asked: string[] = [];
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string) => {
+        asked.push(url);
+        return { ok: false, status: 409, json: async () => ({ title: "Der Kommentar lügt", status: 409, detail: "Der Grund ist die Teuerung." }) };
+      }),
+    );
+    const text: SourceRef = { ...SOURCE, kind: "commentary_pdf", label: "Kommentar des BAG (PDF)", mode: "text", page: 7, find: ["Satz."], occurrence: 1, position: null, cells: [] };
+    render(<EvidenceSourceViewer source={text} onClose={() => undefined} />);
+    const error = await screen.findByTestId("viewer-error");
+    const query = new URL(asked[0], "http://console").searchParams;
+    expect(asked[0]).toContain("/pages/7?");
+    expect([query.get("mode"), query.getAll("find"), query.get("occurrence")]).toEqual(["text", ["Satz."], "1"]);
+    expect(error.textContent).toBe("Gespeicherter Stand passt nicht");
+  });
+});
+
+/* ---------------------------------------------------------------------------------------------
+ * The product page's flow, with the API stubbed
+ * ------------------------------------------------------------------------------------------- */
+
+type Reply = { ok: boolean; status: number; body: unknown };
+interface Pending {
+  url: string;
+  body: unknown;
+  resolve: (reply: Reply) => void;
+}
+
+/** A fetch whose answers the test gives one by one; the comparison list is answered at once. */
+function api() {
+  const pending: Pending[] = [];
+  const all: string[] = [];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((url: string, init?: RequestInit) => {
+      all.push(url);
+      const respond = (r: Reply) => ({ ok: r.ok, status: r.status, json: async () => r.body });
+      if (url === "/api/analyst/comparisons") {
+        return Promise.resolve(
+          respond({ ok: true, status: 200, body: [{ comparison_key: COMPARISON, from_edition: "2026-01-01", to_edition: "2026-07-01", created_at: "2026-12-19", job_id: "imp-1", summary: {}, current: true }] }),
+        );
+      }
+      return new Promise((resolve) => pending.push({ url, body: init?.body ? JSON.parse(String(init.body)) : undefined, resolve: (r) => resolve(respond(r)) }));
+    }),
+  );
+  return { pending, all };
+}
+
+const asMock = (r: RecordedAnswer, id?: string) => ({ ...clone(r), mode: "Mock", ...(id ? { answer_id: id } : {}) });
+
+async function askFor(label: string) {
+  fireEvent.change(screen.getByLabelText("Frage"), { target: { value: label } });
+  fireEvent.click(screen.getByTestId("ask"));
+}
+
+async function next(pending: Pending[], url: RegExp): Promise<Pending> {
+  await waitFor(() => expect(pending.some((p) => url.test(p.url))).toBe(true));
+  const at = pending.findIndex((p) => url.test(p.url));
+  return pending.splice(at, 1)[0];
+}
+
+describe("the product page", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("shows revision 1 at once, then revision 2 of the same answer", async () => {
+    const { pending, all } = api();
+    const [first, second] = FIXTURES["test-pair-a"];
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    await askFor("pair-a");
+    const answer = await next(pending, /evidence-answers$/);
+    expect(answer.body).toEqual({ comparison: COMPARISON, positions: ["4700.00", "1368.00"] });
+    await act(async () => answer.resolve({ ok: true, status: 200, body: asMock(first) }));
+    await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
+    expect(mismatches(readCards(screen.getByTestId("evidence-answer")), expectedCards(first))).toEqual([]);
+    const search = await next(pending, /\/search$/);
+    expect(search.url).toBe("/api/analyst/evidence-answers/" + first.answer_id + "/search");
+    await act(async () => search.resolve({ ok: true, status: 200, body: asMock(second) }));
+    await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2"));
+    expect(mismatches(readCards(screen.getByTestId("evidence-answer")), expectedCards(second))).toEqual([]);
+    expect(all.filter((u) => /agent-runs|health|provider/.test(u))).toEqual([]);
+  });
+
+  it("drops a revision 2 of another answer and a late answer of an earlier question", async () => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+
+    await askFor("pair-a");
+    const [a1, a2] = FIXTURES["test-pair-a"];
+    await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: asMock(a1) }));
+    const lateSearch = await next(pending, /\/search$/);
+
+    // a new question: the answer on screen goes, and the earlier question's search is dropped
+    await askFor("4700.00");
+    expect(screen.queryByTestId("evidence-answer")).toBeNull();
+    const [b1] = FIXTURES["test-4700.00"];
+    await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: asMock(b1) }));
+    await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-answer-id")).toBe(b1.answer_id));
+    await act(async () => lateSearch.resolve({ ok: true, status: 200, body: asMock(a2) }));
+    expect(screen.getByTestId("evidence-answer").getAttribute("data-answer-id")).toBe(b1.answer_id);
+    expect(screen.getByTestId("answer-positions").textContent).toBe("Position 4700.00");
+
+    // a revision 2 under another ID is not this answer's
+    const [, b2] = FIXTURES["test-4700.00"];
+    const other = await next(pending, /\/search$/);
+    await act(async () => other.resolve({ ok: true, status: 200, body: asMock(b2, "ea-ffffffffffffffff") }));
+    expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1");
+  });
+
+  it("shows only the fixed title of a failed request, never the service's own text", async () => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    await askFor("1368.00");
+    const sentence = "Der Tarif steigt, weil das Labor es verlangt hat.";
+    await act(async () =>
+      (await next(pending, /evidence-answers$/)).resolve({ ok: false, status: 503, body: { title: sentence, status: 503, detail: sentence } }),
+    );
+    const failure = await screen.findByTestId("answer-failure");
+    expect(failure.textContent).toBe("Analyst-Dienst nicht bereit");
+    expect(document.body.textContent).not.toContain(sentence);
+  });
+
+  it("shows a fixed notice in place of a response that is not an evidence answer to the question", async () => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    await askFor("1745.00");
+    const wrong = { ...asMock(FIXTURES["test-1745.00"][0]), answer: "Der Grund ist die Teuerung." };
+    await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: wrong }));
+    expect((await screen.findByTestId("answer-failure")).textContent).toMatch(/^Antwort nicht lesbar/);
+    expect(document.body.textContent).not.toContain("Teuerung");
+
+    // an answer to another question (pair A asked, 1012.00 answered) is not shown either
+    await askFor("pair-a");
+    await act(async () =>
+      (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: asMock(FIXTURES["test-1012.00"][0]) }),
+    );
+    expect((await screen.findByTestId("answer-failure")).textContent).toMatch(/^Antwort nicht lesbar/);
+    expect(screen.queryByTestId("evidence-answer")).toBeNull();
+  });
+});
