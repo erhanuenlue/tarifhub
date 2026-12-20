@@ -191,3 +191,36 @@ def test_the_ordering_is_counted_first_and_reserved_at_its_count(tmp_path):
     # 1,100 input tokens (the count and its 10 % margin) at USD 8 per million and 32,000 output
     # tokens at USD 20 per million, times 1.1: USD 0.71368
     assert [e["reserved_usd"] for e in events if e["event"] == "reserve"] == [0.71368]
+
+
+@pytest.mark.parametrize("failure", ["timeout", "connection", "http"])
+def test_an_ordering_sent_and_not_answered_keeps_its_reservation(tmp_path, failure):
+    lost = agent_search.Reply(status=529 if failure == "http" else None, text=None, failure=failure)
+    _, facts = order(doubled("pair-a"), Model(lambda o: lost), tmp_path)
+    assert (facts.origin, facts.steps[0].cost_usd, facts.cost_usd, facts.cost_complete) == ("fixed", None, 0.0, False)
+    # 990 input tokens (the count of 900 and its 10 % margin) at USD 8 per million and 32,000
+    # output tokens at USD 20 per million, times 1.1: USD 0.712712
+    assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0).committed() == 0.712712
+
+
+def test_an_ordering_measured_by_its_usage_has_a_complete_cost(tmp_path):
+    _, facts = order(doubled("pair-a"), Model(reverse), tmp_path)
+    assert (facts.cost_usd, facts.cost_complete) == (0.0048, True)
+    _, none = order(evidence_answer.EvidenceAnswer.model_validate(
+        json.loads((FIXTURES / "test-4700.00.json").read_text(encoding="utf-8"))[1]), Model(reverse), tmp_path / "b")
+    assert (none.steps, none.cost_complete) == ([], True)  # nothing sent: nothing left unmeasured
+
+
+def test_a_local_ordering_costs_nothing_whether_or_not_it_is_answered(tmp_path):
+    settings = agent_search.Settings(route="local", model="qwen3:4b-instruct-2507-q4_K_M", effort=None,
+                                     max_tokens=32_000, timeout_s=600.0, budget_s=600.0)
+    free = generation.Pricing(input=0, output=0, cache_write_5m=0, cache_write_1h=0, cache_read=0,
+                              source="local", retrieved="2026-12-20")
+    _, facts = evidence_order.run(
+        run_id="eo-0000000000000002", answer=doubled("pair-a"), question="Was hat sich geändert?",
+        send=Model(lambda o: agent_search.Reply(status=None, text=None, failure="timeout")),
+        count=lambda body, timeout: None, settings=settings, pricing=free,
+        books=agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=0.0), clock=clock(),
+    )
+    assert (facts.status, facts.steps[0].cost_usd, facts.steps[0].cost_basis) == ("timeout", 0.0, "lokal, keine Kosten")
+    assert (facts.cost_usd, facts.cost_complete) == (0.0, True)

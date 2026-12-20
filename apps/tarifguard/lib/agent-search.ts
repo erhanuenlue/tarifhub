@@ -19,7 +19,7 @@ export const AGENT_WAY = "Agent: das Modell entscheidet über die Nachsuche";
 /** How the run ended: a closed list, each code with its fixed text. */
 export const OUTCOMES = {
   finished: "Modell hat die Suche beendet",
-  searches_used: "Alle erlaubten Nachsuchen gebraucht",
+  searches_used: "Alle erlaubten Suchaufträge gebraucht",
   not_configured: "Modell nicht eingerichtet oder nicht freigegeben",
   search_model_unavailable: "Suchmodell nicht bereit: keine Nachsuche",
   search_unavailable: "Einfache Suche nicht ausgeführt: keine Nachsuche",
@@ -84,8 +84,12 @@ export interface AgentFacts {
   way: typeof AGENT_WAY;
   route: "claude" | "local" | null;
   model: string | null;
+  /** A search the model asked for was run. */
   searched_again: boolean;
+  /** The searches the model asked for that were run. */
   model_searches: number;
+  /** The searches the model asked for, refused ones included (each uses one allowed request). */
+  model_requests: number;
   allowed_searches: number;
   searches: AgentSearch[];
   after: { approval: string; found: Added }[];
@@ -93,7 +97,10 @@ export interface AgentFacts {
   outcome: Outcome;
   outcome_text: string;
   technical: boolean;
+  /** The measured steps' cost. */
   cost_usd: number;
+  /** Every step sent was measured; else cost_usd leaves the unmeasured ones out. */
+  cost_complete: boolean;
   elapsed_ms: number;
   answer: EvidenceAnswer;
 }
@@ -155,6 +162,7 @@ export const AgentFactsSchema: z.ZodType<AgentFacts> = z
     model: z.string().regex(MODEL_ID).nullable(),
     searched_again: z.boolean(),
     model_searches: count,
+    model_requests: count,
     allowed_searches: count,
     searches: z.array(SearchSchema).max(10),
     after: z.array(added),
@@ -163,16 +171,37 @@ export const AgentFactsSchema: z.ZodType<AgentFacts> = z
     outcome_text: z.string(),
     technical: z.boolean(),
     cost_usd: money,
+    cost_complete: z.boolean(),
     elapsed_ms: count,
     answer: EvidenceAnswerSchema,
   })
   .refine((f) => f.outcome_text === OUTCOMES[f.outcome], { message: "an outcome's text is the fixed one" })
   .refine((f) => f.technical === TECHNICAL.has(f.outcome), { message: "technical follows the outcome" })
   .refine((f) => f.answer.answer_id === f.answer_id, { message: "the facts are of the answer beside them" })
-  .refine((f) => f.model_searches === f.searches.filter((s) => s.by === "Modell").length, {
-    message: "the model's searches are counted",
+  .refine((f) => f.model_requests === f.searches.filter((s) => s.by === "Modell").length, {
+    message: "the model's search requests are counted",
   })
-  .refine((f) => f.searched_again === f.model_searches > 0, { message: "searched again means a model search" });
+  .refine((f) => f.model_requests <= f.allowed_searches, { message: "no more requests than allowed" })
+  .refine((f) => f.model_searches === f.searches.filter((s) => s.by === "Modell" && s.status === "ranked").length, {
+    message: "only the model's searches that ran are counted as run",
+  })
+  .refine((f) => f.searched_again === f.model_searches > 0, { message: "searched again means a model search that ran" })
+  .refine((f) => f.cost_complete === f.steps.every((s) => s.cost_usd !== null), {
+    message: "the cost is complete only when every step was measured",
+  })
+  .refine((f) => Math.abs(f.cost_usd - measured(f.steps)) <= 1e-6, { message: "the total is the measured steps' sum" });
+
+/** The measured steps' cost in USD (a step not measured adds nothing). */
+export function measured(steps: AgentStep[]): number {
+  return steps.reduce((sum, s) => sum + (s.cost_usd ?? 0), 0);
+}
+
+/** The total cost as shown: incomplete when a step sent could not be measured. */
+export function costText(cost: number, steps: AgentStep[], complete: boolean): string {
+  if (complete) return usd(cost);
+  const missing = steps.filter((s) => s.cost_usd === null).length;
+  return `${usd(cost)} (unvollständig: ${missing} ${missing === 1 ? "Schritt" : "Schritte"} nicht messbar)`;
+}
 
 /** The facts, or null when the response is not of this schema. */
 export function parseAgentFacts(raw: unknown): AgentFacts | null {

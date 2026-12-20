@@ -33,7 +33,8 @@ function factsFor(second: RecordedAnswer, id = second.answer_id): AgentFacts {
     route: "claude",
     model: "claude-opus-5-5",
     searched_again: true,
-    model_searches: 2,
+    model_searches: 1,
+    model_requests: 2,
     allowed_searches: 2,
     searches: [
       { number: 0, by: "Einfache Suche", status: "ranked", status_text: "ausgeführt", ranks: simple, added: added("alle Teile") },
@@ -50,9 +51,10 @@ function factsFor(second: RecordedAnswer, id = second.answer_id): AgentFacts {
       { number: 2, model: "claude-opus-5-5", input_tokens: 3010, output_tokens: 154, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, latency_ms: 5100, cost_usd: 0.01512, cost_basis: "usage", stop: "tool_use" },
     ],
     outcome: "searches_used",
-    outcome_text: "Alle erlaubten Nachsuchen gebraucht",
+    outcome_text: "Alle erlaubten Suchaufträge gebraucht",
     technical: false,
     cost_usd: 0.0274,
+    cost_complete: true,
     elapsed_ms: 9610,
     answer: { ...clone(second), mode: "Mock", answer_id: id },
   } as AgentFacts;
@@ -75,7 +77,11 @@ describe("the strict schema of the agent's facts", () => {
     ["a sentence as an approval ID", (f: AgentFacts) => f.searches[0].added.length && (f.searches[0].added[0].approval = FALSE)],
     ["a cost basis without its cost", (f: AgentFacts) => (f.steps[0].cost_usd = null)],
     ["a technical flag the outcome does not give", (f: AgentFacts) => (f.technical = true)],
-    ["a model search not counted", (f: AgentFacts) => (f.model_searches = 1)],
+    ["a refused search counted as run", (f: AgentFacts) => (f.model_searches = 2)],
+    ["a search request not counted", (f: AgentFacts) => (f.model_requests = 1)],
+    ["searched again without a search that ran", (f: AgentFacts) => ((f.model_searches = 0), (f.searches[1].status = "refused_repeat"), (f.searches[1].status_text = "abgelehnt: Suche wiederholt"))],
+    ["a complete cost beside a step not measured", (f: AgentFacts) => ((f.steps[1].cost_usd = null), (f.steps[1].cost_basis = "nicht messbar"), (f.cost_usd = 0.01228))],
+    ["a total that is not the steps' sum", (f: AgentFacts) => (f.cost_usd = 0.0137)],
     ["the answer of another ID", (f: AgentFacts) => (f.answer.answer_id = "ea-ffffffffffffffff")],
     ["an answer that claims a model", (f: AgentFacts) => ((f.answer as unknown as Record<string, unknown>).model = "claude-opus-5-5")],
   ])("refuses %s", (_, tamper) => {
@@ -101,8 +107,10 @@ describe("the view of the agent's facts", () => {
     const view = within(surface as HTMLElement);
     expect(view.getByTestId("agent-route").textContent).toBe("Claude API");
     expect(view.getByTestId("agent-model").textContent).toBe("claude-opus-5-5");
-    expect(view.getByTestId("agent-searched-again").textContent).toBe("ja, 2 von 2 erlaubten Nachsuchen");
-    expect(view.getByTestId("agent-outcome").textContent).toBe("Alle erlaubten Nachsuchen gebraucht");
+    // the model asked twice; its second request repeated the first and was refused: one search ran
+    expect(view.getByTestId("agent-searched-again").textContent).toBe("ja, 1 Nachsuche ausgeführt");
+    expect(view.getByTestId("agent-requests").textContent).toBe("2 von 2 erlaubten Suchaufträgen");
+    expect(view.getByTestId("agent-outcome").textContent).toBe("Alle erlaubten Suchaufträge gebraucht");
     expect(view.getByTestId("agent-cost").textContent).toBe("USD 0.0274");
     expect(view.getAllByTestId("agent-search").map((s) => s.getAttribute("data-status"))).toEqual(["ranked", "ranked", "refused_repeat"]);
     expect(view.getAllByTestId("agent-search-status").map((s) => s.textContent)).toEqual(["ausgeführt", "ausgeführt", "abgelehnt: Suche wiederholt"]);
@@ -116,7 +124,7 @@ describe("the view of the agent's facts", () => {
   it("says a run without a model is a technical failure, not a result", () => {
     const facts = factsFor(FIXTURES["test-1368.00"][1]);
     const none = {
-      ...facts, route: null, model: null, searched_again: false, model_searches: 0, searches: [facts.searches[0]],
+      ...facts, route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0, searches: [facts.searches[0]],
       steps: [], outcome: "not_configured", outcome_text: OUTCOMES.not_configured, technical: true, cost_usd: 0, elapsed_ms: 0,
     };
     const parsed = parseAgentFacts(none);
@@ -126,6 +134,17 @@ describe("the view of the agent's facts", () => {
       "Modell nicht eingerichtet oder nicht freigegeben (technischer Fehler, kein Ergebnis)",
     );
     expect(screen.getByTestId("agent-no-steps").textContent).toBe("Kein Modellaufruf");
+    expect(screen.getByTestId("agent-searched-again").textContent).toBe("nein, 0 Nachsuchen ausgeführt");
+  });
+
+  it("says a total cost that leaves out a step it could not measure is incomplete", () => {
+    const facts = factsFor(FIXTURES["test-pair-a"][1]);
+    facts.steps[1] = { ...facts.steps[1], input_tokens: null, output_tokens: null, cost_usd: null, cost_basis: "nicht messbar", stop: "none" };
+    const parsed = parseAgentFacts({ ...facts, cost_usd: 0.01228, cost_complete: false });
+    if (!parsed) throw new Error("the facts do not parse");
+    render(<AgentSearchView facts={parsed} />);
+    expect(screen.getByTestId("agent-cost").textContent).toBe("USD 0.01228 (unvollständig: 1 Schritt nicht messbar)");
+    expect(screen.getAllByTestId("step-cost").map((c) => c.textContent)).toEqual(["USD 0.01228", "nicht messbar"]);
   });
 });
 
@@ -204,7 +223,7 @@ describe("the product page's search way", () => {
     expect(screen.getByTestId("agent-not-evaluated").textContent).toBe(
       "Nicht evaluiert: ob die Nachsuche des Agenten bessere Belege findet, ist nicht gemessen. Sie ändert keine gezeigte Aussage.",
     );
-    expect(screen.getByTestId("agent-searched-again").textContent).toBe("ja, 2 von 2 erlaubten Nachsuchen");
+    expect(screen.getByTestId("agent-searched-again").textContent).toBe("ja, 1 Nachsuche ausgeführt");
     expect(all.filter((u) => /\/search$|agent-runs/.test(u))).toEqual([]);
   });
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-import { type AgentStep, MODEL_ID, StepSchema } from "@/lib/agent-search";
+import { type AgentStep, measured, MODEL_ID, StepSchema } from "@/lib/agent-search";
 import { ANSWER_ID, type EvidenceAnswer, EvidenceAnswerSchema } from "@/lib/evidence";
 
 /**
@@ -45,7 +45,10 @@ export interface OrderFacts {
   groups: number;
   moved: number;
   steps: AgentStep[];
+  /** The measured step's cost. */
   cost_usd: number;
+  /** The step sent was measured (or none was sent). */
+  cost_complete: boolean;
   elapsed_ms: number;
   content_sha256: string;
   answer: EvidenceAnswer;
@@ -69,6 +72,7 @@ export const OrderFactsSchema: z.ZodType<OrderFacts> = z
     moved: count,
     steps: z.array(StepSchema).max(1),
     cost_usd: z.number().nonnegative().finite(),
+    cost_complete: z.boolean(),
     elapsed_ms: count,
     content_sha256: z.string().regex(/^[0-9a-f]{64}$/),
     answer: EvidenceAnswerSchema,
@@ -78,7 +82,11 @@ export const OrderFactsSchema: z.ZodType<OrderFacts> = z
   .refine((f) => (f.origin === "model") === (f.status === "ordered"), { message: "only an ordering is the model's" })
   .refine((f) => f.technical === TECHNICAL.has(f.status), { message: "technical follows the status" })
   .refine((f) => f.moved <= f.groups && (f.origin === "model" || f.moved === 0), { message: "moved groups are counted" })
-  .refine((f) => f.answer.answer_id === f.answer_id, { message: "the facts are of the answer beside them" });
+  .refine((f) => f.answer.answer_id === f.answer_id, { message: "the facts are of the answer beside them" })
+  .refine((f) => f.cost_complete === f.steps.every((s) => s.cost_usd !== null), {
+    message: "the cost is complete only when the step was measured",
+  })
+  .refine((f) => Math.abs(f.cost_usd - measured(f.steps)) <= 1e-6, { message: "the total is the measured step's" });
 
 export function parseOrderFacts(raw: unknown): OrderFacts | null {
   const parsed = OrderFactsSchema.safeParse(raw);

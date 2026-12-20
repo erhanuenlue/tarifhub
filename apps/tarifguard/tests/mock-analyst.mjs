@@ -238,7 +238,7 @@ function served(revision, id, comparison) {
 const AGENT_WAY = "Agent: das Modell entscheidet über die Nachsuche";
 const AGENT_OUTCOMES = {
   finished: "Modell hat die Suche beendet",
-  searches_used: "Alle erlaubten Nachsuchen gebraucht",
+  searches_used: "Alle erlaubten Suchaufträge gebraucht",
   not_configured: "Modell nicht eingerichtet oder nicht freigegeben",
   search_unavailable: "Einfache Suche nicht ausgeführt: keine Nachsuche",
 };
@@ -295,14 +295,14 @@ function agentFacts(second, id, comparison, seq) {
     const runs = initial ? [initial] : [];
     const added = contributions(runs, shown);
     return {
-      ...base, route: null, model: null, searched_again: false, model_searches: 0,
+      ...base, route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
       searches: runs.map((ranks, n) => ({
         number: n, by: "Einfache Suche", status: "ranked", status_text: "ausgeführt",
         ranks: ranks.map((passage_id, i) => ({ rank: i + 1, passage_id })), added: added[n],
       })),
       after: runs.length ? foundAfter(runs, shown) : shown.map(([approval]) => ({ approval, found: "nicht ermittelt" })),
       steps: [], outcome, outcome_text: AGENT_OUTCOMES[outcome], technical: outcome === "not_configured",
-      cost_usd: 0, elapsed_ms: 0, answer,
+      cost_usd: 0, cost_complete: true, elapsed_ms: 0, answer,
     };
   }
   const pool = [...new Set([...shown.flatMap(([, parts]) => [...parts]), ...initial])].sort();
@@ -318,12 +318,13 @@ function agentFacts(second, id, comparison, seq) {
   const outcome = searches === 0 ? "finished" : "searches_used";
   const facts = {
     ...base, route: "claude", model: "claude-opus-5-5", searched_again: searches > 0, model_searches: searches,
+    model_requests: searches,
     searches: runs.map((ranks, n) => ({
       number: n, by: n === 0 ? "Einfache Suche" : "Modell", status: "ranked", status_text: "ausgeführt",
       ranks: ranks.map((passage_id, i) => ({ rank: i + 1, passage_id })), added: added[n],
     })),
     after: foundAfter(runs, shown), steps, outcome, outcome_text: AGENT_OUTCOMES[outcome], technical: false,
-    cost_usd: Math.round(steps.reduce((sum, s) => sum + s.cost_usd, 0) * 1e6) / 1e6,
+    cost_usd: Math.round(steps.reduce((sum, s) => sum + s.cost_usd, 0) * 1e6) / 1e6, cost_complete: true,
     elapsed_ms: steps.reduce((sum, s) => sum + s.latency_ms, 0) + 310, answer,
   };
   if (agentCase === "injected") {
@@ -401,7 +402,7 @@ createServer((req, res) => {
         schema: "evidence-order/1", answer_id: ordered[1], run_id: "eo-" + state.orderSeq.toString(16).padStart(16, "0"),
         route: null, model: null, origin: "fixed", origin_text: "Feste Reihenfolge (Code)", status: "nothing_to_order",
         status_text: "Nichts zu ordnen: feste Reihenfolge", technical: false, groups: 0, moved: 0, steps: [],
-        cost_usd: 0, elapsed_ms: 0, content_sha256: "0".repeat(64), answer,
+        cost_usd: 0, cost_complete: true, elapsed_ms: 0, content_sha256: "0".repeat(64), answer,
       };
       setTimeout(() => send(res, 200, facts), 300);
     });

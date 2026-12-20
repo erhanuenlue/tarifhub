@@ -74,7 +74,8 @@ class Facts(_Strict):
     groups: int  # the groups offered to the model (two or more sentences each)
     moved: int  # the groups whose order the model changed
     steps: list[agent_search.Step]
-    cost_usd: float
+    cost_usd: float  # the measured step's cost
+    cost_complete: bool  # the step sent was measured (or none was sent)
     elapsed_ms: int
     content_sha256: str  # of the answer's content, the same before and after the ordering
 
@@ -216,6 +217,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
             origin_text=ORIGINS[origin], status=status, status_text=STATUS[status],
             technical=status in TECHNICAL, groups=len(offered), moved=moved, steps=steps,
             cost_usd=round(sum(s.cost_usd or 0.0 for s in steps), 6),
+            cost_complete=all(s.cost_usd is not None for s in steps),
             elapsed_ms=max(0, round((clock() - started) * 1000)), content_sha256=content,
         )
 
@@ -253,12 +255,13 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         except ValueError:
             data = None
     usage = evidence_agent._usage(data, config) if isinstance(data, dict) else None
+    free = agent_search.ceiling(pricing, settings) == 0.0
     if usage is not None:
         cost = pricing.cost(evidence_agent._priced(usage))
-        basis = "lokal, keine Kosten" if reserved == 0.0 else "usage"
-    elif reply.failure is not None and reply.status is None:
-        cost, basis = 0.0, "nicht messbar"
-    else:
+        basis = "lokal, keine Kosten" if free else "usage"
+    elif free:  # the local route costs nothing, answered or not
+        cost, basis = 0.0, "lokal, keine Kosten"
+    else:  # sent, not priceable: the provider may have billed it, so its ceiling stays committed
         cost, basis = reserved, "nicht messbar"
     books.settle(run_id, 1, cost, basis, usage)
     raw = data.get("usage") if isinstance(data, dict) and isinstance(data.get("usage"), dict) else None
@@ -299,6 +302,6 @@ def unavailable(*, run_id: str, answer: evidence_answer.EvidenceAnswer, status: 
     return Facts(
         run_id=run_id, route=route, model=model, origin="fixed", origin_text=ORIGINS["fixed"],
         status=status, status_text=STATUS[status], technical=status in TECHNICAL,
-        groups=len(groups(answer)), moved=0, steps=[], cost_usd=0.0, elapsed_ms=0,
+        groups=len(groups(answer)), moved=0, steps=[], cost_usd=0.0, cost_complete=True, elapsed_ms=0,
         content_sha256=content_sha256(answer),
     )

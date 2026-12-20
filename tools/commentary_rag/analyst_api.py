@@ -49,6 +49,7 @@ Run it from the repository root with the commentary environment (README, "Change
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import io
 import json
@@ -68,6 +69,7 @@ from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
+from collections.abc import Iterator
 from urllib.parse import quote
 
 import httpx
@@ -1987,7 +1989,11 @@ def _agent_run(
                 case = (
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
-                with trace.searches(evidence_search):
+                attempt = config if effort is None else replace(config, effort=effort)
+                with (
+                    _comparison_hold(books, provider["route"], case, attempt) as steps,
+                    trace.searches(evidence_search),
+                ):
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
                         client=client,
@@ -1999,8 +2005,10 @@ def _agent_run(
                         clock=time.monotonic,
                         budget_s=AGENT_BUDGET_S,
                         spending=spending,
-                        config=config if effort is None else replace(config, effort=effort),
+                        config=attempt,
                         condition="agent",
+                        # the product page's model steps share the route's limit
+                        matrix_rest_usd=steps,
                         limits=limits,
                         product=books,
                     )
@@ -3106,22 +3114,59 @@ def _evidence_order(
 
 
 _MODEL_STEPS = ("agent-search", "evidence-order")  # the product page's model steps, one ledger each
+_HOLD = "comparison-hold"  # the comparison page's running worst case, where the model steps see it
+
+
+def _route_ledgers(books: evidence_agent.ProductBooks, route: str) -> dict[str, Path]:
+    """The ledgers the route keeps beside its product ledger: one per model step, and the hold."""
+    return {name: books.ledger.parent / f"analyst-{route}-{name}-ledger.jsonl" for name in (*_MODEL_STEPS, _HOLD)}
+
+
+def _route_lock(books: evidence_agent.ProductBooks, route: str) -> Path:
+    return books.ledger.parent / f"analyst-{route}-model-steps.lock"
 
 
 def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.Books:
     """One model step's ledger beside the route's product ledger, under the route's one limit:
-    a reservation fits beside what the product ledger and the other step's ledger commit, and
-    every step of the route takes one lock."""
-    folder = books.ledger.parent
-    ledgers = {name: folder / f"analyst-{route}-{name}-ledger.jsonl" for name in _MODEL_STEPS}
+    a reservation fits beside what the product ledger, the other step's ledger and a running
+    comparison's hold commit, and every step of the route takes one lock."""
+    ledgers = _route_ledgers(books, route)
 
     def elsewhere() -> float:
-        others = sum(agent_search.Books(path=path, limit_usd=0.0).committed()
+        others = sum(agent_search.Books(path=path, limit_usd=books.limit_usd).committed()
                      for name, path in ledgers.items() if name != step)
-        return agent_search.product_committed(books.ledger, books.pricing) + others
+        return agent_search.product_committed(books) + others
 
     return agent_search.Books(path=ledgers[step], limit_usd=books.limit_usd, elsewhere=elsewhere,
-                              lock=folder / f"analyst-{route}-model-steps.lock")
+                              lock=_route_lock(books, route))
+
+
+@contextlib.contextmanager
+def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
+                     config: generation.Config) -> Iterator[float]:
+    """Hold one comparison attempt's worst case (every call its loop allows, each at the input
+    cap) where the model steps see it, for as long as it runs; yields what the model steps commit
+    as it is held, which the loop's admission holds back beside its own worst case. The hold is
+    given back when the attempt ends; a free route holds nothing. Steps' books that cannot be
+    read raise ``ValueError``, which refuses the run."""
+    ledgers = _route_ledgers(books, route)
+    worst = evidence_agent.CONDITIONS["agent"].calls * evidence_agent._ceiling(
+        books.pricing, evidence_agent.MAX_INPUT_TOKENS, config) / 1_000_000
+
+    def steps() -> float:
+        return sum(agent_search.Books(path=ledgers[name], limit_usd=books.limit_usd).committed()
+                   for name in _MODEL_STEPS)
+
+    if worst == 0.0:
+        yield steps()
+        return
+    hold = agent_search.Books(path=ledgers[_HOLD], limit_usd=books.limit_usd, elsewhere=steps,
+                              lock=_route_lock(books, route))
+    beside = hold.hold(case, 0, worst)
+    try:
+        yield beside
+    finally:
+        hold.settle(case, 0, 0.0, "freigegeben", None)
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:

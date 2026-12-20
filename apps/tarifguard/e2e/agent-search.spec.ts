@@ -94,9 +94,10 @@ test("the agent's search facts and cost fields, each cost its tokens at the rout
   expect(labelled).toBe(true);
   await expect(facts.getByTestId("agent-route")).toHaveText("Claude API");
   await expect(facts.getByTestId("agent-model")).toHaveText("claude-opus-5-5");
-  await expect(facts.getByTestId("agent-searched-again")).toHaveText("ja, 2 von 2 erlaubten Nachsuchen");
+  await expect(facts.getByTestId("agent-searched-again")).toHaveText("ja, 2 Nachsuchen ausgeführt");
+  await expect(facts.getByTestId("agent-requests")).toHaveText("2 von 2 erlaubten Suchaufträgen");
   await expect(facts.getByTestId("agent-not-evaluated")).toHaveText(/^Nicht evaluiert: /);
-  await expect(facts.getByTestId("agent-outcome")).toHaveText("Alle erlaubten Nachsuchen gebraucht");
+  await expect(facts.getByTestId("agent-outcome")).toHaveText("Alle erlaubten Suchaufträge gebraucht");
   const searches = facts.getByTestId("agent-search");
   await expect(searches).toHaveCount(3);
   await expect(searches.nth(0)).toHaveAttribute("data-by", "Einfache Suche");

@@ -51,7 +51,7 @@ function facts(answer: EvidenceAnswer, ordered = true): OrderFacts {
     status_text: ordered ? "Reihenfolge vom Modell, nur innerhalb gleicher Position und Rolle" : "Ergebnis keine vollständige Umordnung: feste Reihenfolge",
     technical: false, groups: 3, moved: ordered ? 3 : 0,
     steps: [{ number: 1, model: "claude-opus-5-5", input_tokens: 900, output_tokens: 60, cache_creation_input_tokens: 0, cache_read_input_tokens: 0, latency_ms: 2100, cost_usd: 0.0048, cost_basis: "usage", stop: "end_turn" }],
-    cost_usd: 0.0048, elapsed_ms: 2200, content_sha256: "a".repeat(64), answer,
+    cost_usd: 0.0048, cost_complete: true, elapsed_ms: 2200, content_sha256: "a".repeat(64), answer,
   };
 }
 
@@ -63,6 +63,12 @@ describe("the order's facts and content", () => {
     expect(parseOrderFacts({ ...facts(swapped(second)), status_text: FALSE })).toBeNull();
     expect(parseOrderFacts({ ...facts(swapped(second)), raw: FALSE })).toBeNull();
     expect(parseOrderFacts({ ...facts(swapped(second)), origin: "fixed", origin_text: "Feste Reihenfolge (Code)" })).toBeNull();
+    // a cost said to be complete beside a step not measured, and a total that is not the step's
+    const unmeasured = facts(swapped(second));
+    unmeasured.steps[0] = { ...unmeasured.steps[0], cost_usd: null, cost_basis: "nicht messbar" };
+    expect(parseOrderFacts({ ...unmeasured, cost_usd: 0 })).toBeNull();
+    expect(parseOrderFacts({ ...unmeasured, cost_usd: 0, cost_complete: false })).not.toBeNull();
+    expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.0096 })).toBeNull();
   });
 
   it("tells a reordering from a change of a sentence", () => {

@@ -44,7 +44,7 @@ from pydantic import BaseModel, ConfigDict, Field
 SCHEMA = "agent-search/1"
 WAY = "Agent: das Modell entscheidet über die Nachsuche"
 TOOL_NAME = "search_commentary"
-MAX_SEARCHES = 2  # the model's own searches, refused ones included
+MAX_SEARCHES = 2  # the model's own search requests, refused ones included
 WINDOW = 10  # the ranked passages one search reports (as the simple search)
 MAX_QUERY_CHARS = 200
 MAX_INPUT_TOKENS = evidence_agent.MAX_INPUT_TOKENS  # the input a call's ceiling is priced for
@@ -54,7 +54,7 @@ US_INFERENCE = 1.1
 # of the infrastructure (provider, network, deadline), never a result of the search decision.
 OUTCOMES = {
     "finished": "Modell hat die Suche beendet",
-    "searches_used": "Alle erlaubten Nachsuchen gebraucht",
+    "searches_used": "Alle erlaubten Suchaufträge gebraucht",
     "not_configured": "Modell nicht eingerichtet oder nicht freigegeben",
     "search_model_unavailable": "Suchmodell nicht bereit: keine Nachsuche",
     "search_unavailable": "Einfache Suche nicht ausgeführt: keine Nachsuche",
@@ -154,8 +154,9 @@ class Facts(_Strict):
     way: Literal["Agent: das Modell entscheidet über die Nachsuche"] = WAY
     route: Literal["claude", "local"] | None
     model: str | None
-    searched_again: bool
-    model_searches: int = Field(ge=0)
+    searched_again: bool  # a search the model asked for was run
+    model_searches: int = Field(ge=0)  # the searches the model asked for that were run
+    model_requests: int = Field(ge=0)  # the searches the model asked for, refused ones included
     allowed_searches: int = Field(ge=0)
     searches: list[Search]
     after: list[Added]  # per shown sentence: what all searches together found
@@ -163,7 +164,8 @@ class Facts(_Strict):
     outcome: Outcome
     outcome_text: str
     technical: bool
-    cost_usd: float
+    cost_usd: float  # the measured steps' cost
+    cost_complete: bool  # every step sent was measured: else ``cost_usd`` leaves some out
     elapsed_ms: int = Field(ge=0)
 
 
@@ -217,35 +219,73 @@ class Books:
             finally:
                 fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
+    def _events(self) -> list[dict]:
+        """The ledger's events after its pin, read strictly: missing books are new ones; books
+        that are emptied, or do not open with their pinned limit, raise ``ValueError``."""
+        if not self.path.exists():
+            return []
+        lines = [line for line in self.path.read_text(encoding="utf-8").splitlines() if line.strip()]
+        if not lines:
+            raise ValueError("ledger_damaged: emptied books lose what they committed")
+        events = [json.loads(line) for line in lines]
+        pin = events[0]
+        if pin.get("event") != "books" or isinstance(pin.get("limit_usd"), bool) or not isinstance(
+                pin.get("limit_usd"), (int, float)):
+            raise ValueError("ledger_damaged: the books do not open with their limit")
+        if any(e.get("event") not in {"reserve", "settle"} for e in events[1:]):
+            raise ValueError("ledger_damaged: an event the books do not keep")
+        return events
+
+    def pinned(self) -> float | None:
+        """The limit the books were opened with, None for books not yet opened."""
+        events = self._events()
+        return float(events[0]["limit_usd"]) if events else None
+
     def committed(self) -> float:
         """Every settlement, and every reservation not settled, in USD."""
-        if not self.path.exists():
-            return 0.0
         reserved: dict[tuple, float] = {}
         settled: dict[tuple, float] = {}
-        for line in self.path.read_text(encoding="utf-8").splitlines():
-            if not line.strip():
-                continue
-            event = json.loads(line)
+        for event in self._events()[1:]:
             key = (event["run"], event["step"])
             if event["event"] == "reserve":
                 reserved[key] = float(event["reserved_usd"])
-            elif event["event"] == "settle":
+            else:
                 settled[key] = float(event["cost_usd"])
         return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
 
     def reserve(self, run: str, step: int, ceiling: float) -> bool:
         """Reserve one call's ceiling; False (nothing written) when it does not fit the limit beside
-        everything the route's ledgers commit, or when they cannot be read."""
+        everything the route's ledgers commit, when they cannot be read, or when these books were
+        opened with another limit. New books are opened with their limit first."""
         with self._locked():
             try:
+                pinned = self.pinned()
                 committed = self.committed() + self.elsewhere()
             except Exception:  # noqa: BLE001 - books that cannot be read admit no call
                 return False
+            if pinned is not None and pinned != self.limit_usd:
+                return False  # the limit is pinned with the books: a changed one admits nothing
             if committed + ceiling > self.limit_usd + 1e-9:
                 return False
+            if pinned is None:
+                self._append({"event": "books", "limit_usd": self.limit_usd})
             self._append({"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
             return True
+
+    def hold(self, run: str, step: int, amount: float) -> float:
+        """Book ``amount`` whatever the limit: a comparison run's worst case, held back while it
+        runs and given back by ``settle``. Returns what ``elsewhere`` commits as it is booked, in
+        the same lock; raises ``ValueError`` for books that cannot be read or were opened with
+        another limit."""
+        with self._locked():
+            pinned = self.pinned()
+            if pinned is not None and pinned != self.limit_usd:
+                raise ValueError("budget_changed: the books were opened with another limit")
+            beside = self.elsewhere()
+            if pinned is None:
+                self._append({"event": "books", "limit_usd": self.limit_usd})
+            self._append({"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
+            return beside
 
     def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
         """Record what one reserved call cost (its usage priced, or the reservation kept)."""
@@ -260,10 +300,13 @@ class Books:
             out.write(json.dumps(event, sort_keys=True) + "\n")
 
 
-def product_committed(ledger: Path, pricing: generation.Pricing) -> float:
-    """What the route's product ledger (the comparison page's runs) commits, in USD, read by that
-    ledger's own strict reader: missing books commit nothing, damaged books raise."""
-    return evidence_agent._committed(evidence_agent._ledger(ledger, pricing, product=True)) / 1_000_000
+def product_committed(books: evidence_agent.ProductBooks) -> float:
+    """What the route's product ledger (the comparison page's runs) commits, in USD, read as the
+    comparison page reads it: missing books commit nothing; damaged books, or books pinned at
+    another limit than the route's, raise."""
+    spending = evidence_agent.Spending(ledger=books.ledger, baseline=None, baseline_sha256=None,
+                                       artifacts=books.ledger.parent)
+    return evidence_agent._committed(evidence_agent._product_books(spending, books.pricing, books)) / 1_000_000
 
 
 def counter(client: anthropic.Anthropic) -> Callable[[dict, float], int | None]:
@@ -466,12 +509,14 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
 
     def finish(outcome: str) -> Facts:
         added = contributions(runs, shown)
+        executed = statuses[1:].count("ranked")
         return Facts(
             run_id=run_id,
             route=settings.route,
             model=settings.model,
-            searched_again=len(runs) > 1,
-            model_searches=len(runs) - 1,
+            searched_again=executed > 0,
+            model_searches=executed,
+            model_requests=len(runs) - 1,
             allowed_searches=settings.max_searches,
             searches=[
                 Search(
@@ -490,6 +535,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
             outcome_text=OUTCOMES[outcome],
             technical=outcome in TECHNICAL,
             cost_usd=round(sum(s.cost_usd or 0.0 for s in steps), 6),
+            cost_complete=all(s.cost_usd is not None for s in steps),
             elapsed_ms=max(0, round((clock() - started) * 1000)),
         )
 
@@ -529,10 +575,11 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         if usage is not None:
             cost = pricing.cost(evidence_agent._priced(usage))
             basis = "lokal, keine Kosten" if free else "usage"
-        elif reply.failure is not None and reply.status is None:
-            cost, basis = 0.0, "nicht messbar"  # nothing came back: the reservation is released
-        else:
-            cost, basis = reserved, "nicht messbar"  # sent, not priceable: the ceiling stays committed
+        elif free:  # the local route costs nothing, answered or not
+            cost, basis = 0.0, "lokal, keine Kosten"
+        else:  # sent, not priceable (lost, timed out, refused or unreadable): the provider may
+            # have billed it, so its ceiling stays committed; only a call never sent is released
+            cost, basis = reserved, "nicht messbar"
         books.settle(run_id, number, cost, basis, usage)
         raw_usage = data.get("usage") if isinstance(data, dict) and isinstance(data.get("usage"), dict) else None
         steps.append(
@@ -647,6 +694,7 @@ def unavailable(  # noqa: PLR0913 - the facts of a run that asked no model
         model=model,
         searched_again=False,
         model_searches=0,
+        model_requests=0,
         allowed_searches=allowed,
         searches=[] if initial is None else [
             Search(number=0, by="Einfache Suche", status="ranked", status_text=SEARCH_STATUS["ranked"],
@@ -659,5 +707,6 @@ def unavailable(  # noqa: PLR0913 - the facts of a run that asked no model
         outcome_text=OUTCOMES[outcome],
         technical=outcome in TECHNICAL,
         cost_usd=0.0,
+        cost_complete=True,
         elapsed_ms=0,
     )

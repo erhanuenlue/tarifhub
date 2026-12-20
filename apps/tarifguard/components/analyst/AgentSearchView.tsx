@@ -1,11 +1,12 @@
 import { AiContent } from "@/components/brand";
-import { AGENT_NOT_EVALUATED, type AgentFacts, type AgentStep, ROUTE_LABELS, usd } from "@/lib/agent-search";
+import { AGENT_NOT_EVALUATED, type AgentFacts, type AgentStep, costText, ROUTE_LABELS, usd } from "@/lib/agent-search";
 
 /**
  * The search decision of the way "Agent", rendered only from an object lib/agent-search.ts parsed.
  * It sits on the labelled AI surface because a model made the decision it reports; but every word
  * in it is fixed by this page or by the schema's closed lists, and every number was computed by
- * code: whether the model searched again and how often, per search its status and ranked passage
+ * code: whether the model searched again and how often (the searches that ran, and apart from them
+ * the requests the model made, refused ones included), per search its status and ranked passage
  * IDs and what it added for the sentences the answer shows, per model step the model ID, the tokens
  * the provider reported, the latency and the cost priced from that usage. No search word, sentence
  * or error text of the model or the provider is in the object, so none can be shown here.
@@ -36,11 +37,17 @@ export function AgentSearchView({ facts }: { facts: AgentFacts }) {
           </dd>
           <dt>Nachgesucht</dt>
           <dd data-testid="agent-searched-again">
-            {facts.searched_again ? "ja" : "nein"}, {facts.model_searches} von {facts.allowed_searches} erlaubten
-            Nachsuchen
+            {facts.searched_again ? "ja" : "nein"}, {facts.model_searches}{" "}
+            {facts.model_searches === 1 ? "Nachsuche" : "Nachsuchen"} ausgeführt
+          </dd>
+          <dt>Suchaufträge</dt>
+          <dd data-testid="agent-requests">
+            {facts.model_requests} von {facts.allowed_searches} erlaubten Suchaufträgen
           </dd>
           <dt>Kosten</dt>
-          <dd className="font-mono" data-testid="agent-cost">{usd(facts.cost_usd)}</dd>
+          <dd className="font-mono" data-testid="agent-cost" data-complete={facts.cost_complete ? "true" : "false"}>
+            {costText(facts.cost_usd, facts.steps, facts.cost_complete)}
+          </dd>
           <dt>Dauer</dt>
           <dd className="font-mono" data-testid="agent-elapsed">{facts.elapsed_ms} ms</dd>
           <dt>Lauf</dt>
