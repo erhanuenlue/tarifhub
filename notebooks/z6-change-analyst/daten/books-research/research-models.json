@@ -1,0 +1,540 @@
+{
+ "derived_by": "research_models.py",
+ "result_folder": "tools/commentary_rag/results",
+ "result_files": {
+  "2026-11-20-question-D1.json": {
+   "sha256": "3a63dee7ab30f208ec003fe6c7970e247f6c34ff6e20fbedebf19b345fffbecf",
+   "configured_model": "claude-opus-5-5"
+  },
+  "2026-11-21-phase3-E-comparison.json": {
+   "sha256": "3d4038bc43a0396dd8498d36999fe3364974e6eff0246d6365b454071804b364",
+   "configured_model": "claude-opus-5-5"
+  },
+  "2026-11-29-phase4-r1-comparison.json": {
+   "sha256": "6a270f06b41f757710a78f9284c208e019b85bf5f8e20a18c6bf32dbd7216dc7",
+   "configured_model": "claude-opus-5-5"
+  }
+ },
+ "books": {
+  "phase3-ledger.jsonl": {
+   "sha256": "ca20af168ba1c5bc1488dc25fc6f290fd8bae66bb7ee301e7d33007b2a6d5d3f",
+   "calls": [
+    {
+     "response_sha256": "b85bfdcddf63281ab51c787032ae823486960b75baf7ac19c3b3e0f284560b95",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-20-question-D1.json"
+    },
+    {
+     "response_sha256": "079ddfafe6ebf17f360cac1d503db6820ad046ac7b9100f9c022754280555ac7",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-20-question-D1.json"
+    },
+    {
+     "response_sha256": "e180af64796465fd517d7f65b39a393a60dc7f95e78a4dba58ac2a227709a440",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "25d39d3160d11299e1e65ca912a1e15ac249e881183454f60a01c2781ac42e0b",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "73de97411d5a99c0d26a1e74870ff10c6848a0a61afbc038ee326efb562e6f75",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "51bdb0ead66fd75e68bdf534cd1b9100a07ef1a1f323c928862cf74a9513ae49",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "cd7cf4c1b278e92f651c8ab2848f45418fc0879990a9acd052e477065bbe6807",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "14b6a93cef9c0de6801cb8efe956203f584326cc8869fbf0471d29061eee3ab0",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "bb0179751bc7be98d2aa24ccdab96f4fafedc99663e025dae3ff8581ae1f1a26",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "0a83b82b2865bd40d606a0376d28410c0ec60324226d2b6b550456f409d289ae",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "4fc73a01bf94f2b23d4bd0a991225c8ec30517e4cfbfa34024afa359acf63d00",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "ccf8fd35418e45475e5b2b54a041ecc7ac0604aa3ea4c69c884bb9362a0b8aa2",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "d18e712930879f3d642e587ddd0bed013b995e7c1c7d948aa05bfad691c322c4",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "928e8d7186d0760dd9321626cf484736aafe1f1b34c56133a43f429c00911a2e",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "ab854b6b72bc668aae37e2aa59ec0577ea32300c85c1d55798d6638cabc309d9",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "8db1355ee98a6d30c24edcd7dd188e16e7e6c2c45bd532c8af99a1063568b1cd",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "855e320b85f9581b8ee150dffbdf86c36352345d14f0dbf1bb35429be8eeb8f9",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "1d96e56dcd8ff70f23513d59c3eeea3a326abd81ee69d5935753b5babb4f122d",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "5f2e84a0370a34eb3bd9e395237e3a41f10c3fbf84cb1ac86eafbb5d9adb8597",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "329f9737049d368fcaf5f29955fe10c2f64dc829bd8f7614c566aaafc9747235",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "89b2dc50b22d6cceacc8f79f5fb51ceca0b69e63c7bdb4bdfc1b694f6f178701",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "62f043878c8de8965f2cc72c28aba55c3b603bef0336e2fc2ab2932f1f9cd411",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "8f56c2b3564ac6298075e59e0ad2ce3b3ce99cab94f90edf51d3268148ae689e",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "ac199701c9d1f9d707ff38bd6e998b3ec96dc094061dfff83898f90b3d803afa",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "523b26ad13bad539ebcacdffbfd22632a1b7b485d8ae500f8d323f8a0096063c",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    },
+    {
+     "response_sha256": "cd33ca9ad7230a87d7c5f1ef1a2fc37063b863cc29f1d18a5c009c97d99c8fe4",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-21-phase3-E-comparison.json"
+    }
+   ]
+  },
+  "phase4-ledger.jsonl": {
+   "sha256": "3f0e9e767af9a529f6642c4f32d39739a8d3ba9b9b4d67b6750671800aafeaef",
+   "calls": [
+    {
+     "response_sha256": "1801dff494217c095d4b5dc4004096b8d88edff147e0838fa53c2948d404cefe",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "33c2868e9dff5c744841636fe34554e08828cf947fd5332e6f4ad6389b16cda7",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "3d30905b886eda15b2eccb250d0f842fbd3856ad6eeb18a7775b5101d03c6f53",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "9dc3590fdd47c214736c2ae36952f87c66df3e2efcc8bc9fc3eefc62b7e5f951",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "a4e27176e94927b8eae330de109693f4a5a5fafc74772c54188c8ce22967739e",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "df78defe73dd3ddba2d791022090f993ca44b9555c4630a1eeec348beb83d689",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "1721d262c68ba1acea4e89c4d8c88e75afa37137b1b85bfe69c12ae1c91cd950",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "9771c4aaa045abf0c14697cb304213cee5252f8b4024f8d70d8b8324eba17f3c",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "917484f68129eeac878d436d69baeb0b084f6182933446376691c69c528ffc00",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "0deaa7c99562056dfcad2967f4af0aef755ac4585e28db469adc741bee476334",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "ee1a39775cac6f0bbca7ff842eda53c3521c7900dd67677e4351aa6f71b7ebc7",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "460e37dd3e906bfc5d9ee4e83d321b9ceddb2e5c92c69d37fc4469cf582382ac",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "f9efe8d13ab1c12d752c93ebfd2c5d36271415531f96d19f461ccf0603d5d6d1",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "1dc726faedaa1dc5b08970c10e7a2bfbd6bfa308d5159eeb6d064416023c7e36",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "e98f1fa88e5f8791a4230b996d16772007583ce442b3a31e284ec88ed3c532de",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "420c98a56da16ca1f1304dc2a8f895d80956568750edd8daf1effb6c3e90374a",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "5369d6cd138c21b698e06e6d9b0f1c82c5b6322e37d1992b8fd7bf98a6198b87",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "7b905d2f7d35eef51417198e1300d15c12f2de2223ba023188cdad148f5f897f",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "fe0b44f88b6a7da9817ac2f8d955df7249f9d7f3cc4883a723785948f39f073b",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "0cdcc1f98c20af7cf244232be5b6d89ed081bf4191df21c568ffb6aec60a0529",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "aba3bd6985c20dcd2210b31b78948d22f7636670b91d4359198e778adc98ce79",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "d9674399428f04db97546ee85d41e766a7d26cdfea9ca021cc1cb47abe87b394",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "1dadecb2e7f716df8e2771dff53bd5f6cf9e88117140caa65308b935ab905f96",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "282dd622418fad4d4b717df00e396c9cbed61535e3acd5e1d1eb6ae20552c024",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "5b1b2636421cd568a64973f63120717a8af16e6b4371b64dbff9c994c008bde2",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "781cf2ef05c7f5915501d6c261d94d91331c0a82f32c282208da4da06a5d9bf5",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "358a3d31a519d4db75cbd6920733d3ec9066512a9c6b96ca338189a9c5f79e8a",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "233797c05780f97160a187a7e19fa094b3f4ef341df828b66a867e806212c0fe",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "6038eeeeaba3eca171347be54bfbd4a946a56fcdb7a441e3396cd244d1fb7e12",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "544ae31b51dddbed0ab3333a7e2c60ac4a592a37d7ab7f237e8240b1162be048",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "c55d3a41b01b8dec21da5ac53b55beb0f0c04f24c369e42055132350b471d221",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "7ff00fe43bc17eeeba0a5ccb7ea0e9cd49023672876dca8883e697f705cf0ed1",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "1108080a903eee560f28333700f440f4d17ccc81c2d4b7ed0e67e98d364c445b",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "7e2c1479aa3c7b073be3bb0dfdf06f5254523b6fbb3dc18f9e6b9f6612554e79",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "7c5b9a66977bcb7d4cf8c3c08f77c8ed89df3d210695dce64456b1a2d00887b5",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "3f99542cc11f558b1a804ee76b3bf2eb6b5f3c0b4d8fb09603c7f03b9168dbc9",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "271a8bfbe545bdbe4df07871115c668e9d16c0c5109f4baad82f118df5438837",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "80c408b667c41b6191ce5c1c62af77eee61fc063ef852f5e771cb0efd37eacb2",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "e15aba6580848c7e2ec5abbb8e3ed72fc8721461820b275ca547de6906519237",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "8877f49a9539444dd882de74b13fdc085b64ec7701cd2078845d5d66e3ab2927",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "e5eda41037d0386e9fa7777b602ad2c9800b979c874896b8f10afde721e4b828",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "8dd82e0000cda81d452b2870c92d319d1daa45ac18c553df865a42507fdca0a7",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "50385d0c5b286c9114066c1ee78933b3133200986127778800177891d36accd5",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "509f728de3fa79a20c058a30e627a5d023985b61df045ac1868dfc9a161fa6f9",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "ce7316236702399c02a2fed649319ee1fc36ab1161c5c46b3c82bcea9e658bd0",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "fe6fd82952b95049739c6e8ebe068def1ec0bf03db7f166cd22172a4a5cbc9f8",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "96ccf3b6dcbf1ade217fd74427a82396190968198cac21e79040ca68107f7424",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "5c03604405a929b076bad4d0ebf752b38c413772d9725abd04f3f40ae844527f",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "3402ca7bc893f4d75efcf858857c4c8f2e9e525377e7d6db54c722fa8c562265",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "e4a5cc1eb865a53dc69c0204049ba85531abb0d7a774a3b2d461704fdef6c0ab",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "51cc558bcb0a43a070b170dec0267b4539135ed00f121ce27a426eb1efc4f1df",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "e89243d5a47f537fc58355ea57ed922d5f66153120d624f731066178fc50d616",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "96c1c226aa3da4daae36c3922efb11671dfc9ade7c8c223d4e375b3fb9380149",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "3bfd094a28a988bb8b88c5656266fd442117796a3a299930600b950320feb4b8",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "f644e246dad9d5aaeb6e7b784c41bb59ee35a129ba7850570a25e7940fb6c306",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "4dffe76f105e048ca1a21066f4749178861313c68f68a5873d9a34320a31f82d",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "172facaef1e77001587d4ff11a9c9351469903fcbf5313dd8dd36d40663a9fbb",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "bfe8be41c089a921a1e019a9d585e00be20b1a6ebc87e9b24881af21c9280fc8",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "1ad7e4fdde7ca1074f51794de5ea10e722b5898285f96446c250a178fe2e1cb0",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "a4d6a2d989aacedbabec28a6b03289830e8ef4dd11ebf9e618efb91cd1f578a7",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "291d9eb8eb128845825e212af4698d52f06fc699776ae12aa03b2cf2a4f7c205",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "6a36a1117a41b05c2b421585c80da1f4d94a42a17f430205356592a9e5d11ef2",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "0853d2a37d81fba03c282559a8178815114dac1703ad2beb6388518b5664dd9f",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "2f48831325e6d860b38c2be2d6a0189a91910af027b23e56da0ac0a5cdc3d366",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "224e71d661f67fb4a9cb4aa774468969255fab48f8857cef91ee8276e3aef96a",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "70b4c2e485ac9e2f54e3b9a774b3998ff2f82145397a243763283cf30922a83e",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "d2e3c289c41f25d67a5abbb2a8dd418eed210f432a0b3630bec5e704f460c929",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "b6f83696b3ab217f6367176ed40b043da985f869c773ec66698856e95c6ed629",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "0ee28545b7db900cadeac136cd9ccd7e5e28d8bc86c7094b6d6b66c79495e2ca",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "afd76959771431ccb0ef21b58d44de9d997748a4b85b3e5fc9d8de5267efa9f6",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "2119c4e7480f77f712ae3142812e40efa9e7c7eacdb5a3794e8c06200e62bc4b",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "f17001380f4477b3bbba39cebf8583132e8235bd66255b4a4b29e828a9b31dfb",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "f45edaa5e170bf91c650962311f89667d62a8241b49c7b6a82646c80818c57cf",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "08b2026a9ce4f96efd192824dd32031fb8e9e991769192c022351b3d611e15a8",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "a852ecab3c828a40d749872357f2e817378a6096eb222ba7fbc7e9b52dc4301e",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    },
+    {
+     "response_sha256": "a1f72740485b2ba1cadfe4ce1ea2d7ed7481e32299e87827b984c6a550ce7b74",
+     "returned_model": "claude-opus-5-5",
+     "result_file": "2026-11-29-phase4-r1-comparison.json"
+    }
+   ]
+  }
+ }
+}

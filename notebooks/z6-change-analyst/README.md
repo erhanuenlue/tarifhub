@@ -9,13 +9,23 @@ above each output repeats it: a real model run (exact model ID, date, run ID), w
 code or Erhan's human reference E1), a replay of saved readings, or mock. No output comes from mock mode; the
 notebook scans every data file for a mock flag and finds none.
 
+Dated note (20 Dec 2026): the product runs in the notebook are those of 2 Dec 2026; the answer path changed afterwards
+with PR #183 (15 Dec 2026, [evidence](../../docs/evidence/2026-12-15-verify-display.md)), PR #220
+([evidence](../../docs/evidence/2026-12-20-evidence-answer.md)) and PR #224
+([evidence](../../docs/evidence/2026-12-20-agent-live/README.md)), both of 20 Dec 2026, and the notebook shows no runs of
+that later answer path.
+
 - `daten/native-runs/`, `daten/standalone-runs/`: one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`), from TarifHub (native) and from the standalone installation.
   Dated note: the standalone runs were recorded on 2 Dec 2026 in the Docker Compose installation, which was removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum); they stay as recorded.
 - `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
   2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`
-  (Phases 2 to 4), for the cost comparison.
+  (Phases 2 to 4), for the cost comparison. The books of Phases 3 and 4 record no model; `research-models.json` beside
+  them names it for every settled call, as the committed result files of the same runs record it next to the response
+  hash. `research_models.py` (standard library only) derives that file from the repository and writes only hashes,
+  model IDs and file names, no question, answer or passage text; the notebook asserts that it covers every settled call
+  of both books.
 - `daten/phoenix-spans-*.json`: the spans read back from Phoenix's REST API, one trace per run ID.
 - `daten/live-tests/`: the reports of the live browser tests; `daten/bilder/`: their screenshots.
 - `daten/demo-run/`: a real demo run of the edition import (ADR-035) on a fresh standalone installation,
@@ -45,7 +55,7 @@ Models whose outputs the notebook shows, by exact ID:
 | Change Analyst agent, Claude route (2 Dec 2026); Z4 generator; research Phase 2 | `claude-opus-5-5` |
 | Z4 judges, protected run and control (9 to 11 Dec 2026) | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
 | Z4 smoke run judges (8 Dec 2026) | `openai/gpt-6.2-sol`, `gemini/gemini-4-neon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
-| Research Phases 3 and 4 | not recorded in their books |
+| Research Phases 3 and 4 (19 to 29 Nov 2026) | `claude-opus-5-5`: not recorded in their books; the committed result files record it next to the response hash of every settled call (26 and 76), read through `daten/books-research/research-models.json` |
 
 Run records hold only public BAG material (the AL editions of 2026 and their commentaries) and the
 answers generated from it; no credential, no private case and no local path. The Z4 files hold counts, hashes
@@ -59,11 +69,20 @@ Execute the notebook again from a fresh kernel, in place, from the repository ro
 
 `ausfuehren.py` runs every cell with nbclient, writes the outputs back and exits non-zero on any error.
 
-To capture a demo run again, start the Change Analyst natively (root `README.md`, quick start, and
+Dated note (20 Dec 2026) on `demo_export.py`: it last ran on 2 Dec 2026, against the standalone installation, and wrote
+the files in `daten/demo-run/`. It has not run since and has never run against the native start. Without `--out` it
+writes into `daten/demo-run/` and replaces the files recorded on 2 Dec 2026, so try it with a scratch folder: start the
+Change Analyst natively (root `README.md`, quick start, and
 [`docs/agents/change-analyst.md`](../../docs/agents/change-analyst.md), section "Start"), run the July 2026 import and its
-repetition, then run the line below from the repository root. It replaces the files in `daten/demo-run/`; Phoenix is
-optional (without it the spans are not exported and the run records still stand):
+repetition, then run the line below from the repository root. Phoenix is optional (without it the spans are not exported
+and the run records still stand):
 
 ```bash
-(cd notebooks/z6-change-analyst && python3 demo_export.py --console http://localhost:3000 --phoenix http://127.0.0.1:6006 --agent 6107.35)
+(cd notebooks/z6-change-analyst && python3 demo_export.py --out "${TMPDIR:-/tmp}/tarifhub-demo-run" --console http://localhost:3000 --phoenix http://127.0.0.1:6006 --agent 6107.35)
+```
+
+To derive the model file of the research books again (it changes only when the books or the result files change):
+
+```bash
+(cd notebooks/z6-change-analyst && python3 research_models.py)
 ```
