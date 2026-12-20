@@ -6,8 +6,8 @@ Standard library only; OCR, SVG and PDF programs are replaced by small fakes, gi
 
     python3 -m unittest tools/test_ffhs_copy.py -v
 
-The earlier course's name, a key-shaped string and the id of interim report 1 are joined from parts
-here, so that no file of the repository holds them.
+The earlier course's name and a key-shaped string are joined from parts here, so that no file of the
+repository holds them.
 """
 
 from __future__ import annotations
@@ -447,6 +447,11 @@ class Abgrenzung(Case):
         self.assertIn(f"{int(total[8])} insertions", shortstat)
         self.assertIn("`tools/x/` | neu", text)
         self.assertIn("Dateien im Wurzelverzeichnis | erweitert", text)
+        self.assertIn("ist kein Commit dieses Repositorys", text)
+
+    def test_the_line_on_the_local_copy_holds_in_this_repository(self):
+        line = fc.local_copy_line(fc.REPO, fc.resolve(fc.REPO, "HEAD"))
+        self.assertIn("drei Commits nach 530f850", line)
 
 
 class Build(Case):
@@ -506,11 +511,6 @@ class SubmissionCheck(unittest.TestCase):
         _, pattern, _, _ = self.rule("copy-tool-missing")
         self.assertTrue(pattern.search("There is no " + "copy tool on main."))
         self.assertTrue(pattern.search("kein " + "Kopier-Werkzeug auf main gefunden"))
-
-    def test_the_local_copy_id_only_in_abgrenzung(self):
-        _, pattern, _, exempt = self.rule("local-copy-id")
-        self.assertTrue(pattern.search("the local copy " + "312e" + "0ef8"))
-        self.assertEqual(exempt, {"ABGRENZUNG.md"})
 
 
 if __name__ == "__main__":

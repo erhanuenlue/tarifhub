@@ -64,12 +64,6 @@ RULES = [
         "tools/ffhs_copy.py builds the FFHS copy and ABGRENZUNG.md is on main",
         set(),
     ),
-    (
-        "local-copy-id",
-        re.compile("312e" "0ef8"),
-        "the local copy named in interim report 1 is not in the repository (ABGRENZUNG.md)",
-        {"ABGRENZUNG.md"},
-    ),
 ]
 
 SELF = "tools/submission_check.py"

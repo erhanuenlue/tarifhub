@@ -63,7 +63,10 @@ BASE_FULL = "530f8501a288f8e99cb7480ace326d42bef9a9c8"
 SLIDES = "4_Uenlue_Erhan_Praesentation.pdf"
 ABGRENZUNG = "ABGRENZUNG.md"
 OWNER, PROJECT = "erhanuenlue", "tarifhub"
-LOCAL_COPY_ID = "312e" "0ef8"  # named in interim report 1; joined so that only ABGRENZUNG.md holds it
+# Interim report 1 names a local copy by this id; it is a commit on main three commits after the base.
+# Joined from parts so that only ABGRENZUNG.md spells it.
+LOCAL_COPY_ID = "312e" "0ef8"
+LOCAL_COPY_FULL = LOCAL_COPY_ID + "a05bebb3b8f5343406c02a91067350f6"
 
 # Confirmed decisions, keyed by a path prefix compared by segment. Only Erhan or an issue he decided
 # adds an entry; the reason names the decision.
@@ -225,7 +228,7 @@ class Programs:
 
 # --- read-only git ----------------------------------------------------------------------------------
 
-READ_ONLY_GIT = {"cat-file", "diff", "ls-tree", "rev-parse", "status", "worktree"}
+READ_ONLY_GIT = {"cat-file", "diff", "ls-tree", "rev-list", "rev-parse", "status", "worktree"}
 
 
 def git(repo: Path, *args: str, check: bool = True) -> bytes:
@@ -1114,10 +1117,26 @@ def abgrenzung_text(repo: Path, commit: str, base: str | None = None, self_text:
         "Die erste Zeile gibt die Summe der Tabelle «Ordner» (geänderte Dateien, Zeilen hinzu, Zeilen weg), die",
         "zweite die Dateien der Basis, die dritte vergleicht diese Datei mit git.",
         "",
-        f"Die in Zwischenbericht 1 genannte Kennung `{LOCAL_COPY_ID}` einer lokalen Kopie kommt in diesem Repository nicht vor.",
+        local_copy_line(repo, commit),
         "",
     ]
     return "\n".join(lines)
+
+
+def local_copy_line(repo: Path, commit: str) -> str:
+    """The line on the id that interim report 1 names, checked against git; refused when it no longer holds."""
+    sha = git(repo, "rev-parse", "--verify", "--quiet", f"{LOCAL_COPY_ID}^{{commit}}", check=False).decode().strip()
+    if not sha:
+        return f"Die in Zwischenbericht 1 als lokale Kopie genannte Kennung `{LOCAL_COPY_ID}` ist kein Commit dieses Repositorys."
+    count = git(repo, "rev-list", "--count", f"{BASE}..{sha}", check=False).decode().strip()
+    if sha != LOCAL_COPY_FULL or count != "3" or not is_ancestor(repo, sha, commit):
+        raise Refused(f"{LOCAL_COPY_ID} is no longer the commit ABGRENZUNG.md describes: rewrite its last line")
+    return (
+        f"Die in Zwischenbericht 1 als lokale Kopie genannte Kennung `{LOCAL_COPY_ID}` ist der Commit `{sha[:12]}` vom\n"
+        "15. Juli 2026 auf `main`, drei Commits nach 530f850: die Vorbereitung aus PR #49 (Anweisungsdateien, ADR-020)\n"
+        "und zwei Journal-Commits. Er liegt im Bereich der Projektarbeit, enthält aber keinen Beitrag; die Grenze dieser\n"
+        "Datei bleibt 530f850."
+    )
 
 
 def shown_name(name: str) -> str:
@@ -1129,8 +1148,6 @@ def write_abgrenzung(repo: Path) -> Path:
     dirty = [line[3:] for line in git(repo, "status", "--porcelain").decode().splitlines() if line[3:] != ABGRENZUNG]
     if dirty:
         raise Refused(f"commit or remove these changes first: {', '.join(dirty[:5])}")
-    if git(repo, "cat-file", "-t", LOCAL_COPY_ID, check=False).strip():
-        raise Refused(f"{LOCAL_COPY_ID} is an object of this repository: the last line of ABGRENZUNG.md would be false")
     head = resolve(repo, "HEAD")
     text = ""
     for _ in range(6):
