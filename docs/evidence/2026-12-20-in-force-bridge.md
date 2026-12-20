@@ -155,10 +155,30 @@ markiert war; ein Warten, das abläuft, lässt den Lauf scheitern. Die Markierun
 | Exporte | Die vier Digests von `decision_export.py export` sind gleich der Seite «new» von `2026-12-18-demo-core/decisions/digests.json`. Der Vergleichsweg ist unberührt. |
 | Sechs Inhalts-Hashes | Alle sechs ändern sich. Jede Änderung ist erklärt: Nimmt man aus den neuen Antworten die Antwort-ID, die Fassung in den TEST-Freigaben, die TEST-Karte Z05 (an Stelle des Hinweises `no_in_force`), `check` und den Fall der Hinweise sowie `difference` heraus, sind alle sechs byte-gleich mit `main`. |
 | Weg Claude oder lokal | Je eine Antwort pro Einstellung von `TARIFHUB_ANALYST_PROVIDER` über die echte Route: für Paar A, 4700.00 und Paar B jeweils gleich. Der Weg ruft kein Modell auf. |
-| Python gesamt | `tools/commentary_rag` in einem sauberen Klon ohne Originale, `HF_HOME` leer: 4759 bestanden, 0 übersprungen, 0 fehlgeschlagen; ruff ohne Befund |
+| Python gesamt | `tools/commentary_rag` in einem sauberen Klon ohne Originale, `HF_HOME` leer: 4759 bestanden auf `05aad5cc`, 4761 bestanden auf dem Endstand nach der Korrektur, je 0 übersprungen und 0 fehlgeschlagen; ruff ohne Befund |
 | Konsole gesamt | lint 0, build 0, Vitest 323 bestanden, Playwright 142 bestanden und 1 übersprungen (die Bildschirmaufnahme für arc42, wie auf `main`); keine Pixelreferenz erneuert |
 | Dokumentation | mkdocs `--strict` 0, `cas_check.py --ci` 0, gitleaks auf den berührten Dateien ohne Befund, Freeze-Linie unberührt |
 | Seitenprüfung Z04 und Z10 | Nur berichtet, nichts geändert: Auf S. 5 liest pdftotext ein Fussnotenzeichen «3» zwischen «2019» und «bis» (Z04), auf S. 6 ein «4» zwischen «2025» und «).» (Z10). Die gespeicherten Passagen haben beide nicht. |
+
+## Prüfung durch Codex
+
+- **Prüfung** (gpt-6.3-astra, Aufwand ultra, read-only, codex-cli 0.179.0, Sitzung
+  `01a29528-9a21-7281-86de-c899a06cac97`, 20. Dezember 2026, 20:33 UTC): die Änderung `dddb2334..05aad5cc` gegen die
+  Abnahmekriterien, in einem Wegwerf-Repository ohne Remote, ohne Agenten-Gedächtnisse, ohne `.env*` und ohne das
+  Manifest von 2027. Keine nicht eingecheckte Änderung. Ergebnis: kein P1, ein P2, zwei P3
+  ([Bericht](2026-12-20-in-force-bridge/proof/codex-review.md), [Auftrag](2026-12-20-in-force-bridge/proof/codex-brief.md)).
+  Zu den vier Fragen (nicht belegte Verbindung, Brücke e in den Abschnitt einer anderen Position, Zahlen gegen die
+  Freigabedatei, Wörter aus keiner Zelle) fand Codex auf den festen Daten nichts ausser diesen drei Befunden.
+  - B-01 (P2): Eine Freigabedatei ohne `targets`, wie die von `main`, liess jedes Ziel als «nicht geprüft» lesen.
+  - B-02 (P3): Zurückgehaltene Blöcke haben keinen Stand der Prüfung.
+  - C-01 (P3): Die Konsole prüfte einen Lauf als Teilzeichenkette statt als ganze Wörter.
+- **Eine Korrekturrunde** in `d395d42a`, jede zuerst mit einem roten Test:
+  - B-01: Ein Ziel mit Zeilen in der Datei gilt als durchsucht.
+  - B-02: Zurückgehaltene Blöcke sind ausdrücklich ausgenommen und getestet.
+  - C-01: Die Konsole liest die Wörter der Zelle wie der Server.
+- **Nachprüfung nur der Korrektur** (gleiches Modell und Aufwand, Sitzung `01a29535-63e3-7622-9d94-7d861cd74688`,
+  20:47 UTC): Alle drei Korrekturen halten, kein neuer Befund
+  ([Bericht](2026-12-20-in-force-bridge/proof/codex-recheck.md)). Weitere Runden sieht AGENTS.md nicht vor.
 
 ## Wiederholen
 
