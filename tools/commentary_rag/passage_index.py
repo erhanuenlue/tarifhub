@@ -2436,13 +2436,13 @@ class PassageIndex:
                             ),
                         )
                     )
-        if documents and not selected and not notices:  # never silently empty
-            notices.append(
-                Notice(
-                    kind="no_documents",
-                    text=f"Keine Dokumente mit den gewählten Filtern in Revision {revision}.",
-                )
+        if not selected and not notices:  # never silently empty
+            text = (
+                f"Keine Dokumente mit den gewählten Filtern in Revision {revision}."
+                if documents
+                else f"Keine Dokumente in Revision {revision}, die diese Suche lesen darf."
             )
+            notices.append(Notice(kind="no_documents", text=text))
         return {d["document_sha256"]: d for d in selected}, notices
 
     def _candidates(self, revision: int, selected: dict[str, dict]) -> dict[str, dict]:

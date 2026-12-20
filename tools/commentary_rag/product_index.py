@@ -256,7 +256,9 @@ def ingest(
             "kind": d.kind,
             "label": _KIND_LABEL.get(d.kind, d.kind),
             "sha256": d.sha256,
-            "reason": "kein Parser für diese Rolle im Suchindex",
+            "reason": "im Passagenindex erfasst (Rolle handbuch), im Produktindex noch nicht"
+            if d.kind == "handbook_pdf"
+            else "kein Parser für diese Rolle im Suchindex",
         }
         for d in getattr(parsed, "supporting_documents", None) or ()
     ]

@@ -1339,6 +1339,24 @@ def test_a_page_of_footnotes_hides_no_heading_on_a_locked_page(open_index, tmp_p
     assert [r["section_title"] for r in stored] == [None]
 
 
+def test_a_search_with_no_document_to_read_says_so(open_index, tmp_path):
+    [july] = sources(tmp_path, "a.json", (JUL, JULY))
+    index = open_index()
+    index.ingest([july], exclusions=NONE)
+
+    refused = index.search("Tarif", permitted=lambda *_: False)
+    assert not refused.hits
+    assert [n.kind for n in refused.notices] == ["no_documents"]
+
+    whole = pi.Exclusion(document_sha256=july.sha256, reason="test")
+    locked = pi.ExclusionList(version=1, status="frozen", sealed_from=None, excluded=(whole,))
+    index.ingest([july], exclusions=locked)  # withdraws the revision's only document
+    assert [r.documents for r in index.revisions()] == [1, 0]
+    withdrawn = index.search("Tarif")
+    assert (withdrawn.revision, withdrawn.hits) == (2, [])
+    assert [n.kind for n in withdrawn.notices] == ["no_documents"]
+
+
 def test_a_selection_the_handbook_leaves_empty_says_so(open_index, tmp_path):
     commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
     index = open_index()
