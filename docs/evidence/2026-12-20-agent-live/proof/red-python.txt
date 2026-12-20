@@ -1,0 +1,112 @@
+..FFF                                                                    [100%]
+=================================== FAILURES ===================================
+_ test_after_a_restart_with_a_raised_limit_no_step_reserves_beside_books_kept_under_the_old_one _
+
+api = <starlette.testclient.TestClient object at 0x1113fb610>
+claude = PosixPath('<tmp>/pytest-867/test_after_a_restart_with_a_ra0/runs/books')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1203edc70>
+
+    def test_after_a_restart_with_a_raised_limit_no_step_reserves_beside_books_kept_under_the_old_one(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+        """Recheck point 1: the route's books were opened under USD 10 (the agent search's ledger
+        says so); a restart under USD 11 must not let the ordering, whose ledger is new, reserve
+        beside them."""
+        before = books_of(claude)
+        monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "11")
+        raised = analyst_api._provider()[3]
+>       assert not analyst_api._step_books(raised, "claude", "evidence-order").reserve("eo-raised", 1, 1.0)
+E       AssertionError: assert not True
+E        +  where True = reserve('eo-raised', 1, 1.0)
+E        +    where reserve = Books(path=PosixPath('<tmp>/pytest-867/test_after...<tmp>/pytest-867/test_after_a_restart_with_a_ra0/runs/books/analyst-claude-model-steps.lock')).reserve
+E        +      where Books(path=PosixPath('<tmp>/pytest-867/test_after...<tmp>/pytest-867/test_after_a_restart_with_a_ra0/runs/books/analyst-claude-model-steps.lock')) = <function _step_books at 0x1111a3ec0>(ProductBooks(ledger=PosixPath('<tmp>/pytest-867/t...atform.claude.com/docs/en/about-claude/pricing.md (Model pricing table, row Claude Opus 5.5)', retrieved='2026-11-14')), 'claude', 'evidence-order')
+E        +        where <function _step_books at 0x1111a3ec0> = analyst_api._step_books
+
+tools/commentary_rag/test_model_step_limit.py:107: AssertionError
+_ test_a_comparison_refused_under_a_wrong_limit_leaves_the_route_open_under_the_right_one _
+
+api = <starlette.testclient.TestClient object at 0x12022bbb0>
+claude = PosixPath('<tmp>/pytest-867/test_a_comparison_refused_unde0/runs/books')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1202e05a0>
+
+    def test_a_comparison_refused_under_a_wrong_limit_leaves_the_route_open_under_the_right_one(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+        """Recheck point 2: the route's product ledger is pinned at USD 10. A comparison started
+        under a wrong limit (USD 50) is refused before its loop and writes nothing; started again
+        under USD 10 it runs, holding the agent search's 0.25 back."""
+        ledger = claude / "analyst-claude-ledger.jsonl"
+        ledger.write_text(json.dumps({"event": "books", "ledger": ledger.name, "budget_usd": 10.0,
+                                      "time_budget_s": 600}) + "\n", encoding="utf-8")
+        seen: list[tuple[float, float]] = []
+    
+        def loop(task, **kwargs):
+            seen.append((kwargs["product"].limit_usd, kwargs["matrix_rest_usd"]))
+            raise ValueError("the stand-in sends nothing")
+    
+        monkeypatch.setattr(analyst_api.evidence_agent, "run_case", loop)
+        before = books_of(claude)
+        monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "50")
+        wrong = api.post("/api/v1/agent-runs", json=ASKED)
+        after_wrong = books_of(claude)
+        monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "10")
+        right = api.post("/api/v1/agent-runs", json=ASKED)
+>       assert (right.status_code, right.json()["detail"]) == (409, "the stand-in sends nothing")
+E       AssertionError: assert (409, 'budget...nother limit') == (409, 'the st...ends nothing')
+E         
+E         At index 1 diff: 'budget_changed: the books were opened with another limit' != 'the stand-in sends nothing'
+E         Use -v to get more diff
+
+tools/commentary_rag/test_model_step_limit.py:134: AssertionError
+_ test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_step_has_written _
+
+tmp_path = PosixPath('<tmp>/pytest-867/test_on_the_free_route_the_com0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1202e2470>
+
+    def test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_step_has_written(tmp_path, monkeypatch):
+        """Recheck point 3: on the local route a step opens its new ledger and has not yet written
+        its line when a comparison starts; the comparison must wait for the step, not read the
+        empty ledger and refuse."""
+        free = generation.Pricing(input=0, output=0, cache_write_5m=0, cache_write_1h=0, cache_read=0,
+                                  source="local inference, no charge", retrieved="2026-12-20")
+        books = evidence_agent.ProductBooks(ledger=tmp_path / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free)
+        config = generation.Config(model="qwen3:4b-instruct-2507-q4_K_M")
+        ledger = tmp_path / "analyst-local-agent-search-ledger.jsonl"
+        opened = threading.Event()
+        real_open = Path.open
+    
+        def slow_open(self, mode="r", *args, **kwargs):  # the ledger exists before its line is written
+            handle = real_open(self, mode, *args, **kwargs)
+            if self == ledger and "a" in mode:
+                opened.set()
+                time.sleep(0.3)
+            return handle
+    
+        monkeypatch.setattr(Path, "open", slow_open)
+        step = threading.Thread(target=lambda: analyst_api._step_books(books, "local", "agent-search").reserve("as-1", 1, 0.0))
+        step.start()
+        assert opened.wait(5)
+        seen: dict = {}
+        try:
+            with analyst_api._comparison_hold(books, "local", "c1", config) as steps:
+                seen["steps"] = steps
+        except ValueError as exc:
+            seen["refused"] = str(exc)
+        step.join(5)
+>       assert seen == {"steps": 0.0}
+E       AssertionError: assert {'refused': '...ey committed'} == {'steps': 0.0}
+E         
+E         Left contains 1 more item:
+E         {'refused': 'ledger_damaged: emptied books lose what they committed'}
+E         Right contains 1 more item:
+E         {'steps': 0.0}
+E         Use -v to get more diff
+
+tools/commentary_rag/test_model_step_limit.py:170: AssertionError
+=============================== warnings summary ===============================
+<venv>/lib/python3.13/site-packages/fastapi/testclient.py:1
+  <venv>/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tools/commentary_rag/test_model_step_limit.py::test_after_a_restart_with_a_raised_limit_no_step_reserves_beside_books_kept_under_the_old_one
+FAILED tools/commentary_rag/test_model_step_limit.py::test_a_comparison_refused_under_a_wrong_limit_leaves_the_route_open_under_the_right_one
+FAILED tools/commentary_rag/test_model_step_limit.py::test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_step_has_written
+3 failed, 2 passed, 1 warning in 3.23s

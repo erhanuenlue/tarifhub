@@ -18,8 +18,9 @@ export function AgentSearchView({ facts }: { facts: AgentFacts }) {
         <header className="space-y-1">
           <h2 className="text-base font-semibold">Suchentscheid des Agenten</h2>
           <p className="text-xs">
-            Das Modell entscheidet nur, ob im Kommentar nachgesucht wird. Es schreibt keinen Satz dieser Seite; die
-            Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.
+            Das Modell entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in
+            welchen Ausgaben. Es schreibt keinen Satz dieser Seite; die Belegantwort oben steht vor seinem Entscheid
+            fest und bleibt gleich. Alle Angaben hier hat Code gezählt.
           </p>
           <p className="text-xs font-medium" data-testid="agent-not-evaluated">
             {AGENT_NOT_EVALUATED}
