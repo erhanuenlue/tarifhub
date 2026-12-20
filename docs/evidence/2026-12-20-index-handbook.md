@@ -134,7 +134,7 @@ What moved, per question. A commentary passage is counted as displaced from the 
 
 - Offline: `test_handbook_passages.py` (the cut: headings by the table of contents, run-on titles, out-of-turn numbers, footnotes, a missing or misplaced heading, a page number printed wrong, the token budget, one real PDF in layout), `test_passage_index.py` (role by kind, the handbook beside the commentaries, the seal and whole, section and page locks on the handbook path, the dates file, quotes on the title page, each filter, unchanged commentary rankings and defaults) and `test_run_index_eval.py` (a measurement by role set, the ranking comparison and the displacement counts).
 - Six rules were reverted in turn to see the tests fail (the footnote lock, validity within a role, the supporting-document edition rule, and the three review corrections below); each made a test fail.
-- The full offline suite on this machine (with the BAG originals): 4616 passed and 1 failed at commit `46cdf3c`. The failure was `test_liteparse_ocr.py`, whose diagnostic reads every JSON file directly in `data/manifests/` as a manifest: the dates file stood there. It moved to `data/manifests/index-dates/`, and the test passes.
+- The full offline suite on this machine (with the BAG originals): 4616 passed and 1 failed at commit `46cdf3c`. The failure was `test_liteparse_ocr.py`, whose diagnostic reads every JSON file directly in `data/manifests/` as a manifest: the dates file stood there. It moved to `data/manifests/index-dates/`, and the test passes. At commit `33f8ab3`: 4624 passed, 0 skipped, on this machine with the originals and in a clean clone without them and with an empty Hugging Face cache, as the CI job runs.
 
 ## Review
 
