@@ -249,8 +249,10 @@ def test_each_block_states_the_check_of_its_target_from_the_approvals_file() -> 
 
 
 def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomplete() -> None:
-    # the approvals of main (block1-edc1f020a919): Z05 blocked without a link to 4700.00
+    # the approvals of main (block1-edc1f020a919): Z05 blocked without a link to 4700.00, and no
+    # list of targets yet (that file predates it): a target with rows was searched
     before = copy.deepcopy(APPROVALS)
+    before.pop("targets")
     z05 = next(r for r in before["rows"] if r["row_id"] == "Z05")
     for key in ("role", "changes", "segments", "bridges"):
         z05.pop(key)

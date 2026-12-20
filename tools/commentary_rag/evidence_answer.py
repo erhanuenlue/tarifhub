@@ -486,7 +486,9 @@ class PositionBlock(_Strict):
     position: str
     current: bool
     elements: list[Element]
-    check: Check | None = None  # None where the position is withheld
+    # None where the position is withheld: counts beside a block that shows nothing would name
+    # sentences as shown or void that the reader cannot see
+    check: Check | None = None
 
 
 class PairBlock(_Strict):
@@ -1143,20 +1145,21 @@ def _blocked_class(reason: str | None) -> str:
 
 
 def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dict], bool]) -> Check:
-    """The state of the check of one target, from the rows the approvals file keeps for it: a
-    target its sheet did not search (``targets``) is not checked, never "nothing found"."""
+    """The state of the check of one target, from the rows the approvals file keeps for it. The
+    sheet searched a target that its file names (``targets``) or that has a row there (a file
+    written before ``targets`` names none); any other target is not checked, never "nothing
+    found"."""
     wanted = sorted(target)
+    mine = [r for r in approvals.get("rows") or [] if sorted(r.get("target") or []) == wanted]
     covered = [
         sorted(t)
         for t in approvals.get("targets") or []
         if isinstance(t, list) and all(isinstance(p, str) for p in t)
     ]
-    if wanted not in covered:
+    if not mine and wanted not in covered:
         return Check(state="not_checked", text=CHECK_STATES["not_checked"], counts=None)
     n = dict.fromkeys(CHECK_COUNTS, 0)
-    for row in approvals.get("rows") or []:
-        if sorted(row.get("target") or []) != wanted:
-            continue
+    for row in mine:
         n["found"] += 1
         status = row.get("status")
         if status == "approved":

@@ -791,7 +791,8 @@ def checked(positions, rows, targets=TARGETS):
         answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
         question=ea.Question(positions=asked, from_edition=JAN, to_edition=JUL, comparison_key=KEY),
         status=ea.Currency(), briefs={p: briefs().get(p) for p in asked}, records=RECORDS,
-        approvals={"targets": targets, "rows": rows}, rows=rows_reader, search=ea.SearchInfo(state="ausstehend"),
+        approvals={"rows": rows} if targets is None else {"targets": targets, "rows": rows}, rows=rows_reader,
+        search=ea.SearchInfo(state="ausstehend"),
     )
 
 
@@ -845,6 +846,31 @@ def test_a_target_the_sheet_did_not_search_is_not_checked_never_nothing_found() 
         assert set(role_cases(block).values()) == {"not_checked"}
     (block,) = answer(["1368.00"]).positions  # an approvals file without targets
     assert block.check.state == "not_checked"
+
+
+def test_without_a_list_of_targets_a_target_with_rows_was_searched_one_without_is_not_checked() -> None:
+    rows_ = [GRUND_4700, kept("Z05", ["4700.00"], "blocked", NO_LINK)]
+    built = checked(["1368.00", "4700.00"], rows_, targets=None)
+    by = {b.position: b for b in built.positions}
+    assert (by["4700.00"].check.state, counts(by["4700.00"].check)) == ("incomplete", {"found": 2, "shown": 1, "no_link": 1})
+    assert by["1368.00"].check.state == "not_checked"
+    assert built.pair.check.state == "not_checked"
+
+
+def test_a_withheld_block_states_no_check_its_content_is_held_back() -> None:
+    # counts beside a block that shows nothing would name sentences as shown or void that the
+    # reader cannot see: a stale or missing position, and its pair, carry no check
+    rows_ = [GRUND_4700, IN_FORCE_1368]
+    for status in (ea.Currency(stale=["1368.00"]), ea.Currency(missing=["1368.00"])):
+        built = ea.build(
+            answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+            question=ea.Question(positions=["1368.00", "4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+            status=status, briefs=briefs(), records=RECORDS, approvals={"targets": TARGETS, "rows": rows_},
+            rows=rows_reader, search=ea.SearchInfo(state="ausstehend"),
+        )
+        by = {b.position: b for b in built.positions}
+        assert (by["1368.00"].check, built.pair.check) == (None, None)
+        assert by["4700.00"].check.state == "complete"
 
 
 def test_an_approval_that_no_longer_holds_counts_as_void_and_leaves_the_check_incomplete() -> None:

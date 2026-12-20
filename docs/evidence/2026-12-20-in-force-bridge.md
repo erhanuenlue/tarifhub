@@ -98,7 +98,9 @@ Seitenprüfung fehlgeschlagen, Satzgrenze oder Stelle nicht sicher, keine sichtb
 oder Zeilen-ID eines nicht freigegebenen Satzes stehen nirgends in der Antwort. Der vierte Fall ist nötig, weil die API
 eine Belegantwort zu jeder Position des Vergleichs baut, der Bogen aber nur vier Positionen und zwei Paare durchsucht.
 Für eine andere Position wäre «nichts gefunden» falsch. Das gilt auch, wenn die Freigabedatei fehlt oder nicht lesbar
-ist.
+ist. Eine ältere Freigabedatei ohne `targets` gilt für jedes Ziel als durchsucht, zu dem sie Zeilen hält. Ein
+zurückgehaltener Block (Position veraltet oder fehlend, und das Paar dazu) hat keinen Stand der Prüfung: Zahlen neben
+einem Block, der nichts zeigt, nennten Sätze gezeigt oder ungültig, die niemand sieht.
 
 Auf den aufgezeichneten Eingaben, von Hand aus den Entscheiden gezählt und vom Code gleich berechnet:
 

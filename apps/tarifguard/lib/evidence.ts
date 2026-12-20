@@ -346,8 +346,17 @@ const TextDifferenceSchema = z
     { message: "a difference is its runs, or the fixed statement of its state" },
   );
 
-/** Spacing made single, as the server compares the cells. */
-const single = (s: string) => s.split(/\s+/).filter(Boolean).join(" ");
+/** The words of a cell as the server reads them (evidence_answer._WORD): letters and digits joined
+ * by a stop, hyphen, slash or comma inside, or one sign of punctuation. */
+const WORD = /[\p{L}\p{N}]+(?:[.\-/,][\p{L}\p{N}]+)*|[^\p{L}\p{N}_\s]|_/gu;
+const words = (s: string) => s.match(WORD) ?? [];
+
+/** The run's words stand together, whole, among the cell's words ("" stands everywhere). */
+function holds(cell: string, run: string): boolean {
+  const all = words(cell);
+  const wanted = words(run); // every sign but a space is in a word, so nothing of the run is lost
+  return wanted.length === 0 || all.some((_, i) => wanted.every((w, j) => all[i + j] === w));
+}
 
 const TextCardSchema = z
   .strictObject({
@@ -364,8 +373,8 @@ const TextCardSchema = z
     sources: z.array(SourceRefSchema),
   })
   .refine(
-    (c) => c.difference.runs.every((r) => single(c.from_text).includes(r.before) && single(c.to_text).includes(r.after)),
-    { message: "a run shows only words its own cell holds" },
+    (c) => c.difference.runs.every((r) => holds(c.from_text, r.before) && holds(c.to_text, r.after)),
+    { message: "a run shows only whole words its own cell holds, in their order" },
   );
 
 const SegmentRefSchema = z.strictObject({

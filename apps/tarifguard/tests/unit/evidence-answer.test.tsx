@@ -101,6 +101,12 @@ describe("the strict schema of the evidence answer", () => {
     const foreign = clone(answer);
     (foreign.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference.runs[0].after = "01.07.2026";
     expect(parseEvidenceAnswer(foreign)).toBeNull();
+    // a part of a word is no word of the cell: «Labor» stands only inside «Laboruntersuchungen»
+    const partial = clone(answer);
+    (partial.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference.runs = [
+      { before: "Labor", after: "Patient" },
+    ];
+    expect(parseEvidenceAnswer(partial)).toBeNull();
     const free = clone(answer);
     Object.assign((free.positions[0].elements.find((e) => e.kind === "text") as typeof text).difference, {
       state: "several", runs: [], text: "Ganz anders",
