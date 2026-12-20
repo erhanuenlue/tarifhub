@@ -8,9 +8,7 @@
   "from_e1": {
    "teilweise": 4
   },
-  "post_hoc": [
-   "X58"
-  ]
+  "post_hoc": 1
  },
  "definitions": [
   {
@@ -52,6 +50,6 @@
   "keine davon": 0
  },
  "sheet_sha256": "58991175650df315caacbe3d0ff6928570c9351329b42c4781f4dfd1b5910e60",
- "code_commit": "5f784ccbd4843c9e40ad734cb8e635db47e44a5e",
- "code_sha256": "f8231f132da0cd92221c012eaaf806457b182a6cde294347d623849091551fa9"
+ "code_commit": "8eed89e9cb36c34d5403cd39e710e833516d23ae",
+ "code_sha256": "8279f34e6fea90fb51e1a2a78e1ba900c158613ce1a90e9ee948378355ed3934"
 }
