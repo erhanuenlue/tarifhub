@@ -12,6 +12,7 @@ repository holds them.
 
 from __future__ import annotations
 
+import base64
 import importlib
 import io
 import os
@@ -36,13 +37,21 @@ LONG = "-".join(["A" + "I", "As" + "sisted"]) + " Soft" + "ware Engineering"
 SHORT = "A" + "I" + "S" + "E"
 GITLEAKS = shutil.which("gitleaks")
 AWS_SHAPE = "AKIA" + "QYLPMN5HHHFPZAM2"
+GITLEAKS_TOML = (fc.REPO / ".gitleaks.toml").read_text(encoding="utf-8")
 
 CLEAN = {
     "README.md": "# Declaration of AI use and third-party material\n\nTools.\n\n## Folder structure\n\n- [docs](docs/arc42/01-intro.md)\n",
     "docs/arc42/01-intro.md": "# Intro\n\nSee the [README](../../README.md).\n",
     "docs/mkdocs.yml": "site_name: x\ndocs_dir: .\nnav:\n  - Intro: arc42/01-intro.md\n",
     "praesentation/" + fc.SLIDES: b"%PDF-1.4\nthe slides of the project, with a text layer\n",
+    ".gitleaks.toml": GITLEAKS_TOML,
 }
+
+
+def fake_pdf(text: str, *pages: bytes) -> bytes:
+    """A stand-in PDF: a text layer for the fake pdftotext and, base64-encoded, the pages the fake pdftoppm
+    renders (so that the raw bytes do not hold what only a page image shows)."""
+    return b"%PDF-1.4\n" + text.encode() + b"\n%%PAGES\n" + b"|".join(base64.b64encode(p) for p in pages)
 
 
 def write(root: Path, files: dict[str, str | bytes]) -> None:
@@ -87,7 +96,13 @@ svg = open(args[-1], encoding="utf-8").read()
 open(args[args.index("-o") + 1], "wb").write(b"FAKE:" + " ".join(re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S)).encode())
 """
 FAKE_PDFTOTEXT = """import sys
-sys.stdout.write(open(sys.argv[-2], "rb").read().split(b"\\n", 1)[1].decode())
+sys.stdout.write(open(sys.argv[-2], "rb").read().split(b"\\n", 1)[1].split(b"\\n%%PAGES", 1)[0].decode())
+"""
+FAKE_PDFTOPPM = """import base64, sys
+data, prefix = open(sys.argv[-2], "rb").read(), sys.argv[-1]
+pages = data.split(b"%%PAGES\\n", 1)[1].split(b"|") if b"%%PAGES" in data else []
+for n, page in enumerate(pages, 1):
+    open(f"{prefix}-{n}.png", "wb").write(b"FAKE:" + base64.b64decode(page)[5:] if base64.b64decode(page).startswith(b"FAKE:") else base64.b64decode(page))
 """
 
 
@@ -105,7 +120,7 @@ class Case(unittest.TestCase):
             return str(p)
 
         self.programs = fc.Programs(GITLEAKS, fake("tesseract", FAKE_TESSERACT), fake("rsvg-convert", FAKE_RSVG),
-                                    fake("pdftotext", FAKE_PDFTOTEXT), None)
+                                    fake("pdftotext", FAKE_PDFTOTEXT), fake("pdftoppm", FAKE_PDFTOPPM))
         self.blind = fake("tesseract-blind", FAKE_BLIND_TESSERACT)
 
     def folder(self, files: dict[str, str | bytes], name: str = "copy") -> fc.Copy:
@@ -193,6 +208,12 @@ class CourseName(Case):
         ])
         self.assertEqual(fc.course_lines(text), [2, 4, 6, 8])
 
+    def test_a_name_broken_at_the_hyphen_or_joined_by_underscores_fails(self):
+        self.assertEqual(fc.course_lines("x\n" + LONG.replace("-", "-\n")), [2])
+        self.assertEqual(fc.course_lines("CAS_" + LONG.replace(" ", "_").replace("-", "_")), [1])
+        copy = self.folder({"docs/CAS_" + LONG.replace(" ", "_") + ".md": "plain\n"})
+        self.assertFinding(fc.rule_candidates(copy), "candidates", "docs/CAS_" + LONG.replace(" ", "_") + ".md", text="earlier course")
+
     def test_near_words_pass(self):
         text = "KI-gest\u00fctzt entworfen\nraise praise malaise\nAISEC aisle\nAI assisted search\n"
         self.assertEqual(fc.course_lines(text), [])
@@ -229,6 +250,15 @@ class CourseName(Case):
     def test_missing_ocr_programs_fail_the_run(self):
         findings = fc.rule_course_name(self.folder({"a.png": b"\x89PNG"}), fc.Programs(None, None, None, None, None))
         self.assertFinding(findings, "course-name", "", 0, "tesseract, rsvg-convert missing")
+
+    def test_a_slide_that_shows_the_name_only_as_an_image_fails(self):
+        pdf = fake_pdf("a title slide with plenty of text\f", b"FAKE:a title slide", b"FAKE:" + LONG.encode())
+        self.assertNotIn(LONG.encode(), pdf)
+        findings = fc.rule_course_name(self.folder({"praesentation/deck.pdf": pdf}), self.programs)
+        self.assertFinding(findings, "course-name", "praesentation/deck.pdf", 0, "page 2 shows")
+        missing = fc.Programs(None, self.programs.tesseract, self.programs.rsvg, self.programs.pdftotext, None)
+        findings = fc.rule_course_name(self.folder({"praesentation/deck.pdf": pdf}, "other"), missing)
+        self.assertFinding(findings, "course-name", "praesentation/deck.pdf", 0, "pdftoppm is missing")
 
     def test_a_pdf_page_fails(self):
         pdf = b"%PDF-1.4\npage one\fpage two\n" + LONG.encode() + b"\n"
@@ -286,8 +316,22 @@ class Links(Case):
         linked = self.folder({**files, "README.md": "[intro](docs/arc42/01-intro.md) https://erhanuenlue.github.io/tarifhub/arc42/01-intro/\n"}, "l")
         self.assertEqual(fc.rule_links(linked), [])
 
-    def test_a_third_party_link_is_not_checked(self):
+    def test_a_reference_to_another_project_is_not_checked(self):
         copy = self.folder({"README.md": "[skills](https://github.com/mattpocock/skills) https://github.com/sponsors/x\n"})
+        self.assertEqual(fc.rule_links(copy), [])
+
+    def test_a_document_of_another_project_has_no_counterpart(self):
+        copy = self.folder({"README.md": "x\n[r](https://github.com/mattpocock/skills/blob/main/README.md)\n"})
+        self.assertFinding(fc.rule_links(copy), "links", "README.md", 2, "a document of another project")
+
+    def test_an_absolute_link_does_not_reach_the_counterpart(self):
+        copy = self.folder({"README.md": "[a](/docs/a.md) https://github.com/erhanuenlue/tarifhub/blob/main/docs/a.md\n", "docs/a.md": "a\n"})
+        findings = fc.rule_links(copy)
+        self.assertFinding(findings, "links", "README.md", 1, "absolute link /docs/a.md")
+        self.assertFinding(findings, "links", "README.md", 1, "no relative link")
+
+    def test_a_github_address_in_a_code_example_is_no_link(self):
+        copy = self.folder({"README.md": "```bash\ngit clone https://github.com/erhanuenlue/tarifhub/pull/1\n```\n`https://github.com/erhanuenlue/tarifhub/issues/2`\n"})
         self.assertEqual(fc.rule_links(copy), [])
 
     def test_a_dead_relative_link_fails_and_code_is_ignored(self):
@@ -342,6 +386,10 @@ class Docker(Case):
         self.assertFinding(findings, "docker", "scripts/up.sh", 1)
         self.assertEqual(sorted(f.line for f in findings if f.path == "docs/start.md"), [3, 6])
 
+    def test_written_instructions_and_a_broken_command_fail(self):
+        copy = self.folder({"docs/a.md": "Docker installieren.\n\nUse Docker Compose to start.\n\nFirst run `docker\ncompose up` here.\n"})
+        self.assertEqual(sorted(f.line for f in fc.rule_docker(copy)), [1, 3, 5])
+
 
 class Candidates(Case):
     def test_material_old_versions_and_copies_fail(self):
@@ -374,6 +422,10 @@ class Readme(Case):
         copy = self.folder({"README.md": "Deklaration: KI-Nutzung und Fremdmaterial\n===\n\nx\n\n## Ordnerstruktur\n"})
         self.assertEqual(fc.rule_readme(copy), [])
 
+    def test_a_structure_that_is_not_the_folders_fails(self):
+        copy = self.folder({"README.md": "# Declaration of AI use and third-party material\n\n## Infrastruktur\n"})
+        self.assertFinding(fc.rule_readme(copy), "readme", "README.md", 3, "second heading")
+
     def test_a_missing_readme_fails(self):
         self.assertFinding(fc.rule_readme(self.folder({"docs/README.md": "x\n"})), "readme", "README.md", 0, "not at the top")
 
@@ -397,15 +449,27 @@ class Slides(Case):
 class SecretScan(Case):
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_a_key_shaped_string_fails_with_file_and_line(self):
-        copy = self.folder({"conf/creds.txt": f"line one\naws_access_key_id = {AWS_SHAPE}\n"})
+        copy = self.folder({"conf/creds.txt": f"line one\naws_access_key_id = {AWS_SHAPE}\n", ".gitleaks.toml": GITLEAKS_TOML})
         findings = fc.rule_secret_scan(copy, self.programs)
         self.assertFinding(findings, "secret-scan", "conf/creds.txt", 2, "aws-access-token")
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_the_copys_own_gitleaksignore_is_used(self):
         copy = self.folder({"conf/creds.txt": f"line one\naws_access_key_id = {AWS_SHAPE}\n",
-                            ".gitleaksignore": "conf/creds.txt:aws-access-token:2\n"})
+                            ".gitleaksignore": "conf/creds.txt:aws-access-token:2\n", ".gitleaks.toml": GITLEAKS_TOML})
         self.assertEqual(fc.rule_secret_scan(copy, self.programs), [])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_repositorys_configuration_is_required_and_applied(self):
+        line = '  "comparison_' + 'key": "' + "0123456789abcdef" * 4 + '",\n'
+        missing = self.folder({"data/record.json": "{\n" + line + '  "n": 1\n}\n'})
+        self.assertFinding(fc.rule_secret_scan(missing, self.programs), "secret-scan", ".gitleaks.toml", 0, "not in the copy")
+        with_config = self.folder({"data/record.json": "{\n" + line + '  "n": 1\n}\n', ".gitleaks.toml": GITLEAKS_TOML}, "c")
+        self.assertEqual(fc.rule_secret_scan(with_config, self.programs), [])
+
+    def test_no_scan_reads_a_protected_file(self):
+        copy = self.folder({".env": "VALUE=1\n", ".gitleaks.toml": GITLEAKS_TOML})
+        self.assertFinding(fc.rule_secret_scan(copy, self.programs), "secret-scan", "", 0, "not run")
 
     def test_a_missing_scanner_fails(self):
         findings = fc.rule_secret_scan(self.folder({"a.txt": "a\n"}), fc.Programs(None, None, None, None, None))
@@ -522,6 +586,8 @@ class SubmissionCheck(unittest.TestCase):
         who = "The lecturer"
         self.assertTrue(pattern.search(f"{who} confirmed the boundary at commit 530f850."))
         self.assertFalse(pattern.search("the lecturer confirmed that the two variants are alternatives"))
+        self.assertFalse(pattern.search("Die Grenze wurde vom " + "Dozenten nicht best\u00e4tigt."))
+        self.assertFalse(pattern.search(f"{who} has not confirmed the boundary."))
 
     def test_a_missing_copy_tool_is_stale(self):
         _, pattern, _, _ = self.rule("copy-tool-missing")

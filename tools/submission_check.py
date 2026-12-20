@@ -47,10 +47,10 @@ RULES = [
     (
         "boundary-confirmed",
         re.compile(
-            r"(?i)(?:grenze|abgrenzung|boundary|\bcommit\b)[^.\n]{0,80}"
-            r"(?:mit dem|vom|by the) (?:dozenten|lecturer)[^.\n]{0,20}(?:bestätigt|confirmed)"
-            r"|(?:dozent|lecturer)\w*[^.\n]{0,40}(?:bestätigt|confirmed)[^.\n]{0,40}"
-            r"(?:grenze|abgrenzung|boundary|\bcommit\b|530f850)"
+            r"(?i)(?:grenze|abgrenzung|boundary|\bcommit\b)(?![^.\n]{0,100}\b(?:nicht|not|kein\w*|never|nie)\b)"
+            r"[^.\n]{0,80}(?:mit dem|vom|by the) (?:dozenten|lecturer)[^.\n]{0,20}(?:bestätigt|confirmed)"
+            r"|(?:dozent|lecturer)(?![^.\n]{0,100}\b(?:nicht|not|kein\w*|never|nie)\b)\w*[^.\n]{0,40}"
+            r"(?:bestätigt|confirmed)[^.\n]{0,40}(?:grenze|abgrenzung|boundary|\bcommit\b|530f850)"
         ),
         "the lecturer confirmed no boundary and no commit in writing; ABGRENZUNG.md states the boundary",
         set(),
@@ -65,6 +65,12 @@ RULES = [
         set(),
     ),
 ]
+
+# Words without which a case-insensitive rule cannot match: a cheap test before its regex.
+NEEDS = {
+    "boundary-confirmed": ("dozent", "lecturer"),
+    "copy-tool-missing": ("copy tool", "kopier", "abgrenzung.md"),
+}
 
 SELF = "tools/submission_check.py"
 
@@ -84,8 +90,9 @@ def matches():
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
+        lower = text.lower()
         for rule_id, pattern, why, exempt in RULES:
-            if rel in exempt:
+            if rel in exempt or not any(w in lower for w in NEEDS.get(rule_id, ("",))):
                 continue
             for m in pattern.finditer(text):
                 line = text.count("\n", 0, m.start()) + 1

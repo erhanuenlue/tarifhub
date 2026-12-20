@@ -88,7 +88,7 @@ _ASSISTED = "as" + "sis" + "ted"
 _HELPED = f"(?:{_ASSISTED}|gest(?:\u00fc|ue)tzte?[mnrs]?|unterst(?:\u00fc|ue)tzte?[mnrs]?)"
 _SOFTWARE = "soft" + "ware"
 COURSE = [
-    re.compile(rf"\b{_AI}{_SEP}?{_HELPED}{_SEP}+(?:{_SOFTWARE}|se\b)", re.IGNORECASE),
+    re.compile(rf"(?<![a-z0-9]){_AI}{_SEP}*{_HELPED}{_SEP}+(?:{_SOFTWARE}|se(?![a-z0-9]))", re.IGNORECASE),
     re.compile("(?<![a-z0-9])" + "[-_. ]?".join("a" "i" "s" "e") + "(?![a-z0-9])", re.IGNORECASE),
 ]
 # OCR reads i as l, 1, | or !, and a dash as any dash; the short form only in capitals (noise otherwise).
@@ -476,15 +476,14 @@ def pdf_text(rel: str, data: bytes, programs: Programs, pictures: list[Picture])
         pages = proc.stdout.decode("utf-8", "replace").split("\f")
         for n, page in enumerate(pages, 1):
             found += [Finding("course-name", rel, 0, f"page {n}, line {m} names the earlier course") for m in course_lines(page)]
-        if len(re.sub(r"\s", "", "".join(pages))) < 20:
-            found += pdf_pages(rel, pdf, programs, pictures)
+        found += pdf_pages(rel, pdf, programs, pictures)
     return found
 
 
 def pdf_pages(rel: str, pdf: Path, programs: Programs, pictures: list[Picture]) -> list[Finding]:
-    """A PDF without a text layer: every page as an image."""
+    """Every page also as an image: a slide may show text that the text layer lacks."""
     if not programs.pdftoppm:
-        return [Finding("course-name", rel, 0, "PDF without text not searched: pdftoppm is missing")]
+        return [Finding("course-name", rel, 0, "PDF pages not searched as images: pdftoppm is missing")]
     prefix = pdf.parent / "page"
     proc = subprocess.run([programs.pdftoppm, "-r", "150", "-png", str(pdf), str(prefix)], capture_output=True, timeout=600, check=False)
     if proc.returncode:
@@ -600,7 +599,8 @@ def code_free_lines(text: str, markdown: bool) -> list[str]:
 
 
 def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
-    """(line, written target, resolved path or '' when it leaves the copy) of every relative link."""
+    """(line, written target, resolved path) of every link to a path; the path is '' when the link leaves the
+    copy and '/' when it is absolute (it points at the root of the reader's file system, not into the copy)."""
     markdown = suffix(rel) in (".md", ".markdown", ".ipynb")
     found = []
     for n, line in enumerate(code_free_lines(text, markdown), 1):
@@ -614,9 +614,11 @@ def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
             path = urllib.parse.unquote(target.split("#", 1)[0].split("?", 1)[0])
             if not path:
                 continue
-            base = PurePosixPath("") if path.startswith("/") else PurePosixPath(rel).parent
+            if path.startswith("/"):
+                found.append((n, target, "/"))
+                continue
             parts: list[str] = []
-            for part in (base / path.lstrip("/")).parts:
+            for part in (PurePosixPath(rel).parent / path).parts:
                 if part == "..":
                     if not parts:
                         parts = ["\0"]
@@ -629,13 +631,16 @@ def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
 
 
 def own_counterparts(url: str) -> tuple[bool, list[str], str]:
-    """(link to this project?, candidate counterparts in the copy, what the link shows)."""
+    """(checked?, candidate counterparts in the copy, what the link shows). Checked are every link to this
+    project and every link to a document elsewhere on GitHub; a profile, sponsor or start page of another
+    project is a reference, not a linked document."""
     parsed = urllib.parse.urlsplit(url.rstrip(".,;:!?*"))
     host = parsed.netloc.lower().split(":")[0]
     parts = [urllib.parse.unquote(p) for p in parsed.path.split("/") if p]
     if host in ("github.com", "www.github.com", "raw.githubusercontent.com"):
         if not parts or parts[0].lower() != OWNER:
-            return False, [], ""
+            document = host == "raw.githubusercontent.com" or (len(parts) > 3 and parts[2] in ("blob", "tree", "raw"))
+            return document, [], "a document of another project"
         if len(parts) < 2 or parts[1].lower().removesuffix(".git") != PROJECT:
             return True, [], "another repository or a profile page"
         rest = parts[2:]
@@ -646,6 +651,8 @@ def own_counterparts(url: str) -> tuple[bool, list[str], str]:
         if rest[0] in ("blob", "tree", "raw") and len(rest) >= 2:
             return True, ["/".join(rest[2:]) or "README.md"], "a file of the repository"
         return True, [], f"a '{rest[0]}' page"
+    if host.endswith(".github.io") and host != f"{OWNER}.github.io":
+        return bool(parts), [], "a page of another site"
     if host == f"{OWNER}.github.io":
         if not parts or parts[0] != PROJECT:
             return True, [], "another site"
@@ -672,13 +679,16 @@ def rule_links(copy: Copy) -> list[Finding]:
         if text is None:
             continue
         targets = relative_targets(rel, text) if ext in LINKED else []
-        reached = {path for _, _, path in targets if path}
+        reached = {path for _, _, path in targets if path not in ("", "/")}
         for n, written, path in targets:
             if not path:
                 found.append(Finding("links", rel, n, f"relative link {written} leaves the copy"))
+            elif path == "/":
+                found.append(Finding("links", rel, n, f"absolute link {written}: only a relative link reaches the copy"))
             elif path not in files and path not in dirs:
                 found.append(Finding("links", rel, n, f"relative link {written} does not resolve in the copy"))
-        for n, line in enumerate(text.split("\n"), 1):
+        lines = code_free_lines(text, markdown=ext in (".md", ".markdown", ".ipynb"))
+        for n, line in enumerate(lines, 1):
             for m in URL.finditer(line):
                 own, candidates, shows = own_counterparts(m.group(0))
                 if not own:
@@ -719,7 +729,9 @@ DOCKER = re.compile(
     rf"\b(?:docker|podman)\s+(?:{_DOCKER_VERBS})\b|\b(?:docker|podman)\s+--?[a-z]"  # a command, typed in lower case
     r"|\bdocker-compose\b"  # the old command or a Compose file
     r"|(?i:\b(?:docker-)?compose(?:[.-][\w-]+)*\.ya?ml\b|\bdockerfiles?\b|\.dockerignore\b)"
-    r"|(?i:\binstall\w*\s+(?:docker|podman)\b)"
+    r"|(?i:\b(?:install|start|run|use|launch|open)\w*\s+(?:the\s+)?(?:docker|podman)\b)"
+    r"|(?i:\b(?:docker|podman)(?:\s+compose|\s+desktop)?\s+(?:installieren|starten|ausf\u00fchren|verwenden|nutzen|einrichten)\b)"
+    r"|(?i:\bmit\s+(?:docker|podman)\b)"
 )
 DOCKER_FILE = re.compile(r"(?i)^(?:dockerfile(?:\..*)?|.*\.dockerfile|\.dockerignore|(?:docker-)?compose(?:[.-].*)?\.ya?ml)$")
 SHELL = {".sh", ".bash", ".zsh"}
@@ -781,7 +793,8 @@ def rule_docker(copy: Copy) -> list[Finding]:
             if not code and DATE.search(unit) and REMOVAL.search(unit):
                 continue
             what = "in a code block" if code else "outside a dated note about its removal"
-            found += [Finding("docker", rel, n + 1, f"Docker or Compose {what}") for n in range(first, end) if DOCKER.search(lines[n])]
+            hit_lines = sorted({first + 1 + unit.count("\n", 0, m.start()) for m in DOCKER.finditer(unit)})
+            found += [Finding("docker", rel, n, f"Docker or Compose {what}") for n in hit_lines]
     return found
 
 
@@ -839,7 +852,7 @@ def rule_candidates(copy: Copy) -> list[Finding]:
 
 AI_WORD = re.compile(r"(?i)\b(?:ai|ki)\b|k\u00fcnstliche intelligenz|artificial intelligence")
 THIRD_PARTY = re.compile(r"(?i)third[- ]party|dritt|fremd")
-STRUCTURE = re.compile(r"(?i)struktur|structure|aufbau|verzeichnis|ordner|folder|director|layout")
+STRUCTURE = re.compile(r"(?i)ordner|verzeichnis|folder|director(?:y|ies)|dateistruktur|projektstruktur|repository[- ]?(?:struktur|structure|layout)|project (?:structure|layout)")
 
 
 def headings(text: str) -> list[tuple[int, str]]:
@@ -881,14 +894,18 @@ def rule_slides(copy: Copy, allow_missing: bool) -> list[Finding]:
 
 
 def rule_secret_scan(copy: Copy, programs: Programs) -> list[Finding]:
+    """gitleaks with the configuration the copy carries from the repository. It reads every file, so it does
+    not run while a protected file (never to be read) is in the folder."""
     if not programs.gitleaks:
         return [Finding("secret-scan", "", 0, "gitleaks not found: the repository's secret scan did not run")]
+    if any(protected_reason(f) for f in copy.files) or copy.git_dirs or copy.links:
+        return [Finding("secret-scan", "", 0, "not run: the folder holds protected files (see protected), which no program may read")]
+    if not (copy.root / ".gitleaks.toml").is_file():
+        return [Finding("secret-scan", ".gitleaks.toml", 0, "the repository's gitleaks configuration is not in the copy; the scan did not run")]
     with tempfile.TemporaryDirectory() as scratch:
         report = Path(scratch) / "gitleaks.json"
-        cmd = [programs.gitleaks, "dir", ".", "--redact", "--no-banner", "--exit-code", "3",
-               "--report-format", "json", "--report-path", str(report)]
-        if (copy.root / ".gitleaks.toml").is_file():
-            cmd += ["--config", str(copy.root / ".gitleaks.toml")]
+        cmd = [programs.gitleaks, "dir", ".", "--redact", "--no-banner", "--exit-code", "3", "--config",
+               str(copy.root / ".gitleaks.toml"), "--report-format", "json", "--report-path", str(report)]
         if (copy.root / ".gitleaksignore").is_file():
             cmd += ["--gitleaks-ignore-path", str(copy.root / ".gitleaksignore")]
         proc = subprocess.run(cmd, cwd=copy.root, capture_output=True, timeout=1800, check=False)
