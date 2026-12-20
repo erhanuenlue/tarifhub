@@ -14,7 +14,9 @@ und der festen Tafel «Warum die Belegantwort».
 
 Zwölf Antworten liefen am 20. Dezember 2026 **LIVE** auf beiden Routen, ohne technischen Fehler und ohne neuen Versuch.
 Gemessene Kosten zusammen **USD 1.299791**: Claude USD 0.379640, die Prüfmodelle des Vergleichswegs USD 0.920151.
-Erhans Urteile: **ausstehend**.
+Erhans Urteile über 140 Zeilen, die 51 verschiedene Einheiten zeigen: belegt 122 von 122 Zeilen mit Quelle, passt zur Frage
+116 von 140, Hinweis unvollständig 18 von 18 Hinweisen, vollständig 10 von 12 Antworten. Eine wieder gezeigte Einheit ist
+dasselbe Urteil, und der Bogen ist nicht verblindet (Abschnitt «Erhans Urteil»).
 
 **Gemessen, nicht evaluiert.** Die Läufe messen, was geschah: Suchaufträge, Beiträge der Suchen, Kosten, Zeiten, geöffnete
 Quellen. Ob der Agent bessere Belege findet, zeigen vier Zellen mit je einem Lauf nicht (Abschnitt «Suchentscheid: gemessen,
@@ -172,15 +174,104 @@ Sie sind keine Rechnung. Beispiel P03: 2529 × 4 / 10⁶ + 292 × 20 / 10⁶ = U
 
 ## Erhans Urteil
 
-**Urteile ausstehend.** Der Bogen `sheet.md` hat zwölf Blöcke in zufälliger Reihenfolge (Seed 20261220), einen je Antwort, und
-140 Zeilen, eine je gezeigter Einheit. Die Route steht nur in `sheet-key.json`, die vor dem Urteil nicht geöffnet wird. Je
-Einheit stehen drei Kästchen: belegt, passt zur Frage, Hinweis unvollständig. Je Antwort steht ein Kästchen: vollständig.
+Der Bogen `sheet.md` hat zwölf Blöcke in zufälliger Reihenfolge (Seed 20261220), einen je Antwort, und 140 Zeilen, eine je
+gezeigter Einheit. Je Einheit stehen drei Kästchen: belegt, passt zur Frage, Hinweis unvollständig. Je Antwort steht ein
+Kästchen: vollständig. Route und Modell nennt der Bogen nicht; sie stehen in `sheet-key.json`. Erhan hat alle zwölf Blöcke
+selbst an den Originalen des BAG beurteilt (Fassungen vom 1. Januar und 1. Juli 2026, je PDF und Arbeitsmappe). Sein Bogen
+ist `sheet-erhan.md`.
 
-Der ausgefüllte Bogen kommt als `sheet-erhan.md` hierher; gezählt werden nur seine Kreuze, je Weg und Route mit Nenner:
+### Prüfung des Bogens
+
+`scripts/check_sheet.py` liest `sheet.md` und `sheet-erhan.md` und endet mit 0:
+
+- `sheet-erhan.md` unterscheidet sich von `sheet.md` nur in Kreuzen: in 150 der 662 Zeilen, alle auf einer Zeile «Urteil:»
+  oder «Antwort … als Ganzes:», sonst keine Abweichung.
+- Jede der 140 Zeilen trägt mindestens ein Kreuz. Ohne «vollständig» sind zwei Antworten: A04 und A09.
+- Die 140 Zeilen zeigen 51 verschiedene Einheiten: 33 stehen mehrfach im Bogen (in zusammen 122 Zeilen), 18 einmal. Eine
+  Einheit ist, was ihre Zeile nach der Nummer zeigt: Art und Text so, wie die Konsole sie zeigte. Derselbe Satz unter einer
+  anderen Position oder mit einem anderen Bezug ist eine andere Einheit. Jede mehrfach gezeigte Einheit trägt überall
+  dieselben Kreuze.
+- 122 Zeilen nennen eine Quelle (Seite oder Zelle eines Dokuments). 18 sind Hinweise ohne Quelle, etwa «Keine freigegebene
+  Vorgeschichte vorhanden». Ein Hinweis kann nicht «belegt» sein: «belegt» zählt darum über die Zeilen mit Quelle,
+  «Hinweis unvollständig» über die Hinweise.
+
+### Zählung
+
+`scripts/count_sheet.py` zählt nur Erhans Kreuze, je Weg (`produkt`: Belegantwort der Produktseite, `vergleich`:
+Vergleichsweg) und Route, einmal über die Zeilen und einmal über die verschiedenen Einheiten:
+
+| Weg | Route | Zeilen | belegt (mit Quelle) | passt zur Frage | Hinweis unvollständig (Hinweise) | vollständig |
+|---|---|---|---|---|---|---|
+| produkt | claude | 56 | 48 von 48 | 46 von 56 | 8 von 8 | 4 von 4 |
+| produkt | local | 56 | 48 von 48 | 46 von 56 | 8 von 8 | 4 von 4 |
+| vergleich | claude | 18 | 16 von 16 | 14 von 18 | 2 von 2 | 1 von 2 |
+| vergleich | local | 10 | 10 von 10 | 10 von 10 | 0 von 0 | 1 von 2 |
+| alle | beide | 140 | 122 von 122 | 116 von 140 | 18 von 18 | 10 von 12 |
+
+| Weg | Route | Einheiten | belegt (mit Quelle) | passt zur Frage | Hinweis unvollständig (Hinweise) | vollständig |
+|---|---|---|---|---|---|---|
+| produkt | claude | 28 | 24 von 24 | 23 von 28 | 4 von 4 | - |
+| produkt | local | 28 | 24 von 24 | 23 von 28 | 4 von 4 | - |
+| vergleich | claude | 18 | 16 von 16 | 14 von 18 | 2 von 2 | - |
+| vergleich | local | 10 | 10 von 10 | 10 von 10 | 0 von 0 | - |
+| alle | beide | 51 | 45 von 45 | 42 von 51 | 6 von 6 | - |
+
+Je Weg und Route zählt eine Einheit einmal, auch wenn sie in mehreren Antworten steht; die Zeile «alle» zählt jede der 51
+Einheiten einmal. Auf der Produktseite zeigen die vier Antworten einer Route je Paar dieselben Einheiten, mit «Einfache Suche»
+wie mit «Agent»: darum 28 Einheiten in 56 Zeilen. Kein Kreuz steht ausserhalb seines Nenners («belegt» auf einem Hinweis,
+«Hinweis unvollständig» auf einer Zeile mit Quelle).
+
+**Was die Zählung nicht zeigt.** Es gelten die Grenzen unten: ein Bewerter, der das System kennt; zwei Paare, jede Zelle einmal
+erzeugt; keine Hochrechnung. Dazu kommen zwei, die nur den Bogen betreffen:
+
+- Wieder gezeigte Einheiten sind dasselbe Urteil, wieder gezeigt, und keine unabhängigen Beobachtungen. Darum stehen die
+  Zahlen über Zeilen und über Einheiten nebeneinander.
+- Verdeckt war nur das Etikett der Route. Diese Seite nennt je Zelle die Route und die Zahl der freigegebenen Aussagen
+  (Abschnitte «Die zwölf Antworten» und «Reihenfolge, Quellen, Vergleichsweg»). Darum lässt sich die Route eines Blocks aus
+  seiner Länge erschliessen: auf dem Vergleichsweg in Paar A 7 Zeilen lokal und 15 Claude, in Paar B je 3 Zeilen mit einer
+  freigegebenen Aussage lokal und keiner bei Claude. Auf der Produktseite zeigen beide Routen dieselben Einheiten; in Paar A
+  steht bei Claude eine Gruppe umgeordnet. Der Bogen ist nicht verblindet.
 
 ```bash
+python3 docs/evidence/2026-12-20-agent-live/scripts/check_sheet.py
 python3 docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py
 ```
+
+### Offene Punkte aus dem Bogen
+
+Erhans Befunde. Dieser PR ändert keinen Produktcode; jeder Punkt bleibt offen.
+
+- **a) Referenzdatum bei 1012.00 und 1745.00.** A04 und A09 (Vergleichsweg, Paar B: V04 Claude, V03 lokal) sagen nicht, dass
+  das Referenzdokument in der Spalte Bemerkungen von «gültig ab 01.02.2022» auf «gültig ab 01.02.2026» nachgeführt ist. Erhan
+  beurteilte beide als unvollständig; es sind die zwei Antworten ohne «vollständig». Die Belegantwort der Produktseite zeigt
+  beide Wortlaute (A02.02 und A02.07, ebenso in A03, A06 und A08).
+- **b) Inkrafttreten bei 4700.00.** Die Belegantwort zeigt für 4700.00 «Kein Inkrafttreten für diese Änderung freigegeben»
+  (A01.11, A05.11, A07.11, A11.11), obwohl der Kommentar des BAG das Inkrafttreten per 1. Juli 2026 bestätigt. Die Ursache ist
+  weder eine falsche Zuordnung noch ein Freigabeentscheid, sondern die Brückenregel des Freigabebogens:
+  - Der Satz «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per
+    1. Juli 2026 in Kraft.» (Kommentar S. 5, Abschnitt 2.4) wurde 4700.00 angeboten, als Zeile Z05 des Freigabebogens, aber
+    gesperrt: «Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz»
+    (`docs/evidence/2026-12-20-evidence-answer/approval-sheet.md:250` bis `:254`). Eine gesperrte Zeile hat kein Kästchen;
+    Erhan konnte sie nicht freigeben.
+  - Code bietet eine Brücke nur an, wenn der Satz die Nummer oder die Bezeichnung der Position nennt, der Titel seines
+    Abschnitts die Nummer nennt oder der Satz unmittelbar davor oder danach Nummer oder Bezeichnung trägt
+    (`tools/commentary_rag/approval_sheet.py:157` bis `:235`); ohne Brücke sperrt er die Zeile (`:323` bis `:326`). Der Satz
+    sagt «Diese Änderungen», der Titel von Abschnitt 2.4 lautet «Tarifanpassung Analysenliste aufgrund Empfehlung Runder
+    Tisch Kostendämpfung», und die Sätze davor und danach nennen weder 4700.00 noch die Bezeichnung «Auftragstaxe».
+  - `docs/evidence/2026-12-20-evidence-answer/approvals.json` hat darum für 4700.00 keine freigegebene Zeile der Rolle
+    Inkrafttreten (Z05 mit Status `blocked`). Die Belegantwort setzt für jede Änderung ohne eine solche Zeile den festen
+    Hinweis (`tools/commentary_rag/evidence_answer.py:972` bis `:986`).
+  - Der Vergleichsweg zeigte denselben Satz in V01 als Aussage, von den Prüfmodellen bestätigt (A10.05).
+- **c) Hinweise zu fehlenden Freigaben und Prüfergebnissen.** Mehrere sagen zu wenig. Erhan kreuzte bei allen 18 Hinweisen
+  «Hinweis unvollständig» an. Es sind 6 verschiedene: «Keine freigegebene Vorgeschichte vorhanden» (mit 1012.00, mit 1745.00
+  und für das Paar), «Kein Inkrafttreten für diese Änderung freigegeben», «Keine Aussage wurde übernommen.» und «Die zweite
+  Prüfung lieferte für 1 von 12 Aussagen kein verwertbares Ergebnis (…)». So sagt der Hinweis zu 4700.00 nicht, dass ein Satz
+  zum Inkrafttreten vorliegt und von Code gesperrt wurde (Punkt b).
+- **d) Hintergrundsätze, die nur mittelbar zur Frage gehören.** Einige belegte Sätze beziehen sich nur mittelbar auf die
+  Frage: 10 Zeilen mit Quelle sind belegt, aber nicht «passt zur Frage», 4 verschiedene Einheiten. Auf der Produktseite sind
+  es zwei Sätze der Vorgeschichte zu 1368.00 (der Antrag vom 6. Dezember 2024 und die Berechnung des Tarifs von 59.4 TP, der
+  am 1. Juli 2025 in Kraft trat; je viermal gezeigt), auf dem Vergleichsweg in V02 die Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 und die
+  Geburtenzahlen. Von den 18 Hinweisen sind 14 nicht «passt zur Frage».
 
 ## Zeilen der Checkliste
 
@@ -306,17 +397,23 @@ drei P2, vier P3. Einmal korrigiert, ohne weitere Runde:
 - Dass bei jeder Öffnung ein Bild-Element oder eine Tabelle vorlag und dass jede Quelle gezeichnet und markiert war, ist
   nicht gemessen (Punkt Quellen).
 - Gespeicherte Vergleichsläufe kann die echte Konsole noch nicht öffnen (Punkt «Gespeicherte Läufe»).
+- Der Bogen zeigt 51 verschiedene Einheiten in 140 Zeilen; eine wieder gezeigte Einheit ist dasselbe Urteil, keine
+  unabhängige Beobachtung (Abschnitt «Erhans Urteil»).
+- Am Bogen war nur das Etikett der Route verdeckt; diese Seite nennt je Zelle Route und Zahl der freigegebenen Aussagen, die
+  Route lässt sich aus der Länge eines Blocks erschliessen. Der Bogen ist nicht verblindet.
 
 ## Nachrechnen
 
 ```bash
 python3 docs/evidence/2026-12-20-agent-live/scripts/table.py
 python3 docs/evidence/2026-12-20-agent-live/scripts/build_sheet.py
-python3 docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py docs/evidence/2026-12-20-agent-live/sheet.md
+python3 docs/evidence/2026-12-20-agent-live/scripts/check_sheet.py
+python3 docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py
 ```
 
 `table.py` gibt die Tabelle oben aus den gespeicherten Antworten aus, `build_sheet.py` baut Bogen und Schlüssel neu, gleich
-Byte für Byte. Die Läufe selbst wiederholen die Treiber in `scripts/live/`. `start-api.sh` startet eine API je Route,
+Byte für Byte. `check_sheet.py` prüft Erhans Bogen gegen `sheet.md` und endet mit 0, `count_sheet.py` gibt die beiden
+Tabellen in «Erhans Urteil» aus. Die Läufe selbst wiederholen die Treiber in `scripts/live/`. `start-api.sh` startet eine API je Route,
 `run-cell.py` fährt eine Zelle des Manifests gegen die Konsole ihrer Route. Ein neuer Lauf kostet wieder Geld und braucht
 Erhans Entscheid.
 
@@ -351,7 +448,8 @@ vier Digests gleichen der Seite «new» von `docs/evidence/2026-12-18-demo-core/
 | `answers/<Zelle>.json` | was die Konsole zeigte, die Antworten der API (Antwort-ID, Revision, Fakten), die geöffneten Quellen |
 | `views/<Zelle>.webp` | die Endansicht jeder Antwort |
 | `sheet.md`, `sheet-key.json` | Erhans Bogen ohne Route, und der Schlüssel |
-| `scripts/` | Tabelle, Bogen, Zählung, Treiber der Läufe |
+| `sheet-erhan.md` | Erhans ausgefüllter Bogen: `sheet.md` mit seinen Kreuzen |
+| `scripts/` | Tabelle, Bogen, Prüfung und Zählung des Bogens, Treiber der Läufe |
 | `proof/gates.md` | je lokalem Lauf Befehl, Revision, Datum und Ergebniszeilen, dazu der CI-Lauf derselben Revision |
 | `proof/red-python.txt`, `proof/red-console.txt` | die roten Läufe der Korrekturrunde |
 | `proof/green-python-1.txt`, `proof/green-python-2.txt`, `proof/green-console.txt` | die Läufe nach der Korrektur (im ersten scheiterte ein Test an seiner alten Erwartung, siehe «Prüfung») |
