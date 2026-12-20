@@ -1313,6 +1313,32 @@ def test_a_passage_keeps_no_section_title_printed_on_a_locked_page(
     assert [r["section_title"] for r in stored] == [title]
 
 
+# the review's recheck: a heading at the foot of page 3, a page of footnotes only, its text on 5
+HB_FOOTNOTES_BETWEEN = [
+    *HANDBOOK[:2],
+    [*HANDBOOK[2][:4], (56, "2.1 Vertrauliches Detail"), (530, "3")],
+    [*HANDBOOK[2][4:6], (530, "4")],
+    HB_AFTER_BLANK[4],
+]
+
+
+def test_a_page_of_footnotes_hides_no_heading_on_a_locked_page(open_index, tmp_path):
+    commentaries, handbook = with_handbook(tmp_path, (JUL, JULY), pages=HB_FOOTNOTES_BETWEEN)
+    locked = pi.Exclusion(document_sha256=handbook[0].sha256, reason="test", pages=(3,))
+    exclusions = pi.ExclusionList(
+        version=1, status="frozen", sealed_from=None, excluded=(locked,)
+    )
+    index = open_index()
+
+    index.ingest([*commentaries, *handbook], exclusions=exclusions)
+
+    found = index.search("Nachbestellung", roles=["handbuch"], k=20).hits
+    there = next(h for h in found if h.locator == f"handbuch/{HB}/p5/s2.1/1")
+    assert (there.section, there.section_title) == ("2.1", None)
+    stored = index._db.rows("SELECT section_title FROM {p}passage WHERE page = %s", (5,))
+    assert [r["section_title"] for r in stored] == [None]
+
+
 def test_a_selection_the_handbook_leaves_empty_says_so(open_index, tmp_path):
     commentaries, handbook = with_handbook(tmp_path, (JAN, JANUARY), (JUL, JULY))
     index = open_index()

@@ -2754,15 +2754,16 @@ def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool
 
 
 def _heading_pages_from(pieces: Sequence[_Piece]) -> dict[str | None, int]:
-    """For each section, the first page its heading may stand on: the page of the passage
-    before the section's first one in reading order (locked ones included), since the heading
-    follows that text; page 1 for the first section."""
+    """For each section, the first page its heading may stand on: the page of the passage of
+    a section before the section's first one in reading order (locked ones included), since the
+    heading follows that text; page 1 for the first section. A footnote (no section) stands
+    below the text of its page, so it never moves that page past a heading."""
 
     start: dict[str | None, int] = {}
     previous = 1
     for p in sorted(pieces, key=lambda p: p.page):  # stable: reading order within a page
         start.setdefault(p.section, previous)
-        previous = p.page
+        previous = p.page if p.section is not None else previous
     return start
 
 
