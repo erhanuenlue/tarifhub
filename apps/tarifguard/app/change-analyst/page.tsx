@@ -312,6 +312,12 @@ export default function ChangeAnalystPage() {
           Modell schreibt (Vergleichsweg)
         </Link>
       </p>
+      <p className="text-sm text-body" data-testid="stored-link">
+        Gespeicherte Vergleichsläufe vom 20. Dezember 2026 (gekennzeichnet, ohne Modellaufruf):{" "}
+        <Link href="/change-analyst/gespeichert" className="text-blue underline underline-offset-2 hover:text-navy">
+          Gespeicherte Läufe
+        </Link>
+      </p>
 
       {comparisons !== null && comparisons.length === 0 ? (
         <p className="text-sm text-body" data-testid="no-comparison">

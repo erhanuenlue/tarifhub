@@ -103,6 +103,7 @@ import retrieval
 import run_question
 import second_check
 import section_reader
+import stored_runs
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
 from tarifhub_ingest.ingestion import manifest as manifest_io
@@ -3312,3 +3313,48 @@ def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.Searc
             )
         ],
     )
+
+
+# --------------------------------------------------------------------------- #
+# The stored runs of 20 December 2026 (stored_runs.py): served from committed files only, labelled
+# stored; no model, provider, judge, store or book is on this path.
+# --------------------------------------------------------------------------- #
+
+
+def _stored_approvals() -> Path:
+    """The approvals file in effect, as the evidence answer reads it (_evidence_approvals)."""
+    return Path(os.environ.get("TARIFHUB_EVIDENCE_APPROVALS") or _EVIDENCE_APPROVALS)
+
+
+@app.get(
+    "/api/v1/stored-runs",
+    summary="The stored runs of 20 December 2026: each with its state and figures, from committed files",
+    responses={503: {"model": Problem}},
+)
+def stored_run_list() -> JSONResponse:
+    """The twelve runs of docs/evidence/2026-12-20-agent-live/ in the manifest's order: page, pair,
+    route, model, searches, tokens, cost and duration from the stored files, and whether each is
+    shown, withheld (a commentary sentence no longer approved), changed (a file differs from its
+    pin) or unreadable (not the shape of that day)."""
+    try:
+        return JSONResponse(stored_runs.listing(_stored_approvals()))
+    except stored_runs.Unreadable as exc:
+        raise _Refusal(503, "Gespeicherte Läufe nicht lesbar", f"the list of pinned files: {exc}") from exc
+
+
+@app.get(
+    "/api/v1/stored-runs/{cell}",
+    summary="One stored run of 20 December 2026, labelled stored, as its files hold it",
+    responses={404: {"model": Problem}, 503: {"model": Problem}},
+)
+def stored_run(cell: Annotated[str, PathParam(pattern=r"^[PV]\d{2}$")]) -> JSONResponse:
+    """The run's row and, when it is shown, its bodies: each evidence answer with mode "Wiedergabe",
+    a comparison run with ``replay: true``, every other key and value as its file holds it."""
+    try:
+        found = stored_runs.run(cell, _stored_approvals())
+    except stored_runs.Unreadable as exc:
+        raise _Refusal(503, "Gespeicherte Läufe nicht lesbar", f"the list of pinned files: {exc}") from exc
+    if found is None:
+        raise _Refusal(404, "Lauf unbekannt", f"no stored run {cell}")
+    return JSONResponse(found)
+

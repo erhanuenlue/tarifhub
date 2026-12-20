@@ -1,0 +1,366 @@
+{
+ "schema": "stored-runs/1",
+ "date": "2026-12-20",
+ "runs": [
+  {
+   "cell": "P01",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": true,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "run_id": "ea-f2811427695246a6",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 1,
+    "input_tokens": 1548,
+    "output_tokens": 138,
+    "model_usd": 0,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 11318
+   }
+  },
+  {
+   "cell": "P02",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": true,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "agent",
+   "order_way": "modell",
+   "run_id": "ea-3934584691534868",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": 2,
+    "model_requests": 2,
+    "steps": 3,
+    "input_tokens": 11694,
+    "output_tokens": 269,
+    "model_usd": 0,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 36318
+   }
+  },
+  {
+   "cell": "P03",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": true,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "run_id": "ea-1f2f8356808e475e",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 1,
+    "input_tokens": 2529,
+    "output_tokens": 292,
+    "model_usd": 0.015956,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 6306
+   }
+  },
+  {
+   "cell": "P04",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": true,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "agent",
+   "order_way": "modell",
+   "run_id": "ea-ff9d31f098e34bb4",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": 2,
+    "model_requests": 2,
+    "steps": 3,
+    "input_tokens": 18566,
+    "output_tokens": 870,
+    "model_usd": 0.091664,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 25320
+   }
+  },
+  {
+   "cell": "P05",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "run_id": "ea-3e79a4b640814295",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "model_usd": 0,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 1269
+   }
+  },
+  {
+   "cell": "P06",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "agent",
+   "order_way": "modell",
+   "run_id": "ea-41c833e9c5fc4903",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": 2,
+    "model_requests": 2,
+    "steps": 2,
+    "input_tokens": 8923,
+    "output_tokens": 146,
+    "model_usd": 0,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 19296
+   }
+  },
+  {
+   "cell": "P07",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "einfach",
+   "order_way": "modell",
+   "run_id": "ea-54bdca37d0d54acb",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "model_usd": 0,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 1258
+   }
+  },
+  {
+   "cell": "P08",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst",
+   "path": "produkt",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "agent",
+   "order_way": "modell",
+   "run_id": "ea-5b85ac412df64984",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": 2,
+    "model_requests": 2,
+    "steps": 2,
+    "input_tokens": 13774,
+    "output_tokens": 472,
+    "model_usd": 0.064536,
+    "judges_usd": 0.0,
+    "cost_complete": true,
+    "elapsed_ms": 9279
+   }
+  },
+  {
+   "cell": "V01",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst/vergleichsarm",
+   "path": "vergleich",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "run_id": "ca-20261220T121430Z-4931426b",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 1,
+    "input_tokens": 4644,
+    "output_tokens": 696,
+    "model_usd": 0,
+    "judges_usd": 0.167007,
+    "cost_complete": true,
+    "elapsed_ms": 50580
+   }
+  },
+  {
+   "cell": "V02",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst/vergleichsarm",
+   "path": "vergleich",
+   "pair": "A",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "run_id": "ca-20261220T121856Z-0f986844",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 2,
+    "input_tokens": 17166,
+    "output_tokens": 4588,
+    "model_usd": 0.160424,
+    "judges_usd": 0.603644,
+    "cost_complete": true,
+    "elapsed_ms": 62621
+   }
+  },
+  {
+   "cell": "V03",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst/vergleichsarm",
+   "path": "vergleich",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "local",
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "run_id": "ca-20261220T121548Z-952fe925",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 1,
+    "input_tokens": 3360,
+    "output_tokens": 844,
+    "model_usd": 0,
+    "judges_usd": 0.080076,
+    "cost_complete": true,
+    "elapsed_ms": 46402
+   }
+  },
+  {
+   "cell": "V04",
+   "origin": "GESPEICHERT",
+   "state": "shown",
+   "approvals_changed": false,
+   "page": "/change-analyst/vergleichsarm",
+   "path": "vergleich",
+   "pair": "B",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "search_way": "Modell schreibt",
+   "order_way": null,
+   "run_id": "ca-20261220T122033Z-c13dcc5b",
+   "date": "2026-12-20",
+   "figures": {
+    "model_searches": null,
+    "model_requests": null,
+    "steps": 1,
+    "input_tokens": 4920,
+    "output_tokens": 1369,
+    "model_usd": 0.04706,
+    "judges_usd": 0.069424,
+    "cost_complete": true,
+    "elapsed_ms": 25377
+   }
+  }
+ ]
+}
