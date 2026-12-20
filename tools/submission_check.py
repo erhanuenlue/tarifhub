@@ -44,6 +44,32 @@ RULES = [
         "ADR-029, ADR-030, ADR-031 and ADR-035 are accepted",
         set(),
     ),
+    (
+        "boundary-confirmed",
+        re.compile(
+            r"(?i)(?:grenze|abgrenzung|boundary|\bcommit\b)[^.\n]{0,80}"
+            r"(?:mit dem|vom|by the) (?:dozenten|lecturer)[^.\n]{0,20}(?:bestätigt|confirmed)"
+            r"|(?:dozent|lecturer)\w*[^.\n]{0,40}(?:bestätigt|confirmed)[^.\n]{0,40}"
+            r"(?:grenze|abgrenzung|boundary|\bcommit\b|530f850)"
+        ),
+        "the lecturer confirmed no boundary and no commit in writing; ABGRENZUNG.md states the boundary",
+        set(),
+    ),
+    (
+        "copy-tool-missing",
+        re.compile(
+            r"(?i)\bno (?:ffhs )?copy tool\b|kein(?:en)? kopier-?werkzeug|\bno ABGRENZUNG\.md\b"
+            r"|kein(?:e)? ABGRENZUNG\.md"
+        ),
+        "tools/ffhs_copy.py builds the FFHS copy and ABGRENZUNG.md is on main",
+        set(),
+    ),
+    (
+        "local-copy-id",
+        re.compile("312e" "0ef8"),
+        "the local copy named in interim report 1 is not in the repository (ABGRENZUNG.md)",
+        {"ABGRENZUNG.md"},
+    ),
 ]
 
 SELF = "tools/submission_check.py"
