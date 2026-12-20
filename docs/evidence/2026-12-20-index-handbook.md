@@ -66,11 +66,11 @@ The handbook belongs to no edition. The dates file files it under the label `han
 
 `PassageIndex.search` takes, besides `editions` and `as_of`:
 
-- `roles`: only the documents of these roles (existing);
+- `roles`: only the documents of these roles (existing). Without `roles` the search takes every role but the supporting ones: the handbook is searched only when `roles` names it, so a revision with the handbook answers a search without roles as a revision without it would;
 - `published_by`: leaves out the documents published after that date. A document without a known publication date stays, as unknown, unless `publication_known=True` asks for known dates only (which also applies alone);
 - `recorded_by`: only the documents the index first recorded on or before that date (UTC).
 
-A new filter that leaves no document comes back with the notice `no_documents`, never an empty list without a reason. With the default arguments the search selects what it selected before. The offline tests cover each filter: a role filter returns only that role; a publication bound leaves out a later document, keeps the null dates and drops them only when known dates are asked for; a recording bound separates two ingests a day apart; the defaults and bounds that every document meets return exactly the default search; and a revision with the handbook returns, with `roles=["kommentar"]`, the commentary-only revision's hits to the last score.
+A new filter that leaves no document comes back with the notice `no_documents`, and so does any selection that no other notice explains (an edition label of the handbook with `roles=["kommentar"]`, or the handbook on an edition it is not in force on): never an empty list without a reason. With the default arguments the search selects what it selected before. The offline tests cover each filter: a role filter returns only that role; a publication bound leaves out a later document, keeps the null dates and drops them only when known dates are asked for; a recording bound separates two ingests a day apart; the defaults and bounds that every document meets return exactly the default search; and a revision with the handbook returns, with `roles=["kommentar"]` and without roles, the commentary-only revision's hits to the last score.
 
 ## Step 0: the baseline reproduced
 
@@ -127,13 +127,22 @@ What moved, per question. A commentary passage is counted as displaced from the 
 ## The existing index and the new one
 
 - **Unchanged:** the product store the analyst API opens by default (`tarifhub-analyst-store.db` in the temporary folder, an earlier unprefixed index with 2 documents, 40 passages and one revision; SHA-256 `32e36384aeb4...` before and after) and the baseline revision of step 0 (`baseline.db`, 16 documents, 140 passages, 130 embeddings, 2 revisions; SHA-256 `700957cca061...` before and after). No product index of the current schema (`analyst_index_v3`) exists on this machine.
-- **New:** `handbook.db`, a SQLite file in the folder `evidence-raw/2026-12-20-index-handbook/` beside the checkout, outside the repository. Revision 1 holds January 2026 (11 passages), revision 2 all 17 documents (221 passages, 210 embeddings for 210 distinct texts); the development pointer is at revision 2. A repeated ingest of all 17 published nothing and embedded nothing. No stored passage of the four documents the list locks in part lies in a locked part.
-- Records: `handbook-record.json` (`d70f2a2f43cc...`, recorded 2026-12-20T11:13:52Z at commit `db4476d`, settings `33ac9f5055d4...`) and `baseline-record.json`, in the same folder. They stay outside the repository because they list the locked parts of the split.
+- **New:** `handbook-r2.db`, a SQLite file in the folder `evidence-raw/2026-12-20-index-handbook/` beside the checkout, outside the repository, built by the code after the review corrections. Revision 1 holds January 2026 (11 passages), revision 2 all 17 documents (221 passages, 210 embeddings for 210 distinct texts); the development pointer is at revision 2. A repeated ingest of all 17 published nothing and embedded nothing. No stored passage of the four documents the list locks in part lies in a locked part. One commentary passage there continues a section whose heading may stand on a locked page: it is stored without its section title (see Review). `handbook.db` in the same folder is the first run, at commit `db4476d` before the corrections; it carried that title.
+- Records: `handbook-record-r2.json` (`03a845bec90b...`, recorded 2026-12-20T11:44:22Z at commit `6b83161`, settings `33ac9f5055d4...`), `handbook-record.json` of the first run (`d70f2a2f43cc...`, 11:13:52Z) and `baseline-record.json`, in the same folder. Both runs give the same 116 rankings in each measurement, the same summary rows and the same displacement counts; only the latencies differ. They stay outside the repository because they list the locked parts of the split.
 
 ## Tests
 
 - Offline: `test_handbook_passages.py` (the cut: headings by the table of contents, run-on titles, out-of-turn numbers, footnotes, a missing or misplaced heading, a page number printed wrong, the token budget, one real PDF in layout), `test_passage_index.py` (role by kind, the handbook beside the commentaries, the seal and whole, section and page locks on the handbook path, the dates file, quotes on the title page, each filter, unchanged commentary rankings and defaults) and `test_run_index_eval.py` (a measurement by role set, the ranking comparison and the displacement counts).
-- Three rules were reverted in turn to see the tests fail (the footnote lock, validity within a role, the supporting-document edition rule); each made a test fail.
+- Six rules were reverted in turn to see the tests fail (the footnote lock, validity within a role, the supporting-document edition rule, and the three review corrections below); each made a test fail.
+- The full offline suite on this machine (with the BAG originals): 4616 passed and 1 failed at commit `46cdf3c`. The failure was `test_liteparse_ocr.py`, whose diagnostic reads every JSON file directly in `data/manifests/` as a manifest: the dates file stood there. It moved to `data/manifests/index-dates/`, and the test passes.
+
+## Review
+
+One read-only Codex review (model `gpt-6.3-astra`, reasoning effort `ultra`, codex-cli 0.179.0) of commit `46cdf3c` against the ticket's acceptance criteria, with the diff, the changed and neighbouring code, the manifests, the dates file, the handbook and page 1 of each indexed document; no other page of a commentary, no exclusion list and no record. It reported three findings, all corrected:
+
+- **A section title from a locked page** (P1, reproduced with a lock on a handbook page that the frozen list does not have): a passage continuing its section on the next page carried the heading printed on the locked page. A kept passage now carries no section title when a locked page lies between the text before its section and its own page (fail closed: a title printed on an open page may be withheld too). On the frozen list this applies to one commentary passage; titles are not ranked, so no ranking changes. An automated check of the correction found that a heading at the foot of a locked page above a page without text fell outside the first span; the span now starts at the text before the section.
+- **A search without roles took the handbook** (P2): on a revision with the handbook it ranked handbook passages among the commentaries. A supporting role is now searched only when named.
+- **An empty selection without a notice** (P3): the handbook's label with `roles=["kommentar"]`, or the handbook on an edition it is not in force on. It now comes with `no_documents`.
 
 ## Limits
 
@@ -141,6 +150,7 @@ What moved, per question. A commentary passage is counted as displaced from the 
 - **The product is not switched.** `product_index.py` indexes the commentaries only and searches `roles=["kommentar"]`. Switching it is Erhan's decision and more than one line there: its `ingest` would take the supporting handbook with the dates file, `IndexRetriever.rank` would search `roles=["kommentar", "handbuch"]`, the product cut (`product_passages.cut`, written for the commentaries) would have to leave the handbook's passages as they are, the holdout lock would have to admit the handbook's label, and the changed cut needs a new product schema. Its import report still calls the handbook «kein Parser für diese Rolle im Suchindex», which holds for the product index only.
 - **Dev cases only,** eight AI-drafted cases without handbook evidence; the displacement counts say what moved, not whether it helps.
 - **SQLite only** for this record, e5 on the M1 (mps).
+- **A lock added after a passage was first stored** withholds that passage's title only in a new index: the index keeps a stored passage as it is. The frozen exclusion list adds no lock.
 - **Publication dates** come from title pages only; the commentaries' own publication dates would need the BAG page that publishes each, which was not consulted.
 
 ## Reproduce
