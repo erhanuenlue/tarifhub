@@ -367,7 +367,7 @@ python tools/commentary_rag/evidence_queries.py record     # the six questions' 
 ```
 
 All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
-`record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision.
+`record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
 
 ### Route C: the console's mock (stored fixtures, no model)
 
