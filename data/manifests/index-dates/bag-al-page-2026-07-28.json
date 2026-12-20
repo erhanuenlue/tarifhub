@@ -1,0 +1,157 @@
+{
+  "kind": "publisher_page_record",
+  "version": 1,
+  "note": "What one archived capture of the BAG page that publishes the Analysenliste documents shows for the 17 documents the passage index takes (ADR-031, second addendum of 2026-12-20): each entry's link, title, format, size and date as printed, and nothing else of the page. Erhan admitted this capture on 2026-12-20 as the source of publication dates and of nothing else. The fetched HTML is not committed; its SHA-256 and the extraction rule let a reader repeat the extraction.",
+  "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+  "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+  "captured_at": "2026-07-28T13:16:04Z",
+  "fetched": {
+    "url": "https://web.archive.org/web/20260728131604id_/https://www.bag.admin.ch/de/analysenliste-al",
+    "form": "id_",
+    "retrieved_on": "2026-12-20",
+    "content_encoding": "gzip",
+    "body_bytes": 258377,
+    "body_sha256": "23b9aa65467faaa3dcb2a39c8d7d3decf1b391dec5f352094ffc8e06efc580c7",
+    "html_bytes": 1241738,
+    "html_sha256": "023f439691affb38ccbd2abfd18715f961fad3d37e51518f7df1a2e8064e52cd"
+  },
+  "extraction": "Fetch the id_ form (the archive's unmodified bytes of this capture; its answer carries Memento-Datetime Tue, 28 Jul 2026 13:16:04 GMT and no redirect), decode the gzip body to the HTML (html_sha256), and parse it with Python's html.parser (character references converted). The document ids are the path segment after /dam/de/sd-web/ in the source_url of the 17 indexed documents' manifest entries. For each id take the one a element whose href holds /dam/de/sd-web/<id>/: url is that href; its non-blank text nodes, whitespace collapsed, are the title (all but the last three, joined by one space), the format, the size and the date. Entries in the order their links stand in the HTML. Nothing else of the page is read or recorded.",
+  "entries": [
+    {
+      "document_id": "4UyRNXXha5kI",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+      "title": "Kommentar zu den Änderungen des Anh. 3 KLV vom 9. Juni per 1. Juli 2026",
+      "format": "PDF",
+      "size": "206.60 kB",
+      "date": "24. Juni 2026"
+    },
+    {
+      "document_id": "0qHwQnPwQLSf",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+      "title": "Kommentar zu den Änderungen des Anh. 3 KLV per 1. Januar 2026",
+      "format": "PDF",
+      "size": "235.86 kB",
+      "date": "19. Dezember 2025"
+    },
+    {
+      "document_id": "8dMJK4PMfF-t",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+      "title": "Kommentar zu den Änderungen des Anhang 3 KLV per 1. Juli 2025",
+      "format": "PDF",
+      "size": "208.82 kB",
+      "date": "25. Juni 2025"
+    },
+    {
+      "document_id": "wNImkldiaydS",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/wNImkldiaydS/kommentar-aenderungen-al-01012025.pdf",
+      "title": "Kommentar zu den Änderungen des Anhang 3 KLV per 1. Januar 2025",
+      "format": "PDF",
+      "size": "160.87 kB",
+      "date": "23. Dezember 2024"
+    },
+    {
+      "document_id": "ZgI8A0wqAPPC",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+      "title": "Kommentar zu den Änderungen des Anh. 3 KLV_01.07.2024",
+      "format": "PDF",
+      "size": "79.95 kB",
+      "date": "24. Juni 2024"
+    },
+    {
+      "document_id": "M10rHsjTEvKJ",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/M10rHsjTEvKJ/kommentar_al_01012024.pdf",
+      "title": "Kommentar zu den Änderungen des Anh. 3 KLV_01.01.2024",
+      "format": "PDF",
+      "size": "150.72 kB",
+      "date": "19. Dezember 2023"
+    },
+    {
+      "document_id": "ugLbCOyBn6Rt",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/ugLbCOyBn6Rt/kommentar-aenderungen-al-01112023.pdf",
+      "title": "Kommentar zu den Änderungen der AL vom 17. Oktober 2023 per 1. November 2023",
+      "format": "PDF",
+      "size": "185.11 kB",
+      "date": "25. Oktober 2023"
+    },
+    {
+      "document_id": "kTgiv8VUDAIm",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+      "title": "Kommentar zu den Änderungen der AL vom 16. Juni 2023 per 1. Juli 2023",
+      "format": "PDF",
+      "size": "213.16 kB",
+      "date": "26. Juni 2023"
+    },
+    {
+      "document_id": "GGUmWtf3tYik",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/GGUmWtf3tYik/klv_anh3_kommentar_aenderungen_010323.pdf",
+      "title": "Kommentar zu den außerordentlichen Änderungen der AL vom 27. Januar 2023 per 1. März 2023",
+      "format": "PDF",
+      "size": "53.06 kB",
+      "date": "20. Februar 2023"
+    },
+    {
+      "document_id": "1nkLkL726ycP",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/1nkLkL726ycP/alkommentardringendeaenderungenper01012023.pdf",
+      "title": "Kommentar zu den dringenden Änderungen der AL vom 21. Dezember 2022 per 1. Januar 2023",
+      "format": "PDF",
+      "size": "55.29 kB",
+      "date": "27. Dezember 2022"
+    },
+    {
+      "document_id": "w7OsaUM9LIwQ",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/w7OsaUM9LIwQ/alkommentaraenderungenper01012023.pdf",
+      "title": "Kommentar zu den Änderungen der AL vom 28. November 2022 per 1. Januar 2023",
+      "format": "PDF",
+      "size": "163.94 kB",
+      "date": "22. Dezember 2022"
+    },
+    {
+      "document_id": "eGN04VvYS3vy",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+      "title": "Kommentar zu den Änderungen der Analysenliste vom 2. Juni 2022 per 1. Juli 2022",
+      "format": "PDF",
+      "size": "486.14 kB",
+      "date": "23. Juni 2022"
+    },
+    {
+      "document_id": "RlJy7aAqUU6f",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/RlJy7aAqUU6f/kommentar_aenderungen_al_010822.pdf",
+      "title": "Kommentar zu den Änderungen der Analysenliste per 1. August 2022",
+      "format": "PDF",
+      "size": "205.35 kB",
+      "date": "24. August 2022"
+    },
+    {
+      "document_id": "e5D8kW3qmfPg",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/e5D8kW3qmfPg/kommentarzudenaenderungenanhang3per01012022.pdf",
+      "title": "Kommentar zu den Änderungen des Anhang 3 der KLV vom 1. Dezember 2021 per 1. Januar 2022 und 1. Februar 2022",
+      "format": "PDF",
+      "size": "332.07 kB",
+      "date": "23. Dezember 2021"
+    },
+    {
+      "document_id": "M7xIXAXqhTFl",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/M7xIXAXqhTFl/kommentar-zu-den-aenderungen-per-01.07.2021-des-anhangs-3-der-klv.pdf",
+      "title": "Kommentar zu den Änderungen per 01.07.2021 des Anhangs 3 der KLV",
+      "format": "PDF",
+      "size": "170.80 kB",
+      "date": "25. Juni 2021"
+    },
+    {
+      "document_id": "wSAkNxpS90s5",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/wSAkNxpS90s5/KLV-Aenderungen_Anh_3_Erlaeuterungen_01.02.2021_Publikation_DE_DEF.pdf",
+      "title": "Erläuterungen zu den zusätzlichen Änderungen per 01.02.2021 des Anhangs 3 der KLV",
+      "format": "PDF",
+      "size": "304.54 kB",
+      "date": "18. März 2021"
+    },
+    {
+      "document_id": "OawJfMSeS6na",
+      "url": "https://www.bag.admin.ch/dam/de/sd-web/OawJfMSeS6na/Anh.%203_Handbuch_LA_V2.0_2026.pdf",
+      "title": "Handbuch Analysenliste, Version 2.0, 2026",
+      "format": "PDF",
+      "size": "542.25 kB",
+      "date": "11. Juni 2026"
+    }
+  ]
+}

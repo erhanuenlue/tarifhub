@@ -5,12 +5,14 @@ that this module creates; it touches neither db/schema.sql nor the tariff tables
 runs on one SQLite file, so the pilot's offline tests exercise every rule without a server.
 
 * A **document** is one set of verified bytes, keyed by SHA-256, with its BAG URL, role
-  (:data:`ROLES`), edition, effective dates, publication date (when a primary source states one:
-  the dates file, :class:`IndexDates`) and the time the index first recorded it. New bytes at a
-  URL already indexed are a correction: URL revision N + 1, superseding the bytes before.
-  Byte-identical bytes are a duplicate and change nothing. A document of a supporting role
-  (:data:`SUPPORTING_ROLES`, the handbook) belongs to no edition: it is filed under its own label
-  and the effective dates the dates file states for it.
+  (:data:`ROLES`), edition, effective dates, publication date (when a primary source states one,
+  the document's title page or the publisher's page that lists it, as the dates file
+  :class:`IndexDates` and a page record it pins show it) and the time the index first recorded
+  it. New bytes at a URL already indexed are a correction: URL revision N + 1, superseding the
+  bytes before. Byte-identical bytes are a duplicate and change nothing; the same bytes with
+  another publication date refuse the ingest (a changed date needs a new index). A document of
+  a supporting role (:data:`SUPPORTING_ROLES`, the handbook) belongs to no edition: it is filed
+  under its own label and the effective dates the dates file states for it.
 * A **passage** is one page-bounded piece of a document, cut by the commentary parser of
   corpus.py, or for the handbook by handbook_passages.py. Its key is a content address (document
   hash prefix, page, section, piece number and a hash prefix of the indexed text), so a row is
@@ -59,6 +61,7 @@ from psycopg.rows import dict_row
 from pydantic import (
     BaseModel,
     ConfigDict,
+    Field,
     StringConstraints,
     ValidationError,
     field_validator,
@@ -158,7 +161,8 @@ class Source:
     starts at the first of ``effective_dates``. ``title`` is the title a commentary source
     manifest or the dates file declares (checked against page 1); ``publication_date`` stays None
     unless a primary source states it (:func:`with_dates`). ``publication_source`` and
-    ``validity_source`` say where a stated date is printed; ingest checks the quote on page 1.
+    ``validity_source`` say where a stated date is printed; ingest checks a title page's quote on
+    page 1, and a publisher's page entry by the size it prints against the verified bytes.
     """
 
     root: Path
@@ -168,7 +172,7 @@ class Source:
     effective_dates: tuple[str, ...]
     title: str | None = None
     publication_date: str | None = None
-    publication_source: DateSource | None = None
+    publication_source: DateSource | PageSource | None = None
     validity_source: DateSource | None = None
 
     @property
@@ -327,14 +331,155 @@ class DateSource(BaseModel):
     quote: Annotated[str, StringConstraints(min_length=1, max_length=300)]
 
 
+_Url = Annotated[str, StringConstraints(pattern=r"^https://\S+$", max_length=500)]
+_Timestamp = Annotated[
+    str, StringConstraints(pattern=r"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$")
+]
+# a file size as the publisher's page prints it: kB of 1000 bytes, two decimals
+_PrintedSize = Annotated[str, StringConstraints(pattern=r"^[0-9]{1,7}\.[0-9]{2} kB$")]
+# a page record lies beside the dates file and is named without a folder
+_RecordFile = Annotated[str, StringConstraints(pattern=r"^[a-z0-9][a-z0-9.-]{0,99}\.json$")]
+_DOCUMENT_ID = re.compile(r"/dam/de/sd-web/([^/]+)/")
+
+
+def printed_size_fits(size: str, length: int) -> bool:
+    """Whether a size the publisher's page prints (``235.86 kB``: kB of 1000 bytes, two decimals)
+    is ``length`` bytes rounded to 10 bytes, either way at an exact half: the tie between a page
+    entry and the verified bytes. Integer arithmetic, so no float rounding decides it."""
+
+    found = re.fullmatch(r"([0-9]{1,7})\.([0-9]{2}) kB", size)
+    if found is None:
+        return False
+    tens = int(found.group(1)) * 100 + int(found.group(2))
+    return abs(tens * 10 - length) <= 5
+
+
+def _one_printed_date(value: str) -> str | None:
+    """The ISO date of a text that is one German date and nothing else (``24. Juni 2026``)."""
+
+    if not _GERMAN_DATE.fullmatch(corpus.normalize(value)):
+        return None
+    found = _printed_dates(value)
+    return found[0] if len(found) == 1 and "(" not in found[0] else None
+
+
+class PageSource(BaseModel):
+    """Where a stated publication date is printed: the publisher's page that lists the document,
+    as one archived capture of it shows it. A page record beside the dates file (``record``, pinned
+    by its SHA-256 in ``page_records``) must hold the same entry, and ingest ties the printed size
+    to the verified bytes; the page is admitted for publication dates only."""
+
+    model_config = _STRICT
+
+    kind: Literal["publisher_page"]
+    record: _RecordFile
+    page_url: _Url
+    capture_url: _Url
+    captured_at: _Timestamp
+    document_url: _Url
+    printed: Annotated[str, StringConstraints(min_length=1, max_length=40)]
+    size: _PrintedSize
+
+
+class PageEntry(BaseModel):
+    """One document as the publisher's page lists it: its link, title, format, size and date as
+    printed (a page record holds these and nothing else of the page)."""
+
+    model_config = _STRICT
+
+    document_id: Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+    url: _Url
+    title: Annotated[str, StringConstraints(min_length=1, max_length=500)]
+    format: Annotated[str, StringConstraints(min_length=1, max_length=20)]
+    size: _PrintedSize
+    date: Annotated[str, StringConstraints(min_length=1, max_length=40)]
+
+    @model_validator(mode="after")
+    def _listed(self) -> PageEntry:
+        """The link names the document id, and the date is one German date."""
+
+        found = _DOCUMENT_ID.search(self.url)
+        if found is None or found.group(1) != self.document_id:
+            raise ValueError(f"the link does not hold the document id {self.document_id}")
+        if _one_printed_date(self.date) is None:
+            raise ValueError("the date must be one German date as printed (24. Juni 2026)")
+        return self
+
+
+class PageFetch(BaseModel):
+    """How the capture was fetched: the unmodified bytes (``id_``), their SHA-256 as served
+    (with their content encoding) and decoded, so a reader can repeat the extraction."""
+
+    model_config = _STRICT
+
+    url: _Url
+    form: Literal["id_"]
+    retrieved_on: _IsoDate
+    content_encoding: Annotated[str, StringConstraints(max_length=20)] | None
+    body_bytes: Annotated[int, Field(gt=0)]
+    body_sha256: _Sha256
+    html_bytes: Annotated[int, Field(gt=0)]
+    html_sha256: _Sha256
+
+
+class PageRecord(BaseModel):
+    """A committed record of the entries one capture of the publisher's page shows (``kind``
+    publisher_page_record, version 1): the page, the capture and its timestamp, how it was
+    fetched, the extraction rule, and the entries of the indexed documents, nothing else."""
+
+    model_config = _STRICT
+
+    kind: Literal["publisher_page_record"]
+    version: Literal[1]
+    note: str | None = None
+    page_url: _Url
+    capture_url: _Url
+    captured_at: _Timestamp
+    fetched: PageFetch
+    extraction: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
+    entries: Annotated[tuple[PageEntry, ...], Field(min_length=1)]
+
+    @field_validator("version", mode="before")
+    @classmethod
+    def _integer_version(cls, value: object) -> object:
+        if type(value) is not int:
+            raise ValueError("must be the integer 1")
+        return value
+
+    @model_validator(mode="after")
+    def _unique(self) -> PageRecord:
+        """One entry per link and per document id."""
+
+        for name in ("url", "document_id"):
+            values = [getattr(e, name) for e in self.entries]
+            if len(set(values)) != len(values):
+                raise ValueError(f"two entries name the same {name}")
+        return self
+
+    def entry(self, url: str) -> PageEntry | None:
+        """The entry whose link is ``url``, or None."""
+
+        return next((e for e in self.entries if e.url == url), None)
+
+
+class PagePin(BaseModel):
+    """A page record the dates file relies on, pinned by the SHA-256 of its bytes."""
+
+    model_config = _STRICT
+
+    file: _RecordFile
+    sha256: _Sha256
+
+
 class DocumentDates(BaseModel):
     """What the index takes for one document that its manifest entry does not state.
 
     ``publication_date`` comes from a primary source only (``publication_date_source``: the
-    document's own dated title page), never from an effective date or a file time; without one it
-    is null and ``checked`` says what was looked at. A document that belongs to no edition (the
-    handbook) also needs the label, effective dates and title the index files it under, and the
-    place its first effective date is printed.
+    document's own dated title page, or the publisher's page that lists it, as a pinned page
+    record shows it), never from an effective date or a file time; without one it is null and
+    ``checked`` says what was looked at. A document that belongs to no edition (the handbook)
+    also needs the label, effective dates and title the index files it under, and the place on
+    its title page where its first effective date is printed.
     """
 
     model_config = _STRICT
@@ -342,7 +487,9 @@ class DocumentDates(BaseModel):
     path: str
     sha256: _Sha256
     publication_date: _IsoDate | None
-    publication_date_source: DateSource | None
+    publication_date_source: (
+        Annotated[DateSource | PageSource, Field(discriminator="kind")] | None
+    )
     checked: Annotated[str, StringConstraints(min_length=1, max_length=500)] | None = None
     edition: _Label | None = None
     effective_dates: tuple[_IsoDate, ...] | None = None
@@ -359,8 +506,14 @@ class DocumentDates(BaseModel):
             raise ValueError("a null publication date says what was checked")
         if self.publication_date is not None:
             _calendar_date(self.publication_date)
-            if _printed_dates(self.publication_date_source.quote) != [self.publication_date]:
-                raise ValueError("the quote must print the publication date, and no other")
+            stated = self.publication_date_source
+            if stated.kind == "title_page":
+                if _printed_dates(stated.quote) != [self.publication_date]:
+                    raise ValueError("the quote must print the publication date, and no other")
+            elif _one_printed_date(stated.printed) != self.publication_date:
+                raise ValueError(
+                    "the page's printed date must be the publication date, and nothing else"
+                )
         filed = (self.edition, self.effective_dates, self.effective_dates_source, self.title)
         if any(v is None for v in filed) and any(v is not None for v in filed):
             raise ValueError(
@@ -376,13 +529,15 @@ class DocumentDates(BaseModel):
 
 
 class IndexDates(BaseModel):
-    """The dates file (``kind`` index_dates, version 1): one entry per document the index takes."""
+    """The dates file (``kind`` index_dates, version 1): one entry per document the index takes,
+    and the page records (beside it) that its page-sourced dates rely on, each pinned by hash."""
 
     model_config = _STRICT
 
     kind: Literal["index_dates"]
     version: Literal[1]
     note: str | None = None
+    page_records: tuple[PagePin, ...] = ()
     documents: tuple[DocumentDates, ...]
 
     @field_validator("version", mode="before")
@@ -394,12 +549,21 @@ class IndexDates(BaseModel):
 
     @model_validator(mode="after")
     def _unique(self) -> IndexDates:
-        """One entry per document hash and per path."""
+        """One entry per document hash and per path; every page record named is pinned once."""
 
         for name in ("sha256", "path"):
             values = [getattr(d, name) for d in self.documents]
             if len(set(values)) != len(values):
                 raise ValueError(f"two entries name the same {name}")
+        pinned = [p.file for p in self.page_records]
+        if len(set(pinned)) != len(pinned):
+            raise ValueError("two pins name the same page record")
+        for d in self.documents:
+            stated = d.publication_date_source
+            if isinstance(stated, PageSource) and stated.record not in pinned:
+                raise ValueError(
+                    f"{d.path}: its page record {stated.record} is not pinned in page_records"
+                )
         return self
 
     def entry(self, sha256: str) -> DocumentDates | None:
@@ -409,9 +573,63 @@ class IndexDates(BaseModel):
 
 
 def load_index_dates(path: Path) -> IndexDates:
-    """Read the dates file strictly; a missing or malformed file refuses (fails closed)."""
+    """Read the dates file strictly, with every page record it pins (beside it, each checked
+    against its pinned SHA-256); a date from the publisher's page is admitted only when its
+    record holds the same entry: capture, document link, date and size as printed. A missing or
+    malformed file, or any difference, refuses (fails closed)."""
 
-    return _load_json_model(Path(path), IndexDates, "dates file")[0]
+    path = Path(path)
+    dates = _load_json_model(path, IndexDates, "dates file")[0]
+    records: dict[str, PageRecord] = {}
+    problems: list[str] = []
+    for pin in dates.page_records:
+        try:
+            record, digest = _load_json_model(
+                path.parent / pin.file, PageRecord, f"page record {pin.file}"
+            )
+        except PassageIndexError as exc:
+            problems += exc.problems
+            continue
+        if digest != pin.sha256:
+            problems.append(
+                f"page record {pin.file}: its SHA-256 is {digest}, the dates file pins {pin.sha256}"
+            )
+            continue
+        records[pin.file] = record
+    for d in dates.documents:
+        stated = d.publication_date_source
+        if not isinstance(stated, PageSource) or stated.record not in records:
+            continue  # a pin that failed is reported above
+        record = records[stated.record]
+        listed = record.entry(stated.document_url)
+        where = f"{d.path}: page record {stated.record}"
+        if (record.page_url, record.capture_url, record.captured_at) != (
+            stated.page_url,
+            stated.capture_url,
+            stated.captured_at,
+        ):
+            problems.append(f"{where} is of another capture than the dates file names")
+        elif listed is None:
+            problems.append(f"{where} holds no entry for {stated.document_url}")
+        elif listed.date != stated.printed:
+            problems.append(f"{where} prints another date for it: {listed.date}")
+        elif listed.size != stated.size:
+            problems.append(f"{where} prints another size for it: {listed.size}")
+    if problems:
+        raise PassageIndexError(problems)
+    return dates
+
+
+def _elsewhere_on_the_page(entry: DocumentDates, source_url: str | None) -> str | None:
+    """Why a page-sourced date is not this document's: the page lists another link."""
+
+    stated = entry.publication_date_source
+    if isinstance(stated, PageSource) and stated.document_url != source_url:
+        return (
+            f"{entry.path}: the publisher's page lists it at another link "
+            f"({stated.document_url}) than its manifest URL ({source_url})"
+        )
+    return None
 
 
 def with_dates(sources: Sequence[Source], dates: IndexDates) -> list[Source]:
@@ -419,6 +637,7 @@ def with_dates(sources: Sequence[Source], dates: IndexDates) -> list[Source]:
 
     Every source needs the entry of its SHA-256 at its own path, so no date is guessed: a source
     the file does not cover refuses. Only a supporting document may carry a filing label there.
+    A date from the publisher's page must be the page's entry of the source's manifest URL.
     """
 
     problems, out = [], []
@@ -428,6 +647,8 @@ def with_dates(sources: Sequence[Source], dates: IndexDates) -> list[Source]:
             problems.append(f"{s.document.path}: no entry in the dates file")
         elif entry.path != s.document.path:
             problems.append(f"{s.document.path}: the dates file names it at {entry.path}")
+        elif elsewhere := _elsewhere_on_the_page(entry, s.source_url):
+            problems.append(elsewhere)
         elif entry.edition is not None and s.role not in SUPPORTING_ROLES:
             problems.append(
                 f"{s.document.path}: the dates file files a document of an edition under "
@@ -470,6 +691,8 @@ def supporting_sources(
             )
         elif entry.path != d.path:
             problems.append(f"{d.path}: the dates file names it at {entry.path}")
+        elif elsewhere := _elsewhere_on_the_page(entry, d.source_url):
+            problems.append(elsewhere)
         else:
             found.append(
                 Source(
@@ -847,6 +1070,31 @@ class SearchResult(BaseModel):
 
     revision: int | None
     hits: list[Hit]
+    notices: list[Notice]
+
+
+class SelectedDocument(BaseModel):
+    """A document a search with given filters ranks the passages of, from its metadata."""
+
+    model_config = ConfigDict(frozen=True)
+
+    document_sha256: str
+    role: str
+    edition: str
+    valid_from: str
+    valid_to: str | None
+    publication_date: str | None
+    recorded_at: str
+    passages: int
+
+
+class Selection(BaseModel):
+    """The documents of one selection (:meth:`PassageIndex.select_documents`) and its notices."""
+
+    model_config = ConfigDict(frozen=True)
+
+    revision: int | None
+    documents: list[SelectedDocument]
     notices: list[Notice]
 
 
@@ -1390,9 +1638,9 @@ class PassageIndex:
                     ]
                 )
         locks = [exclusions.lock(s.sha256, s.effective_dates) for s in sources]
-        parsed = self._parse_all(
-            [s for s, lock in zip(sources, locks, strict=True) if lock is None]
-        )
+        unlocked = [s for s, lock in zip(sources, locks, strict=True) if lock is None]
+        self._check_stored_dates(unlocked)
+        parsed = self._parse_all(unlocked)
         for item in parsed.values():
             item.excluded = exclusions.parts_of(item.source.sha256)
             heading_from = _heading_pages_from(item.pieces)
@@ -1449,6 +1697,7 @@ class PassageIndex:
             if reason is None:
                 raise PassageIndexError([f"not a locked source: {s.document.path}"])
             reasons[s.sha256] = reason
+        self._check_stored_dates(sources)
         parsed = self._parse_all(sources)
         for item in parsed.values():
             item.kept = list(item.pieces)
@@ -1497,6 +1746,28 @@ class PassageIndex:
         if problems:
             raise PassageIndexError(problems)
 
+    def _check_stored_dates(self, sources: Sequence[Source]) -> None:
+        """Refuse when the index holds another publication date for a source's bytes.
+
+        A document row is written once (ADR-031), so a date stated after the bytes were indexed
+        would otherwise be dropped in silence as a duplicate: a changed date needs a new index.
+        Selects the stored date alone, nothing of the document's text."""
+
+        problems = []
+        for s in sources:
+            rows = self._db.rows(
+                "SELECT publication_date FROM {p}document WHERE document_sha256 = %s",
+                (s.sha256,),
+            )
+            if rows and rows[0]["publication_date"] != s.publication_date:
+                problems.append(
+                    f"{s.document.path}: the index holds publication date "
+                    f"{rows[0]['publication_date']} for these bytes, the source states "
+                    f"{s.publication_date}; a changed date needs a new index, not an ingest"
+                )
+        if problems:
+            raise PassageIndexError(problems)
+
     def _parse_all(self, sources: Sequence[Source]) -> dict[str, _Parsed]:
         executable = shutil.which(self._pdftotext)
         problems: list[str] = []
@@ -1525,9 +1796,18 @@ class PassageIndex:
                 ("publication date", source.publication_source),
                 ("first effective date", source.validity_source),
             ):
-                if stated is not None and corpus.normalize(stated.quote) not in first:
+                if stated is None:
+                    continue
+                if stated.kind == "title_page":
+                    if corpus.normalize(stated.quote) not in first:
+                        problems.append(
+                            f"{source.document.path}: the quote stating its {what} is not on "
+                            "page 1"
+                        )
+                elif not printed_size_fits(stated.size, len(data)):
                     problems.append(
-                        f"{source.document.path}: the quote stating its {what} is not on page 1"
+                        f"{source.document.path}: the publisher's page prints a size that is not "
+                        f"of these bytes ({stated.size} for {len(data)} bytes)"
                     )
             result = (handbook_passages.cut if handbook else corpus._parse)(
                 source.edition,
@@ -2171,23 +2451,10 @@ class PassageIndex:
             problems.append(f"unknown method {method!r}")
         if k < 1:
             problems.append("k must be positive")
-        problems += [
-            f"unknown role {r!r}; known: {', '.join(ROLES)}"
-            for r in roles or ()
-            if r not in ROLES
-        ]
-        bounds = {"as_of": as_of, "published_by": published_by, "recorded_by": recorded_by}
-        for name, value in bounds.items():
-            if value is None:
-                continue
-            try:
-                # compared as text with the ISO dates of the index: one spelling for every date
-                bounds[name] = date.fromisoformat(value).isoformat()
-            except (TypeError, ValueError):
-                problems.append(f"{name} {value!r} is not an ISO date")
-        as_of, published_by, recorded_by = bounds.values()
-        if type(publication_known) is not bool:
-            problems.append("publication_known must be True or False")
+        (as_of, published_by, recorded_by), found = _checked_filters(
+            roles, as_of, published_by, publication_known, recorded_by
+        )
+        problems += found
         if problems:
             raise PassageIndexError(problems)
         revision = (
@@ -2243,6 +2510,58 @@ class PassageIndex:
             for n, (locator, scores) in enumerate(ranked[:k], start=1)
         ]
         return SearchResult(revision=revision, hits=hits, notices=notices)
+
+    def select_documents(  # noqa: PLR0913 - the search contract's filters
+        self,
+        *,
+        editions: Sequence[str] | None = None,
+        roles: Sequence[str] | None = None,
+        as_of: str | None = None,
+        revision: int | None = None,
+        permitted: Permitted | None = None,
+        published_by: str | None = None,
+        publication_known: bool = False,
+        recorded_by: str | None = None,
+    ) -> Selection:
+        """The documents whose passages :meth:`search` ranks under these filters, with the
+        notices it gives, decided from the documents' metadata alone (no passage is read): a
+        document without passages counts too. Without ``revision``, the current development
+        revision."""
+
+        (as_of, published_by, recorded_by), problems = _checked_filters(
+            roles, as_of, published_by, publication_known, recorded_by
+        )
+        if problems:
+            raise PassageIndexError(problems)
+        revision = (
+            self.current_revision("development") if revision is None else revision
+        )
+        if revision is None:
+            return Selection(
+                revision=None,
+                documents=[],
+                notices=[
+                    Notice(kind="no_index", text="Der Index enthält noch keine Revision.")
+                ],
+            )
+        selected, notices = self._select(
+            revision,
+            editions,
+            roles,
+            as_of,
+            permitted,
+            dated=(published_by, publication_known, recorded_by),
+        )
+        return Selection(
+            revision=revision,
+            documents=[
+                SelectedDocument(
+                    **{name: d[name] for name in SelectedDocument.model_fields}
+                )
+                for d in selected.values()
+            ],
+            notices=notices,
+        )
 
     def _documents_with_validity(
         self, revision: int, permitted=None
@@ -2729,6 +3048,32 @@ class PassageIndex:
             documents=documents,
             passages_by_edition=by_edition,
         )
+
+
+def _checked_filters(
+    roles: Sequence[str] | None,
+    as_of: str | None,
+    published_by: str | None,
+    publication_known: object,
+    recorded_by: str | None,
+) -> tuple[tuple[str | None, str | None, str | None], list[str]]:
+    """The date bounds of a search in one ISO spelling, and what is wrong with the filters."""
+
+    problems = [
+        f"unknown role {r!r}; known: {', '.join(ROLES)}" for r in roles or () if r not in ROLES
+    ]
+    bounds = {"as_of": as_of, "published_by": published_by, "recorded_by": recorded_by}
+    for name, value in bounds.items():
+        if value is None:
+            continue
+        try:
+            # compared as text with the ISO dates of the index: one spelling for every date
+            bounds[name] = date.fromisoformat(value).isoformat()
+        except (TypeError, ValueError):
+            problems.append(f"{name} {value!r} is not an ISO date")
+    if type(publication_known) is not bool:
+        problems.append("publication_known must be True or False")
+    return (bounds["as_of"], bounds["published_by"], bounds["recorded_by"]), problems
 
 
 def page_status(status: str) -> str:

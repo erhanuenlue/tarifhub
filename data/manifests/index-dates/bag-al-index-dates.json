@@ -1,128 +1,285 @@
 {
   "kind": "index_dates",
   "version": 1,
-  "note": "Dates the passage index takes that no manifest entry states (ADR-031, addendum 2026-12-20): a publication date only from the document's own dated title page, never from an effective date or a file time; null where none is printed, with what was checked. The handbook belongs to no edition: it is filed under its own label, valid from the date its title page gives as its issue (an assumption, see docs/evidence/2026-12-20-index-handbook.md).",
+  "note": "Dates the passage index takes that no manifest entry states (ADR-031, addenda 2026-12-20): a publication date only from a primary source, never from an effective date or a file time. Every publication date here is the date the BAG page that publishes the documents prints beside the file, as one archived capture of 2026-07-28 shows it; the page record pinned below holds those entries, and ingest ties each to the verified bytes by the size the page prints. What each title page prints stays in checked. The handbook belongs to no edition: it is filed under its own label, valid from the issue date its title page gives (an assumption, see docs/evidence/2026-12-20-index-handbook.md).",
+  "page_records": [
+    {
+      "file": "bag-al-page-2026-07-28.json",
+      "sha256": "ea8e2fea9e76480b3c8aaec88f81b85cb7f137dbde603c739e49a5fadbdf3c60"
+    }
+  ],
   "documents": [
     {
       "path": "data/raw/bag/al/2026-01-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.01.26.pdf",
       "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2025-12-19",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+        "printed": "19. Dezember 2025",
+        "size": "235.86 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2025 851 vom 19. Dezember 2025», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf",
       "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2026-06-24",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+        "printed": "24. Juni 2026",
+        "size": "206.60 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2026 336 vom 24. Juni 2026», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2021-02-01/KLV-Aenderungen_Anh_3_Erlaeuterungen_01.02.2021_Publikation_DE_DEF.pdf",
       "sha256": "a7c96207da387cb0ce640c72c4042d7a55d18cb8e8ac2405b60e2f4c6bfc5891",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2021-03-18",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/wSAkNxpS90s5/KLV-Aenderungen_Anh_3_Erlaeuterungen_01.02.2021_Publikation_DE_DEF.pdf",
+        "printed": "18. März 2021",
+        "size": "304.54 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2021 44, Nr. 11 vom 26. Januar 2021», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2021-07-01/kommentar-zu-den-aenderungen-per-01.07.2021-des-anhangs-3-der-klv.pdf",
       "sha256": "c76525fc43e0c66778f053ace314941c6ef0cb7cb6c67fe9579046f0557ac62f",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2021-06-25",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/M7xIXAXqhTFl/kommentar-zu-den-aenderungen-per-01.07.2021-des-anhangs-3-der-klv.pdf",
+        "printed": "25. Juni 2021",
+        "size": "170.80 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2021 392 vom 25 Juni 2021», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2022-01-01/kommentarzudenaenderungenanhang3per01012022.pdf",
       "sha256": "b78ec10853644c8f513e0dc0eef0aa4e7241c12bda7b281e4b8678192d52598e",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2021-12-23",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/e5D8kW3qmfPg/kommentarzudenaenderungenanhang3per01012022.pdf",
+        "printed": "23. Dezember 2021",
+        "size": "332.07 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2021 885 und 886, Nr. 203 vom 17. Dezember 2021», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2022-07-01/kommentar-aenderungen-al-01072022.PDF",
       "sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2022-06-23",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+        "printed": "23. Juni 2022",
+        "size": "486.14 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2022 369 vom 23. Juni 2022», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2022-08-01/kommentar_aenderungen_al_010822.pdf",
       "sha256": "54035bcea99d3b345f2de8727e5b4d6a402ec8bcf607d67bc1e3a10348e7bbc3",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2022-08-24",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/RlJy7aAqUU6f/kommentar_aenderungen_al_010822.pdf",
+        "printed": "24. August 2022",
+        "size": "205.35 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2022 371 vom 23. Juni 2022», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2023-01-01/alkommentaraenderungenper01012023.pdf",
       "sha256": "84e9faeba5210a9e40552f22b1049b66de6f75add5c18e81a162c47a7f1548e4",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2022-12-22",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/w7OsaUM9LIwQ/alkommentaraenderungenper01012023.pdf",
+        "printed": "22. Dezember 2022",
+        "size": "163.94 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2022 840 vom 22 Dezember 2022», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2023-01-01-urgent/alkommentardringendeaenderungenper01012023.pdf",
       "sha256": "cea4474d4e305fe0cde0e2f5186a5dbdf251679ba7a5c343c2d56b6183defacf",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2022-12-27",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/1nkLkL726ycP/alkommentardringendeaenderungenper01012023.pdf",
+        "printed": "27. Dezember 2022",
+        "size": "55.29 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2022 858 vom 27. Dezember 2022», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2023-03-01/klv_anh3_kommentar_aenderungen_010323.pdf",
       "sha256": "46df5eae462b28e4352f2694cf9fe5b5c1b75deaa290eec23a50648872e240e7",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2023-02-20",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/GGUmWtf3tYik/klv_anh3_kommentar_aenderungen_010323.pdf",
+        "printed": "20. Februar 2023",
+        "size": "53.06 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2023 75, Nr. 27 vom 17. Februar 2023», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2023-07-01/kommentar_aenderungen_anh3_010723.pdf",
       "sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2023-06-26",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+        "printed": "26. Juni 2023",
+        "size": "213.16 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2023 313 vom 23. Juni 2023», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2023-11-01/kommentar-aenderungen-al-01112023.pdf",
       "sha256": "23247baa8e6ec00a339945913eb79aa33239a2a5a97954ecaf59f6fb67ad33b0",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2023-10-25",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/ugLbCOyBn6Rt/kommentar-aenderungen-al-01112023.pdf",
+        "printed": "25. Oktober 2023",
+        "size": "185.11 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2023 603 vom 25. Oktober 2023», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2024-01-01/kommentar_al_01012024.pdf",
       "sha256": "b0517c510d68db3231d1832f075e8b64097d97c9721ebec8fa12ad065901f74c",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2023-12-19",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/M10rHsjTEvKJ/kommentar_al_01012024.pdf",
+        "printed": "19. Dezember 2023",
+        "size": "150.72 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2023 807 vom 19. Dezember 2023», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2024-07-01/al-kommentar-01072024.pdf",
       "sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2024-06-24",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+        "printed": "24. Juni 2024",
+        "size": "79.95 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2024 303 vom 24. Juni 2024», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2025-01-01/kommentar-aenderungen-al-01012025.pdf",
       "sha256": "aa16093c7b5b38d63107064891b966c30e9389285300e8309fdd45da18bab276",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2024-12-23",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/wNImkldiaydS/kommentar-aenderungen-al-01012025.pdf",
+        "printed": "23. Dezember 2024",
+        "size": "160.87 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2024 788 vom 23. Dezember 2024», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/2025-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 1.7.2025.pdf",
       "sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
-      "publication_date": null,
-      "publication_date_source": null,
-      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment (the amending ordinance, its entry into force and, where printed, its publication in the official compilation, AS); none is a date of this commentary's own publication"
+      "publication_date": "2025-06-25",
+      "publication_date_source": {
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+        "printed": "25. Juni 2025",
+        "size": "208.82 kB"
+      },
+      "checked": "title page (page 1) read on 2026-12-20: every date it prints belongs to the amendment it comments on; it gives the amendment's publication in the official compilation as «AS 2025 419 vom 25. Juni 2025», and no date of this commentary's own publication"
     },
     {
       "path": "data/raw/bag/al/Anh. 3_Handbuch_LA_V2.0_2026.pdf",
       "sha256": "ba54b924969107d2c49adc50ce6ee3e7b3f25795eb2189607398821f55b467bf",
-      "publication_date": "2026-07-01",
+      "publication_date": "2026-06-11",
       "publication_date_source": {
-        "kind": "title_page",
-        "quote": "Ausgabe vom 1. Juli 2026"
+        "kind": "publisher_page",
+        "record": "bag-al-page-2026-07-28.json",
+        "page_url": "https://www.bag.admin.ch/de/analysenliste-al",
+        "capture_url": "https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al",
+        "captured_at": "2026-07-28T13:16:04Z",
+        "document_url": "https://www.bag.admin.ch/dam/de/sd-web/OawJfMSeS6na/Anh.%203_Handbuch_LA_V2.0_2026.pdf",
+        "printed": "11. Juni 2026",
+        "size": "542.25 kB"
       },
+      "checked": "title page (page 1) read on 2026-12-20: it prints «Ausgabe vom 1. Juli 2026», the handbook's issue date, kept as its first effective date (an assumption: no source states when it takes effect); the BAG page dates this file 11. Juni 2026",
       "edition": "handbuch-v2.0",
       "effective_dates": [
         "2026-07-01"

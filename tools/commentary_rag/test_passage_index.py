@@ -1413,6 +1413,303 @@ def test_the_dates_file_states_every_date_with_its_source(tmp_path):
         pi.load_index_dates(tmp_path / "missing.json")
 
 
+# --------------------------------------------------------------------------- #
+# Publication dates from the publisher's page (second addendum of 2026-12-20)
+# --------------------------------------------------------------------------- #
+
+PAGE = "https://www.bag.admin.ch/de/analysenliste-al"
+CAPTURE = f"https://web.archive.org/web/20260728131604/{PAGE}"
+CAPTURED = "2026-07-28T13:16:04Z"
+PRINTED = {
+    OLD: ("18. März 2021", "2021-03-18"),
+    JAN: ("19. Dezember 2025", "2025-12-19"),
+    JUL: ("24. Juni 2026", "2026-06-24"),
+}
+
+
+def listed(url: str, data: bytes, printed: str = PRINTED[JUL][0], **changes: object) -> dict:
+    """A page record's entry of one document: its link, title, format, size and date as printed
+    (the size in kB of 1000 bytes, two decimals)."""
+
+    return {
+        "document_id": url.split("/dam/de/sd-web/")[1].split("/", maxsplit=1)[0],
+        "url": url,
+        "title": "Kommentar zu den Änderungen (test)",
+        "format": "PDF",
+        "size": f"{len(data) / 1000:.2f} kB",
+        "date": printed,
+    } | changes
+
+
+def write_page_record(path: Path, entries: list[dict], **top: object) -> str:
+    """A record of one capture of the publisher's page holding ``entries``; its SHA-256."""
+
+    record = {
+        "kind": "publisher_page_record",
+        "version": 1,
+        "page_url": PAGE,
+        "capture_url": CAPTURE,
+        "captured_at": CAPTURED,
+        "fetched": {
+            "url": CAPTURE.replace("131604/", "131604id_/"),
+            "form": "id_",
+            "retrieved_on": "2026-12-20",
+            "content_encoding": "gzip",
+            "body_bytes": 3,
+            "body_sha256": sha(b"gz!"),
+            "html_bytes": 4,
+            "html_sha256": sha(b"html"),
+        },
+        "extraction": "each link that holds one of the document ids (test)",
+        "entries": entries,
+    }
+    path.write_text(json.dumps(record | top), encoding="utf-8")
+    return sha(path.read_bytes())
+
+
+def page_source(entry: dict, record: str = "page.json", **changes: object) -> dict:
+    """A dates file's publication date source restating a page record's entry."""
+
+    return {
+        "kind": "publisher_page",
+        "record": record,
+        "page_url": PAGE,
+        "capture_url": CAPTURE,
+        "captured_at": CAPTURED,
+        "document_url": entry["url"],
+        "printed": entry["date"],
+        "size": entry["size"],
+    } | changes
+
+
+def page_entry(path: str, digest: str, published: str, source: dict) -> dict:
+    """A dates entry whose publication date the publisher's page prints."""
+
+    return {
+        "path": path,
+        "sha256": digest,
+        "publication_date": published,
+        "publication_date_source": source,
+        "checked": "its title page prints only the amendment's dates (test)",
+    }
+
+
+def test_a_date_from_the_publishers_page_needs_its_entry_in_the_pinned_record(tmp_path):
+    data = make_pdf(JULY)
+    entry = listed(URL[JUL], data)
+    path, digest = f"data/raw/{JUL}/Kommentar.pdf", sha(data)
+
+    def load(*, entries=None, source=None, published=PRINTED[JUL][1], pins=None, **top):
+        written = write_page_record(tmp_path / "page.json", entries or [entry], **top)
+        dated = page_entry(path, digest, published, source or page_source(entry))
+        pinned = [{"file": "page.json", "sha256": written}] if pins is None else pins
+        return pi.load_index_dates(
+            write_dates(tmp_path / "dates.json", [dated], page_records=pinned)
+        )
+
+    stated = load().entry(digest)
+    assert (stated.publication_date, stated.publication_date_source.kind) == (
+        PRINTED[JUL][1],
+        "publisher_page",
+    )
+    gone = page_source(entry, record="gone.json")
+    for case, message in (
+        ({"pins": []}, "page.json is not pinned"),
+        ({"pins": [{"file": "page.json", "sha256": sha(b"x")}]}, "SHA-256"),
+        ({"pins": [{"file": "gone.json", "sha256": digest}], "source": gone}, "not found"),
+        ({"entries": [listed(URL[JAN], data)]}, "holds no entry for"),
+        ({"entries": [entry | {"date": "25. Juni 2026"}]}, "prints another date"),
+        ({"entries": [entry | {"size": "1.00 kB"}]}, "prints another size"),
+        ({"captured_at": "2026-07-29T00:00:00Z"}, "another capture"),
+        ({"capture_url": CAPTURE.replace("131604", "131605")}, "another capture"),
+        ({"published": "2026-06-25"}, "printed date must be the publication date"),
+        ({"source": page_source(entry, printed="Juni 2026")}, "printed date must be"),
+        ({"source": page_source(entry, quote="24. Juni 2026")}, "Extra inputs"),
+        ({"entries": [entry | {"note": "x"}]}, "Extra inputs"),
+        ({"entries": [entry | {"document_id": "another"}]}, "document id"),
+        ({"entries": [entry, entry]}, "two entries"),
+        ({"entries": [entry | {"size": "235.9 kB"}]}, "pattern"),
+        (
+            {
+                "pins": [{"file": "../page.json", "sha256": digest}],
+                "source": page_source(entry, record="../page.json"),
+            },
+            "pattern",
+        ),
+    ):
+        with pytest.raises(pi.PassageIndexError, match=message):
+            load(**case)
+    # the page is admitted for publication dates only: validity stays with the title page
+    handbook = handbook_entry("data/raw/hb.pdf", b"hb") | {
+        "effective_dates_source": page_source(entry)
+    }
+    with pytest.raises(pi.PassageIndexError, match="title_page"):
+        pi.load_index_dates(write_dates(tmp_path / "hb.json", [handbook]))
+
+
+def dated_from_page(
+    root: Path, found: list[pi.Source], *more: dict, url: dict | None = None
+) -> pi.IndexDates:
+    """A dates file dating each source of ``found`` as the page prints its edition's date
+    (PRINTED), with ``more`` entries beside them, and the page record of their entries; ``url``
+    lists an edition's document under another link."""
+
+    url = url or {}
+    entries = {
+        s.sha256: listed(
+            url.get(s.edition, s.source_url),
+            (root / s.document.path).read_bytes(),
+            PRINTED[s.edition][0],
+        )
+        for s in found
+    }
+    digest = write_page_record(root / "page.json", list(entries.values()))
+    return pi.load_index_dates(
+        write_dates(
+            root / "dates.json",
+            [
+                *(
+                    page_entry(
+                        s.document.path,
+                        s.sha256,
+                        PRINTED[s.edition][1],
+                        page_source(entries[s.sha256]),
+                    )
+                    for s in found
+                ),
+                *more,
+            ],
+            page_records=[{"file": "page.json", "sha256": digest}],
+        )
+    )
+
+
+def test_a_page_entry_dates_only_the_document_it_lists_at_its_manifest_url(tmp_path):
+    [july] = sources(tmp_path, "a.json", (JUL, JULY))
+
+    [dated] = pi.with_dates([july], dated_from_page(tmp_path, [july]))
+    assert (dated.publication_date, dated.publication_source.document_url) == (
+        PRINTED[JUL][1],
+        july.source_url,
+    )
+    elsewhere = dated_from_page(tmp_path, [july], url={JUL: URL[JAN]})
+    with pytest.raises(pi.PassageIndexError, match="lists it at another link"):
+        pi.with_dates([july], elsewhere)
+    manifest, entry = write_handbook(tmp_path)
+    data = (tmp_path / entry["path"]).read_bytes()
+    elsewhere = listed(f"{BAG}other/Handbuch.pdf", data)
+    digest = write_page_record(tmp_path / "page.json", [elsewhere])
+    dates = write_dates(
+        tmp_path / "hb.json",
+        [entry | {"publication_date_source": page_source(elsewhere), "publication_date": "2026-06-24"}],
+        page_records=[{"file": "page.json", "sha256": digest}],
+    )
+    with pytest.raises(pi.PassageIndexError, match="lists it at another link"):
+        pi.supporting_sources(manifest, pi.load_index_dates(dates))
+
+
+def test_ingest_ties_a_page_entry_to_the_verified_bytes_by_its_printed_size(
+    open_index, tmp_path
+):
+    found = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    january, july = pi.with_dates(found, dated_from_page(tmp_path, found))
+    length = len((tmp_path / july.document.path).read_bytes())
+    index = open_index()
+
+    for size in (length + 10, length - 10):  # 0.01 kB off, either way
+        off = replace(
+            july,
+            publication_source=july.publication_source.model_copy(
+                update={"size": f"{size / 1000:.2f} kB"}
+            ),
+        )
+        with pytest.raises(pi.PassageIndexError, match="prints a size that is not of these bytes"):
+            index.ingest([january, off], exclusions=NONE)
+    assert index.revisions() == []
+    index.ingest([january, july], exclusions=NONE)
+
+    def dated(**bounds) -> list[tuple[str, str | None]]:
+        hits = index.search("Tarif Auftragstaxe", k=20, **bounds).hits
+        return sorted({(h.edition, h.publication_date) for h in hits})
+
+    assert dated() == [(JAN, PRINTED[JAN][1]), (JUL, PRINTED[JUL][1])]
+    assert dated(published_by="2026-06-23") == [(JAN, PRINTED[JAN][1])]
+    assert dated(published_by=PRINTED[JUL][1], publication_known=True) == dated()
+
+
+@pytest.mark.parametrize(
+    ("size", "length", "fits"),
+    [
+        ("235.86 kB", 235862, True),
+        ("235.87 kB", 235862, False),
+        ("235.85 kB", 235862, False),
+        ("208.82 kB", 208825, True),  # an exact half rounds either way (the BAG printed .82)
+        ("208.83 kB", 208825, True),
+        ("208.84 kB", 208825, False),
+        ("55.29 kB", 55292, True),
+        ("55.29 KB", 55292, False),
+        ("55.3 kB", 55300, False),
+    ],
+)
+def test_a_printed_size_fits_the_byte_length_rounded_to_ten_bytes(size, length, fits):
+    assert pi.printed_size_fits(size, length) is fits
+
+
+def test_an_index_holding_another_publication_date_for_the_same_bytes_refuses(
+    open_index, tmp_path
+):
+    found = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest(found, exclusions=NONE)  # no dates stated: null
+
+    dated = pi.with_dates(found, dated_from_page(tmp_path, found))
+    with pytest.raises(
+        pi.PassageIndexError, match="the index holds publication date None for these bytes"
+    ):
+        index.ingest(dated, exclusions=NONE)
+    assert [r.revision for r in index.revisions()] == [1]
+    assert {h.publication_date for h in index.search("Tarif", k=10).hits} == {None}
+    # the dates it holds again are a duplicate, as before
+    assert index.ingest(found, exclusions=NONE).published is False
+
+
+def test_a_selection_lists_the_documents_a_search_ranks_with_their_publication_dates(
+    open_index, tmp_path
+):
+    found = sources(tmp_path, "a.json", (OLD, NO_HEADINGS), (JAN, JANUARY), (JUL, JULY))
+    manifest, handbook = write_handbook(tmp_path)  # dated by its title page
+    dates = dated_from_page(tmp_path, found, handbook)
+    index = open_index()
+    index.ingest(
+        [*pi.with_dates(found, dates), *pi.supporting_sources(manifest, dates)],
+        exclusions=NONE,
+    )
+
+    def picked(**where) -> list[tuple[str, str | None]]:
+        return [(d.edition, d.publication_date) for d in index.select_documents(**where).documents]
+
+    old, jan, jul, hb = (
+        (OLD, "2021-03-18"),
+        (JAN, "2025-12-19"),
+        (JUL, "2026-06-24"),
+        (HB, HB_FROM),
+    )
+    assert picked() == [old, jan, jul]  # a supporting role only when named
+    assert picked(roles=BOTH) == [old, jan, hb, jul]
+    assert picked(roles=BOTH, published_by="2021-12-31") == [old]  # no passage, still selected
+    assert picked(roles=BOTH, published_by="2026-05-01") == [old, jan, hb]
+    assert picked(roles=BOTH, publication_known=True) == [old, jan, hb, jul]
+    assert [d.passages for d in index.select_documents(editions=[OLD]).documents] == [0]
+    for where in ({"roles": BOTH, "published_by": "2026-05-01"}, {"published_by": "2020-12-31"}):
+        selection = index.select_documents(**where)
+        assert selection.notices == index.search("Tarif", **where).notices
+    assert [n.kind for n in index.select_documents(published_by="2020-12-31").notices] == [
+        "no_documents"
+    ]
+    with pytest.raises(pi.PassageIndexError, match="published_by 'Juni' is not an ISO date"):
+        index.select_documents(published_by="Juni")
+
+
 def test_every_source_needs_its_own_entry_in_the_dates_file(tmp_path):
     [july] = sources(tmp_path, "a.json", (JUL, JULY))
 
