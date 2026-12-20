@@ -339,6 +339,11 @@ def roles(target: tuple[str, ...], changes: Mapping[str, list[ea.ChangeId]]) -> 
 # --------------------------------------------------------------------------- #
 
 
+def targets() -> list[tuple[str, ...]]:
+    """The targets the sheet searches, in its order: each position, then each pair (sorted)."""
+    return [(p,) for p in SINGLES] + [tuple(sorted(p)) for p in PAIRS]
+
+
 def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     *,
     briefs: Mapping[str, dict],
@@ -358,8 +363,7 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
         names[p] = designation(workbook["document_sha256"], p) if workbook else None
     texts: dict[str, dict] = {}
     rows_out = []
-    targets = [(p,) for p in SINGLES] + [tuple(sorted(p)) for p in PAIRS]
-    for target in targets:
+    for target in targets():
         for unit in found.get(target, []):
             text_id = texts.setdefault(
                 unit.unit_id, {"text_id": f"T{len(texts) + 1:02d}", **_text_entry(unit, cut, records)}
@@ -699,6 +703,9 @@ def read(sheet: str, body: dict) -> dict:
         "schema": ea.APPROVALS_SCHEMA,
         "comparison_key": body["comparison_key"],
         "sheet": body["sheet"],
+        # every target the sheet searched, one without rows included: the answer states "nothing
+        # found" only for these, any other target is "not checked"
+        "targets": [list(t) for t in targets()],
         "rows": rows,
         "rejected": rejected,
     }

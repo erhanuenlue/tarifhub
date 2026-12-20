@@ -13,10 +13,17 @@ the object holds only
 * commentary sentences Erhan approved (COMMENTARY): each one under its role, with the bridge that
   makes its link to the asked change visible, read from the passages of the comparison's index
   revision and shown only while every bound hash and span still matches;
-* fixed notices (NOTICE) from a closed list, where evidence or an approval is missing.
+* fixed notices (NOTICE) from a closed list, where evidence or an approval is missing;
+* the state of the check (``Check``) of each block's target, from the rows the approvals file keeps
+  for it: whether the approval sheet searched the target, how many sentences it found, how each was
+  decided (shown, read and not shown, an approval that no longer holds, undecided) and why one
+  could not be put before the author, by class (no visible link to the position, the page check
+  failed, the cut or the place is not certain). A role notice carries that state as its case.
 
 The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``; the pair's
-elements last. Which sentences exist, are open or are blocked is never shown. The simple search
+elements last; each block's check after its elements. Which sentences were found, decided or
+blocked is shown only as these counts and classes: no text, page or row ID of a sentence that is
+not approved stands anywhere in the answer. The simple search
 (``SEARCH_WAY``) only records whether it found the parts of an approved sentence; it never decides
 what is shown.
 """
@@ -98,6 +105,28 @@ NoticeCode = Literal[
     "pair_missing",
     "search_unavailable",
 ]
+# the state of the check of one target's commentary sentences (``Check``), a closed list: the
+# block states it once, each role notice of that block carries it as its case
+CHECK_STATES = {
+    "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+    "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+    "complete": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "incomplete": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+}
+CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
+# the counts of a check, in the order the console shows them, with their fixed labels: the
+# sentences found, how each was decided, and why a sentence could not be put before the author
+CHECK_COUNTS = {
+    "found": "gefunden",
+    "shown": "gezeigt",
+    "not_shown": "gelesen und nicht gezeigt",
+    "void": "freigegeben, passt nicht mehr zu den Quellen",
+    "undecided": "noch nicht entschieden",
+    "no_link": "nicht vorlegbar: keine sichtbare Verbindung zur Position",
+    "page_check": "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
+    "cut": "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
+}
+CHECK_HEADING = "Stand der Prüfung"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 _ROLE_NOTICE = {
     "grund": "no_reason",
@@ -277,11 +306,17 @@ class Notice(_Strict):
     position: str | None = None
     column: str | None = None
     reference: str | None = None  # "Fassung vom 1. Juli 2026": a reference date as what it is
+    check: CheckState | None = None  # a role notice's case: the state of its block's check
+    check_text: str | None = None
 
     @model_validator(mode="after")
     def _fixed(self) -> Notice:
         if self.text != NOTICES[self.code]:
             raise ValueError("a notice's text is the fixed one of its code")
+        if self.check is not None and self.code not in _ROLE_NOTICE.values():
+            raise ValueError("only a role notice carries the case of its check")
+        if self.check_text != (CHECK_STATES[self.check] if self.check is not None else None):
+            raise ValueError("a case's text is the fixed one of its state")
         if self.reference is not None and not re.fullmatch(
             r"Fassung vom \d{1,2}\. [A-Za-zä]+ \d{4}", self.reference
         ):
@@ -289,8 +324,57 @@ class Notice(_Strict):
         return self
 
 
-def notice(code: str, **where: str | None) -> Notice:
-    return Notice(code=code, text=NOTICES[code], **where)
+def notice(code: str, check: str | None = None, **where: str | None) -> Notice:
+    return Notice(
+        code=code, text=NOTICES[code], check=check, check_text=CHECK_STATES[check] if check else None, **where
+    )
+
+
+class CheckCounts(_Strict):
+    """The rows the approvals file keeps for one target, counted: every one found is in exactly one
+    of the other counts. A blocked row counts once, in the first of its classes: the page check,
+    then an uncertain cut or place, then a missing link to the position."""
+
+    found: int = Field(0, ge=0)
+    shown: int = Field(0, ge=0)  # approved, and the approval holds in this answer
+    not_shown: int = Field(0, ge=0)  # read by the author, "nicht zeigen"
+    void: int = Field(0, ge=0)  # approved, the approval no longer holds
+    undecided: int = Field(0, ge=0)
+    no_link: int = Field(0, ge=0)
+    page_check: int = Field(0, ge=0)
+    cut: int = Field(0, ge=0)
+
+    @model_validator(mode="after")
+    def _adds_up(self) -> CheckCounts:
+        if self.found != sum(getattr(self, k) for k in CHECK_COUNTS if k != "found"):
+            raise ValueError("every row found is counted once")
+        return self
+
+
+class Check(_Strict):
+    """The state of the check of one target's commentary sentences, from the approvals file's rows
+    for it: counts and reason classes only, never a sentence, page or row ID that is not approved."""
+
+    state: CheckState
+    text: str
+    counts: CheckCounts | None  # None only where the sheet did not search the target
+
+    @model_validator(mode="after")
+    def _consistent(self) -> Check:
+        if self.text != CHECK_STATES[self.state]:
+            raise ValueError("a check's text is the fixed one of its state")
+        if (self.counts is None) != (self.state == "not_checked"):
+            raise ValueError("a target the sheet searched has its counts, and only that one")
+        if self.counts is not None and self.state != _check_state(self.counts):
+            raise ValueError("a check's state is the one its counts give")
+        return self
+
+
+def _check_state(counts: CheckCounts) -> str:
+    if counts.found == 0:
+        return "nothing_found"
+    open_ = counts.void + counts.undecided + counts.no_link + counts.page_check + counts.cut
+    return "incomplete" if open_ else "complete"
 
 
 Element = Annotated[ValueCard | TextCard | CommentaryCard | Notice, Field(discriminator="kind")]
@@ -325,11 +409,13 @@ class PositionBlock(_Strict):
     position: str
     current: bool
     elements: list[Element]
+    check: Check | None = None  # None where the position is withheld
 
 
 class PairBlock(_Strict):
     positions: list[str]
     elements: list[Element]
+    check: Check | None = None  # None where a position of the pair is withheld
 
 
 class EvidenceAnswer(_Strict):
@@ -962,6 +1048,52 @@ def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: Pag
     )
 
 
+# the fixed beginnings of the problems the sheet writes for a blocked row (approval_sheet.state,
+# evidence_cut.checked), and of the reader's own refusal, which names no class
+_PAGE_CHECK, _NO_LINK, _REFUSED = "Seitenprüfung:", "Keine Brücke zu ", "abgelehnt:"
+
+
+def _blocked_class(reason: str | None) -> str:
+    """The one class of a blocked row, from the problems its reason joins: the page check failed,
+    then an uncertain cut or place (any other problem), then no link to the position."""
+    parts = [p for p in (reason or "").split("; ") if p and not p.startswith(_REFUSED)]
+    if any(p.startswith(_PAGE_CHECK) for p in parts):
+        return "page_check"
+    if not parts or any(not p.startswith(_NO_LINK) for p in parts):
+        return "cut"
+    return "no_link"
+
+
+def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dict], bool]) -> Check:
+    """The state of the check of one target, from the rows the approvals file keeps for it: a
+    target its sheet did not search (``targets``) is not checked, never "nothing found"."""
+    wanted = sorted(target)
+    covered = [
+        sorted(t)
+        for t in approvals.get("targets") or []
+        if isinstance(t, list) and all(isinstance(p, str) for p in t)
+    ]
+    if wanted not in covered:
+        return Check(state="not_checked", text=CHECK_STATES["not_checked"], counts=None)
+    n = dict.fromkeys(CHECK_COUNTS, 0)
+    for row in approvals.get("rows") or []:
+        if sorted(row.get("target") or []) != wanted:
+            continue
+        n["found"] += 1
+        status = row.get("status")
+        if status == "approved":
+            n["shown" if held(row) else "void"] += 1
+        elif status == "nicht zeigen":
+            n["not_shown"] += 1
+        elif status == "blocked":
+            n[_blocked_class(row.get("reason"))] += 1
+        else:
+            n["undecided"] += 1
+    counts = CheckCounts(**n)
+    state = _check_state(counts)
+    return Check(state=state, text=CHECK_STATES[state], counts=counts)
+
+
 def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     *,
     answer_id: str,
@@ -1027,11 +1159,10 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         payload = briefs[position]
         elements: list = [value_card(payload, start, end), *text_cards(payload, start, end, rows)]
         own = [r for r in approved if sorted(r.get("target") or []) == [position]]
-        void = False
+        check = _target_check([position], approvals, held)
+        void = any(not held(r) for r in own)
         for role in ("grund", "inkrafttreten", "vorgeschichte"):
-            rows_of_role = [r for r in own if r.get("role") == role]
-            good = [r for r in rows_of_role if held(r)]
-            void = void or len(good) < len(rows_of_role)
+            good = [r for r in own if r.get("role") == role and held(r)]
             if role == "inkrafttreten":
                 for change in changes(payload, start, end):
                     beside = [
@@ -1043,6 +1174,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                         elements.append(
                             notice(
                                 "no_in_force",
+                                check.state,
                                 position=position,
                                 reference=f"Fassung vom {long_date(end)}",
                             )
@@ -1051,10 +1183,10 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             if good:
                 elements += [_card(r, records, search, lines) for r in good]
             else:
-                elements.append(notice(_ROLE_NOTICE[role], position=position))
+                elements.append(notice(_ROLE_NOTICE[role], check.state, position=position))
         if void:
             elements.append(notice("approval_void", position=position))
-        blocks.append(PositionBlock(position=position, current=True, elements=elements))
+        blocks.append(PositionBlock(position=position, current=True, elements=elements, check=check))
     pair = None
     if len(asked) == 2:
         if withheld & set(asked):
@@ -1067,16 +1199,17 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             pair = PairBlock(positions=asked, elements=[notice(code) for code in reasons])
         else:
             mine = [r for r in approved if sorted(r.get("target") or []) == asked]
+            check = _target_check(asked, approvals, held)
             elements = []
-            void = False
+            void = any(not held(r) for r in mine)
             for role in ("zusammenhang", "vorgeschichte"):
-                rows_of_role = [r for r in mine if r.get("role") == role]
-                good = [r for r in rows_of_role if held(r)]
-                void = void or len(good) < len(rows_of_role)
-                elements += [_card(r, records, search, lines) for r in good] or [notice(_ROLE_NOTICE[role])]
+                good = [r for r in mine if r.get("role") == role and held(r)]
+                elements += [_card(r, records, search, lines) for r in good] or [
+                    notice(_ROLE_NOTICE[role], check.state)
+                ]
             if void:
                 elements.append(notice("approval_void"))
-            pair = PairBlock(positions=asked, elements=elements)
+            pair = PairBlock(positions=asked, elements=elements, check=check)
     notices = [] if search.state != "nicht ermittelt" else [notice("search_unavailable")]
     return EvidenceAnswer(
         answer_id=answer_id,

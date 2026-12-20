@@ -400,6 +400,13 @@ def test_one_role_one_bridge_and_the_confirmation_approve_a_row_the_answer_then_
     assert [(c.role, c.text) for c in cards] == [("grund", CUT)]
 
 
+def test_the_approvals_file_names_every_target_the_sheet_searched_even_one_without_rows() -> None:
+    b = body()
+    approvals = sheet.read(sheet.render(b), b)
+    assert approvals["targets"] == [["4700.00"], ["1368.00"], ["1012.00"], ["1745.00"], ["1368.00", "4700.00"], ["1012.00", "1745.00"]]
+    assert not [r for r in approvals["rows"] if r["target"] == ["1012.00"]]  # searched, nothing found
+
+
 def test_untouched_or_incomplete_rows_grant_nothing() -> None:
     b = body()
     z = row_id(b, ["4700.00"], CUT)

@@ -220,6 +220,61 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
     assert [blocked[z] for z in ("Z06", "Z07", "Z16", "Z30", "Z31", "Z04", "Z10")] == ["blocked"] * 7
 
 
+# the state of the check per block, counted by hand from Erhan's decisions (approvals.json):
+# found, shown, read and not shown, blocked by class; every other count is 0
+CHECKS = {
+    "4700.00": ("incomplete", {"found": 16, "shown": 4, "not_shown": 7, "no_link": 3, "page_check": 2}),
+    "1368.00": ("complete", {"found": 9, "shown": 7, "not_shown": 2}),
+    "1012.00": ("complete", {"found": 2, "shown": 2}),
+    "1745.00": ("complete", {"found": 2, "shown": 2}),
+    "pair-a": ("incomplete", {"found": 6, "shown": 3, "not_shown": 1, "no_link": 2}),
+    "pair-b": ("complete", {"found": 1, "shown": 1}),
+}
+
+
+def check_of(block) -> tuple[str, dict]:
+    return block.check.state, {k: v for k, v in block.check.counts.model_dump().items() if v}
+
+
+def test_each_block_states_the_check_of_its_target_from_the_approvals_file() -> None:
+    for asked, built in ANSWERS.items():
+        for block in built.positions:
+            assert check_of(block) == CHECKS[block.position], (asked, block.position)
+        if built.pair:
+            assert check_of(built.pair) == CHECKS["pair-a" if "4700.00" in asked else "pair-b"]
+    # 1012.00: both sentences found were decided, none is history: the notice says complete
+    (block,) = ANSWERS[("1012.00",)].positions
+    (history,) = [e for e in block.elements if e.kind == "notice" and e.code == "no_history"]
+    assert (history.check, history.check_text) == ("complete", ea.CHECK_STATES["complete"])
+
+
+def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomplete() -> None:
+    # the approvals of main (block1-edc1f020a919): Z05 blocked without a link to 4700.00
+    before = copy.deepcopy(APPROVALS)
+    z05 = next(r for r in before["rows"] if r["row_id"] == "Z05")
+    for key in ("role", "changes", "segments", "bridges"):
+        z05.pop(key)
+    z05.update(status="blocked", reason="Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
+    (block,) = answer(["4700.00"], before).positions
+    assert check_of(block) == ("incomplete", {"found": 16, "shown": 3, "not_shown": 7, "no_link": 4, "page_check": 2})
+    (in_force,) = [e for e in block.elements if e.kind == "notice" and e.code == "no_in_force"]
+    assert in_force.check == "incomplete"
+
+
+def test_the_sheet_s_own_problem_texts_fall_into_their_classes() -> None:
+    classes = {r["row_id"]: ea._blocked_class(r["reason"]) for r in APPROVALS["rows"] if r["status"] == "blocked"}
+    assert classes == {"Z04": "page_check", "Z10": "page_check", "Z06": "no_link", "Z07": "no_link",
+                       "Z16": "no_link", "Z30": "no_link", "Z31": "no_link"}
+
+
+def test_the_check_names_no_sentence_page_or_row_that_is_not_approved() -> None:
+    for built in ANSWERS.values():
+        for block in [*built.positions, *([built.pair] if built.pair else [])]:
+            dumped = block.check.model_dump()
+            assert set(dumped) == {"state", "text", "counts"} and dumped["text"] == ea.CHECK_STATES[dumped["state"]]
+            assert all(isinstance(v, int) for v in dumped["counts"].values())
+
+
 @pytest.mark.parametrize(("position", "page", "tax_points"), [("1012.00", 5, "15.4"), ("1745.00", 19, "6.5")])
 def test_the_text_cards_name_the_amendment_page_of_their_position(position, page, tax_points) -> None:
     (text,) = [e for e in ANSWERS[(position,)].positions[0].elements if e.kind == "text"]

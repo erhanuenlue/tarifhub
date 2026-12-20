@@ -2,6 +2,10 @@ import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
   type Bridge,
+  type Check,
+  CHECK_COUNTS,
+  CHECK_HEADING,
+  type CheckCountKey,
   type CommentaryCard,
   type Element,
   type EvidenceAnswer,
@@ -20,7 +24,10 @@ import {
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
  * links it to the asked position. Every source opens its original at the marked place (onOpen).
- * The details hold only identifiers and numbers: never counts of candidates, open or blocked rows.
+ * Each block ends with the state of its check: how many sentences the approval sheet found for the
+ * target and how each was decided, or why it could not be put before the author, as counts and
+ * reason classes only, never a sentence, page or row that is not approved; a role without an
+ * approved sentence names the same state as its case. The details hold only identifiers and numbers.
  */
 export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
@@ -76,6 +83,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer;
             Position <span className="font-mono">{block.position}</span>
           </h3>
           <Elements elements={block.elements} onOpen={onOpen} />
+          {block.check ? <CheckView check={block.check} /> : null}
         </section>
       ))}
 
@@ -85,6 +93,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer;
             Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
           </h3>
           <Elements elements={answer.pair.elements} onOpen={onOpen} />
+          {answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
         </section>
       ) : null}
 
@@ -256,6 +265,11 @@ function NoticeCard({ notice }: { notice: Notice }) {
       <p className="font-medium text-body" data-testid="notice-text">
         {notice.text}
       </p>
+      {notice.check_text !== null ? (
+        <p className="text-xs text-body" data-testid="notice-check" data-check={notice.check ?? undefined}>
+          {notice.check_text}
+        </p>
+      ) : null}
       {notice.position !== null || notice.column !== null || notice.reference !== null ? (
         <p className="flex flex-wrap gap-3 text-xs text-muted">
           {notice.position !== null ? (
@@ -266,6 +280,37 @@ function NoticeCard({ notice }: { notice: Notice }) {
           {notice.column !== null ? <span data-testid="notice-column">Spalte {notice.column}</span> : null}
           {notice.reference !== null ? <span data-testid="notice-reference">{notice.reference}</span> : null}
         </p>
+      ) : null}
+    </article>
+  );
+}
+
+/** The state of a block's check: its fixed text, the sentences found and every count that is not
+ * zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the server). */
+function CheckView({ check }: { check: Check }) {
+  const counts = check.counts;
+  const shown = counts
+    ? (Object.keys(CHECK_COUNTS) as CheckCountKey[]).filter((k) => k === "found" || counts[k] > 0)
+    : [];
+  return (
+    <article
+      className="space-y-1 rounded-md border border-line px-4 py-3 text-sm"
+      data-testid="card"
+      data-kind="check"
+      data-check={check.state}
+    >
+      <p className="text-xs font-medium text-muted">{CHECK_HEADING}</p>
+      <p className="text-body" data-testid="check-text">
+        {check.text}
+      </p>
+      {counts ? (
+        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" data-testid="check-counts">
+          {shown.map((k) => (
+            <li key={k} data-testid="check-count" data-count={k}>
+              <span className="font-semibold">{counts[k]}</span> {CHECK_COUNTS[k]}
+            </li>
+          ))}
+        </ul>
       ) : null}
     </article>
   );

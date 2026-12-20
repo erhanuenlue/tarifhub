@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-bd168e10ff8342f7",
+  "answer_id": "ea-1a5a9426952343b0",
   "revision": 1,
-  "created_at": "2026-12-20T20:01:30+00:00",
+  "created_at": "2026-12-20T20:11:38+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -288,9 +288,25 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1012.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "complete",
+      "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
      }
-    ]
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+     "counts": {
+      "found": 2,
+      "shown": 2,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    },
    {
     "position": "1745.00",
@@ -425,7 +441,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1745.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -507,9 +525,25 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1745.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      }
-    ]
+    ],
+    "check": {
+     "state": "incomplete",
+     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "counts": {
+      "found": 2,
+      "shown": 1,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 1,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    }
   ],
   "pair": {
@@ -596,17 +630,33 @@
      "text": "Keine freigegebene Vorgeschichte vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "complete",
+     "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
     }
-   ]
+   ],
+   "check": {
+    "state": "complete",
+    "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "counts": {
+     "found": 1,
+     "shown": 1,
+     "not_shown": 0,
+     "void": 0,
+     "undecided": 0,
+     "no_link": 0,
+     "page_check": 0,
+     "cut": 0
+    }
+   }
   },
   "notices": []
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-bd168e10ff8342f7",
+  "answer_id": "ea-1a5a9426952343b0",
   "revision": 2,
-  "created_at": "2026-12-20T20:01:31+00:00",
+  "created_at": "2026-12-20T20:11:39+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -940,9 +990,25 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1012.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "complete",
+      "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
      }
-    ]
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+     "counts": {
+      "found": 2,
+      "shown": 2,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    },
    {
     "position": "1745.00",
@@ -1077,7 +1143,9 @@
       "text": "Kein freigegebener Grund vorhanden",
       "position": "1745.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -1159,9 +1227,25 @@
       "text": "Keine freigegebene Vorgeschichte vorhanden",
       "position": "1745.00",
       "column": null,
-      "reference": null
+      "reference": null,
+      "check": "incomplete",
+      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
      }
-    ]
+    ],
+    "check": {
+     "state": "incomplete",
+     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "counts": {
+      "found": 2,
+      "shown": 1,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 1,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
    }
   ],
   "pair": {
@@ -1248,9 +1332,25 @@
      "text": "Keine freigegebene Vorgeschichte vorhanden",
      "position": null,
      "column": null,
-     "reference": null
+     "reference": null,
+     "check": "complete",
+     "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
     }
-   ]
+   ],
+   "check": {
+    "state": "complete",
+    "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "counts": {
+     "found": 1,
+     "shown": 1,
+     "not_shown": 0,
+     "void": 0,
+     "undecided": 0,
+     "no_link": 0,
+     "page_check": 0,
+     "cut": 0
+    }
+   }
   },
   "notices": []
  }

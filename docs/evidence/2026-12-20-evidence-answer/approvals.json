@@ -2,6 +2,28 @@
  "schema": "approvals/1",
  "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
  "sheet": "block1-be20388a7a58",
+ "targets": [
+  [
+   "4700.00"
+  ],
+  [
+   "1368.00"
+  ],
+  [
+   "1012.00"
+  ],
+  [
+   "1745.00"
+  ],
+  [
+   "1368.00",
+   "4700.00"
+  ],
+  [
+   "1012.00",
+   "1745.00"
+  ]
+ ],
  "rows": [
   {
    "row_id": "Z01",

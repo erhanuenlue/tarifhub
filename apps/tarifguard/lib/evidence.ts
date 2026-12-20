@@ -34,6 +34,32 @@ export const NOTICES = {
 } as const;
 export type NoticeCode = keyof typeof NOTICES;
 
+/** The state of the check of one target's commentary sentences, a closed list: each block states it
+ * once, each role notice of the block carries it as its case (evidence_answer.CHECK_STATES). */
+export const CHECK_STATES = {
+  not_checked: "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
+  nothing_found: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+  complete: "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+  incomplete: "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+} as const;
+export type CheckState = keyof typeof CHECK_STATES;
+
+/** The counts of a check, in the order shown, with their fixed labels (evidence_answer.CHECK_COUNTS). */
+export const CHECK_COUNTS = {
+  found: "gefunden",
+  shown: "gezeigt",
+  not_shown: "gelesen und nicht gezeigt",
+  void: "freigegeben, passt nicht mehr zu den Quellen",
+  undecided: "noch nicht entschieden",
+  no_link: "nicht vorlegbar: keine sichtbare Verbindung zur Position",
+  page_check: "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
+  cut: "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
+} as const;
+export type CheckCountKey = keyof typeof CHECK_COUNTS;
+export const CHECK_HEADING = "Stand der Prüfung";
+/** The notices that stand where a role has no approved sentence: only they carry a case. */
+export const ROLE_NOTICES: NoticeCode[] = ["no_reason", "no_in_force", "no_connection", "no_history"];
+
 export const SOURCE_LABELS = {
   amendment_pdf: "Amtliche Änderung (PDF)",
   full_list_pdf: "Analysenliste (PDF)",
@@ -155,6 +181,17 @@ export interface Notice {
   position: string | null;
   column: string | null;
   reference: string | null;
+  check: CheckState | null;
+  check_text: string | null;
+}
+
+/** Counts only, never a sentence, page or row: every row found is in exactly one other count. */
+export type CheckCounts = Record<CheckCountKey, number>;
+
+export interface Check {
+  state: CheckState;
+  text: string;
+  counts: CheckCounts | null;
 }
 
 export type Element = ValueCard | TextCard | CommentaryCard | Notice;
@@ -189,11 +226,13 @@ export interface PositionBlock {
   position: string;
   current: boolean;
   elements: Element[];
+  check: Check | null;
 }
 
 export interface PairBlock {
   positions: string[];
   elements: Element[];
+  check: Check | null;
 }
 
 export interface EvidenceAnswer {
@@ -316,6 +355,8 @@ const CommentaryCardSchema = z
   })
   .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" });
 
+const checkState = z.enum(Object.keys(CHECK_STATES) as [CheckState, ...CheckState[]]);
+
 const NoticeSchema = z
   .strictObject({
     kind: z.literal("notice"),
@@ -324,8 +365,42 @@ const NoticeSchema = z
     position: code.nullable(),
     column: z.string().nullable(),
     reference: z.string().regex(REFERENCE).nullable(),
+    check: checkState.nullable(),
+    check_text: z.string().nullable(),
   })
-  .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" });
+  .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" })
+  .refine((n) => n.check === null || ROLE_NOTICES.includes(n.code), { message: "only a role notice carries a case" })
+  .refine((n) => n.check_text === (n.check === null ? null : CHECK_STATES[n.check]), {
+    message: "a case's text is the fixed one of its state",
+  });
+
+const CheckCountsSchema = z
+  .strictObject({
+    found: count,
+    shown: count,
+    not_shown: count,
+    void: count,
+    undecided: count,
+    no_link: count,
+    page_check: count,
+    cut: count,
+  })
+  .refine(
+    (c) => c.found === c.shown + c.not_shown + c.void + c.undecided + c.no_link + c.page_check + c.cut,
+    { message: "every row found is counted once" },
+  );
+
+/** The state the counts give (evidence_answer._check_state). */
+export function checkStateOf(counts: CheckCounts): CheckState {
+  if (counts.found === 0) return "nothing_found";
+  return counts.void + counts.undecided + counts.no_link + counts.page_check + counts.cut ? "incomplete" : "complete";
+}
+
+const CheckSchema = z
+  .strictObject({ state: checkState, text: z.string(), counts: CheckCountsSchema.nullable() })
+  .refine((c) => c.text === CHECK_STATES[c.state], { message: "a check's text is the fixed one of its state" })
+  .refine((c) => (c.counts === null) === (c.state === "not_checked"), { message: "a searched target has its counts" })
+  .refine((c) => c.counts === null || checkStateOf(c.counts) === c.state, { message: "the state its counts give" });
 
 const ElementSchema = z.discriminatedUnion("kind", [
   ValueCardSchema,
@@ -361,8 +436,17 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
     comparison_key: sha,
   }),
   search: SearchInfoSchema,
-  positions: z.array(z.strictObject({ position: code, current: z.boolean(), elements: z.array(ElementSchema) })),
-  pair: z.strictObject({ positions: z.array(code), elements: z.array(ElementSchema) }).nullable(),
+  positions: z.array(
+    z.strictObject({
+      position: code,
+      current: z.boolean(),
+      elements: z.array(ElementSchema),
+      check: CheckSchema.nullable(),
+    }),
+  ),
+  pair: z
+    .strictObject({ positions: z.array(code), elements: z.array(ElementSchema), check: CheckSchema.nullable() })
+    .nullable(),
   notices: z.array(NoticeSchema),
 });
 
