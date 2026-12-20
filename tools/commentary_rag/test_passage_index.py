@@ -1274,6 +1274,8 @@ HB_AT_FOOT = [
     [(56, "Die Auftragstaxe 4700.00 gilt auch für eine Nachbestellung."), (530, "4")],
 ]
 
+HB_AFTER_BLANK = [*HB_AT_FOOT[:3], [], [(56, HB_AT_FOOT[3][0][1]), (530, "5")]]  # page 4 empty
+
 
 @pytest.mark.parametrize(
     ("pages", "locked", "title"),
@@ -1282,8 +1284,10 @@ HB_AT_FOOT = [
         (HB_RUNS_ON, (3,), None),
         (HB_AT_FOOT, (), "Taxen der Laboratorien"),
         (HB_AT_FOOT, (3,), None),
+        (HB_AFTER_BLANK, (), "Taxen der Laboratorien"),
+        (HB_AFTER_BLANK, (3,), None),
     ],
-    ids=["runs-on", "runs-on-locked", "at-foot", "at-foot-locked"],
+    ids=["runs-on", "runs-on-locked", "at-foot", "at-foot-locked", "blank", "blank-locked"],
 )
 def test_a_passage_keeps_no_section_title_printed_on_a_locked_page(
     open_index, tmp_path, pages, locked, title
@@ -1299,11 +1303,13 @@ def test_a_passage_keeps_no_section_title_printed_on_a_locked_page(
 
     index.ingest([*commentaries, *handbook], exclusions=exclusions)
 
+    last = len(pages)  # the section's text ends on the last page
     found = index.search("Auftragstaxe Nachbestellung", roles=["handbuch"], k=20).hits
     by_place = {h.locator.removeprefix(f"handbuch/{HB}/"): h for h in found}
-    assert (by_place["p4/s2/1"].section, by_place["p4/s2/1"].section_title) == ("2", title)
-    assert all(h.page == 4 for h in found) if locked else len(found) > 1
-    stored = index._db.rows("SELECT section_title FROM {p}passage WHERE page = %s", (4,))
+    there = by_place[f"p{last}/s2/1"]
+    assert (there.section, there.section_title) == ("2", title)
+    assert all(h.page == last for h in found) if locked else len(found) > 1
+    stored = index._db.rows("SELECT section_title FROM {p}passage WHERE page = %s", (last,))
     assert [r["section_title"] for r in stored] == [title]
 
 

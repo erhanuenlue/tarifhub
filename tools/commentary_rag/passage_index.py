@@ -1395,10 +1395,10 @@ class PassageIndex:
         )
         for item in parsed.values():
             item.excluded = exclusions.parts_of(item.source.sha256)
-            first = _first_pages(item.pieces)
+            heading_from = _heading_pages_from(item.pieces)
             item.kept = [
                 replace(p, section_title=None)
-                if _title_maybe_locked(p.section, p.page, first, item.excluded)
+                if _title_maybe_locked(p.section, p.page, heading_from, item.excluded)
                 else p
                 for p in item.pieces
                 if not _locked_part(p.section, p.page, item.excluded)
@@ -2753,26 +2753,31 @@ def _locked_part(section: str | None, page: int, parts: dict[str, list]) -> bool
     return any(section == s or section.startswith(f"{s}.") for s in parts["sections"])
 
 
-def _first_pages(pieces: Sequence[_Piece]) -> dict[str | None, int]:
-    """The first page of each section's passages, locked ones included."""
+def _heading_pages_from(pieces: Sequence[_Piece]) -> dict[str | None, int]:
+    """For each section, the first page its heading may stand on: the page of the passage
+    before the section's first one in reading order (locked ones included), since the heading
+    follows that text; page 1 for the first section."""
 
-    first: dict[str | None, int] = {}
-    for p in pieces:
-        first[p.section] = min(first.get(p.section, p.page), p.page)
-    return first
+    start: dict[str | None, int] = {}
+    previous = 1
+    for p in sorted(pieces, key=lambda p: p.page):  # stable: reading order within a page
+        start.setdefault(p.section, previous)
+        previous = p.page
+    return start
 
 
 def _title_maybe_locked(
-    section: str | None, page: int, first: dict[str | None, int], parts: dict[str, list]
+    section: str | None, page: int, heading_from: dict[str | None, int], parts: dict[str, list]
 ) -> bool:
     """Whether the section title a kept passage carries may be printed on a locked page: a
-    passage continuing its section from an earlier page carries the heading of that page. Fail
-    closed: true when a locked page lies anywhere from the page before the section's first
-    passage (where a heading at the foot of a page stands) to the page before this one."""
+    passage continuing its section from an earlier page carries the heading of that page, which
+    may also stand at the foot of a page, above a page without text. Fail closed: true when a
+    locked page lies anywhere from the first page the heading may stand on to the page before
+    this one."""
 
     if section is None:
         return False
-    return any(q in parts["pages"] for q in range(first[section] - 1, page))
+    return any(q in parts["pages"] for q in range(heading_from[section], page))
 
 
 def _outcome(source: Source, action: str, **fields: object) -> DocumentOutcome:
