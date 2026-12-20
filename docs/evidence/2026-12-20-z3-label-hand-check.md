@@ -1,8 +1,6 @@
 # Z3 hand check of the silver labels: the 28 sampled rows
 
-Interim report 1 (section 4.1) promised that at least 20 percent of the silver labels of the change extractor are checked by hand, and that wrong records are corrected or discarded. This sheet is that check for Erhan to fill in. It holds only training and development material: no sentence of a test family and nothing dated after 2026.
-
-**Status: not filled in.** Nothing below has been checked yet. Until the verdicts exist, the labels stay silver labels ([Z3 page](2026-12-03-z3-change-extractor.md), section Hand check).
+Interim report 1 (section 4.1) promised that at least 20 percent of the silver labels of the change extractor are checked by hand, and that wrong records are corrected or discarded. It holds only training and development material: no sentence of a test family and nothing dated after 2026.
 
 ## How this sheet was made
 
@@ -24,6 +22,8 @@ The criteria are the gold rules of `tools/commentary_rag/extractor_dataset.py` (
 
 Verdict per row, one word: `richtig` (all five right), `korrigieren` (name the field and the right value in the note), `verwerfen` (the record cannot be used, for example the sentence is not about this position). About 40 seconds per row.
 
+Die Korrekturen beziehen sich auf den jeweils zitierten Satz. Die Zeichen zählen ab 0. Bei `[Start, Ende)` ist der Start eingeschlossen und das Ende ausgeschlossen.
+
 ## The rows
 
 ### 1. Sheet row 19: position 1734.00, edition 2022-01-01
@@ -39,9 +39,9 @@ Verdict per row, one word: `richtig` (all five right), `korrigieren` (name the f
 
 > Für medizinische Laboratorien (Position 1734.00) sind hochsensitive Messmethoden auf dem Markt verfügbar und werden eingesetzt.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
-Note:
+Note: Der Satz beschreibt die verfügbaren Messmethoden für 1734.00. Er widerspricht der im Blatt angegebenen Textänderung nicht, nennt sie aber auch nicht ausdrücklich.
 
 ### 2. Sheet row 29: position 3186.10, edition 2022-07-01
 
@@ -56,7 +56,7 @@ Note:
 
 > Das EDI hat entschieden, dass die Position «3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim» ab dem 1. Juli 2022 eine Pflichtleistung der OKP ist.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -73,9 +73,9 @@ Note:
 
 > Da es sich um einen Biomarker handelt, der in sehr geringen Mengen im Blut zirkuliert, ist die Vergütung der Position 1563.00 beschränkt auf Quantifizierungsmethoden von Methoxytyramin, die hochempfindlich, aber teurer sind.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[87, 224)` ab «ist die Vergütung» bis «aber teurer sind.» Erst der Relativsatz präzisiert, welche Methoden vergütet werden. Reason span `[0, 85)` «Da es sich um einen Biomarker handelt, der in sehr geringen Mengen im Blut zirkuliert». Die geringe Konzentration erklärt die erforderliche Empfindlichkeit.
 
 ### 4. Sheet row 36: position 6241.55, edition 2022-07-01
 
@@ -90,7 +90,7 @@ Note:
 
 > Die Positionen der Analysenliste (AL) zur Bestimmung von familiären BRCA1/2-Mutationen (6241.55 und 6241.56) können in den präventiven Indikationen verrechnet werden.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -107,9 +107,9 @@ Note:
 
 > 2.5 Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1636.00 «Protein-Elektrophorese», 1637.00 «Protein-Elektrophorese nach Anreicherung», Korrekturen in der Rubrik «Analysetechnik» der Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1637.00 «Protein-Elektrophorese nach Anreicherung» und Streichung der Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» aus dem Laborbereich Klinische Immunologie.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[4, 496)` ab «Ergänzung des Laborbereichs» bis zum Ende der zweiten Nennung von 1637.00. Bei dieser Position wird der Laborbereich ergänzt und die Rubrik «Analysetechnik» korrigiert. Die anschliessende Streichung betrifft andere Positionen.
 
 ### 6. Sheet row 43: position 1369.00, edition 2022-07-01
 
@@ -124,9 +124,9 @@ Note:
 
 > 2.5 Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1636.00 «Protein-Elektrophorese», 1637.00 «Protein-Elektrophorese nach Anreicherung», Korrekturen in der Rubrik «Analysetechnik» der Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1637.00 «Protein-Elektrophorese nach Anreicherung» und Streichung der Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» aus dem Laborbereich Klinische Immunologie.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[501, 678)` ab «Streichung der Positionen» bis «aus dem Laborbereich Klinische Immunologie.» Die Streichung betrifft nur die Zuordnung von 1369.00 zu diesem Laborbereich. `art` bleibt `text`.
 
 ### 7. Sheet row 46: position 6701.90, edition 2022-07-01
 
@@ -141,9 +141,9 @@ Note:
 
 > 2.5 Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1636.00 «Protein-Elektrophorese», 1637.00 «Protein-Elektrophorese nach Anreicherung», Korrekturen in der Rubrik «Analysetechnik» der Positionen 1530.00 «Leukozyten-Verträglichkeit, jeder weitere Spender», 1531.00 «Leukozyten-Verträglichkeit, erster Spender», 1637.00 «Protein-Elektrophorese nach Anreicherung» und Streichung der Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» aus dem Laborbereich Klinische Immunologie.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[501, 678)` ab «Streichung der Positionen» bis «aus dem Laborbereich Klinische Immunologie.» Erst der Anfang der Aufzählung zeigt, dass die Zuordnung von 6701.90 zu diesem Laborbereich entfällt. `art` bleibt `text`.
 
 ### 8. Sheet row 57: position 1531.00, edition 2022-07-01
 
@@ -158,9 +158,9 @@ Note:
 
 > Die Rubrik «Analysetechnik» der Positionen 1530.00, 1531.00 und 1637.00 wird redaktionell leicht angepasst.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 107)` umfasst den ganzen Satz. Am Anfang steht, welche Rubrik bei 1531.00 redaktionell angepasst wird («Analysetechnik»).
 
 ### 9. Sheet row 61: position 1901.00, edition 2022-07-01
 
@@ -175,7 +175,7 @@ Note:
 
 > Der Wortlaut der Rubrik «Analysematerial» der Positionen 1901.00 - 1901.40 wird angepasst, da die Begriffe «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -192,7 +192,7 @@ Note:
 
 > 3.2 Position 3422.00 «Diphtherie-Toxin» Die Bezeichnung der Position wird angepasst.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -209,9 +209,9 @@ Note:
 
 > 3.3 Position 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl. 13C-Harnstoff» Die Version des Epidemiengesetzes, auf die sich diese Positionen beziehen, wurde aktualisiert.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 192)` umfasst den ganzen Satz bis «wurde aktualisiert.» Im bisherigen Ausschnitt fehlt die Aussage zur Aktualisierung des Gesetzesverweises.
 
 ### 12. Sheet row 74: position 6401.58, edition 2023-01-01
 
@@ -226,9 +226,9 @@ Note:
 
 > Diese Untersuchungen können zulasten der OKP durchgeführt werden, wenn sie mittels Sequenzierung nach Sanger erfolgen (Positionen 6400.58 und 6401.58).
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 151)` umfasst den ganzen Satz. Der Hauptsatz nennt die Kostenübernahme durch die OKP. Die Sanger-Sequenzierung ist die Bedingung dafür. Reason span bleibt `none`.
 
 ### 13. Sheet row 77: position 3332.00, edition 2023-01-01
 
@@ -243,9 +243,9 @@ Note:
 
 > 2.1 Position 3344.00 «Quantitative Bakteriologie»: Aufhebung der Nichtkumulierbarkeitsregel Das Kumulationsverbot der Position 3344.00 «Quantitative Bakteriologie» mit den Positionen 3330.00 «Urin, Eintauch-Objektträger» und 3332.00 «Urin, nativ oder konserviert inkl. Keimzählung» wird gestrichen, weil diese Position nur für andere Materialien als Urin und die Positionen 3330.00 oder 3332.00 nur für Urin zu Lasten der obligatorischen Krankenpflegeversicherung (OKP) verrechnet werden dürfen.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
-Note:
+Note: Der «weil»-Satz erklärt die Aufhebung des Kumulationsverbots bei 3344.00. Die Position 3332.00 dient als Vergleich. Für sie bleiben beide Spans `none`.
 
 ### 14. Sheet row 80: position 1749.00, edition 2023-01-01
 
@@ -260,7 +260,7 @@ Note:
 
 > 2.4 Position 1749.00 «Vitamin B12 bzw. Cobalamin»: Evaluation von Einschränkungen zur Kostenübernahme Die Anzahl der Bestimmungen des Vitamin B12 Spiegels in der Schweiz ist, ohne klar erkennbare Änderung der medizinischen Notwendigkeit, stark angestiegen.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -277,7 +277,7 @@ Note:
 
 > 2.1 Neue Positionen 3191.00 und 3191.10 Affenpockenvirus (Monkeypox virus) Die Affenpocken sind eine Krankheit, die normalerweise von Tieren auf Menschen übertragen wird und für Einzelfälle und kleine Epidemien in Afrika verantwortlich ist.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -294,9 +294,9 @@ Note:
 
 > Die Position 6605.64 wird wie folgt geändert: - Sie ist nicht mehr mit den Positionen zur serologischen HLA-Typisierung (1419.00 und 1420.00) kumulierbar, und - Der Auflösungsgrad wird bei der maximalen Anzahl der Male berücksichtigt, die die Position 6605.64 pro Primärprobe verrechnet werden kann (max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung).
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
-Note:
+Note: Der Ausschnitt belegt die aufgehobene Kumulierbarkeit vollständig. Die Obergrenzen je Primärprobe sind eine zweite, eigenständige Regel. 9 und 14 sind Anzahlen.
 
 ### 17. Sheet row 90: position 1419.00, edition 2023-07-01
 
@@ -311,9 +311,9 @@ Note:
 
 > Die Position 6605.64 wird wie folgt geändert: - Sie ist nicht mehr mit den Positionen zur serologischen HLA-Typisierung (1419.00 und 1420.00) kumulierbar, und - Der Auflösungsgrad wird bei der maximalen Anzahl der Male berücksichtigt, die die Position 6605.64 pro Primärprobe verrechnet werden kann (max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung).
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 153)` ab «Die Position 6605.64» bis «kumulierbar». Erst der Satzanfang klärt, auf welche Position sich «Sie» bezieht und womit 1419.00 nicht mehr kumulierbar ist.
 
 ### 18. Sheet row 92: position 6605.64, edition 2023-07-01
 
@@ -328,7 +328,7 @@ Note:
 
 > Die so geänderte Position 6605.64 tritt am 1. Juli 2023 in Kraft.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -345,9 +345,9 @@ Note:
 
 > Die Position 1734.01 bleibt noch bis zum 31. Dezember 2024 für den Ausschluss eines Myokardinfarkts ohne ST-Streckenhebung zu 29.1 Taxpunkten verrechenbar, jedoch nur bei Symptomen, die seit mehr als 6 Stunden auftreten, dies in Verbindung mit einem völlig normalen Elektrokardiogramm (EKG) und einem schwachen Verdacht auf einen akuten Myokardinfarkt.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 352)` umfasst den ganzen Satz. Der Zusatz «jedoch nur» schränkt die Verrechenbarkeit ein. Symptomdauer, EKG und Verdachtsgrad gehören deshalb zum Beleg. TP bleibt `none to 29.1`. Der Satz nennt keinen Grund für die Änderung.
 
 ### 20. Sheet row 106: position 3189.00, edition 2024-01-01
 
@@ -362,9 +362,9 @@ Note:
 
 > 2.1 Positionen 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung und 3189.00 SARS-Coronavirus-2 (SARS-CoV-2), Ig oder IgG: Definitive Aufnahme in die Analysenliste (AL) Die Positionen 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung und 3189.00 SARSCoronavirus-2 (SARS-CoV-2), Ig oder IgG wurden am 1. Januar 2022 in die AL aufgenommen.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 175)` umfasst die Überschrift bis «Definitive Aufnahme in die Analysenliste (AL)». Sie nennt «Ig oder IgG» und die definitive Aufnahme. Die erste Aufnahme erfolgte laut Folgesatz bereits 2022. `art` bleibt `text`.
 
 ### 21. Sheet row 109: position 6241.55, edition 2024-07-01
 
@@ -379,9 +379,9 @@ Note:
 
 > 2.4 Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: Erweiterung auf zielgerichtete Therapien Die häufigste vorkommende Erbkrankheit in Zusammenhang mit Brust- und Eierstockkrebs ist das Brust- und Eierstockkrebssyndrom welches bei Frauen ein erhöhtes Risiko für Brust- und Eierstockkrebs, sowie bei Männern ein erhöhtes Risiko für Prostata- und Brustkrebs verursacht.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 144)` umfasst die Überschrift ab «2.4 Positionen» bis «Erweiterung auf zielgerichtete Therapien». Erst damit ist die Erweiterung für 6241.55 belegt.
 
 ### 22. Sheet row 110: position 6241.56, edition 2024-07-01
 
@@ -396,9 +396,9 @@ Note:
 
 > 2.4 Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: Erweiterung auf zielgerichtete Therapien Die häufigste vorkommende Erbkrankheit in Zusammenhang mit Brust- und Eierstockkrebs ist das Brust- und Eierstockkrebssyndrom welches bei Frauen ein erhöhtes Risiko für Brust- und Eierstockkrebs, sowie bei Männern ein erhöhtes Risiko für Prostata- und Brustkrebs verursacht.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 144)` umfasst die Überschrift ab «2.4 Positionen» bis «Erweiterung auf zielgerichtete Therapien». Die Nummer 6241.56 allein enthält keine Aussage.
 
 ### 23. Sheet row 111: position 6241.60, edition 2024-07-01
 
@@ -413,7 +413,7 @@ Note:
 
 > 2.4 Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2»: Erweiterung auf zielgerichtete Therapien Die häufigste vorkommende Erbkrankheit in Zusammenhang mit Brust- und Eierstockkrebs ist das Brust- und Eierstockkrebssyndrom welches bei Frauen ein erhöhtes Risiko für Brust- und Eierstockkrebs, sowie bei Männern ein erhöhtes Risiko für Prostata- und Brustkrebs verursacht.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -430,9 +430,9 @@ Note:
 
 > In der Analysenliste fungieren die Positionen 6241.55, 6241.56 und 6241.60 «Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2» zum Nachweis von Keimbahnmutationen bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebserkrankung bei Patienten und Patientinnen und deren Angehörigen ersten Grades.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): korrigieren
 
-Note:
+Note: Evidence span `[0, 327)` umfasst den ganzen Satz bis «Angehörigen ersten Grades.» Erst der vollständige Satz nennt den Zweck von 6241.55 und den betroffenen Personenkreis. Eine Änderung wird hier nicht ausdrücklich beschrieben.
 
 ### 25. Sheet row 118: position 1734.01, edition 2025-01-01
 
@@ -447,7 +447,7 @@ Note:
 
 > Nach diesem Datum wird die Position 1734.01 aus der Analysenliste gestrichen.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -464,9 +464,9 @@ Note:
 
 > 2.3 Position 6402.54 «Polymorphismusbestimmung bei Chimärismusüberwachung nach Stammzelltransplantation»: Wiederherstellung des Fachbereich Klinische Immunologie Rund 300 Hämatopoetische Stammzelltransplantationen werden in der Schweiz jährlich zur kurativen Therapie diverser hämatologischer Erkrankungen durchgeführt, wobei bei Empfängern von allogenen hämatopoetischen Stammzellen zur Einschätzung des Rezidivrisikos und um eine mögliche Transplantationsabstossung festzustellen, regelmässig eine Chimärismusüberwachung gemacht wird.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
-Note:
+Note: Reason span bleibt `none`. Die Einschätzung des Rezidivrisikos und das Erkennen einer Abstossung erklären den Zweck der Überwachung. Der Satz lässt offen, warum der Fachbereich Klinische Immunologie wiederhergestellt wurde.
 
 ### 27. Sheet row 128: position 6011.08, edition 2025-01-01
 
@@ -481,7 +481,7 @@ Note:
 
 > Weitere Ausnahmen sind die Positionen 6010.08, 6011.08 und 6012.08 «Nachträgliche bioinformatische Auswertung von Sequenzierdaten inkl. Resultaterstellung» für die unterschiedliche Anzahl von Genen welche nachträglich bioinformatisch ausgewertet werden.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
@@ -498,14 +498,14 @@ Note:
 
 > Weitere Ausnahmen sind die Positionen 6010.08, 6011.08 und 6012.08 «Nachträgliche bioinformatische Auswertung von Sequenzierdaten inkl. Resultaterstellung» für die unterschiedliche Anzahl von Genen welche nachträglich bioinformatisch ausgewertet werden.
 
-Verdict (richtig / korrigieren / verwerfen):
+Verdict (richtig / korrigieren / verwerfen): richtig
 
 Note:
 
 ## Result
 
-Checked by: 
+Checked by: Erhan Uenlue
 
-Date: 
+Date: 2026-12-20
 
-Count: ___ of 28 `richtig`, ___ `korrigieren`, ___ `verwerfen`. The count and the corrections go into the Z3 page (section Hand check); the records file stays as pinned, and a correction becomes a new dataset version.
+Count: 15 of 28 `richtig`, 13 `korrigieren`, 0 `verwerfen`.
