@@ -11,7 +11,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z22",
+      "approval": "block1-78cb5f3cf141:Z22",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/5"
@@ -20,7 +20,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z23",
+      "approval": "block1-78cb5f3cf141:Z23",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/5"
@@ -32,7 +32,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z25",
+      "approval": "block1-78cb5f3cf141:Z25",
       "segments": [
        {
         "passage_id": "2026-07-01/p7/s2.5/1"
@@ -41,7 +41,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z17",
+      "approval": "block1-78cb5f3cf141:Z17",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -50,7 +50,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z19",
+      "approval": "block1-78cb5f3cf141:Z19",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -59,7 +59,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z20",
+      "approval": "block1-78cb5f3cf141:Z20",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -68,7 +68,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z21",
+      "approval": "block1-78cb5f3cf141:Z21",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/3"
@@ -100,7 +100,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z02",
+      "approval": "block1-78cb5f3cf141:Z02",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.4/2"
@@ -109,7 +109,16 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z05",
+      "approval": "block1-78cb5f3cf141:Z04",
+      "segments": [
+       {
+        "passage_id": "2026-07-01/p5/s2.4/2"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "approval": "block1-78cb5f3cf141:Z05",
       "segments": [
        {
         "passage_id": "2026-07-01/p5/s2.4/3"
@@ -118,7 +127,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z01",
+      "approval": "block1-78cb5f3cf141:Z01",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.4/1"
@@ -127,10 +136,19 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z09",
+      "approval": "block1-78cb5f3cf141:Z09",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "approval": "block1-78cb5f3cf141:Z10",
+      "segments": [
+       {
+        "passage_id": "2026-07-01/p6/s2.5/3"
        }
       ]
      }
@@ -140,12 +158,12 @@
      "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 16,
-      "shown": 4,
+      "shown": 6,
       "not_shown": 7,
       "void": 0,
       "undecided": 0,
       "no_link": 3,
-      "page_check": 2,
+      "page_check": 0,
       "cut": 0
      }
     }
@@ -159,7 +177,7 @@
    "elements": [
     {
      "kind": "commentary",
-     "approval": "block1-be20388a7a58:Z34",
+     "approval": "block1-78cb5f3cf141:Z34",
      "segments": [
       {
        "passage_id": "2026-07-01/p6/s2.5/5"
@@ -168,7 +186,7 @@
     },
     {
      "kind": "commentary",
-     "approval": "block1-be20388a7a58:Z35",
+     "approval": "block1-78cb5f3cf141:Z35",
      "segments": [
       {
        "passage_id": "2026-07-01/p6/s2.5/5"
@@ -180,7 +198,7 @@
     },
     {
      "kind": "commentary",
-     "approval": "block1-be20388a7a58:Z33",
+     "approval": "block1-78cb5f3cf141:Z33",
      "segments": [
       {
        "passage_id": "2026-07-01/p6/s2.5/2"
@@ -276,7 +294,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z26",
+      "approval": "block1-78cb5f3cf141:Z26",
       "segments": [
        {
         "passage_id": "2026-07-01/p3/s2.2/1"
@@ -285,7 +303,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z27",
+      "approval": "block1-78cb5f3cf141:Z27",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.2/1"
@@ -323,7 +341,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z28",
+      "approval": "block1-78cb5f3cf141:Z28",
       "segments": [
        {
         "passage_id": "2026-07-01/p3/s2.2/1"
@@ -332,7 +350,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z29",
+      "approval": "block1-78cb5f3cf141:Z29",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.2/1"
@@ -367,7 +385,7 @@
    "elements": [
     {
      "kind": "commentary",
-     "approval": "block1-be20388a7a58:Z36",
+     "approval": "block1-78cb5f3cf141:Z36",
      "segments": [
       {
        "passage_id": "2026-07-01/p3/s2.2/1"
@@ -463,7 +481,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z02",
+      "approval": "block1-78cb5f3cf141:Z02",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.4/2"
@@ -472,7 +490,16 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z05",
+      "approval": "block1-78cb5f3cf141:Z04",
+      "segments": [
+       {
+        "passage_id": "2026-07-01/p5/s2.4/2"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "approval": "block1-78cb5f3cf141:Z05",
       "segments": [
        {
         "passage_id": "2026-07-01/p5/s2.4/3"
@@ -481,7 +508,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z01",
+      "approval": "block1-78cb5f3cf141:Z01",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.4/1"
@@ -490,10 +517,19 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z09",
+      "approval": "block1-78cb5f3cf141:Z09",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "approval": "block1-78cb5f3cf141:Z10",
+      "segments": [
+       {
+        "passage_id": "2026-07-01/p6/s2.5/3"
        }
       ]
      }
@@ -503,12 +539,12 @@
      "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 16,
-      "shown": 4,
+      "shown": 6,
       "not_shown": 7,
       "void": 0,
       "undecided": 0,
       "no_link": 3,
-      "page_check": 2,
+      "page_check": 0,
       "cut": 0
      }
     }
@@ -584,7 +620,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z22",
+      "approval": "block1-78cb5f3cf141:Z22",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/5"
@@ -593,7 +629,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z23",
+      "approval": "block1-78cb5f3cf141:Z23",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/5"
@@ -605,7 +641,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z25",
+      "approval": "block1-78cb5f3cf141:Z25",
       "segments": [
        {
         "passage_id": "2026-07-01/p7/s2.5/1"
@@ -614,7 +650,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z17",
+      "approval": "block1-78cb5f3cf141:Z17",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -623,7 +659,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z19",
+      "approval": "block1-78cb5f3cf141:Z19",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -632,7 +668,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z20",
+      "approval": "block1-78cb5f3cf141:Z20",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/2"
@@ -641,7 +677,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z21",
+      "approval": "block1-78cb5f3cf141:Z21",
       "segments": [
        {
         "passage_id": "2026-07-01/p6/s2.5/3"
@@ -738,7 +774,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z26",
+      "approval": "block1-78cb5f3cf141:Z26",
       "segments": [
        {
         "passage_id": "2026-07-01/p3/s2.2/1"
@@ -747,7 +783,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z27",
+      "approval": "block1-78cb5f3cf141:Z27",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.2/1"
@@ -847,7 +883,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z28",
+      "approval": "block1-78cb5f3cf141:Z28",
       "segments": [
        {
         "passage_id": "2026-07-01/p3/s2.2/1"
@@ -856,7 +892,7 @@
      },
      {
       "kind": "commentary",
-      "approval": "block1-be20388a7a58:Z29",
+      "approval": "block1-78cb5f3cf141:Z29",
       "segments": [
        {
         "passage_id": "2026-07-01/p4/s2.2/1"

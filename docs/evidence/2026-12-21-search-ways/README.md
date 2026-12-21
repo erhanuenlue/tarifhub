@@ -1,9 +1,8 @@
 # Was bringt die Nachsuche auf der Produktseite?
 
-**Zwischenstand vom 21. Dezember 2026 vor der Messung.** Die Zählung hat noch nicht begonnen.
-Die folgenden Zahlen prüfen die Vorbereitung. Sie entscheiden noch nicht über die Vorgabe.
-Der [Messplan](manifest.json) ist ein Entwurf. Die Seitenprüfung wird vor der Zählung aktualisiert.
-Danach werden die Ausgangswerte neu ermittelt und der Messplan separat festgeschrieben.
+**Vorbereitung vom 21. Dezember 2026.** Die [neue Seitenprüfung](../2026-12-21-footnote-page-check.md)
+und Erhans Freigaben für Z04 und Z10 sind in den Ausgangswerten enthalten. Die [Präregistrierung](manifest.json)
+legt vor der Zählung fest, wie wir die beiden Suchwege vergleichen.
 
 ## Was wir vergleichen
 
@@ -23,20 +22,20 @@ Damit bleiben Frage, Vergleich und Reihenfolge beim Wechsel des Suchwegs gleich.
 
 ## Vorprüfung ohne Modell
 
-Für den Produktstand `3b8ad912` stimmen die ersten zehn Treffer der vollständigen Rangliste bei
+Für den Produktstand `2c1e933a` stimmen die ersten zehn Treffer der vollständigen Rangliste bei
 allen sechs von sechs Fragen mit der einfachen Suche überein. Die Ranglisten beruhen auf den gespeicherten
 Fragevektoren. «Ganz gefunden» verlangt für einen Satz sämtliche Passagen seiner Teile.
 Der letzte Rang nennt bei einer Lücke die Stelle, an der der Satz erstmals vollständig belegt ist.
 
 | Frage | Alle angezeigten Einheiten | Ganz gefundene Kommentarsätze in den ersten zehn | Erst später vollständig, je Satz ein Rang |
 |---|---:|---:|---|
-| Paar A, 4700.00 und 1368.00 | 19 | 12 von 14 | 13 und 16 |
+| Paar A, 4700.00 und 1368.00 | 21 | 12 von 16 | 13, 13, 16 und 17 |
 | Paar B, 1012.00 und 1745.00 | 15 | 5 von 5 | keine |
-| 4700.00 | 6 | 2 von 4 | 11 und 16 |
+| 4700.00 | 8 | 2 von 6 | 11, 15, 16 und 19 |
 | 1368.00 | 9 | 6 von 7 | 11 |
 | 1012.00 | 6 | 2 von 2 | keine |
 | 1745.00 | 6 | 2 von 2 | keine |
-| Summe der sechs Antworten | 61 | 29 von 34 | 5 von 34 Sätzen bei 3 von 6 Fragen |
+| Summe der sechs Antworten | 65 | 29 von 38 | 9 von 38 Sätzen bei 3 von 6 Fragen |
 
 Jede Anzeige zählt einmal pro Frage. Derselbe Satz kann im Paar und bei einer Einzelfrage vorkommen.
 Die übrigen Einheiten sind Werte, Wortlaut, Hinweise und der Stand der Prüfung. Die Suchquote bezieht sich
@@ -44,6 +43,7 @@ nur auf die Kommentarsätze. Die vollständigen ersten Ränge und die Ränge fü
 
 ## Drei Probeläufe durch die Konsole, alle von der Zählung ausgeschlossen
 
+Die Probeläufe fanden auf `3b8ad912` vor den beiden neuen Freigaben statt. Deshalb hat Paar A hier zwei Sätze weniger.
 Playwright hat für jeden Probelauf einen neuen Browser geöffnet, den vorbereiteten Vergleich und Paar A gewählt,
 den Suchweg und «Feste Reihenfolge» angeklickt und die fertige Seite sowie die Antworten der API erfasst.
 Alle drei Ansichten zeigten dieselben 19 von 19 Einheiten in derselben Reihenfolge. Beide Agent-Antworten
@@ -98,7 +98,7 @@ python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 
 | Datei | Was sie belegt |
 |---|---|
-| [manifest.json](manifest.json) | Entwurf mit Fragen, Reihenfolge, Hypothesen, Regeln, Modellversionen, Ports und Prüfsummen |
+| [manifest.json](manifest.json) | Messplan mit Fragen, Reihenfolge, Hypothesen, Regeln, Modellversionen, Ports und Prüfsummen |
 | [offline-inputs.json](offline-inputs.json), [rankings.json](rankings.json), [offline.json](offline.json) | Für die Rechnung nötige Felder der sechs Antworten, vollständige Ranglisten und daraus berechnete Ausgangswerte |
 | `dry/` | Drei getrennt markierte Probeläufe mit der gelieferten Belegantwort, den angezeigten Einheiten, Zeiten und Nutzungsdaten |
 | `scripts/live/` | Kopie und Prüfung der Originale, Offline-Ranglisten, API- und Konsolenstart, Messplan und Playwright-Treiber |
