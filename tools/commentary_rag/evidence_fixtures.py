@@ -8,7 +8,7 @@ The answers are recorded through the route itself (TestClient), with every model
 
 ``block1``: the inputs the answer is built from, for the offline regression tests of the approved
 block 1 (test_evidence_block1.py): the four positions' stored briefs, the July commentary's stored
-passages and the lines of its pages that the sheet's rows name, and the four positions' workbook
+passages, the page lines and the exact footnote calls on those pages, and the four positions' workbook
 rows. All of it is the public BAG material of the development comparison.
 
     TARIFHUB_ANALYST_STORE_URL=sqlite:///... TARIFHUB_DB_URL=sqlite:///... \\
@@ -132,10 +132,14 @@ def block1() -> int:
     }
     documents = {sha for sha, _ in named}
     records = {k: r for k, r in records.items() if r["document_sha256"] in documents}
+    layout = evidence_cut.PdfLayout({sha: analyst_api.DOCUMENTS.verified(sha, approved)[0] for sha in documents})
     lines = {}
+    markers = {}
     for sha, page in sorted(named):
-        data, _ = analyst_api.DOCUMENTS.verified(sha, approved)
-        lines[f"{sha}/{page}"] = [list(line.words) for line in evidence_cut.PdfLayout({sha: data}).lines(sha, page)]
+        page_key = f"{sha}/{page}"
+        lines[page_key] = [list(line.words) for line in layout.lines(sha, page)]
+        words = (w for line in lines[page_key] for w in line)
+        markers[page_key] = [(i, str(w)) for i, w in enumerate(words) if isinstance(w, evidence_cut.FootnoteMark)]
     rows = {}
     for position, brief in briefs.items():
         for anchor in brief["anchors"]:
@@ -152,6 +156,7 @@ def block1() -> int:
         "briefs": briefs,
         "records": dict(sorted(records.items())),
         "lines": lines,
+        "markers": markers,
         "rows": rows,
     }
     BLOCK1.write_text(json.dumps(body, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

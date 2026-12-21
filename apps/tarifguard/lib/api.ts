@@ -198,23 +198,26 @@ export class ServingError extends Error {
   }
 }
 
-function baseUrl(): string {
-  const url = process.env.SERVING_BASE_URL;
-  if (!url) {
-    throw new Error(
-      "SERVING_BASE_URL is not set — point it at the deterministic serving API " +
-        "(see apps/tarifguard/.env.example)."
-    );
+/** No response from the data service. A real HTTP 502 still follows the HTTP error path. */
+export class ServingUnavailable extends ServingError {
+  constructor() {
+    super(502, "Die Tarifdaten sind nicht erreichbar: Der Datendienst antwortet nicht. Der Change Analyst ist davon nicht betroffen.");
   }
-  return url.replace(/\/+$/, "");
 }
 
 async function getJson<T>(path: string): Promise<T> {
-  const res = await fetch(`${baseUrl()}${path}`, {
-    headers: { accept: "application/json" },
-    // Tariff facts are frozen; a short cache is safe and keeps the UI snappy.
-    next: { revalidate: 30 },
-  });
+  const url = process.env.SERVING_BASE_URL?.replace(/\/+$/, "");
+  if (!url) throw new ServingUnavailable();
+  let res: Response;
+  try {
+    res = await fetch(`${url}${path}`, {
+      headers: { accept: "application/json" },
+      // Tariff facts are frozen; a short cache is safe and keeps the UI snappy.
+      next: { revalidate: 30 },
+    });
+  } catch {
+    throw new ServingUnavailable();
+  }
   if (!res.ok) {
     throw new ServingError(res.status, `serving GET ${path} -> ${res.status}`);
   }

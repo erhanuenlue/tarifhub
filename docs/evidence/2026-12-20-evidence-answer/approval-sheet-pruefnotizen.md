@@ -47,3 +47,12 @@ Die Seitenzahlen beziehen sich auf die deutsche Ausgabe. Die Spalten Januar und 
 **Hinweise zur Wiedergabe.** Im Leitfaden fehlen die Seiten 5 und 19 des Änderungs-PDFs. An beiden Stellen ist die letzte Ziffer des Jahres 2022 gestrichen und durch eine 6 ersetzt. Die reine Textextraktion zieht beide Ziffern zusammen. Der Kommentar schreibt in T18 «SVMT», die Listen und Arbeitsmappen schreiben «SVTM». In T11 entfällt im Bogen der Bindestrich am Zeilenende von «Neugeborenen-Screening». Die Normalisierung folgt dem Leitfaden. Die Originaltexte im Bogen blieben unverändert.
 
 **Formale Prüfung.** Die 16 unterschiedlichen Sätze wurden mit den gespeicherten Passagen und den PDF-Seiten abgeglichen. Alle 28 Entscheidungen haben genau eine Rolle. Bei «nicht zeigen» ist nur dieses Kästchen markiert. Für die anderen 18 Blöcke sind Satzgrenzen und je eine Brücke pro Position bestätigt. Die 36 Prüfsummen im Bogen blieben unverändert.
+
+## Ergänzung vom 21. Dezember 2026
+
+Erhans Freigaben für die Fassung `block1-78cb5f3cf141` ergänzen die bisherigen Entscheidungen um zwei Sätze.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 5 · T04 | Z04 · Grund | Der erste Aufzählungspunkt begründet die Kürzung der Auftragstaxe um CHF 5 ausdrücklich mit dem Gebot der Wirtschaftlichkeit und Billigkeit, wobei die direkte Nennung der Auftragstaxe den Bezug zur Position 4700.00 über Brücke c herstellt. |
+| 6 · T10 | Z10 · Vorgeschichte | Der Satz beschreibt die frühere Empfehlung des Runden Tisches zur Senkung der Auftragstaxe um CHF 10, ohne einen aktuellen Entscheid festzuhalten, wobei die direkte Nennung der Auftragstaxe den Bezug zur Position 4700.00 über Brücke c herstellt. |

@@ -1,0 +1,100 @@
+{
+  "tag": "V03",
+  "codes": [
+    "1012.00",
+    "1745.00"
+  ],
+  "status": 200,
+  "outcome": "answer",
+  "run_id": "ca-20261220T121548Z-952fe925",
+  "elapsed_ms": 46402,
+  "label": {
+    "origin": "LIVE",
+    "route": "lokales Modell",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "date": "20. Dezember 2026",
+    "id": "ca-20261220T121548Z-952fe925",
+    "outcome": null,
+    "headline": "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem."
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "route": "local",
+  "usage": {
+    "calls": 1,
+    "input_tokens": 3360,
+    "output_tokens": 844,
+    "counted_input_tokens": 3360
+  },
+  "accounting": {
+    "accounts": [
+      {
+        "provider": "local",
+        "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+        "requests": 2,
+        "attempts": 0,
+        "cost_usd": 0
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6-luna",
+        "requests": 5,
+        "attempts": 5,
+        "failed": 0,
+        "cost_usd": 0.000996
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6.3-astra",
+        "requests": 1,
+        "attempts": 1,
+        "failed": 0,
+        "cost_usd": 0.038344
+      },
+      {
+        "provider": "openai",
+        "who": "second check V1b gpt-6.3-astra (enforced)",
+        "requests": 1,
+        "attempts": 1,
+        "failed": 0,
+        "cost_usd": 0.040736
+      }
+    ],
+    "total_usd": 0.080076
+  },
+  "released": 1,
+  "opened": [
+    {
+      "n": 1,
+      "label": "Änderungsdokument S. 5 öffnen",
+      "ms": 180,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "label": "Änderungsdokument S. 19 öffnen",
+      "ms": 166,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "label": "Kommentar S. 3",
+      "ms": 145,
+      "ok": true
+    }
+  ],
+  "units": [
+    {
+      "kind": "official",
+      "text": "Position 1012.00:\nTaxpunkte unverändert; veröffentlichter Text geändert (Bemerkungen), Wortlaut vorher und nachher oben unter «Belege der Frage»; gültig ab 1. Juli 2026 (Stichtag der Fassung)\nÄnderungsdokument S. 5 öffnen"
+    },
+    {
+      "kind": "official",
+      "text": "Position 1745.00:\nTaxpunkte unverändert; veröffentlichter Text geändert (Bemerkungen), Wortlaut vorher und nachher oben unter «Belege der Frage»; gültig ab 1. Juli 2026 (Stichtag der Fassung)\nÄnderungsdokument S. 19 öffnen"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.\nbestätigt (Prüfmodelle)\nKommentar S. 3"
+    }
+  ],
+  "text": "Amtliche Änderung (aus dem Brief, nicht vom Modell)\n\nPosition 1012.00:\nTaxpunkte unverändert; veröffentlichter Text geändert (Bemerkungen), Wortlaut vorher und nachher oben unter «Belege der Frage»; gültig ab 1. Juli 2026 (Stichtag der Fassung)\nÄnderungsdokument S. 5 öffnen\n\nPosition 1745.00:\nTaxpunkte unverändert; veröffentlichter Text geändert (Bemerkungen), Wortlaut vorher und nachher oben unter «Belege der Frage»; gültig ab 1. Juli 2026 (Stichtag der Fassung)\nÄnderungsdokument S. 19 öffnen\n\nLIVE\nlokales Modell\nqwen3:4b-instruct-2507-q4_K_M\n20. Dezember 2026\nca-20261220T121548Z-952fe925\n\nLauf ca-20261220T121548Z-952fe925\nneu erzeugt\nlokal: qwen3:4b-instruct-2507-q4_K_M\nUSD 0.000000\n46.4 s\nSuchen: Modell 0, Dienst 0 von 2\n\n1 von 5 Aussagen des Modells geprüft und übernommen\n\nCode-Prüfungen und Quellenprüfung durch 2 Prüfmodelle (5.1 s, USD 0.0393). Zweite Prüfung von 1 Aussage (8.1 s, USD 0.0407).\n\nDie Änderungen in den Positionen 1012.00 und 1745.00 betreffen die Aktualisierung des Referenzdokumentes und sind im Zusammenhang mit der Verwendung von immunhämatologischen und molekularen Untersuchungen an Patientenblutproben verankert.\nbestätigt (Prüfmodelle)\nKommentar S. 3\n\nNicht übernommen (4)\n\nAussage 1: zurückgehalten. Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen.\nAussage 2: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.\nAussage 4: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.\nAussage 5: nicht bestätigt. Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt.\n\n5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».\n\nJede übernommene Aussage ist bestätigt; bei jeder steht, von wem.\n\nDer Code prüft bei jeder Aussage, ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt; ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt; ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist; ob eine genannte Passage die Zahlen der Aussage enthält; ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht; ob sie eine Änderung verneint, die der Brief belegt. Alles Weitere entscheiden die Prüfmodelle.\n\n1012.00: amtliche Änderung nicht genannt · Kommentar zitiert\n1745.00: amtliche Änderung nicht genannt · Kommentar zitiert\nbestätigt (Prüfmodelle): Alle Prüfmodelle bewerten die Aussage als in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet und ihre Belege wörtlich aus diesen Passagen zitiert.\nzurückgehalten: Eine Prüfung hält die Aussage zurück: Der Code konnte sie anhand der amtlichen Belege nicht bestätigen, ein Prüfmodell bewertet sie als widersprüchlich, sie zitiert keine passende Passage, oder die Prüfung konnte sie nicht eindeutig zuordnen. Sie ist nicht Teil der Antwort.\nnicht bestätigt: Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt, oder die Zahlenprüfung konnte eine ihrer Angaben nicht bestätigen, oder das zweite Prüfmodell bewertet sie nicht als vollständig belegt, oder die zweite Prüfung lieferte kein verwertbares Ergebnis. Sie ist nicht Teil der Antwort.\nWerkzeugaufrufe und Quellen dieses Laufs\n\nFrage\n\nWas hat sich zum 1. Juli 2026 bei den Positionen 1012.00 und 1745.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.\n\nNeben der Frage gesendet (verifizierte Angaben des Briefs)\n\nVerifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1012.00 (ABO/RH1 (D)-Antigen, Kontrolle): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\n- 1745.00 (Verträglichkeitsprobe nach Type and Screen, ABO/\nRH1 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten der Positionen 1012.00 und 1745.00: Passage 2026-07-01/p4/s2.2/1 (Abschnitt 2.2) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.\n\nAusgangsauswahl (fünf Passagen, Fassung 1. Juli 2026)\n\n2026-07-01/p3/s2.2/1 S. 3 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes · vom Brief mitgegeben\n2026-07-01/p4/s2.2/1 S. 4 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes · Gültigkeit der Änderung\n2026-07-01/p4/s2.3/2 S. 4 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques» · Ranking\n2026-07-01/p7/s2.6/1 S. 7 Handbuch zur Analysenliste: Aktualisierung · Ranking\n2026-07-01/p4/s2.4/1 S. 4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung · Ranking\n\nSuchen des Modells: 0\n\nGesucht in: Passagen-Index (SQLite-Datei), Revision 1; höchstens 2 Suchen; Ende des Laufs: answer\n\nGenerierungsaufrufe\n\nAufruf 1: 3360 Tokens ein, 844 aus, Ende end_turn, USD 0\n\nGebucht in analyst-local-ledger.jsonl (Grenze USD 0)."
+}

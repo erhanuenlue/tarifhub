@@ -498,9 +498,7 @@
    "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
    "before": "(nicht sicher geschnitten, siehe Original S. 5)",
    "after": "«In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.»",
-   "problems": [
-    "Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
-   ]
+   "problems": []
   },
   {
    "text_id": "T05",
@@ -584,7 +582,7 @@
    ],
    "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
    "before": "«Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.»",
-   "after": "(nicht sicher geschnitten, siehe Original S. 6)",
+   "after": "«Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).»",
    "problems": []
   },
   {
@@ -602,9 +600,7 @@
    "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
    "before": "«Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»",
    "after": "«Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»",
-   "problems": [
-    "Seitenprüfung: die Wörter von S. 6 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
-   ]
+   "problems": []
   },
   {
    "text_id": "T11",
@@ -619,7 +615,7 @@
     6
    ],
    "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
-   "before": "(nicht sicher geschnitten, siehe Original S. 6)",
+   "before": "«Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).»",
    "after": "«Zusätzlich wurden weitere Tariferhöhungen beantragt.»",
    "problems": []
   },
@@ -1031,20 +1027,76 @@
      "edition": "2026-07-01",
      "section": "2.4",
      "page": 5,
-     "occurrence": null,
+     "occurrence": 0,
      "passage_id": "2026-07-01/p5/s2.4/2",
      "start": 0,
      "end": 838,
      "sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13"
     }
    ],
-   "status": "blocked",
-   "problems": [
-    "Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "c",
+      "position": "4700.00",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "shown": "Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.",
+      "option": "c-4700.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
    ],
-   "bridges": {},
-   "roles": [],
-   "checksum": "42fd587a3139eb84"
+   "checksum": "88a46957743b58c8"
   },
   {
    "row_id": "Z05",
@@ -1494,20 +1546,104 @@
      "edition": "2026-07-01",
      "section": "2.5",
      "page": 6,
-     "occurrence": null,
+     "occurrence": 0,
      "passage_id": "2026-07-01/p6/s2.5/3",
      "start": 0,
      "end": 198,
      "sha256": "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd"
     }
    ],
-   "status": "blocked",
-   "problems": [
-    "Seitenprüfung: die Wörter von S. 6 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)"
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "c",
+      "position": "4700.00",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "shown": "Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.",
+      "option": "c-4700.00"
+     },
+     {
+      "kind": "d",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/3",
+        "start": 199,
+        "end": 594,
+        "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+       }
+      ],
+      "shown": "Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "d-4700.00-1"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
    ],
-   "bridges": {},
-   "roles": [],
-   "checksum": "2bd72a76557be706"
+   "checksum": "2163e41d6046115b"
   },
   {
    "row_id": "Z11",
@@ -4126,5 +4262,5 @@
   }
  ],
  "lost": [],
- "sheet": "block1-be20388a7a58"
+ "sheet": "block1-78cb5f3cf141"
 }

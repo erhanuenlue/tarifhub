@@ -116,18 +116,27 @@ Both routes need:
 - Ollama (`brew install ollama`, or the app from ollama.com) with the pinned model, pulled once (about 2.5 GB, no key, no cost): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. The Claude API route needs it too: the section reading of every import always asks the local model (`_reader()` in `tools/commentary_rag/analyst_api.py`), whichever route the agent uses.
 - About 2.1 GB for the pinned e5 revision and 24 MB for the BAG originals, which the provisioning step downloads once.
 
-Docker was removed from the repository on 13 December 2026: the API, the console and the local model run as native processes. In a first terminal, from the repository root, set up both databases, provision the originals and the January edition (no key, no AI step) and start the API on the local route:
+For this setup the API, the console and the local model run as native processes. From the repository root in one terminal,
+choose the database locations, provision the originals and the January edition once, then start the local API.
+The helper checks Python before every run and rebuilds a damaged environment with uv.
 
 ```bash
-export TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db"
-export TARIFHUB_ANALYST_STORE_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-analyst-store.db"
-env -u ANTHROPIC_API_KEY UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --extra ai --extra dev --extra trace \
-  python tools/commentary_rag/analyst_provision.py --start-manifest data/manifests/bag-al-start.json
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
-  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+# 1. Keep any URLs already set. Otherwise use persistent SQLite files.
+export TARIFHUB_DB_URL="${TARIFHUB_DB_URL-sqlite:///$HOME/.local/share/tarifhub/tarifhub-al.db}"
+export TARIFHUB_ANALYST_STORE_URL="${TARIFHUB_ANALYST_STORE_URL-sqlite:///$HOME/.local/share/tarifhub/tarifhub-analyst-store.db}"
+
+# 2. Once, without a key or a model call.
+env -u ANTHROPIC_API_KEY scripts/analyst provision --start-manifest data/manifests/bag-al-start.json
+
+# 3. Start the API.
+scripts/analyst start
 ```
+
+Each checkout has its own editable installation in `~/.local/share/tarifhub/venvs/<folder>-<hash>`.
+The hash is the first eight hex digits of SHA-256 over the absolute checkout path. Set `TARIFHUB_VENV_ROOT`
+to override the parent directory. Keep the environment outside `$TMPDIR`, where macOS can remove unused
+files after three days, and outside `~/Documents`, where sync can offload files. A fresh installation
+needs the uv cache or network access. To rebuild explicitly run `scripts/analyst repair`.
 
 In a second terminal, from the repository root, start the console and open <http://127.0.0.1:3000/change-analyst>; the page offers "Fassung 1. Juli 2026 importieren":
 
@@ -138,9 +147,7 @@ In a second terminal, from the repository root, start the console and open <http
 **The Claude API route.** Your key lives in the file `.env` at the repository root, which you create from the template with `cp .env.example .env`; Git ignores it (`.gitignore`, line 22) and no key is committed. The variable names are in [`docs/agents/environment.md`](docs/agents/environment.md). Put `ANTHROPIC_API_KEY` into `.env`, then start the API of the first terminal like this instead, with a dollar limit of your choice above 0:
 
 ```bash
-TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=2 HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace --env-file .env \
-  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=2 scripts/analyst --env-file .env start
 ```
 
 Without the key, or with a limit of 0, a Claude call answers 503 «Claude nicht freigegeben». On both routes the product page first shows the evidence answer, which calls no model; the model runs when you choose «Agent» or «Modell ordnet» on the page, or open the comparison arm `/change-analyst/vergleichsarm`. The steps, their measured times, how to pick another local model and the checks are in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start".
@@ -182,15 +189,13 @@ Configuration comes from environment variables only, read from your git-ignored 
 Paid runs are guarded: each component books its cost in its own ledger with a limit and refuses a run that would exceed it. `prepare` is offline, only `run` calls a model. One cited answer:
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --extra ai --extra dev \
+HF_HUB_OFFLINE=1 scripts/analyst \
   python tools/commentary_rag/run_question.py prepare --case-id demo-1 --edition 2026-07-01 \
   --time-budget-s 120 --question "Was ändert sich bei Position 4700.00 per 1. Juli 2026?"
 ```
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --extra ai --extra dev --env-file .env \
+HF_HUB_OFFLINE=1 scripts/analyst --env-file .env \
   python tools/commentary_rag/run_question.py run --case-id demo-1 --edition 2026-07-01 \
   --time-budget-s 120 --question "Was ändert sich bei Position 4700.00 per 1. Juli 2026?"
 ```
@@ -252,7 +257,7 @@ export UV_PYTHON=3.14
 (cd services/ingestion && uv sync --frozen --extra dev && uv run --no-sync pytest)
 (cd services/mcp && uv sync --frozen --extra dev && uv run --no-sync pytest)
 (cd services/intelligence && uv sync --frozen --extra dev && uv run --no-sync pytest)
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q
+scripts/analyst python -m pytest tools/commentary_rag -q
 (cd apps/tarifguard && npm ci && npx playwright install chromium && npm test)
 ```
 

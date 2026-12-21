@@ -354,10 +354,10 @@ def test_an_answer_with_a_withdrawn_row_is_withheld(api, tmp_path, monkeypatch, 
 
 
 def test_the_sheet_id_inside_a_reference_does_not_decide(api):
-    """The stored cards name block1-edc1f020a919, the file in effect block1-be20388a7a58: by row id,
+    """The stored cards name block1-edc1f020a919, the file in effect block1-78cb5f3cf141: by row id,
     target and text hash every row still holds."""
     assert {ref.split(":")[0] for c in PRODUCT for ref in refs(c)} == {"block1-edc1f020a919"}
-    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-be20388a7a58"
+    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-78cb5f3cf141"
     assert {r["state"] for r in api.get("/api/v1/stored-runs").json()["runs"]} == {"shown"}
 
 
