@@ -5,9 +5,10 @@ dieselben Aussagen mit denselben Quellen, demselben Prüfstand und derselben Rei
 Der Agent bleibt wählbar. Mit Claude fand er bei allen neun von neun Versuchen mit einer Lücke zusätzliche
 Belege für bereits gezeigte Sätze. Mit Qwen gelang das in keinem von neun Versuchen.
 
-Erhan bewertete 6 von 6 Antworten als brauchbar und 3 von 6 als vollständig. Unter den zusätzlichen Treffern
-enthielten nach seinem Urteil 2 von 51 bei Claude und 0 von 18 bei Qwen eine fehlende Information.
-Die beiden Treffer von Claude betreffen dieselbe Folge der gekürzten Auftragstaxe in zwei Antworten.
+Erhan bewertete 6 von 6 Antworten als brauchbar und 3 von 6 als vollständig. In Version 2 markierte er
+unter den zusätzlichen Treffern 2 von 51 bei Claude und 0 von 18 bei Qwen mit «fehlt in der Antwort».
+In Version 1 waren es bei Claude 4 von 51. Die beiden Treffer von Claude in Version 2 betreffen dieselbe
+Folge der gekürzten Auftragstaxe in zwei Antworten.
 
 **Wie kann die Suche mehr finden, während die Antwort gleich bleibt?** Bei 4700.00 stehen sechs freigegebene Kommentarsätze
 auf der Seite. Die [einfache Suche](answers/S37.json) fand für zwei davon alle nötigen Passagen unter den ersten
@@ -73,7 +74,8 @@ Qwen 0 von 27. Wiederholte Anzeigen desselben Satzes sind keine unabhängigen ne
   Für H4 war keine Schwelle festgelegt.
 
 Nach der vorab festgelegten Regel entscheidet H1 über die heutige Vorgabe. Die einfache Suche zeigt die gleiche
-Belegantwort, benötigt weniger Zeit und spart auf der Claude-Route die API-Gebühr. Erst wenn eine spätere
+Belegantwort, benötigt weniger Zeit und spart auf der Claude-Route die API-Gebühr. Weil der Agent nicht
+zur Vorgabe wird, gibt es keine zweite Bewertung durch eine weitere Person. Erst wenn eine spätere
 Version neue Passagen nach Erhans Freigabe in die Antwort übernehmen könnte, wäre die Vorgabe neu zu prüfen.
 Dazu müssten pro Route H2 und H3
 gelten, alle drei Runden ohne technischen Fehler bleiben und mindestens eine nur vom Agenten gefundene Passage
@@ -220,7 +222,7 @@ weil immer dieselbe Belegantwort erschien. Jede der sechs Antworten zählt einma
 Für 22 von 36 verschiedenen Einheiten galt das [Urteil vom 20. Dezember](../2026-12-20-agent-live/sheet-erhan.md).
 Der sichtbare Wortlaut, die Quellen und die angesprochenen Positionen mussten übereinstimmen.
 Der Suchstatus eines Satzes und die Kennung des Freigabebogens spielten dafür keine Rolle.
-Die übernommenen Einheiten stehen im Bogen in einer eigenen Tabelle. Erhan prüfte die übrigen 14 von 36 neu.
+Die übernommenen Einheiten stehen im Bogen in einer eigenen Tabelle. Die übrigen 14 von 36 legte der Bogen Erhan neu vor.
 
 In beiden Fassungen fehlte das Kreuz «belegt» bei **0 von 27 verschiedenen Einheiten mit Quelle**.
 Über die sechs Antworten sind das 0 von 50 Anzeigen mit Quelle. Bei 25 von 27 verschiedenen Einheiten
@@ -228,6 +230,8 @@ mit Quelle kreuzte Erhan auch «passt zur Frage» an. Die beiden Ausnahmen U05 u
 Vorgeschichte von 1368.00. Für die 9 Hinweise und Prüfstände unter den 36 verschiedenen Einheiten ist «belegt»
 nicht vorgesehen. Sie machen alle 15 von 65 Anzeigen ohne dieses Kreuz aus. Bei 0 von 9 verschiedenen
 Hinweisen und Prüfständen ist «Hinweis unvollständig» angekreuzt.
+Diese neun Zeilen tragen gar kein Kreuz. Der Bogen verlangte dort keines, darum lässt sich «kein Mangel»
+nicht von «nicht beurteilt» unterscheiden.
 
 | Frage im Bogen | Ohne «belegt» von Anzeigen mit Quelle | Prüfstände vollständig | Antwort vollständig | Antwort brauchbar |
 |---|---:|---:|---:|---:|
@@ -241,6 +245,10 @@ Hinweisen und Prüfständen ist «Hinweis unvollständig» angekreuzt.
 
 Der Prüfstand zählt für jede Position und bei den Paaren zusätzlich für deren Zusammenhang.
 Offen blieben 3 von 10 Prüfständen, bei 4700.00 einzeln und im Paar sowie beim Zusammenhang von Paar A.
+
+Am [20. Dezember](../2026-12-20-agent-live/sheet-erhan.md) galt Paar A auf der Produktseite als vollständig
+(A01, A05, A07 und A11), im [aktuellen Bogen](sheet-erhan.md) gilt die Antwort B01 wegen der fehlenden
+Angaben zu den Zuschlägen (C08) und zur [Evaluation von 1368.00](evidenz-nachtrag-erhan-v2.md) als unvollständig.
 
 ### Teil C, Herkunft verdeckt
 
@@ -256,6 +264,9 @@ Anzahl der Treffer bekannt war, aber vor jedem Urteil auf dem neuen Bogen. Erhan
 nur vom Agenten gefundenen Frage-Passage-Paare vollständig beurteilen. Aus den Treffern der einfachen
 Suche wurden mit dem registrierten Startwert `20261221` zufällig **20 von 44** ausgewählt. Die Auswahl
 und die Reihenfolge lassen sich mit demselben Startwert wiederherstellen. Das Manifest bleibt unverändert.
+Auch die zweite Bewertungsrunde war in der Präregistrierung nicht vorgesehen. Version 2 entstand nach einer
+erneuten Prüfung am Original und ist kein unabhängiger Erstbefund. Anlass und Begründung stehen im
+[Nachtrag](evidenz-nachtrag-erhan-v2.md).
 
 Die Tabelle zeigt die Urteile je Herkunft. Für jedes Urteil steht **Version 2 vor Version 1**.
 Die Routen dürfen nicht addiert werden. Ein Teil der zusätzlichen Treffer kam auf beiden Routen vor.
