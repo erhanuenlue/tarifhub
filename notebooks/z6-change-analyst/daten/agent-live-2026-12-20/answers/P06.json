@@ -1,0 +1,2569 @@
+{
+  "tag": "P06",
+  "selection": "pair-b",
+  "way": "agent",
+  "order": "modell",
+  "elapsed_ms": 19296,
+  "state": {
+    "phase": "done",
+    "revision": "3",
+    "search_failure": null,
+    "order_failure": null,
+    "order_origin": "Feste Reihenfolge (Code)",
+    "agent_outcome": "Alle erlaubten Suchaufträge gebraucht",
+    "agent_cost": "USD 0.00",
+    "cards": 12,
+    "commentary": [
+      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+      "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    ],
+    "ai_surfaces": 2,
+    "units": [
+      {
+        "kind": "value",
+        "role": null,
+        "position": "1012.00",
+        "text": "Taxpunkte\nunverändert\n15.4 TP → 15.4 TP\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\neingefroren 1. Januar 2026:\nv1\n2777db5c6091…\neingefroren 1. Juli 2026:\nv2\n89fb3a6027af…\nAnalysenliste (PDF), 1. Januar 2026, S. 71\nAnalysenliste (PDF), 1. Juli 2026, S. 71"
+      },
+      {
+        "kind": "text",
+        "role": null,
+        "position": "1012.00",
+        "text": "Spalte Bemerkungen\nFassung 1. Januar 2026, Zelle J8\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\nFassung 1. Juli 2026, Zelle J8\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\nAus den beiden Listenfassungen übernommen\nAmtliche Änderung (PDF), 1. Juli 2026, S. 5\nAnalysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J8\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J8"
+      },
+      {
+        "kind": "commentary",
+        "role": "grund",
+        "position": "1012.00",
+        "text": "Grund der Änderung\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\nDie Nummer 1012.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\nVon der Suche gefunden: alle Teile"
+      },
+      {
+        "kind": "commentary",
+        "role": "inkrafttreten",
+        "position": "1012.00",
+        "text": "Inkrafttreten\nDiese Änderungen treten per 1. Juli 2026 in Kraft.\nDer Titel von Abschnitt 2.2 nennt 1012.00\n2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nVon der Suche gefunden: alle Teile"
+      },
+      {
+        "kind": "notice",
+        "role": null,
+        "position": "1012.00",
+        "text": "Keine freigegebene Vorgeschichte vorhanden\nPosition 1012.00"
+      },
+      {
+        "kind": "value",
+        "role": null,
+        "position": "1745.00",
+        "text": "Taxpunkte\nunverändert\n6.5 TP → 6.5 TP\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\neingefroren 1. Januar 2026:\nv1\nb68ca66c0d0f…\neingefroren 1. Juli 2026:\nv2\n8ac0f90eede8…\nAnalysenliste (PDF), 1. Januar 2026, S. 593\nAnalysenliste (PDF), 1. Juli 2026, S. 593"
+      },
+      {
+        "kind": "text",
+        "role": null,
+        "position": "1745.00",
+        "text": "Spalte Bemerkungen\nFassung 1. Januar 2026, Zelle J526\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\nFassung 1. Juli 2026, Zelle J526\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\nAus den beiden Listenfassungen übernommen\nAmtliche Änderung (PDF), 1. Juli 2026, S. 19\nAnalysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J526\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J526"
+      },
+      {
+        "kind": "commentary",
+        "role": "grund",
+        "position": "1745.00",
+        "text": "Grund der Änderung\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\nDie Nummer 1745.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\nVon der Suche gefunden: alle Teile"
+      },
+      {
+        "kind": "commentary",
+        "role": "inkrafttreten",
+        "position": "1745.00",
+        "text": "Inkrafttreten\nDiese Änderungen treten per 1. Juli 2026 in Kraft.\nDer Titel von Abschnitt 2.2 nennt 1745.00\n2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nVon der Suche gefunden: alle Teile"
+      },
+      {
+        "kind": "notice",
+        "role": null,
+        "position": "1745.00",
+        "text": "Keine freigegebene Vorgeschichte vorhanden\nPosition 1745.00"
+      },
+      {
+        "kind": "commentary",
+        "role": "zusammenhang",
+        "position": "1012.00 1745.00",
+        "text": "Zusammenhang der beiden Positionen\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\nDie Nummer 1012.00 steht im Satz\nDie Nummer 1745.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\nVon der Suche gefunden: alle Teile"
+      },
+      {
+        "kind": "notice",
+        "role": null,
+        "position": null,
+        "text": "Keine freigegebene Vorgeschichte vorhanden"
+      }
+    ],
+    "text": "TarifGuard Console\nSearch\nReview\nExplain\nCoding check\nChange Analyst\nChange Analyst\n\nWas hat sich zwischen zwei Fassungen der Analysenliste geändert, und was sagt der Kommentar des BAG dazu? Die Belegantwort wird ohne Sprachmodell aus gespeicherten, geprüften Belegen gebaut: die amtlichen Werte, die Texte beider Listenfassungen und freigegebene Sätze des Kommentars. Jeder Beleg öffnet sein Original an der markierten Stelle.\n\nVorbereiteter Vergleich\n1. Januar 2026 → 1. Juli 2026 · c0df10eb\n1. Januar 2026 → 1. Juli 2026 · ba88b315\nFrage\nPaar 4700.00 + 1368.00\nPaar 1012.00 + 1745.00\n4700.00\n1368.00\n1012.00\n1745.00\nSuchweg\nEinfache Suche\nAgent\n\nEinfache Suche: ohne Modell. Agent: ein Sprachmodell entscheidet, ob im Kommentar nachgesucht wird; die Belegantwort bleibt dieselbe.\n\nReihenfolge\nFeste Reihenfolge\nModell ordnet\n\nModell ordnet: ein Sprachmodell darf nur die Reihenfolge der Kommentarsätze gleicher Position und Rolle ändern; jeder Inhalt bleibt Byte für Byte gleich.\n\nFragen\n\nVergleichsweg, in dem ein Modell die Antwort schreibt (KI-Text, gekennzeichnet): Modell schreibt (Vergleichsweg)\n\nFeste Reihenfolge (Code)\n\nNichts zu ordnen: feste Reihenfolge\n\n0 Gruppen angeboten, 0 umgeordnet\n\nNicht evaluiert: ob die Reihenfolge des Modells besser lesbar ist, ist nicht gemessen. Der Inhalt bleibt gleich.\n\nInhalt SHA-256 8f8ea00b02b4f085…\n\nBelegantwort\n\nPositionen 1012.00 und 1745.00, Fassung 1. Januar 2026 → Fassung 1. Juli 2026\n\nEinfache Suche, 10 Passagen, keine Nachsuche\nLIVE\nohne Modell\n\nPosition 1012.00\n\nTaxpunkte\nunverändert\n\n15.4 TP → 15.4 TP\n\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\n\neingefroren 1. Januar 2026:\nv1\n2777db5c6091…\neingefroren 1. Juli 2026:\nv2\n89fb3a6027af…\n\nAnalysenliste (PDF), 1. Januar 2026, S. 71\nAnalysenliste (PDF), 1. Juli 2026, S. 71\n\nSpalte Bemerkungen\n\nFassung 1. Januar 2026, Zelle J8\n\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\n\nFassung 1. Juli 2026, Zelle J8\n\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\n\nAus den beiden Listenfassungen übernommen\n\nAmtliche Änderung (PDF), 1. Juli 2026, S. 5\nAnalysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J8\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J8\n\nGrund der Änderung\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\n\nDie Nummer 1012.00 steht im Satz\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\n\nVon der Suche gefunden: alle Teile\n\nInkrafttreten\nDiese Änderungen treten per 1. Juli 2026 in Kraft.\n\nDer Titel von Abschnitt 2.2 nennt 1012.00\n\n2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\n\nVon der Suche gefunden: alle Teile\n\nKeine freigegebene Vorgeschichte vorhanden\n\nPosition 1012.00\n\nPosition 1745.00\n\nTaxpunkte\nunverändert\n\n6.5 TP → 6.5 TP\n\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\n\neingefroren 1. Januar 2026:\nv1\nb68ca66c0d0f…\neingefroren 1. Juli 2026:\nv2\n8ac0f90eede8…\n\nAnalysenliste (PDF), 1. Januar 2026, S. 593\nAnalysenliste (PDF), 1. Juli 2026, S. 593\n\nSpalte Bemerkungen\n\nFassung 1. Januar 2026, Zelle J526\n\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\n\nFassung 1. Juli 2026, Zelle J526\n\nGemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.\n\nAus den beiden Listenfassungen übernommen\n\nAmtliche Änderung (PDF), 1. Juli 2026, S. 19\nAnalysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J526\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J526\n\nGrund der Änderung\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\n\nDie Nummer 1745.00 steht im Satz\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\n\nVon der Suche gefunden: alle Teile\n\nInkrafttreten\nDiese Änderungen treten per 1. Juli 2026 in Kraft.\n\nDer Titel von Abschnitt 2.2 nennt 1745.00\n\n2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\n\nVon der Suche gefunden: alle Teile\n\nKeine freigegebene Vorgeschichte vorhanden\n\nPosition 1745.00\n\nBeide Positionen: 1012.00 und 1745.00\nZusammenhang der beiden Positionen\nDas Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.\n\nDie Nummer 1012.00 steht im Satz\n\nDie Nummer 1745.00 steht im Satz\n\nKommentar des BAG (PDF), 1. Juli 2026, S. 3\n\nVon der Suche gefunden: alle Teile\n\nKeine freigegebene Vorgeschichte vorhanden\n\nKennungen und Suchlauf\nAntwort\nea-41c833e9c5fc4903\nRevision\n3\nVergleich\nc0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6\nFreigaben\nblock1-edc1f020a919:Z26\nblock1-edc1f020a919:Z27\nblock1-edc1f020a919:Z28\nblock1-edc1f020a919:Z29\nblock1-edc1f020a919:Z36\nSuche\nausgeführt\nIndex\nanalyst_index_v3, Revision 1\n\nRangliste 1012.00 und 1745.00\n\n1. 2026-07-01/p3/s2.2/1\n2. 2026-07-01/p4/s2.3/2\n3. 2026-07-01/p7/s2.6/1\n4. 2026-07-01/p4/s2.4/1\n5. 2026-07-01/p8/s4.1/1\n6. 2026-07-01/p4/s2.2/1\n7. 2026-07-01/p5/s2.4/3\n8. 2026-07-01/p7/s2.5/1\n9. 2026-07-01/p8/s4.2/1\n10. 2026-07-01/p3/s2.1/3\nSuchentscheid des Agenten\n\nDas Modell entscheidet nur, ob im Kommentar nachgesucht wird. Es schreibt keinen Satz dieser Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.\n\nNicht evaluiert: ob die Nachsuche des Agenten bessere Belege findet, ist nicht gemessen. Sie ändert keine gezeigte Aussage.\n\nWeg\nlokales Modell\nModell\nqwen3:4b-instruct-2507-q4_K_M\nErgebnis\nAlle erlaubten Suchaufträge gebraucht\nNachgesucht\nja, 2 Nachsuchen ausgeführt\nSuchaufträge\n2 von 2 erlaubten Suchaufträgen\nKosten\nUSD 0.00\nDauer\n17893 ms\nLauf\nas-6b3b13b0d5344ec3\n\nEinfache Suche (Ausgangslage): ausgeführt\n\n1. 2026-07-01/p3/s2.2/1\n2. 2026-07-01/p4/s2.3/2\n3. 2026-07-01/p7/s2.6/1\n4. 2026-07-01/p4/s2.4/1\n5. 2026-07-01/p8/s4.1/1\n6. 2026-07-01/p4/s2.2/1\n7. 2026-07-01/p5/s2.4/3\n8. 2026-07-01/p7/s2.5/1\n9. 2026-07-01/p8/s4.2/1\n10. 2026-07-01/p3/s2.1/3\n\nBeitrag zu den gezeigten Kommentarsätzen\n\nblock1-edc1f020a919:Z26: alle Teile\nblock1-edc1f020a919:Z27: alle Teile\nblock1-edc1f020a919:Z28: alle Teile\nblock1-edc1f020a919:Z29: alle Teile\nblock1-edc1f020a919:Z36: alle Teile\n\nNachsuche 1 des Modells: ausgeführt\n\n1. 2026-07-01/p3/s2.2/1\n2. 2026-07-01/p8/s4.2/1\n3. 2026-07-01/p4/s2.2/1\n4. 2026-07-01/p7/s2.5/1\n5. 2026-07-01/p4/s2.3/2\n6. 2026-07-01/p3/s2.1/3\n7. 2026-07-01/p8/s4.1/1\n8. 2026-07-01/p4/s2.4/1\n9. 2026-07-01/p7/s2.6/1\n10. 2026-07-01/p3/s2.1/2\n\nBeitrag zu den gezeigten Kommentarsätzen\n\nblock1-edc1f020a919:Z26: kein Teil\nblock1-edc1f020a919:Z27: kein Teil\nblock1-edc1f020a919:Z28: kein Teil\nblock1-edc1f020a919:Z29: kein Teil\nblock1-edc1f020a919:Z36: kein Teil\n\nNachsuche 2 des Modells: ausgeführt\n\n1. 2026-07-01/p3/s2.2/1\n2. 2026-07-01/p4/s2.2/1\n3. 2026-07-01/p8/s4.2/1\n4. 2026-07-01/p7/s2.5/1\n5. 2026-07-01/p4/s2.3/2\n6. 2026-07-01/p3/s2.1/3\n7. 2026-07-01/p8/s4.1/1\n8. 2026-07-01/p4/s2.4/1\n9. 2026-07-01/p7/s2.6/1\n10. 2026-07-01/p3/s2.1/2\n\nBeitrag zu den gezeigten Kommentarsätzen\n\nblock1-edc1f020a919:Z26: kein Teil\nblock1-edc1f020a919:Z27: kein Teil\nblock1-edc1f020a919:Z28: kein Teil\nblock1-edc1f020a919:Z29: kein Teil\nblock1-edc1f020a919:Z36: kein Teil\n\nModellschritte\n\nSchritt\tModell\tEingabe-Tokens\tAusgabe-Tokens\tCache\tDauer\tKosten\n1\tqwen3:4b-instruct-2507-q4_K_M\t4081\t72\t0 / 0\t12960 ms\tUSD 0.00 (lokal, keine Kosten)\n2\tqwen3:4b-instruct-2507-q4_K_M\t4842\t74\t0 / 0\t4635 ms\tUSD 0.00 (lokal, keine Kosten)"
+  },
+  "served": {
+    "answer": {
+      "status": 200,
+      "body": {
+        "schema": "evidence-answer/1",
+        "answer_id": "ea-41c833e9c5fc4903",
+        "revision": 1,
+        "created_at": "2026-12-20T12:13:56+00:00",
+        "mode": "LIVE",
+        "model": "ohne Modell",
+        "question": {
+          "positions": [
+            "1012.00",
+            "1745.00"
+          ],
+          "from_edition": "2026-01-01",
+          "to_edition": "2026-07-01",
+          "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+        },
+        "search": {
+          "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+          "state": "ausstehend",
+          "index_schema": null,
+          "index_revision": null,
+          "runs": []
+        },
+        "positions": [
+          {
+            "position": "1012.00",
+            "current": true,
+            "elements": [
+              {
+                "kind": "value",
+                "position": "1012.00",
+                "change": null,
+                "unit": "TP",
+                "state": "unverändert",
+                "from_value": "15.4",
+                "to_value": "15.4",
+                "from_edition": "2026-01-01",
+                "to_edition": "2026-07-01",
+                "difference": null,
+                "difference_label": null,
+                "frozen": [
+                  {
+                    "edition": "2026-01-01",
+                    "version": 1,
+                    "record_hash": "2777db5c6091298a0933d10d5f1fd71564af9ca103151a72bd6be4a712c6c9ee"
+                  },
+                  {
+                    "edition": "2026-07-01",
+                    "version": 2,
+                    "record_hash": "89fb3a6027af9c5817875ec48932735c4713d913de8b5b44328f86cde375ae60"
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "full_list_pdf",
+                    "label": "Analysenliste (PDF)",
+                    "edition": "2026-01-01",
+                    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                    "mode": "row",
+                    "page": 71,
+                    "find": [
+                      "1012.00",
+                      "15.4"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71"
+                  },
+                  {
+                    "kind": "full_list_pdf",
+                    "label": "Analysenliste (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                    "mode": "row",
+                    "page": 71,
+                    "find": [
+                      "1012.00",
+                      "15.4"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "position": "1012.00",
+                "change": {
+                  "position": "1012.00",
+                  "field": "text:Bemerkungen",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01"
+                },
+                "column": "Bemerkungen",
+                "from_cell": "J8",
+                "to_cell": "J8",
+                "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                "label": "Aus den beiden Listenfassungen übernommen",
+                "sources": [
+                  {
+                    "kind": "amendment_pdf",
+                    "label": "Amtliche Änderung (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                    "mode": "row",
+                    "page": 5,
+                    "find": [
+                      "1012.00",
+                      "15.4"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+                  },
+                  {
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "edition": "2026-01-01",
+                    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                    "mode": "cells",
+                    "page": null,
+                    "find": [],
+                    "occurrence": null,
+                    "position": "1012.00",
+                    "cells": [
+                      "J8"
+                    ],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                  },
+                  {
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                    "mode": "cells",
+                    "page": null,
+                    "find": [],
+                    "occurrence": null,
+                    "position": "1012.00",
+                    "cells": [
+                      "J8"
+                    ],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                  }
+                ]
+              },
+              {
+                "kind": "commentary",
+                "role": "grund",
+                "role_heading": "Grund der Änderung",
+                "positions": [
+                  "1012.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 3,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p3/s2.2/1",
+                    "start": 144,
+                    "end": 578,
+                    "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "a",
+                    "position": "1012.00",
+                    "label": "Die Nummer 1012.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 3,
+                    "find": [
+                      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z26",
+                "found": "nicht ermittelt"
+              },
+              {
+                "kind": "commentary",
+                "role": "inkrafttreten",
+                "role_heading": "Inkrafttreten",
+                "positions": [
+                  "1012.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 4,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p4/s2.2/1",
+                    "start": 0,
+                    "end": 50,
+                    "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "b",
+                    "position": "1012.00",
+                    "label": "Der Titel von Abschnitt 2.2 nennt 1012.00",
+                    "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                    "sources": [
+                      {
+                        "kind": "commentary_pdf",
+                        "label": "Kommentar des BAG (PDF)",
+                        "edition": "2026-07-01",
+                        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                        "mode": "text",
+                        "page": 3,
+                        "find": [
+                          "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                        ],
+                        "occurrence": 0,
+                        "position": null,
+                        "cells": [],
+                        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                      }
+                    ]
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 4,
+                    "find": [
+                      "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z27",
+                "found": "nicht ermittelt"
+              },
+              {
+                "kind": "notice",
+                "code": "no_history",
+                "text": "Keine freigegebene Vorgeschichte vorhanden",
+                "position": "1012.00",
+                "column": null,
+                "reference": null
+              }
+            ]
+          },
+          {
+            "position": "1745.00",
+            "current": true,
+            "elements": [
+              {
+                "kind": "value",
+                "position": "1745.00",
+                "change": null,
+                "unit": "TP",
+                "state": "unverändert",
+                "from_value": "6.5",
+                "to_value": "6.5",
+                "from_edition": "2026-01-01",
+                "to_edition": "2026-07-01",
+                "difference": null,
+                "difference_label": null,
+                "frozen": [
+                  {
+                    "edition": "2026-01-01",
+                    "version": 1,
+                    "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+                  },
+                  {
+                    "edition": "2026-07-01",
+                    "version": 2,
+                    "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "full_list_pdf",
+                    "label": "Analysenliste (PDF)",
+                    "edition": "2026-01-01",
+                    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                    "mode": "row",
+                    "page": 593,
+                    "find": [
+                      "1745.00",
+                      "6.5"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593"
+                  },
+                  {
+                    "kind": "full_list_pdf",
+                    "label": "Analysenliste (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                    "mode": "row",
+                    "page": 593,
+                    "find": [
+                      "1745.00",
+                      "6.5"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
+                  }
+                ]
+              },
+              {
+                "kind": "text",
+                "position": "1745.00",
+                "change": {
+                  "position": "1745.00",
+                  "field": "text:Bemerkungen",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01"
+                },
+                "column": "Bemerkungen",
+                "from_cell": "J526",
+                "to_cell": "J526",
+                "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                "label": "Aus den beiden Listenfassungen übernommen",
+                "sources": [
+                  {
+                    "kind": "amendment_pdf",
+                    "label": "Amtliche Änderung (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                    "mode": "row",
+                    "page": 19,
+                    "find": [
+                      "1745.00",
+                      "6.5"
+                    ],
+                    "occurrence": null,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"
+                  },
+                  {
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "edition": "2026-01-01",
+                    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                    "mode": "cells",
+                    "page": null,
+                    "find": [],
+                    "occurrence": null,
+                    "position": "1745.00",
+                    "cells": [
+                      "J526"
+                    ],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                  },
+                  {
+                    "kind": "full_list_xlsx",
+                    "label": "Analysenliste (Arbeitsmappe)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                    "mode": "cells",
+                    "page": null,
+                    "find": [],
+                    "occurrence": null,
+                    "position": "1745.00",
+                    "cells": [
+                      "J526"
+                    ],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                  }
+                ]
+              },
+              {
+                "kind": "commentary",
+                "role": "grund",
+                "role_heading": "Grund der Änderung",
+                "positions": [
+                  "1745.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 3,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p3/s2.2/1",
+                    "start": 144,
+                    "end": 578,
+                    "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "a",
+                    "position": "1745.00",
+                    "label": "Die Nummer 1745.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 3,
+                    "find": [
+                      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z28",
+                "found": "nicht ermittelt"
+              },
+              {
+                "kind": "commentary",
+                "role": "inkrafttreten",
+                "role_heading": "Inkrafttreten",
+                "positions": [
+                  "1745.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 4,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p4/s2.2/1",
+                    "start": 0,
+                    "end": 50,
+                    "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "b",
+                    "position": "1745.00",
+                    "label": "Der Titel von Abschnitt 2.2 nennt 1745.00",
+                    "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                    "sources": [
+                      {
+                        "kind": "commentary_pdf",
+                        "label": "Kommentar des BAG (PDF)",
+                        "edition": "2026-07-01",
+                        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                        "mode": "text",
+                        "page": 3,
+                        "find": [
+                          "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                        ],
+                        "occurrence": 0,
+                        "position": null,
+                        "cells": [],
+                        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                      }
+                    ]
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 4,
+                    "find": [
+                      "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z29",
+                "found": "nicht ermittelt"
+              },
+              {
+                "kind": "notice",
+                "code": "no_history",
+                "text": "Keine freigegebene Vorgeschichte vorhanden",
+                "position": "1745.00",
+                "column": null,
+                "reference": null
+              }
+            ]
+          }
+        ],
+        "pair": {
+          "positions": [
+            "1012.00",
+            "1745.00"
+          ],
+          "elements": [
+            {
+              "kind": "commentary",
+              "role": "zusammenhang",
+              "role_heading": "Zusammenhang der beiden Positionen",
+              "positions": [
+                "1012.00",
+                "1745.00"
+              ],
+              "changes": [
+                {
+                  "position": "1012.00",
+                  "field": "text:Bemerkungen",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01"
+                },
+                {
+                  "position": "1745.00",
+                  "field": "text:Bemerkungen",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01"
+                }
+              ],
+              "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+              "segments": [
+                {
+                  "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                  "edition": "2026-07-01",
+                  "section": "2.2",
+                  "page": 3,
+                  "occurrence": 0,
+                  "passage_id": "2026-07-01/p3/s2.2/1",
+                  "start": 144,
+                  "end": 578,
+                  "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                }
+              ],
+              "bridges": [
+                {
+                  "kind": "a",
+                  "position": "1012.00",
+                  "label": "Die Nummer 1012.00 steht im Satz",
+                  "text": null,
+                  "sources": []
+                },
+                {
+                  "kind": "a",
+                  "position": "1745.00",
+                  "label": "Die Nummer 1745.00 steht im Satz",
+                  "text": null,
+                  "sources": []
+                }
+              ],
+              "sources": [
+                {
+                  "kind": "commentary_pdf",
+                  "label": "Kommentar des BAG (PDF)",
+                  "edition": "2026-07-01",
+                  "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                  "mode": "text",
+                  "page": 3,
+                  "find": [
+                    "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                  ],
+                  "occurrence": 0,
+                  "position": null,
+                  "cells": [],
+                  "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                }
+              ],
+              "approval": "block1-edc1f020a919:Z36",
+              "found": "nicht ermittelt"
+            },
+            {
+              "kind": "notice",
+              "code": "no_history",
+              "text": "Keine freigegebene Vorgeschichte vorhanden",
+              "position": null,
+              "column": null,
+              "reference": null
+            }
+          ]
+        },
+        "notices": []
+      }
+    },
+    "ea-41c833e9c5fc4903/agent": {
+      "status": 200,
+      "body": {
+        "schema": "agent-search/1",
+        "answer_id": "ea-41c833e9c5fc4903",
+        "run_id": "as-6b3b13b0d5344ec3",
+        "way": "Agent: das Modell entscheidet über die Nachsuche",
+        "route": "local",
+        "model": "qwen3:4b-instruct-2507-q4_K_M",
+        "searched_again": true,
+        "model_searches": 2,
+        "model_requests": 2,
+        "allowed_searches": 2,
+        "searches": [
+          {
+            "number": 0,
+            "by": "Einfache Suche",
+            "status": "ranked",
+            "status_text": "ausgeführt",
+            "ranks": [
+              {
+                "rank": 1,
+                "passage_id": "2026-07-01/p3/s2.2/1"
+              },
+              {
+                "rank": 2,
+                "passage_id": "2026-07-01/p4/s2.3/2"
+              },
+              {
+                "rank": 3,
+                "passage_id": "2026-07-01/p7/s2.6/1"
+              },
+              {
+                "rank": 4,
+                "passage_id": "2026-07-01/p4/s2.4/1"
+              },
+              {
+                "rank": 5,
+                "passage_id": "2026-07-01/p8/s4.1/1"
+              },
+              {
+                "rank": 6,
+                "passage_id": "2026-07-01/p4/s2.2/1"
+              },
+              {
+                "rank": 7,
+                "passage_id": "2026-07-01/p5/s2.4/3"
+              },
+              {
+                "rank": 8,
+                "passage_id": "2026-07-01/p7/s2.5/1"
+              },
+              {
+                "rank": 9,
+                "passage_id": "2026-07-01/p8/s4.2/1"
+              },
+              {
+                "rank": 10,
+                "passage_id": "2026-07-01/p3/s2.1/3"
+              }
+            ],
+            "added": [
+              {
+                "approval": "block1-edc1f020a919:Z26",
+                "found": "alle Teile"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z27",
+                "found": "alle Teile"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z28",
+                "found": "alle Teile"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z29",
+                "found": "alle Teile"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z36",
+                "found": "alle Teile"
+              }
+            ]
+          },
+          {
+            "number": 1,
+            "by": "Modell",
+            "status": "ranked",
+            "status_text": "ausgeführt",
+            "ranks": [
+              {
+                "rank": 1,
+                "passage_id": "2026-07-01/p3/s2.2/1"
+              },
+              {
+                "rank": 2,
+                "passage_id": "2026-07-01/p8/s4.2/1"
+              },
+              {
+                "rank": 3,
+                "passage_id": "2026-07-01/p4/s2.2/1"
+              },
+              {
+                "rank": 4,
+                "passage_id": "2026-07-01/p7/s2.5/1"
+              },
+              {
+                "rank": 5,
+                "passage_id": "2026-07-01/p4/s2.3/2"
+              },
+              {
+                "rank": 6,
+                "passage_id": "2026-07-01/p3/s2.1/3"
+              },
+              {
+                "rank": 7,
+                "passage_id": "2026-07-01/p8/s4.1/1"
+              },
+              {
+                "rank": 8,
+                "passage_id": "2026-07-01/p4/s2.4/1"
+              },
+              {
+                "rank": 9,
+                "passage_id": "2026-07-01/p7/s2.6/1"
+              },
+              {
+                "rank": 10,
+                "passage_id": "2026-07-01/p3/s2.1/2"
+              }
+            ],
+            "added": [
+              {
+                "approval": "block1-edc1f020a919:Z26",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z27",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z28",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z29",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z36",
+                "found": "kein Teil"
+              }
+            ]
+          },
+          {
+            "number": 2,
+            "by": "Modell",
+            "status": "ranked",
+            "status_text": "ausgeführt",
+            "ranks": [
+              {
+                "rank": 1,
+                "passage_id": "2026-07-01/p3/s2.2/1"
+              },
+              {
+                "rank": 2,
+                "passage_id": "2026-07-01/p4/s2.2/1"
+              },
+              {
+                "rank": 3,
+                "passage_id": "2026-07-01/p8/s4.2/1"
+              },
+              {
+                "rank": 4,
+                "passage_id": "2026-07-01/p7/s2.5/1"
+              },
+              {
+                "rank": 5,
+                "passage_id": "2026-07-01/p4/s2.3/2"
+              },
+              {
+                "rank": 6,
+                "passage_id": "2026-07-01/p3/s2.1/3"
+              },
+              {
+                "rank": 7,
+                "passage_id": "2026-07-01/p8/s4.1/1"
+              },
+              {
+                "rank": 8,
+                "passage_id": "2026-07-01/p4/s2.4/1"
+              },
+              {
+                "rank": 9,
+                "passage_id": "2026-07-01/p7/s2.6/1"
+              },
+              {
+                "rank": 10,
+                "passage_id": "2026-07-01/p3/s2.1/2"
+              }
+            ],
+            "added": [
+              {
+                "approval": "block1-edc1f020a919:Z26",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z27",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z28",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z29",
+                "found": "kein Teil"
+              },
+              {
+                "approval": "block1-edc1f020a919:Z36",
+                "found": "kein Teil"
+              }
+            ]
+          }
+        ],
+        "after": [
+          {
+            "approval": "block1-edc1f020a919:Z26",
+            "found": "alle Teile"
+          },
+          {
+            "approval": "block1-edc1f020a919:Z27",
+            "found": "alle Teile"
+          },
+          {
+            "approval": "block1-edc1f020a919:Z28",
+            "found": "alle Teile"
+          },
+          {
+            "approval": "block1-edc1f020a919:Z29",
+            "found": "alle Teile"
+          },
+          {
+            "approval": "block1-edc1f020a919:Z36",
+            "found": "alle Teile"
+          }
+        ],
+        "steps": [
+          {
+            "number": 1,
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "input_tokens": 4081,
+            "output_tokens": 72,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "latency_ms": 12960,
+            "cost_usd": 0,
+            "cost_basis": "lokal, keine Kosten",
+            "stop": "tool_use"
+          },
+          {
+            "number": 2,
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "input_tokens": 4842,
+            "output_tokens": 74,
+            "cache_creation_input_tokens": 0,
+            "cache_read_input_tokens": 0,
+            "latency_ms": 4635,
+            "cost_usd": 0,
+            "cost_basis": "lokal, keine Kosten",
+            "stop": "tool_use"
+          }
+        ],
+        "outcome": "searches_used",
+        "outcome_text": "Alle erlaubten Suchaufträge gebraucht",
+        "technical": false,
+        "cost_usd": 0,
+        "cost_complete": true,
+        "elapsed_ms": 17893,
+        "answer": {
+          "schema": "evidence-answer/1",
+          "answer_id": "ea-41c833e9c5fc4903",
+          "revision": 2,
+          "created_at": "2026-12-20T12:13:56+00:00",
+          "mode": "LIVE",
+          "model": "ohne Modell",
+          "question": {
+            "positions": [
+              "1012.00",
+              "1745.00"
+            ],
+            "from_edition": "2026-01-01",
+            "to_edition": "2026-07-01",
+            "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+          },
+          "search": {
+            "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+            "state": "ausgeführt",
+            "index_schema": "analyst_index_v3",
+            "index_revision": 1,
+            "runs": [
+              {
+                "positions": [
+                  "1012.00",
+                  "1745.00"
+                ],
+                "ranks": [
+                  {
+                    "rank": 1,
+                    "passage_id": "2026-07-01/p3/s2.2/1"
+                  },
+                  {
+                    "rank": 2,
+                    "passage_id": "2026-07-01/p4/s2.3/2"
+                  },
+                  {
+                    "rank": 3,
+                    "passage_id": "2026-07-01/p7/s2.6/1"
+                  },
+                  {
+                    "rank": 4,
+                    "passage_id": "2026-07-01/p4/s2.4/1"
+                  },
+                  {
+                    "rank": 5,
+                    "passage_id": "2026-07-01/p8/s4.1/1"
+                  },
+                  {
+                    "rank": 6,
+                    "passage_id": "2026-07-01/p4/s2.2/1"
+                  },
+                  {
+                    "rank": 7,
+                    "passage_id": "2026-07-01/p5/s2.4/3"
+                  },
+                  {
+                    "rank": 8,
+                    "passage_id": "2026-07-01/p7/s2.5/1"
+                  },
+                  {
+                    "rank": 9,
+                    "passage_id": "2026-07-01/p8/s4.2/1"
+                  },
+                  {
+                    "rank": 10,
+                    "passage_id": "2026-07-01/p3/s2.1/3"
+                  }
+                ]
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": "1012.00",
+              "current": true,
+              "elements": [
+                {
+                  "kind": "value",
+                  "position": "1012.00",
+                  "change": null,
+                  "unit": "TP",
+                  "state": "unverändert",
+                  "from_value": "15.4",
+                  "to_value": "15.4",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01",
+                  "difference": null,
+                  "difference_label": null,
+                  "frozen": [
+                    {
+                      "edition": "2026-01-01",
+                      "version": 1,
+                      "record_hash": "2777db5c6091298a0933d10d5f1fd71564af9ca103151a72bd6be4a712c6c9ee"
+                    },
+                    {
+                      "edition": "2026-07-01",
+                      "version": 2,
+                      "record_hash": "89fb3a6027af9c5817875ec48932735c4713d913de8b5b44328f86cde375ae60"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                      "mode": "row",
+                      "page": 71,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71"
+                    },
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                      "mode": "row",
+                      "page": 71,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
+                    }
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "position": "1012.00",
+                  "change": {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  "column": "Bemerkungen",
+                  "from_cell": "J8",
+                  "to_cell": "J8",
+                  "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "label": "Aus den beiden Listenfassungen übernommen",
+                  "sources": [
+                    {
+                      "kind": "amendment_pdf",
+                      "label": "Amtliche Änderung (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                      "mode": "row",
+                      "page": 5,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1012.00",
+                      "cells": [
+                        "J8"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1012.00",
+                      "cells": [
+                        "J8"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "commentary",
+                  "role": "grund",
+                  "role_heading": "Grund der Änderung",
+                  "positions": [
+                    "1012.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1012.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 3,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p3/s2.2/1",
+                      "start": 144,
+                      "end": 578,
+                      "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "a",
+                      "position": "1012.00",
+                      "label": "Die Nummer 1012.00 steht im Satz",
+                      "text": null,
+                      "sources": []
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 3,
+                      "find": [
+                        "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z26",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "commentary",
+                  "role": "inkrafttreten",
+                  "role_heading": "Inkrafttreten",
+                  "positions": [
+                    "1012.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1012.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 4,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p4/s2.2/1",
+                      "start": 0,
+                      "end": 50,
+                      "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "b",
+                      "position": "1012.00",
+                      "label": "Der Titel von Abschnitt 2.2 nennt 1012.00",
+                      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                      "sources": [
+                        {
+                          "kind": "commentary_pdf",
+                          "label": "Kommentar des BAG (PDF)",
+                          "edition": "2026-07-01",
+                          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                          "mode": "text",
+                          "page": 3,
+                          "find": [
+                            "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                          ],
+                          "occurrence": 0,
+                          "position": null,
+                          "cells": [],
+                          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                        }
+                      ]
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 4,
+                      "find": [
+                        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z27",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "notice",
+                  "code": "no_history",
+                  "text": "Keine freigegebene Vorgeschichte vorhanden",
+                  "position": "1012.00",
+                  "column": null,
+                  "reference": null
+                }
+              ]
+            },
+            {
+              "position": "1745.00",
+              "current": true,
+              "elements": [
+                {
+                  "kind": "value",
+                  "position": "1745.00",
+                  "change": null,
+                  "unit": "TP",
+                  "state": "unverändert",
+                  "from_value": "6.5",
+                  "to_value": "6.5",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01",
+                  "difference": null,
+                  "difference_label": null,
+                  "frozen": [
+                    {
+                      "edition": "2026-01-01",
+                      "version": 1,
+                      "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+                    },
+                    {
+                      "edition": "2026-07-01",
+                      "version": 2,
+                      "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                      "mode": "row",
+                      "page": 593,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593"
+                    },
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                      "mode": "row",
+                      "page": 593,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
+                    }
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "position": "1745.00",
+                  "change": {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  "column": "Bemerkungen",
+                  "from_cell": "J526",
+                  "to_cell": "J526",
+                  "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "label": "Aus den beiden Listenfassungen übernommen",
+                  "sources": [
+                    {
+                      "kind": "amendment_pdf",
+                      "label": "Amtliche Änderung (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                      "mode": "row",
+                      "page": 19,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1745.00",
+                      "cells": [
+                        "J526"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1745.00",
+                      "cells": [
+                        "J526"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "commentary",
+                  "role": "grund",
+                  "role_heading": "Grund der Änderung",
+                  "positions": [
+                    "1745.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1745.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 3,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p3/s2.2/1",
+                      "start": 144,
+                      "end": 578,
+                      "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "a",
+                      "position": "1745.00",
+                      "label": "Die Nummer 1745.00 steht im Satz",
+                      "text": null,
+                      "sources": []
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 3,
+                      "find": [
+                        "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z28",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "commentary",
+                  "role": "inkrafttreten",
+                  "role_heading": "Inkrafttreten",
+                  "positions": [
+                    "1745.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1745.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 4,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p4/s2.2/1",
+                      "start": 0,
+                      "end": 50,
+                      "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "b",
+                      "position": "1745.00",
+                      "label": "Der Titel von Abschnitt 2.2 nennt 1745.00",
+                      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                      "sources": [
+                        {
+                          "kind": "commentary_pdf",
+                          "label": "Kommentar des BAG (PDF)",
+                          "edition": "2026-07-01",
+                          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                          "mode": "text",
+                          "page": 3,
+                          "find": [
+                            "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                          ],
+                          "occurrence": 0,
+                          "position": null,
+                          "cells": [],
+                          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                        }
+                      ]
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 4,
+                      "find": [
+                        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z29",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "notice",
+                  "code": "no_history",
+                  "text": "Keine freigegebene Vorgeschichte vorhanden",
+                  "position": "1745.00",
+                  "column": null,
+                  "reference": null
+                }
+              ]
+            }
+          ],
+          "pair": {
+            "positions": [
+              "1012.00",
+              "1745.00"
+            ],
+            "elements": [
+              {
+                "kind": "commentary",
+                "role": "zusammenhang",
+                "role_heading": "Zusammenhang der beiden Positionen",
+                "positions": [
+                  "1012.00",
+                  "1745.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 3,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p3/s2.2/1",
+                    "start": 144,
+                    "end": 578,
+                    "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "a",
+                    "position": "1012.00",
+                    "label": "Die Nummer 1012.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  },
+                  {
+                    "kind": "a",
+                    "position": "1745.00",
+                    "label": "Die Nummer 1745.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 3,
+                    "find": [
+                      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z36",
+                "found": "alle Teile"
+              },
+              {
+                "kind": "notice",
+                "code": "no_history",
+                "text": "Keine freigegebene Vorgeschichte vorhanden",
+                "position": null,
+                "column": null,
+                "reference": null
+              }
+            ]
+          },
+          "notices": []
+        }
+      }
+    },
+    "ea-41c833e9c5fc4903/order": {
+      "status": 200,
+      "body": {
+        "schema": "evidence-order/1",
+        "answer_id": "ea-41c833e9c5fc4903",
+        "run_id": "eo-9119e1c2dd88437d",
+        "route": null,
+        "model": null,
+        "origin": "fixed",
+        "origin_text": "Feste Reihenfolge (Code)",
+        "status": "nothing_to_order",
+        "status_text": "Nichts zu ordnen: feste Reihenfolge",
+        "technical": false,
+        "groups": 0,
+        "moved": 0,
+        "steps": [],
+        "cost_usd": 0,
+        "cost_complete": true,
+        "elapsed_ms": 0,
+        "content_sha256": "8f8ea00b02b4f0859a1e70c8fdb76782a6946d18529b632c909ac9874a6e2713",
+        "answer": {
+          "schema": "evidence-answer/1",
+          "answer_id": "ea-41c833e9c5fc4903",
+          "revision": 3,
+          "created_at": "2026-12-20T12:14:14+00:00",
+          "mode": "LIVE",
+          "model": "ohne Modell",
+          "question": {
+            "positions": [
+              "1012.00",
+              "1745.00"
+            ],
+            "from_edition": "2026-01-01",
+            "to_edition": "2026-07-01",
+            "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+          },
+          "search": {
+            "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+            "state": "ausgeführt",
+            "index_schema": "analyst_index_v3",
+            "index_revision": 1,
+            "runs": [
+              {
+                "positions": [
+                  "1012.00",
+                  "1745.00"
+                ],
+                "ranks": [
+                  {
+                    "rank": 1,
+                    "passage_id": "2026-07-01/p3/s2.2/1"
+                  },
+                  {
+                    "rank": 2,
+                    "passage_id": "2026-07-01/p4/s2.3/2"
+                  },
+                  {
+                    "rank": 3,
+                    "passage_id": "2026-07-01/p7/s2.6/1"
+                  },
+                  {
+                    "rank": 4,
+                    "passage_id": "2026-07-01/p4/s2.4/1"
+                  },
+                  {
+                    "rank": 5,
+                    "passage_id": "2026-07-01/p8/s4.1/1"
+                  },
+                  {
+                    "rank": 6,
+                    "passage_id": "2026-07-01/p4/s2.2/1"
+                  },
+                  {
+                    "rank": 7,
+                    "passage_id": "2026-07-01/p5/s2.4/3"
+                  },
+                  {
+                    "rank": 8,
+                    "passage_id": "2026-07-01/p7/s2.5/1"
+                  },
+                  {
+                    "rank": 9,
+                    "passage_id": "2026-07-01/p8/s4.2/1"
+                  },
+                  {
+                    "rank": 10,
+                    "passage_id": "2026-07-01/p3/s2.1/3"
+                  }
+                ]
+              }
+            ]
+          },
+          "positions": [
+            {
+              "position": "1012.00",
+              "current": true,
+              "elements": [
+                {
+                  "kind": "value",
+                  "position": "1012.00",
+                  "change": null,
+                  "unit": "TP",
+                  "state": "unverändert",
+                  "from_value": "15.4",
+                  "to_value": "15.4",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01",
+                  "difference": null,
+                  "difference_label": null,
+                  "frozen": [
+                    {
+                      "edition": "2026-01-01",
+                      "version": 1,
+                      "record_hash": "2777db5c6091298a0933d10d5f1fd71564af9ca103151a72bd6be4a712c6c9ee"
+                    },
+                    {
+                      "edition": "2026-07-01",
+                      "version": 2,
+                      "record_hash": "89fb3a6027af9c5817875ec48932735c4713d913de8b5b44328f86cde375ae60"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                      "mode": "row",
+                      "page": 71,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=71"
+                    },
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                      "mode": "row",
+                      "page": 71,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
+                    }
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "position": "1012.00",
+                  "change": {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  "column": "Bemerkungen",
+                  "from_cell": "J8",
+                  "to_cell": "J8",
+                  "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "label": "Aus den beiden Listenfassungen übernommen",
+                  "sources": [
+                    {
+                      "kind": "amendment_pdf",
+                      "label": "Amtliche Änderung (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                      "mode": "row",
+                      "page": 5,
+                      "find": [
+                        "1012.00",
+                        "15.4"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1012.00",
+                      "cells": [
+                        "J8"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1012.00",
+                      "cells": [
+                        "J8"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "commentary",
+                  "role": "grund",
+                  "role_heading": "Grund der Änderung",
+                  "positions": [
+                    "1012.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1012.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 3,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p3/s2.2/1",
+                      "start": 144,
+                      "end": 578,
+                      "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "a",
+                      "position": "1012.00",
+                      "label": "Die Nummer 1012.00 steht im Satz",
+                      "text": null,
+                      "sources": []
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 3,
+                      "find": [
+                        "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z26",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "commentary",
+                  "role": "inkrafttreten",
+                  "role_heading": "Inkrafttreten",
+                  "positions": [
+                    "1012.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1012.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 4,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p4/s2.2/1",
+                      "start": 0,
+                      "end": 50,
+                      "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "b",
+                      "position": "1012.00",
+                      "label": "Der Titel von Abschnitt 2.2 nennt 1012.00",
+                      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                      "sources": [
+                        {
+                          "kind": "commentary_pdf",
+                          "label": "Kommentar des BAG (PDF)",
+                          "edition": "2026-07-01",
+                          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                          "mode": "text",
+                          "page": 3,
+                          "find": [
+                            "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                          ],
+                          "occurrence": 0,
+                          "position": null,
+                          "cells": [],
+                          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                        }
+                      ]
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 4,
+                      "find": [
+                        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z27",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "notice",
+                  "code": "no_history",
+                  "text": "Keine freigegebene Vorgeschichte vorhanden",
+                  "position": "1012.00",
+                  "column": null,
+                  "reference": null
+                }
+              ]
+            },
+            {
+              "position": "1745.00",
+              "current": true,
+              "elements": [
+                {
+                  "kind": "value",
+                  "position": "1745.00",
+                  "change": null,
+                  "unit": "TP",
+                  "state": "unverändert",
+                  "from_value": "6.5",
+                  "to_value": "6.5",
+                  "from_edition": "2026-01-01",
+                  "to_edition": "2026-07-01",
+                  "difference": null,
+                  "difference_label": null,
+                  "frozen": [
+                    {
+                      "edition": "2026-01-01",
+                      "version": 1,
+                      "record_hash": "b68ca66c0d0f47f7d13320f4d9ae521f7e395f25f72c86d42c8d8b194fb08899"
+                    },
+                    {
+                      "edition": "2026-07-01",
+                      "version": 2,
+                      "record_hash": "8ac0f90eede86a7840b9a67336b60d189761783cb27ee5d8cb6f9dc2033214b0"
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+                      "mode": "row",
+                      "page": 593,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=593"
+                    },
+                    {
+                      "kind": "full_list_pdf",
+                      "label": "Analysenliste (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+                      "mode": "row",
+                      "page": 593,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
+                    }
+                  ]
+                },
+                {
+                  "kind": "text",
+                  "position": "1745.00",
+                  "change": {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  "column": "Bemerkungen",
+                  "from_cell": "J526",
+                  "to_cell": "J526",
+                  "from_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "to_text": "Gemäss Referenzdokument \"Transfusionsmedizinische Laboruntersuchungen an Patientenproben, Empfehlungen der SVTM und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an\nPatientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+                  "label": "Aus den beiden Listenfassungen übernommen",
+                  "sources": [
+                    {
+                      "kind": "amendment_pdf",
+                      "label": "Amtliche Änderung (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+                      "mode": "row",
+                      "page": 19,
+                      "find": [
+                        "1745.00",
+                        "6.5"
+                      ],
+                      "occurrence": null,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=19"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-01-01",
+                      "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1745.00",
+                      "cells": [
+                        "J526"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+                    },
+                    {
+                      "kind": "full_list_xlsx",
+                      "label": "Analysenliste (Arbeitsmappe)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+                      "mode": "cells",
+                      "page": null,
+                      "find": [],
+                      "occurrence": null,
+                      "position": "1745.00",
+                      "cells": [
+                        "J526"
+                      ],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+                    }
+                  ]
+                },
+                {
+                  "kind": "commentary",
+                  "role": "grund",
+                  "role_heading": "Grund der Änderung",
+                  "positions": [
+                    "1745.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1745.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 3,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p3/s2.2/1",
+                      "start": 144,
+                      "end": 578,
+                      "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "a",
+                      "position": "1745.00",
+                      "label": "Die Nummer 1745.00 steht im Satz",
+                      "text": null,
+                      "sources": []
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 3,
+                      "find": [
+                        "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z28",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "commentary",
+                  "role": "inkrafttreten",
+                  "role_heading": "Inkrafttreten",
+                  "positions": [
+                    "1745.00"
+                  ],
+                  "changes": [
+                    {
+                      "position": "1745.00",
+                      "field": "text:Bemerkungen",
+                      "from_edition": "2026-01-01",
+                      "to_edition": "2026-07-01"
+                    }
+                  ],
+                  "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+                  "segments": [
+                    {
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "edition": "2026-07-01",
+                      "section": "2.2",
+                      "page": 4,
+                      "occurrence": 0,
+                      "passage_id": "2026-07-01/p4/s2.2/1",
+                      "start": 0,
+                      "end": 50,
+                      "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+                    }
+                  ],
+                  "bridges": [
+                    {
+                      "kind": "b",
+                      "position": "1745.00",
+                      "label": "Der Titel von Abschnitt 2.2 nennt 1745.00",
+                      "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+                      "sources": [
+                        {
+                          "kind": "commentary_pdf",
+                          "label": "Kommentar des BAG (PDF)",
+                          "edition": "2026-07-01",
+                          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                          "mode": "text",
+                          "page": 3,
+                          "find": [
+                            "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+                          ],
+                          "occurrence": 0,
+                          "position": null,
+                          "cells": [],
+                          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                        }
+                      ]
+                    }
+                  ],
+                  "sources": [
+                    {
+                      "kind": "commentary_pdf",
+                      "label": "Kommentar des BAG (PDF)",
+                      "edition": "2026-07-01",
+                      "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                      "mode": "text",
+                      "page": 4,
+                      "find": [
+                        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+                      ],
+                      "occurrence": 0,
+                      "position": null,
+                      "cells": [],
+                      "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+                    }
+                  ],
+                  "approval": "block1-edc1f020a919:Z29",
+                  "found": "alle Teile"
+                },
+                {
+                  "kind": "notice",
+                  "code": "no_history",
+                  "text": "Keine freigegebene Vorgeschichte vorhanden",
+                  "position": "1745.00",
+                  "column": null,
+                  "reference": null
+                }
+              ]
+            }
+          ],
+          "pair": {
+            "positions": [
+              "1012.00",
+              "1745.00"
+            ],
+            "elements": [
+              {
+                "kind": "commentary",
+                "role": "zusammenhang",
+                "role_heading": "Zusammenhang der beiden Positionen",
+                "positions": [
+                  "1012.00",
+                  "1745.00"
+                ],
+                "changes": [
+                  {
+                    "position": "1012.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  },
+                  {
+                    "position": "1745.00",
+                    "field": "text:Bemerkungen",
+                    "from_edition": "2026-01-01",
+                    "to_edition": "2026-07-01"
+                  }
+                ],
+                "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+                "segments": [
+                  {
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "edition": "2026-07-01",
+                    "section": "2.2",
+                    "page": 3,
+                    "occurrence": 0,
+                    "passage_id": "2026-07-01/p3/s2.2/1",
+                    "start": 144,
+                    "end": 578,
+                    "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+                  }
+                ],
+                "bridges": [
+                  {
+                    "kind": "a",
+                    "position": "1012.00",
+                    "label": "Die Nummer 1012.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  },
+                  {
+                    "kind": "a",
+                    "position": "1745.00",
+                    "label": "Die Nummer 1745.00 steht im Satz",
+                    "text": null,
+                    "sources": []
+                  }
+                ],
+                "sources": [
+                  {
+                    "kind": "commentary_pdf",
+                    "label": "Kommentar des BAG (PDF)",
+                    "edition": "2026-07-01",
+                    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+                    "mode": "text",
+                    "page": 3,
+                    "find": [
+                      "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+                    ],
+                    "occurrence": 0,
+                    "position": null,
+                    "cells": [],
+                    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+                  }
+                ],
+                "approval": "block1-edc1f020a919:Z36",
+                "found": "alle Teile"
+              },
+              {
+                "kind": "notice",
+                "code": "no_history",
+                "text": "Keine freigegebene Vorgeschichte vorhanden",
+                "position": null,
+                "column": null,
+                "reference": null
+              }
+            ]
+          },
+          "notices": []
+        }
+      }
+    }
+  },
+  "opened": [
+    {
+      "n": 1,
+      "label": "Analysenliste (PDF), 1. Januar 2026, S. 71",
+      "ms": 177,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "label": "Analysenliste (PDF), 1. Juli 2026, S. 71",
+      "ms": 296,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "label": "Amtliche Änderung (PDF), 1. Juli 2026, S. 5",
+      "ms": 145,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "label": "Analysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J8",
+      "ms": 237,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "label": "Analysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J8",
+      "ms": 220,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 3",
+      "ms": 91,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 3",
+      "ms": 89,
+      "ok": true
+    },
+    {
+      "n": 8,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 4",
+      "ms": 90,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "label": "Analysenliste (PDF), 1. Januar 2026, S. 593",
+      "ms": 183,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "label": "Analysenliste (PDF), 1. Juli 2026, S. 593",
+      "ms": 298,
+      "ok": true
+    },
+    {
+      "n": 11,
+      "label": "Amtliche Änderung (PDF), 1. Juli 2026, S. 19",
+      "ms": 131,
+      "ok": true
+    },
+    {
+      "n": 12,
+      "label": "Analysenliste (Arbeitsmappe), 1. Januar 2026, Zelle J526",
+      "ms": 231,
+      "ok": true
+    },
+    {
+      "n": 13,
+      "label": "Analysenliste (Arbeitsmappe), 1. Juli 2026, Zelle J526",
+      "ms": 230,
+      "ok": true
+    },
+    {
+      "n": 14,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 3",
+      "ms": 89,
+      "ok": true
+    },
+    {
+      "n": 15,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 3",
+      "ms": 88,
+      "ok": true
+    },
+    {
+      "n": 16,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 4",
+      "ms": 91,
+      "ok": true
+    },
+    {
+      "n": 17,
+      "label": "Kommentar des BAG (PDF), 1. Juli 2026, S. 3",
+      "ms": 105,
+      "ok": true
+    }
+  ]
+}

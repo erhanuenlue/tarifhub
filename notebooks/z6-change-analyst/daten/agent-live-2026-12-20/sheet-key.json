@@ -1,0 +1,113 @@
+{
+ "seed": 20261220,
+ "blocks": [
+  {
+   "block": "A01",
+   "cell": "P01",
+   "path": "produkt",
+   "route": "local",
+   "pair": "A",
+   "search_way": "einfach",
+   "units": 16
+  },
+  {
+   "block": "A02",
+   "cell": "P07",
+   "path": "produkt",
+   "route": "claude",
+   "pair": "B",
+   "search_way": "einfach",
+   "units": 12
+  },
+  {
+   "block": "A03",
+   "cell": "P06",
+   "path": "produkt",
+   "route": "local",
+   "pair": "B",
+   "search_way": "agent",
+   "units": 12
+  },
+  {
+   "block": "A04",
+   "cell": "V04",
+   "path": "vergleich",
+   "route": "claude",
+   "pair": "B",
+   "search_way": "Modell schreibt",
+   "units": 3
+  },
+  {
+   "block": "A05",
+   "cell": "P03",
+   "path": "produkt",
+   "route": "claude",
+   "pair": "A",
+   "search_way": "einfach",
+   "units": 16
+  },
+  {
+   "block": "A06",
+   "cell": "P08",
+   "path": "produkt",
+   "route": "claude",
+   "pair": "B",
+   "search_way": "agent",
+   "units": 12
+  },
+  {
+   "block": "A07",
+   "cell": "P04",
+   "path": "produkt",
+   "route": "claude",
+   "pair": "A",
+   "search_way": "agent",
+   "units": 16
+  },
+  {
+   "block": "A08",
+   "cell": "P05",
+   "path": "produkt",
+   "route": "local",
+   "pair": "B",
+   "search_way": "einfach",
+   "units": 12
+  },
+  {
+   "block": "A09",
+   "cell": "V03",
+   "path": "vergleich",
+   "route": "local",
+   "pair": "B",
+   "search_way": "Modell schreibt",
+   "units": 3
+  },
+  {
+   "block": "A10",
+   "cell": "V01",
+   "path": "vergleich",
+   "route": "local",
+   "pair": "A",
+   "search_way": "Modell schreibt",
+   "units": 7
+  },
+  {
+   "block": "A11",
+   "cell": "P02",
+   "path": "produkt",
+   "route": "local",
+   "pair": "A",
+   "search_way": "agent",
+   "units": 16
+  },
+  {
+   "block": "A12",
+   "cell": "V02",
+   "path": "vergleich",
+   "route": "claude",
+   "pair": "A",
+   "search_way": "Modell schreibt",
+   "units": 15
+  }
+ ]
+}
