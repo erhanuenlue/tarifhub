@@ -3,9 +3,11 @@
 import ast
 import hashlib
 import json
+from collections import Counter
 
 import audit
 import metrics
+import sheet
 from audit import HERE, ROOT, read
 from live.register import order
 
@@ -51,6 +53,23 @@ def dry_runs(manifest):
     }
 
 
+def displayed(answer):
+    """Trace the checks and partially shown passages excluded before sampling part C."""
+    ranks = {r["passage_id"]: r["rank"] for r in answer["search"]["runs"][0]["ranks"]}
+    result = {}
+    for block in [*answer["positions"], answer["pair"]]:
+        if not block:
+            continue
+        passages = {}
+        for card in block["elements"]:
+            if card["kind"] == "commentary":
+                for pid in dict.fromkeys(s["passage_id"] for s in card["segments"]):
+                    item = passages.setdefault(pid, {"rank": ranks.get(pid), "shown": []})
+                    item["shown"].append(card["approval"])
+        result[block.get("position", "pair")] = {"check": block.get("check"), "by_passage": passages}
+    return result
+
+
 def recount():
     manifest = read(HERE / "manifest.json")
     if (
@@ -91,6 +110,7 @@ def recount():
         "offline_totals": {
             "questions": len(baseline),
             "gap_questions": len(gaps),
+            "checks": dict(Counter(s for d in baseline.values() for s in d["checks"].values())),
             **{
                 k: sum(d[k] for d in baseline.values())
                 for k in ("units", "sentences", "fully_found", "beyond_10")
@@ -116,13 +136,11 @@ def recount():
         raise ValueError("Different baseline in counted answers")
     summary.update(
         counted=measured,
+        displayed={q: displayed(answer) for q, answer in simple.items()},
         per_run={r["tag"]: metrics.measure(r) for r in records},
         total_usd=round(summary["dry_usd"] + measured["cost_usd"], 6),
+        ratings=sheet.count_current(),
     )
-    if (HERE / "sheet-erhan.md").exists():
-        import sheet
-
-        summary["ratings"] = sheet.count_current()
     return summary
 
 

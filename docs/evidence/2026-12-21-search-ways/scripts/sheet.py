@@ -323,9 +323,8 @@ def checked_votes(data: dict, filled: str) -> dict:
     return votes
 
 
-def count(data: dict, filled: str) -> dict:
+def count(data: dict, votes: dict) -> dict:
     key = data["key"]
-    votes = checked_votes(data, filled)
 
     def shown(rows):
         sources = [r for r in rows if key["units"][r]["kind"] not in ("check", "notice")]
@@ -370,9 +369,27 @@ def count(data: dict, filled: str) -> dict:
     return {
         "sheet": summarize(data),
         "exclusions": key["excluded"],
+        "missing": [
+            {k: c[k] for k in ("row", "question", "passage_id", "origin", "routes", "simple_rank")}
+            for c in key["C"] if "fehlt in der Antwort" in votes[c["row"]]
+        ],
         "unique": shown(list(key["units"])),
         "total": totals(),
         "questions": {q: totals(q) for q in key["answers"]},
+    }
+
+
+def count_versions(data: dict, first: str, final: str) -> dict:
+    """Validate each copy against the regenerated sheet before comparing or counting votes."""
+    v1, v2 = checked_votes(data, first), checked_votes(data, final)
+    return {
+        "result": "version_2",
+        "changed": {
+            row: {"version_1": v1[row], "version_2": v2[row]}
+            for row in v1 if v1[row] != v2[row]
+        },
+        "version_2": count(data, v2),
+        "version_1": count(data, v1),
     }
 
 
@@ -395,7 +412,11 @@ def count_current() -> dict:
     key = (HERE / "sheet-key.json").read_bytes()
     if blank != render(data).encode() or key != key_bytes(data):
         raise ValueError("Blank sheet or key differs from the one rebuilt from saved answers")
-    return count(data, (HERE / "sheet-erhan.md").read_bytes().decode())
+    return count_versions(
+        data,
+        (HERE / "sheet-erhan-v1.md").read_bytes().decode(),
+        (HERE / "sheet-erhan.md").read_bytes().decode(),
+    )
 
 
 def main() -> None:

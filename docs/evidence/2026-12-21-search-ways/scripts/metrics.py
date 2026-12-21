@@ -206,6 +206,7 @@ def _summary(runs):
     return {
         "runs": len(runs),
         **{k: sum(r[k] for r in runs) for k in sums},
+        "gaps_closed": sum(r["fully_found"] - r["initial"] for r in runs),
         **{k: _stats([r[k] for r in runs]) for k in distributions},
         "mrr": _mrr(rank for r in runs for rank in r["first"].values()),
         "search_counts": [sum(r["searches"] == i for r in runs) for i in range(3)],
@@ -251,6 +252,12 @@ def _route(records, references):
         }
     result = {"questions": questions, "H1": _h1(records, references),
               **{way: _summary(by_way[way]) for way in WAYS}}
+    stability = [q["stability"] for q in questions.values()]
+    result["stable_questions"] = {
+        "questions": len(stability),
+        "passage_sets": sum(s["distinct_passage_sets"] == 1 for s in stability),
+        **{k: sum(len(set(s[k])) == 1 for s in stability) for k in ("searches", "fully_found")},
+    }
     for h, key in [("H2", "improved"), ("H3", "zero_requests")]:
         eligible = [v[h] for v in questions.values() if v[h] is not None]
         result[h] = {

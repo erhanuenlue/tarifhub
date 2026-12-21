@@ -8,6 +8,7 @@ from itertools import product
 from pathlib import Path
 
 import metrics
+import recount
 
 FIXTURE = Path(__file__).with_name("fixtures") / "metrics.json"
 
@@ -60,6 +61,12 @@ def grid():
 
 
 class MetricsTest(unittest.TestCase):
+    def test_explain_a_passage_already_used_in_the_answer(self):
+        details = recount.displayed(sample()["answer"])["example"]
+        self.assertEqual(details["check"]["state"], "complete")
+        self.assertEqual(details["by_passage"]["p12"], {"rank": None, "shown": ["B", "C"]})
+        self.assertEqual(details["by_passage"]["p4"], {"rank": 4, "shown": ["B"]})
+
     def test_offline_complete_rank_differs_from_first_rank(self):
         answers = {"q": sample()["answer"]}
         order = [f"p{i}" for i in range(1, 13)]
@@ -114,6 +121,9 @@ class MetricsTest(unittest.TestCase):
         cell = paid["questions"]["pair-a"]
         self.assertEqual(cell["stability"]["fully_found"], [3, 3, 1])
         self.assertEqual(cell["stability"]["distinct_passage_sets"], 2)
+        self.assertEqual(paid["agent"]["gaps_closed"], 20)
+        self.assertEqual(paid["stable_questions"]["passage_sets"], 1)
+        self.assertEqual(paid["stable_questions"]["fully_found"], 1)
         self.assertEqual(cell["agent"]["search_counts"], [1, 0, 2])
         self.assertEqual(cell["agent"]["server_ms"], {"n": 3, "min": 2, "median": 4, "max": 6, "total": 12})
         self.assertEqual(cell["agent"]["input_tokens"]["total"], 50)

@@ -67,7 +67,7 @@ class SheetTest(unittest.TestCase):
         data = self.plan()
         blank = sheet.render(data)
         filled = blank.replace("[ ] brauchbar", "[X] brauchbar").replace("[ ] fehlt in", "[x] fehlt in")
-        totals = sheet.count(data, filled)["total"]
+        totals = sheet.count(data, sheet.checked_votes(data, filled))["total"]
         self.assertEqual(totals["A"]["not_supported"], 0)
         self.assertEqual(totals["A"]["sources"], 1)
         self.assertEqual(totals["B"], {"rows": 1, "vollständig": 0, "brauchbar": 1})
@@ -83,7 +83,23 @@ class SheetTest(unittest.TestCase):
             filled.replace("belegt", "falsch"),
         ]:
             with self.assertRaises(ValueError):
-                sheet.count(data, invalid)
+                sheet.checked_votes(data, invalid)
+
+    def test_both_copies_must_match_the_blank_and_keep_their_own_counts(self):
+        data = self.plan()
+        first = sheet.render(data).replace("[ ] fehlt in", "[x] fehlt in")
+        row = next(c["row"] for c in data["key"]["C"] if c["origin"] == "agent_only")
+        final = first.replace(f"{row} [x] fehlt in der Antwort · [ ]", f"{row} [ ] fehlt in der Antwort · [x]")
+        result = sheet.count_versions(data, first, final)
+        self.assertEqual(list(result["changed"]), [row])
+        self.assertEqual(result["version_1"]["total"]["C"]["agent_only"]["fehlt in der Antwort"], 1)
+        self.assertEqual(result["version_2"]["total"]["C"]["agent_only"]["fehlt in der Antwort"], 0)
+        self.assertEqual(result["version_2"]["total"]["C"]["simple"]["fehlt in der Antwort"], 1)
+        self.assertEqual(result["version_2"]["missing"][0]["passage_id"], "baseline")
+        self.assertEqual(len(result["version_1"]["missing"]), 2)
+        for copies in [(first + " ", final), (first, final + " ")]:
+            with self.assertRaises(ValueError):
+                sheet.count_versions(data, *copies)
 
     def test_approved_expansion_includes_all_61_and_samples_20_of_44(self):
         rows = [

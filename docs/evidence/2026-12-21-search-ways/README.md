@@ -5,7 +5,11 @@ dieselben Aussagen mit denselben Quellen, demselben Prüfstand und derselben Rei
 Der Agent bleibt wählbar. Mit Claude fand er bei allen neun von neun Versuchen mit einer Lücke zusätzliche
 Belege für bereits gezeigte Sätze. Mit Qwen gelang das in keinem von neun Versuchen.
 
-Ein Beispiel zeigt, warum beides zugleich möglich ist. Bei 4700.00 stehen sechs freigegebene Kommentarsätze
+Erhan bewertete 6 von 6 Antworten als brauchbar und 3 von 6 als vollständig. Unter den zusätzlichen Treffern
+enthielten nach seinem Urteil 2 von 51 bei Claude und 0 von 18 bei Qwen eine fehlende Information.
+Die beiden Treffer von Claude betreffen dieselbe Folge der gekürzten Auftragstaxe in zwei Antworten.
+
+**Wie kann die Suche mehr finden, während die Antwort gleich bleibt?** Bei 4700.00 stehen sechs freigegebene Kommentarsätze
 auf der Seite. Die [einfache Suche](answers/S37.json) fand für zwei davon alle nötigen Passagen unter den ersten
 zehn Treffern. [Claude](answers/S38.json) fand nach zwei Nachsuchen für fünf der sechs Sätze alle Passagen.
 Auch der sechste Satz war von Anfang an lesbar. Er war bereits anhand seiner Originalquelle geprüft und freigegeben.
@@ -23,6 +27,10 @@ Die [Präregistrierung](manifest.json) wurde im [eigenen Commit c9f1f913](https:
 vor dem ersten gezählten Lauf veröffentlicht. Sie enthält Fragen, Reihenfolge, Messgrössen, Hypothesen,
 Entscheidungsregel und Prüfsummen. Gemessen wurde auf `4851e604` mit dem Produktcode von `2c1e933a`.
 Damit gelten die [Seitenprüfung und Freigaben für Z04 und Z10](../2026-12-21-footnote-page-check.md).
+
+Beide Routen erhielten getrennte Kopien von `store.db` und `al.db` aus der Sicherung vom 20. Dezember.
+Beide APIs bestätigten denselben Vergleich `c0df10eba550…`. Die Prüfsummen der Originale wurden mit den
+Manifesten für die Analysenliste und die Kommentare abgeglichen.
 
 Am 21. Dezember 2026 öffnete Playwright pro Lauf einen neuen Browser, wählte Vergleich, Frage, Suchweg und
 «Feste Reihenfolge» und wartete auf die fertige Seite. Je Route liefen sechs vorbereitete Entwicklungsfragen
@@ -65,11 +73,12 @@ Qwen 0 von 27. Wiederholte Anzeigen desselben Satzes sind keine unabhängigen ne
   Für H4 war keine Schwelle festgelegt.
 
 Nach der vorab festgelegten Regel entscheidet H1 über die heutige Vorgabe. Die einfache Suche zeigt die gleiche
-Belegantwort, benötigt weniger Zeit und spart auf der Claude-Route die API-Gebühr. Ob zusätzliche Passagen einen
-fehlenden Inhalt belegen, beurteilt Erhan separat. Erst wenn eine spätere Version neue Passagen nach seiner
-Freigabe in die Antwort übernehmen könnte, wäre die Vorgabe neu zu prüfen. Dazu müssten pro Route H2 und H3
+Belegantwort, benötigt weniger Zeit und spart auf der Claude-Route die API-Gebühr. Erst wenn eine spätere
+Version neue Passagen nach Erhans Freigabe in die Antwort übernehmen könnte, wäre die Vorgabe neu zu prüfen.
+Dazu müssten pro Route H2 und H3
 gelten, alle drei Runden ohne technischen Fehler bleiben und mindestens eine nur vom Agenten gefundene Passage
-als «fehlt in der Antwort» bewertet sein. Bereits H3 scheitert auf beiden Routen.
+als «fehlt in der Antwort» bewertet sein. Die drei Runden blieben auf beiden Routen fehlerfrei.
+Nur Claude erfüllte die Bedingung zu den fehlenden Inhalten. H3 scheitert auf beiden Routen.
 
 ## Vorprüfung ohne Modell
 
@@ -131,7 +140,8 @@ in den drei Läufen gleich.
 
 Das Modell `claude-opus-5-5` lief mit `effort=high`. Von 18 Agent-Läufen führten 0 keine, 8 eine und
 10 zwei Nachsuchen aus. Von 28 Aufträgen wurden 28 ausgeführt und 0 abgelehnt. Die Passagenmengen
-variierten bei allen sechs Fragen. Die Zahl ganz gefundener Sätze variierte bei einer von sechs Fragen.
+variierten bei allen sechs Fragen. Bei drei von sechs Fragen blieb die Zahl der Nachsuchen gleich,
+bei fünf von sechs die Zahl ganz gefundener Sätze.
 Bei 4700.00 fehlte der Beleg für Z05 nach den Nachsuchen in [S38](answers/S38.json) und [S57](answers/S57.json).
 In [S66](answers/S66.json) lag er auf Rang fünf der zweiten Nachsuche, insgesamt auf Rang 25.
 
@@ -195,42 +205,123 @@ Die 36 einfachen Suchen liefen ohne Modell. Inklusive der drei separat ausgewies
 ergibt sich ein berechneter Gesamtbetrag von USD 1.370596 bei einer Grenze von USD 25.
 Die Rechnung erfasst weder lokale Stromkosten noch eine Abrechnung des Anbieters.
 
-## Prüfstand und menschliche Bewertung
+## Wie Erhan die Antworten beurteilt hat
 
-Der Stand der Prüfung bezieht sich auf den Freigabebogen. Von zehn angezeigten Prüfständen über die
-sechs Fragen sind sieben vollständig und drei unvollständig. Die unvollständigen betreffen 4700.00
-einzeln und im Paar sowie den Zusammenhang bei Paar A. Ein Treffer der Suche ändert diesen Stand nicht.
-Ob die Antwort als Ganzes vollständig und brauchbar ist, beurteilt Erhan.
+Alle Urteile stammen von Erhan Ünlü. Version 1 und Version 2 liegen beide bei. Sie unterscheiden sich nur bei C09 und C39. Massgebend ist Version 2, die Zahlen von Version 1 stehen daneben.
 
-Die Bewertung steht aus. Aus den [Urteilen vom 20. Dezember](../2026-12-20-agent-live/sheet-erhan.md)
-lassen sich 22 der 36 verschiedenen angezeigten Einheiten übernehmen. Voraussetzung sind gleicher sichtbarer
-Wortlaut, gleiche Quellen und dieselben angesprochenen Positionen. Der Suchstatus eines Satzes und die
-Kennung des Freigabebogens sind dafür unerheblich. Teil A umfasst die übrigen 14 Einheiten, Teil B die
-sechs ganzen Antworten. Für Teil C ergeben sich nach Abzug der gezeigten Sätze und ihrer sichtbaren
-Verbindungen 61 nur vom Agenten gefundene und 44 in der einfachen Suche enthaltene Frage-Passage-Paare.
+Die [erste Fassung](sheet-erhan-v1.md) und die [endgültige Fassung](sheet-erhan.md) unterscheiden sich
+vom [leeren Bogen](sheet.md) ausschliesslich in den Kästchen. Der [Nachtrag](evidenz-nachtrag-erhan-v2.md)
+verwendet noch die Dateinamen vom Zeitpunkt der Prüfung. Hier heisst Version 1 `sheet-erhan-v1.md`
+und Version 2 `sheet-erhan.md`. Die Urteile gelten für beide Suchwege und beide Routen gemeinsam,
+weil immer dieselbe Belegantwort erschien. Jede der sechs Antworten zählt einmal.
 
-**Änderung gegenüber der Präregistrierung.** Erhan erhöhte die Grenze für Teil C von 60 auf 81 Zeilen,
-nachdem die Anzahl der Treffer bekannt war, aber vor jedem Urteil auf dem neuen Bogen. Damit kann er
-alle 61 von 61 nur vom Agenten gefundenen Frage-Passage-Paare beurteilen. Aus den Treffern der einfachen
+### Teil A und B, einzelne Einheiten und ganze Antworten
+
+Für 22 von 36 verschiedenen Einheiten galt das [Urteil vom 20. Dezember](../2026-12-20-agent-live/sheet-erhan.md).
+Der sichtbare Wortlaut, die Quellen und die angesprochenen Positionen mussten übereinstimmen.
+Der Suchstatus eines Satzes und die Kennung des Freigabebogens spielten dafür keine Rolle.
+Die übernommenen Einheiten stehen im Bogen in einer eigenen Tabelle. Erhan prüfte die übrigen 14 von 36 neu.
+
+In beiden Fassungen fehlte das Kreuz «belegt» bei **0 von 27 verschiedenen Einheiten mit Quelle**.
+Über die sechs Antworten sind das 0 von 50 Anzeigen mit Quelle. Bei 25 von 27 verschiedenen Einheiten
+mit Quelle kreuzte Erhan auch «passt zur Frage» an. Die beiden Ausnahmen U05 und U06 betreffen die
+Vorgeschichte von 1368.00. Für die 9 Hinweise und Prüfstände unter den 36 verschiedenen Einheiten ist «belegt»
+nicht vorgesehen. Sie machen alle 15 von 65 Anzeigen ohne dieses Kreuz aus. Bei 0 von 9 verschiedenen
+Hinweisen und Prüfständen ist «Hinweis unvollständig» angekreuzt.
+
+| Frage im Bogen | Ohne «belegt» von Anzeigen mit Quelle | Prüfstände vollständig | Antwort vollständig | Antwort brauchbar |
+|---|---:|---:|---:|---:|
+| B01 Paar A | 0/18 | 1/3 | 0/1 | 1/1 |
+| B02 Paar B | 0/9 | 3/3 | 1/1 | 1/1 |
+| B03 4700.00 | 0/7 | 0/1 | 0/1 | 1/1 |
+| B04 1368.00 | 0/8 | 1/1 | 0/1 | 1/1 |
+| B05 1012.00 | 0/4 | 1/1 | 1/1 | 1/1 |
+| B06 1745.00 | 0/4 | 1/1 | 1/1 | 1/1 |
+| Beide Fassungen, je sechs Antworten | 0/50 | 7/10 | 3/6 | 6/6 |
+
+Der Prüfstand zählt für jede Position und bei den Paaren zusätzlich für deren Zusammenhang.
+Offen blieben 3 von 10 Prüfständen, bei 4700.00 einzeln und im Paar sowie beim Zusammenhang von Paar A.
+
+### Teil C, Herkunft verdeckt
+
+Teil C fragt, ob in der Antwort etwas aus einer weiteren Passage des BAG fehlt. Jede Passage zählt
+pro Frage einmal, auch wenn sie in mehreren Läufen vorkam. Passagen der gezeigten Sätze und ihrer
+sichtbaren Verbindungen schieden vor der Auswahl aus. Unter den übrigen Passagen haben Treffer der
+einfachen Suche Vorrang, auch wenn der Agent sie ebenfalls fand. Bei den anderen zählt jede Route,
+die sie fand. Im Bogen fehlten Herkunft und Rang. Der [Schlüssel](sheet-key.json) ordnet jede Zeile
+ihrer Frage, den Suchwegen, Läufen und Rängen zu.
+
+**Änderung gegenüber der Präregistrierung.** Die Grenze von 60 Zeilen wurde auf 81 erhöht, nachdem die
+Anzahl der Treffer bekannt war, aber vor jedem Urteil auf dem neuen Bogen. Erhan wollte alle 61 von 61
+nur vom Agenten gefundenen Frage-Passage-Paare vollständig beurteilen. Aus den Treffern der einfachen
 Suche wurden mit dem registrierten Startwert `20261221` zufällig **20 von 44** ausgewählt. Die Auswahl
-und die Reihenfolge lassen sich mit demselben Startwert wiederherstellen. Das ursprüngliche Manifest bleibt
-unverändert. Die Änderung betrifft ausschliesslich den Umfang des Bogens.
+und die Reihenfolge lassen sich mit demselben Startwert wiederherstellen. Das Manifest bleibt unverändert.
 
-Jede Passage zählt je Frage einmal, auch wenn sie in mehreren Läufen vorkam. Eine Passage unter den
-ersten zehn Treffern gehört immer zur einfachen Suche. Nur zusätzliche Passagen zählen zum Agenten,
-jeweils für die Route oder die Routen, die sie fanden. Die Herkunft ist im [Bogen](sheet.md) verdeckt.
-Der [Schlüssel](sheet-key.json) ordnet die Zeilen ihren Fragen, Suchwegen, Läufen und Rängen zu.
+Die Tabelle zeigt die Urteile je Herkunft. Für jedes Urteil steht **Version 2 vor Version 1**.
+Die Routen dürfen nicht addiert werden. Ein Teil der zusätzlichen Treffer kam auf beiden Routen vor.
+Die Stichprobe der einfachen Suche gilt für beide Routen.
+
+| Herkunft | Fehlt V2 | Fehlt V1 | Nicht nötig V2 | Nicht nötig V1 | Unklar V2 | Unklar V1 |
+|---|---:|---:|---:|---:|---:|---:|
+| Nur Agent, lokal | 0/18 | 0/18 | 18/18 | 18/18 | 0/18 | 0/18 |
+| Nur Agent, Claude API | 2/51 | 4/51 | 49/51 | 47/51 | 0/51 | 0/51 |
+| Nur Agent, beide Routen zusammen, ohne Doppelzählung | 2/61 | 4/61 | 59/61 | 57/61 | 0/61 | 0/61 |
+| Einfache Suche, Stichprobe | 1/20 | 1/20 | 19/20 | 19/20 | 0/20 | 0/20 |
+
+Pro Frage steht «fehlt in der Antwort» jeweils über der Zahl der bewerteten Passagen dieser Herkunft.
+
+| Frage | Nur Agent lokal V2 | V1 | Nur Agent Claude V2 | V1 | Einfach V2 | V1 |
+|---|---:|---:|---:|---:|---:|---:|
+| B01 Paar A | 0/4 | 0/4 | 1/4 | 2/4 | 0/2 | 0/2 |
+| B02 Paar B | 0/1 | 0/1 | 0/8 | 0/8 | 0/6 | 0/6 |
+| B03 4700.00 | 0/2 | 0/2 | 1/8 | 1/8 | 1/2 | 1/2 |
+| B04 1368.00 | 0/3 | 0/3 | 0/6 | 1/6 | 0/5 | 0/5 |
+| B05 1012.00 | 0/7 | 0/7 | 0/12 | 0/12 | 0/2 | 0/2 |
+| B06 1745.00 | 0/1 | 0/1 | 0/13 | 0/13 | 0/3 | 0/3 |
+
+- **C08 und C32** betreffen dieselbe Passage zu den Zuschlägen 4707.10 und 4707.20, für Paar A und
+  für 4700.00. Nur Claude fand sie zusätzlich. Erhan beurteilt die Folge der gekürzten Auftragstaxe
+  in beiden Fassungen als fehlend. Im [Bogen von #227, A12.09](../2026-12-20-agent-live/sheet-erhan.md)
+  hatte er beim Vergleichsweg «belegt» angekreuzt und «passt zur Frage» offen gelassen.
+  Das frühere Urteil bleibt unverändert.
+- **C30** lag bei 4700.00 bereits auf Rang 6 der einfachen Suche. Erhan vermisste in beiden Fassungen
+  den aktuellen Ausgleich der tieferen Auftragstaxe durch die Erhöhung bei 1368.00.
+- **C09 und C39** betreffen denselben Hintergrund zu Papierrechnungen und Geburtenzahlen, für Paar A
+  und für 1368.00. Erhan änderte beide Urteile von «fehlt in der Antwort» auf «nicht nötig».
+  Seine Begründung steht im [Nachtrag](evidenz-nachtrag-erhan-v2.md).
+
+### Warum die Evaluation von 1368.00 in der Antwort fehlt
+
+**«Alle gefundenen Sätze geprüft» bedeutet nicht «Antwort inhaltlich vollständig».** Bei 1368.00
+waren 9 von 9 gefundenen Sätzen entschieden. Die Konsole zeigte 7 von 9, für 2 von 9 galt «nicht zeigen».
+Erhan bewertete sowohl Paar A als auch die Einzelantwort zu 1368.00 als brauchbar und unvollständig.
+
+Im [BAG-Kommentar, Abschnitt 2.5 auf Seite 7](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7)
+steht, dass der Tarif von 1368.00 bis zum 30. Juni 2028 in Evaluation bleibt. Derselbe Satz verlangt
+eine Neuberechnung auf Grundlage des neuen Tarifmodells im Rahmen von transAL-2. Einen Termin für
+die Neuberechnung nennt das BAG dort nicht.
+
+Die einfache Suche fand diese Passage bei [Paar A auf Rang 5](answers/S11.json) und bei
+[1368.00 auf Rang 1](answers/S07.json). Der [Freigabebogen, Z24](../2026-12-20-evidence-answer/approval-sheet.md)
+markiert den betreffenden Satz T17 mit «nicht zeigen». Laut [Prüfnotiz zu Z24](../2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md)
+begrenzt das Datum die Evaluation und sagt nichts über den Beginn der Tarifänderung aus.
+Die Belegantwort übernimmt nur freigegebene Sätze. Eine Nachsuche kann diese Entscheidung nicht ändern.
+
+**Grenze von Teil C.** Teil C erfasst nur ganze Passagen ausserhalb der gezeigten Einheiten.
+Im Positionsblock zu 1368.00 stammen Z23 und Z25 (U03 und U04) aus derselben Passage wie Z24.
+Damit entfiel die Passage für B01 und B04 schon vor der Stichprobe. Die fehlende Aussage innerhalb
+der teilweise gezeigten Passage erscheint deshalb im Nachtrag und zählt nicht als zusätzliches C-Urteil.
 
 ## Grenzen
 
 Die Ergebnisse gelten für diese sechs vorbereiteten Entwicklungsfragen, diesen einen Vergleich und die
 beiden genannten Modelle, darunter ein lokales Modell. Die drei Wiederholungen messen die Stabilität
 für dieselben Fragen. Sie erlauben keine Aussage über unbekannte Fragen.
-Der gesonderte Vergleichsweg bietet keine feste Top-10-Option, dort schreibt das Modell die Antwort.
+Der gesonderte Vergleichsweg `/change-analyst/vergleichsarm` bietet keine feste Top-10-Option, dort schreibt das Modell die Antwort.
 «Modell ordnet» würde einen weiteren Modellschritt und eine andere Reihenfolge einführen.
 Beide blieben ausgeschlossen. Die zusätzlichen Passagen des Agenten gelangen nicht in die Belegantwort.
-Für das Urteil über fehlende Inhalte ist Erhan der einzige Bewerter. Die Herkunft der Passagen wird
-verdeckt. Er kennt die Entwicklungsfragen und hat die Freigaben selbst erteilt.
+Für das Urteil über fehlende Inhalte ist Erhan der einzige Bewerter. Im Bogen war die Herkunft
+der Passagen verdeckt. Er kennt die Entwicklungsfragen und hat die Freigaben selbst erteilt.
 
 ## Drei Probeläufe durch die Konsole, alle von der Zählung ausgeschlossen
 
@@ -255,16 +346,21 @@ reicht für keine Aussage zur Stabilität.
 
 ## Frühere Messungen
 
-[ADR-027](../../adr/027-coverage-decision.md) beschreibt die Phasen 3 und 4. In Phase 3 erhielt der Agent
-bei fünf von fünf Hauptfällen ein positives Gesamturteil, die feste Suche mit zehn Treffern bei vier von fünf.
-In Phase 4 lösten die drei Varianten je 18 von 19 Fällen. Die Prüfung für Belege jenseits von Rang zehn blieb offen.
-Im [Z4-Lauf vom 11. Dezember, Abschnitt 4](../2026-12-11-z4-primary-run.md) bewertete das Prüfmodell astra
-19 von 20 Agent-Antworten und 18 von 20 Antworten der festen Suche mit «ja». Ein Unterschied liess sich
-nicht zeigen. Damals schrieb ein Modell die Antwort. Diese Ergebnisse gehen in keine neue Zählung ein.
+[ADR-027](../../adr/027-coverage-decision.md) beschreibt die Phasen 3 und 4. In Phase 3 zeigte sich ein
+Vorteil nur bei Belegen jenseits von Rang zehn. In Phase 4 blieb die Prüfung für solche Belege offen.
+Beim [Z4-Lauf vom 11. Dezember, Abschnitt 4](../2026-12-11-z4-primary-run.md) schrieb ein Modell die Antwort.
+Ein Vorteil des Agenten liess sich dort nicht zeigen. Die [Messung vom 20. Dezember](../2026-12-20-agent-live/README.md)
+dokumentierte im Abschnitt «Suchentscheid» die Aufträge und Treffer auf der Produktseite.
+Der Vergleich mit der einfachen Suche stand noch aus. Keine dieser früheren Messungen zählt hier mit.
 
 ## Offline nachrechnen
 
-Im Repository-Stamm mit Python und seiner Standardbibliothek ausführen.
+Im Repository-Stamm mit Python ab 3.10 und seiner Standardbibliothek ausführen.
+Der erste Befehl gibt die vollständige Nachzählung als JSON aus. Er benötigt weder Datenbank noch
+Modell noch Netzwerk. Er prüft auch die gespeicherten Eingaben, rekonstruiert Bogen und Schlüssel und
+akzeptiert in beiden Fassungen nur Änderungen in den Kästchen. Die Zahlen der Seite stehen unter
+`offline_totals`, `offline`, `counted.routes`, `displayed`, `per_run`, `ratings` und `dry`.
+Zeiten stehen dort in Millisekunden. Die Tabellen zeigen Sekunden, auf drei Nachkommastellen gerundet.
 
 ```sh
 python3 docs/evidence/2026-12-21-search-ways/scripts/recount.py
@@ -281,4 +377,5 @@ python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 | `scripts/live/` | Kopie und Prüfung der Originale, Offline-Ranglisten, API- und Konsolenstart, Messplan und Playwright-Treiber |
 | `scripts/metrics.py`, `scripts/audit.py`, `scripts/recount.py` | Treffer, Entscheidungen, Gleichheit, Zeit und unabhängige Nachrechnung der Kosten |
 | `scripts/sheet.py`, [sheet.md](sheet.md), [sheet-key.json](sheet-key.json) | Bewertungsbogen, Verfahren und Zuordnung der Urteile und Suchtreffer |
+| [Version 2](sheet-erhan.md), [Version 1](sheet-erhan-v1.md), [Nachtrag](evidenz-nachtrag-erhan-v2.md) | Erhans endgültige und erste Urteile sowie die Begründung der Änderungen und die Grenze von Teil C |
 | `scripts/test_*.py`, `scripts/fixtures/` | Tests mit erfundenen Beispieldaten |
