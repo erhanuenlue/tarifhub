@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 
 import { DetailPanel } from "@/components/DetailPanel";
-import { getExplain, getTariff, ServingError, type TariffRecord } from "@/lib/api";
+import { getExplain, getTariff, ServingError, ServingUnavailable, type TariffRecord } from "@/lib/api";
 
 /**
  * Frozen-record detail (server component). Fetches the record on the server so
@@ -22,6 +22,9 @@ export default async function DetailPage({
     record = await getTariff(sys, cod);
   } catch (err) {
     if (err instanceof ServingError && err.status === 404) notFound();
+    if (err instanceof ServingUnavailable) {
+      return <p role="alert" className="blocked rounded-md px-3 py-2 text-sm">{err.message}</p>;
+    }
     throw err;
   }
 
