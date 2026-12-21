@@ -90,11 +90,24 @@ test("the comparison page links to the stored runs", async ({ page }) => {
   await expect(page.getByTestId("stored-row")).toHaveCount(12);
 });
 
-test("a product run is not opened under the comparison page, nor a comparison run under the product page", async ({ page }) => {
+test("a product run is neither asked for nor opened under the comparison page, nor a comparison run under the product page", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (req: Request) => {
+    const { pathname } = new URL(req.url());
+    if (pathname.startsWith("/api/analyst/stored-runs/")) asked.push(pathname);
+  });
   await page.goto("/change-analyst/gespeichert/V01");
   await expect(page.getByTestId("stored-failure")).toHaveText("Gespeicherter Lauf nicht lesbar: er wird nicht gezeigt");
   await expect(page.getByTestId("agent-panel")).toHaveCount(0);
+  await page.waitForLoadState("networkidle");
+  expect(asked, "the product page asks for no comparison run").toEqual([]);
   await page.goto("/change-analyst/vergleichsarm/gespeichert/P04");
   await expect(page.getByTestId("stored-failure")).toHaveText("Gespeicherter Lauf nicht lesbar: er wird nicht gezeigt");
   await expect(page.getByTestId("evidence-answer")).toHaveCount(0);
+  await page.waitForLoadState("networkidle");
+  expect(asked, "the comparison page asks for no product run").toEqual([]);
+  // the watch sees the request of a page that may ask
+  await page.goto("/change-analyst/gespeichert/P04");
+  await expect(page.getByTestId("evidence-answer")).toBeVisible();
+  expect(new Set(asked)).toEqual(new Set(["/api/analyst/stored-runs/P04"]));
 });

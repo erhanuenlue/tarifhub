@@ -22,6 +22,7 @@ import {
   orderForView,
   pageAndWay,
   parseStoredRun,
+  pathOfCell,
   RUN_UNREADABLE,
   STATE_TEXTS,
   STORED_NOTICE,
@@ -34,10 +35,11 @@ import {
 
 /**
  * One stored run of 20 December 2026, opened from the list /change-analyst/gespeichert. The page
- * asks the API for the run's files (GET /api/analyst/stored-runs/{cell}) and nothing else: no model,
- * provider or judge is asked, and no button starts anything. It is drawn by the console's own answer
- * components from the stored data, in the shape of its day, under the label GESPEICHERT with route,
- * model, the run's own date and its ID, and the fixed line that says what opening it did not do.
+ * asks the API for the run's files (GET /api/analyst/stored-runs/{cell}) and nothing else, and only
+ * for a cell that opens under it: no model, provider or judge is asked, and no button starts
+ * anything. It is drawn by the console's own answer components from the stored data, in the shape of
+ * its day, under the label GESPEICHERT with route, model, the run's own date and its ID, and the
+ * fixed line that says what opening it did not do.
  *
  * A product run (P01 to P08, under /change-analyst/gespeichert/) shows the page's end state of that
  * run: the model's order, the evidence answer and, for the way "Agent", the search decision. A
@@ -54,7 +56,10 @@ export function StoredRunPage({ path }: { path: StoredPath }) {
   useEffect(() => {
     let live = true;
     setRun(null);
-    setFailure(null);
+    // a run of the other page is not asked for: the product page never receives a model's statements
+    const own = pathOfCell(cell) === path;
+    setFailure(own ? null : RUN_UNREADABLE);
+    if (!own) return undefined;
     fetch("/api/analyst/stored-runs/" + encodeURIComponent(cell), { cache: "no-store" })
       .then(async (res) => {
         if (!live) return;

@@ -72,6 +72,13 @@ export function pageAndWay({ path, search_way }: { path: StoredPath; search_way?
 const CELL = /^[PV]\d{2}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** The page a run opens under, read from its cell ID alone, so that a page knows before it asks
+ * whether the run is its own: P01 to P08 the product page, V01 to V04 the comparison page. */
+export function pathOfCell(cell: string): StoredPath | null {
+  if (!CELL.test(cell)) return null;
+  return cell.startsWith("V") ? "vergleich" : "produkt";
+}
+
 const FiguresSchema = z.strictObject({
   model_searches: z.number().int().nonnegative().nullable(),
   model_requests: z.number().int().nonnegative().nullable(),

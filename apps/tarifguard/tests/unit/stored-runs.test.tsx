@@ -5,7 +5,7 @@ import { render, screen, within } from "@testing-library/react";
 import { vi } from "vitest";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
-import { StoredRunView } from "@/components/analyst/StoredRunView";
+import { StoredRunPage, StoredRunView } from "@/components/analyst/StoredRunView";
 import { CHECK_HEADING, DIFFERENCE_HEADING } from "@/lib/evidence";
 import {
   APPROVALS_LINE,
@@ -13,13 +13,15 @@ import {
   LATER_LINE,
   parseStoredList,
   parseStoredRun,
+  RUN_UNREADABLE,
   STORED_NOTICE,
   type StoredComparisonRun,
   type StoredProductRun,
   storedHref,
 } from "@/lib/stored-runs";
 
-vi.mock("next/navigation", () => ({ useParams: () => ({ cell: "P04" }), usePathname: () => "/change-analyst/gespeichert/P04" }));
+const at = vi.hoisted(() => ({ cell: "P04" }));
+vi.mock("next/navigation", () => ({ useParams: () => ({ cell: at.cell }), usePathname: () => "/change-analyst/gespeichert/" + at.cell }));
 
 /**
  * The stored runs in the console: the API's own responses (tests/fixtures/stored-runs, written by
@@ -106,6 +108,36 @@ describe("a stored run is never taken for a live one", () => {
   it("shows a withheld or changed run as its state, without a body", () => {
     expect(parseStoredRun({ ...P04, state: "withheld", served: null })?.served).toBeNull();
     expect(parseStoredRun({ ...P04, state: "changed", served: P04.served })).toBeNull();
+  });
+});
+
+describe("a page asks only for the runs that open under it", () => {
+  afterEach(() => vi.restoreAllMocks());
+  const respond = (body: unknown) =>
+    vi.spyOn(globalThis, "fetch").mockImplementation(async () => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } }));
+
+  it.each([
+    ["the product page", "produkt", "V01", V01],
+    ["the comparison page", "vergleich", "P04", P04],
+    ["the product page", "produkt", "V1", V01],
+  ] as const)("%s (%s) sends no request for %s and says it is not shown", async (_page, path, cell, body) => {
+    at.cell = cell;
+    const fetch = respond(body);
+    render(<StoredRunPage path={path} />);
+    expect(await screen.findByTestId("stored-failure")).toHaveTextContent(RUN_UNREADABLE);
+    expect(fetch).not.toHaveBeenCalled();
+    expect(screen.queryByTestId("stored-run")).toBeNull();
+  });
+
+  it.each([
+    ["produkt", "P04", P04],
+    ["vergleich", "V01", V01],
+  ] as const)("%s asks once for %s and opens it", async (path, cell, body) => {
+    at.cell = cell;
+    const fetch = respond(body);
+    render(<StoredRunPage path={path} />);
+    expect(await screen.findByTestId("stored-run")).toHaveAttribute("data-path", path);
+    expect(fetch.mock.calls.map(([url]) => url)).toEqual(["/api/analyst/stored-runs/" + cell]);
   });
 });
 
