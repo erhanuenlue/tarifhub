@@ -1,6 +1,6 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-78cb5f3cf141`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
@@ -9,7 +9,7 @@ Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - «nicht zeigen» und Blöcke ohne Kreuz geben nichts frei.
 - Ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt: bitte nur die Kästchen ändern.
 - Die Rolle sagt, wofür der Satz in der Antwort steht. Inkrafttreten gilt nur für die genannte Änderung; Zusammenhang nur für genau dieses Paar.
-- Umfang: 29 Entscheidungen zu 19 verschiedenen Sätzen, 7 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 30 Minuten.
+- Umfang: 31 Entscheidungen zu 19 verschiedenen Sätzen, 5 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 30 Minuten.
 - Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 ## Teil 1: Die Sätze, jeder einmal
@@ -45,7 +45,6 @@ Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - Davor: (nicht sicher geschnitten, siehe Original S. 5)
 - Danach: «In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.»
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5), SHA-256 `fe1856df9f7d`
-- Gesperrt: Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)
 
 ### T05 · S. 5, Abschnitt 2.4
 
@@ -84,7 +83,7 @@ Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergle
 > Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.
 
 - Davor: «Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.»
-- Danach: (nicht sicher geschnitten, siehe Original S. 6)
+- Danach: «Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).»
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
 
 ### T10 · S. 6, Abschnitt 2.5
@@ -94,13 +93,12 @@ Fassung `block1-be20388a7a58`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - Davor: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»
 - Danach: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
-- Gesperrt: Seitenprüfung: die Wörter von S. 6 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort)
 
 ### T11 · S. 6, Abschnitt 2.5
 
 > Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.
 
-- Davor: (nicht sicher geschnitten, siehe Original S. 6)
+- Davor: «Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).»
 - Danach: «Zusätzlich wurden weitere Tariferhöhungen beantragt.»
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
 
@@ -237,13 +235,26 @@ Bestätigung:
 
 - [ ] Z03.satz: Anfang und Ende des Satzes stimmen
 
-#### Z04 · Satz T04 · S. 5 · GESPERRT
+#### Z04 · Satz T04 · S. 5
 
-Prüfsumme: `42fd587a3139eb84`
+Prüfsumme: `88a46957743b58c8`
 
 Satz T04: beginnt «Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt …»
 
-Gesperrt, nicht freigebbar: Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort).
+Brücke (genau eine pro Position):
+
+- [x] Z04.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+
+Rolle (genau eine):
+
+- [x] Z04.rolle.grund: Grund der Änderung
+- [ ] Z04.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z04.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z04.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [x] Z04.satz: Anfang und Ende des Satzes stimmen
 
 #### Z05 · Satz T05 · S. 5
 
@@ -329,13 +340,28 @@ Bestätigung:
 
 - [x] Z09.satz: Anfang und Ende des Satzes stimmen
 
-#### Z10 · Satz T10 · S. 6 · GESPERRT
+#### Z10 · Satz T10 · S. 6
 
-Prüfsumme: `2bd72a76557be706`
+Prüfsumme: `2163e41d6046115b`
 
 Satz T10: beginnt «Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die …»
 
-Gesperrt, nicht freigebbar: Seitenprüfung: die Wörter von S. 6 ergeben den Text nicht genau (ein Zeichen dazwischen, etwa ein Fussnotenzeichen, oder ein anderes Wort).
+Brücke (genau eine pro Position):
+
+- [x] Z10.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+- [ ] Z10.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
+
+Rolle (genau eine):
+
+- [ ] Z10.rolle.grund: Grund der Änderung
+- [ ] Z10.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z10.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z10.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [x] Z10.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z10.brueckensatz: Brückensatz stimmt
 
 #### Z11 · Satz T11 · S. 6
 

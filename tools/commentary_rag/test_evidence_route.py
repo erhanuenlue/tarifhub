@@ -88,8 +88,13 @@ def stored(api, monkeypatch, tmp_path):  # noqa: F811 - the fixture imported abo
     empty = tmp_path / "approvals.json"
     empty.write_text(json.dumps({"schema": "approvals/1", "comparison_key": comparison["comparison_key"], "rows": []}))
     monkeypatch.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(empty))
+    # The displayed text uses the real PDF marker detector. Keep the model reader and
+    # every other section_reader entry point forbidden, including on this path.
+    pdf_layout = {"markers", "_layout", "_pages_of_words", "_lines", "_joined", "_Layout", "Heading", "Marker"}
     for module in (answer_gate, claim_verifier, second_check, generation, product_evidence, evidence_agent, section_reader, local_provider):
         for name, value in vars(module).items():
+            if module is section_reader and name in pdf_layout:
+                continue
             if inspect.isfunction(value) and value.__module__ == module.__name__:
                 monkeypatch.setattr(module, name, _fail(f"{module.__name__}.{name}"))
             elif inspect.isclass(value) and value.__module__ == module.__name__:

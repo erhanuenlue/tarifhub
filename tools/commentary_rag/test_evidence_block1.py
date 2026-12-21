@@ -21,6 +21,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import approval_sheet
 import evidence_answer as ea
+import evidence_cut
 import evidence_fixtures
 
 INPUTS = json.loads(evidence_fixtures.BLOCK1.read_text(encoding="utf-8"))
@@ -35,7 +36,8 @@ OUTLINE = {
     ("1368.00", "4700.00"): {
         "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "vorgeschichte Z17",
                     "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
-        "4700.00": ["value", "grund Z02", "inkrafttreten Z05", "vorgeschichte Z01", "vorgeschichte Z09"],
+        "4700.00": ["value", "grund Z02", "grund Z04", "inkrafttreten Z05",
+                    "vorgeschichte Z01", "vorgeschichte Z09", "vorgeschichte Z10"],
         "pair": ["zusammenhang Z34", "zusammenhang Z35", "vorgeschichte Z33"],
     },
     ("1012.00", "1745.00"): {
@@ -56,7 +58,10 @@ def rows(sha: str, position: str):
 
 
 def lines(sha: str, page: int):
-    return INPUTS["lines"].get(f"{sha}/{page}")
+    key = f"{sha}/{page}"
+    if key not in INPUTS["lines"]:
+        return None
+    return evidence_cut.marked_lines(INPUTS["lines"][key], INPUTS["markers"][key])
 
 
 def answer(positions, approvals=None) -> ea.EvidenceAnswer:
@@ -106,11 +111,67 @@ def row_of(card: ea.CommentaryCard) -> str:
 ANSWERS = {asked: answer(list(asked)) for asked in OUTLINE}
 
 
+@pytest.mark.parametrize("row_id", ["Z04", "Z10"])
+def test_full_marked_segment_on_the_recorded_page(row_id):
+    row = next(r for r in STATE["rows"] if r["row_id"] == row_id)
+    (seg,) = row["segments"]
+    sha, page = seg["document_sha256"], seg["page"]
+    stored = INPUTS["records"][seg["passage_id"]]["text"][seg["start"]:seg["end"]]
+    raw = INPUTS["lines"][f"{sha}/{page}"]
+    assert not evidence_cut.spelled([w for line in raw for w in line], stored)
+    marked = lines(sha, page)
+    assert len(evidence_cut.spelled([w for line in marked for w in line], stored)) == 1
+    assert evidence_cut.printed(marked, stored) == stored
+
+
+@pytest.mark.parametrize(
+    "target,source,checksum,expected",
+    [
+        ("Z05", "Z04", "df31f1b7b5ff1307", ["e-4700.00-1", "e-4700.00-2", "e-4700.00-3"]),
+        ("Z11", "Z10", "e32337e09daa8e5c", ["c-4700.00"]),
+    ],
+)
+def test_a_marked_sentence_can_stand_alone_but_cannot_add_a_bridge(target, source, checksum, expected):
+    """Recheck the actual spans. Z04 must not become Z05's fourth e, nor Z10 Z11's first d."""
+    by_id = {r["row_id"]: r for r in STATE["rows"]}
+    records = INPUTS["records"]
+    position = "4700.00"
+    offered = by_id[target]["bridges"][position]
+
+    def unit(span, kind="sentence"):
+        rec = records[span["passage_id"]]
+        segment = evidence_cut._segment(rec, span["section"], span["start"], span["end"])
+        return evidence_cut.Unit(kind, span["section"], (segment,))
+
+    # The section title, the three existing section bridges and both neighbouring sentences.
+    heading = by_id["Z05"]["bridges"][position][0]["heading"][0]
+    ids = ["Z01", "Z02", "Z03", "Z04", "Z05", "Z10", "Z11"]
+    units = [unit(heading, "heading")]
+    for k in ids:
+        (span,) = by_id[k]["segments"]
+        units.append(unit(span, "list" if k == "Z04" else "sentence"))
+    sha = heading["document_sha256"]
+    pages = {(sha, p): [w for line in lines(sha, p) for w in line] for p in (4, 5, 6)}
+    cut = evidence_cut.checked(units, pages)
+    checked = {u.unit_id: u for u in cut}
+    candidate = checked[by_id[source]["unit_id"]]
+    existing = checked[by_id[target]["unit_id"]]
+    assert not candidate.problems and not existing.problems
+    cell = offered[0]["cell"]
+    own = approval_sheet.bridges(candidate, position, cut, records, cell)
+    assert [b["kind"] for b in own] == (["c"] if source == "Z04" else ["c", "d"])
+    actual = approval_sheet._options(position, approval_sheet.bridges(existing, position, cut, records, cell))
+    assert [b["option"] for b in actual] == expected
+    assert actual == offered
+    assert by_id[target]["checksum"] == checksum
+
+
 def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
+    assert INPUTS["comparison_key"] == STATE["comparison_key"]
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 19, "nicht zeigen": 10, "blocked": 7})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 21, "nicht zeigen": 10, "blocked": 5})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -165,13 +226,18 @@ def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reas
     roles: dict[str, set[str]] = {}
     for card in cards(built):
         roles.setdefault(TEXT_OF[row_of(card)], set()).add(card.role)
-    assert roles["T01"] == {"vorgeschichte"}  # the round table's recommendation
+    assert roles["T01"] == roles["T10"] == {"vorgeschichte"}  # the round table's recommendation
     assert roles["T02"] == {"grund"}  # the EDI's decision
     assert roles["T06"] == roles["T11"] == {"vorgeschichte"}  # the laboratory's applications
     assert roles["T14"] == {"grund", "zusammenhang"}  # the decided compensation
     by_position = {b.position: b for b in built.positions}
     grund_4700 = [e for e in by_position["4700.00"].elements if e.kind == "commentary" and e.role == "grund"]
-    assert [row_of(c) for c in grund_4700] == ["Z02"]
+    assert [row_of(c) for c in grund_4700] == ["Z02", "Z04"]
+    for card in cards(built):
+        if row_of(card) in {"Z04", "Z10"}:
+            (bridge,) = card.bridges
+            assert bridge.kind == "c"
+            assert bridge.sources[0].cells == ["B1007", "D1007"]
     grund_1368 = [e for e in by_position["1368.00"].elements if e.kind == "commentary" and e.role == "grund"]
     assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T14", "T15"]
 
@@ -193,7 +259,7 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 19
+    assert len(seen) == 21
 
 
 def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_section_bridge() -> None:
@@ -217,13 +283,13 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
         assert bridge.sources[1].find == ["2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"]
     # the 2.5 sentences of the same kind stay blocked: their section's title names 1368.00
     blocked = {r["row_id"]: r["status"] for r in APPROVALS["rows"]}
-    assert [blocked[z] for z in ("Z06", "Z07", "Z16", "Z30", "Z31", "Z04", "Z10")] == ["blocked"] * 7
+    assert [blocked[z] for z in ("Z06", "Z07", "Z16", "Z30", "Z31")] == ["blocked"] * 5
 
 
 # the state of the check per block, counted by hand from Erhan's decisions (approvals.json):
 # found, shown, read and not shown, blocked by class; every other count is 0
 CHECKS = {
-    "4700.00": ("incomplete", {"found": 16, "shown": 4, "not_shown": 7, "no_link": 3, "page_check": 2}),
+    "4700.00": ("incomplete", {"found": 16, "shown": 6, "not_shown": 7, "no_link": 3}),
     "1368.00": ("complete", {"found": 9, "shown": 7, "not_shown": 2}),
     "1012.00": ("complete", {"found": 2, "shown": 2}),
     "1745.00": ("complete", {"found": 2, "shown": 2}),
@@ -249,14 +315,20 @@ def test_each_block_states_the_check_of_its_target_from_the_approvals_file() -> 
 
 
 def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomplete() -> None:
-    # the approvals of main (block1-edc1f020a919): Z05 blocked without a link to 4700.00, and no
-    # list of targets yet (that file predates it): a target with rows was searched
+    # In block1-edc1f020a919, Z05 lacked a link and Z04 and Z10 failed the page check.
+    # That file predates the list of targets. A target with rows was searched.
     before = copy.deepcopy(APPROVALS)
     before.pop("targets")
-    z05 = next(r for r in before["rows"] if r["row_id"] == "Z05")
-    for key in ("role", "changes", "segments", "bridges"):
-        z05.pop(key)
-    z05.update(status="blocked", reason="Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
+    reasons = {
+        "Z04": "Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau",
+        "Z05": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz",
+        "Z10": "Seitenprüfung: die Wörter von S. 6 ergeben den Text nicht genau",
+    }
+    for row in before["rows"]:
+        if row["row_id"] in reasons:
+            for key in ("role", "changes", "segments", "bridges"):
+                row.pop(key)
+            row.update(status="blocked", reason=reasons[row["row_id"]])
     (block,) = answer(["4700.00"], before).positions
     assert check_of(block) == ("incomplete", {"found": 16, "shown": 3, "not_shown": 7, "no_link": 4, "page_check": 2})
     (in_force,) = [e for e in block.elements if e.kind == "notice" and e.code == "no_in_force"]
@@ -265,8 +337,7 @@ def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomple
 
 def test_the_sheet_s_own_problem_texts_fall_into_their_classes() -> None:
     classes = {r["row_id"]: ea._blocked_class(r["reason"]) for r in APPROVALS["rows"] if r["status"] == "blocked"}
-    assert classes == {"Z04": "page_check", "Z10": "page_check", "Z06": "no_link", "Z07": "no_link",
-                       "Z16": "no_link", "Z30": "no_link", "Z31": "no_link"}
+    assert classes == {z: "no_link" for z in ("Z06", "Z07", "Z16", "Z30", "Z31")}
 
 
 def test_the_check_names_no_sentence_page_or_row_that_is_not_approved() -> None:

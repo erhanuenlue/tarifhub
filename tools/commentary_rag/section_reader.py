@@ -214,6 +214,7 @@ class Marker:
     page: int
     before: str
     after: str
+    word: Word  # the exact token and box, shared with the page check
 
 
 @dataclass(frozen=True)
@@ -300,7 +301,7 @@ def _layout(data: bytes, pdftotext: str) -> _Layout:
                     and w[2] < foot
                 ):
                     before, after = (" ".join(x[0] for x in part) for part in (line[:k], line[k + 1 :]))
-                    out.markers.append((index, w[2], Marker(int(w[0]), index, before, after)))
+                    out.markers.append((index, w[2], Marker(int(w[0]), index, before, after, w)))
         for k, n in enumerate(starts):
             end = starts[k + 1] if k + 1 < len(starts) else len(lines)
             body_lines = [

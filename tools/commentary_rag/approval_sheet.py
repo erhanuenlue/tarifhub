@@ -10,7 +10,8 @@ bridge the data shows (a number in it, its section's title, the workbook's desig
 sentence right beside it carrying one of those, or, only where none of these exists, another
 sentence of its section carrying one of those while the section's title names no position). A
 sentence whose cut or page check is not certain is printed as blocked, with its reason and without
-boxes.
+boxes. A verified footnote call can be omitted to check the sentence itself. A sentence offered
+as a bridge for another row (d or e) must pass the strict check with every digit present.
 
 ``read`` takes only the ticks from the sheet. Every other field comes from the generated state,
 matched by each block's checksum; an unknown, changed or duplicate block is rejected. The result is
@@ -193,7 +194,7 @@ def _section_bridges(  # noqa: PLR0913 - the unit, its section and the position'
     title = heading.text[len(unit.section) + 1 :]
     out = []
     for other in cut:
-        if other is unit or other.kind == "heading" or other.problems or not _same_section(unit, other):
+        if other is unit or other.kind == "heading" or not other.can_bridge or not _same_section(unit, other):
             continue
         carries = "a" if position in other.text else ("c" if named and named in _norm(other.text) else None)
         if carries is None:
@@ -257,7 +258,7 @@ def bridges(
             }
         )
     for other in _neighbours(unit, cut, records):
-        if other.problems:
+        if not other.can_bridge:
             continue
         carries = "a" if position in other.text else ("c" if named and named in _norm(other.text) else None)
         if carries is None:
