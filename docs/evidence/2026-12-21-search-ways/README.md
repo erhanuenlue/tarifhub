@@ -1,24 +1,75 @@
 # Was bringt die Nachsuche auf der Produktseite?
 
-**Vorbereitung vom 21. Dezember 2026.** Die [neue Seitenprüfung](../2026-12-21-footnote-page-check.md)
-und Erhans Freigaben für Z04 und Z10 sind in den Ausgangswerten enthalten. Die [Präregistrierung](manifest.json)
-legt vor der Zählung fest, wie wir die beiden Suchwege vergleichen.
+**«Einfache Suche» bleibt die Vorgabe.** Auf der Seite `/change-analyst` zeigten alle 36 Agent-Läufe
+dieselben Aussagen mit denselben Quellen, demselben Prüfstand und derselben Reihenfolge wie die einfache Suche.
+Der Agent bleibt wählbar. Mit Claude fand er bei allen neun von neun Versuchen mit einer Lücke zusätzliche
+Belege für bereits gezeigte Sätze. Mit Qwen gelang das in keinem von neun Versuchen.
 
-## Was wir vergleichen
+Ein Beispiel zeigt, warum beides zugleich möglich ist. Bei 4700.00 stehen sechs freigegebene Kommentarsätze
+auf der Seite. Die [einfache Suche](answers/S37.json) fand für zwei davon alle nötigen Passagen unter den ersten
+zehn Treffern. [Claude](answers/S38.json) fand nach zwei Nachsuchen für fünf der sechs Sätze alle Passagen.
+Auch der sechste Satz war von Anfang an lesbar. Er war bereits anhand seiner Originalquelle geprüft und freigegeben.
+Die Nachsuche meldet zusätzliche Treffer im Suchprotokoll. Sie schreibt keinen Satz und ändert keinen Wert.
 
-Die Seite `/change-analyst` zeigt, was sich in der Analysenliste vom 1. Januar zum 1. Juli 2026 geändert hat.
-Der Code baut die Belegantwort aus geprüften Quellen und Erhans Freigaben. Die einfache Suche meldet für jeden
-gezeigten Kommentarsatz, welche seiner Teile sie in den ersten zehn Passagen findet. Beim Suchweg «Agent» kann
-das Modell bis zu zweimal weitere zehn Passagen anfordern. Die Belegantwort steht zu diesem Zeitpunkt schon fest.
-Ein zusätzlicher Treffer kann deshalb die Suche verbessern, während der Leser denselben Satz mit denselben Quellen sieht.
+## Was wir verglichen haben
 
-Geplant sind je Route sechs vorbereitete Entwicklungsfragen mit beiden Suchwegen in drei Runden.
-Das ergibt je Route 36 Läufe, insgesamt 72. Alle verwenden «Feste Reihenfolge».
-Die lokale Route läuft zuerst, danach die Claude API. Die Reihenfolge der Fragen steht vorab im Messplan.
-Die einfache Suche beginnt in der ersten und dritten Runde, der Agent in der zweiten.
-Der Vergleichsweg, auf dem ein Modell die Antwort schreibt und keine feste Top-10-Suche angeboten wird,
-bleibt ausserhalb der Messung. Auch «Modell ordnet» und neue Fragen sind ausgeschlossen.
-Damit bleiben Frage, Vergleich und Reihenfolge beim Wechsel des Suchwegs gleich.
+Die Frage ist, was sich in der Analysenliste vom 1. Januar zum 1. Juli 2026 geändert hat. Der Code baut die
+Belegantwort aus geprüften Quellen und Erhans Freigaben. Die einfache Suche verwendet den gespeicherten
+Fragevektor und meldet, welche Teile der angezeigten Kommentarsätze sie in den ersten zehn Passagen findet.
+Der Agent erhält dieselben Treffer. Das Modell kann bis zu zweimal eine neue Suche mit je zehn Treffern
+anfordern. Die API hat die zweite Fassung der Belegantwort schon vor dem Modellaufruf gebaut.
+
+Die [Präregistrierung](manifest.json) wurde im [eigenen Commit c9f1f913](https://github.com/erhanuenlue/tarifhub/commit/c9f1f9137a698bafbfef8545c0dce3c9311fce71)
+vor dem ersten gezählten Lauf veröffentlicht. Sie enthält Fragen, Reihenfolge, Messgrössen, Hypothesen,
+Entscheidungsregel und Prüfsummen. Gemessen wurde auf `4851e604` mit dem Produktcode von `2c1e933a`.
+Damit gelten die [Seitenprüfung und Freigaben für Z04 und Z10](../2026-12-21-footnote-page-check.md).
+
+Am 21. Dezember 2026 öffnete Playwright pro Lauf einen neuen Browser, wählte Vergleich, Frage, Suchweg und
+«Feste Reihenfolge» und wartete auf die fertige Seite. Je Route liefen sechs vorbereitete Entwicklungsfragen
+über beide Suchwege in drei Runden. Alle 72 von 72 geplanten Läufe waren erfolgreich. Es gab keine Wiederholung
+wegen eines Fehlers. Zuerst liefen die 36 lokalen Versuche, dann die 36 über die Claude API, immer einzeln.
+Pro Runde wurde die Reihenfolge der Fragen mit dem registrierten Startwert gemischt. Die einfache Suche begann
+in der ersten und dritten Runde, der Agent in der zweiten.
+
+| Route und Suchweg | Läufe | Ganz gefundene Satzvorkommen | Nachsuchen bei vorhandener Lücke | Nachsuchen ohne Lücke | Browserzeit, Median je Lauf | USD gesamt |
+|---|---:|---:|---:|---:|---:|---:|
+| Lokal, einfach, ohne Modell | 18/18 | 87/114 | entfallen | entfallen | 0.313 s | 0 |
+| Lokal, Agent LIVE | 18/18 | 87/114 | 15/33 | 18/33 | 8.716 s | 0 |
+| Claude API, einfach, ohne Modell | 18/18 | 87/114 | entfallen | entfallen | 0.314 s | 0 |
+| Claude API, Agent LIVE | 18/18 | 112/114 | 12/28 | 16/28 | 7.155 s | 1.293448 |
+
+Die 114 Satzvorkommen je Zeile ergeben sich aus 38 angezeigten Kommentarsätzen über sechs Fragen, dreimal
+gezählt. Die 27 anfangs offenen Vorkommen entsprechen neun Lücken pro Runde. Claude schloss 25 von 27,
+Qwen 0 von 27. Wiederholte Anzeigen desselben Satzes sind keine unabhängigen neuen Fragen.
+
+## Hypothesen und Entscheidung
+
+- **H1 bestätigt.** Für jede Frage dient die erste lokale einfache Suche als Referenz. Alle 36 von 36 einfachen
+  Antworten und 36 von 36 Agent-Antworten stimmen damit überein, einschliesslich der sechs Referenzen selbst.
+  Verglichen wurden der vollständige Antwortinhalt der zweiten Fassung und die angezeigten Karten.
+  Nur Antwort-ID und Erstellzeit der Belegantwort bleiben unberücksichtigt. So zeigen [S11](answers/S11.json)
+  und [S42](answers/S42.json) bei Paar A dieselben 21 von 21 Einheiten, obwohl Claude vier weitere Sätze
+  vollständig fand. Schon eine Abweichung hätte die Messung ohne Entscheidung gestoppt.
+- **H2 für Claude bestätigt, lokal widerlegt.** Erforderlich waren pro Lückenfrage mindestens zwei Verbesserungen
+  in drei Läufen. Claude erreichte die Schwelle bei drei von drei Fragen, Qwen bei keiner von drei.
+  Bei 4700.00 fand Claude in den drei Runden fünf, fünf und sechs von sechs Sätzen vollständig,
+  Qwen jeweils zwei von sechs.
+- **H3 auf beiden Routen widerlegt.** Waren alle Sätze schon abgedeckt, sollte das Modell keinen Suchauftrag
+  erteilen. Auf jeder Route verzichtete es in null von neun solchen Läufen auf die Nachsuche.
+  Bei Paar B genügten schon die ersten zehn Passagen für fünf von fünf Sätzen. Trotzdem suchte
+  [Qwen](answers/S02.json) zweimal und [Claude](answers/S48.json) einmal nach.
+  Das war nach den [Beobachtungen vom 20. Dezember](../2026-12-20-agent-live/README.md) zu erwarten.
+- **H4 beschreibt Aufwand und Zeit.** Auf beiden Routen dauerte die Antwort mit Agent im Median länger.
+  Beispielsweise brauchte der Browser bei Paar A über die Claude API in [S41](answers/S41.json) ohne Modell
+  0.413 s und in [S42](answers/S42.json) mit Agent 5.525 s. Die Nachsuche kostete in diesem Lauf USD 0.069008.
+  Für H4 war keine Schwelle festgelegt.
+
+Nach der vorab festgelegten Regel entscheidet H1 über die heutige Vorgabe. Die einfache Suche zeigt die gleiche
+Belegantwort, benötigt weniger Zeit und spart auf der Claude-Route die API-Gebühr. Ob zusätzliche Passagen einen
+fehlenden Inhalt belegen, beurteilt Erhan separat. Erst wenn eine spätere Version neue Passagen nach seiner
+Freigabe in die Antwort übernehmen könnte, wäre die Vorgabe neu zu prüfen. Dazu müssten pro Route H2 und H3
+gelten, alle drei Runden ohne technischen Fehler bleiben und mindestens eine nur vom Agenten gefundene Passage
+als «fehlt in der Antwort» bewertet sein. Bereits H3 scheitert auf beiden Routen.
 
 ## Vorprüfung ohne Modell
 
@@ -41,6 +92,146 @@ Jede Anzeige zählt einmal pro Frage. Derselbe Satz kann im Paar und bei einer E
 Die übrigen Einheiten sind Werte, Wortlaut, Hinweise und der Stand der Prüfung. Die Suchquote bezieht sich
 nur auf die Kommentarsätze. Die vollständigen ersten Ränge und die Ränge für alle Teile stehen in [offline.json](offline.json).
 
+## Nachsuchen, Treffer und Stabilität
+
+Die Tabellen lesen sich von links nach rechts. «Einfach» zeigt die in allen drei Runden gleiche Zahl
+vollständig gefundener Sätze pro Antwort. Die drei Agent-Werte stehen in der Reihenfolge der Runden.
+«Nötig» bedeutet, dass vor der jeweiligen Nachsuche mindestens ein Satz noch nicht ganz abgedeckt war.
+Auch eine erfolglose Suche kann so nötig sein. «Unnötig» heisst, dass bereits alle angezeigten Sätze abgedeckt
+waren. Beide Anteile beziehen sich auf die ausgeführten Nachsuchen derselben Frage.
+«Verpasst» zählt von drei Läufen diejenigen, in denen das Modell trotz einer Lücke und einer noch möglichen
+Nachsuche freiwillig aufhörte. «Mengen» zählt, wie viele unterschiedliche Mengen von Passagen die drei
+Agent-Läufe insgesamt lieferten. Reihenfolge und doppelte Treffer innerhalb eines Laufs zählen dafür nicht.
+
+Die Trefferquote (Recall@10) verlangt alle Teile eines Satzes, zuerst in den ersten zehn Treffern, beim Agenten
+zusätzlich in der Vereinigung mit den zehn Treffern jeder ausgeführten Nachsuche. Die mittlere reziproke
+Rangposition (MRR) misst dagegen, wie früh der erste Teil eines Satzes auftaucht. Ein erster Treffer auf
+Rang zwei zählt als 1/2, kein Treffer als null. Der Mittelwert umfasst alle angezeigten Kommentarsätze
+der Frage in drei Runden. Die Rangplätze der Nachsuchen schliessen an die ersten zehn an, auch wenn
+eine Passage schon vorkam. Beide Messgrössen beziehen sich auf die Belege der sichtbaren Sätze.
+
+### Lokale Route mit Qwen
+
+Das Modell `qwen3:4b-instruct-2507-q4_K_M` lief nativ mit Ollama 0.40.10. Von 18 Agent-Läufen
+führten 0 keine, 3 eine und 15 zwei Nachsuchen aus. Von 33 Aufträgen wurden 33 ausgeführt und 0 abgelehnt.
+Bei 1368.00 hörte Qwen in drei von drei Läufen mit einer Lücke nach der ersten Nachsuche auf.
+Bei allen sechs von sechs Fragen blieben die Zahl der Nachsuchen, die Trefferzahl und die Passagenmenge
+in den drei Läufen gleich.
+
+| Frage | Einfach | Agent je Runde | Nachsuchen je Runde | Nötig | Unnötig | Verpasst | Mengen | MRR einfach / Agent |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Paar A | 12/16 | 12 · 12 · 12 von 16 | 2 · 2 · 2 | 6/6 | 0/6 | 0/3 | 1 von 3 | 0.152 / 0.152 |
+| Paar B | 5/5 | 5 · 5 · 5 von 5 | 2 · 2 · 2 | 0/6 | 6/6 | 0/3 | 1 von 3 | 0.667 / 0.667 |
+| 4700.00 | 2/6 | 2 · 2 · 2 von 6 | 2 · 2 · 2 | 6/6 | 0/6 | 0/3 | 1 von 3 | 0.188 / 0.188 |
+| 1368.00 | 6/7 | 6 · 6 · 6 von 7 | 1 · 1 · 1 | 3/3 | 0/3 | 3/3 | 1 von 3 | 0.417 / 0.417 |
+| 1012.00 | 2/2 | 2 · 2 · 2 von 2 | 2 · 2 · 2 | 0/6 | 6/6 | 0/3 | 1 von 3 | 0.562 / 0.562 |
+| 1745.00 | 2/2 | 2 · 2 · 2 von 2 | 2 · 2 · 2 | 0/6 | 6/6 | 0/3 | 1 von 3 | 0.583 / 0.583 |
+
+### Claude API
+
+Das Modell `claude-opus-5-5` lief mit `effort=high`. Von 18 Agent-Läufen führten 0 keine, 8 eine und
+10 zwei Nachsuchen aus. Von 28 Aufträgen wurden 28 ausgeführt und 0 abgelehnt. Die Passagenmengen
+variierten bei allen sechs Fragen. Die Zahl ganz gefundener Sätze variierte bei einer von sechs Fragen.
+Bei 4700.00 fehlte der Beleg für Z05 nach den Nachsuchen in [S38](answers/S38.json) und [S57](answers/S57.json).
+In [S66](answers/S66.json) lag er auf Rang fünf der zweiten Nachsuche, insgesamt auf Rang 25.
+
+| Frage | Einfach | Agent je Runde | Nachsuchen je Runde | Nötig | Unnötig | Verpasst | Mengen | MRR einfach / Agent |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Paar A | 12/16 | 16 · 16 · 16 von 16 | 1 · 1 · 1 | 3/3 | 0/3 | 0/3 | 3 von 3 | 0.152 / 0.168 |
+| Paar B | 5/5 | 5 · 5 · 5 von 5 | 1 · 2 · 1 | 0/4 | 4/4 | 0/3 | 3 von 3 | 0.667 / 0.667 |
+| 4700.00 | 2/6 | 5 · 5 · 6 von 6 | 2 · 2 · 2 | 6/6 | 0/6 | 0/3 | 3 von 3 | 0.188 / 0.219 |
+| 1368.00 | 6/7 | 7 · 7 · 7 von 7 | 2 · 1 · 1 | 3/4 | 1/4 | 0/3 | 2 von 3 | 0.417 / 0.428 |
+| 1012.00 | 2/2 | 2 · 2 · 2 von 2 | 2 · 2 · 2 | 0/6 | 6/6 | 0/3 | 3 von 3 | 0.562 / 0.562 |
+| 1745.00 | 2/2 | 2 · 2 · 2 von 2 | 2 · 2 · 1 | 0/5 | 5/5 | 0/3 | 3 von 3 | 0.583 / 0.583 |
+
+## Zeit und Kosten je Frage
+
+Alle Werte beziehen sich auf jeweils drei Läufe. Vor der Klammer steht der Median, in Klammern stehen
+Minimum und Maximum. Ein einzelner Wert gilt für alle drei Läufe. Die Serverzeit addiert die Dauer der
+beiden API-Anfragen für Aufbau und Suche. Die Browserzeit beginnt vor dem Laden der Seite und endet mit
+der fertigen Ansicht. Beim ersten Agent-Aufruf pro Route kommt das Laden des Suchmodells hinzu.
+Diese Laufzeiten gelten für die verwendete Maschine und die gemessene Reihenfolge.
+
+### Lokal, drei Läufe je Zeile
+
+| Frage | Weg | Server (s) | Browser (s) | Tokens ein | Tokens aus | USD je Lauf |
+|---|---:|---:|---:|---:|---:|---:|
+| Paar A | Einfach | 0.059 (0.057 bis 0.060) | 0.323 (0.296 bis 0.325) | 0 | 0 | 0 |
+| Paar A | Agent | 8.470 (8.389 bis 19.404) | 8.749 (8.682 bis 19.679) | 10146 | 131 | 0 |
+| Paar B | Einfach | 0.051 (0.051 bis 1.401) | 0.324 (0.322 bis 1.738) | 0 | 0 | 0 |
+| Paar B | Agent | 7.528 (7.494 bis 50.384) | 7.820 (7.766 bis 50.693) | 8923 | 146 | 0 |
+| 4700.00 | Einfach | 0.047 (0.045 bis 0.510) | 0.312 (0.295 bis 0.743) | 0 | 0 | 0 |
+| 4700.00 | Agent | 7.899 (7.891 bis 18.194) | 8.361 (8.193 bis 18.501) | 9478 | 134 | 0 |
+| 1368.00 | Einfach | 0.049 (0.048 bis 0.183) | 0.300 (0.295 bis 0.426) | 0 | 0 | 0 |
+| 1368.00 | Agent | 13.351 (13.149 bis 23.356) | 13.645 (13.439 bis 23.653) | 11704 | 74 | 0 |
+| 1012.00 | Einfach | 0.049 (0.044 bis 0.060) | 0.305 (0.305 bis 0.313) | 0 | 0 | 0 |
+| 1012.00 | Agent | 7.947 (7.907 bis 18.566) | 8.222 (8.204 bis 18.868) | 9488 | 154 | 0 |
+| 1745.00 | Einfach | 0.046 (0.045 bis 0.059) | 0.305 (0.296 bis 0.322) | 0 | 0 | 0 |
+| 1745.00 | Agent | 6.532 (6.491 bis 16.993) | 6.820 (6.762 bis 17.282) | 9426 | 127 | 0 |
+
+### Claude API, drei Läufe je Zeile
+
+| Frage | Weg | Server (s) | Browser (s) | Tokens ein | Tokens aus | USD je Lauf |
+|---|---:|---:|---:|---:|---:|---:|
+| Paar A | Einfach | 0.058 (0.057 bis 0.189) | 0.321 (0.302 bis 0.413) | 0 | 0 | 0 |
+| Paar A | Agent | 5.225 (4.527 bis 6.096) | 5.525 (4.807 bis 6.380) | 16512 (15942 bis 16928) | 262 (199 bis 363) | 0.070028 (0.069008 bis 0.074972) |
+| Paar B | Einfach | 0.051 (0.050 bis 0.057) | 0.298 (0.297 bis 0.308) | 0 | 0 | 0 |
+| Paar B | Agent | 7.530 (6.861 bis 8.792) | 7.813 (7.145 bis 9.081) | 14524 (14419 bis 15099) | 455 (418 bis 585) | 0.069376 (0.066456 bis 0.069496) |
+| 4700.00 | Einfach | 0.050 (0.048 bis 0.886) | 0.321 (0.299 bis 1.140) | 0 | 0 | 0 |
+| 4700.00 | Agent | 7.061 (6.255 bis 18.571) | 7.352 (6.539 bis 18.878) | 15697 (14760 bis 16890) | 397 (395 bis 446) | 0.071708 (0.066980 bis 0.075460) |
+| 1368.00 | Einfach | 0.051 (0.050 bis 0.054) | 0.313 (0.302 bis 0.314) | 0 | 0 | 0 |
+| 1368.00 | Agent | 5.826 (5.747 bis 9.390) | 6.113 (6.051 bis 9.680) | 16456 (16448 bis 17101) | 331 (323 bis 582) | 0.072444 (0.072252 bis 0.080044) |
+| 1012.00 | Einfach | 0.048 (0.047 bis 0.465) | 0.312 (0.306 bis 0.713) | 0 | 0 | 0 |
+| 1012.00 | Agent | 6.878 (6.718 bis 6.935) | 7.164 (7.022 bis 7.209) | 15794 (14770 bis 16084) | 454 (450 bis 514) | 0.072256 (0.068080 bis 0.074616) |
+| 1745.00 | Einfach | 0.062 (0.046 bis 0.589) | 0.326 (0.323 bis 0.828) | 0 | 0 | 0 |
+| 1745.00 | Agent | 7.554 (4.625 bis 8.319) | 7.854 (4.918 bis 8.619) | 16013 (14672 bis 16998) | 592 (287 bis 598) | 0.076012 (0.064428 bis 0.079832) |
+
+Die Kosten beruhen auf der vom Anbieter gemeldeten Nutzung und den im Projekt festgehaltenen Preisen.
+Die Nachzählung berechnet den Betrag jedes Schritts aus den Tokens neu und prüft ihn gegen die API.
+Für die 18 gezählten Agent-Läufe über die Claude API waren es 285107 Eingabe- und 7651 Ausgabetokens,
+zusammen USD 1.293448. Der Median pro Agent-Lauf betrug USD 0.071980, die Spanne USD 0.064428 bis 0.080044.
+Für die 18 lokalen Agent-Läufe waren es 177495 Eingabe- und 2298 Ausgabetokens bei USD 0 API-Gebühr.
+Die 36 einfachen Suchen liefen ohne Modell. Inklusive der drei separat ausgewiesenen Probeläufe
+ergibt sich ein berechneter Gesamtbetrag von USD 1.370596 bei einer Grenze von USD 25.
+Die Rechnung erfasst weder lokale Stromkosten noch eine Abrechnung des Anbieters.
+
+## Prüfstand und menschliche Bewertung
+
+Der Stand der Prüfung bezieht sich auf den Freigabebogen. Von zehn angezeigten Prüfständen über die
+sechs Fragen sind sieben vollständig und drei unvollständig. Die unvollständigen betreffen 4700.00
+einzeln und im Paar sowie den Zusammenhang bei Paar A. Ein Treffer der Suche ändert diesen Stand nicht.
+Ob die Antwort als Ganzes vollständig und brauchbar ist, beurteilt Erhan.
+
+Die Bewertung steht aus. Aus den [Urteilen vom 20. Dezember](../2026-12-20-agent-live/sheet-erhan.md)
+lassen sich 22 der 36 verschiedenen angezeigten Einheiten übernehmen. Voraussetzung sind gleicher sichtbarer
+Wortlaut, gleiche Quellen und dieselben angesprochenen Positionen. Der Suchstatus eines Satzes und die
+Kennung des Freigabebogens sind dafür unerheblich. Teil A umfasst die übrigen 14 Einheiten, Teil B die
+sechs ganzen Antworten. Für Teil C ergeben sich nach Abzug der gezeigten Sätze und ihrer sichtbaren
+Verbindungen 61 nur vom Agenten gefundene und 44 in der einfachen Suche enthaltene Frage-Passage-Paare.
+
+**Änderung gegenüber der Präregistrierung.** Erhan erhöhte die Grenze für Teil C von 60 auf 81 Zeilen,
+nachdem die Anzahl der Treffer bekannt war, aber vor jedem Urteil auf dem neuen Bogen. Damit kann er
+alle 61 von 61 nur vom Agenten gefundenen Frage-Passage-Paare beurteilen. Aus den Treffern der einfachen
+Suche wurden mit dem registrierten Startwert `20261221` zufällig **20 von 44** ausgewählt. Die Auswahl
+und die Reihenfolge lassen sich mit demselben Startwert wiederherstellen. Das ursprüngliche Manifest bleibt
+unverändert. Die Änderung betrifft ausschliesslich den Umfang des Bogens.
+
+Jede Passage zählt je Frage einmal, auch wenn sie in mehreren Läufen vorkam. Eine Passage unter den
+ersten zehn Treffern gehört immer zur einfachen Suche. Nur zusätzliche Passagen zählen zum Agenten,
+jeweils für die Route oder die Routen, die sie fanden. Die Herkunft ist im [Bogen](sheet.md) verdeckt.
+Der [Schlüssel](sheet-key.json) ordnet die Zeilen ihren Fragen, Suchwegen, Läufen und Rängen zu.
+
+## Grenzen
+
+Die Ergebnisse gelten für diese sechs vorbereiteten Entwicklungsfragen, diesen einen Vergleich und die
+beiden genannten Modelle, darunter ein lokales Modell. Die drei Wiederholungen messen die Stabilität
+für dieselben Fragen. Sie erlauben keine Aussage über unbekannte Fragen.
+Der gesonderte Vergleichsweg bietet keine feste Top-10-Option, dort schreibt das Modell die Antwort.
+«Modell ordnet» würde einen weiteren Modellschritt und eine andere Reihenfolge einführen.
+Beide blieben ausgeschlossen. Die zusätzlichen Passagen des Agenten gelangen nicht in die Belegantwort.
+Für das Urteil über fehlende Inhalte ist Erhan der einzige Bewerter. Die Herkunft der Passagen wird
+verdeckt. Er kennt die Entwicklungsfragen und hat die Freigaben selbst erteilt.
+
 ## Drei Probeläufe durch die Konsole, alle von der Zählung ausgeschlossen
 
 Die Probeläufe fanden auf `3b8ad912` vor den beiden neuen Freigaben statt. Deshalb hat Paar A hier zwei Sätze weniger.
@@ -61,22 +252,6 @@ Das ist ein berechneter Betrag. Die lokale Inferenz hat keine API-Gebühr. Die S
 beiden Anfragen für Aufbau und Suche. Die Browserzeit läuft vom Aufruf der Seite bis zur fertigen Ansicht.
 Beim ersten Agent-Aufruf je Route kommt das Laden des Suchmodells hinzu. Ein Probelauf pro Kombination
 reicht für keine Aussage zur Stabilität.
-
-## Wie die Entscheidung fällt
-
-- **H1** prüft die Gleichheit aller Belegantworten mit der ersten lokalen einfachen Suche je Frage.
-  Ein Unterschied stoppt die Messung. Dann bleibt die Entscheidung offen.
-- **H2** verlangt bei jeder Frage mit einer Lücke auf jeder Route in mindestens zwei von drei Agent-Läufen
-  mehr ganz gefundene Sätze als bei der einfachen Suche.
-- **H3** erwartet bei vollständigen ersten zehn Treffern keinen weiteren Suchauftrag.
-  Die [Läufe vom 20. Dezember](../2026-12-20-agent-live/README.md) sprechen dagegen.
-  Bei Paar B suchte das Modell in beiden von zwei Agent-Läufen trotz fünf von fünf ganz gefundenen Sätzen weiter.
-- **H4** beschreibt Zeit und Kosten je Route und Suchweg, jeweils mit Median und Spannweite.
-
-Bei gleicher Antwort bleibt «Einfache Suche» die Vorgabe. Die Nachsuche bleibt wählbar.
-Sie kann auf dieser Seite keine neue Passage in die Belegantwort aufnehmen. Erhan beurteilt allein,
-welche zusätzlichen Passagen in der Antwort fehlen. Die Herkunft der Passagen bleibt beim Bewerten verdeckt.
-Ein Modell beurteilt die Antworten nicht.
 
 ## Frühere Messungen
 
@@ -100,8 +275,10 @@ python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 |---|---|
 | [manifest.json](manifest.json) | Messplan mit Fragen, Reihenfolge, Hypothesen, Regeln, Modellversionen, Ports und Prüfsummen |
 | [offline-inputs.json](offline-inputs.json), [rankings.json](rankings.json), [offline.json](offline.json) | Für die Rechnung nötige Felder der sechs Antworten, vollständige Ranglisten und daraus berechnete Ausgangswerte |
+| `answers/S01.json` bis `answers/S72.json`, [counts.json](counts.json) | Die 72 Antworten in registrierter Reihenfolge mit der Ansicht jeder Karte, den Suchfakten, Zeiten und der nachrechenbaren Auswertung |
+| [passages.json](passages.json) | Text, Seite und Quelle der im Juli-Kommentar indexierten Passagen für den Bewertungsbogen |
 | `dry/` | Drei getrennt markierte Probeläufe mit der gelieferten Belegantwort, den angezeigten Einheiten, Zeiten und Nutzungsdaten |
 | `scripts/live/` | Kopie und Prüfung der Originale, Offline-Ranglisten, API- und Konsolenstart, Messplan und Playwright-Treiber |
 | `scripts/metrics.py`, `scripts/audit.py`, `scripts/recount.py` | Treffer, Entscheidungen, Gleichheit, Zeit und unabhängige Nachrechnung der Kosten |
-| `scripts/sheet.py` | Vorbereitung und Prüfung des Bewertungsbogens nach der Messung |
+| `scripts/sheet.py`, [sheet.md](sheet.md), [sheet-key.json](sheet-key.json) | Bewertungsbogen, Verfahren und Zuordnung der Urteile und Suchtreffer |
 | `scripts/test_*.py`, `scripts/fixtures/` | Tests mit erfundenen Beispieldaten |

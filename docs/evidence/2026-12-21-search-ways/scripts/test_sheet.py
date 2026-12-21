@@ -85,6 +85,20 @@ class SheetTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sheet.count(data, invalid)
 
+    def test_approved_expansion_includes_all_61_and_samples_20_of_44(self):
+        rows = [
+            {"question": "4700.00", "passage_id": f"p{i}", "origin": "agent_only" if i < 61 else "simple"}
+            for i in range(105)
+        ]
+        with patch.object(sheet, "candidates", return_value=(rows, {})):
+            data = self.plan()
+            self.assertEqual(data, self.plan())
+        counts = sheet.summarize(data)
+        self.assertEqual(counts["sample"]["agent_only"], {"eligible": 61, "selected": 61})
+        self.assertEqual(counts["sample"]["simple"], {"eligible": 44, "selected": 20})
+        self.assertEqual(counts["C"], 81)
+        self.assertEqual(len({row["passage_id"] for row in data["key"]["C"]}), 81)
+
     def test_cap_samples_only_simple_rows_and_is_reproducible(self):
         with patch.object(sheet, "LIMIT", 1):
             first = self.plan()

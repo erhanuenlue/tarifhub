@@ -31,7 +31,9 @@ KINDS = {
     "check": "Stand der Prüfung",
 }
 ORIGINS = ("agent_only", "simple")
-LIMIT = 60
+# On 21 December, after candidate counts and before any rating of this sheet,
+# Erhan increased the registered 60 to cover all 61 agent-only rows plus 20 of 44.
+LIMIT = 81
 
 
 def read(path: Path):
