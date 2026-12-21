@@ -39,12 +39,26 @@ that later answer path.
   readings of 2 December instead of a model call; a regression check of the rules, not a measurement of a
   model. Section 10 of the notebook reads it; sections 7 and 8 carry dated corrections of that day.
 - `daten/z4/2026-12-11-z4-primary-run.md`: a byte copy of `docs/evidence/2026-12-11-z4-primary-run.md`, the
-  published aggregates of the protected Z4 run and of the control of planted errors. Sections 11 to 13 read its
-  run, judge, variant and cost tables and name the line each value comes from; they read no per-family range
+  published aggregates of the protected Z4 run and of the control of planted errors. Sections 11 to 14 read its
+  run, judge, variant, usage and cost tables and name the line each value comes from; they read no per-family range
   and no per-question count.
+- `daten/z4/2026-12-09-z4-primary-v1-usage.json`: a byte copy of the usage file of the protected run in
+  `tools/commentary_rag/results/`, which `tools/commentary_rag/z4/z4_usage.py` wrote from the local run folder on
+  20 Dec 2026 and, after a correction of its checks and with the same figures, again on 21 Dec 2026: per variant and in total the generator's cells, calls, tokens, cost, latency and searches, and per judge
+  model its calls, tokens, cost and seconds, sums only. Section 11.1 shows it and asserts that the variants sum to the
+  total, that the totals give the page's cost and cell counts and that the page's tables carry the same values;
+  section 14 takes the main run's five rows from it.
+- `daten/z4/2026-12-20-z4-primary-v1-causes.json`: a byte copy of the counts per cause in
+  `tools/commentary_rag/results/`: Erhan's assignment of 20 Dec 2026, post hoc, of one cause each to the five answers
+  of the protected run a person did not rate `ja` (the four `teilweise` of E1 and X58), written by
+  `tools/commentary_rag/z4/z4_causes.py count` from his local sheet, with the definitions he used and the sheet's
+  SHA-256; counts over the five together only. Since 21 Dec 2026 it also holds, over the three answers assigned to
+  Retrieval together, how many lacked a passage their question's sources name, how many had every one and how many have
+  no passage key to look for (0, 0 and 3). Section 13 shows the counts beside the extractor errors the run counted.
 - `daten/z4/2026-12-08-z4-smoke/`: byte copies of the smoke run's `summary.json` and both books from
   `tools/commentary_rag/results/2026-12-08-z4-smoke/`: the same command on the invented development set, the only
-  committed Z4 books with calls, tokens and times per variant and per model (section 11.1).
+  committed Z4 books themselves, from which section 11.2 sums each call again, as an illustration beside the main
+  run's sums.
 
 Models whose outputs the notebook shows, by exact ID:
 

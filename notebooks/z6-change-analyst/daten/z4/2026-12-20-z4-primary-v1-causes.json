@@ -1,0 +1,60 @@
+{
+ "format": "tarifhub-z4-causes/1",
+ "run_id": "z4-20261209T235626Z-4abf08",
+ "rater": "E1",
+ "assigned_on": "2026-12-20",
+ "unit": {
+  "answers": 5,
+  "from_e1": {
+   "teilweise": 4
+  },
+  "post_hoc": 1
+ },
+ "definitions": [
+  {
+   "cause": "Quelle",
+   "definition": "Was die Frage braucht, steht nicht in den zugelassenen Dokumenten, oder das Dokument selbst ist unklar oder falsch."
+  },
+  {
+   "cause": "Retrieval",
+   "definition": "Die nötige Passage ist im Index und war nicht unter den Passagen, die der Generator erhielt."
+  },
+  {
+   "cause": "Version",
+   "definition": "Die Antwort nutzt die falsche Fassung oder vermischt Gültigkeitsdaten."
+  },
+  {
+   "cause": "Extraktion",
+   "definition": "Ein Datensatz des Änderungsextraktors war falsch oder fehlte, und die Antwort folgt ihm (nur Variante C)."
+  },
+  {
+   "cause": "Schlussfolgerung",
+   "definition": "Die nötigen Passagen waren geliefert, und die Antwort lässt trotzdem etwas aus, liest es falsch oder behauptet zu viel."
+  },
+  {
+   "cause": "Richter",
+   "definition": "Beim Wiederlesen war das Urteil selbst zu streng oder zu milde. E1 bleibt wie registriert."
+  },
+  {
+   "cause": "keine davon",
+   "definition": "Keine dieser Ursachen. Eine Bemerkung sagt, welche."
+  }
+ ],
+ "counts": {
+  "Quelle": 0,
+  "Retrieval": 3,
+  "Version": 0,
+  "Extraktion": 0,
+  "Schlussfolgerung": 1,
+  "Richter": 1,
+  "keine davon": 0
+ },
+ "retrieval_supply": {
+  "a_named_passage_not_supplied": 0,
+  "every_named_passage_supplied": 0,
+  "no_passage_key_named": 3
+ },
+ "sheet_sha256": "58991175650df315caacbe3d0ff6928570c9351329b42c4781f4dfd1b5910e60",
+ "code_commit": "508fcc8399a8147dc7af00f6082de5dc9bf40ee7",
+ "code_sha256": "92427039a5d8d451bb5fa40f6f89257dbd5d91a770a914fd40715e97ca669d7c"
+}
