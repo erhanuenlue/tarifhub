@@ -15,6 +15,8 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  *   health · editions · brief · imports · imports/latest
  *   comparisons · comparisons/{key} · comparisons/{key}/positions/{code}
  *   sources/{sha256} · sources/{sha256}/cells · sources/{sha256}/pages/{n}[/image]
+ *   stored-runs · stored-runs/{cell} (the stored runs of 20 December 2026, read from committed
+ *   files: no model, provider or judge is asked; cell P01 to P08 or V01 to V04 by its pattern)
  * Allowed POSTs: agent-runs (a fresh answer of the bounded agent), imports (start the import
  * of an approved edition; the API runs it in the background), and the two of the evidence answer
  * (Belegantwort, built by code, no model): evidence-answers (revision 1 of a new answer to one or
@@ -38,11 +40,13 @@ const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_POSITIONS = 10;
 const KEY = /^[0-9a-f]{64}$/;
 const BAG_CODE = /^\d{4}\.\d{2}$/;
+const STORED_CELL = /^[PV]\d{2}$/;
 const TIMEOUT_MS = 300_000; // a cold brief on a CPU-only host can take a minute or more
 
 function allowed(path: string[]): boolean {
   const [head, sha, sub, page, last] = path;
-  if (path.length === 1) return ["health", "editions", "brief", "comparisons", "imports"].includes(head);
+  if (path.length === 1) return ["health", "editions", "brief", "comparisons", "imports", "stored-runs"].includes(head);
+  if (head === "stored-runs") return path.length === 2 && STORED_CELL.test(sha ?? "");
   if (head === "imports") return path.length === 2 && sha === "latest";
   if (head === "comparisons") {
     if (!KEY.test(sha ?? "")) return false;

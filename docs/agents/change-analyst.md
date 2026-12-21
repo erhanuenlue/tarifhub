@@ -369,6 +369,27 @@ python tools/commentary_rag/evidence_queries.py record     # the six questions' 
 All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
 `record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
 
+### Stored runs: the runs of 20 December 2026, no model, no key
+
+`/change-analyst/gespeichert` lists the twelve live runs of
+[2026-12-20](../evidence/2026-12-20-agent-live/README.md) and opens each one labelled GESPEICHERT (route, model, date, ID): a
+product run under `/change-analyst/gespeichert/P0x`, a comparison run under `/change-analyst/vergleichsarm/gespeichert/V0x`. It is
+the fallback when Claude or Ollama fails in the room: it needs the API of step 3 and nothing else (no key, no Ollama, any store or
+none; the originals only to open a source).
+
+- `GET /api/v1/stored-runs` and `/api/v1/stored-runs/<cell>` (`stored_runs.py`) read committed files only, each pinned by its
+  SHA-256 in `docs/evidence/2026-12-20-agent-live/stored-runs.json`; a file whose hash differs is not shown. No model, provider,
+  judge, store or book is on this path (`test_stored_runs.py` runs all twelve with every model entry point failing).
+- A stored body keeps its keys and values. The one change: an evidence answer says `mode` "Wiedergabe" where its file says "LIVE",
+  a comparison run carries `replay: true`.
+- The product bodies are read with `stored_shape.py` and `apps/tarifguard/lib/stored-shape.ts`, the shape of that day frozen
+  (their hashes stand in the list). Never pass a stored body through `evidence_answer.EvidenceAnswer`: it fills in the fields
+  PR #229 added. A change to either reader changes its hash: run `python tools/commentary_rag/stored_runs.py pin` and say why.
+- A stored product answer is shown only while each of its commentary sentences is approved in the approvals file in effect
+  (`TARIFHUB_EVIDENCE_APPROVALS`), by row ID, target and text hash; otherwise it is withheld with a fixed text.
+- The console's offline fixtures of these responses: `python tools/commentary_rag/stored_runs.py fixture`; the journey on a real
+  stack: `e2e-live/stored-runs.live.spec.ts`.
+
 ### Route C: the console's mock (stored fixtures, no model)
 
 ```bash

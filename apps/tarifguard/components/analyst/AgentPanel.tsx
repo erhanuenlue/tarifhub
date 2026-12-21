@@ -50,7 +50,9 @@ import {
  * names the same run in the run record and the trace). On the Claude route it lists each attempt,
  * and a run that ends without an answer shows the service's notice instead. A mock run (the
  * console's test data) is labelled as such. What the model asked its own search for is generated
- * text too and sits on an AI surface of its own.
+ * text too and sits on an AI surface of its own. A stored run (``stored``, the stored runs of
+ * 20 December 2026 that the API sends with replay: true) is shown as it is, labelled GESPEICHERT,
+ * with no button: the panel sends no request for it.
  */
 export function AgentPanel({
   positions,
@@ -64,6 +66,7 @@ export function AgentPanel({
   onOpen,
   waiting = null,
   wordingInQuestion = false,
+  stored,
 }: {
   positions: string[];
   from: string;
@@ -81,8 +84,10 @@ export function AgentPanel({
   /** A pair in the drawer: the wording of a text change stands in the question's evidence above
    * (QuestionEvidence.tsx), not in a card of its own. */
   wordingInQuestion?: boolean;
+  /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request. */
+  stored?: AgentRunResponse;
 }) {
-  const [run, setRun] = useState<AgentRunResponse | null>(null);
+  const [run, setRun] = useState<AgentRunResponse | null>(stored ?? null);
   const [error, setError] = useState<Problem | null>(null);
   const [loading, setLoading] = useState(false);
   const [elapsed, setElapsed] = useState(0);
@@ -153,15 +158,17 @@ export function AgentPanel({
           gezeigt).{run?.replay || run?.mock ? "" : " Die Antwort unten wird jetzt neu erzeugt."}
         </p>
       ) : null}
-      <button
-        type="button"
-        onClick={start}
-        disabled={loading || waiting !== null}
-        data-testid="agent-start"
-        className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
-      >
-        {loading ? "Antwort wird erzeugt…" : "Frische Antwort erzeugen"}
-      </button>
+      {stored ? null : (
+        <button
+          type="button"
+          onClick={start}
+          disabled={loading || waiting !== null}
+          data-testid="agent-start"
+          className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
+        >
+          {loading ? "Antwort wird erzeugt…" : "Frische Antwort erzeugen"}
+        </button>
+      )}
       {waiting !== null ? (
         <p className="text-sm text-body" role="status" data-testid="agent-waiting">
           Der Brief von {waiting} wird geladen; danach fragt der Agent nach beiden Positionen.

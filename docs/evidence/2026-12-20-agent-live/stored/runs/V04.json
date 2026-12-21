@@ -1,0 +1,230 @@
+{
+ "run_id": "ca-20261220T122033Z-c13dcc5b",
+ "brief_run_id": null,
+ "created_at": "2026-12-20T12:20:33+00:00",
+ "provider": {
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "base": "https://api.anthropic.com"
+ },
+ "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1012.00 und 1745.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+ "editions": [
+  "2026-07-01"
+ ],
+ "outcome": "answer",
+ "detail": null,
+ "answer": {
+  "claims": []
+ },
+ "passages": [
+  {
+   "passage_id": "2026-07-01/p3/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 3,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "brief",
+   "rank": 1
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.2/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.2",
+   "section_title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes",
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "validity",
+   "rank": 2
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.3/2",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.3",
+   "section_title": "Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst. In der AL wird die Referenzierung in den entsprechenden Positionen angepasst. Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 3
+  },
+  {
+   "passage_id": "2026-07-01/p7/s2.6/1",
+   "edition": "2026-07-01",
+   "page": 7,
+   "section": "2.6",
+   "section_title": "Handbuch zur Analysenliste: Aktualisierung",
+   "text": "2.6 Handbuch zur Analysenliste: Aktualisierung Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021. Es muss regelmässig aktualisiert werden. Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen. Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 4
+  },
+  {
+   "passage_id": "2026-07-01/p4/s2.4/1",
+   "edition": "2026-07-01",
+   "page": 4,
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "text": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "context": null,
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "how": "initial",
+   "rank": 5
+  }
+ ],
+ "searches": [],
+ "calls": [
+  {
+   "call": 1,
+   "tool_choice": "auto",
+   "counted_input_tokens": 4920,
+   "usage": {
+    "input_tokens": 4920,
+    "output_tokens": 1369,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "cache_creation_1h_input_tokens": 0,
+    "thinking_tokens": 565,
+    "us_inference": false
+   },
+   "cost_usd": 0.04706,
+   "stop_reason": "end_turn",
+   "effort": "high"
+  }
+ ],
+ "evidence": {
+  "mode": "brief",
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1012.00 und 1745.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "facts": "Verifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 1012.00 (ABO/RH1 (D)-Antigen, Kontrolle): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\n- 1745.00 (Verträglichkeitsprobe nach Type and Screen, ABO/ \nRH1 …): Taxpunkte unverändert; Text der Spalte Bemerkungen geändert: «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» → «…chen und molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.».\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten der Positionen 1012.00 und 1745.00: Passage 2026-07-01/p4/s2.2/1 (Abschnitt 2.2) nennt «Diese Änderungen treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.",
+  "facts_version": "facts/2 12605dce2e53",
+  "seeded": [
+   "2026-07-01/p3/s2.2/1"
+  ],
+  "validity": [
+   {
+    "position": "1012.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   },
+   {
+    "position": "1745.00",
+    "passage_id": "2026-07-01/p4/s2.2/1",
+    "way": "own_section"
+   }
+  ],
+  "dates_without_place": [],
+  "continued": {},
+  "displaced": [],
+  "follow_ups": [],
+  "agent_search_rounds": 2,
+  "searches": {
+   "budget": 2,
+   "service": 0,
+   "model": 0,
+   "left": 2
+  },
+  "search": {
+   "source": "passage_index",
+   "schema": "analyst_index_v3",
+   "revision": 1,
+   "database": "sqlite"
+  },
+  "uncovered": []
+ },
+ "verification": {
+  "status": "contradicted",
+  "released": 0,
+  "statements": 3,
+  "summary": "0 von 3 Aussagen des Modells geprüft und übernommen",
+  "notice": null,
+  "not_released": [
+   {
+    "where": "claims",
+    "index": 0,
+    "name": "Aussage 1",
+    "mark": "withheld",
+    "cause": "brief_unconfirmed",
+    "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+   },
+   {
+    "where": "claims",
+    "index": 1,
+    "name": "Aussage 2",
+    "mark": "unconfirmed",
+    "cause": "judge_partly",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+   },
+   {
+    "where": "claims",
+    "index": 2,
+    "name": "Aussage 3",
+    "mark": "unconfirmed",
+    "cause": "judges_disagree",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+   }
+  ],
+  "missing_evidence": {
+   "count": 4,
+   "note": "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen"
+  },
+  "source_check": {
+   "status": "ran",
+   "reason": null,
+   "judges": 2,
+   "latency_s": 3.428,
+   "cost_usd": 0.028784,
+   "versions": {
+    "gate": "answer-gate/7",
+    "brief_confirmation": "brief-confirmation/4",
+    "number_guard": "number-guard/5"
+   }
+  },
+  "second_check": {
+   "mode": "enforced",
+   "status": "ran",
+   "asked": 1,
+   "withheld": 1,
+   "latency_s": 8.754,
+   "cost_usd": 0.04064
+  },
+  "checks": [
+   {
+    "position": "1012.00",
+    "official_change": "not_reported",
+    "commentary": "not_cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   },
+   {
+    "position": "1745.00",
+    "official_change": "not_reported",
+    "commentary": "not_cited",
+    "reason": "n/a",
+    "unrelated_citations": []
+   }
+  ]
+ },
+ "cost_usd": 0.04706,
+ "elapsed_ms": 25342,
+ "books": {
+  "ledger": "analyst-claude-ledger.jsonl",
+  "limit_usd": 40.0
+ },
+ "answer_problems": null,
+ "attempts": [
+  {
+   "effort": "high",
+   "case": "ca-20261220T122033Z-c13dcc5b",
+   "outcome": "answer",
+   "detail": null,
+   "cost_usd": 0.04706
+  }
+ ],
+ "notice": null
+}

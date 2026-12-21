@@ -5,7 +5,7 @@ den Suchweg «Einfache Suche» (Vorgabe) oder «Agent» und die Reihenfolge «Fe
 Die Belegantwort baut weiterhin Code aus gespeicherten, geprüften Belegen. Mit «Agent» entscheidet ein Modell, ob nachgesucht
 wird, mit welchen Suchwörtern und, auf Wunsch, in welchen Ausgaben (das Werkzeug `search_commentary`,
 `tools/commentary_rag/agent_search.py:518` bis `:545`; im vorbereiteten Vergleich steht nur die Ausgabe vom 1. Juli 2026 zur
-Wahl, `tools/commentary_rag/analyst_api.py:3231`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
+Wahl, `tools/commentary_rag/analyst_api.py:3232`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
 Rolle. Was gezeigt und freigegeben wird, entscheidet allein Code; das Modell schreibt kein Wort der Seite. Die Seite zeigt den
 Suchentscheid als Fakten, die Code zählt: Nachsuchen, Ranglisten aus Passagen-IDs, Beitrag zu jedem gezeigten Satz, feste
 Statustexte, je Modellschritt Modell-ID, Tokens, Dauer und gemessene Kosten. Der bisherige Weg, auf dem das Modell die Antwort
@@ -34,7 +34,7 @@ Einordnung: project work, gebaut auf der inherited base (commit 530f850, 3. Juli
 | «Modell schreibt (Vergleichsweg)» | Frage, Fakten des Briefs, Passagen | Aussagen mit Zitaten | die bestehende Freigabeschranke: Code-Prüfungen, Quellenprüfung, Zahlenwächter, zweite Prüfung | nur freigegebene Aussagen, auf der KI-Fläche, mit Lauf-Etikett (in diesen Läufen LIVE) |
 
 Kein Suchergebnis entscheidet, was freigegeben oder gezeigt wird: Die Belegantwort steht fest, bevor das Modell gefragt wird
-(`tools/commentary_rag/analyst_api.py:3004`, der Suchschritt folgt in `:3011`). Auf beiden Routen zeigt die Belegantwort je Paar
+(`tools/commentary_rag/analyst_api.py:3005`, der Suchschritt folgt in `:3012`). Auf beiden Routen zeigt die Belegantwort je Paar
 dieselben Einheiten (Paar A 16, Paar B 12), mit «Agent» wie mit «Einfache Suche». Die Reihenfolge des Modells liess den
 Inhalts-SHA-256 in allen acht Produktantworten gleich (Revision 2 und Revision 3 nachgerechnet mit
 `evidence_order.content_sha256`).
@@ -137,11 +137,10 @@ advantage»): Die feste Top-10-Suche bleibt die Vorgabe, der Agent wird nicht al
   misslungenes Warten lässt den Lauf scheitern) gehört in das folgende Ticket des Abnahmetests.
 - **Vergleichsweg.** Freigegeben wurden: V01 5 Aussagen, V02 12, V03 1, V04 keine («Keine Aussage wurde übernommen.»).
   Jeder Lauf trägt das Etikett LIVE mit Route, Modell, Datum und Lauf-ID.
-- **Gespeicherte Läufe.** Das Etikett GESPEICHERT gibt es und ist gegen den Mock der Konsole getestet
-  (`apps/tarifguard/e2e/agent-search.spec.ts:302`). Die echte API sendet nie `replay` oder `mock`
-  (`apps/tarifguard/lib/analyst.ts:867` bis `:872`), darum kann die echte Konsole einen gespeicherten Lauf noch nicht öffnen.
-  Für die Zeilen R-12, Z-38 und X-04 bleibt die Hälfte «gespeicherte Vergleichsläufe» offen und geht in das Ticket «stored
-  runs» (Erhans Entscheid vom 20. Dezember).
+- **Gespeicherte Läufe.** Beim Schreiben dieser Seite konnte die echte Konsole einen gespeicherten Lauf nicht öffnen: Das
+  Etikett GESPEICHERT war nur gegen den Mock getestet, und die echte API sendet für einen erzeugten Lauf nie `replay` oder
+  `mock`. Seit dem Ticket «stored runs» öffnen alle zwölf Läufe in der echten Konsole, gekennzeichnet (Abschnitt
+  «Gespeicherte Läufe»).
 
 ![Produktseite, Paar A auf der Claude-Route mit Agent und Modell ordnet: die Belegantwort, daneben der Suchentscheid auf der KI-Fläche](views/P04.webp){ width="720" }
 
@@ -273,13 +272,55 @@ Erhans Befunde. Dieser PR ändert keinen Produktcode; jeder Punkt bleibt offen.
   am 1. Juli 2025 in Kraft trat; je viermal gezeigt), auf dem Vergleichsweg in V02 die Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 und die
   Geburtenzahlen. Von den 18 Hinweisen sind 14 nicht «passt zur Frage».
 
+## Gespeicherte Läufe
+
+Die zwölf Läufe öffnen in der echten Konsole als gespeicherte Läufe, ohne Modell, ohne Schlüssel und ohne Ollama: die Liste
+unter `/change-analyst/gespeichert` (verlinkt auf der Produktseite und auf dem Vergleichsweg) mit Zelle, Seite und Weg, Paar,
+Route, Modell, Nachsuchen, Tokens, Kosten und Dauer aus den gespeicherten Dateien; ein Lauf der Produktseite unter
+`/change-analyst/gespeichert/P0x`, einer des Vergleichswegs unter `/change-analyst/vergleichsarm/gespeichert/V0x`. Jeder trägt
+das Etikett GESPEICHERT mit Route, Modell, Datum und ID des Laufs.
+
+- **Nur aus gepinnten Dateien.** Die API (`GET /api/v1/stored-runs`, `tools/commentary_rag/stored_runs.py`) liest nur, was
+  `stored-runs.json` mit SHA-256 festhält. Eine Datei mit anderem Hash wird nicht gezeigt; die Liste nennt den Lauf mit festem
+  Text. Kein Modell, kein Anbieter, keine Prüfung, kein Store und kein Buch liegt auf diesem Weg.
+- **Byte für Byte.** Die Dateien bleiben, wie sie sind. Die API ändert beim Ausliefern genau ein Feld: Jede Belegantwort sagt
+  `mode` «Wiedergabe», wo ihre Datei «LIVE» sagt (sie lief an diesem Tag live), und ein Lauf des Vergleichswegs trägt
+  `replay: true`. Alle übrigen Schlüssel und Werte sind die der Datei.
+- **Die Form des Tages.** PR #229 änderte die Belegantwort nach diesen Läufen unter demselben Schemanamen; die Leser für
+  Live-Antworten lehnen die gespeicherten Körper ab und bleiben so streng (`stored/proof/red-*.txt`). Ein zweiter, strenger Leser
+  für genau die Form vom 20. Dezember (Stand `fa901d67`) liest sie, in API und Konsole (`stored_shape.py`,
+  `apps/tarifguard/lib/stored-shape.ts`); beide stehen mit ihrem Hash in `stored-runs.json`. Ein gespeicherter Lauf zeigt darum
+  weder «Stand der Prüfung» noch «Unterschied im Wortlaut»; eine feste Zeile neben dem Etikett sagt, dass beides erst nach
+  diesem Lauf kam.
+- **Freigaben.** Eine gespeicherte Belegantwort wird nur gezeigt, solange jeder Kommentarsatz darin in der geltenden
+  Freigabedatei freigegeben ist, entschieden nach Zeilen-ID, Ziel und Hash des Textes, nicht nach dem ganzen Verweis (die
+  Bogen-ID darin änderte sich mit PR #229). Sonst wird der Lauf mit festem Text zurückgehalten. Paar A wurde mit den Freigaben
+  dieses Tages gebaut, vor der Freigabe von Z05: Seine Läufe zeigen den Hinweis «Kein Inkrafttreten für diese Änderung
+  freigegeben» und eine feste Zeile, dass sich die Freigaben seither geändert haben.
+- **Vergleichsweg.** Die vier Laufdateien lagen in der Arbeitskopie der Läufe. `scripts/stored_extract.py` zog daraus die Antwort,
+  die die API sandte (die Laufdatei hält dazu die rohe Modellantwort mit den zurückgehaltenen Sätzen; sie steht nicht im
+  Repository), und aus der Kopie des Stores die Briefs der vier Positionen. Ein Lauf des Vergleichswegs wird durch die Tafel des
+  Vergleichswegs gezeichnet; die Sätze des Modells stehen nur auf ihrer KI-Fläche.
+- **Geprüft.** Auf einem echten Stack ohne Schlüssel, mit Ollama auf einem geschlossenen Port und leerem Store öffneten alle
+  zwölf Läufe; ihre Einheiten glichen dem gespeicherten Seitentext dieses Tages, die Quellen von P04 (28) und P07 (17) öffneten
+  ihre Originale, und das Log der API zeigt keine Anfrage an einen Anbieter.
+
+```bash
+python3 docs/evidence/2026-12-20-agent-live/scripts/stored_extract.py <Arbeitskopie>/live
+python tools/commentary_rag/stored_runs.py pin
+python tools/commentary_rag/stored_runs.py fixture
+```
+
+`stored_extract.py` schreibt `stored/` neu (nur mit der Arbeitskopie der Läufe), `pin` die Liste, `fixture` die Antworten, die der
+Mock der Konsole offline zeigt.
+
 ## Zeilen der Checkliste
 
 | Zeile | Was diese Seite belegt | Offen |
 |---|---|---|
 | AR-A | KI zur Laufzeit sichtbar, Live-Frage über den Agenten, zwölf gemessene Antworten; Kosten von Claude und lokalem Modell je Antwort (Abschnitte «Die zwölf Antworten» und «Kosten»), die Prüfmodelle dort zusammengefasst und einzeln in `answers/V01.json` bis `V04.json`, Feld `accounting.accounts` | Traces nur offline geprüft (Abschnitt «Grenzen») |
 | R-09, Z-35, X-03 | die Messung der vier Agent-Zellen und worauf die Vorgabe «Einfache Suche» beruht (Abschnitt «Suchentscheid: gemessen, nicht evaluiert») | der Agent ist nicht evaluiert |
-| R-12, Z-38, X-04 | die Demo zeigt, wann der Agent nachsucht und was es kostet; das Etikett LIVE je Lauf | die Hälfte «gespeicherte Vergleichsläufe»: Ticket «stored runs» |
+| R-12, Z-38, X-04 | die Demo zeigt, wann der Agent nachsucht und was es kostet; das Etikett LIVE je Lauf; die gespeicherten Vergleichsläufe öffnen gekennzeichnet in der echten Konsole (Abschnitt «Gespeicherte Läufe») | |
 | R-18, R-20 | Claude-Route und lokale Route, beide Paare live (`manifest.json`, Tabelle oben); Mock-Lauf (`apps/tarifguard/e2e/agent-search.spec.ts:83`) | |
 | Z-39 | die Produktintegration ist als «nicht evaluiert» markiert (`apps/tarifguard/lib/agent-search.ts:250`, `apps/tarifguard/lib/evidence-order.ts:119`) | |
 
@@ -384,6 +425,8 @@ drei P2, vier P3. Einmal korrigiert, ohne weitere Runde:
 - `77efa6b9`: die Merge-Referenz, die GitHub für den CI-Lauf 50632780426 baute, kein Commit des Branches; sie lässt sich nicht
   mehr holen, das Ergebnis des Laufs bleibt auf GitHub sichtbar;
 - die Bücher, Laufdateien und Bildschirmfotos der Live-Läufe: Sie liegen in der lokalen Arbeitskopie, nicht im Repository.
+  Aus den vier Laufdateien des Vergleichswegs steht nur die Antwort der API im Repository (`stored/runs/`, Abschnitt
+  «Gespeicherte Läufe»); dass sie aus diesen Dateien stammt, ist ohne die Arbeitskopie nicht nachrechenbar.
 
 ## Grenzen
 
@@ -398,7 +441,6 @@ drei P2, vier P3. Einmal korrigiert, ohne weitere Runde:
   evaluiert; die Konsole sagt das bei jedem Suchentscheid und jeder Reihenfolge.
 - Dass bei jeder Öffnung ein Bild-Element oder eine Tabelle vorlag und dass jede Quelle gezeichnet und markiert war, ist
   nicht gemessen (Punkt Quellen).
-- Gespeicherte Vergleichsläufe kann die echte Konsole noch nicht öffnen (Punkt «Gespeicherte Läufe»).
 - Der Bogen zeigt 51 verschiedene Einheiten in 140 Zeilen; eine wieder gezeigte Einheit ist dasselbe Urteil, keine
   unabhängige Beobachtung (Abschnitt «Erhans Urteil»).
 - Am Bogen war nur das Etikett der Route verdeckt; diese Seite nennt je Zelle Route und Zahl der freigegebenen Aussagen, die
@@ -467,6 +509,10 @@ vor, nur die Ergebniszeile C1 in `proof/gates.md`.
 | `proof/green-python-1.txt`, `proof/green-python-2.txt`, `proof/green-console.txt` | die Läufe nach der Korrektur (im ersten scheiterte ein Test an seiner alten Erwartung, siehe «Prüfung») |
 | `proof/six-before.txt`, `proof/six-after.txt`, `proof/six_hashes.py` | die sechs Inhalts-Hashes vor und nach den Korrekturen und das Skript, das sie ausgibt |
 | `proof/digests.txt` | die vier Export-Digests vorher, nachher, auf dem Stand dieser Seite und in der Basis |
+| `stored-runs.json` | die Liste der gespeicherten Läufe: SHA-256 jeder Datei, die ein Lauf liest, und der beiden Leser der Form vom 20. Dezember |
+| `stored/runs/V0x.json`, `stored/briefs/<Position>.json` | die Antwort der API je Lauf des Vergleichswegs und die Briefs der vier Positionen, gezogen mit `scripts/stored_extract.py` |
+| `stored/approvals-2026-12-20.json` | die Freigaben, mit denen die Belegantworten dieses Tages gebaut wurden (Byte für Byte die Datei in `0f6c15a2`) |
+| `stored/proof/red-python.txt`, `stored/proof/red-console.txt` | die roten Läufe des Tickets «stored runs» mit den Lesern von `main` |
 
 Die Protokolle in `proof/` sind unverändert bis auf eine Änderung: Pfade dieses Rechners sind ersetzt, der Worktree durch
 repository-relative Pfade, temporäre Ordner durch `<tmp>`, die virtuelle Umgebung durch `<venv>`.

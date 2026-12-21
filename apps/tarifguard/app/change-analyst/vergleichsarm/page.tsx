@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
@@ -185,6 +186,12 @@ export default function ComparisonArmPage() {
             Change Analyst
           </a>{" "}
           zeigt die Belegantwort ohne Modelltext.
+        </p>
+        <p className="max-w-3xl text-sm text-body" data-testid="stored-link">
+          Gespeicherte Vergleichsläufe vom 20. Dezember 2026 (gekennzeichnet, ohne Modellaufruf):{" "}
+          <Link href="/change-analyst/gespeichert" className="text-blue underline underline-offset-2 hover:text-navy">
+            Gespeicherte Läufe
+          </Link>
         </p>
         <p className="max-w-3xl text-sm leading-relaxed text-body">
           Was hat sich zwischen zwei Fassungen der Analysenliste geändert, warum, und wo steht es? Eine neue,

@@ -7,6 +7,9 @@ import { usePathname } from "next/navigation";
  * Top navigation, shared by every screen. Carries the single brand logo (the tarifhub
  * wordmark appears exactly once per surface, here) plus the TarifGuard sub-brand
  * wayfinding accent (the Guard shield). The four console surfaces are linked here.
+ *
+ * Under the links one plain line marks where the page on screen comes from: the inherited base that
+ * this project starts from (commit 530f850), or the project work (the Change Analyst and its pages).
  */
 const LINKS = [
   { href: "/search", label: "Search" },
@@ -16,8 +19,23 @@ const LINKS = [
   { href: "/change-analyst", label: "Change Analyst" },
 ];
 
+/** The two marks of where a page comes from (checklist X-06, Z-38). */
+export const BASE_MARK = "übernommene Basis (Commit 530f850)";
+export const PROJECT_MARK = "Projektarbeit";
+
+/** The pages of the inherited base, as commit 530f850 holds them under apps/tarifguard/app/. */
+const BASE_PAGES = ["/", "/search", "/review", "/explain", "/coding-check"];
+
+/** Where the page at a path comes from, or null for a path that is no page of the console. */
+export function pageOrigin(pathname: string): "base" | "project" | null {
+  if (pathname === "/change-analyst" || pathname.startsWith("/change-analyst/")) return "project";
+  if (BASE_PAGES.includes(pathname) || /^\/tariffs\/[^/]+\/[^/]+$/.test(pathname)) return "base";
+  return null;
+}
+
 export function NavBar() {
-  const pathname = usePathname();
+  const pathname = usePathname() ?? "";
+  const origin = pageOrigin(pathname);
   return (
     <header className="border-b border-line bg-card">
       <nav className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
@@ -51,6 +69,11 @@ export function NavBar() {
           })}
         </ul>
       </nav>
+      {origin ? (
+        <p className="mx-auto max-w-5xl px-4 pb-2 text-xs text-muted" data-testid="page-origin" data-origin={origin}>
+          {origin === "base" ? BASE_MARK : PROJECT_MARK}
+        </p>
+      ) : null}
     </header>
   );
 }

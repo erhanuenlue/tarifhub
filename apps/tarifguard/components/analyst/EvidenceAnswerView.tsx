@@ -16,6 +16,15 @@ import {
   type TextCard,
   type ValueCard,
 } from "@/lib/evidence";
+import type { StoredAnswer } from "@/lib/stored-shape";
+
+/** A live answer, or a stored one of 20 December 2026 (lib/stored-shape.ts): that day's answer has no
+ * check on its blocks and notices and no computed difference on its text cards, so none is drawn. */
+type AnyAnswer = EvidenceAnswer | StoredAnswer;
+type AnyElement = AnyAnswer["positions"][number]["elements"][number];
+type AnyText = Extract<AnyElement, { kind: "text" }>;
+type AnyCommentary = Extract<AnyElement, { kind: "commentary" }>;
+type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
 
 /**
  * The evidence answer (Belegantwort) as the reader sees it, rendered only from an object that
@@ -29,8 +38,10 @@ import {
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
  * approved sentence names the same state as its case. The details hold only identifiers and numbers.
+ * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
+ * checks and the differences of the wording, which came after it.
  */
-export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer; onOpen: (source: SourceRef) => void }) {
+export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
   return (
     <section
@@ -84,7 +95,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer;
             Position <span className="font-mono">{block.position}</span>
           </h3>
           <Elements elements={block.elements} onOpen={onOpen} />
-          {block.check ? <CheckView check={block.check} /> : null}
+          {"check" in block && block.check ? <CheckView check={block.check} /> : null}
         </section>
       ))}
 
@@ -94,7 +105,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer;
             Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
           </h3>
           <Elements elements={answer.pair.elements} onOpen={onOpen} />
-          {answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
+          {"check" in answer.pair && answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
         </section>
       ) : null}
 
@@ -103,7 +114,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: EvidenceAnswer;
   );
 }
 
-function Elements({ elements, onOpen }: { elements: Element[]; onOpen: (source: SourceRef) => void }) {
+function Elements({ elements, onOpen }: { elements: (Element | AnyElement)[]; onOpen: (source: SourceRef) => void }) {
   return (
     <div className="space-y-3">
       {elements.map((element, i) => {
@@ -169,7 +180,7 @@ function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceR
   );
 }
 
-function TextView({ card, onOpen }: { card: TextCard; onOpen: (source: SourceRef) => void }) {
+function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source: SourceRef) => void }) {
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -202,28 +213,30 @@ function TextView({ card, onOpen }: { card: TextCard; onOpen: (source: SourceRef
       <p className="text-xs text-muted" data-testid="text-label">
         {card.label}
       </p>
-      <div className="space-y-1 text-sm text-body" data-testid="text-difference" data-state={card.difference.state}>
-        <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-          {DIFFERENCE_HEADING} <span className="chip-version">{card.difference.label}</span>
-        </p>
-        {card.difference.runs.length ? (
-          <ul className="space-y-0.5">
-            {card.difference.runs.map((run, i) => (
-              <li key={i} data-testid="text-run">
-                «{run.before}» → «{run.after}»
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p data-testid="text-difference-statement">{card.difference.text}</p>
-        )}
-      </div>
+      {"difference" in card ? (
+        <div className="space-y-1 text-sm text-body" data-testid="text-difference" data-state={card.difference.state}>
+          <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+            {DIFFERENCE_HEADING} <span className="chip-version">{card.difference.label}</span>
+          </p>
+          {card.difference.runs.length ? (
+            <ul className="space-y-0.5">
+              {card.difference.runs.map((run, i) => (
+                <li key={i} data-testid="text-run">
+                  «{run.before}» → «{run.after}»
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p data-testid="text-difference-statement">{card.difference.text}</p>
+          )}
+        </div>
+      ) : null}
       <Sources sources={card.sources} onOpen={onOpen} />
     </article>
   );
 }
 
-function CommentaryView({ card, onOpen }: { card: CommentaryCard; onOpen: (source: SourceRef) => void }) {
+function CommentaryView({ card, onOpen }: { card: CommentaryCard | AnyCommentary; onOpen: (source: SourceRef) => void }) {
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -270,7 +283,7 @@ function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: Sourc
   );
 }
 
-function NoticeCard({ notice }: { notice: Notice }) {
+function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
   return (
     <article
       className="space-y-1 rounded-md bg-warning/10 px-4 py-3 text-sm"
@@ -282,7 +295,7 @@ function NoticeCard({ notice }: { notice: Notice }) {
       <p className="font-medium text-body" data-testid="notice-text">
         {notice.text}
       </p>
-      {notice.check_text !== null ? (
+      {"check_text" in notice && notice.check_text !== null ? (
         <p className="text-xs text-body" data-testid="notice-check" data-check={notice.check ?? undefined}>
           {notice.check_text}
         </p>
@@ -366,10 +379,12 @@ function Sources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: S
   );
 }
 
-function Details({ answer }: { answer: EvidenceAnswer }) {
-  const approvals = [answer.positions.flatMap((b) => b.elements), answer.pair?.elements ?? []]
-    .flat()
-    .flatMap((e) => (e.kind === "commentary" ? [e.approval] : []));
+function Details({ answer }: { answer: AnyAnswer }) {
+  const elements: (Element | AnyElement)[] = [
+    ...(answer.positions as { elements: (Element | AnyElement)[] }[]).flatMap((b) => b.elements),
+    ...(answer.pair?.elements ?? []),
+  ];
+  const approvals = elements.flatMap((e) => (e.kind === "commentary" ? [e.approval] : []));
   const { search } = answer;
   return (
     <details className="rounded-lg border border-line bg-card p-4 text-xs text-body" data-testid="answer-details">

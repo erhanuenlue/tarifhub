@@ -72,6 +72,15 @@ const EVIDENCE = Object.fromEntries(
     .filter((name) => name.endsWith(".json"))
     .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, EVIDENCE_DIR), "utf8"))]),
 );
+// The stored runs of 20 December 2026 as the real API serves them (tools/commentary_rag/stored_runs.py
+// fixture; test_stored_runs.py fails when they differ): the list of the twelve runs and three runs
+// the offline journey opens (P04, P05, V01). Served as they are: their labels are the API's.
+const STORED_DIR = new URL("./fixtures/stored-runs/", import.meta.url);
+const STORED = Object.fromEntries(
+  readdirSync(STORED_DIR)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, STORED_DIR), "utf8"))]),
+);
 const EVIDENCE_VARIANTS = ["test", "empty", "stale-comparison", "stale-position", "missing-position"];
 const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
@@ -455,10 +464,12 @@ createServer((req, res) => {
           : positions.includes("1368.00")
             ? SEARCH.run
             : IMPORT.agent;
-      // replay: the mock's signal that this answer is a stored run, not one generated now. The real
-      // API never sends it; the console labels such an answer as a replay (issue #136). With the
-      // evidence case's live_runs the mock answers as the API does with a provider behind it (a mock
-      // one): the same recorded run, without the flag, so the console labels it LIVE.
+      // replay: the signal that this answer is a stored run, not one generated now; the console
+      // labels it as a replay (issue #136). On this route only the mock sends it: a run the real API
+      // generates carries neither replay nor mock. The real API sends it on its stored-runs route,
+      // with the comparison runs of 20 December 2026. With the evidence case's live_runs the mock
+      // answers as the API does with a provider behind it (a mock one): the same recorded run,
+      // without the flag, so the console labels it LIVE.
       const live = state.evidence?.liveRuns === true;
       setTimeout(() => send(res, 200, live ? { ...answer } : { ...answer, replay: true }), 400);
     });
@@ -495,6 +506,11 @@ createServer((req, res) => {
   // shows its mock notice on it (issue #136).
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true, mock: true });
   if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
+  if (parts[0] === "stored-runs") {
+    if (parts.length === 1) return send(res, 200, STORED.list);
+    const run = /^[PV]\d{2}$/.test(parts[1] ?? "") ? STORED[parts[1]] : undefined;
+    return run ? send(res, 200, run) : problem(res, 404, "Lauf unbekannt", "no stored run " + parts[1]);
+  }
   if (parts[0] === "imports" && parts.length === 1) {
     // every job, newest first; listing asks for no job, so it moves none on
     const jobs = [];

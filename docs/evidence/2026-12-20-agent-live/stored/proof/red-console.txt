@@ -1,0 +1,193 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 apps/tarifguard
+
+ ❯ tests/unit/stored-shape.test.ts (52 tests | 26 failed) 47ms
+   × the stored runs' bodies > P01 answer: the stored reader reads it 11ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P01 search: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P01 order: the stored reader reads it 2ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P02 answer: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P02 agent: the stored reader reads it 5ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P02 order: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P03 answer: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P03 search: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P03 order: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P04 answer: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P04 agent: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P04 order: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P05 answer: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P05 search: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P05 order: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P06 answer: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P06 agent: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P06 order: the stored reader reads it 1ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P07 answer: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P07 search: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P07 order: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P08 answer: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P08 agent: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > P08 order: the stored reader reads it 0ms
+     → [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+   × the stored runs' bodies > an answer of today's shape is refused by the stored reader 1ms
+     → expected true to be false // Object.is equality
+   × the stored runs' bodies > the reader is frozen with the stored files: its SHA-256 stands in their list 0ms
+     → ENOENT: no such file or directory, open 'docs/evidence/2026-12-20-agent-live/stored-runs.json'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 26 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P01 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P01 search: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P02 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P03 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P03 search: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P04 answer: the stored reader reads it
+AssertionError: [{"expected":"object","code":"invalid_type","path":["positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/stored-shape.test.ts:42:80
+     40|     (_name, step, body) => {
+     41|       const parsed = STORED_READERS[step].safeParse(body);
+     42|       expect(parsed.success, JSON.stringify(parsed.error?.issues.slice…
+       |                                                                                ^
+     43|     },
+     44|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P01 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P02 agent: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P02 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P03 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P04 agent: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P04 order: the stored reader reads it
+AssertionError: [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"check"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",1,"elements",2,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",1,"elements",2,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/stored-shape.test.ts:42:80
+     40|     (_name, step, body) => {
+     41|       const parsed = STORED_READERS[step].safeParse(body);
+     42|       expect(parsed.success, JSON.stringify(parsed.error?.issues.slice…
+       |                                                                                ^
+     43|     },
+     44|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P05 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P05 search: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P06 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P07 answer: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P07 search: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P08 answer: the stored reader reads it
+AssertionError: [{"expected":"object","code":"invalid_type","path":["positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/stored-shape.test.ts:42:80
+     40|     (_name, step, body) => {
+     41|       const parsed = STORED_READERS[step].safeParse(body);
+     42|       expect(parsed.success, JSON.stringify(parsed.error?.issues.slice…
+       |                                                                                ^
+     43|     },
+     44|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P05 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P06 agent: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P06 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P07 order: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P08 agent: the stored reader reads it
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > P08 order: the stored reader reads it
+AssertionError: [{"expected":"object","code":"invalid_type","path":["answer","positions",0,"elements",1,"difference"],"message":"Invalid input: expected object, received undefined"},{"code":"invalid_value","values":["not_checked","nothing_found","complete","incomplete"],"path":["answer","positions",0,"elements",4,"check"],"message":"Invalid option: expected one of \"not_checked\"|\"nothing_found\"|\"complete\"|\"incomplete\""},{"expected":"string","code":"invalid_type","path":["answer","positions",0,"elements",4,"check_text"],"message":"Invalid input: expected string, received undefined"}]: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/unit/stored-shape.test.ts:42:80
+     40|     (_name, step, body) => {
+     41|       const parsed = STORED_READERS[step].safeParse(body);
+     42|       expect(parsed.success, JSON.stringify(parsed.error?.issues.slice…
+       |                                                                                ^
+     43|     },
+     44|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > an answer of today's shape is refused by the stored reader
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/unit/stored-shape.test.ts:62:63
+     60|     for (const answer of today) {
+     61|       expect(EvidenceAnswerSchema.safeParse(answer).success).toBe(true…
+     62|       expect(STORED_READERS.search.safeParse(answer).success).toBe(fal…
+       |                                                               ^
+     63|     }
+     64|     const [, facts] = bodies("P02").find(([step]) => step === "agent")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  tests/unit/stored-shape.test.ts > the stored runs' bodies > the reader is frozen with the stored files: its SHA-256 stands in their list
+Error: ENOENT: no such file or directory, open 'docs/evidence/2026-12-20-agent-live/stored-runs.json'
+ ❯ read tests/unit/stored-shape.test.ts:20:43
+     18| const REPO = path.join(process.cwd(), "..", "..");
+     19| const FOLDER = path.join(REPO, "docs", "evidence", "2026-12-20-agent-l…
+     20| const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+       |                                           ^
+     21| const MANIFEST = read(path.join(FOLDER, "manifest.json")) as { cells: …
+     22| const PRODUCT = MANIFEST.cells.filter((c) => c.path === "produkt").map…
+ ❯ tests/unit/stored-shape.test.ts:84:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ Test Files  1 failed (1)
+      Tests  26 failed | 26 passed (52)
+   Start at  23:20:27
+   Duration  700ms (transform 48ms, setup 90ms, collect 75ms, tests 47ms, environment 206ms, prepare 32ms)
+
