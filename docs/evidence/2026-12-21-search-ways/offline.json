@@ -1,0 +1,194 @@
+{
+ "pair-a": {
+  "first": {
+   "block1-be20388a7a58:Z22": 4,
+   "block1-be20388a7a58:Z23": 4,
+   "block1-be20388a7a58:Z25": 5,
+   "block1-be20388a7a58:Z17": 8,
+   "block1-be20388a7a58:Z19": 8,
+   "block1-be20388a7a58:Z20": 8,
+   "block1-be20388a7a58:Z21": 13,
+   "block1-be20388a7a58:Z02": 16,
+   "block1-be20388a7a58:Z05": 10,
+   "block1-be20388a7a58:Z01": 2,
+   "block1-be20388a7a58:Z09": 8,
+   "block1-be20388a7a58:Z34": 4,
+   "block1-be20388a7a58:Z35": 4,
+   "block1-be20388a7a58:Z33": 8
+  },
+  "complete": {
+   "block1-be20388a7a58:Z22": 4,
+   "block1-be20388a7a58:Z23": 5,
+   "block1-be20388a7a58:Z25": 5,
+   "block1-be20388a7a58:Z17": 8,
+   "block1-be20388a7a58:Z19": 8,
+   "block1-be20388a7a58:Z20": 8,
+   "block1-be20388a7a58:Z21": 13,
+   "block1-be20388a7a58:Z02": 16,
+   "block1-be20388a7a58:Z05": 10,
+   "block1-be20388a7a58:Z01": 2,
+   "block1-be20388a7a58:Z09": 8,
+   "block1-be20388a7a58:Z34": 4,
+   "block1-be20388a7a58:Z35": 5,
+   "block1-be20388a7a58:Z33": 8
+  },
+  "sentences": 14,
+  "fully_found": 12,
+  "mrr": 0.1732142857142857,
+  "units": 19,
+  "kinds": {
+   "value": 2,
+   "commentary": 14,
+   "check": 3
+  },
+  "checks": {
+   "1368.00": "complete",
+   "4700.00": "incomplete",
+   "pair": "incomplete"
+  },
+  "beyond_10": 2
+ },
+ "pair-b": {
+  "first": {
+   "block1-be20388a7a58:Z26": 1,
+   "block1-be20388a7a58:Z27": 6,
+   "block1-be20388a7a58:Z28": 1,
+   "block1-be20388a7a58:Z29": 6,
+   "block1-be20388a7a58:Z36": 1
+  },
+  "complete": {
+   "block1-be20388a7a58:Z26": 1,
+   "block1-be20388a7a58:Z27": 6,
+   "block1-be20388a7a58:Z28": 1,
+   "block1-be20388a7a58:Z29": 6,
+   "block1-be20388a7a58:Z36": 1
+  },
+  "sentences": 5,
+  "fully_found": 5,
+  "mrr": 0.6666666666666666,
+  "units": 15,
+  "kinds": {
+   "value": 2,
+   "text": 2,
+   "commentary": 5,
+   "notice": 3,
+   "check": 3
+  },
+  "checks": {
+   "1012.00": "complete",
+   "1745.00": "complete",
+   "pair": "complete"
+  },
+  "beyond_10": 0
+ },
+ "4700.00": {
+  "first": {
+   "block1-be20388a7a58:Z02": 16,
+   "block1-be20388a7a58:Z05": 11,
+   "block1-be20388a7a58:Z01": 1,
+   "block1-be20388a7a58:Z09": 8
+  },
+  "complete": {
+   "block1-be20388a7a58:Z02": 16,
+   "block1-be20388a7a58:Z05": 11,
+   "block1-be20388a7a58:Z01": 1,
+   "block1-be20388a7a58:Z09": 8
+  },
+  "sentences": 4,
+  "fully_found": 2,
+  "mrr": 0.28125,
+  "units": 6,
+  "kinds": {
+   "value": 1,
+   "commentary": 4,
+   "check": 1
+  },
+  "checks": {
+   "4700.00": "incomplete"
+  },
+  "beyond_10": 2
+ },
+ "1368.00": {
+  "first": {
+   "block1-be20388a7a58:Z22": 6,
+   "block1-be20388a7a58:Z23": 1,
+   "block1-be20388a7a58:Z25": 1,
+   "block1-be20388a7a58:Z17": 4,
+   "block1-be20388a7a58:Z19": 4,
+   "block1-be20388a7a58:Z20": 4,
+   "block1-be20388a7a58:Z21": 11
+  },
+  "complete": {
+   "block1-be20388a7a58:Z22": 6,
+   "block1-be20388a7a58:Z23": 6,
+   "block1-be20388a7a58:Z25": 1,
+   "block1-be20388a7a58:Z17": 4,
+   "block1-be20388a7a58:Z19": 4,
+   "block1-be20388a7a58:Z20": 4,
+   "block1-be20388a7a58:Z21": 11
+  },
+  "sentences": 7,
+  "fully_found": 6,
+  "mrr": 0.4166666666666667,
+  "units": 9,
+  "kinds": {
+   "value": 1,
+   "commentary": 7,
+   "check": 1
+  },
+  "checks": {
+   "1368.00": "complete"
+  },
+  "beyond_10": 1
+ },
+ "1012.00": {
+  "first": {
+   "block1-be20388a7a58:Z26": 1,
+   "block1-be20388a7a58:Z27": 8
+  },
+  "complete": {
+   "block1-be20388a7a58:Z26": 1,
+   "block1-be20388a7a58:Z27": 8
+  },
+  "sentences": 2,
+  "fully_found": 2,
+  "mrr": 0.5625,
+  "units": 6,
+  "kinds": {
+   "value": 1,
+   "text": 1,
+   "commentary": 2,
+   "notice": 1,
+   "check": 1
+  },
+  "checks": {
+   "1012.00": "complete"
+  },
+  "beyond_10": 0
+ },
+ "1745.00": {
+  "first": {
+   "block1-be20388a7a58:Z28": 1,
+   "block1-be20388a7a58:Z29": 6
+  },
+  "complete": {
+   "block1-be20388a7a58:Z28": 1,
+   "block1-be20388a7a58:Z29": 6
+  },
+  "sentences": 2,
+  "fully_found": 2,
+  "mrr": 0.5833333333333334,
+  "units": 6,
+  "kinds": {
+   "value": 1,
+   "text": 1,
+   "commentary": 2,
+   "notice": 1,
+   "check": 1
+  },
+  "checks": {
+   "1745.00": "complete"
+  },
+  "beyond_10": 0
+ }
+}
