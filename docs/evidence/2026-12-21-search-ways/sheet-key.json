@@ -1,0 +1,3616 @@
+{
+  "seed": 20261221,
+  "units": {
+    "U01": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "value",
+      "previous": {
+        "rows": [
+          "A01.01",
+          "A05.01",
+          "A07.01",
+          "A11.01"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U02": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.02",
+          "A05.02",
+          "A07.02",
+          "A11.02"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U03": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.03",
+          "A05.03",
+          "A07.03",
+          "A11.03"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U04": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.04",
+          "A05.04",
+          "A07.04",
+          "A11.04"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U05": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.05",
+          "A05.08",
+          "A07.08",
+          "A11.05"
+        ],
+        "ticks": [
+          "belegt"
+        ]
+      }
+    },
+    "U06": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.06",
+          "A05.07",
+          "A07.07",
+          "A11.06"
+        ],
+        "ticks": [
+          "belegt"
+        ]
+      }
+    },
+    "U07": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.07",
+          "A05.06",
+          "A07.06",
+          "A11.07"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U08": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.08",
+          "A05.05",
+          "A07.05",
+          "A11.08"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A01": {
+      "target": [
+        "1368.00"
+      ],
+      "kind": "check",
+      "previous": null
+    },
+    "U09": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "value",
+      "previous": {
+        "rows": [
+          "A01.09",
+          "A05.09",
+          "A07.09",
+          "A11.09"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U10": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.10",
+          "A05.10",
+          "A07.10",
+          "A11.10"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A02": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": null
+    },
+    "A03": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": null
+    },
+    "U11": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.12",
+          "A05.12",
+          "A07.12",
+          "A11.12"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U12": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.13",
+          "A05.13",
+          "A07.13",
+          "A11.13"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A04": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": null
+    },
+    "A05": {
+      "target": [
+        "4700.00"
+      ],
+      "kind": "check",
+      "previous": null
+    },
+    "U13": {
+      "target": [
+        "1368.00",
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.14",
+          "A05.14",
+          "A07.14",
+          "A11.14"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U14": {
+      "target": [
+        "1368.00",
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.15",
+          "A05.15",
+          "A07.15",
+          "A11.15"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U15": {
+      "target": [
+        "1368.00",
+        "4700.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A01.16",
+          "A05.16",
+          "A07.16",
+          "A11.16"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A06": {
+      "target": [
+        "1368.00",
+        "4700.00"
+      ],
+      "kind": "check",
+      "previous": null
+    },
+    "U16": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "value",
+      "previous": {
+        "rows": [
+          "A02.01",
+          "A03.01",
+          "A06.01",
+          "A08.01"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A07": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "text",
+      "previous": null
+    },
+    "U17": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A02.03",
+          "A03.03",
+          "A06.03",
+          "A08.03"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U18": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A02.04",
+          "A03.04",
+          "A06.04",
+          "A08.04"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A08": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "notice",
+      "previous": null
+    },
+    "A09": {
+      "target": [
+        "1012.00"
+      ],
+      "kind": "check",
+      "previous": null
+    },
+    "U19": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "value",
+      "previous": {
+        "rows": [
+          "A02.06",
+          "A03.06",
+          "A06.06",
+          "A08.06"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A10": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "text",
+      "previous": null
+    },
+    "U20": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A02.08",
+          "A03.08",
+          "A06.08",
+          "A08.08"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "U21": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A02.09",
+          "A03.09",
+          "A06.09",
+          "A08.09"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A11": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "notice",
+      "previous": null
+    },
+    "A12": {
+      "target": [
+        "1745.00"
+      ],
+      "kind": "check",
+      "previous": null
+    },
+    "U22": {
+      "target": [
+        "1012.00",
+        "1745.00"
+      ],
+      "kind": "commentary",
+      "previous": {
+        "rows": [
+          "A02.11",
+          "A03.11",
+          "A06.11",
+          "A08.11"
+        ],
+        "ticks": [
+          "belegt",
+          "passt zur Frage"
+        ]
+      }
+    },
+    "A13": {
+      "target": [
+        "1012.00",
+        "1745.00"
+      ],
+      "kind": "notice",
+      "previous": null
+    },
+    "A14": {
+      "target": [
+        "1012.00",
+        "1745.00"
+      ],
+      "kind": "check",
+      "previous": null
+    }
+  },
+  "answers": {
+    "pair-a": {
+      "row": "B01",
+      "units": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "A01",
+        "U09",
+        "U10",
+        "A02",
+        "A03",
+        "U11",
+        "U12",
+        "A04",
+        "A05",
+        "U13",
+        "U14",
+        "U15",
+        "A06"
+      ]
+    },
+    "pair-b": {
+      "row": "B02",
+      "units": [
+        "U16",
+        "A07",
+        "U17",
+        "U18",
+        "A08",
+        "A09",
+        "U19",
+        "A10",
+        "U20",
+        "U21",
+        "A11",
+        "A12",
+        "U22",
+        "A13",
+        "A14"
+      ]
+    },
+    "4700.00": {
+      "row": "B03",
+      "units": [
+        "U09",
+        "U10",
+        "A02",
+        "A03",
+        "U11",
+        "U12",
+        "A04",
+        "A05"
+      ]
+    },
+    "1368.00": {
+      "row": "B04",
+      "units": [
+        "U01",
+        "U02",
+        "U03",
+        "U04",
+        "U05",
+        "U06",
+        "U07",
+        "U08",
+        "A01"
+      ]
+    },
+    "1012.00": {
+      "row": "B05",
+      "units": [
+        "U16",
+        "A07",
+        "U17",
+        "U18",
+        "A08",
+        "A09"
+      ]
+    },
+    "1745.00": {
+      "row": "B06",
+      "units": [
+        "U19",
+        "A10",
+        "U20",
+        "U21",
+        "A11",
+        "A12"
+      ]
+    }
+  },
+  "excluded": {
+    "pair-a": {
+      "found": 21,
+      "in_sentence": 8,
+      "only_in_bridge": 0,
+      "remaining": 13
+    },
+    "pair-b": {
+      "found": 18,
+      "in_sentence": 2,
+      "only_in_bridge": 0,
+      "remaining": 16
+    },
+    "4700.00": {
+      "found": 22,
+      "in_sentence": 6,
+      "only_in_bridge": 0,
+      "remaining": 16
+    },
+    "1368.00": {
+      "found": 20,
+      "in_sentence": 4,
+      "only_in_bridge": 1,
+      "remaining": 15
+    },
+    "1012.00": {
+      "found": 26,
+      "in_sentence": 2,
+      "only_in_bridge": 0,
+      "remaining": 24
+    },
+    "1745.00": {
+      "found": 23,
+      "in_sentence": 2,
+      "only_in_bridge": 0,
+      "remaining": 21
+    }
+  },
+  "C": [
+    {
+      "row": "C01",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 1,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 2,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C02",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 2,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C03",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p5/s2.4/fn3",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C04",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 2,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C05",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S62",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C06",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 2,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C07",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S51",
+          "search": 1,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C08",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S42",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S51",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S62",
+          "search": 1,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "row": "C09",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S42",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S51",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S62",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C10",
+      "question": "pair-a",
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 7,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 1,
+          "rank": 1
+        },
+        {
+          "route": "local",
+          "tag": "S12",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 1,
+          "rank": 1
+        },
+        {
+          "route": "local",
+          "tag": "S15",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 1,
+          "rank": 1
+        },
+        {
+          "route": "local",
+          "tag": "S28",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C11",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 2,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C12",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p6/s2.5/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C13",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 4,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C14",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p7/s2.6/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 3,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C15",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C16",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C17",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 8,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C18",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p3/s1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C19",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C20",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p8/s4.1/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 5,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C21",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 10,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C22",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S02",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S23",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S36",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C23",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S72",
+          "search": 1,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C24",
+      "question": "pair-b",
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S48",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S55",
+          "search": 2,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C25",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p3/s1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C26",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p5/s2.4/fn3",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C27",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p7/s2.6/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 2,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C28",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 2,
+          "rank": 1
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 2,
+          "rank": 1
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 2,
+          "rank": 1
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 1,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C29",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C30",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 6,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S06",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S17",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S34",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 1,
+          "rank": 1
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 2,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "row": "C31",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 2,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C32",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 1,
+          "rank": 1
+        },
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 2,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C33",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S66",
+          "search": 2,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C34",
+      "question": "4700.00",
+      "passage_id": "2026-07-01/p6/s2.5/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S38",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S57",
+          "search": 1,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C35",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.2/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 5,
+      "additional_hits": []
+    },
+    {
+      "row": "C36",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C37",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p3/s2.2/1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S08",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S13",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S26",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C38",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 2,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S08",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S13",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S26",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S49",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S70",
+          "search": 1,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C39",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p6/s2.5/4",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S49",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S70",
+          "search": 1,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C40",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 7,
+      "additional_hits": []
+    },
+    {
+      "row": "C41",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 10,
+      "additional_hits": []
+    },
+    {
+      "row": "C42",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S49",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S70",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C43",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S08",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S13",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S26",
+          "search": 1,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S49",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S70",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C44",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S08",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S13",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S26",
+          "search": 1,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C45",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 2,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C46",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 9,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S08",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S13",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S26",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 2,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C47",
+      "question": "1368.00",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S44",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S49",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S70",
+          "search": 1,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C48",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p6/s2.5/fn4",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C49",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 5,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C50",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p3/s1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C51",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 3,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 1
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C52",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C53",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p5/s2.4/fn3",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 1,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C54",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C55",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p6/s2.5/1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C56",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 1
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C57",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p3/s2.1/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C58",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p6/s2.5/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C59",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C60",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 10
+        }
+      ]
+    },
+    {
+      "row": "C61",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "origin": "agent_only",
+      "routes": [
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 1,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C62",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S04",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S19",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "local",
+          "tag": "S30",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C63",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C64",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C65",
+      "question": "1012.00",
+      "passage_id": "2026-07-01/p4/s2.4/fn2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S46",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S59",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S64",
+          "search": 2,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C66",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.3/2",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 5,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S68",
+          "search": 1,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C67",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p3/s1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S68",
+          "search": 1,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C68",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 1
+        }
+      ]
+    },
+    {
+      "row": "C69",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.3/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S68",
+          "search": 1,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C70",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p6/s2.5/fn4",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 6
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C71",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p3/s2.1/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C72",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.4/fn2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 8
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 8
+        }
+      ]
+    },
+    {
+      "row": "C73",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 5
+        }
+      ]
+    },
+    {
+      "row": "C74",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 4
+        }
+      ]
+    },
+    {
+      "row": "C75",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 8,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 2,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 1,
+          "rank": 3
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C76",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p3/s2.1/3",
+      "origin": "simple",
+      "routes": [
+        "local",
+        "claude"
+      ],
+      "simple_rank": 3,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 1,
+          "rank": 6
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 7
+        },
+        {
+          "route": "claude",
+          "tag": "S68",
+          "search": 1,
+          "rank": 9
+        }
+      ]
+    },
+    {
+      "row": "C77",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p8/s4.2/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude",
+        "local"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S10",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S21",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "local",
+          "tag": "S32",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 6
+        }
+      ]
+    },
+    {
+      "row": "C78",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 9
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 3
+        }
+      ]
+    },
+    {
+      "row": "C79",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p4/s2.3/fn1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 10
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 7
+        }
+      ]
+    },
+    {
+      "row": "C80",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p5/s2.4/1",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 4
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 1,
+          "rank": 2
+        },
+        {
+          "route": "claude",
+          "tag": "S68",
+          "search": 1,
+          "rank": 2
+        }
+      ]
+    },
+    {
+      "row": "C81",
+      "question": "1745.00",
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "origin": "agent_only",
+      "routes": [
+        "claude"
+      ],
+      "simple_rank": null,
+      "additional_hits": [
+        {
+          "route": "claude",
+          "tag": "S40",
+          "search": 2,
+          "rank": 5
+        },
+        {
+          "route": "claude",
+          "tag": "S53",
+          "search": 2,
+          "rank": 9
+        }
+      ]
+    }
+  ],
+  "sample": {
+    "agent_only": {
+      "selected": 61,
+      "eligible": 61
+    },
+    "simple": {
+      "selected": 20,
+      "eligible": 44
+    }
+  }
+}

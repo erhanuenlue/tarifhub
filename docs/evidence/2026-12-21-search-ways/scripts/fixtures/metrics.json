@@ -1,0 +1,32 @@
+{
+  "tag": "synthetic", "selection": "pair-a", "route": "local", "round": 1,
+  "way": "einfach", "label": "ohne Modell", "order": "fest",
+  "elapsed_ms": 80, "server_ms": 25, "agent": null,
+  "state": {"units": [
+    {"kind": "value", "text": "value"},
+    {"kind": "commentary", "text": "one"},
+    {"kind": "commentary", "text": "two"},
+    {"kind": "commentary", "text": "three"},
+    {"kind": "check", "text": "checked"}
+  ]},
+  "answer": {
+    "answer_id": "example", "revision": 2, "created_at": "example",
+    "notices": [], "pair": null,
+    "positions": [{
+      "position": "example", "check": {"state": "complete"},
+      "elements": [
+        {"kind": "value", "sources": [{"page": 4}]},
+        {"kind": "commentary", "approval": "A", "segments": [{"passage_id": "p2"}]},
+        {"kind": "commentary", "approval": "B", "segments": [{"passage_id": "p4"}, {"passage_id": "p12"}]},
+        {"kind": "commentary", "approval": "C", "segments": [{"passage_id": "p12"}]}
+      ]
+    }],
+    "search": {"state": "ausgeführt", "runs": [{"ranks": [
+      {"rank": 1, "passage_id": "p1"}, {"rank": 2, "passage_id": "p2"},
+      {"rank": 3, "passage_id": "p3"}, {"rank": 4, "passage_id": "p4"},
+      {"rank": 5, "passage_id": "p5"}, {"rank": 6, "passage_id": "p6"},
+      {"rank": 7, "passage_id": "p7"}, {"rank": 8, "passage_id": "p8"},
+      {"rank": 9, "passage_id": "p9"}, {"rank": 10, "passage_id": "p10"}
+    ]}]}
+  }
+}

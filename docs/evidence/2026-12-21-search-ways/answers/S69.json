@@ -1,0 +1,739 @@
+{
+ "round": 3,
+ "route": "claude",
+ "selection": "1368.00",
+ "way": "einfach",
+ "order": "fest",
+ "tag": "S69",
+ "label": "ohne Modell",
+ "registration": "c9f1f9137a698bafbfef8545c0dce3c9311fce71",
+ "code_revision": "4851e604656140e84c472c82bef991675274178d",
+ "state": {
+  "phase": "done",
+  "revision": "2",
+  "mode": "LIVE",
+  "search_failure": null,
+  "order_failure": null,
+  "agent_outcome": null,
+  "units": [
+   {
+    "kind": "value",
+    "role": null,
+    "position": "1368.00",
+    "text": "Taxpunkte\ngeändert\n59.4 TP → 64.4 TP\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\neingefroren 1. Januar 2026:\nv1\n2a6476e500a9…\neingefroren 1. Juli 2026:\nv2\n3a30f1eb687f…\nDifferenz +5.0 TPberechnet\nAmtliche Änderung (PDF), 1. Juli 2026, S. 11\nAnalysenliste (PDF), 1. Januar 2026, S. 320\nAnalysenliste (PDF), 1. Juli 2026, S. 320"
+   },
+   {
+    "kind": "commentary",
+    "role": "grund",
+    "position": "1368.00",
+    "text": "Grund der Änderung\nBasierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.\nDie Nummer 1368.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "grund",
+    "position": "1368.00",
+    "text": "Grund der Änderung\nDie Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: • Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.\nDer Satz daneben nennt 1368.00 mit der Nummer\nBasierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nKommentar des BAG (PDF), 1. Juli 2026, S. 7\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "inkrafttreten",
+    "position": "1368.00",
+    "text": "Inkrafttreten\nDiese Änderung tritt per 1. Juli 2026 in Kraft.\nDer Titel von Abschnitt 2.5 nennt 1368.00\n2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nKommentar des BAG (PDF), 1. Juli 2026, S. 7\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "1368.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nDas Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.\nDie Nummer 1368.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "1368.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nDiese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.\nDer Titel von Abschnitt 2.5 nennt 1368.00\n2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "1368.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nDas Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.\nDie Nummer 1368.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "1368.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nBezugnehmend auf die entsprechende Medienmitteilung beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.\nDie Nummer 1368.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: kein Teil"
+   },
+   {
+    "kind": "check",
+    "role": null,
+    "position": null,
+    "text": "Stand der Prüfung\nVollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden\n9 gefunden\n7 gezeigt\n2 gelesen und nicht gezeigt"
+   }
+  ]
+ },
+ "elapsed_ms": 302,
+ "answer": {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-0222b355df984df0",
+  "revision": 2,
+  "created_at": "2026-12-21T20:32:46+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "1368.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "1368.00"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p7/s2.5/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p6/s2.5/5"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p5/s2.4/3"
+      }
+     ]
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "1368.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "1368.00",
+      "change": {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "59.4",
+      "to_value": "64.4",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "+5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2a6476e500a96120b47f8318fa9b37f0ee7bbe51276d857252abf9f180b6ceef"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 11,
+        "find": [
+         "1368.00",
+         "59.4",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=11"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "59.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=320"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 320,
+        "find": [
+         "1368.00",
+         "64.4"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=320"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/5",
+        "start": 0,
+        "end": 396,
+        "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z22",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: • Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/5",
+        "start": 397,
+        "end": 539,
+        "sha256": "028c19958c091eb70745fbcb2c986a0e7897c7ae140156b9869c26bfe29cd0c4"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 7,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p7/s2.5/1",
+        "start": 0,
+        "end": 289,
+        "sha256": "2a4a5ad799702703833f7179fabd993b3a7a22feefdda9f88639e59c59b69307"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "d",
+        "position": "1368.00",
+        "label": "Der Satz daneben nennt 1368.00 mit der Nummer",
+        "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 6,
+          "find": [
+           "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 7,
+        "find": [
+         "• Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z23",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 7,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p7/s2.5/1",
+        "start": 485,
+        "end": 532,
+        "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1368.00",
+        "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+        "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 6,
+          "find": [
+           "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 7,
+        "find": [
+         "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=7"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z25",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 0,
+        "end": 341,
+        "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z17",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 500,
+        "end": 693,
+        "sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1368.00",
+        "label": "Der Titel von Abschnitt 2.5 nennt 1368.00",
+        "text": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 6,
+          "find": [
+           "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z19",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 694,
+        "end": 932,
+        "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z20",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "1368.00"
+      ],
+      "changes": [
+       {
+        "position": "1368.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das Neugeborenen-Screening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/3",
+        "start": 199,
+        "end": 594,
+        "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1368.00",
+        "label": "Die Nummer 1368.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z21",
+      "found": "kein Teil"
+     }
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+     "counts": {
+      "found": 9,
+      "shown": 7,
+      "not_shown": 2,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ "agent": null,
+ "usage": [],
+ "server_ns": [
+  8402542,
+  45553291
+ ],
+ "server_ms": 53.956
+}

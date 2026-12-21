@@ -1,0 +1,1028 @@
+{
+ "round": 1,
+ "route": "claude",
+ "selection": "4700.00",
+ "way": "agent",
+ "order": "fest",
+ "tag": "S38",
+ "label": "LIVE",
+ "registration": "c9f1f9137a698bafbfef8545c0dce3c9311fce71",
+ "code_revision": "4851e604656140e84c472c82bef991675274178d",
+ "state": {
+  "phase": "done",
+  "revision": "2",
+  "mode": "LIVE",
+  "search_failure": null,
+  "order_failure": null,
+  "agent_outcome": "Alle erlaubten Suchaufträge gebraucht",
+  "units": [
+   {
+    "kind": "value",
+    "role": null,
+    "position": "4700.00",
+    "text": "Taxpunkte\ngeändert\n21.6 TP → 16.6 TP\nFassung 1. Januar 2026 → Fassung 1. Juli 2026\neingefroren 1. Januar 2026:\nv1\n21a2e84466c2…\neingefroren 1. Juli 2026:\nv2\n45897b85bed5…\nDifferenz -5.0 TPberechnet\nAmtliche Änderung (PDF), 1. Juli 2026, S. 25\nAnalysenliste (PDF), 1. Januar 2026, S. 1377\nAnalysenliste (PDF), 1. Juli 2026, S. 1384"
+   },
+   {
+    "kind": "commentary",
+    "role": "grund",
+    "position": "4700.00",
+    "text": "Grund der Änderung\nNach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.\nBezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007\nAuftragstaxe\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zellen B1007, D1007\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nVon der Suche gefunden: kein Teil"
+   },
+   {
+    "kind": "commentary",
+    "role": "grund",
+    "position": "4700.00",
+    "text": "Grund der Änderung\nDie Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.\nBezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007\nAuftragstaxe\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zellen B1007, D1007\nKommentar des BAG (PDF), 1. Juli 2026, S. 5\nVon der Suche gefunden: kein Teil"
+   },
+   {
+    "kind": "commentary",
+    "role": "inkrafttreten",
+    "position": "4700.00",
+    "text": "Inkrafttreten\nDiese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.\nAbschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.\nNach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zellen B1007, D1007\nKommentar des BAG (PDF), 1. Juli 2026, S. 5\nVon der Suche gefunden: kein Teil"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "4700.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nIn diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.\nBezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007\nAuftragstaxe\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zellen B1007, D1007\nKommentar des BAG (PDF), 1. Juli 2026, S. 4\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "4700.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nDas Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.\nDie Nummer 4700.00 steht im Satz\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: alle Teile"
+   },
+   {
+    "kind": "commentary",
+    "role": "vorgeschichte",
+    "position": "4700.00",
+    "text": "Vorgeschichte laut Kommentar, kein aktueller Entscheid\nDer Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).\nBezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007\nAuftragstaxe\nAnalysenliste (Arbeitsmappe), 1. Juli 2026, Zellen B1007, D1007\nKommentar des BAG (PDF), 1. Juli 2026, S. 6\nVon der Suche gefunden: kein Teil"
+   },
+   {
+    "kind": "check",
+    "role": null,
+    "position": null,
+    "text": "Stand der Prüfung\nUnvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden\n16 gefunden\n6 gezeigt\n7 gelesen und nicht gezeigt\n3 nicht vorlegbar: keine sichtbare Verbindung zur Position"
+   }
+  ]
+ },
+ "elapsed_ms": 18878,
+ "answer": {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-e84f62fa6c474ba2",
+  "revision": 2,
+  "created_at": "2026-12-21T20:30:11+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "4700.00"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "4700.00"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p6/s2.5/5"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p3/s2.1/2"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p8/s4.2/1"
+      }
+     ]
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "4700.00",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "4700.00",
+      "change": {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "21.6",
+      "to_value": "16.6",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "-5.0",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "21a2e84466c242ce65905f09a0f02ef0b772f96c4860cd053c385f8717e334db"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "45897b85bed583653605c058a25708f18c993f1c8aa68dfea5bdc85de00a2e75"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 25,
+        "find": [
+         "4700.00",
+         "21.6",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=25"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 1377,
+        "find": [
+         "4700.00",
+         "21.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=1377"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 1384,
+        "find": [
+         "4700.00",
+         "16.6"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=1384"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z02",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 0,
+        "end": 838,
+        "sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z04",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 548,
+        "end": 679,
+        "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "4700.00",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z05",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z01",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/2",
+        "start": 694,
+        "end": 932,
+        "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "4700.00",
+        "label": "Die Nummer 4700.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z09",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "vorgeschichte",
+      "role_heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/3",
+        "start": 0,
+        "end": 198,
+        "sha256": "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 6,
+        "find": [
+         "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025)."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
+       }
+      ],
+      "approval": "block1-78cb5f3cf141:Z10",
+      "found": "kein Teil"
+     }
+    ],
+    "check": {
+     "state": "incomplete",
+     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "counts": {
+      "found": 16,
+      "shown": 6,
+      "not_shown": 7,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 3,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ "agent": {
+  "schema": "agent-search/1",
+  "answer_id": "ea-e84f62fa6c474ba2",
+  "run_id": "as-b0c7567ffd884df0",
+  "way": "Agent: das Modell entscheidet über die Nachsuche",
+  "route": "claude",
+  "model": "claude-opus-5-5",
+  "searched_again": true,
+  "model_searches": 2,
+  "model_requests": 2,
+  "allowed_searches": 2,
+  "searches": [
+   {
+    "number": 0,
+    "by": "Einfache Suche",
+    "status": "ranked",
+    "status_text": "ausgeführt",
+    "ranks": [
+     {
+      "rank": 1,
+      "passage_id": "2026-07-01/p4/s2.4/1"
+     },
+     {
+      "rank": 2,
+      "passage_id": "2026-07-01/p7/s2.6/1"
+     },
+     {
+      "rank": 3,
+      "passage_id": "2026-07-01/p3/s2.1/3"
+     },
+     {
+      "rank": 4,
+      "passage_id": "2026-07-01/p4/s2.3/2"
+     },
+     {
+      "rank": 5,
+      "passage_id": "2026-07-01/p8/s4.1/1"
+     },
+     {
+      "rank": 6,
+      "passage_id": "2026-07-01/p6/s2.5/5"
+     },
+     {
+      "rank": 7,
+      "passage_id": "2026-07-01/p4/s2.2/1"
+     },
+     {
+      "rank": 8,
+      "passage_id": "2026-07-01/p6/s2.5/2"
+     },
+     {
+      "rank": 9,
+      "passage_id": "2026-07-01/p3/s2.1/2"
+     },
+     {
+      "rank": 10,
+      "passage_id": "2026-07-01/p8/s4.2/1"
+     }
+    ],
+    "added": [
+     {
+      "approval": "block1-78cb5f3cf141:Z02",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z04",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z05",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z01",
+      "found": "alle Teile"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z09",
+      "found": "alle Teile"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z10",
+      "found": "kein Teil"
+     }
+    ]
+   },
+   {
+    "number": 1,
+    "by": "Modell",
+    "status": "ranked",
+    "status_text": "ausgeführt",
+    "ranks": [
+     {
+      "rank": 1,
+      "passage_id": "2026-07-01/p4/s2.4/3"
+     },
+     {
+      "rank": 2,
+      "passage_id": "2026-07-01/p6/s2.5/5"
+     },
+     {
+      "rank": 3,
+      "passage_id": "2026-07-01/p4/s2.4/2"
+     },
+     {
+      "rank": 4,
+      "passage_id": "2026-07-01/p4/s2.4/1"
+     },
+     {
+      "rank": 5,
+      "passage_id": "2026-07-01/p5/s2.4/2"
+     },
+     {
+      "rank": 6,
+      "passage_id": "2026-07-01/p7/s2.5/1"
+     },
+     {
+      "rank": 7,
+      "passage_id": "2026-07-01/p6/s2.5/3"
+     },
+     {
+      "rank": 8,
+      "passage_id": "2026-07-01/p6/s2.5/2"
+     },
+     {
+      "rank": 9,
+      "passage_id": "2026-07-01/p6/s2.5/1"
+     },
+     {
+      "rank": 10,
+      "passage_id": "2026-07-01/p4/s2.3/fn1"
+     }
+    ],
+    "added": [
+     {
+      "approval": "block1-78cb5f3cf141:Z02",
+      "found": "alle Teile"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z04",
+      "found": "alle Teile"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z05",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z01",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z09",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z10",
+      "found": "alle Teile"
+     }
+    ]
+   },
+   {
+    "number": 2,
+    "by": "Modell",
+    "status": "ranked",
+    "status_text": "ausgeführt",
+    "ranks": [
+     {
+      "rank": 1,
+      "passage_id": "2026-07-01/p4/s2.2/1"
+     },
+     {
+      "rank": 2,
+      "passage_id": "2026-07-01/p4/s2.4/2"
+     },
+     {
+      "rank": 3,
+      "passage_id": "2026-07-01/p7/s2.5/1"
+     },
+     {
+      "rank": 4,
+      "passage_id": "2026-07-01/p6/s2.5/5"
+     },
+     {
+      "rank": 5,
+      "passage_id": "2026-07-01/p8/s4.2/1"
+     },
+     {
+      "rank": 6,
+      "passage_id": "2026-07-01/p4/s2.4/1"
+     },
+     {
+      "rank": 7,
+      "passage_id": "2026-07-01/p5/s2.4/1"
+     },
+     {
+      "rank": 8,
+      "passage_id": "2026-07-01/p4/s2.4/3"
+     },
+     {
+      "rank": 9,
+      "passage_id": "2026-07-01/p5/s2.4/fn3"
+     },
+     {
+      "rank": 10,
+      "passage_id": "2026-07-01/p6/s2.5/4"
+     }
+    ],
+    "added": [
+     {
+      "approval": "block1-78cb5f3cf141:Z02",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z04",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z05",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z01",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z09",
+      "found": "kein Teil"
+     },
+     {
+      "approval": "block1-78cb5f3cf141:Z10",
+      "found": "kein Teil"
+     }
+    ]
+   }
+  ],
+  "after": [
+   {
+    "approval": "block1-78cb5f3cf141:Z02",
+    "found": "alle Teile"
+   },
+   {
+    "approval": "block1-78cb5f3cf141:Z04",
+    "found": "alle Teile"
+   },
+   {
+    "approval": "block1-78cb5f3cf141:Z05",
+    "found": "kein Teil"
+   },
+   {
+    "approval": "block1-78cb5f3cf141:Z01",
+    "found": "alle Teile"
+   },
+   {
+    "approval": "block1-78cb5f3cf141:Z09",
+    "found": "alle Teile"
+   },
+   {
+    "approval": "block1-78cb5f3cf141:Z10",
+    "found": "alle Teile"
+   }
+  ],
+  "steps": [
+   {
+    "number": 1,
+    "model": "claude-opus-5-5",
+    "input_tokens": 6038,
+    "output_tokens": 216,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "latency_ms": 3903,
+    "cost_usd": 0.028472,
+    "cost_basis": "usage",
+    "stop": "tool_use"
+   },
+   {
+    "number": 2,
+    "model": "claude-opus-5-5",
+    "input_tokens": 10852,
+    "output_tokens": 179,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 0,
+    "latency_ms": 2740,
+    "cost_usd": 0.046988,
+    "cost_basis": "usage",
+    "stop": "tool_use"
+   }
+  ],
+  "outcome": "searches_used",
+  "outcome_text": "Alle erlaubten Suchaufträge gebraucht",
+  "technical": false,
+  "cost_usd": 0.07546,
+  "cost_complete": true,
+  "elapsed_ms": 7635
+ },
+ "usage": [
+  {
+   "cache_creation_1h_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 6038,
+   "output_tokens": 216,
+   "thinking_tokens": 121,
+   "us_inference": false
+  },
+  {
+   "cache_creation_1h_input_tokens": 0,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "input_tokens": 10852,
+   "output_tokens": 179,
+   "thinking_tokens": 71,
+   "us_inference": false
+  }
+ ],
+ "server_ns": [
+  6710583,
+  18564603417
+ ],
+ "server_ms": 18571.314
+}

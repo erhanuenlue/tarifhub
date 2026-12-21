@@ -1,0 +1,27 @@
+{
+  "selection": "4700.00",
+  "tag": "X",
+  "answer": {
+    "question": {"positions": ["4700.00"]},
+    "positions": [{
+      "position": "4700.00",
+      "elements": [{
+        "kind": "commentary", "approval": "synthetic",
+        "segments": [{"passage_id": "sentence"}], "sources": [{"page": 3}]
+      }],
+      "check": {"state": "complete"}
+    }],
+    "notices": [],
+    "pair": null,
+    "search": {"runs": [{"ranks": [{"passage_id": "sentence"}, {"passage_id": "baseline"}]}]}
+  },
+  "state": {"units": [
+    {"kind": "commentary", "text": "Ein Beispielsatz.\nVon der Suche gefunden: alle Teile"},
+    {"kind": "check", "text": "Stand der Prüfung"}
+  ]},
+  "agent": {"searches": [
+    {"status": "ranked", "ranks": [{"passage_id": "sentence"}, {"passage_id": "baseline"}]},
+    {"status": "ranked", "ranks": [{"rank": 1, "passage_id": "bridge"}, {"rank": 2, "passage_id": "baseline"}, {"rank": 3, "passage_id": "extra"}]},
+    {"status": "refused_repeat", "ranks": []}
+  ]}
+}
