@@ -1,0 +1,90 @@
+#!/usr/bin/env bash
+# Run from the repository root. Only the checkout-specific child is disposable.
+set -eu
+cd -P "$(dirname "$0")/.."
+base=$HOME/.local/share/tarifhub
+root=${TARIFHUB_VENV_ROOT:-$base/venvs}
+fail() { echo "$1" >&2; exit 1; }
+fix="Analyst environment unavailable. Run scripts/analyst repair with uv online."
+[[ $root == /* ]] || fail "Choose an absolute TARIFHUB_VENV_ROOT and run scripts/analyst repair."
+mkdir -p "$root" 2>/dev/null || fail "$fix"
+root=$(cd -P "$root" && pwd)
+if command -v sha256sum >/dev/null; then
+    digest=$(printf %s "$PWD" | sha256sum)
+else
+    digest=$(printf %s "$PWD" | shasum -a 256)
+fi
+venv="$root/${PWD##*/}-${digest:0:8}"
+export UV_PROJECT_ENVIRONMENT="$venv"
+if [[ -L $venv || -L $venv/pyvenv.cfg || ( -e $venv && ! -f $venv/pyvenv.cfg && ! -f $venv/.analyst-managed ) ]]; then
+    fail "Unsafe environment path. Choose a new TARIFHUB_VENV_ROOT and run scripts/analyst repair."
+fi
+
+healthy() {
+    [[ -x $venv/bin/python && -x $venv/bin/uvicorn && -f $venv/pyvenv.cfg ]] || return 1
+    local dist
+    for dist in "$venv"/lib/python*/site-packages/*.dist-info; do
+        [[ -f $dist/RECORD ]] || return 1
+    done
+    "$venv/bin/python" -I -c 'import sys, uvicorn, anthropic, pytest_socket, opentelemetry.sdk
+sys.path.insert(0, "tools/commentary_rag")
+import analyst_api'
+}
+
+repair() {
+    if [[ -e $venv ]]; then
+        if [[ -f $venv/pyvenv.cfg ]]; then
+            rm -rf -- "$venv" || return 1
+        elif [[ -f $venv/.analyst-managed ]]; then
+            # A missing cfg makes even an environment we built ineligible for deletion.
+            mv "$venv" "$venv.damaged.$$" || return 1
+        else
+            return 1
+        fi
+    fi
+    uv sync --project services/ingestion --frozen --extra ai --extra dev --extra trace &&
+        touch "$venv/.analyst-managed" && healthy
+}
+
+if [[ ${1:-} == repair ]] || ! healthy >/dev/null 2>&1; then
+    repair >/dev/null 2>&1 || fail "$fix"
+fi
+[[ ${1:-} != repair ]] || exit 0
+
+run=(uv run --project services/ingestion --no-sync --offline)
+if [[ ${1:-} == --env-file ]]; then
+    run+=(--env-file "$2")
+    shift 2
+fi
+case ${1:-} in
+    provision|start)
+        export TARIFHUB_DB_URL=${TARIFHUB_DB_URL-sqlite:///$base/tarifhub-al.db}
+        export TARIFHUB_ANALYST_STORE_URL=${TARIFHUB_ANALYST_STORE_URL-sqlite:///$base/tarifhub-analyst-store.db}
+        ;;
+esac
+case ${1:-} in
+    provision)
+        shift
+        mkdir -p "$base"
+        "${run[@]}" python tools/commentary_rag/analyst_provision.py "$@"
+        # The January import creates the tariff DB. Initialise the empty store once.
+        url=$TARIFHUB_ANALYST_STORE_URL
+        if [[ $url == sqlite:///* && ! -f ${url#sqlite:///} ]]; then
+            "$venv/bin/python" -c 'import sys
+sys.path.insert(0, "tools/commentary_rag")
+import analyst_store
+analyst_store.Store(analyst_store.url_from_environment()).close()'
+        fi
+        ;;
+    start)
+        shift
+        for url in "$TARIFHUB_DB_URL" "$TARIFHUB_ANALYST_STORE_URL"; do
+            if [[ $url == sqlite:///* && ! -f ${url#sqlite:///} ]]; then
+                fail "Missing database ${url#sqlite:///}. Run start step 2 (scripts/analyst provision) first."
+            fi
+        done
+        export HF_HUB_OFFLINE=1
+        exec "${run[@]}" "$venv/bin/uvicorn" analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090 "$@"
+        ;;
+    *) exec "${run[@]}" "$@" ;;
+esac
