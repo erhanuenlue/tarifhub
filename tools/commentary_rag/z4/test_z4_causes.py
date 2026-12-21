@@ -346,7 +346,13 @@ def test_the_variant_of_the_post_hoc_answer_is_fixed_only_by_more_extraction_tha
         ({"Retrieval": 3, "Schlussfolgerung": 1, "Richter": 1}, 0, "AABC", False),
         # four leave B as the variant of the one answer with another cause
         ({"Retrieval": 4, "Schlussfolgerung": 1}, 4, "AABC", True),
-        ({"Retrieval": 4, "Schlussfolgerung": 1}, 3, "AABC", False),
+        # and so do four of which one names no passage key: by its definition a Retrieval answer
+        # lacked a passage it needed, whether the sources name its key or not
+        ({"Retrieval": 4, "Schlussfolgerung": 1}, 3, "AABC", True),
+        ({"Retrieval": 3, "Extraktion": 1, "Schlussfolgerung": 1}, 0, "AABC", True),
+        # five Retrieval answers cannot all lie outside B, but the four that lacked a named
+        # passage can: the fifth is then B's
+        ({"Retrieval": 5}, 4, "AABC", True),
         # one Extraktion (C) and three that lack a passage do the same
         ({"Retrieval": 3, "Extraktion": 1, "Richter": 1}, 3, "AABC", True),
         # without an E1 answer of C, the one Extraktion is the post-hoc answer

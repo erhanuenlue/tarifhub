@@ -23,10 +23,11 @@ never per answer, per variant or per family; the rater's remarks stay in the she
   writes what the run's records show of the passages their questions' sources name: how many
   answers lacked at least one of them, how many had all of them supplied, and how many have
   sources that name no passage key. An answer with all of them supplied contradicts the
-  definition of "Retrieval": the three counts are printed and nothing is written. Before it
-  writes, it checks that the counts, read with what the evidence page already publishes per
-  variant, do not tell the variant of a post-hoc answer (the one answer of the unit the page
-  names) or of the answers any count is about.
+  definition of "Retrieval": the three counts are printed and nothing is written. Before that,
+  and before it writes, it checks that the counts, read with what the evidence page already
+  publishes per variant, do not tell the variant of a post-hoc answer (the one answer of the
+  unit the page names) or of the answers any count is about; if they do, it stops without
+  printing a count.
 
 The run folder holds the test itself, so this module reads, besides the cell records, only the
 registered rating, the blinding key and the frozen question file (Erhan, 20 December 2026),
@@ -121,16 +122,22 @@ def tells_a_variant(
     answers, the definitions, and the variants with complete citation recall.
 
     Every distribution of the variants over the answers that leaves the counts possible is one a
-    reader must reckon with; a variant is told when only one is left. It is asked twice, by the
-    definitions alone and with the recall read strictly (a recall the counts contradict tells
-    nothing). A cause of one variant by its own definition (``VARIANT_ONLY``) tells nothing new.
+    reader must reckon with; a variant is told when only one is left. It is asked three times: by
+    the definitions alone, and with the variants of complete recall barred from the answers that
+    lacked a named passage, then from every Retrieval answer (by its definition each lacked a
+    passage it needed). A reading the counts contradict tells nothing. A cause of one variant by
+    its own definition (``VARIANT_ONLY``) tells nothing new.
     """
 
     sizes = {**counts, RETRIEVAL: counts.get(RETRIEVAL, 0) - lacked, LACKED: lacked}
     sizes = {group: n for group, n in sizes.items() if n}
-    for complete in (set(), RECALL_COMPLETE):
-        allowed = {group: VARIANT_ONLY.get(group, set(zu.VARIANTS)) for group in sizes}
-        allowed[LACKED] = set(zu.VARIANTS) - complete
+    for barred in ((), (LACKED,), (LACKED, RETRIEVAL)):
+        allowed = {
+            group: VARIANT_ONLY.get(
+                group, set(zu.VARIANTS) - (RECALL_COMPLETE if group in barred else set())
+            )
+            for group in sizes
+        }
         worlds = [
             (guess, Counter([*e1_variants, *guess]))
             for guess in combinations_with_replacement(zu.VARIANTS, post_hoc)

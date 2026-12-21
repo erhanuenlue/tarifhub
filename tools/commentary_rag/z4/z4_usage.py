@@ -26,10 +26,11 @@ paths only, never a row, a question, an answer, a passage or an ID:
   - cells and outcomes: in total against the summary, the outcomes per variant against the
     catalogue;
   - each judge's calls and cost, and the judges' total cost: against the summary;
-  - extractor errors per variant: against the catalogue.
+  - extractor errors per variant: against the catalogue;
+  - the run ID of ``run.json``: against the summary and every cell record.
 
-  One reading only have the judges' tokens and seconds and the generator's cache tokens (the
-  books), the latencies, the searches, the passages supplied, the calls settled at their
+  One reading only have the judges' tokens, seconds and calls without a token count and the
+  generator's cache tokens (the books), the latencies, the searches, the passages supplied, the calls settled at their
   reservation and the extractor's passages, valid passages and records (the cell records), and
   the names and settings of the set, the models and the extractor (``run.json``, the judges'
   from ``summary.json``).
