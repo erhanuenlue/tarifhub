@@ -1,23 +1,33 @@
 # Z6 notebook: costs, tokens, latency and traces of the Change Analyst, with Z4 and Z5
 
-Submission copy of the executed notebook `TarifHub_ChangeAnalyst_Z6.ipynb` (German, CAS AI Engineering, goal Z6;
-project work on the inherited base, commit 530f850), with every input it reads in `daten/`. It needs no repository
-code, no service, no key and no network, and no cell calls a model.
+The executed German notebook `TarifHub_ChangeAnalyst_Z6.ipynb` documents the CAS AI Engineering project work
+on the inherited base (commit 530f850). All inputs for goal Z6 are in `daten/`. The notebook needs no repository
+code, service, key or network. No cell calls a model.
 
-Section 0 of the notebook lists the origin of every output, read from the data files, and a line **Herkunft:**
-above each output repeats it: a real model run (exact model ID, date, run ID), work without a model (deterministic
-code or Erhan's human reference E1), a replay of saved readings, or mock. No output comes from mock mode; the
-notebook scans every data file for a mock flag and finds none.
+Section 0 lists the origin of each output. Each **Herkunft:** line identifies recorded model runs, deterministic
+code, human judgements or replays of saved readings. The notebook marks missing measurements explicitly.
+No output comes from mock mode. The notebook scans every JSON and JSONL data file for a mock flag and finds none.
 
-Dated note (20 Dec 2026): the product runs in the notebook are those of 2 Dec 2026; the answer path changed afterwards
-with PR #183 (15 Dec 2026, [evidence](../../docs/evidence/2026-12-15-verify-display.md)), PR #220
-([evidence](../../docs/evidence/2026-12-20-evidence-answer.md)) and PR #224
-([evidence](../../docs/evidence/2026-12-20-agent-live/README.md)), both of 20 Dec 2026, and the notebook shows no runs of
-that later answer path.
+**21 Dec 2026.** The notebook preserves the product runs of 2 Dec. After [PR #183](../../docs/evidence/2026-12-15-verify-display.md)
+and [PR #220](../../docs/evidence/2026-12-20-evidence-answer.md) changed how answers are shown, [PR #224](../../docs/evidence/2026-12-20-agent-live/README.md)
+recorded twelve LIVE runs on 20 Dec. Section 15 shows the eight product answers built by code and four comparison
+answers written by a model. LIVE records contact with the API that day. P05 and P07 used no model, and P01 and P03
+used one only for ordering. Section 13.1 records Erhan's findings without assigning causes. Section 14.1 sums usage by
+model. Section 16 lists the missing measurements. The two paths measure different time intervals. No collector ran,
+and the four agent cells, each run once, do not establish an advantage over simple search.
 
-- `daten/native-runs/`, `daten/standalone-runs/`: one record per run as the Change Analyst API writes it
-  (`TARIFHUB_ANALYST_RUNS/<run_id>.json`), from TarifHub (native) and from the standalone installation.
-  Dated note: the standalone runs were recorded on 2 Dec 2026 in the Docker Compose installation, which was removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum); they stay as recorded.
+- `daten/native-runs/` and `daten/standalone-runs/` hold one record per run as the Change Analyst API writes it
+  (`TARIFHUB_ANALYST_RUNS/<run_id>.json`). The 2 Dec 2026 records come from native TarifHub and from
+  the standalone installation, removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum).
+- `daten/agent-live-2026-12-20/` contains byte copies from the [evidence folder](../../docs/evidence/2026-12-20-agent-live/README.md).
+  Section 0 verifies all twelve `answers/*.json` files and `manifest.json` against their SHA-256 entries in
+  `stored-runs.json`. Section 15 checks the cell table and both judgement tables against the archived `README.md`
+  and counts Erhan's ticks in `sheet-erhan.md` using `sheet-key.json`. A repeated unit carries the same judgement.
+  Erhan knew the system and was the only rater. The sheet was not blinded.
+  The server calculated USD 1.299791 from reported usage at the prices in `tools/commentary_rag/pricing.json`.
+  The answers record USD 0.379640 for Claude, USD 0 for the local model and USD 0.920151 for checks across both routes.
+  The comparison answers include tokens and cost per writing call, but only the elapsed time for the cell.
+  The original books, raw run files and screenshots for 20 Dec are outside the submission.
 - `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
   2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`
@@ -67,6 +77,10 @@ Models whose outputs the notebook shows, by exact ID:
 | Change Analyst agent, local route (2 Dec 2026) | `qwen3:4b-instruct-2507-q4_K_M` (Ollama) |
 | Section reading of the demo import (2 Dec 2026) | `ollama/qwen3:4b-instruct-2507-q4_K_M`, prompt `section-reader-4` |
 | Change Analyst agent, Claude route (2 Dec 2026); Z4 generator; research Phase 2 | `claude-opus-5-5` |
+| Search, ordering and comparison answers, local route (20 Dec 2026) | `qwen3:4b-instruct-2507-q4_K_M` |
+| Search, ordering and comparison answers, Claude route (20 Dec 2026) | `claude-opus-5-5` |
+| Comparison source checks (20 Dec 2026) | `openai/gpt-6-luna`, `openai/gpt-6.3-astra` |
+| Comparison second check (20 Dec 2026) | `gpt-6.3-astra` (provider `openai`, account `second check V1b`) |
 | Z4 judges, protected run and control (9 to 11 Dec 2026) | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
 | Z4 smoke run judges (8 Dec 2026) | `openai/gpt-6.2-sol`, `gemini/gemini-4-neon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
 | Research Phases 3 and 4 (19 to 29 Nov 2026) | `claude-opus-5-5`: not recorded in their books; the committed result files record it next to the response hash of every settled call (26 and 76), read through `daten/books-research/research-models.json` |
