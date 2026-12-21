@@ -21,8 +21,8 @@ The rules are about punctuation and the printed page, never about what a sentenc
 
 Whatever is not certain is kept with its reason (``Unit.problems``) and is never offered for
 approval. ``checked`` then asks of each part that the words of its page spell it exactly, in
-order, with nothing between (a line-break hyphen may join or keep a word; a footnote mark between
-two words fails), and counts the occurrence of equal words on the page in reading order.
+order, allowing line-break hyphens and verified footnote calls. It counts occurrences in reading
+order and records whether a sentence needs a call omitted, for the stricter bridge check.
 """
 
 from __future__ import annotations
@@ -34,6 +34,8 @@ import xml.etree.ElementTree as ET  # poppler's output on hash-checked bytes, as
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Literal, Protocol
+
+import section_reader
 
 MONTHS = (
     "Januar",
@@ -106,6 +108,12 @@ class Unit:
     section: str
     segments: tuple[Segment, ...]
     problems: tuple[str, ...] = ()
+    needs_marker_skip: bool = False
+
+    @property
+    def can_bridge(self) -> bool:
+        """A neighbouring or same-section sentence must also pass the original strict check."""
+        return not self.problems and not self.needs_marker_skip
 
     @property
     def text(self) -> str:
@@ -353,12 +361,60 @@ def _merged(parts: list[tuple[dict, _Piece]], section: str) -> tuple[Segment, ..
 # --------------------------------------------------------------------------- #
 
 
+class FootnoteMark(str):
+    """A page token identified by section_reader, retained at its original word index."""
+
+
+def marker_boxes(data: bytes) -> dict[int, set[section_reader.Word]]:
+    """Locate the reader's calls without changing the layout code hashed by the passage index.
+
+    The reader returns each call's page, number and complete line context. Recover its box
+    from the same bbox words and line grouping. An ambiguous location authorises no skip.
+    """
+    marks = section_reader.markers(data)
+    if not marks:
+        return {}
+    pages = section_reader._pages_of_words(data, "pdftotext")
+    boxes: dict[int, set[section_reader.Word]] = {}
+    for mark in marks:
+        matches = []
+        for line in section_reader._lines(pages[mark.page - 1]):
+            for i, word in enumerate(line):
+                if not word[0].isdecimal() or int(word[0]) != mark.number:
+                    continue
+                before = " ".join(w[0] for w in line[:i])
+                after = " ".join(w[0] for w in line[i + 1 :])
+                if (before, after) == (mark.before, mark.after):
+                    matches.append(word)
+        if len(matches) == 1 and matches[0][0] == str(mark.number):
+            boxes.setdefault(mark.page, set()).add(matches[0])
+    return boxes
+
+
+def page_tokens(
+    words: Sequence[section_reader.Word], page: int, marks: Mapping[int, set[section_reader.Word]]
+) -> list[str]:
+    """Match the exact PDF word box across poppler's bbox and bbox-layout reading orders."""
+    calls = marks.get(page, set())
+    return [FootnoteMark(w[0]) if w in calls else w[0] for w in words]
+
+
+def marked_lines(lines: Sequence[Sequence[str]], markers: Sequence[tuple[int, str]]) -> list[list[str]]:
+    """Restore the verified calls recorded with a fixture page, checking each token again."""
+    calls = {i: digit for i, digit in markers if digit.isdigit()}
+    result = []
+    offset = 0
+    for line in lines:
+        result.append([FootnoteMark(w) if calls.get(offset + i) == w else w for i, w in enumerate(line)])
+        offset += len(line)
+    return result
+
+
 def spelled(page_words: list[str], text: str) -> list[int]:
     """The indices of the page's words from which they spell the text word by word, exactly and
-    with nothing between. A word that ends a line with a hyphen may join the next word without it
-    ("Emp-" + "fehlungen" is "Empfehlungen", "Neugeborenen-" + "Screening" also
-    "NeugeborenenScreening") or with it ("Neugeborenen-Screening"); every other word must be the
-    page's own, so a footnote mark between two words, or before the final stop, fails."""
+    with only verified footnote calls omitted. A word ending in a hyphen may join the next word
+    without it ("Emp-" + "fehlungen" is "Empfehlungen", "Neugeborenen-" + "Screening" also
+    "NeugeborenenScreening") or with it ("Neugeborenen-Screening")."""
     wanted = text.split()
     if not wanted:
         return []
@@ -366,18 +422,7 @@ def spelled(page_words: list[str], text: str) -> list[int]:
 
 
 def _match(page: list[str], i: int, wanted: list[str], j: int) -> bool:
-    while j < len(wanted):
-        if i >= len(page):
-            return False
-        word = page[i]
-        if word.endswith("-") and i + 1 < len(page) and len(word) > 1:
-            for joined in (word[:-1] + page[i + 1], word + page[i + 1]):
-                if joined == wanted[j] and _match(page, i + 2, wanted, j + 1):
-                    return True
-        if word != wanted[j]:
-            return False
-        i, j = i + 1, j + 1
-    return True
+    return _path(page, i, wanted, j, set()) is not None
 
 
 def printed(lines: Sequence[Sequence[str]], text: str, occurrence: int = 0) -> str:
@@ -398,11 +443,11 @@ def printed(lines: Sequence[Sequence[str]], text: str, occurrence: int = 0) -> s
         at += len(line)
         if line:
             ends.add(at)
-    wanted = text.split()
-    starts = [i for i in range(len(words)) if _match(words, i, wanted, 0)] if wanted else []
+    starts = spelled(words, text)
     if not starts:
         return text
-    path = _path(words, starts[occurrence] if 0 <= occurrence < len(starts) else starts[0], wanted, 0, ends)
+    start = starts[occurrence] if 0 <= occurrence < len(starts) else starts[0]
+    path = _path(words, start, text.split(), 0, ends)
     if path is None:
         return text
     tokens = iter(path)
@@ -410,13 +455,28 @@ def printed(lines: Sequence[Sequence[str]], text: str, occurrence: int = 0) -> s
 
 
 def _path(page: list[str], i: int, wanted: list[str], j: int, ends: set[int]) -> list[str] | None:
-    """The wanted words as the page prints them (``_match``'s walk, keeping what it matched)."""
+    """One walk for page validation and display. A call never starts an occurrence."""
     out: list[str] = []
     while j < len(wanted):
         if i >= len(page):
             return None
         word = page[i]
-        if word.endswith("-") and i + 1 < len(page) and len(word) > 1:
+        if isinstance(word, FootnoteMark):
+            if j == 0:
+                return None
+            i += 1
+            continue
+        # The passage can have one word across the call (e.g. "2025" + ").").
+        if i + 2 < len(page) and isinstance(page[i + 1], FootnoteMark):
+            following = page[i + 2]
+            if not isinstance(following, FootnoteMark) and word + following == wanted[j]:
+                out.append(wanted[j])
+                i, j = i + 3, j + 1
+                continue
+        if (
+            word.endswith("-") and len(word) > 1 and i + 1 < len(page)
+            and not isinstance(page[i + 1], FootnoteMark)
+        ):
             following = page[i + 1]
             for joined, shown in (
                 (word[:-1] + following, word + following if i in ends and following[:1].isupper() else wanted[j]),
@@ -437,6 +497,12 @@ def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> 
     """The units with each segment's occurrence on its page, and a problem for each segment the
     page does not spell, or spells another number of times than the passages hold its words."""
     cut = list(cut)
+    # Keep the digit as a plain string to replay the strict check at the same indices.
+    strict_pages = {
+        key: [str(w) for w in words]
+        for key, words in pages.items()
+        if any(isinstance(w, FootnoteMark) for w in words)
+    }
     order: dict[tuple[str, int, tuple[str, ...]], list[tuple[int, int]]] = {}
     for u, unit in enumerate(cut):
         for s, seg in enumerate(unit.segments):
@@ -445,6 +511,7 @@ def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> 
     out = []
     for u, unit in enumerate(cut):
         problems = list(unit.problems)
+        needs_marker_skip = False
         segments = []
         for s, seg in enumerate(unit.segments):
             page = pages.get((seg.document_sha256, seg.page))
@@ -469,7 +536,17 @@ def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> 
                 segments.append(seg)
             else:
                 segments.append(replace(seg, occurrence=same.index((u, s))))
-        out.append(replace(unit, segments=tuple(segments), problems=tuple(dict.fromkeys(problems))))
+                strict = strict_pages.get((seg.document_sha256, seg.page))
+                if strict is not None and spelled(strict, seg.text) != found:
+                    needs_marker_skip = True
+        out.append(
+            replace(
+                unit,
+                segments=tuple(segments),
+                problems=tuple(dict.fromkeys(problems)),
+                needs_marker_skip=needs_marker_skip,
+            )
+        )
     return out
 
 
@@ -490,6 +567,7 @@ class PdfLayout:
 
     def __init__(self, documents: Mapping[str, bytes]) -> None:
         self._documents = dict(documents)
+        self._marks: dict[str, dict[int, set[section_reader.Word]]] = {}
         self._lines: dict[tuple[str, int], list[_Line]] = {}
 
     def lines(self, document_sha256: str, page: int) -> list[_Line]:
@@ -507,13 +585,16 @@ class PdfLayout:
             if result.returncode != 0:
                 raise RuntimeError(f"pdftotext could not read page {page}")
             root = ET.fromstring(result.stdout)
-            lines = [
-                _Line(
-                    float(line.get("xMin")),
-                    tuple(w.text or "" for w in line.iter(f"{_NS}word")),
-                )
-                for line in root.iter(f"{_NS}line")
-            ]
+            if document_sha256 not in self._marks:
+                self._marks[document_sha256] = marker_boxes(data)
+            lines = []
+            for line in root.iter(f"{_NS}line"):
+                words = [
+                    (w.text or "", float(w.get("xMin")), float(w.get("yMin")), float(w.get("xMax")), float(w.get("yMax")))
+                    for w in line.iter(f"{_NS}word")
+                ]
+                tokens = page_tokens(words, page, self._marks[document_sha256])
+                lines.append(_Line(float(line.get("xMin")), tuple(tokens)))
             self._lines[key] = lines  # in poppler's reading order
         return self._lines[key]
 
@@ -528,7 +609,8 @@ class PdfLayout:
         if not first:
             return None
         flat = [(word, n, w) for n, line in enumerate(lines) for w, word in enumerate(line.words)]
-        words = [word for word, _, _ in flat]
+        # Paragraph boundaries use the original layout, independent of page verification.
+        words = [str(word) for word, _, _ in flat]
         hits = [i for i in range(len(words)) if _match(words, i, first, 0)]
         if len(hits) != 1:
             return None

@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-29d5f44a4d7949a1",
+  "answer_id": "ea-1ad0ad9cf0574a3f",
   "revision": 1,
-  "created_at": "2026-12-20T20:17:22+00:00",
+  "created_at": "2026-12-21T18:12:20+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -197,7 +197,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-be20388a7a58:Z13",
+      "approval": "TEST-block1-78cb5f3cf141:Z13",
       "found": "nicht ermittelt"
      },
      {
@@ -302,7 +302,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-be20388a7a58:Z05",
+      "approval": "TEST-block1-78cb5f3cf141:Z05",
       "found": "nicht ermittelt"
      },
      {
@@ -324,9 +324,9 @@
       "shown": 2,
       "not_shown": 0,
       "void": 0,
-      "undecided": 9,
+      "undecided": 11,
       "no_link": 3,
-      "page_check": 2,
+      "page_check": 0,
       "cut": 0
      }
     }
@@ -355,9 +355,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-29d5f44a4d7949a1",
+  "answer_id": "ea-1ad0ad9cf0574a3f",
   "revision": 2,
-  "created_at": "2026-12-20T20:17:22+00:00",
+  "created_at": "2026-12-21T18:12:20+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -599,7 +599,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-be20388a7a58:Z13",
+      "approval": "TEST-block1-78cb5f3cf141:Z13",
       "found": "kein Teil"
      },
      {
@@ -704,7 +704,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-be20388a7a58:Z05",
+      "approval": "TEST-block1-78cb5f3cf141:Z05",
       "found": "kein Teil"
      },
      {
@@ -726,9 +726,9 @@
       "shown": 2,
       "not_shown": 0,
       "void": 0,
-      "undecided": 9,
+      "undecided": 11,
       "no_link": 3,
-      "page_check": 2,
+      "page_check": 0,
       "cut": 0
      }
     }

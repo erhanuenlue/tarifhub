@@ -194,9 +194,57 @@ def test_the_page_spells_a_segment_over_line_break_hyphens() -> None:
     assert ec.spelled(words("das Neugeborenen-", "Screening Labor"), "das Neugeborenen-Screening Labor") == [0]
 
 
-def test_a_footnote_mark_between_the_words_fails_the_strict_check() -> None:
-    page = words("(Medienmitteilung vom 27. Oktober 2025 4).")
-    assert ec.spelled(page, "(Medienmitteilung vom 27. Oktober 2025).") == []
+def test_only_the_detected_digit_at_its_place_is_skipped() -> None:
+    raw = ["Von", "2019", "3", "bis", "2023"]
+    assert ec.spelled(raw, "Von 2019 bis 2023") == []
+    for markers in ([(2, "4")], [(1, "3")]):
+        assert ec.spelled(ec.marked_lines([raw], markers)[0], "Von 2019 bis 2023") == []
+    page = ec.marked_lines([raw], [(2, "3")])[0]
+    assert ec.spelled(page, "Von 2019 bis 2023") == [0]
+    assert ec.spelled(page, "Von bis 2023") == []
+    assert ec.spelled(ec.marked_lines([raw], [(2, "3"), (3, "bis")])[0], "Von 2019 2023") == []
+    assert ec.spelled(page, "Von 2019 bis") == [0]
+    assert ec.spelled(page, "bis 2023") == [3]
+
+
+def test_mark_inside_a_word_joins_its_parts_and_prints_no_mark() -> None:
+    lines = ec.marked_lines([["Neugeborenen-"], ["Screening", "2025", "4", ")."]], [(3, "4")])
+    stored = "NeugeborenenScreening 2025)."
+    assert ec.spelled([w for line in lines for w in line], stored) == [0]
+    assert ec.printed(lines, stored) == "Neugeborenen-Screening 2025)."
+    assert ec.spelled(words("2025 4 )."), "2025).") == []
+    assert ec.spelled(words("2025 4)."), "2025).") == []
+
+
+@pytest.mark.parametrize(
+    "digit_height,note,expected",
+    [(6, "3", [0]), (10, "3", []), (6, "4", []), (6, None, [])],
+)
+def test_only_section_reader_can_identify_a_mark(monkeypatch, digit_height, note, expected):
+    import section_reader  # noqa: PLC0415
+
+    body = [
+        ("Von", 0, 0, 15, 10), ("2019", 20, 0, 35, 10), ("3", 36, 0, 39, digit_height),
+        ("bis", 40, 0, 50, 10), ("2023", 55, 0, 75, 10),
+    ]
+    foot = [(note, 0, 60, 5, 65), ("Text", 10, 60, 30, 68)] if note else []
+    monkeypatch.setattr(section_reader, "_pages_of_words", lambda *_: [body + foot])
+    marks = ec.marker_boxes(b"synthetic")
+    assert ec.spelled(ec.page_tokens(body, 1, marks), "Von 2019 bis 2023") == expected
+    assert ec.spelled(ec.page_tokens(body, 2, marks), "Von 2019 bis 2023") == []
+    shifted = [*body[:2], ("3", 37, 0, 40, digit_height), *body[3:]]
+    assert ec.spelled(ec.page_tokens(shifted, 1, marks), "Von 2019 bis 2023") == []
+
+
+def test_identical_line_context_cannot_turn_a_regular_digit_into_a_call(monkeypatch):
+    import section_reader  # noqa: PLC0415
+
+    call = [("Jahr", 0, 0, 15, 10), ("3", 16, 0, 19, 6), ("bis", 20, 0, 30, 10)]
+    regular = [("Jahr", 0, 20, 15, 30), ("3", 16, 20, 19, 30), ("bis", 20, 20, 30, 30)]
+    foot = [("3", 0, 60, 5, 65), ("Text", 10, 60, 30, 68)]
+    monkeypatch.setattr(section_reader, "_pages_of_words", lambda *_: [call + regular + foot])
+    assert len(section_reader.markers(b"synthetic")) == 1
+    assert ec.spelled(ec.page_tokens(call + regular, 1, ec.marker_boxes(b"synthetic")), "Jahr bis") == []
 
 
 def test_the_occurrence_of_an_equal_sentence_counts_in_reading_order() -> None:
