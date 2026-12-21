@@ -13,8 +13,13 @@ and [PR #220](../../docs/evidence/2026-12-20-evidence-answer.md) changed how ans
 recorded twelve LIVE runs on 20 Dec. Section 15 shows the eight product answers built by code and four comparison
 answers written by a model. LIVE records contact with the API that day. P05 and P07 used no model, and P01 and P03
 used one only for ordering. Section 13.1 records Erhan's findings without assigning causes. Section 14.1 sums usage by
-model. Section 16 lists the missing measurements. The two paths measure different time intervals. No collector ran,
+model. The two paths measure different time intervals. No collector ran,
 and the four agent cells, each run once, do not establish an advantage over simple search.
+
+Section 16 covers the [repeated search comparison on 21 Dec](../../docs/evidence/2026-12-21-search-ways/README.md).
+The six questions ran three times per route and search way in fixed order. Simple search made no model call.
+The LIVE agent found all supporting passages for more displayed sentences in 9 of 18 Claude runs and 0 of 18
+local runs. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
 
 - `daten/native-runs/` and `daten/standalone-runs/` hold one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`). The 2 Dec 2026 records come from native TarifHub and from
@@ -28,6 +33,12 @@ and the four agent cells, each run once, do not establish an advantage over simp
   The answers record USD 0.379640 for Claude, USD 0 for the local model and USD 0.920151 for checks across both routes.
   The comparison answers include tokens and cost per writing call, but only the elapsed time for the cell.
   The original books, raw run files and screenshots for 20 Dec are outside the submission.
+- `daten/search-ways-2026-12-21/` holds byte copies of `manifest.json` and `counts.json` from
+  [PR #239](../../docs/evidence/2026-12-21-search-ways/README.md). Section 0 verifies both hashes.
+  Section 16 joins the 72 planned IDs to the per-run measurements, excluding the three dry runs.
+  The answer comparison and Erhan's two sets of ratings come from the saved counts. To reproduce those
+  from the original answers and sheets, run `python3 docs/evidence/2026-12-21-search-ways/scripts/recount.py`
+  from the repository root. The notebook itself needs only `daten/`.
 - `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
   2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`
@@ -79,6 +90,8 @@ Models whose outputs the notebook shows, by exact ID:
 | Change Analyst agent, Claude route (2 Dec 2026); Z4 generator; research Phase 2 | `claude-opus-5-5` |
 | Search, ordering and comparison answers, local route (20 Dec 2026) | `qwen3:4b-instruct-2507-q4_K_M` |
 | Search, ordering and comparison answers, Claude route (20 Dec 2026) | `claude-opus-5-5` |
+| Agent search, local route (21 Dec 2026) | `qwen3:4b-instruct-2507-q4_K_M` (Ollama) |
+| Agent search, Claude route (21 Dec 2026) | `claude-opus-5-5` (high effort) |
 | Comparison source checks (20 Dec 2026) | `openai/gpt-6-luna`, `openai/gpt-6.3-astra` |
 | Comparison second check (20 Dec 2026) | `gpt-6.3-astra` (provider `openai`, account `second check V1b`) |
 | Z4 judges, protected run and control (9 to 11 Dec 2026) | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
