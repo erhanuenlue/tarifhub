@@ -5,7 +5,7 @@ den Suchweg «Einfache Suche» (Vorgabe) oder «Agent» und die Reihenfolge «Fe
 Die Belegantwort baut weiterhin Code aus gespeicherten, geprüften Belegen. Mit «Agent» entscheidet ein Modell, ob nachgesucht
 wird, mit welchen Suchwörtern und, auf Wunsch, in welchen Ausgaben (das Werkzeug `search_commentary`,
 `tools/commentary_rag/agent_search.py:518` bis `:545`; im vorbereiteten Vergleich steht nur die Ausgabe vom 1. Juli 2026 zur
-Wahl, `tools/commentary_rag/analyst_api.py:3231`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
+Wahl, `tools/commentary_rag/analyst_api.py:3232`). Mit «Modell ordnet» ordnet es die Sätze innerhalb gleicher Position und
 Rolle. Was gezeigt und freigegeben wird, entscheidet allein Code; das Modell schreibt kein Wort der Seite. Die Seite zeigt den
 Suchentscheid als Fakten, die Code zählt: Nachsuchen, Ranglisten aus Passagen-IDs, Beitrag zu jedem gezeigten Satz, feste
 Statustexte, je Modellschritt Modell-ID, Tokens, Dauer und gemessene Kosten. Der bisherige Weg, auf dem das Modell die Antwort
@@ -34,7 +34,7 @@ Einordnung: project work, gebaut auf der inherited base (commit 530f850, 3. Juli
 | «Modell schreibt (Vergleichsweg)» | Frage, Fakten des Briefs, Passagen | Aussagen mit Zitaten | die bestehende Freigabeschranke: Code-Prüfungen, Quellenprüfung, Zahlenwächter, zweite Prüfung | nur freigegebene Aussagen, auf der KI-Fläche, mit Lauf-Etikett (in diesen Läufen LIVE) |
 
 Kein Suchergebnis entscheidet, was freigegeben oder gezeigt wird: Die Belegantwort steht fest, bevor das Modell gefragt wird
-(`tools/commentary_rag/analyst_api.py:3004`, der Suchschritt folgt in `:3011`). Auf beiden Routen zeigt die Belegantwort je Paar
+(`tools/commentary_rag/analyst_api.py:3005`, der Suchschritt folgt in `:3012`). Auf beiden Routen zeigt die Belegantwort je Paar
 dieselben Einheiten (Paar A 16, Paar B 12), mit «Agent» wie mit «Einfache Suche». Die Reihenfolge des Modells liess den
 Inhalts-SHA-256 in allen acht Produktantworten gleich (Revision 2 und Revision 3 nachgerechnet mit
 `evidence_order.content_sha256`).

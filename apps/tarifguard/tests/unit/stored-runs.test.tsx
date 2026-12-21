@@ -132,6 +132,14 @@ describe("a stored product run", () => {
     expect(screen.queryByText("LIVE")).toBeNull();
   });
 
+  it.each([
+    ["P04", P04, "Produktseite, Belegantwort, Agent, Paar A (4700.00 und 1368.00)"],
+    ["P05", P05, "Produktseite, Belegantwort, Einfache Suche, Paar B (1012.00 und 1745.00)"],
+  ])("%s names its page, way and pair at the head", (_cell, raw, where) => {
+    render(<StoredRunView run={product(raw)} />);
+    expect(screen.getByTestId("stored-where").textContent).toBe(where);
+  });
+
   it.each([["P04", P04], ["P05", P05]])("%s shows no state of a check and no difference of the wording", (_cell, raw) => {
     render(<StoredRunView run={product(raw)} />);
     const answer = screen.getByTestId("evidence-answer");
@@ -182,6 +190,8 @@ describe("a stored comparison run", () => {
     expect(within(panel).getAllByTestId("agent-claim")).toHaveLength(V01.served.run.verification.released);
     for (const claim of within(panel).getAllByTestId("agent-claim")) expect(claim.closest(".ai-content")).not.toBeNull();
     expect(screen.queryByTestId("stored-later")).toBeNull();
+    // the comparison page has one way, named once
+    expect(screen.getByTestId("stored-where").textContent).toBe("Vergleichsweg, Modell schreibt, Paar A (4700.00 und 1368.00)");
     expect(fetch).not.toHaveBeenCalled();
     fetch.mockRestore();
   });

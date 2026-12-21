@@ -62,6 +62,13 @@ export const WAY_LABELS: Record<string, string> = {
   "Modell schreibt": "Modell schreibt",
 };
 
+/** Page and way of a run, in the same words in the list and at the head of the opened run. The
+ * comparison page has one way, which its label names already. */
+export function pageAndWay({ path, search_way }: { path: StoredPath; search_way?: string }): string {
+  if (path === "vergleich" || !search_way) return PATH_LABELS[path];
+  return `${PATH_LABELS[path]}, ${WAY_LABELS[search_way] ?? search_way}`;
+}
+
 const CELL = /^[PV]\d{2}$/;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 

@@ -72,7 +72,13 @@ export async function comparisonUnits(page: Page): Promise<Unit[]> {
   });
 }
 
-/** The stored label of the open run, held to the manifest: GESPEICHERT, route, model, date, ID. */
+/** Page and way of a run in the words of the list, from the manifest. */
+const WAYS: Record<string, string> = { einfach: "Einfache Suche", agent: "Agent" };
+export const pageAndWay = (cell: Cell) =>
+  cell.path === "produkt" ? `Produktseite, Belegantwort, ${WAYS[cell.search_way]}` : "Vergleichsweg, Modell schreibt";
+
+/** The head of the open run, held to the manifest: GESPEICHERT, route, model, date, ID, and below
+ * them its page, way and pair. */
 export async function expectLabel(page: Page, cell: Cell) {
   const label = page.getByTestId("stored-label");
   await expect(label).toHaveAttribute("data-origin", "GESPEICHERT");
@@ -81,6 +87,9 @@ export async function expectLabel(page: Page, cell: Cell) {
   await expect(label.getByTestId("stored-model")).toHaveText(MANIFEST.routes[cell.route].model);
   await expect(label.getByTestId("stored-date")).toHaveText("20. Dezember 2026");
   await expect(label.getByTestId("stored-id")).toHaveText(saved(cell.id).runId);
+  await expect(page.getByTestId("stored-where")).toHaveText(
+    `${pageAndWay(cell)}, Paar ${cell.pair} (${MANIFEST.pairs[cell.pair].join(" und ")})`,
+  );
 }
 
 /** The open product run shows nothing of the checks or the wording's difference, and says so. */
@@ -97,5 +106,3 @@ export async function expectProductOfItsDay(page: Page, cell: Cell) {
   await expect(page.getByTestId("stored-approvals")).toHaveCount(cell.pair === "A" ? 1 : 0);
   expect(await productUnits(page)).toEqual(saved(cell.id).units);
 }
-
-export const COURSE = [/ai[-\s]?assisted/i, /assisted[-\s]+software/i, /software[-\s]?engineering/i, /\bAISE\b/, /\bAI-SE\b/i];

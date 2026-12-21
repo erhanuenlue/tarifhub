@@ -864,8 +864,10 @@ export interface AgentRunResponse {
   books: { ledger: string; limit_usd: number };
   /** A refused answer's failing checks by kind and count (#163); absent in older records. */
   answer_problems?: Record<string, number> | null;
-  /** Sent only by the console's mock (tests/mock-analyst.mjs): a stored run replayed, not
-   * generated now. The real API never sends it. */
+  /** A stored run replayed, not generated now. The API's stored-runs route sends it with the
+   * comparison runs of 20 December 2026, and the console's mock (tests/mock-analyst.mjs) with its
+   * recorded runs. A run the API generates carries neither replay nor mock
+   * (test_stored_runs.py, test_a_fresh_run_carries_neither_replay_nor_mock). */
   replay?: boolean;
   /** Sent only by the console's mock for its hand-written test runs (tests/fixtures/
    * analyst-claude-cases.json): no model and no check ran. The real API never sends it. */

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-import { COURSE } from "./stored-runs";
+import { COURSE } from "../tests/course-name";
 
 /**
  * Part B of the stored-runs ticket (checklist X-06, Z-38): each page of the console carries one

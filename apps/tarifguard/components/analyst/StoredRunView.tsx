@@ -20,8 +20,8 @@ import {
   finalView,
   LATER_LINE,
   orderForView,
+  pageAndWay,
   parseStoredRun,
-  PATH_LABELS,
   RUN_UNREADABLE,
   STATE_TEXTS,
   STORED_NOTICE,
@@ -115,7 +115,7 @@ export function StoredRunView({ run }: { run: StoredProductRun | StoredCompariso
           </span>
         </p>
         <p className="text-xs text-muted" data-testid="stored-where">
-          {PATH_LABELS[run.path]}, Paar {run.pair} ({(run.positions ?? []).join(" und ")})
+          {pageAndWay(run)}, Paar {run.pair} ({(run.positions ?? []).join(" und ")})
         </p>
         <p className="text-body" data-testid="stored-notice">
           {STORED_NOTICE}

@@ -464,10 +464,12 @@ createServer((req, res) => {
           : positions.includes("1368.00")
             ? SEARCH.run
             : IMPORT.agent;
-      // replay: the mock's signal that this answer is a stored run, not one generated now. The real
-      // API never sends it; the console labels such an answer as a replay (issue #136). With the
-      // evidence case's live_runs the mock answers as the API does with a provider behind it (a mock
-      // one): the same recorded run, without the flag, so the console labels it LIVE.
+      // replay: the signal that this answer is a stored run, not one generated now; the console
+      // labels it as a replay (issue #136). On this route only the mock sends it: a run the real API
+      // generates carries neither replay nor mock. The real API sends it on its stored-runs route,
+      // with the comparison runs of 20 December 2026. With the evidence case's live_runs the mock
+      // answers as the API does with a provider behind it (a mock one): the same recorded run,
+      // without the flag, so the console labels it LIVE.
       const live = state.evidence?.liveRuns === true;
       setTimeout(() => send(res, 200, live ? { ...answer } : { ...answer, replay: true }), 400);
     });

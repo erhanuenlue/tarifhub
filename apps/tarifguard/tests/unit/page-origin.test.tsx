@@ -6,6 +6,8 @@ import { vi } from "vitest";
 
 import { BASE_MARK, NavBar, pageOrigin, PROJECT_MARK } from "@/components/NavBar";
 
+import { COURSE, PROBES } from "../course-name";
+
 const where = vi.hoisted(() => ({ path: "/" }));
 vi.mock("next/navigation", () => ({ usePathname: () => where.path }));
 
@@ -13,8 +15,8 @@ vi.mock("next/navigation", () => ({ usePathname: () => where.path }));
  * Part B of the stored-runs ticket (checklist X-06, Z-38): every page of the console says where it
  * comes from, in one plain line under the navigation: the inherited base (commit 530f850, whose
  * apps/tarifguard/app/ held the pages listed in BASE below) or the project work (the Change Analyst
- * and every page under it). The repository is copied to the university: no page, component or lib
- * names the course the base came from, in any spelling.
+ * and every page under it). The repository is copied to the university: no page, component, lib or
+ * test names the course the base came from, in any spelling (tests/course-name.ts).
  */
 const APP = path.join(process.cwd(), "app");
 /** `git ls-tree -r --name-only 530f850 -- apps/tarifguard/app`, its pages. */
@@ -75,10 +77,8 @@ describe("where a page comes from", () => {
 });
 
 describe("no text names the course the base came from", () => {
-  const COURSE = [/ai[-\s]?assisted/i, /assisted[-\s]+software/i, /software[-\s]?engineering/i, /\bAISE\b/, /\bAI-SE\b/i];
-
-  it("in any page, component or lib of the console", () => {
-    const files = ["app", "components", "lib"].flatMap((dir) => sources(path.join(process.cwd(), dir)));
+  it("in any page, component, lib or test of the console", () => {
+    const files = ["app", "components", "lib", "tests", "e2e", "e2e-live"].flatMap((dir) => sources(path.join(process.cwd(), dir)));
     expect(files.length).toBeGreaterThan(20);
     for (const file of files) {
       const text = readFileSync(file, "utf8");
@@ -87,7 +87,7 @@ describe("no text names the course the base came from", () => {
   });
 
   it("the check finds a spelling it looks for", () => {
-    for (const probe of ["CAS AI-Assisted Software Engineering", "ai assisted", "Software Engineering"]) {
+    for (const probe of PROBES) {
       expect(COURSE.some((p) => p.test(probe))).toBe(true);
     }
     expect(COURSE.some((p) => p.test("metadata.ai_assisted"))).toBe(false); // a record field, not the course

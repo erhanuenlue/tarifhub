@@ -22,4 +22,6 @@ We limit the TarifGuard console demo to three interactions: master-detail (searc
 
 *2026-12-03: Erhan approved one write action on that page ([ADR-035](035-edition-import-section-reading.md)): a button starts the existing deterministic manifest import of an approved edition whose originals the manifest pins by SHA-256. It writes tariff data only through that import (new immutable versions, the freeze line untouched); no model touches a value, and the commentary reading it triggers is labelled AI output. The review form stays the only path that changes a record.*
 
+*2026-12-20: Erhan decided that the stored runs open in the real console: the twelve live runs of that day, on read-only pages under `/change-analyst/gespeichert` (the list and the runs of the product page) and `/change-analyst/vergleichsarm/gespeichert` (the runs of the comparison page), with no write path and no model call. The API reads them from committed files, each pinned by its SHA-256; every run is labelled GESPEICHERT with its route, model, date and ID, and what a model wrote sits on the labelled AI surface ([evidence](../evidence/2026-12-20-agent-live/README.md)).*
+
 *Lineage: refines the console portion of [legacy ADR-005](legacy/005-tarifguard-merge-and-mcp.md), scopes the L3 layer of [legacy ADR-006](legacy/006-four-layer-product.md).*

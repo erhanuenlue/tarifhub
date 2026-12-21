@@ -9,14 +9,13 @@ import { problemTitle } from "@/lib/evidence";
 import {
   DURATION_NOTE,
   LIST_UNREADABLE,
+  pageAndWay,
   parseStoredList,
-  PATH_LABELS,
   STATE_TEXTS,
   STORED_ORIGIN,
   type StoredList,
   type StoredRow,
   storedHref,
-  WAY_LABELS,
 } from "@/lib/stored-runs";
 
 /**
@@ -112,16 +111,12 @@ export default function StoredRunsPage() {
 
 function Row({ row }: { row: StoredRow }) {
   const f = row.figures;
-  // the comparison page has one way, which its label names already
-  const way = !row.path
-    ? "–"
-    : row.path === "vergleich"
-      ? PATH_LABELS.vergleich
-      : `${PATH_LABELS.produkt}, ${WAY_LABELS[row.search_way ?? ""] ?? row.search_way}`;
   return (
     <tr className="border-t border-line align-top" data-testid="stored-row" data-cell={row.cell} data-state={row.state}>
       <td className="px-3 py-2 font-mono text-navy" data-testid="stored-row-cell">{row.cell}</td>
-      <td className="px-3 py-2" data-testid="stored-row-way">{way}</td>
+      <td className="px-3 py-2" data-testid="stored-row-way">
+        {row.path ? pageAndWay({ path: row.path, search_way: row.search_way }) : "–"}
+      </td>
       <td className="px-3 py-2" data-testid="stored-row-pair">
         {row.pair ? `${row.pair} (${(row.positions ?? []).join(" und ")})` : "–"}
       </td>

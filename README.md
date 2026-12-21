@@ -79,7 +79,7 @@ Mock mode shows the console with stored data and calls no model. The local route
 | Product page, evidence answer (default on every route) | none | code builds the answer from the frozen records, the official texts and the approved commentary sentences | `tools/commentary_rag/evidence_answer.py:48` |
 | Local route (the default): agent, model order and comparison arm | `qwen3:4b-instruct-2507-q4_K_M` (Qwen3-4B-Instruct-2507 through Ollama) | decides on further searches («Agent»), orders the approved sentences («Modell ordnet»), writes the comparison arm's answer | `tools/commentary_rag/local_provider.py:65` and `:73` |
 | Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles | `tools/commentary_rag/generation.py:37` |
-| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section during an import (ADR-035) | `tools/commentary_rag/analyst_api.py:2291` to `:2301`, `tools/commentary_rag/local_provider.py:65` |
+| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section during an import (ADR-035) | `tools/commentary_rag/analyst_api.py:2292` to `:2302`, `tools/commentary_rag/local_provider.py:65` |
 | Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3` | ranks passages together with BM25; the questions of the evidence answer are embedded once, offline | `tools/commentary_rag/analyst_provision.py:72` to `:73`, `tools/commentary_rag/evidence_queries.json:7` |
 | Source check of the comparison arm, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request | reads each statement of a model-written answer against its passages | `tools/commentary_rag/claim_verifier.json:7`, `:13`, `:25`, `:37` |
 | Second check of the comparison arm, both routes | `gpt-6.3-astra`, effort `high` (variant V1b) | can only withhold a statement that the source check released | `tools/commentary_rag/second_check.json:3` to `:4`, `tools/commentary_rag/judge_v2.json:8` to `:9` |
@@ -144,6 +144,8 @@ TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=2 HF_HUB_OFFLINE=1 U
 ```
 
 Without the key, or with a limit of 0, a Claude call answers 503 «Claude nicht freigegeben». On both routes the product page first shows the evidence answer, which calls no model; the model runs when you choose «Agent» or «Modell ordnet» on the page, or open the comparison arm `/change-analyst/vergleichsarm`. The steps, their measured times, how to pick another local model and the checks are in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start".
+
+**The stored live runs, with no key and no model.** The twelve live runs of 20 December 2026 open at <http://127.0.0.1:3000/change-analyst/gespeichert>, in the same console on the real API started above, on either route and without an import. Each is labelled GESPEICHERT with its route, model, date and run ID; opening one calls no model. This is not mock mode: the API reads that day's committed files, each pinned by its SHA-256, and no «Mock-Modus:» banner stands above them. Only opening a source needs the BAG originals. Details: [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md#stored-runs-the-runs-of-20-december-2026-no-model-no-key), section "Stored runs".
 
 ### The inherited base with real records, offline
 

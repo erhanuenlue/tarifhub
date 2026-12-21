@@ -1,6 +1,6 @@
 import { expect, type Request, test } from "@playwright/test";
 
-import { comparisonUnits, expectLabel, expectProductOfItsDay, MANIFEST, ROUTE_LABELS, saved } from "./stored-runs";
+import { comparisonUnits, expectLabel, expectProductOfItsDay, MANIFEST, pageAndWay, ROUTE_LABELS, saved } from "./stored-runs";
 
 /**
  * The stored runs of 20 December 2026 in the offline console: the mock serves the real API's own
@@ -30,6 +30,7 @@ test("from the product page to the list and into a run of pair A, one of pair B 
   for (const [i, c] of MANIFEST.cells.entries()) {
     const row = rows.nth(i);
     await expect(row).toHaveAttribute("data-cell", c.id);
+    await expect(row.getByTestId("stored-row-way")).toHaveText(pageAndWay(c)); // the opened run says the same (expectLabel)
     await expect(row.getByTestId("stored-row-route")).toHaveText(ROUTE_LABELS[c.route]);
     await expect(row.getByTestId("stored-row-model")).toHaveText(MANIFEST.routes[c.route].model);
     await expect(row.getByTestId("stored-row-pair")).toContainText(MANIFEST.pairs[c.pair].join(" und "));
