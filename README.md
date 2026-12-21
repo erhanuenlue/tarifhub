@@ -1,128 +1,97 @@
-# TarifHub
+## Declaration of AI use and third-party material (Hilfsmittelverzeichnis)
 
-**One machine interface to Swiss ambulatory tariff data: every record frozen, versioned and traceable to its official source, and every change between two editions explained with cited evidence.**
+This declaration for TarifHub is also the list of aids (Hilfsmittelverzeichnis) that the FFHS requires: it names every AI tool used for this work with its exact model ID and purpose, every third-party file copied into the repository, and the sources. The models that TarifHub itself calls are listed with their IDs under [Models used](#models-used).
 
-## Tools used and third-party code
-
-Declaration of AI use and third-party code, as required for the FFHS submission.
-
-| Tool | Role | Scope |
-|---|---|---|
-| Claude Code (Anthropic): Claude Fable 5 and Opus 4.8 up to `530f850`, then Claude Opus 5.5 and Fable 5 | wrote and refactored code, tests and documentation under the author's direction | whole repository |
-| OpenAI Codex CLI: gpt-5.5, gpt-5.6-sol from 15 July 2026, gpt-6.2-sol from 22 November 2026 (ADR-020) | independent, read-only review | review findings in the pull requests |
-| diagram-design and Archify (Claude Code skills, run locally) | drew diagrams | `docs/diagrams/` |
-| Eraser | drew earlier diagrams | diagrams of the inherited base only |
-| Context7 | library documentation lookup | no file of its own |
-| Claude Opus 5.5 (`claude-opus-5-5`) | drafted the Z4 questions; the author reviewed, corrected and released them (ADR-036) | the frozen set `z4-primary-v1`, [freeze record](tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) |
-| OpenAI Codex CLI | pre-rated the blinded Phase 4 review packet; the author checked and confirmed every line before the key was opened | Phase 4 ratings, [§10](docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation) |
-| Four Z4 judges: `gpt-6.2-astra` and `gemini-4-carbon` (reasoning), `gpt-6-luna` and `jev-1.14.0` (typed) | scored the Z4 answers and the control; validated against the author's ratings (ADR-036) | [Z4 evidence](docs/evidence/2026-12-11-z4-primary-run.md) |
+| Tool | Model ID | Purpose | Where it shows |
+|---|---|---|---|
+| Claude Code (Anthropic) | `claude-opus-4-8` until 29 October 2026, `claude-opus-5-5` since (the pin in `.claude/settings.json`); `claude-fable-5-1` when switched with `tools/switch_model.sh`; in the inherited base also Claude Fable 5, whose exact ID is not recorded | wrote and refactored code, tests and documentation under the author's direction | whole repository |
+| OpenAI Codex CLI | `gpt-5.5`; `gpt-5.6-sol` from 15 July 2026 (ADR-020); `gpt-6.2-sol` from November 2026 (PR #59); `gpt-6.3-astra` from 13 December 2026 (PR #170, `.claude/agents/codex-reviewer.md`) | independent, read-only reviews of prompts and diffs; it wrote no code | review findings in the pull requests |
+| OpenAI Codex CLI | not recorded by the run; the Codex pin at the time was `gpt-6.2-sol` | pre-rated the blinded Phase 4 review packet; the author checked and confirmed every line before the key was opened | Phase 4 ratings, [§10](docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation) |
+| Independent reviews of 19 December 2026 | Codex in the ChatGPT desktop app: `gpt-6.3-astra`; a ChatGPT temporary chat: the strongest model offered that day, ID not recorded; Gemini in Antigravity: `gemini-4-carbon`; Perplexity in research mode: model not recorded | read the state of the project against the course requirements, proposed designs and searched the literature; they reviewed and wrote no code | the author's checklist and the tickets that followed; no file of their own |
+| Claude (Anthropic) | `claude-opus-5-5` | drafted the Z4 questions; the author reviewed, corrected and released them (ADR-036) | the frozen set `z4-primary-v1`, [freeze record](tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) |
+| Four Z4 judges | `gpt-6.2-astra` and `gemini-4-carbon` (reasoning), `gpt-6-luna` and `jev-1.14.0` (typed) | scored the Z4 answers and the control; validated against the author's ratings (ADR-036) | [Z4 evidence](docs/evidence/2026-12-11-z4-primary-run.md) |
+| diagram-design and Archify (Claude Code skills, run locally) | the Claude Code model above | drew diagrams | `docs/diagrams/` |
+| Eraser | the service's own, not stated | drew earlier diagrams | diagrams of the inherited base only |
+| Context7 | none: a documentation service | looked up library documentation | no file of its own |
 
 The author set the goals and constraints, took the decisions in `docs/adr/` and is responsible for the result. Where model output was accepted, corrected or rejected is recorded in the pull requests and in `docs/evidence/`.
 
-**Third-party code.** Libraries are installed from the lockfiles (`services/*/uv.lock`, `apps/*/package-lock.json`) and are not copied. Copied into the GitHub repository:
+**Third-party material.** Libraries are installed from the lockfiles (`services/*/uv.lock`, `apps/*/package-lock.json`) and are not copied. Copied into the GitHub repository, each with its licence:
 
-- `.claude/skills/`: agent skills from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT)
-- `docs/pitch/` and `docs/presentation/`: reveal.js with two fonts (licences beside them)
-- `tools/commentary_rag/templates/`: the chat template of the Qwen3 MLX build (pinned by SHA-256, ADR-033)
-- `docs/diagrams/change-analyst-request-path.html`: the embedded Archify viewer (Apache-2.0 and MIT, notices inside the file)
+- `.claude/skills/`: agent skills from [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). The skill `pr` reproduces, almost word for word, the menu of visuals of Dex Horthy's `show-me` skill from [humanlayer/humanlayer](https://github.com/humanlayer/humanlayer) (Apache-2.0, the repository's licence, read on 20 December 2026); `.claude/skills/pr/CREDITS.md` credits it.
+- `tools/commentary_rag/templates/qwen3-4b-instruct-2507-4bit-50d42775.jinja`: the chat template of the model `mlx-community/Qwen3-4B-Instruct-2507-4bit` at revision `50d4277`, unchanged (Apache-2.0, Copyright 2024 Alibaba Cloud); origin, licence and retrieval date in [`tools/commentary_rag/templates/NOTICE`](tools/commentary_rag/templates/NOTICE).
+- `docs/pitch/` and `docs/presentation/`: reveal.js (MIT) and the fonts Inter and JetBrains Mono (SIL Open Font License 1.1), licences beside them.
+- `docs/diagrams/change-analyst-request-path.html`: the embedded Archify viewer (Apache-2.0 and MIT, its fonts under the SIL Open Font License 1.1; notices inside the file).
 
-[![CI](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml/badge.svg)](https://github.com/erhanuenlue/tarifhub/actions/workflows/ci.yml)
-[![Docs](https://github.com/erhanuenlue/tarifhub/actions/workflows/docs.yml/badge.svg)](https://erhanuenlue.github.io/tarifhub/)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-![Python 3.12 to 3.14](https://img.shields.io/badge/python-3.12_to_3.14-blue.svg)
-![PostgreSQL 16 with pgvector](https://img.shields.io/badge/PostgreSQL_16-pgvector-336791.svg)
-![Next.js 15](https://img.shields.io/badge/Next.js-15-black.svg)
-
-## Inherited base and this project
-
-| | Inherited base, commit `530f850` | This project, `530f850..main` |
-|---|---|---|
-| What | The platform: ingestion, frozen and versioned records, the serving API (REST, FHIR R4), semantic search, MCP tools, TarifIQ and the TarifGuard console (ADR-001 to ADR-019) | The **Change Analyst**: dated edition import, deterministic edition comparison, retrieval over the official commentaries, the change brief, the bounded evidence agent, its API, console page, native start (Claude API or a local model through Ollama) and evaluation (ADR-020 to ADR-036) |
-| Where | `services/`, `apps/tarifguard/`, `db/` | New: `tools/commentary_rag/`, `notebooks/z6-change-analyst/`, `data/manifests/`. Extended: `services/ingestion`, `services/serving`, `apps/tarifguard` (page `/change-analyst`) |
-
-`git diff --stat 530f850..main` lists every changed file in a full clone; a static list per folder, for a shallow clone or the FFHS copy, is in the account below. The full account with pull requests and evidence is in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
-
-## What it does
-
-Swiss laboratories, hospitals and insurers bill outpatient services from official lists. The Federal Office of Public Health (BAG) publishes them: the **Analysenliste** gives each laboratory analysis a position number and a number of tax points (Taxpunkte) that set its price, and the **Spezialitätenliste** holds reimbursed medicines. Both change several times a year, in different file formats, with the reasons in a separate PDF commentary.
-
-TarifHub reads these lists once, freezes every record with a version and a hash, and serves them through one API. The **Change Analyst** then answers the question each new edition raises: what changed, from which value to which, from when, and why. It compares two editions in plain code, finds the official passage behind each change, and shows both as a **change brief**. An **evidence agent** can add a written answer that cites its sources.
-
-## The one rule
-
-> **No AI computes or changes a billing value at serve time.**
-
-Models run only before a record is frozen, where they may fill non-billing fields, and in explain and search functions that never alter a value. A frozen record is immutable: its `record_hash` is a SHA-256 over the sorted canonical content, every update is a new version, and the audit log is append-only. A determinism boundary test in CI proves that no LLM client can even be imported on the value path.
-
-## Architecture
-
-[![Architecture overview: BAG sources feed the inherited base, which freezes records in PostgreSQL; the Change Analyst built in this project imports, compares, retrieves and explains](docs/diagrams/architecture-overview.png)](docs/diagrams/architecture-overview.svg)
-
-| Layer | What it does | Where | Origin |
-|---|---|---|---|
-| **L0 Ingestion** | load, parse, map, validate, score, flag, **freeze**; dated edition import and edition comparison | `services/ingestion/` | inherited, extended |
-| **L1 Serving** (TarifCore) | read-only REST and FHIR R4 API: point in time, version diff, semantic search | `services/serving/` | inherited, extended |
-| **L1 MCP** (TarifMCP) | read-only tools for AI agents: `search_tariffs`, `get_tariff`, `explain_record` | `services/mcp/` | inherited |
-| **L2 Intelligence** (TarifIQ) | deterministic rule checks over frozen records, no LLM | `services/intelligence/` | inherited |
-| **L3 Console** (TarifGuard) | search, record detail, human review, explain panel (rule-generated, no model), coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
-| **Change Analyst** | change brief without an LLM, bounded evidence agent, API, evaluation | `tools/commentary_rag/` | **new** |
-
-PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the only contract between L0 and L1. The container view and all other diagrams are in the [architecture documentation](docs/arc42/05-building-block-view.md).
-
-### How the Change Analyst answers
-
-[![Request path: a selection of positions and two editions is compared and turned into a change brief; the evidence agent gets the verified facts and the top 5 passages, may search twice, and its draft is checked against the brief](docs/diagrams/change-analyst-request-path.png)](https://erhanuenlue.github.io/tarifhub/diagrams/change-analyst-request-path.html)
-
-1. **Compare.** The user picks positions and two editions. Plain code compares the frozen records field by field.
-2. **Brief.** The change brief joins each change with the official passage that documents it. If no passage gives a reason, the reason stays open. No LLM is involved.
-3. **Search.** Retrieval ranks the commentary passages with BM25 and an e5 embedding, fused by reciprocal rank, strictly within the selected editions.
-4. **Answer.** The evidence agent may search at most twice and call the LLM at most three times. Every call is booked in a ledger with a spending limit before it is sent.
-5. **Check.** Plain code reads each statement against the brief: whether it cites a passage, its tax-point steps, denied changes and effective dates. A statement that only repeats facts the official amendment confirms is confirmed by the code itself, with the amendment's page. A statement that fails a check is held back, never rewritten.
-6. **Source check.** With a judge key, typed decision models read each remaining statement against the verbatim text of its passages, in parallel. They never touch a tariff value ([calibration](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
-7. **Release.** Only confirmed statements leave the API. "Bestätigt" means that every judge found the statement in its passages, or that the code matched every part of it against the officially confirmed brief, and that every number in it is accounted for. Any other statement appears as its number, a mark and a plain reason, without its wording; the wording stays in the run record on disk. Without `OPENAI_API_KEY` only code-confirmed facts are shown. The console shows the official change first, from the brief and not from the model ([evidence](docs/evidence/2026-12-15-verify-display.md)).
-
-### How the Change Analyst was evaluated (Z4)
-
-[![The Z4 evaluation: 20 frozen questions answered under variants A, B and C, 60 answers judged by four judges and checked against a human reference and a control of planted errors; only astra meets the ADR-036 thresholds](docs/diagrams/z4-evaluation.svg)](docs/evidence/2026-12-11-z4-primary-run.md)
-
-### Models in the product
-
-| Model | Where | Role |
-|---|---|---|
-| `claude-opus-4-8` (LLM) | `services/ingestion`, before the freeze | proposes non-billing fields through schema-constrained output; without a key a deterministic mapping runs |
-| `claude-opus-5-5` (LLM) | Change Analyst | cited answers and the evidence agent (ADR-025, ADR-026) |
-| Qwen3-4B-Instruct-2507 (local LLM) | Change Analyst, through Ollama | reads the commentary section by section during an import and is the agent's default without a key (ADR-033, ADR-035) |
-| multilingual-e5-large (embedding) | search and retrieval | ranks records and passages; tests use a deterministic stub |
-| `gpt-6-luna` and `gpt-6.3-astra` (OpenAI), `jev-1.14.0` (TypeSafe) | Change Analyst, after the code checks, only with a key | the source check: each statement against its passages; default luna and astra, chosen by a development calibration ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)) |
-| Four judges (LLM-as-a-judge) | evaluation only | score answers against a human reference; named in `tools/commentary_rag/z4/judges.json` and `judges-protected.json` (ADR-036) |
-
-Generated text is always labelled as such. A LoRA fine-tuning experiment on the local model (ADR-034, [evidence](docs/evidence/2026-12-03-z3-change-extractor.md)) and an OCR diagnostic are not part of the product path.
+**Sources.** The data are public documents of the Federal Office of Public Health (BAG): the Analysenliste with its amendments, its commentaries and its handbook, and a sample of the Spezialitätenliste. The Analysenliste documents are pinned by URL and SHA-256 in [`data/manifests/`](data/manifests/) and downloaded, not committed; the Spezialitätenliste sample is in `services/ingestion/sample-data/`. The documentation and literature behind a decision are cited in its ADR (`docs/adr/`) and evidence page (`docs/evidence/`).
 
 ## Project structure
 
 ```
 tarifhub/
+├─ README.md                  this page
+├─ ABGRENZUNG.md              the inherited base and the project work, per folder (German)
 ├─ services/
-│  ├─ ingestion/              L0, with the dated edition import and the edition comparison
-│  ├─ serving/                L1 read API (REST, FHIR R4) and search
-│  ├─ mcp/                    L1 MCP tools over the serving API
+│  ├─ ingestion/              L0 import and freeze; NEW: the dated edition import and the edition comparison
+│  ├─ serving/                L1 read API (REST, FHIR R4) and the semantic search over the tariff records
+│  ├─ mcp/                    L1 read-only MCP tools over the serving API
 │  └─ intelligence/           L2 rule checks
 ├─ apps/
-│  ├─ tarifguard/             L3 console (Next.js)
+│  ├─ tarifguard/             L3 console (Next.js); NEW: the page /change-analyst
 │  └─ kassenflow/, meldepilot/  stubs for later work, out of scope
 ├─ tools/
-│  ├─ commentary_rag/         NEW: the Change Analyst (agent, brief, API, evaluation)
-│  └─ search_eval/, bench/    evaluation and latency of the semantic search
-├─ notebooks/z6-change-analyst/  NEW: executed notebook on cost, tokens, latency and traces
-├─ data/manifests/            NEW: path, SHA-256 and download URL of each BAG document
+│  ├─ commentary_rag/         NEW: the Change Analyst (evidence answer, agent, brief, API, evaluation)
+│  ├─ search_eval/, bench/    evaluation and latency of the semantic search
+│  └─ cas_check.py, submission_check.py, ffhs_copy.py  repository checks and the FFHS copy
+├─ notebooks/z6-change-analyst/  NEW: the executed notebook: cost, tokens, latency, traces, Z4 and Z5
+├─ data/manifests/            NEW: URL and SHA-256 of every public BAG document of the Analysenliste
 ├─ db/                        schema.sql and forward-only migrations
-├─ docs/                      arc42, adr/, evidence/, diagrams/, agents/
-└─ .github/workflows/         CI and the documentation site
+├─ docs/                      arc42/, adr/, evidence/, method/, diagrams/, agents/, presentation/
+├─ .github/workflows/         CI and the documentation site
+└─ AGENTS.md, .claude/        the working rules and the setup of the coding agents
 ```
 
-NEW marks what this project added after commit `530f850`.
+NEW marks what the project work added after commit `530f850`. The other top-level folders (`knowledge/`, `prompts/`, `vault/`, `scripts/`) and `LEARNINGS.md` hold notes, prompts and helper scripts, nearly all from the inherited base.
 
-## Quick start (mock mode, no key)
+## Inherited base and project work
+
+TarifHub serves the Swiss outpatient tariff lists of the Federal Office of Public Health (BAG) as frozen, versioned records. The inherited base (commit `530f850`, submitted on 3 July 2026) is that platform, including the semantic search over the tariff records and the MCP server; the project work adds the **Change Analyst** on top of it.
+
+**What a user can ask now.** A user can ask «What changed for position 4700.00 between the editions of 1 January and 1 July 2026, from which value to which, from when, and why?», which the inherited base could not serve: it could show a frozen record and its versions and search the tariff data, but it had no dated editions to compare and none of the BAG's commentaries, so it could not say from when a change applies or why it was made. The Change Analyst answers with the official values of both editions and the commentary sentences that give the reason, each opening its original at the cited place, built by code from checked evidence; a model may decide on further searches beside it, and a model-written answer stands as a measured comparison arm. The quality of an answer is measured by retrieval metrics on the commentary passages (Recall@5, MRR@5), by blind ratings of model-written answers against required statements and gold evidence, by judge models validated against the author's reference ratings and a control of planted errors (Z4, Z5), and by the author's line-by-line judgement of twelve live answers on the current answer surface ([Evaluation](#evaluation)).
+
+| | Inherited base, commit `530f850` | Project work, `530f850..main` |
+|---|---|---|
+| What | The platform: ingestion, frozen and versioned records, the serving API (REST, FHIR R4), the semantic search over the tariff records, the MCP server, TarifIQ and the TarifGuard console (ADR-001 to ADR-019) | The **Change Analyst**: dated edition import, deterministic edition comparison, retrieval over the official commentaries, the change brief, the evidence answer that code builds, the bounded evidence agent, its API, console page, native start (Claude API or a local model through Ollama) and evaluation (ADR-021 to ADR-036 except ADR-022, which like ADR-020 is maintenance) |
+| Where | `services/`, `apps/tarifguard/`, `db/` | New: `tools/commentary_rag/`, `notebooks/z6-change-analyst/`, `data/manifests/`. Extended: `services/ingestion`, `services/serving`, `apps/tarifguard` (page `/change-analyst`) |
+
+- Per folder and module: [`ABGRENZUNG.md`](ABGRENZUNG.md) (German).
+- What changed against the interim reports, and why: [`docs/method/changes-since-interim-reports.md`](docs/method/changes-since-interim-reports.md).
+- The pull requests and evidence of each step: [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
+
+## Start: mock mode, the local route and the Claude API route
+
+Mock mode shows the console with stored data and calls no model. The local route and the Claude API route run the real Change Analyst API on the public BAG documents; they differ only in the model that searches, orders and writes for the agent, the model order and the comparison arm.
+
+### Models used
+
+| Route or role | Model ID | What it does | Read from |
+|---|---|---|---|
+| Product page, evidence answer (default on every route) | none | code builds the answer from the frozen records, the official texts and the approved commentary sentences | `tools/commentary_rag/evidence_answer.py:48` |
+| Local route (the default): agent, model order and comparison arm | `qwen3:4b-instruct-2507-q4_K_M` (Qwen3-4B-Instruct-2507 through Ollama) | decides on further searches («Agent»), orders the approved sentences («Modell ordnet»), writes the comparison arm's answer | `tools/commentary_rag/local_provider.py:65` and `:73` |
+| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles | `tools/commentary_rag/generation.py:37` |
+| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section during an import (ADR-035) | `tools/commentary_rag/analyst_api.py:2291` to `:2301`, `tools/commentary_rag/local_provider.py:65` |
+| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3` | ranks passages together with BM25; the questions of the evidence answer are embedded once, offline | `tools/commentary_rag/analyst_provision.py:72` to `:73`, `tools/commentary_rag/evidence_queries.json:7` |
+| Source check of the comparison arm, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request | reads each statement of a model-written answer against its passages | `tools/commentary_rag/claim_verifier.json:7`, `:13`, `:25`, `:37` |
+| Second check of the comparison arm, both routes | `gpt-6.3-astra`, effort `high` (variant V1b) | can only withhold a statement that the source check released | `tools/commentary_rag/second_check.json:3` to `:4`, `tools/commentary_rag/judge_v2.json:8` to `:9` |
+| Pre-freeze field proposals (inherited base) | `claude-opus-4-8` | proposes non-billing fields before the freeze; without a key a deterministic mapping runs | `services/ingestion/src/tarifhub_ingest/config.py:27` |
+| Semantic search over the tariff records (inherited base) | `intfloat/multilingual-e5-large` | ranks records; the tests use a deterministic stub | `services/ingestion/src/tarifhub_ingest/embeddings/embedder.py:127` |
+| Evaluation only: the Z4 answers | `claude-opus-5-5`, effort `high` | answered the frozen questions under the variants A, B and C | `tools/commentary_rag/z4/z4_live.py:198` (`generation.MODEL`, `tools/commentary_rag/generation.py:37`) |
+| Evaluation only: the Z4 judges | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` | scored the answers against the human reference | `tools/commentary_rag/z4/judges-protected.json:10`, `:21`, `:35`, `:44` |
+| Experiment only: the Z3 LoRA extractor | `mlx-community/Qwen3-4B-Instruct-2507-4bit`, revision `50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b` | base model of the LoRA experiment (ADR-034), not on the product path | `tools/commentary_rag/change_extractor.py:39` to `:40` |
+
+The providers called are Anthropic (the Claude API route and the Z4 answers), OpenAI and TypeSafe (the checks of the comparison arm and the Z4 judges) and Google (a Z4 judge only); on the local route without a check key nothing leaves the machine, because Ollama runs locally. Only public BAG material is sent to them: a question about a tariff position, values and passages of the public BAG lists and commentaries and, for the checks, the model's own statements about them; no personal or patient data.
+
+### Mock mode: no key, no model
 
 You need a POSIX shell and [Node.js](https://nodejs.org/) 22 with npm 10. Run both lines from the repository root:
 
@@ -131,15 +100,54 @@ You need a POSIX shell and [Node.js](https://nodejs.org/) 22 with npm 10. Run bo
 (cd apps/tarifguard && npm run dev:mock)
 ```
 
-Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and the console; Ctrl-C stops all three. No backend, no container and no model is involved:
+Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and the console; Ctrl-C stops all three. No backend, no container and no model is involved, and the page says so: a banner that starts with «Mock-Modus:» stands above it, a stored agent answer carries the chip «gespeicherte Antwort (Wiedergabe)» and a hand-written one «Mock-Antwort (Testdaten, nicht erzeugt)». A mock answer is never a model run.
 
 | Page | Shows |
 |---|---|
-| `/change-analyst` | a brief, a comparison and an import recorded from the real Change Analyst API over public BAG documents; the agent's answers are recorded or hand-written fixtures |
+| `/change-analyst` | evidence answers, a brief, a comparison and an import recorded from the real Change Analyst API over public BAG documents (the evidence answers with test approvals, not the author's); the agent's answers are recorded or hand-written fixtures |
 | `/search`, `/explain`, `/coding-check` | hand-written example records |
 | `/review` | the built-in review queue; decisions are not stored |
 
-**Real records, still offline.** This needs [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, which downloads Python if it is missing (3.12 to 3.14; 3.15 has no `psycopg-binary` wheel yet). It freezes the bundled Spezialitätenliste sample (three records) in a scratch SQLite database and serves it on port 8000:
+### The local route and the Claude API route
+
+Both routes need:
+
+- [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, Node.js 22 with npm 10, and poppler (`brew install poppler`) for `pdftotext`, `pdfinfo` and `pdftoppm`.
+- Ollama (`brew install ollama`, or the app from ollama.com) with the pinned model, pulled once (about 2.5 GB, no key, no cost): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. The Claude API route needs it too: the section reading of every import always asks the local model (`_reader()` in `tools/commentary_rag/analyst_api.py`), whichever route the agent uses.
+- About 2.1 GB for the pinned e5 revision and 24 MB for the BAG originals, which the provisioning step downloads once.
+
+Docker was removed from the repository on 13 December 2026: the API, the console and the local model run as native processes. In a first terminal, from the repository root, set up both databases, provision the originals and the January edition (no key, no AI step) and start the API on the local route:
+
+```bash
+export TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db"
+export TARIFHUB_ANALYST_STORE_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-analyst-store.db"
+env -u ANTHROPIC_API_KEY UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --extra ai --extra dev --extra trace \
+  python tools/commentary_rag/analyst_provision.py --start-manifest data/manifests/bag-al-start.json
+HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace \
+  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+```
+
+In a second terminal, from the repository root, start the console and open <http://127.0.0.1:3000/change-analyst>; the page offers "Fassung 1. Juli 2026 importieren":
+
+```bash
+(cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1)
+```
+
+**The Claude API route.** Your key lives in the file `.env` at the repository root, which you create from the template with `cp .env.example .env`; Git ignores it (`.gitignore`, line 22) and no key is committed. The variable names are in [`docs/agents/environment.md`](docs/agents/environment.md). Put `ANTHROPIC_API_KEY` into `.env`, then start the API of the first terminal like this instead, with a dollar limit of your choice above 0:
+
+```bash
+TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=2 HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
+  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --extra trace --env-file .env \
+  uvicorn analyst_api:app --app-dir tools/commentary_rag --host 127.0.0.1 --port 8090
+```
+
+Without the key, or with a limit of 0, a Claude call answers 503 «Claude nicht freigegeben». On both routes the product page first shows the evidence answer, which calls no model; the model runs when you choose «Agent» or «Modell ordnet» on the page, or open the comparison arm `/change-analyst/vergleichsarm`. The steps, their measured times, how to pick another local model and the checks are in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start".
+
+### The inherited base with real records, offline
+
+This freezes the bundled Spezialitätenliste sample (three records) in a scratch SQLite database and serves it on port 8000. uv downloads Python if it is missing (3.12 to 3.14; 3.15 has no `psycopg-binary` wheel yet):
 
 ```bash
 export UV_PYTHON=3.14
@@ -156,22 +164,18 @@ Stop the mock start, then point the console at it from a second terminal:
 (cd apps/tarifguard && SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev)
 ```
 
-**The Change Analyst on the real documents.** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), section "Start", has the prerequisites and the commands of the native start: the API on port 8090 and the console on port 3000, after a provisioning step that downloads the public BAG originals the manifest pins (by URL and SHA-256) and the pinned e5 revision once. By default the agent uses a local model through Ollama (`ollama pull qwen3:4b-instruct-2507-q4_K_M`, about 2.5 GB; no key, no cost); Claude needs your own key and a dollar limit above 0. The same page says how to pick another local model. Docker is not needed and not supported. The mock start above calls no model: its answers are stored fixtures, recorded from runs of the real API or hand-written, so a mock answer is never mistaken for a model run (the console marks it "gespeicherte Antwort (Wiedergabe)").
+### Research runs with your own keys
 
-## With your own API keys
-
-Configuration comes from environment variables only: `cp .env.example .env` and fill in what you need. `.env` is ignored by Git and no key is committed.
+Configuration comes from environment variables only, read from your git-ignored `.env`.
 
 | Variable | Used for |
 |---|---|
-| `ANTHROPIC_API_KEY` | field proposals before the freeze, cited answers and the evidence agent |
-| `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` | switch the console's agent from the local model to Claude, with a spending limit above 0 |
-| `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the agent's answer (on when a key is set; without `OPENAI_API_KEY` only code-confirmed facts are shown), and judges of the evaluation |
+| `ANTHROPIC_API_KEY` | field proposals before the freeze, the Claude API route and the research runs |
+| `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` | switch the API's agent from the local model to Claude, with a spending limit above 0 |
+| `OPENAI_API_KEY`, `TYPESAFE_API_KEY` | the source check of the comparison arm (on when a key is set; without `OPENAI_API_KEY` only code-confirmed facts are shown there), and judges of the evaluation |
 | `TARIFHUB_ANALYST_VERIFIER` | the source check: unset or `auto` (default judges with a key), `off`, or a list such as `luna,jev,astra` |
-| `TARIFHUB_ANALYST_SECOND_CHECK` | the second check of the agent's answer, which needs `OPENAI_API_KEY`: unset is `enforced` on both routes; `shadow` only records it, `baseline` switches it off |
+| `TARIFHUB_ANALYST_SECOND_CHECK` | the second check of the comparison arm, which needs `OPENAI_API_KEY`: unset is `enforced` on both routes; `shadow` only records it, `baseline` switches it off |
 | `GEMINI_API_KEY` | a judge of the evaluation only |
-
-With a judge key the statements of an agent answer and the text of their passages (public BAG commentary) go to OpenAI or TypeSafe; with the local model and no judge key nothing leaves the machine. Details in [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md), sections "The source check" and "The second check".
 
 Paid runs are guarded: each component books its cost in its own ledger with a limit and refuses a run that would exceed it. `prepare` is offline, only `run` calls a model. One cited answer:
 
@@ -191,6 +195,51 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-ven
 
 Both need the cached e5 model and the BAG commentaries listed in `data/manifests/`. `--condition agent` uses the evidence agent instead of the fixed passages. All commands and limits are in [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md).
 
+## What it does
+
+Swiss laboratories, hospitals and insurers bill outpatient services from official lists. The Federal Office of Public Health (BAG) publishes them: the **Analysenliste** gives each laboratory analysis a position number and a number of tax points (Taxpunkte) that set its price, and the **Spezialitätenliste** holds reimbursed medicines. Both change several times a year, in different file formats, with the reasons in a separate PDF commentary.
+
+TarifHub reads these lists once, freezes every record with a version and a hash, and serves them through one API. The **Change Analyst** then answers the question each new edition raises: what changed, from which value to which, from when, and why. It compares two editions in plain code, finds the official passage behind each change, and builds the answer from that checked evidence.
+
+### The one rule
+
+> **No AI computes or changes a billing value at serve time.**
+
+Models run only before a record is frozen, where they may fill non-billing fields, and in explain and search functions that never alter a value. A frozen record is immutable: its `record_hash` is a SHA-256 over the sorted canonical content, every update is a new version, and the audit log is append-only. A determinism boundary test in CI proves that no LLM client can even be imported on the value path.
+
+## Architecture
+
+[![Architecture overview: BAG sources feed the inherited base, which freezes records in PostgreSQL; the Change Analyst built in the project work imports, compares, retrieves and explains](docs/diagrams/architecture-overview.png)](docs/diagrams/architecture-overview.svg)
+
+| Layer | What it does | Where | Origin |
+|---|---|---|---|
+| **L0 Ingestion** | load, parse, map, validate, score, flag, **freeze**; dated edition import and edition comparison | `services/ingestion/` | inherited, extended |
+| **L1 Serving** (TarifCore) | read-only REST and FHIR R4 API: point in time, version diff, semantic search over the tariff records | `services/serving/` | inherited, extended |
+| **L1 MCP** (TarifMCP) | read-only tools for AI agents: `search_tariffs`, `get_tariff`, `explain_record` | `services/mcp/` | inherited |
+| **L2 Intelligence** (TarifIQ) | deterministic rule checks over frozen records, no LLM | `services/intelligence/` | inherited |
+| **L3 Console** (TarifGuard) | search, record detail, human review, explain panel (rule-generated, no model), coding check, **Change Analyst page** | `apps/tarifguard/` | inherited, extended |
+| **Change Analyst** | change brief and evidence answer without an LLM, bounded evidence agent, API, evaluation | `tools/commentary_rag/` | **new** |
+
+PostgreSQL 16 with pgvector (`db/`, mirrored in SQLite for offline tests) is the only contract between L0 and L1. The container view and all other diagrams are in the [architecture documentation](docs/arc42/05-building-block-view.md).
+
+### How the Change Analyst answers
+
+On the product page `/change-analyst` the reader picks the prepared comparison of 1 January and 1 July 2026 and a question about one position or a pair of positions.
+
+1. **Compare.** Plain code compares the frozen records of both editions field by field.
+2. **Brief.** The change brief joins each change with the official passage that documents it. If no passage gives a reason, the reason stays open. No LLM is involved.
+3. **Evidence answer.** Code builds the answer from checked evidence only: the tax points of both frozen records, the official texts before and after, and the commentary sentences the author approved one by one, each opening its original at the marked place. Where evidence or an approval is missing, a fixed notice stands. No model writes, orders or checks anything on this path ([evidence](docs/evidence/2026-12-20-evidence-answer.md)).
+4. **Search.** The simple search, the default, records one hybrid ranking of 10 passages (BM25 and an e5 embedding, fused by reciprocal rank, strictly within the selected editions). With «Agent» a model decides whether to search again and with which words, at most twice; code runs each search and the page shows counts, ranks and passage IDs, never the model's words. With «Modell ordnet» a model may reorder the approved sentences within one position and role; anything but a complete permutation keeps the fixed order. Neither changes what is shown or approved ([evidence](docs/evidence/2026-12-20-agent-live/README.md)).
+5. **Comparison arm.** `/change-analyst/vergleichsarm` keeps the earlier path, labelled as such: the model writes the answer from the verified facts and the top passages, may search at most twice and call the LLM at most three times, each call booked in a ledger with a spending limit before it is sent. Plain code reads each statement against the brief, the source check and the second check read it against the verbatim text of its passages, and only confirmed statements are shown ([calibration](docs/evidence/2026-12-14-claim-verifier-calibration.md), [second check](docs/evidence/2026-12-17-judge-v2-evaluation.md)). The figure shows this path.
+
+[![Request path of the comparison arm: a selection of positions and two editions is compared and turned into a change brief; the evidence agent gets the verified facts and the top 5 passages, may search twice, and its draft is checked against the brief](docs/diagrams/change-analyst-request-path.png)](docs/diagrams/change-analyst-request-path.png)
+
+### How the Change Analyst was evaluated (Z4)
+
+[![The Z4 evaluation: 20 frozen questions answered under variants A, B and C, 60 answers judged by four judges and checked against a human reference and a control of planted errors; only astra meets the ADR-036 thresholds](docs/diagrams/z4-evaluation.svg)](docs/evidence/2026-12-11-z4-primary-run.md)
+
+Generated text is always labelled as such. A LoRA fine-tuning experiment on the local model (ADR-034, [evidence](docs/evidence/2026-12-03-z3-change-extractor.md)) and an OCR diagnostic are not part of the product path.
+
 ## Tests
 
 All suites run offline, without a container or a key. The Change Analyst suite also needs `pdftotext` (Poppler). From the repository root:
@@ -205,19 +254,20 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 (cd apps/tarifguard && npm ci && npx playwright install chromium && npm test)
 ```
 
-On Linux, use `npx playwright install --with-deps chromium`. Results on 11 December 2026 (macOS, Python 3.14, Node 22):
+On Linux, use `npx playwright install --with-deps chromium`. Results of the latest green CI run on `main` when this page was written: run 50684727783 on commit `45bebe0`, 20 December 2026 (Ubuntu 26.04, Python 3.14, Node 22.24):
 
 | Suite | Result |
 |---|---|
 | `services/serving` | 125 passed, 2 skipped |
-| `services/ingestion` | 356 passed, 4 skipped |
+| `services/ingestion` | 357 passed, 3 skipped |
 | `services/mcp` | 17 passed |
 | `services/intelligence` | 63 passed |
-| `tools/commentary_rag` (Change Analyst) | 2,270 passed (13 December 2026) |
-| `apps/tarifguard`, Vitest | 85 passed in 12 files |
-| `apps/tarifguard`, Playwright | 36 passed, 28 skipped |
+| `tools/commentary_rag` (Change Analyst) | 4,761 passed |
+| `apps/tarifguard`, Vitest | 323 passed in 28 files |
+| `apps/tarifguard`, Playwright | 115 passed, 28 skipped |
+| PostgreSQL legs (job `python-parity`, PostgreSQL 16 with pgvector) | 130 Postgres tests of the manifest import, the edition comparison and the editions API passed, none skipped; the read parity suite passed |
 
-Skipped tests are expected on a clone. Five Python tests need a PostgreSQL server (`TARIFHUB_PG_TEST_URL`) and one a Linux file system. The skipped Playwright tests compare pixels with a public BAG PDF that is not committed, or capture screenshots. CI also runs ruff, gitleaks, Trivy and Syft. The triage of known `npm` advisories is in [`apps/tarifguard/SECURITY.md`](apps/tarifguard/SECURITY.md).
+The counts of the four services come from the progress lines of the job log, which prints no summary line. Skipped tests are expected on a clone: the skipped Python tests need a PostgreSQL server (`TARIFHUB_PG_TEST_URL`), and on macOS one more needs a Linux file system. The skipped Playwright tests compare pixels with a public BAG PDF that is not committed, or capture screenshots. CI also runs ruff, gitleaks, Trivy and Syft. The triage of known `npm` advisories is in [`apps/tarifguard/SECURITY.md`](apps/tarifguard/SECURITY.md).
 
 ## Evaluation
 
@@ -230,14 +280,15 @@ Each step was planned and frozen before its run, has its own ledger and an evide
 | Phase 4, coverage | an explicit coverage decision of the agent, one live repetition over 19 cases | three conditions solve 18 of 19 each; the planned main result was not demonstrated, closed as exploratory | [offline](docs/evidence/2026-11-25-phase4-coverage-decision-offline.md), [books](docs/evidence/2026-11-26-phase4-repetition-books-offline.md), ADR-027, ADR-028 |
 | Z3, LoRA extractor | base model against three LoRA seeds (exploratory), 17 development gold entries | the three seeds find 2, 0 and 1 of 17, the base model 0 under the frozen contract; H2 is not decidable on this material | [evidence](docs/evidence/2026-12-03-z3-change-extractor.md), ADR-034 |
 | Z4 and Z5, judges | three answer variants on unseen material, scored by four judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, no `ja` to 20 planted errors); by its verdicts B 19, A 18, C 16 `ja` of 20, no demonstrated difference (one rater, 20 answers, five families) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
-| Z6, operation | cost, tokens, latency and traces of the Change Analyst | executed notebook with its data | [notebook](notebooks/z6-change-analyst/README.md) |
+| Answer surface, live | twelve live answers on both routes on 20 December 2026, every shown line judged by the author (not blinded) | 122 of 122 lines with a source are backed by it, 116 of 140 lines fit the question, 10 of 12 answers are complete; the agent's search decision is measured, not evaluated (one run per cell) | [evidence](docs/evidence/2026-12-20-agent-live/README.md) |
+| Z6, operation | cost, tokens, latency and traces of the Change Analyst, with Z4 and Z5 | executed notebook with its data; every output names its origin and exact model | [notebook](notebooks/z6-change-analyst/README.md) |
 
 These are observations on a few cases checked by one person, not estimates for other questions. The limits are listed in [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md#limitations).
 
 ## Documentation
 
-- **Documentation site:** <https://erhanuenlue.github.io/tarifhub/>, built from `docs/` (arc42, MkDocs Material)
-- **Decisions:** [`docs/adr/`](docs/adr/), 36 ADRs: 001 to 019 from the inherited base, 020 to 036 from this project
+- **Documentation site:** <https://erhanuenlue.github.io/tarifhub/>, built from [`docs/`](docs/index.md) (arc42, MkDocs Material)
+- **Decisions:** [`docs/adr/`](docs/adr/), 36 ADRs: 001 to 019 from the inherited base, 020 to 036 from the project work
 - **Evidence:** [`docs/evidence/`](docs/evidence/), one page per run or check
 - **Change Analyst:** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md) for the commands, [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md) for the full reference
 - **Contributing:** [`AGENTS.md`](AGENTS.md) holds the rule, the freeze line, the commands and the workflow
