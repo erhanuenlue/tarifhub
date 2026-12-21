@@ -13,8 +13,11 @@ geprüften PDF-Bytes auf derselben Seite genau diese Ziffern im selben Wortrecht
 erkennt. Innerhalb eines gespeicherten Wortes werden die beiden Teile ohne Leerzeichen verbunden.
 
 Die Lesereihenfolge kommt aus `pdftotext -bbox-layout`. Die Erkennung liest `-bbox` und prüft Schriftgrösse
-und Fussnote auf derselben Seite. Die beiden Ausgaben werden über Wort und Koordinaten verbunden, weil ihre
-Lesereihenfolgen voneinander abweichen können. Der gespeicherte Satz und seine Offsets bleiben unverändert.
+und Fussnote auf derselben Seite. Sie gibt Seite, Nummer und den Text vor und nach dem Zeichen auf seiner
+Zeile zurück. `evidence_cut.marker_boxes` liest die Wortrechtecke derselben PDF-Bytes mit derselben
+Zeilengruppierung erneut. Nur bei genau einer passenden Stelle übernimmt die Seitenprüfung das Wort und
+alle vier Koordinaten in die Lesereihenfolge. Bei mehrdeutiger Zuordnung bleibt die Zahl stehen.
+Der gespeicherte Satz und seine Offsets bleiben unverändert.
 
 Eine Brücke über einen anderen Satz (Nachbarbrücke d oder Abschnittsbrücke e) verlangt weiterhin die strenge
 Seitenprüfung. Dafür bleiben die Ziffern als normaler Text an ihren Stellen stehen. Nur wenn die Seite dieselben
@@ -99,14 +102,55 @@ Die acht geänderten Testantworten der Konsole benutzen weiterhin eigene Testent
 Laufkennungen und Zeitstempeln ändern sich dort nur die Bogen-ID und bei 4700.00 zwei Fälle von
 «Seitenprüfung fehlgeschlagen» zu «offen». Die beiden Freigaben des Autors gelten für die echte Installation.
 
+## Unabhängige Prüfung und Korrektur
+
+Erhan liess Gemini den gesamten Diff `c40bfc3b..21ec864` prüfen. Der übermittelte Bericht nennt keine
+Modellversion. Bei (a) übersprungenen Wörtern, (b) fehlenden echten Zahlen, (c) sichtbaren Zeichen und
+(d) Änderungen an anderen Entscheidungszeilen fand Gemini keinen Verstoss. Für (e) stimmten Seitenprüfung
+und Basiskarten überein. Beim Vergleich von Offline-Test und Installation fand Gemini **F1**.
+
+**F1 · Suche nach einem Neuimport und Wiederimport.** Die erste Fassung ergänzte in
+`section_reader._layout` das Wortrechteck am Marker. Der Quelltext dieser Funktion geht über
+`product_passages.source_sha256()` in die Einstellungen des Passagenindex ein. Damit trug ein neuer
+Index andere Einstellungen als die gespeicherten Fragenvektoren. Der bisherige API-Test erzeugte seine
+Fragenvektoren beim Testlauf neu. Die erste Browserprüfung benutzte einen bereits aufgebauten Index.
+Beide Prüfungen verdeckten die Abweichung.
+
+| Probe auf diesem Mac mit pdftotext 26.02.0 | Geprüfter Commit `21ec864` | Nach der Korrektur |
+| --- | --- | --- |
+| Mitgelieferter Test, frischer Import mit e5-Ersatz und eingecheckten Fragenvektoren | «nicht ermittelt» | «ausgeführt» |
+| Neue SQLite-Dateien, beide Ausgaben 2026, lokales e5 und lokale Abschnittslesung | Import erfolgreich, Suche «nicht ermittelt» | Import erfolgreich, Suche «ausgeführt» |
+| Wiederimport auf Kopie des ursprünglichen Stores | Abbruch im Schritt Index mit `index_failed` | Erfolgreich, Revision 1 beibehalten, null neue Abschnittslesungen |
+
+Die Korrektur stellt `section_reader.py` vollständig auf den Stand vor diesem PR zurück.
+Der Einstellungs-Hash wechselt von `ada989aa586037adb31726cfc812749ca8e95dc36c5651900623426dd5167af4`
+zurück auf `696faf1eb4dc8113c3d0b0a901131bf78b201fe7b0f6253dec191bc5fdf77a19`.
+Das Schema `analyst_index_v3` und `evidence_queries.json` bleiben unverändert.
+Der mitgelieferte Regressionstest bleibt in `test_evidence_queries_sync.py`. Ein weiterer Test prüft
+zwei gleichlautende Zeilen mit einer hochgestellten und einer normal grossen Ziffer.
+
+Auf beiden Installationen meldete die Suche für 4700.00 und Paar A über `/search`, `/agent` und
+`/order` «ausgeführt». Die optionalen Modellschritte blieben ohne Schlüssel und mit Limit null
+ausgeschaltet. Der Neuimport verwendete für die zehn Abschnitte das lokale Modell. Gegenüber der
+älteren Store-Kopie unterschieden sich einzelne Modellbegründungen für 1368.00 und 4700.00 sowie
+die Erklärung, weshalb das Handbuch im Produktindex fehlt. Die beiden Neuimporte vor und nach der
+Korrektur zeigten dieselbe Erklärung zum Handbuch.
+
+Der Bogen, die Freigaben, die Passagen und die 15 Testantworten der Konsole stimmten auf beiden
+Installationen überein, bei den Antworten bis auf Lauf-ID und Zeitstempel. Der Wiederimport reproduzierte
+auch die vollständige Offline-Datei. Playwright prüfte auf beiden Installationen erneut 4700.00 und
+Paar A. In allen vier Fällen zeigte Revision 2 «ausgeführt». Alle 16 beziehungsweise 36 Quellen
+öffneten mit Markierung. Die gezielte Nachprüfung von F1 durch Gemini steht aus.
+
 ## Lokale Prüfungen
 
 Der erste Gesamtlauf scheiterte an der Testsperre für den gesamten Abschnittsleser. Die API braucht
 die PDF-Erkennung auch für die Anzeige. Der Testaufbau in `test_evidence_route.py` lässt dafür nur
 die Layoutfunktionen und ihre Datentypen zu. Modell, Anbieter und Bewertung bleiben im Test gesperrt.
 
-Im abschliessenden Lauf bestanden alle 4’914 Python-Tests aus 113 Dateien. Der Abgleich der Test-IDs
-mit `--collect-only` ergab keine Lücke. 4’739 Tests liefen in drei Gruppen im Worktree. Die 175 Tests,
+Vor der unabhängigen Prüfung bestanden alle 4’914 Python-Tests aus 113 Dateien, nach der Korrektur
+alle 4’916 aus 114 Dateien. Der Abgleich der Test-IDs mit `--collect-only` ergab keine Lücke.
+4’741 Tests liefen in drei Gruppen im Worktree. Die 175 Tests,
 die synthetische Ausgaben in Git-Arbeitsverzeichnissen ablehnen, liefen mit eigenem temporärem Pfad
 ausserhalb von Git. Die Kopie des gespeicherten Vergleichs blieb im Worktree.
 
@@ -115,6 +159,12 @@ Lint, Build, 425 Vitest-Fälle und 156 Playwright-Fälle. Die optionale Aufnahme
 Architekturdokumentation war ausgeschaltet.
 
 ## Wiederholen
+
+Den Regressionstest mit frischem Testimport und den gespeicherten Fragenvektoren startet
+`scripts/analyst python -m pytest tools/commentary_rag/test_evidence_queries_sync.py -q`.
+Er verwendet einen e5-Ersatz mit den aufgezeichneten Modelldaten und gleicht die Parser-Version
+für die Portabilität des Tests ab. Bei den beiden Importproben auf diesem Mac liefen der installierte
+Parser und das lokale e5 ohne Ersatz.
 
 Die Befehle für den Aufbau benötigen die geprüften Originale vom 1. Januar und 1. Juli 2026 sowie eine
 Arbeitskopie des gespeicherten Vergleichs. Beide Datenbankvariablen zeigen hier auf diese Kopie.

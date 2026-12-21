@@ -365,11 +365,37 @@ class FootnoteMark(str):
     """A page token identified by section_reader, retained at its original word index."""
 
 
+def marker_boxes(data: bytes) -> dict[int, set[section_reader.Word]]:
+    """Locate the reader's calls without changing the layout code hashed by the passage index.
+
+    The reader returns each call's page, number and complete line context. Recover its box
+    from the same bbox words and line grouping. An ambiguous location authorises no skip.
+    """
+    marks = section_reader.markers(data)
+    if not marks:
+        return {}
+    pages = section_reader._pages_of_words(data, "pdftotext")
+    boxes: dict[int, set[section_reader.Word]] = {}
+    for mark in marks:
+        matches = []
+        for line in section_reader._lines(pages[mark.page - 1]):
+            for i, word in enumerate(line):
+                if not word[0].isdecimal() or int(word[0]) != mark.number:
+                    continue
+                before = " ".join(w[0] for w in line[:i])
+                after = " ".join(w[0] for w in line[i + 1 :])
+                if (before, after) == (mark.before, mark.after):
+                    matches.append(word)
+        if len(matches) == 1 and matches[0][0] == str(mark.number):
+            boxes.setdefault(mark.page, set()).add(matches[0])
+    return boxes
+
+
 def page_tokens(
-    words: Sequence[section_reader.Word], page: int, marks: Sequence[section_reader.Marker]
+    words: Sequence[section_reader.Word], page: int, marks: Mapping[int, set[section_reader.Word]]
 ) -> list[str]:
     """Match the exact PDF word box across poppler's bbox and bbox-layout reading orders."""
-    calls = {m.word for m in marks if m.page == page and m.word[0] == str(m.number)}
+    calls = marks.get(page, set())
     return [FootnoteMark(w[0]) if w in calls else w[0] for w in words]
 
 
@@ -541,7 +567,7 @@ class PdfLayout:
 
     def __init__(self, documents: Mapping[str, bytes]) -> None:
         self._documents = dict(documents)
-        self._marks: dict[str, list[section_reader.Marker]] = {}
+        self._marks: dict[str, dict[int, set[section_reader.Word]]] = {}
         self._lines: dict[tuple[str, int], list[_Line]] = {}
 
     def lines(self, document_sha256: str, page: int) -> list[_Line]:
@@ -560,7 +586,7 @@ class PdfLayout:
                 raise RuntimeError(f"pdftotext could not read page {page}")
             root = ET.fromstring(result.stdout)
             if document_sha256 not in self._marks:
-                self._marks[document_sha256] = section_reader.markers(data)
+                self._marks[document_sha256] = marker_boxes(data)
             lines = []
             for line in root.iter(f"{_NS}line"):
                 words = [

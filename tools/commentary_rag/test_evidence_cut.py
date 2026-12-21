@@ -229,11 +229,22 @@ def test_only_section_reader_can_identify_a_mark(monkeypatch, digit_height, note
     ]
     foot = [(note, 0, 60, 5, 65), ("Text", 10, 60, 30, 68)] if note else []
     monkeypatch.setattr(section_reader, "_pages_of_words", lambda *_: [body + foot])
-    marks = section_reader.markers(b"synthetic")
+    marks = ec.marker_boxes(b"synthetic")
     assert ec.spelled(ec.page_tokens(body, 1, marks), "Von 2019 bis 2023") == expected
     assert ec.spelled(ec.page_tokens(body, 2, marks), "Von 2019 bis 2023") == []
     shifted = [*body[:2], ("3", 37, 0, 40, digit_height), *body[3:]]
     assert ec.spelled(ec.page_tokens(shifted, 1, marks), "Von 2019 bis 2023") == []
+
+
+def test_identical_line_context_cannot_turn_a_regular_digit_into_a_call(monkeypatch):
+    import section_reader  # noqa: PLC0415
+
+    call = [("Jahr", 0, 0, 15, 10), ("3", 16, 0, 19, 6), ("bis", 20, 0, 30, 10)]
+    regular = [("Jahr", 0, 20, 15, 30), ("3", 16, 20, 19, 30), ("bis", 20, 20, 30, 30)]
+    foot = [("3", 0, 60, 5, 65), ("Text", 10, 60, 30, 68)]
+    monkeypatch.setattr(section_reader, "_pages_of_words", lambda *_: [call + regular + foot])
+    assert len(section_reader.markers(b"synthetic")) == 1
+    assert ec.spelled(ec.page_tokens(call + regular, 1, ec.marker_boxes(b"synthetic")), "Jahr bis") == []
 
 
 def test_the_occurrence_of_an_equal_sentence_counts_in_reading_order() -> None:
