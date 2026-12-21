@@ -140,7 +140,31 @@ Der Bogen, die Freigaben, die Passagen und die 15 Testantworten der Konsole stim
 Installationen überein, bei den Antworten bis auf Lauf-ID und Zeitstempel. Der Wiederimport reproduzierte
 auch die vollständige Offline-Datei. Playwright prüfte auf beiden Installationen erneut 4700.00 und
 Paar A. In allen vier Fällen zeigte Revision 2 «ausgeführt». Alle 16 beziehungsweise 36 Quellen
-öffneten mit Markierung. Die gezielte Nachprüfung von F1 durch Gemini steht aus.
+öffneten mit Markierung.
+
+### Nachprüfung von F1
+
+Erhan liess Claude Opus 5.6 in T3 Code die Korrektur `21ec864..cb4919f` prüfen, nachdem Gemini
+sein Nutzungslimit erreicht hatte. Claude las die Dateien in einem frischen Klon ohne Remote und
+führte keine Befehle oder Tests aus. Die Angaben zu den Testläufen und Importproben stammen aus
+dieser Notiz. Der Bericht bestätigt die Behebung von F1 und sieht bei den Fragen (a) bis (e)
+keinen neuen Verstoss. Es bleibt kein Befund der Stufen P1, P2 oder P3.
+
+Die Nachprüfung gilt für die gepinnten Daten und `pdftotext` 26.02.0. Beim Wiederimport prüfte Claude
+den Vergleich der Einstellungs-Hashes im Code. Die lokale Importprobe steht in der Tabelle oben.
+Die Januarseite mit dem Zeichen war in den Offline-Daten des Klons nicht enthalten. Vor dem Merge
+ergab `git diff c40bfc3b..cb4919f -- tools/commentary_rag/section_reader.py` auf diesem Mac keine
+Änderung. Der lokal berechnete Einstellungs-Hash stimmte vollständig mit dem oben genannten
+ursprünglichen Wert und den gespeicherten Fragenvektoren überein.
+
+Zwei Grenzen sind beim Betrieb zu beachten.
+
+- **Andere Poppler-Versionen.** Der Regressionstest setzt die aufgezeichnete Parser-Version ein.
+  Die Installation verwendet die lokale Version. Weicht dadurch der Einstellungs-Hash ab, kann die
+  Suche trotz bestandenem Test «nicht ermittelt» melden.
+- **Probe-Stores aus `21ec864`.** Mit diesem Stand neu aufgebaute Indizes tragen den abweichenden
+  Hash `ada989aa…`. Diese Stores dürfen nicht weiterverwendet werden. Mit der Korrektur scheitert
+  dort der Wiederimport und die Suche meldet «nicht ermittelt».
 
 ## Lokale Prüfungen
 
