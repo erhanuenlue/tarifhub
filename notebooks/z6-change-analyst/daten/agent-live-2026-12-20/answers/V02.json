@@ -1,0 +1,232 @@
+{
+  "tag": "V02",
+  "codes": [
+    "4700.00",
+    "1368.00"
+  ],
+  "status": 200,
+  "outcome": "answer",
+  "run_id": "ca-20261220T121856Z-0f986844",
+  "elapsed_ms": 62621,
+  "label": {
+    "origin": "LIVE",
+    "route": "Claude API",
+    "model": "claude-opus-5-5",
+    "date": "20. Dezember 2026",
+    "id": "ca-20261220T121856Z-0f986844",
+    "outcome": null,
+    "headline": "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem."
+  },
+  "model": "claude-opus-5-5",
+  "route": "claude",
+  "usage": {
+    "calls": 2,
+    "input_tokens": 17166,
+    "output_tokens": 4588,
+    "counted_input_tokens": 17166
+  },
+  "accounting": {
+    "accounts": [
+      {
+        "provider": "anthropic",
+        "who": "answering model claude-opus-5-5",
+        "requests": 4,
+        "attempts": 1,
+        "cost_usd": 0.160424
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6-luna",
+        "requests": 14,
+        "attempts": 14,
+        "failed": 0,
+        "cost_usd": 0.001732
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6.3-astra",
+        "requests": 1,
+        "attempts": 1,
+        "failed": 0,
+        "cost_usd": 0.07804
+      },
+      {
+        "provider": "openai",
+        "who": "second check V1b gpt-6.3-astra (enforced)",
+        "requests": 12,
+        "attempts": 12,
+        "failed": 0,
+        "cost_usd": 0.523872
+      }
+    ],
+    "total_usd": 0.764068
+  },
+  "released": 12,
+  "opened": [
+    {
+      "n": 1,
+      "label": "Änderungsdokument S. 25 öffnen",
+      "ms": 164,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "label": "Änderungsdokument S. 11 öffnen",
+      "ms": 163,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "label": "Kommentar S. 6",
+      "ms": 138,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "label": "Kommentar S. 6",
+      "ms": 145,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "label": "Kommentar S. 7",
+      "ms": 138,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "label": "Kommentar S. 4",
+      "ms": 143,
+      "ok": true
+    },
+    {
+      "n": 7,
+      "label": "Kommentar S. 6",
+      "ms": 147,
+      "ok": true
+    },
+    {
+      "n": 8,
+      "label": "Kommentar S. 4",
+      "ms": 138,
+      "ok": true
+    },
+    {
+      "n": 9,
+      "label": "Kommentar S. 6",
+      "ms": 146,
+      "ok": true
+    },
+    {
+      "n": 10,
+      "label": "Kommentar S. 5",
+      "ms": 134,
+      "ok": true
+    },
+    {
+      "n": 11,
+      "label": "Kommentar S. 4",
+      "ms": 146,
+      "ok": true
+    },
+    {
+      "n": 12,
+      "label": "Kommentar S. 6",
+      "ms": 156,
+      "ok": true
+    },
+    {
+      "n": 13,
+      "label": "Kommentar S. 6",
+      "ms": 148,
+      "ok": true
+    },
+    {
+      "n": 14,
+      "label": "Kommentar S. 6",
+      "ms": 149,
+      "ok": true
+    },
+    {
+      "n": 15,
+      "label": "Kommentar S. 6",
+      "ms": 155,
+      "ok": true
+    },
+    {
+      "n": 16,
+      "label": "Kommentar S. 7",
+      "ms": 133,
+      "ok": true
+    },
+    {
+      "n": 17,
+      "label": "Kommentar S. 7",
+      "ms": 145,
+      "ok": true
+    }
+  ],
+  "units": [
+    {
+      "kind": "official",
+      "text": "Position 4700.00,\nTaxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026\nÄnderungsdokument S. 25 öffnen"
+    },
+    {
+      "kind": "official",
+      "text": "Position 1368.00,\nTaxpunkte 59.4 → 64.4, gültig ab 1. Juli 2026\nÄnderungsdokument S. 11 öffnen"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.\nbestätigt (Code, Änderungsdokument S. 25)\nÄnderungsdokument S. 25vom Brief geprüft\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.\nbestätigt (Code, Änderungsdokument S. 11)\nÄnderungsdokument S. 11vom Brief geprüft\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 7"
+    },
+    {
+      "kind": "statement",
+      "text": "Hintergrund ist der Verzicht auf die Bezahlung von «fees for service» durch Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen ab dem 1. Juli 2026. Damit sollen potenzielle Fehlanreize beseitigt werden. In diesem Zusammenhang empfahl der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.\nbestätigt (Prüfmodelle)\nKommentar S. 4\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Nach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag verursachergerechter umzusetzen: Der Tarif der Auftragstaxe wird um CHF 5.- bzw. 5 TP gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 % gekürzt, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.\nbestätigt (Prüfmodelle)\nKommentar S. 4\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Für die Kürzung der Auftragstaxe gilt folgende Begründung: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.\nbestätigt (Prüfmodelle)\nKommentar S. 5"
+    },
+    {
+      "kind": "statement",
+      "text": "Wegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag angepasst.\nbestätigt (Prüfmodelle)\nKommentar S. 4"
+    },
+    {
+      "kind": "statement",
+      "text": "Das Neugeborenen-Screening Labor des Universitäts-Kinderspitals in Zürich bezog sich auf die Medienmitteilung zum Runden Tisch und beantragte eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Labor müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle davon sind nachvollziehbar und plausibel.\nbestätigt (Prüfmodelle)\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik 2019 bei rund 86'000 und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.\nbestätigt (Prüfmodelle)\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Der Zusammenhang beider Positionen: Die Auftragstaxe sinkt um 5 TP, und der Tarif der Position 1368.00 wird im Gegenzug erhöht. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Grundlage dafür sind der plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.\nbestätigt (Prüfmodelle)\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Begründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.\nbestätigt (Prüfmodelle)\nKommentar S. 6\nKommentar S. 7"
+    },
+    {
+      "kind": "statement",
+      "text": "Offener Prüfpunkt zur Gültigkeit: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.\nbestätigt (Prüfmodelle)\nKommentar S. 7"
+    },
+    {
+      "kind": "notice",
+      "text": "Die zweite Prüfung lieferte für 1 von 12 Aussagen kein verwertbares Ergebnis (die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich); sie sind nicht übernommen."
+    }
+  ],
+  "text": "Amtliche Änderung (aus dem Brief, nicht vom Modell)\n\nPosition 4700.00,\nTaxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026\nÄnderungsdokument S. 25 öffnen\n\nPosition 1368.00,\nTaxpunkte 59.4 → 64.4, gültig ab 1. Juli 2026\nÄnderungsdokument S. 11 öffnen\n\nLIVE\nClaude API\nclaude-opus-5-5\n20. Dezember 2026\nca-20261220T121856Z-0f986844\n\nLauf ca-20261220T121856Z-0f986844\nneu erzeugt\nClaude: claude-opus-5-5\nUSD 0.160424\n62.6 s\nSuchen: Modell 1, Dienst 0 von 2\n\nVersuche auf der Claude-Route (jeder ist verbucht):\n\nVersuch 1: Effort high · Antwort erhalten · USD 0.1604\n\n12 von 15 Aussagen des Modells geprüft und übernommen\n\nCode-Prüfungen und Quellenprüfung durch 2 Prüfmodelle (8.1 s, USD 0.0798). Zweite Prüfung von 12 Aussagen (14.0 s, USD 0.5239).\n\nDie zweite Prüfung lieferte für 1 von 12 Aussagen kein verwertbares Ergebnis (die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich); sie sind nicht übernommen.\n\nDie Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.\nbestätigt (Code, Änderungsdokument S. 25)\nÄnderungsdokument S. 25vom Brief geprüft\nKommentar S. 6\nDie Position 1368.00 steigt von 59.4 TP auf 64.4 TP.\nbestätigt (Code, Änderungsdokument S. 11)\nÄnderungsdokument S. 11vom Brief geprüft\nKommentar S. 6\nDie Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 7\nHintergrund ist der Verzicht auf die Bezahlung von «fees for service» durch Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen ab dem 1. Juli 2026. Damit sollen potenzielle Fehlanreize beseitigt werden. In diesem Zusammenhang empfahl der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.\nbestätigt (Prüfmodelle)\nKommentar S. 4\nKommentar S. 6\nNach Anhörung der EAMGK-AL hat das EDI entschieden, den Vorschlag verursachergerechter umzusetzen: Der Tarif der Auftragstaxe wird um CHF 5.- bzw. 5 TP gekürzt, was zu Einsparungen von rund CHF 42,5 Millionen führt. Zusätzlich werden die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20 % gekürzt, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.\nbestätigt (Prüfmodelle)\nKommentar S. 4\nKommentar S. 6\nFür die Kürzung der Auftragstaxe gilt folgende Begründung: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.\nbestätigt (Prüfmodelle)\nKommentar S. 5\nWegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag angepasst.\nbestätigt (Prüfmodelle)\nKommentar S. 4\nDas Neugeborenen-Screening Labor des Universitäts-Kinderspitals in Zürich bezog sich auf die Medienmitteilung zum Runden Tisch und beantragte eine Erhöhung des Tarifs der Position 1368.00. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Labor müsse von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle davon sind nachvollziehbar und plausibel.\nbestätigt (Prüfmodelle)\nKommentar S. 6\nDie Geburtenzahlen lagen gemäss Bundesamt für Statistik 2019 bei rund 86'000 und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.\nbestätigt (Prüfmodelle)\nKommentar S. 6\nDer Zusammenhang beider Positionen: Die Auftragstaxe sinkt um 5 TP, und der Tarif der Position 1368.00 wird im Gegenzug erhöht. So bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz erhalten. Grundlage dafür sind der plausibilisierte Tarif von 59.4 TP für 1368.00 und der ursprüngliche Tarif von 21.6 TP für 4700.00.\nbestätigt (Prüfmodelle)\nKommentar S. 6\nBegründet wird dies damit, dass die Argumente für die Reduktion der Auftragstaxe im spezifischen Fall des Neugeborenen-Screenings nicht zutreffen. Als einziger Anbieter der Analyse entrichtet das Laboratorium vermutlich keine «fees for service». Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren als einziges in der Schweiz die Analyse anbietet.\nbestätigt (Prüfmodelle)\nKommentar S. 6\nKommentar S. 7\nOffener Prüfpunkt zur Gültigkeit: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.\nbestätigt (Prüfmodelle)\nKommentar S. 7\n\nNicht übernommen (3)\n\nAussage 3: nicht bestätigt. Die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich.\nAussage 9: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.\nAussage 11: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.\n\n2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».\n\nJede übernommene Aussage ist bestätigt; bei jeder steht, von wem.\n\nDer Code prüft bei jeder Aussage, ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt; ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt; ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist; ob eine genannte Passage die Zahlen der Aussage enthält; ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht; ob sie eine Änderung verneint, die der Brief belegt. Alles Weitere entscheiden die Prüfmodelle.\n\n4700.00: amtliche Änderung genannt · Kommentar zitiert\n1368.00: amtliche Änderung genannt · Kommentar zitiert\nbestätigt (Prüfmodelle): Alle Prüfmodelle bewerten die Aussage als in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet und ihre Belege wörtlich aus diesen Passagen zitiert.\nbestätigt (Code): Der Code hat jeden Bestandteil der Aussage mit dem Brief abgeglichen, dessen Werte das amtliche Änderungsdokument auf der genannten Seite bestätigt.\nzurückgehalten: Eine Prüfung hält die Aussage zurück: Der Code konnte sie anhand der amtlichen Belege nicht bestätigen, ein Prüfmodell bewertet sie als widersprüchlich, sie zitiert keine passende Passage, oder die Prüfung konnte sie nicht eindeutig zuordnen. Sie ist nicht Teil der Antwort.\nnicht bestätigt: Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt, oder die Zahlenprüfung konnte eine ihrer Angaben nicht bestätigen, oder das zweite Prüfmodell bewertet sie nicht als vollständig belegt, oder die zweite Prüfung lieferte kein verwertbares Ergebnis. Sie ist nicht Teil der Antwort.\nWerkzeugaufrufe und Quellen dieses Laufs\n\nFrage\n\nWas hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.\n\nNeben der Frage gesendet (verifizierte Angaben des Briefs)\n\nVerifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4.\nSatz in fester Form: «Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.»\nSatz in fester Form: «Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.»\nNenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p5/s2.4/3 (Abschnitt 2.4) nennt «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nBelegtes Inkrafttreten der Position 1368.00: Passage 2026-07-01/p7/s2.5/1 (Abschnitt 2.5) nennt «Diese Änderung tritt per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/5 nennt 4700.00 und 1368.00 zusammen: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/2 nennt 4700.00 und 1368.00 zusammen: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»\nEin so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt.\n\nAusgangsauswahl (fünf Passagen, Fassung 1. Juli 2026)\n\n2026-07-01/p6/s2.5/3 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p6/s2.5/5 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p7/s2.5/1 S. 7 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · Gültigkeit der Änderung\n2026-07-01/p6/s2.5/2 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p5/s2.4/3 S. 5 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung · Gültigkeit der Änderung\n\nSuchen des Modells: 1\n\nGesucht in: Passagen-Index (SQLite-Datei), Revision 1; höchstens 2 Suchen; Ende des Laufs: answer\n\n{\"query\":\"4700.00 Auftragstaxe Reduktion 5 TP Runder Tisch fees for service Begründung\",\"editions\":[\"2026-07-01\"]}\ngefunden: 2026-07-01/p4/s2.4/1 (S. 4)\ngefunden: 2026-07-01/p5/s2.4/2 (S. 5)\ngefunden: 2026-07-01/p4/s2.4/3 (S. 4)\ngefunden: 2026-07-01/p4/s2.4/2 (S. 4)\ngefunden: 2026-07-01/p6/s2.5/4 (S. 6)\n\nGenerierungsaufrufe\n\nEffort high, Aufruf 1: 6939 Tokens ein, 416 aus, Ende tool_use, USD 0.036076\nEffort high, Aufruf 2: 10227 Tokens ein, 4172 aus, Ende end_turn, USD 0.124348\n\nGebucht in analyst-claude-ledger.jsonl (Grenze USD 40)."
+}
