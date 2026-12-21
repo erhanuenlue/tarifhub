@@ -49,7 +49,12 @@
   "Richter": 1,
   "keine davon": 0
  },
+ "retrieval_supply": {
+  "a_named_passage_not_supplied": 0,
+  "every_named_passage_supplied": 0,
+  "no_passage_key_named": 3
+ },
  "sheet_sha256": "58991175650df315caacbe3d0ff6928570c9351329b42c4781f4dfd1b5910e60",
- "code_commit": "8eed89e9cb36c34d5403cd39e710e833516d23ae",
- "code_sha256": "8279f34e6fea90fb51e1a2a78e1ba900c158613ce1a90e9ee948378355ed3934"
+ "code_commit": "84070d7bff1a99b7aa9ee0a6801cc1a6e91282f7",
+ "code_sha256": "c8c2f6eb66bc0611e7d91bee2dadaf6321e6ec8a5c64037c6e9952fa6d5c14d1"
 }
