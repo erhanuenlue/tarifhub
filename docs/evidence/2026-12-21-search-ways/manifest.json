@@ -1,0 +1,721 @@
+{
+ "schema": "search-ways-manifest/1",
+ "status": "draft",
+ "seed": 20261221,
+ "code_revision": "3b8ad912af70231c5043603f14e009595eb75056",
+ "sha256": {
+  "docs/evidence/2026-12-20-evidence-answer/approvals.json": "2b9970e3dec5d023308c6bf0d894e41d92acc99fb748b47b63371461e61a63cc",
+  "tools/commentary_rag/evidence_queries.json": "dc81aea16a530b2b3fa8ea81f245680df9dde32049b160ea766ae6cfc167b5a8",
+  "services/ingestion/uv.lock": "927d685f883ac23dd81ea00ee83782e807df1a00950ab48216078ba42bb3694c",
+  "apps/tarifguard/package-lock.json": "e2316235da74627e2264b25cb64290bf0dbeff46aaed92e8a28695ac2ccb0575",
+  "tools/commentary_rag/pricing.json": "f3d8bb8e65c5bbecb1dfd2f5c7f2b6c65b70934a1de1df3f500d96d02e31538e",
+  "agent_search.SYSTEM_PROMPT": "27b5118f0ec54c9f150365c9309de432c5d91efd3814d1c9a9d278953dbf7420",
+  "offline.json": "1d2078980eef7046ee530e5dc7a2097cbc8b5204566755a732068b8d64209a7b",
+  "offline-inputs.json": "0506dcf1b25e86de1f1497c2d696ac1f282d3041bd8c1e047f9b1aa20d623ae3",
+  "rankings.json": "5edb3c14eec82e34dad77b515426fba25b9feb7d8a38faf9622fbce191b8bf2f"
+ },
+ "store_sha256": {
+  "store.db": "44ce96a1f3d5a1237e9f6e82fafd3e77808d74d5f409e812fda375fc1dcc0f78",
+  "al.db": "50cefaa8730b6d7543bae50a533305b9efa3ed4a324c9f85587aa0bfd9640393"
+ },
+ "store_origin": "agent-live-runs-2026-12-20/inst, separate copies",
+ "comparison": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "editions": [
+  "2026-01-01",
+  "2026-07-01"
+ ],
+ "index": {
+  "index_schema": "analyst_index_v3",
+  "index_revision": 1,
+  "settings_sha256": "696faf1eb4dc8113c3d0b0a901131bf78b201fe7b0f6253dec191bc5fdf77a19",
+  "model": {
+   "model": "intfloat/multilingual-e5-large",
+   "cache_revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+   "max_seq_length": 512
+  }
+ },
+ "page": "/change-analyst",
+ "questions": {
+  "pair-a": [
+   "4700.00",
+   "1368.00"
+  ],
+  "pair-b": [
+   "1012.00",
+   "1745.00"
+  ],
+  "4700.00": [
+   "4700.00"
+  ],
+  "1368.00": [
+   "1368.00"
+  ],
+  "1012.00": [
+   "1012.00"
+  ],
+  "1745.00": [
+   "1745.00"
+  ]
+ },
+ "routes": {
+  "local": {
+   "api_port": 8095,
+   "console_port": 3095,
+   "model": "qwen3:4b-instruct-2507-q4_K_M",
+   "effort": null,
+   "ollama": "0.40.10",
+   "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+  },
+  "claude": {
+   "api_port": 8094,
+   "console_port": 3094,
+   "model": "claude-opus-5-5",
+   "effort": "high",
+   "max_tokens": 32000,
+   "limit_usd": 25
+  }
+ },
+ "gap_questions": [
+  "pair-a",
+  "4700.00",
+  "1368.00"
+ ],
+ "hypotheses": {
+  "H1": "Every revision 2 and its rendered units equal local simple round 1 for that question, across ways, rounds and routes. Ignore only answer_id and created_at. One difference refutes H1.",
+  "H2": "On each route, for every question with a gap in the simple top 10, at least two of three agent runs increase the number of fully found sentences.",
+  "H3": "Zero additional requests in every run where the initial ten already cover all shown sentences. Refutation expected after #224.",
+  "H4": "Time and cost, descriptive only."
+ },
+ "metrics": {
+  "M1": "Compare the complete answer body including status, sources and order plus all rendered cards. Count matching simple and agent runs separately.",
+  "M2": "Erhan's unsupported shown units per question, separate source-bearing units and notices/checks. Reuse #227 only for identical wording, source and addressed positions.",
+  "M3": "Part C marked fehlt in der Antwort over rated rows of each hidden origin, per question and route. One row per question/passage. Share simple top 10 across routes and attribute agent-only rows to the routes that found them.",
+  "M4": "All displayed units by kind, check states, Erhan's vollständig and brauchbar per question.",
+  "M5": "One displayed commentary approval per question, all segment IDs needed. Recall@10 initially and after union with up to two more top tens. MRR of first hit of any part, zero if missing, concatenate rank slots in order including repeats. Report first complete rank in the unsliced simple ranking for Z-36.",
+  "M6": "Executed searches (0/1/2), requests and refusals separately. Necessary if an evidence gap still exists immediately before that search, unnecessary otherwise. Missed if the model ends voluntarily with a gap and capacity left. Success counted separately.",
+  "M7": "Per run USD from priced step usage (local zero), token counts, sum of API durations for both POSTs, client from navigation to done. Median and range by route, question and way.",
+  "M8": "Compare executed searches, fully found counts and sets of all returned IDs across the three agent runs."
+ },
+ "rating": "Erhan only, no judge. A new units, carry-over separate. B all questions. C outside shown units including displayed bridges, Herkunft verdeckt, seeded shuffle. Include all agent-only rows, ask above 40 before generation, sample simple rows to 60 total, report fractions.",
+ "decision": {
+  "if_H1_fails": "P1, stop with both bodies. No decision.",
+  "if_H1_holds": "Keep Einfache Suche as default and Agent selectable. Its searches cannot change the displayed answer. Report H2/M3/M5 and M7 per route.",
+  "future_only": "Only after approved new passages can enter the answer. Require on each route H2 on every gap question, H3, no technical failures in three rounds and at least one agent-only passage rated fehlt in der Antwort. No change now.",
+  "limits": "Six development questions, one comparison, one local model, fixed order. No new questions, model ordering or separate model-written comparison page."
+ },
+ "guard": {
+  "usd_including_dry": 25,
+  "consecutive_technical_failures_per_route": 3,
+  "stop": "H1 mismatch, unexpected model, counted mock, budget or failure streak. One run at a time. No automatic retry or additional counted run. Keep each failed attempt.",
+  "labels": {
+   "agent": "LIVE",
+   "einfach": "ohne Modell",
+   "dry": "excluded"
+  }
+ },
+ "dry": [
+  {
+   "id": "dry-1",
+   "route": "local",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest",
+   "round": 0
+  },
+  {
+   "id": "dry-2",
+   "route": "local",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest",
+   "round": 0
+  },
+  {
+   "id": "dry-3",
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest",
+   "round": 0
+  }
+ ],
+ "schedule": "Python Random(seed), shuffle the original six anew per round, one continuous stream. Within question simple first except round 2.",
+ "cells": [
+  {
+   "id": "S01",
+   "round": 1,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S02",
+   "round": 1,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S03",
+   "round": 1,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S04",
+   "round": 1,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S05",
+   "round": 1,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S06",
+   "round": 1,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S07",
+   "round": 1,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S08",
+   "round": 1,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S09",
+   "round": 1,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S10",
+   "round": 1,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S11",
+   "round": 1,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S12",
+   "round": 1,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S13",
+   "round": 2,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S14",
+   "round": 2,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S15",
+   "round": 2,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S16",
+   "round": 2,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S17",
+   "round": 2,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S18",
+   "round": 2,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S19",
+   "round": 2,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S20",
+   "round": 2,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S21",
+   "round": 2,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S22",
+   "round": 2,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S23",
+   "round": 2,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S24",
+   "round": 2,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S25",
+   "round": 3,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S26",
+   "round": 3,
+   "route": "local",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S27",
+   "round": 3,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S28",
+   "round": 3,
+   "route": "local",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S29",
+   "round": 3,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S30",
+   "round": 3,
+   "route": "local",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S31",
+   "round": 3,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S32",
+   "round": 3,
+   "route": "local",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S33",
+   "round": 3,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S34",
+   "round": 3,
+   "route": "local",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S35",
+   "round": 3,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S36",
+   "round": 3,
+   "route": "local",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S37",
+   "round": 1,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S38",
+   "round": 1,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S39",
+   "round": 1,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S40",
+   "round": 1,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S41",
+   "round": 1,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S42",
+   "round": 1,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S43",
+   "round": 1,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S44",
+   "round": 1,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S45",
+   "round": 1,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S46",
+   "round": 1,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S47",
+   "round": 1,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S48",
+   "round": 1,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S49",
+   "round": 2,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S50",
+   "round": 2,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S51",
+   "round": 2,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S52",
+   "round": 2,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S53",
+   "round": 2,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S54",
+   "round": 2,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S55",
+   "round": 2,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S56",
+   "round": 2,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S57",
+   "round": 2,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S58",
+   "round": 2,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S59",
+   "round": 2,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S60",
+   "round": 2,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S61",
+   "round": 3,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S62",
+   "round": 3,
+   "route": "claude",
+   "selection": "pair-a",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S63",
+   "round": 3,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S64",
+   "round": 3,
+   "route": "claude",
+   "selection": "1012.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S65",
+   "round": 3,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S66",
+   "round": 3,
+   "route": "claude",
+   "selection": "4700.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S67",
+   "round": 3,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S68",
+   "round": 3,
+   "route": "claude",
+   "selection": "1745.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S69",
+   "round": 3,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S70",
+   "round": 3,
+   "route": "claude",
+   "selection": "1368.00",
+   "way": "agent",
+   "order": "fest"
+  },
+  {
+   "id": "S71",
+   "round": 3,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "einfach",
+   "order": "fest"
+  },
+  {
+   "id": "S72",
+   "round": 3,
+   "route": "claude",
+   "selection": "pair-b",
+   "way": "agent",
+   "order": "fest"
+  }
+ ]
+}
