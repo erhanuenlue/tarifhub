@@ -504,7 +504,48 @@ def test_a_run_whose_variants_do_not_hold_every_planned_question_is_not_publishe
     code = zu.main(["usage", str(folder), "--out", str(tmp_path / "usage.json")])
 
     assert code == 3
-    assert capsys.readouterr().out == "stopped: mismatch: A cells against the planned questions: 2 against 3\n"
+    assert capsys.readouterr().out == (
+        "stopped: mismatch: A planned questions it holds against all planned: 2 against 3\n"
+    )
+    assert not (tmp_path / "usage.json").exists()
+
+
+@pytest.mark.parametrize("instead", ["Frage-1", "Frage-8"])
+def test_a_variant_that_holds_one_question_twice_or_an_unplanned_one_is_not_published(
+    tmp_path: Path, capsys, instead
+):
+    # as many cells as planned questions, but A never answered Frage-2
+    folder = invented_run(tmp_path)
+    records = folder / "matrix" / "records.jsonl"
+    rows = [json.loads(line) for line in records.read_text(encoding="utf-8").splitlines()]
+    second = [r for r in rows if r["variant"] == "A"][1]
+    assert second["question_id"] == "Frage-2"
+    second["question_id"] = instead
+    lines(records, rows)
+
+    code = zu.main(["usage", str(folder), "--out", str(tmp_path / "usage.json")])
+
+    printed = capsys.readouterr().out
+    assert code == 3
+    assert printed == (
+        "stopped: mismatch: A planned questions it holds against all planned: 1 against 2\n"
+    )
+    assert "Frage-" not in printed
+    assert not (tmp_path / "usage.json").exists()
+
+
+def test_every_variant_holds_every_planned_question_equally_often():
+    planned = ["Frage-1", "Frage-2"]
+    twice = [{"question_id": q, "variant": v} for v in "ABC" for q in planned for _ in range(2)]
+
+    zu.holds_every_question(twice, planned)
+    with pytest.raises(zu.Mismatch) as uneven:
+        zu.holds_every_question([*twice, {"question_id": "Frage-2", "variant": "B"}], planned)
+    with pytest.raises(zu.Mismatch) as unplanned:
+        zu.holds_every_question([*twice, {"question_id": "Frage-8", "variant": "C"}], planned)
+
+    assert str(uneven.value) == "B cells against 2 per planned question: 5 against 4"
+    assert str(unplanned.value) == "C cells against 2 per planned question: 5 against 4"
 
 
 def test_tokens_that_disagree_with_the_books_stop_the_command(tmp_path: Path, capsys):

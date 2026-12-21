@@ -198,7 +198,9 @@ def count(world: dict, sheet: Path, out: Path) -> int:
                     "--date", "2099-01-02", "--out", str(out)])  # fmt: skip
 
 
-VALID = [("Retrieval", ""), ("Schlussfolgerung", "liest zu viel"), ("Schlussfolgerung", ""),
+# Of the invented answers Y01 and Y04 had every passage supplied that their question's sources
+# name, Y02 lacked one, and Y05 and Y06 stand on a question without a source.
+VALID = [("Schlussfolgerung", "liest zu viel"), ("Retrieval", ""), ("Schlussfolgerung", ""),
          ("keine davon", "Frage unklar gestellt"), ("Extraktion", "")]  # fmt: skip
 
 
@@ -213,6 +215,9 @@ def test_a_filled_sheet_is_counted_per_cause_over_all_its_answers_together(tmp_p
     causes = json.loads((tmp_path / "causes.json").read_text(encoding="utf-8"))
     assert causes["counts"] == {"Quelle": 0, "Retrieval": 1, "Version": 0, "Extraktion": 1,
                                 "Schlussfolgerung": 2, "Richter": 0, "keine davon": 1}  # fmt: skip
+    assert causes["retrieval_supply"] == {"a_named_passage_not_supplied": 1,
+                                          "every_named_passage_supplied": 0,
+                                          "no_passage_key_named": 0}  # fmt: skip
     assert causes["unit"] == {"answers": 5, "from_e1": {"teilweise": 4}, "post_hoc": 1}
     assert causes["rater"] == "E1" and causes["assigned_on"] == "2099-01-02"
     assert causes["sheet_sha256"] == hashlib.sha256(sheet.read_bytes()).hexdigest()
@@ -221,6 +226,41 @@ def test_a_filled_sheet_is_counted_per_cause_over_all_its_answers_together(tmp_p
     text = (tmp_path / "causes.json").read_text(encoding="utf-8")
     assert [w for w in ("Y01", "Y02", "Y04", "Y05", "Y06", "Frage-", "F-erfunden", "p-1", "liest zu viel",
                         "Frage unklar", "geheime") if w in text] == []  # fmt: skip
+
+
+def test_the_retrieval_answers_are_counted_by_what_the_records_show_of_their_named_passages(
+    tmp_path: Path, capsys
+):
+    world, sheet = written(tmp_path)
+    fill(sheet, [VALID[0], VALID[1], VALID[2], ("Retrieval", ""), ("Schlussfolgerung", "")])
+    capsys.readouterr()
+
+    code = count(world, sheet, tmp_path / "causes.json")
+
+    assert code == 0 and capsys.readouterr().out == f"wrote {tmp_path / 'causes.json'}\n"
+    causes = json.loads((tmp_path / "causes.json").read_text(encoding="utf-8"))
+    assert causes["counts"]["Retrieval"] == 2
+    assert causes["retrieval_supply"] == {  # Y02 lacked one of two; Y05's question has no source
+        "a_named_passage_not_supplied": 1, "every_named_passage_supplied": 0,
+        "no_passage_key_named": 1,
+    }  # fmt: skip
+
+
+def test_a_retrieval_answer_whose_named_passages_were_all_supplied_stops_the_count(
+    tmp_path: Path, capsys
+):
+    world, sheet = written(tmp_path)
+    fill(sheet, [("Retrieval", ""), VALID[1], VALID[2], ("Retrieval", ""), VALID[4]])
+    capsys.readouterr()
+
+    code = count(world, sheet, tmp_path / "causes.json")
+
+    assert code == 5
+    assert capsys.readouterr().out == (
+        "stopped: contradiction: of the answers assigned to Retrieval, with a named passage not "
+        "supplied 1, with every named passage supplied 1, without a named passage key 1\n"
+    )
+    assert not (tmp_path / "causes.json").exists()
 
 
 CHANGED = "refused: the rows differ from the 5 written ones (a row, an answer ID or a hint was changed)"
@@ -266,6 +306,10 @@ def test_a_sheet_whose_definitions_were_reworded_after_it_was_written_is_refused
     assert capsys.readouterr().out.startswith("refused: the definitions differ")
 
 
+TOLD = ("stopped: disclosure: with what the page already publishes per variant, these counts tell "
+        "the variant of an answer\n")  # fmt: skip
+
+
 def test_counts_that_would_fix_the_variant_of_the_post_hoc_answer_are_not_written(
     tmp_path: Path, capsys
 ):
@@ -279,10 +323,7 @@ def test_counts_that_would_fix_the_variant_of_the_post_hoc_answer_are_not_writte
     code = count(world, sheet, tmp_path / "causes.json")
 
     assert code == 4
-    assert capsys.readouterr().out == (
-        "stopped: disclosure: with the verdicts per variant already published, these counts "
-        "fix the variant of a post-hoc answer\n"
-    )
+    assert capsys.readouterr().out == TOLD
     assert not (tmp_path / "causes.json").exists()
 
 
@@ -292,7 +333,44 @@ def test_the_variant_of_the_post_hoc_answer_is_fixed_only_by_more_extraction_tha
 ):
     # the published shape: the four teilweise of E1 lie in A, A, B and C; one answer post hoc
     counts = {"Extraktion": extraction, "Schlussfolgerung": 5 - extraction}
-    assert zc.fixes_a_variant(counts, ["A", "A", "B", "C"], 1) is fixed
+    assert zc.tells_a_variant(counts, 0, ["A", "A", "B", "C"], 1) is fixed
+
+
+@pytest.mark.parametrize(
+    ("counts", "missing", "e1", "told"),
+    [
+        # B's citation recall is published as complete: read strictly, no answer of B lacked a
+        # passage. Three such answers are A, A, C or two of them and the post-hoc one.
+        ({"Retrieval": 3, "Schlussfolgerung": 1, "Richter": 1}, 3, "AABC", False),
+        ({"Retrieval": 3, "Schlussfolgerung": 1, "Richter": 1}, 1, "AABC", False),
+        ({"Retrieval": 3, "Schlussfolgerung": 1, "Richter": 1}, 0, "AABC", False),
+        # four leave B as the variant of the one answer with another cause
+        ({"Retrieval": 4, "Schlussfolgerung": 1}, 4, "AABC", True),
+        ({"Retrieval": 4, "Schlussfolgerung": 1}, 3, "AABC", False),
+        # one Extraktion (C) and three that lack a passage do the same
+        ({"Retrieval": 3, "Extraktion": 1, "Richter": 1}, 3, "AABC", True),
+        # without an E1 answer of C, the one Extraktion is the post-hoc answer
+        ({"Retrieval": 2, "Extraktion": 1, "Richter": 2}, 2, "ABBB", True),
+        # five cannot be, so the strict reading is wrong for the run and tells nothing
+        ({"Retrieval": 5}, 5, "AABC", False),
+    ],
+)
+def test_the_retrieval_counts_must_not_tell_the_variant_of_any_answer(counts, missing, e1, told):
+    assert zc.tells_a_variant(counts, missing, list(e1), 1) is told
+
+
+def test_retrieval_counts_that_would_tell_a_variant_are_not_written(tmp_path: Path, capsys, monkeypatch):
+    # with A and B both published as complete, the one answer that lacked a passage is of C
+    world, sheet = written(tmp_path)
+    fill(sheet, VALID)
+    monkeypatch.setattr(zc, "RECALL_COMPLETE", {"A", "B"})
+    capsys.readouterr()
+
+    code = count(world, sheet, tmp_path / "causes.json")
+
+    assert code == 4
+    assert capsys.readouterr().out == TOLD
+    assert not (tmp_path / "causes.json").exists()
 
 
 def test_sources_whose_passage_keys_no_cell_was_ever_given_refuse_the_sheet(tmp_path: Path, capsys):

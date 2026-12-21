@@ -16,11 +16,23 @@ paths only, never a row, a question, an answer, a passage or an ID:
   generator's cells, outcomes, calls, tokens, cost, latency, searches, passages supplied and
   variant C's extractor counts; per judge model its calls, tokens, cost and seconds from
   reservation to settlement. Every published field is built here; nothing is copied through,
-  and the smallest unit is a whole variant: every variant must hold every planned question, and
+  and the smallest unit is a whole variant: every variant must hold every planned question of
+  ``run.json`` equally often (question IDs are compared in memory, only counts are printed), and
   a set other than ``dev`` at least ``MIN_CELLS`` cells per variant. Before anything is written,
-  the generator's calls, tokens and cost are checked against the books and the summary, the
-  judges' calls and cost against the summary, and the outcomes and extractor errors against the
-  catalogue; latencies, searches and passages come from the cell records alone.
+  these figures are checked against a second reading:
+
+  - generator calls, their tokens and their cost: call by call against the books; the total cost
+    also against the summary;
+  - cells and outcomes: in total against the summary, the outcomes per variant against the
+    catalogue;
+  - each judge's calls and cost, and the judges' total cost: against the summary;
+  - extractor errors per variant: against the catalogue.
+
+  One reading only have the judges' tokens and seconds and the generator's cache tokens (the
+  books), the latencies, the searches, the passages supplied, the calls settled at their
+  reservation and the extractor's passages, valid passages and records (the cell records), and
+  the names and settings of the set, the models and the extractor (``run.json``, the judges'
+  from ``summary.json``).
 
 An error is printed by its class only (``stopped: <class>``, exit 1): its message may quote a
 row of the run.
@@ -35,6 +47,7 @@ import os
 import re
 import subprocess
 import sys
+from collections import Counter
 from collections.abc import Iterator, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -318,14 +331,27 @@ def _equal(check: str, one, other) -> None:
         raise Mismatch(check, one, other)
 
 
+def holds_every_question(records: Sequence[Mapping], planned: Sequence[str]) -> None:
+    """Stops unless every variant holds every planned question, each equally often (once in a run
+    without repetitions). The question IDs are compared here only; a mismatch names counts."""
+
+    held = {v: Counter(r["question_id"] for r in records if r["variant"] == v) for v in VARIANTS}
+    for v in VARIANTS:
+        _equal(f"{v} planned questions it holds against all planned",
+               len(held[v].keys() & set(planned)), len(planned))  # fmt: skip
+    times = min(held[v][q] for v in VARIANTS for q in planned)
+    for v in VARIANTS:
+        _equal(f"{v} cells against {times} per planned question", held[v].total(),
+               times * len(planned))  # fmt: skip
+
+
 def check(doc: Mapping, records: Sequence[Mapping], book: Mapping, summary: Mapping,  # noqa: PLR0913
-          catalogue: Mapping, planned: int) -> None:  # fmt: skip
+          catalogue: Mapping, planned: Sequence[str]) -> None:  # fmt: skip
     """The unit of publication, and the sums against a second reading: the books, the summary,
-    the catalogue (``usage``'s docstring names which)."""
+    the catalogue (the module's docstring names which figure has which)."""
 
     run_id = doc["run_id"]
-    for v in VARIANTS:
-        _equal(f"{v} cells against the planned questions", doc["variants"][v]["cells"], planned)
+    holds_every_question(records, planned)
     if doc["set"]["tier"] != "dev":
         smallest = min(doc["variants"][v]["cells"] for v in VARIANTS)
         if smallest < MIN_CELLS:
@@ -434,7 +460,7 @@ def usage(folder: Path) -> dict:
         "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         "run_code_commit": None if run["code_commit"] is None else _plain(run["code_commit"], COMMIT),
     }
-    check(doc, records, book, summary, catalogue, len(run["questions"]))
+    check(doc, records, book, summary, catalogue, run["questions"])
     return doc
 
 

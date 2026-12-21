@@ -19,9 +19,14 @@ never per answer, per variant or per family; the rater's remarks stay in the she
   publishable count per cause with the sheet's SHA-256, the date and the definitions used. A
   problem is printed by row number, never by answer, and "Extraktion" on an answer of another
   variant without its row (a row number would tell which rows are of C). The post-hoc answers are
-  published as a number, not by ID. Before it writes, it checks that the
-  counts, read with the verdicts per variant already published, do not fix the variant of a
-  post-hoc answer (the one answer of the unit a published page names).
+  published as a number, not by ID. Over the answers assigned to "Retrieval" together it also
+  writes what the run's records show of the passages their questions' sources name: how many
+  answers lacked at least one of them, how many had all of them supplied, and how many have
+  sources that name no passage key. An answer with all of them supplied contradicts the
+  definition of "Retrieval": the three counts are printed and nothing is written. Before it
+  writes, it checks that the counts, read with what the evidence page already publishes per
+  variant, do not tell the variant of a post-hoc answer (the one answer of the unit the page
+  names) or of the answers any count is about.
 
 The run folder holds the test itself, so this module reads, besides the cell records, only the
 registered rating, the blinding key and the frozen question file (Erhan, 20 December 2026),
@@ -36,7 +41,9 @@ import hashlib
 import io
 import json
 import sys
+from collections import Counter
 from collections.abc import Mapping, Sequence
+from itertools import combinations, combinations_with_replacement
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -70,7 +77,15 @@ FORMAT = "tarifhub-z4-causes/1"
 NONE_OF_THESE = "keine davon"
 
 
-VARIANT_ONLY = {"Extraktion": "C"}  # a cause that, by its definition, only one variant can have
+VARIANT_ONLY = {"Extraktion": {"C"}}  # a cause that, by its definition, only one variant can have
+# The variants whose citation recall the evidence page publishes as complete (section 4: under both
+# typed judges each required statement of B's answers stands in a passage they cite). Read
+# strictly, no answer of theirs lacked a passage it needed.
+RECALL_COMPLETE = {"B"}
+RETRIEVAL = "Retrieval"
+LACKED = "a_named_passage_not_supplied"
+SUPPLIED = "every_named_passage_supplied"
+NO_KEY = "no_passage_key_named"
 
 
 class Refused(ValueError):
@@ -78,35 +93,71 @@ class Refused(ValueError):
 
 
 class Disclosure(ValueError):
-    """Counts that would tell the variant of an answer a published page names."""
+    """Counts that would tell the variant of an answer, read with the published page."""
 
 
-def fixes_a_variant(counts: Mapping[str, int], e1_variants: Sequence[str], post_hoc: int) -> bool:
-    """Whether a reader who knows the counts, the variants of the E1 answers of the unit as
-    numbers per variant (published with the verdicts per variant) and the definitions can tell
-    the variant of a post-hoc answer.
+class Contradiction(ValueError):
+    """Answers assigned to Retrieval that had every named passage; the message holds counts only."""
 
-    The E1 answers of the unit are published only as numbers per variant, never one by one, so
-    the counts, which are over all answers together, fix none of them; a post-hoc answer is
-    named, and its variant is fixed when only one variant leaves the counts possible. With one
-    cause restricted to one variant (``VARIANT_ONLY``) the counts are possible exactly when that
-    cause is counted no more often than the unit holds answers of that variant.
+
+def _possible(sizes: Mapping[str, int], allowed: Mapping[str, set], answers: Counter) -> bool:
+    """Whether ``answers`` (a number per variant) can fill groups of these sizes, each only from
+    its allowed variants: no union of groups may need more answers than its variants hold."""
+
+    return all(
+        sum(sizes[g] for g in some)
+        <= sum(answers[v] for v in set().union(*(allowed[g] for g in some)))
+        for k in range(1, len(sizes) + 1)
+        for some in combinations(sizes, k)
+    )
+
+
+def tells_a_variant(
+    counts: Mapping[str, int], lacked: int, e1_variants: Sequence[str], post_hoc: int
+) -> bool:
+    """Whether a reader can tell the variant of a post-hoc answer, or the one variant of all
+    answers a count is about, from the counts per cause, the number of Retrieval answers that
+    lacked a named passage, and what the page publishes: the numbers per variant of the unit's E1
+    answers, the definitions, and the variants with complete citation recall.
+
+    Every distribution of the variants over the answers that leaves the counts possible is one a
+    reader must reckon with; a variant is told when only one is left. It is asked twice, by the
+    definitions alone and with the recall read strictly (a recall the counts contradict tells
+    nothing). A cause of one variant by its own definition (``VARIANT_ONLY``) tells nothing new.
     """
 
-    possible: list[set[str]] = [set() for _ in range(post_hoc)]
-    for guess in _tuples(post_hoc):
-        variants = [*e1_variants, *guess]
-        if all(counts.get(cause, 0) <= variants.count(v) for cause, v in VARIANT_ONLY.items()):
-            for seen, variant in zip(possible, guess, strict=True):
-                seen.add(variant)
-    return any(len(seen) <= 1 for seen in possible)
+    sizes = {**counts, RETRIEVAL: counts.get(RETRIEVAL, 0) - lacked, LACKED: lacked}
+    sizes = {group: n for group, n in sizes.items() if n}
+    for complete in (set(), RECALL_COMPLETE):
+        allowed = {group: VARIANT_ONLY.get(group, set(zu.VARIANTS)) for group in sizes}
+        allowed[LACKED] = set(zu.VARIANTS) - complete
+        worlds = [
+            (guess, Counter([*e1_variants, *guess]))
+            for guess in combinations_with_replacement(zu.VARIANTS, post_hoc)
+            if _possible(sizes, allowed, Counter([*e1_variants, *guess]))
+        ]
+        seen = [{v for guess, _ in worlds for v in guess}] if post_hoc else []
+        seen += [
+            {v for _, answers in worlds for v in allowed[group]
+             if answers[v] and _possible({**sizes, group: sizes[group] - 1}, allowed,
+                                         answers - Counter([v]))}
+            for group in sizes if group not in VARIANT_ONLY
+        ]  # fmt: skip
+        if any(len(variants) == 1 for variants in seen):
+            return True
+    return False
 
 
-def _tuples(n: int) -> list[tuple[str, ...]]:
-    out: list[tuple[str, ...]] = [()]
-    for _ in range(n):
-        out = [(*t, v) for t in out for v in ("A", "B", "C")]
-    return out
+def retrieval_supply(fixed: Sequence[Mapping], causes: Sequence[str]) -> dict[str, int]:
+    """Over the answers assigned to Retrieval together: how many lacked at least one passage their
+    question's sources name, how many had every one, how many have no passage key to look for."""
+
+    supply = {LACKED: 0, SUPPLIED: 0, NO_KEY: 0}
+    for row, cause in zip(fixed, causes, strict=True):
+        if cause == RETRIEVAL:
+            named, supplied = int(row["passagen_der_quellen"]), int(row["davon_geliefert"])
+            supply[NO_KEY if not named else SUPPLIED if supplied == named else LACKED] += 1
+    return supply
 
 
 def _json(path: Path) -> dict:
@@ -263,9 +314,16 @@ def count(folder: Path, fixed: Sequence[Mapping], sheet: Path, post_hoc: Sequenc
     definitions, table = read_sheet(sheet)
     causes = checked(fixed, definitions, table, [key[row["answer_id"]] for row in fixed])
     counts = {name: causes.count(name) for name, _ in CAUSES}
+    supply = retrieval_supply(fixed, causes)
     e1 = [key[row["answer_id"]] for row in fixed if row["answer_id"] not in post_hoc]
-    if fixes_a_variant(counts, e1, len(post_hoc)):
+    if tells_a_variant(counts, supply[LACKED], e1, len(post_hoc)):
         raise Disclosure
+    if supply[SUPPLIED]:
+        raise Contradiction(
+            f"of the answers assigned to {RETRIEVAL}, with a named passage not supplied "
+            f"{supply[LACKED]}, with every named passage supplied {supply[SUPPLIED]}, without a "
+            f"named passage key {supply[NO_KEY]}"
+        )
     from_e1: dict[str, int] = {}
     for row in fixed:
         if row["answer_id"] not in post_hoc:
@@ -279,6 +337,7 @@ def count(folder: Path, fixed: Sequence[Mapping], sheet: Path, post_hoc: Sequenc
                  "post_hoc": len(post_hoc)},  # fmt: skip
         "definitions": [{"cause": c, "definition": d} for c, d in CAUSES],
         "counts": counts,
+        "retrieval_supply": supply,
         "sheet_sha256": hashlib.sha256(Path(sheet).read_bytes()).hexdigest(),
         "code_commit": zu.code_commit(),
         "code_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -325,10 +384,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {args.out}")
     except Disclosure:
         print(
-            "stopped: disclosure: with the verdicts per variant already published, these "
-            "counts fix the variant of a post-hoc answer"
+            "stopped: disclosure: with what the page already publishes per variant, these "
+            "counts tell the variant of an answer"
         )
         return 4
+    except Contradiction as error:  # three counts, nothing of a row
+        print(f"stopped: contradiction: {error}")
+        return 5
     except Refused as error:  # names rows by number, nothing of a row
         print(f"refused: {error}")
         return 2
