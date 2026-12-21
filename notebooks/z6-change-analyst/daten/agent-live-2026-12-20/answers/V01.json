@@ -1,0 +1,134 @@
+{
+  "tag": "V01",
+  "codes": [
+    "4700.00",
+    "1368.00"
+  ],
+  "status": 200,
+  "outcome": "answer",
+  "run_id": "ca-20261220T121430Z-4931426b",
+  "elapsed_ms": 50580,
+  "label": {
+    "origin": "LIVE",
+    "route": "lokales Modell",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "date": "20. Dezember 2026",
+    "id": "ca-20261220T121430Z-4931426b",
+    "outcome": null,
+    "headline": "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem."
+  },
+  "model": "qwen3:4b-instruct-2507-q4_K_M",
+  "route": "local",
+  "usage": {
+    "calls": 1,
+    "input_tokens": 4644,
+    "output_tokens": 696,
+    "counted_input_tokens": 4644
+  },
+  "accounting": {
+    "accounts": [
+      {
+        "provider": "local",
+        "who": "answering model qwen3:4b-instruct-2507-q4_K_M",
+        "requests": 2,
+        "attempts": 0,
+        "cost_usd": 0
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6-luna",
+        "requests": 5,
+        "attempts": 5,
+        "failed": 0,
+        "cost_usd": 0.000391
+      },
+      {
+        "provider": "openai",
+        "who": "source judge openai/gpt-6.3-astra",
+        "requests": 1,
+        "attempts": 1,
+        "failed": 0,
+        "cost_usd": 0.03628
+      },
+      {
+        "provider": "openai",
+        "who": "second check V1b gpt-6.3-astra (enforced)",
+        "requests": 4,
+        "attempts": 4,
+        "failed": 0,
+        "cost_usd": 0.130336
+      }
+    ],
+    "total_usd": 0.167007
+  },
+  "released": 5,
+  "opened": [
+    {
+      "n": 1,
+      "label": "Änderungsdokument S. 25 öffnen",
+      "ms": 165,
+      "ok": true
+    },
+    {
+      "n": 2,
+      "label": "Änderungsdokument S. 11 öffnen",
+      "ms": 154,
+      "ok": true
+    },
+    {
+      "n": 3,
+      "label": "Kommentar S. 6",
+      "ms": 138,
+      "ok": true
+    },
+    {
+      "n": 4,
+      "label": "Kommentar S. 5",
+      "ms": 131,
+      "ok": true
+    },
+    {
+      "n": 5,
+      "label": "Kommentar S. 7",
+      "ms": 130,
+      "ok": true
+    },
+    {
+      "n": 6,
+      "label": "Kommentar S. 6",
+      "ms": 162,
+      "ok": true
+    }
+  ],
+  "units": [
+    {
+      "kind": "official",
+      "text": "Position 4700.00,\nTaxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026\nÄnderungsdokument S. 25 öffnen"
+    },
+    {
+      "kind": "official",
+      "text": "Position 1368.00,\nTaxpunkte 59.4 → 64.4, gültig ab 1. Juli 2026\nÄnderungsdokument S. 11 öffnen"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.\nbestätigt (Code, Änderungsdokument S. 25)\nÄnderungsdokument S. 25vom Brief geprüft"
+    },
+    {
+      "kind": "statement",
+      "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.\nbestätigt (Code, Änderungsdokument S. 11)\nÄnderungsdokument S. 11vom Brief geprüft\nKommentar S. 6"
+    },
+    {
+      "kind": "statement",
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 5"
+    },
+    {
+      "kind": "statement",
+      "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 7"
+    },
+    {
+      "kind": "statement",
+      "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.\nbestätigt (Prüfmodelle)\nKommentar S. 6"
+    }
+  ],
+  "text": "Amtliche Änderung (aus dem Brief, nicht vom Modell)\n\nPosition 4700.00,\nTaxpunkte 21.6 → 16.6, gültig ab 1. Juli 2026\nÄnderungsdokument S. 25 öffnen\n\nPosition 1368.00,\nTaxpunkte 59.4 → 64.4, gültig ab 1. Juli 2026\nÄnderungsdokument S. 11 öffnen\n\nLIVE\nlokales Modell\nqwen3:4b-instruct-2507-q4_K_M\n20. Dezember 2026\nca-20261220T121430Z-4931426b\n\nLauf ca-20261220T121430Z-4931426b\nneu erzeugt\nlokal: qwen3:4b-instruct-2507-q4_K_M\nUSD 0.000000\n50.5 s\nSuchen: Modell 0, Dienst 0 von 2\n\n5 von 7 Aussagen des Modells geprüft und übernommen\n\nCode-Prüfungen und Quellenprüfung durch 2 Prüfmodelle (5.4 s, USD 0.0367). Zweite Prüfung von 4 Aussagen (8.0 s, USD 0.1303).\n\nDie Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.\nbestätigt (Code, Änderungsdokument S. 25)\nÄnderungsdokument S. 25vom Brief geprüft\nDie Position 1368.00 steigt von 59.4 TP auf 64.4 TP.\nbestätigt (Code, Änderungsdokument S. 11)\nÄnderungsdokument S. 11vom Brief geprüft\nKommentar S. 6\nDiese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 5\nDiese Änderung tritt per 1. Juli 2026 in Kraft.\nbestätigt (Prüfmodelle)\nKommentar S. 7\nBezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.\nbestätigt (Prüfmodelle)\nKommentar S. 6\n\nNicht übernommen (2)\n\nAussage 6: zurückgehalten. Die Prüfung konnte die Begründung keiner Position sicher zuordnen.\nAussage 7: nicht bestätigt. Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt.\n\nJede übernommene Aussage ist bestätigt; bei jeder steht, von wem.\n\nDer Code prüft bei jeder Aussage, ob sie eine Passage zitiert oder der Code sie am Änderungsdokument bestätigt; ob jede Zahl und jedes Datum im Text der zitierten Passagen steht, oder im amtlich bestätigten Brief, wenn der Code die Aussage bestätigt; ob ein genannter Abschnitt der Abschnitt der zitierten Passagen ist; ob eine genannte Passage die Zahlen der Aussage enthält; ob ein Taxpunkt-Schritt (von A auf B) der gewählten Position dem Brief entspricht; ob sie eine Änderung verneint, die der Brief belegt. Alles Weitere entscheiden die Prüfmodelle.\n\n4700.00: amtliche Änderung genannt · Kommentar zitiert\n1368.00: amtliche Änderung genannt · Kommentar zitiert\nbestätigt (Prüfmodelle): Alle Prüfmodelle bewerten die Aussage als in den zitierten Passagen belegt, und jede Zahl und jedes Datum darin steht im Text dieser Passagen. Danach hat das zweite Prüfmodell sie als vollständig belegt bewertet und ihre Belege wörtlich aus diesen Passagen zitiert.\nbestätigt (Code): Der Code hat jeden Bestandteil der Aussage mit dem Brief abgeglichen, dessen Werte das amtliche Änderungsdokument auf der genannten Seite bestätigt.\nzurückgehalten: Eine Prüfung hält die Aussage zurück: Der Code konnte sie anhand der amtlichen Belege nicht bestätigen, ein Prüfmodell bewertet sie als widersprüchlich, sie zitiert keine passende Passage, oder die Prüfung konnte sie nicht eindeutig zuordnen. Sie ist nicht Teil der Antwort.\nnicht bestätigt: Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt, oder die Zahlenprüfung konnte eine ihrer Angaben nicht bestätigen, oder das zweite Prüfmodell bewertet sie nicht als vollständig belegt, oder die zweite Prüfung lieferte kein verwertbares Ergebnis. Sie ist nicht Teil der Antwort.\nWerkzeugaufrufe und Quellen dieses Laufs\n\nFrage\n\nWas hat sich zum 1. Juli 2026 bei den Positionen 4700.00 und 1368.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.\n\nNeben der Frage gesendet (verifizierte Angaben des Briefs)\n\nVerifizierte Angaben des Briefs (deterministisch aus den amtlichen Dokumenten geprüft; sie sind keine Passagen und werden nicht zitiert):\n- 4700.00 (Auftragstaxe): Taxpunkte 21.6 → 16.6.\n- 1368.00 (Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, …): Taxpunkte 59.4 → 64.4.\nSatz in fester Form: «Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.»\nSatz in fester Form: «Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.»\nNenne die amtliche Änderung einer Position genau mit ihrem Satz in fester Form, als eigene Aussage und ohne jeden Zusatz im Text: keine Quelle, keine Seite, kein Datum, keine Begründung. Zitiere dazu die Passage, die diesen Schritt nennt; nennt ihn keine, lass die Zitierung leer.\nWidersprich diesen Angaben nicht. Stütze Aussagen zu Zusammenhang, Begründung und Gültigkeit nur auf die Passagen; was sie nicht belegen, nenne in missing_evidence.\nBelegtes Inkrafttreten: Passage 2026-07-01/p5/s2.4/3 (Abschnitt 2.4) nennt «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nBelegtes Inkrafttreten der Position 1368.00: Passage 2026-07-01/p7/s2.5/1 (Abschnitt 2.5) nennt «Diese Änderung tritt per 1. Juli 2026 in Kraft.» Zitiere für das Inkrafttreten diese Passage.\nSchreibe keine Quellenangabe in den Text einer Aussage: keine Passagen-ID, keine Seitenzahl, keine Abschnittsnummer, kein Datum der Ausgabe und keinen Dokumenttitel. Die Zitierung nennt die Quelle. Wo die Ausgabe wichtig ist, sage «in der neuen Ausgabe» oder «zuvor».\nGib Einschränkungen, Bedingungen und Vorbehalte der Passagen mit wieder (etwa «im Zusammenhang mit …», «bei rund der Hälfte», «vorsichtig geschätzt», «scheint plausibel», «häufig», «etwa mittels»); ohne sie sagt die Aussage mehr als die Passage.\nVerbinde eine Begründung, einen Zweck oder eine Folge nur mit dem, worauf die Passage sie bezieht; Begründungen für verschiedene Dinge gehören in getrennte Aussagen, was zum selben Gegenstand gehört, in eine.\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/3 nennt 4700.00 und 1368.00 zusammen: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/5 nennt 4700.00 und 1368.00 zusammen: «Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.»\nBelegter Zusammenhang: Passage 2026-07-01/p6/s2.5/2 nennt 4700.00 und 1368.00 zusammen: «Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.»\nEin so belegter Zusammenhang ist keine Lücke und kein offener Prüfpunkt: nenne ihn nicht in missing_evidence. missing_evidence darf leer sein, wenn nichts anderes fehlt.\n\nAusgangsauswahl (fünf Passagen, Fassung 1. Juli 2026)\n\n2026-07-01/p6/s2.5/3 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p6/s2.5/5 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p7/s2.5/1 S. 7 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · Gültigkeit der Änderung\n2026-07-01/p6/s2.5/2 S. 6 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs · vom Brief mitgegeben\n2026-07-01/p5/s2.4/3 S. 5 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung · Gültigkeit der Änderung\n\nSuchen des Modells: 0\n\nGesucht in: Passagen-Index (SQLite-Datei), Revision 1; höchstens 2 Suchen; Ende des Laufs: answer\n\nGenerierungsaufrufe\n\nAufruf 1: 4644 Tokens ein, 696 aus, Ende end_turn, USD 0\n\nGebucht in analyst-local-ledger.jsonl (Grenze USD 0)."
+}

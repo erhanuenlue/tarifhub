@@ -1,0 +1,103 @@
+{
+ "schema": "stored-runs/1",
+ "date": "2026-12-20",
+ "folder": "docs/evidence/2026-12-20-agent-live",
+ "files": {
+  "answers/P01.json": "f756a3f8dc9aff339e0e540c2123fc0e7b02b50a6609f8fbdd3f5dba6b55945c",
+  "answers/P02.json": "d3f6fddc4de3feed1d1a887591203b832cffed9070f4a39c159812bd8e0e8155",
+  "answers/P03.json": "aaf7d634e9b79421c6858ac800c987f720fd34dae251db20581513e11d5c6370",
+  "answers/P04.json": "c2493ac8f62a757e4663a33066301d1b18bdae526e9f62f50956d9242d886b3e",
+  "answers/P05.json": "a01f4341154a7472995311825923570745e912054c7a228ca7bc9e08670481f3",
+  "answers/P06.json": "6c2eb21098c4857ada28f1a7650e85ad729d05a9d7dc55cef92ce9d27d73c9e1",
+  "answers/P07.json": "5568e2c0c4b852cc6ea430e3be926ffc7496b2b050a13b999399778d018353e8",
+  "answers/P08.json": "99c15cebb9ac3fd5029a4ff824d9099adbbdf87a1252d3d508a0109ee7566c97",
+  "answers/V01.json": "f6ac0eecc6f6b251dbea2f42516faedda3e2252ab03d06ddb2998a864fc907bc",
+  "answers/V02.json": "5b3488414f896bd7da2ffe387670296ea050bfe4e677f582a124fd488d548d22",
+  "answers/V03.json": "4bc17634385037abeccdba29926b91597594464eaa1e8c6024b75ff410272f21",
+  "answers/V04.json": "105580516b458b23a3298cee4db5a950618c6f050f72f6ee21a1b8bee46ff6ab",
+  "manifest.json": "ee0aec216086d72bc3722cd00d41f698c6b1fe3a35e89e19e2bf9f73a2ee200b",
+  "stored/approvals-2026-12-20.json": "351375ee9a24c3521742b3ff887983ea7bb3da427454ff9c9f62c0600b87162c",
+  "stored/briefs/1012.00.json": "9a33b155a1bfa70e57ec03ce785b7a5f4cf2e7c22558633426c3d13e48cce19a",
+  "stored/briefs/1368.00.json": "f09ad1852bcb0cc207dd9c284a7868055d8399d3ed9097e193c8622d7eaf4a10",
+  "stored/briefs/1745.00.json": "8426884c7e624fd19336533b75c72bd83674866b269b18b598887be23741cc0c",
+  "stored/briefs/4700.00.json": "7d5a0b5ab52bcea0a99c93ebd8ae4e6cebd637fc28ffdf8bb7c72cc8b1969b08",
+  "stored/runs/V01.json": "b60e531fde4e4f1e3f43b043627ade3717ae3f0483a6ff5dc7ce6281c72fd229",
+  "stored/runs/V02.json": "1e1d2a20e0326e322e2cc2988fedea5137c53c507615ae8960e8f2a73df8d0c9",
+  "stored/runs/V03.json": "7a5a7f445d8e73e0f54c5f9bf97e53940f83870b3d98992ff82ea4fb2628e89a",
+  "stored/runs/V04.json": "a017f0f8b31b305859c750ea0fdead11a30a8ed323fa9ded9e9b64f0a3f91ee0"
+ },
+ "readers": {
+  "tools/commentary_rag/stored_shape.py": "b744954898712afa9b780a4c541f5778286218c3bba8d083d7e03f09a393915b",
+  "apps/tarifguard/lib/stored-shape.ts": "fe5baa3062fd33c4057349b57947db7827a55fb8a90ce131d254b67b554fc242"
+ },
+ "cells": {
+  "P01": [
+   "manifest.json",
+   "answers/P01.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P02": [
+   "manifest.json",
+   "answers/P02.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P03": [
+   "manifest.json",
+   "answers/P03.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P04": [
+   "manifest.json",
+   "answers/P04.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P05": [
+   "manifest.json",
+   "answers/P05.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P06": [
+   "manifest.json",
+   "answers/P06.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P07": [
+   "manifest.json",
+   "answers/P07.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "P08": [
+   "manifest.json",
+   "answers/P08.json",
+   "stored/approvals-2026-12-20.json"
+  ],
+  "V01": [
+   "manifest.json",
+   "answers/V01.json",
+   "stored/runs/V01.json",
+   "stored/briefs/4700.00.json",
+   "stored/briefs/1368.00.json"
+  ],
+  "V02": [
+   "manifest.json",
+   "answers/V02.json",
+   "stored/runs/V02.json",
+   "stored/briefs/4700.00.json",
+   "stored/briefs/1368.00.json"
+  ],
+  "V03": [
+   "manifest.json",
+   "answers/V03.json",
+   "stored/runs/V03.json",
+   "stored/briefs/1012.00.json",
+   "stored/briefs/1745.00.json"
+  ],
+  "V04": [
+   "manifest.json",
+   "answers/V04.json",
+   "stored/runs/V04.json",
+   "stored/briefs/1012.00.json",
+   "stored/briefs/1745.00.json"
+  ]
+ }
+}
