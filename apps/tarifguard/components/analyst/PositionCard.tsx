@@ -106,9 +106,12 @@ export function PositionCard({
         {records.length ? (
           <p className="mt-1 flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="frozen-records">
             {records.map((record) => (
-              <span key={record.edition} className="flex items-center gap-1">
-                eingefroren {longDate(record.edition)}: <VersionChip version={record.version} />
-                <HashChip hash={record.record_hash} />
+              <span key={record.edition} className="flex flex-wrap items-center gap-1">
+                <span className="whitespace-nowrap">eingefroren {longDate(record.edition)}:</span>{" "}
+                <span className="flex items-center gap-1 whitespace-nowrap">
+                  <VersionChip version={record.version} />
+                  <HashChip hash={record.record_hash} />
+                </span>
               </span>
             ))}
           </p>
