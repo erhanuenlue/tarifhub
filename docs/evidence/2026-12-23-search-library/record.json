@@ -425,6 +425,12 @@
   "answer_equal": true,
   "cards": [9, 9],
   "commentary_sentences": [8, 8],
-  "search_passages": [10, 10]
+  "search_passages": [10, 10],
+  "download_after": {"originals": 8, "model_files": 9, "offline": false}
+ },
+ "suites_after": {
+  "commentary": {"tests": 4971, "failures": 0, "errors": 0, "skipped": 0, "skipped_because": []},
+  "ingestion": {"tests": 360, "failures": 0, "errors": 0, "skipped": 4, "skipped_because": ["set TARIFHUB_PG_TEST_URL to run the Postgres integration test", "set TARIFHUB_PG_TEST_URL to run the Postgres integration test", "set TARIFHUB_PG_TEST_URL to run the Postgres integration test", "this file system folds Unicode normalisation (macOS); the case needs Linux"]},
+  "serving": {"tests": 127, "failures": 0, "errors": 0, "skipped": 2, "skipped_because": ["pgvector search requires Postgres", "pgvector search requires Postgres"]}
  }
 }

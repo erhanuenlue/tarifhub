@@ -2,8 +2,8 @@
 
     python3 docs/evidence/2026-12-23-search-library/scripts/recount.py
 
-Prints the result of points 0 to 4 and of the native start, then the page's table, and fails when a
-point does not hold or when the page does not carry the table and the counts line for line.
+Prints the result of points 0 to 4, of the suites and of the native start, then the page's tables, and
+fails when a point does not hold or when the page does not carry a table line or a counted statement.
 """
 
 import json
@@ -51,8 +51,36 @@ def rule():
         "3 recorded results": len({(q["index"], q["vector"], q["question"]) for q in combos}) == 24
         and all(q["same_top10"] for q in combos),
         "4 inherited search": RECORD["inherited"]["after"]["self_check_passed"],
+        "5 suites": len(RECORD["suites_after"]) == 3
+        and not any(s["failures"] or s["errors"] for s in RECORD["suites_after"].values()),
         "5 native start": start["answer_equal"] and start["comparison"][0] == start["comparison"][1],
     }
+
+
+def statements():
+    """The counted statements of the page's running text and of its table of points."""
+    r, given, start = RECORD["control"], RECORD["input"], RECORD["native_start"]
+    suites, fetched = RECORD["suites_after"], start["download_after"]
+    earlier = [sum(c[k] for c in r["same_as_record_of_20_december"]) for k in ("equal", "rankings")]
+    skipped = [why for s in suites.values() for why in s["skipped_because"]]
+    server = sum("Postgres" in why for why in skipped)
+    base, query = (tuple(f"{float(x):.3f}" for x in pair) for pair in RECORD["inherited"]["after"]["metrics"])
+    words = {1: "one", 5: "five", 8: "eight", 10: "ten"}
+    cards, sentences, passages = (start[k][1] for k in ("cards", "commentary_sentences", "search_passages"))
+    yield f"{r['rankings_equal']} of {r['rankings']} recorded rankings with the same scores and metrics"
+    yield f"{r['rows_equal']} of {r['rows']} rows of 3 December"
+    yield f"{earlier[0]} of {earlier[1]} rankings of the [record of 20 December]"
+    yield (f"{given['retrieval_passages'][1]} passages of the first measurement, {given['index_passages'][1]} of the "
+           f"second and {given['product_passages'][1]} of the product index")
+    yield f"MRR@5 {base[0]} and Recall@5 {base[1]} with the passage prefix, {query[0]} and {query[1]} with the query prefix"
+    yield f"commentary suite {suites['commentary']['tests']:,} tests passed, none skipped".replace(",", " ", 1)
+    yield (f"ingestion {suites['ingestion']['tests']} and serving {suites['serving']['tests']} tests, none failed, "
+           f"{suites['ingestion']['skipped']} and {suites['serving']['skipped']} skipped "
+           f"({words[server]} need a PostgreSQL server, {words[len(skipped) - server]} a Linux file system)")
+    yield f"fetched {fetched['originals']} originals and {fetched['model_files']} model files"
+    yield f"the comparison `{start['comparison'][1][:12]}`"
+    yield (f"{words[cards - sentences]} value, {words[sentences]} approved commentary sentences and "
+           f"{words[passages]} ranked passages")
 
 
 def mean(rows, side, name):
@@ -99,7 +127,9 @@ def main():
         print(f"{name}: {'holds' if holds else 'FAILS'}")
     lines = [*table(), *counts()]
     print("\n".join(lines))
+    text = " ".join(PAGE.split())
     missing = [line for line in lines if line not in PAGE.splitlines()]
+    missing += [said for said in statements() if said not in text]
     if missing or not all(points.values()):
         raise SystemExit("not on the page:\n" + "\n".join(missing))
 

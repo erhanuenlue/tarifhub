@@ -5,8 +5,9 @@ passage index name locked parts of the split, so they stay outside the repositor
 
 The folder holds, for before and after: retrieval-<x>.json (run_eval.py), index-record-<x>.json and
 index-<x>.db (run_index_eval.py), product-<x>.json (product_rankings.py), inherited-<x>.json and .txt
-(inherited_search.py), start-<x>.json (the native start's answers). Nothing of an older edition
-leaves it but counts and metrics.
+(inherited_search.py), start-<x>.json (the native start's answers); and for after alone
+suite-<name>-after.xml (pytest's report) and provision-after.json (the native start's download).
+Nothing of an older edition leaves it but counts and metrics.
 """
 
 import hashlib
@@ -14,6 +15,7 @@ import json
 import re
 import sqlite3
 import sys
+import xml.etree.ElementTree as ElementTree
 from array import array
 from datetime import UTC, datetime
 from pathlib import Path
@@ -185,6 +187,24 @@ def answer(start):
     return body
 
 
+def suite(path):
+    """The counts of one pytest report, and why its tests were skipped."""
+    root = ElementTree.parse(path).getroot()
+    totals = next(root.iter("testsuite"))
+    return {k: int(totals.get(k)) for k in ("tests", "failures", "errors", "skipped")} | {
+        "skipped_because": sorted(node.get("message") for node in root.iter("skipped"))
+    }
+
+
+def download(provision):
+    """What the native start fetched into an empty copy and an empty model cache."""
+    return {
+        "originals": sum(f["action"] == "downloaded" for f in provision["originals"]),
+        "model_files": provision["e5"]["downloaded"],
+        "offline": provision["offline"],
+    }
+
+
 def main():
     raw = Path(sys.argv[1])
     load = lambda name: {side: read(raw / f"{name}-{side}.json") for side in SIDES}  # noqa: E731
@@ -267,7 +287,9 @@ def main():
             "cards": [len(cards[s]) for s in SIDES],
             "commentary_sentences": [sum(c["kind"] == "commentary" for c in cards[s]) for s in SIDES],
             "search_passages": [len(answer(start[s])["search"]["runs"][0]["ranks"]) for s in SIDES],
+            "download_after": download(read(raw / "provision-after.json")),
         },
+        "suites_after": {n: suite(raw / f"suite-{n}-after.xml") for n in ("commentary", "ingestion", "serving")},
     }
     (HERE / "record.json").write_text(dump(record) + "\n", encoding="utf-8")
 

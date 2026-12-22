@@ -109,7 +109,8 @@ The rule was committed as
 [48505bec](https://github.com/erhanuenlue/tarifhub/commit/48505bec1a2c6a506110895606f3c5ee93ec1233) at 00:09. The new
 version was locked at 00:17
 ([7f78343b](https://github.com/erhanuenlue/tarifhub/commit/7f78343b2c90b26388a131c8195ff68dd1090752)), and its first
-record was written at 00:18. No run broke and none was repeated.
+record was written at 00:18. No run broke. One was made twice on 5.11.0: the product rankings, first to try the script on
+the old index alone, then on both indexes. The six questions gave the same rankings.
 
 | Point | Result | What was seen |
 |---|---|---|
@@ -121,7 +122,7 @@ record was written at 00:18. No run broke and none was repeated.
 | 5. Suites, native start, CI | holds | on 5.25.1: commentary suite 4 971 tests passed, none skipped; ingestion 360 and serving 127 tests, none failed, 4 and 2 skipped (five need a PostgreSQL server, one a Linux file system). Native start: below. CI: the checks of pull request #253 green, `security` with no ignore file in the tree |
 
 The native start ran in a fresh clone with an empty model cache and empty databases: `scripts/analyst provision` fetched 8
-originals and 9 model files (2.1 GB) through the new major version of huggingface-hub, the API started without a key, and
+originals and 9 model files through the new major version of huggingface-hub, the API started without a key, and
 the import of July 2026 built the comparison `c0df10eba550`, the same as with 5.11.0. The evidence answer for 4700.00
 with its search is the same in every field except its own number and time: one value, eight approved commentary sentences
 and ten ranked passages. Both imports read the commentary's sections with the local model through Ollama.
@@ -199,8 +200,8 @@ commit it names, or `9e61ad89`, the main this measurement started from, and inst
 ## Run it again
 
 `record.json` holds, for every ranking, its case, mode, method and role set, the metrics before and after, and whether the
-order is the same. This recounts the table at the top, the two tables of what was identical, points 0 to 4 and the
-native start, without a model:
+order is the same, and the counts of the suites and of the native start. This recounts the table at the top, the two
+tables of what was identical, points 0 to 4, the suites and the native start, without a model:
 
 ```sh
 python3 docs/evidence/2026-12-23-search-library/scripts/recount.py
