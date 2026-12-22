@@ -26,25 +26,20 @@ ROOT = pathlib.Path(
 # passes: a that-clause ("confirmed that a boundary is needed"), a contrast without a verb of its own
 # ("den Commit nicht, die Grenze schon") and a future or wish ("wird bestätigt", "must be confirmed").
 
-_THING = r"\b(?:grenze|abgrenzung|boundary|commit)\b(?!-|\s+(?:messages?|hash(?:es)?|history|dates?|ids?)\b)"
+_THING = r"\b(?:grenze|abgrenzung|boundary|commit|530f850)\b(?!-|\s+(?:messages?|hash(?:es)?|history|dates?|ids?)\b)"
 _WHO = r"\b(?:lecturer|dozent(?:in|en)?|dozierenden?)\b"
 _CONFIRMED = r"\b(?:confirmed|confirms|bestätigt(?:e[nrms]?)?)\b"
 _SHA = r"(?:\s+[0-9a-f]{7,40}\b)?"
 _ARTICLE = r"(?:the|a|an|any|this|that|our|his|her|die|der|das|den|dem|des|eine[nrms]?|ein|diese[nrms]?|unsere[nrms]?)"
 _DET = rf"(?:{_ARTICLE}\s+)?"
-_NO = r"\b(?:no|not|neither|nor|kein\w*|weder|noch|nicht)\s+"
 _PREPOSITION = (r"(?:of|for|at|in|on|with|from|to|about|by|bei|beim|mit|zu|zur|zum|an|am|im|auf|für|nach|vor|seit|aus|"
                 r"von|vom|über|ohne|durch|gegen|laut|neben)")
 _HELPER = r"(?:was|were|is|are|has|have|had|been|wurden?|ist|sind|war|waren|hat|haben|hatte)"
 _ADVERB = r"(?:\w+ly|also|already|again|later|then|since|in writing|schriftlich|auch|bereits|schon)"
 
-# "not the commit", "neither the boundary", "kein Dozent": the denied noun leaves the sentence.
-DENIED = re.compile(rf"(?:,\s*)?(?:\b(?:and|und|but|aber|or|oder)\s+)?{_NO}(?:(?:by|from|vom|von|durch|mit)\s+)?"
-                    rf"{_DET}(?:(?!{_ARTICLE}\b)\w+\s+)?(?:{_THING}{_SHA}|{_WHO})")
 NOT_ONLY = re.compile(r"\b(?:not only|nicht nur)\b")
-# Insertions between the noun and its verb: "between X and Y", ", at commit 530f850,", ", A. Name,".
+# "The boundary between X and Y": its "and" joins no clauses.
 BETWEEN = re.compile(rf"\b(?:between|zwischen)(?:\s+(?!(?:and|und)\b)\S+){{1,6}}\s+(?:and|und)(?:\s+(?!{_HELPER}\b)[\w-]+){{1,4}}")
-INSERTED = re.compile(r",\s*(?:(?:at|bei|beim|mit|with)\s+)?(?:(?:the|dem|der)\s+)?commit\s+[0-9a-f]{7,40}\s*,")
 NEGATED = re.compile(r"\b(?:no|not|never|none|nobody|nothing|nowhere|cannot|hardly|kein\w*|nicht|nichts|nie|niemals|niemand|"
                      r"nirgends|kaum|weder|neither|without|ohne|false|wrong|untrue|stale|falsch|veraltet)\b|n['’]t\b")
 OPEN = re.compile(r"\b(?:must|should|shall|could|would|may|might|can|will|to be|needs?|muss|müsste|soll\w*|kann|könnte|"
@@ -90,7 +85,7 @@ def completed(lead, clause, before, opening):
             yield f"{subject.group(0)} {clause}"
     if WHO.fullmatch(before) or re.fullmatch(rf"{WHO.pattern}(?:\s+{_CONFIRMED})?|{THING.pattern}\s+{_CONFIRMED}", clause):
         yield f"{before} und {clause}"  # "the lecturer and Erhan ...", "by Erhan and the lecturer"
-    if THING.fullmatch(clause) and re.search(_WHO, before):
+    if THING.fullmatch(clause) and not NEGATED.search(clause) and re.search(_WHO, before):
         yield with_boundary(before)  # "confirmed the date and the boundary"
     if re.match(r"(?:which|that|die|den|der|das|welche[nrs]?)\b", lead) and re.search(rf"{_THING}{_SHA}$", before):
         relative = re.sub(r"^\w+\s+", "", clause)  # "the boundary, which the lecturer confirmed"
@@ -103,7 +98,7 @@ def claims_confirmation(sentence):
     if any(claims_confirmation(inner) for inner in re.findall(r"\(([^()]*)\)", sentence)):
         return True
     sentence = re.sub(r"\([^()]*\)", " ", sentence)
-    for pattern in (NOT_ONLY, INSERTED, BETWEEN, DENIED):
+    for pattern in (NOT_ONLY, BETWEEN):
         sentence = pattern.sub(" ", sentence)
     leads = [c for c in (re.sub(r"\s+", " ", c).strip() for c in JOINT.split(sentence)) if c]
     clauses = [re.sub(rf"^(?:{_LEAD}\s+)+", "", c) for c in leads]
