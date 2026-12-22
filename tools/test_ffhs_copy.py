@@ -1,21 +1,24 @@
-"""Tests of tools/ffhs_copy.py and of the rules this ticket added to tools/submission_check.py.
+"""Tests of tools/ffhs_copy.py and of the rules it shares with tools/submission_check.py.
 
 Every rule has a fixture that must fail for the stated reason, and a clean fixture passes all of them.
-Standard library only; OCR, SVG and PDF programs are replaced by small fakes, gitleaks runs for real
-(those tests are skipped when it is not installed):
+Standard library only. Small fakes stand in for the OCR, SVG and PDF programs; the class RealPrograms runs the
+installed ones, and gitleaks always runs for real. A test whose program or git history is missing is skipped;
+CI installs all of them and fails when one is skipped:
 
     python3 -m unittest tools/test_ffhs_copy.py -v
 
-The earlier course's name and a key-shaped string are joined from parts here, so that no file of the
-repository holds them.
+The earlier course's name, the words of the container-tools rule and a key-shaped string are joined from parts,
+so that no file of the repository holds them.
 """
 
 from __future__ import annotations
 
 import base64
+import datetime
 import importlib
 import io
 import os
+import re
 import shutil
 import struct
 import subprocess
@@ -35,14 +38,19 @@ sc = importlib.import_module("submission_check")
 
 LONG = "-".join(["A" + "I", "As" + "sisted"]) + " Soft" + "ware Engineering"
 SHORT = "A" + "I" + "S" + "E"
+WORD = "Dock" + "er"
+STACK = "Com" + "pose"
 GITLEAKS = shutil.which("gitleaks")
+REAL = all(shutil.which(p) for p in ("tesseract", "rsvg-convert", "pdftotext", "pdftoppm"))
+HISTORY = subprocess.run(["git", "-C", str(fc.REPO), "cat-file", "-e", f"{fc.BASE}^{{commit}}"], capture_output=True, check=False).returncode == 0
 AWS_SHAPE = "AKIA" + "QYLPMN5HHHFPZAM2"
 GITLEAKS_TOML = (fc.REPO / ".gitleaks.toml").read_text(encoding="utf-8")
 
 CLEAN = {
-    "README.md": "# Declaration of AI use and third-party material\n\nTools.\n\n## Folder structure\n\n- [docs](docs/arc42/01-intro.md)\n",
-    "docs/arc42/01-intro.md": "# Intro\n\nSee the [README](../../README.md).\n",
-    "docs/mkdocs.yml": "site_name: x\ndocs_dir: .\nnav:\n  - Intro: arc42/01-intro.md\n",
+    "README.md": "# Declaration of AI use and third-party material\n\nTools.\n\n## Folder structure\n\n- [docs](docs/architecture/01-intro.md)\n",
+    "docs/architecture/01-intro.md": "# Intro\n\nSee the [README](../../README.md).\n",
+    "docs/agents/cas-ai-engineering.md": "# Project frame\n",
+    "docs/mkdocs.yml": "site_name: x\ndocs_dir: .\nnav:\n  - Intro: architecture/01-intro.md\n",
     "praesentation/" + fc.SLIDES: b"%PDF-1.4\nthe slides of the project, with a text layer\n",
     ".gitleaks.toml": GITLEAKS_TOML,
 }
@@ -52,6 +60,19 @@ def fake_pdf(text: str, *pages: bytes) -> bytes:
     """A stand-in PDF: a text layer for the fake pdftotext and, base64-encoded, the pages the fake pdftoppm
     renders (so that the raw bytes do not hold what only a page image shows)."""
     return b"%PDF-1.4\n" + text.encode() + b"\n%%PAGES\n" + b"|".join(base64.b64encode(p) for p in pages)
+
+
+def shot(text: str) -> bytes:
+    """A stand-in picture: the fake OCR reads the text, its bytes do not spell it."""
+    return b"FAKE:" + base64.b64encode(text.encode())
+
+
+def gif(*frames: bytes, side: int = 1) -> bytes:
+    """A GIF with one picture per frame; the bytes stand where the compressed pixels would."""
+    head = b"GIF89a" + struct.pack("<HH", side, side) + b"\x80\0\0" + b"\0\0\0\xff\xff\xff"
+    body = b"".join(b"\x21\xf9\x04\0\x0a\0\0\0" + b"\x2c" + struct.pack("<HHHH", 0, 0, side, side) + b"\0\x07"
+                    + b"".join(bytes([len(f[i : i + 255])]) + f[i : i + 255] for i in range(0, len(f), 255)) + b"\0" for f in frames)
+    return head + body + b"\x3b"
 
 
 def write(root: Path, files: dict[str, str | bytes]) -> None:
@@ -67,33 +88,35 @@ def run_git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True, text=True, env=env).stdout.strip()
 
 
-def make_repo(root: Path, files: dict[str, str | bytes], force: tuple[str, ...] = ()) -> tuple[Path, str]:
-    """A repository with a base commit (one file) and a second commit with the files; returns (repo, base)."""
+def make_repo(root: Path, files: dict[str, str | bytes], force: tuple[str, ...] = (),
+              base: dict[str, str | bytes] | None = None) -> tuple[Path, str]:
+    """A repository with a base commit and a second commit with the files; returns (repo, base)."""
     repo = root / "repo"
     repo.mkdir()
     run_git(repo, "init", "-q", "-b", "main")
     run_git(repo, "config", "commit.gpgsign", "false")
-    write(repo, {"LICENSE": "MIT\n"})
+    write(repo, {"LICENSE": "MIT\n", **(base or {})})
     run_git(repo, "add", "-A")
     run_git(repo, "commit", "-q", "-m", "base")
-    base = run_git(repo, "rev-parse", "HEAD")
+    first = run_git(repo, "rev-parse", "HEAD")
     write(repo, files)
     run_git(repo, "add", "-A")
     for rel in force:
         run_git(repo, "add", "-f", rel)
     run_git(repo, "commit", "-q", "-m", "work")
-    return repo, base
+    return repo, first
 
 
-FAKE_TESSERACT = """import sys
-data = open(sys.argv[1], "rb").read()
-sys.stdout.write(data.split(b"FAKE:", 1)[1].decode() if b"FAKE:" in data else "")
+FAKE_TESSERACT = """import base64, re, sys
+shown = re.search(rb"FAKE:([A-Za-z0-9+/=]*)", open(sys.argv[1], "rb").read())
+sys.stdout.write(base64.b64decode(shown.group(1)).decode() if shown else "")
 """
 FAKE_BLIND_TESSERACT = "import sys\n"
-FAKE_RSVG = """import re, sys
+FAKE_RSVG = """import base64, re, sys
 args = sys.argv[1:]
 svg = open(args[-1], encoding="utf-8").read()
-open(args[args.index("-o") + 1], "wb").write(b"FAKE:" + " ".join(re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S)).encode())
+shown = " ".join(re.findall(r"<text[^>]*>(.*?)</text>", svg, re.S)).encode()
+open(args[args.index("-o") + 1], "wb").write(b"FAKE:" + base64.b64encode(shown))
 """
 FAKE_PDFTOTEXT = """import sys
 sys.stdout.write(open(sys.argv[-2], "rb").read().split(b"\\n", 1)[1].split(b"\\n%%PAGES", 1)[0].decode())
@@ -102,7 +125,7 @@ FAKE_PDFTOPPM = """import base64, sys
 data, prefix = open(sys.argv[-2], "rb").read(), sys.argv[-1]
 pages = data.split(b"%%PAGES\\n", 1)[1].split(b"|") if b"%%PAGES" in data else []
 for n, page in enumerate(pages, 1):
-    open(f"{prefix}-{n}.png", "wb").write(b"FAKE:" + base64.b64decode(page)[5:] if base64.b64decode(page).startswith(b"FAKE:") else base64.b64decode(page))
+    open(f"{prefix}-{n}.png", "wb").write(base64.b64decode(page))
 """
 
 
@@ -122,12 +145,15 @@ class Case(unittest.TestCase):
         self.programs = fc.Programs(GITLEAKS, fake("tesseract", FAKE_TESSERACT), fake("rsvg-convert", FAKE_RSVG),
                                     fake("pdftotext", FAKE_PDFTOTEXT), fake("pdftoppm", FAKE_PDFTOPPM))
         self.blind = fake("tesseract-blind", FAKE_BLIND_TESSERACT)
+        self.notes = fc.Notes()
 
     def folder(self, files: dict[str, str | bytes], name: str = "copy") -> fc.Copy:
         root = self.tmp / name
         root.mkdir()
         write(root, files)
-        return fc.Copy.load(root, fc.REPO, "")
+        copy = fc.Copy.load(root, fc.REPO, "")
+        copy._base = {}  # no file of the folder is inherited
+        return copy
 
     def assertFinding(self, findings, rule: str, path: str, line: int | None = None, text: str = "") -> None:
         hits = [f for f in findings if f.rule == rule and f.path == path and (line is None or f.line == line) and text in f.message]
@@ -148,13 +174,31 @@ class Excluded(Case):
         self.assertFalse((out / ".claude/skills").exists())
         self.assertFalse((out / "docs/diagrams/change-analyst-request-path.html").exists())
         self.assertTrue((out / "docs/diagrams/change-analyst-request-path.png").exists())
-        self.assertEqual(excluded, {".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1})
+        self.assertEqual({p: n for p, n in excluded.items() if n}, {".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1})
 
     def test_a_folder_holding_an_exclusion_fails(self):
         copy = self.folder({".claude/skills/grill/SKILL.md": "skill\n", ".claude/agents/a.md": "agent\n"})
         findings = fc.rule_excluded(copy)
         self.assertFinding(findings, "excluded", ".claude/skills/grill/SKILL.md")
         self.assertEqual(len(findings), 1)
+
+    def test_every_entry_names_the_decision_it_rests_on(self):
+        for path, why in {**fc.EXCLUDE, **fc.KEEP}.items():
+            self.assertRegex(why, r"Dec 2026|issue #\d+|same brief", path)
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_the_lists_of_the_base_are_complete(self):
+        base = [path for _, _, _, path in fc.tree(fc.REPO, fc.BASE)]
+        for pattern in (r"docs/adr/0\d\d-", r"docs/adr/legacy/", r"docs/evidence/", r"docs/arc42/", r"docs/method/", r".*\.eraser$"):
+            pages = [path for path in base if re.match(pattern, path)]
+            self.assertTrue(pages, pattern)
+            self.assertEqual([path for path in pages if not any(fc.under(path, p) for p in fc.EXCLUDE)], [], pattern)
+        self.assertEqual([p for p in (*fc.BASE_MATERIAL, *fc.BASE_DOCS) if not any(fc.under(path, p) for path in base)], [])
+
+    def test_a_star_stands_for_one_segment(self):
+        self.assertTrue(fc.under("docs/evidence/2026-01-01-x/measurement/new/a.json", "docs/evidence/*/measurement"))
+        self.assertFalse(fc.under("docs/evidence/measurement/a.json", "docs/evidence/*/measurement"))
+        self.assertFalse(fc.under("docs/evidence/a/b/measurement/c.json", "docs/evidence/*/measurement"))
 
 
 class Protected(Case):
@@ -212,7 +256,7 @@ class CourseName(Case):
         self.assertEqual(fc.course_lines("x\n" + LONG.replace("-", "-\n")), [2])
         self.assertEqual(fc.course_lines("CAS_" + LONG.replace(" ", "_").replace("-", "_")), [1])
         copy = self.folder({"docs/CAS_" + LONG.replace(" ", "_") + ".md": "plain\n"})
-        self.assertFinding(fc.rule_candidates(copy), "candidates", "docs/CAS_" + LONG.replace(" ", "_") + ".md", text="earlier course")
+        self.assertFinding(fc.rule_candidates(copy, self.notes), "candidates", "docs/CAS_" + LONG.replace(" ", "_") + ".md", text="earlier course")
 
     def test_near_words_pass(self):
         text = "KI-gest\u00fctzt entworfen\nraise praise malaise\nAISEC aisle\nAI assisted search\n"
@@ -229,22 +273,27 @@ class CourseName(Case):
         self.assertFinding(findings, "course-name", f"{SHORT.lower()}-harness/README.md", 0, "path")
 
     def test_an_image_showing_the_name_fails_by_ocr(self):
-        copy = self.folder({"docs/img/slide.png": b"FAKE:" + LONG.encode(), "docs/img/plain.png": b"FAKE:a diagram"})
+        copy = self.folder({"docs/img/slide.png": shot(LONG), "docs/img/plain.png": shot("a diagram")})
         findings = fc.rule_course_name(copy, self.programs)
         self.assertFinding(findings, "course-name", "docs/img/slide.png", text="OCR")
         self.assertEqual([f.path for f in findings], ["docs/img/slide.png"])
 
     def test_a_drawing_and_an_embedded_image_fail_by_ocr(self):
         svg = f'<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/><text x="1" y="1">{LONG}</text></svg>'
-        embedded = "body { background: url(data:image/png;base64," + __import__("base64").b64encode(b"FAKE:" + SHORT.encode()).decode() + ") }\n"
+        embedded = "body { background: url(data:image/png;base64," + base64.b64encode(shot(SHORT)).decode() + ") }\n"
         copy = self.folder({"docs/d.svg": svg, "docs/s.css": "x\n" + embedded})
         findings = fc.rule_course_name(copy, self.programs)
         self.assertFinding(findings, "course-name", "docs/d.svg", 0, "drawing")
         self.assertFinding(findings, "course-name", "docs/s.css", 2, "embedded image")
 
+    def test_every_frame_of_an_animated_gif_is_read(self):
+        copy = self.folder({"docs/a.gif": gif(shot("a diagram"), shot(LONG)), "docs/b.gif": gif(shot(SHORT))})
+        self.assertEqual([len(fc.gif_frames(copy.read(f))) for f in copy.files], [2, 1])
+        self.assertEqual([f.path for f in fc.rule_course_name(copy, self.programs)], ["docs/a.gif", "docs/b.gif"])
+
     def test_a_failed_ocr_control_fails_the_run(self):
         programs = fc.Programs(None, self.blind, self.programs.rsvg, None, None)
-        findings = fc.rule_course_name(self.folder({"a.png": b"FAKE:" + LONG.encode()}), programs)
+        findings = fc.rule_course_name(self.folder({"a.png": shot(LONG)}), programs)
         self.assertFinding(findings, "course-name", "", 0, "OCR control failed")
 
     def test_missing_ocr_programs_fail_the_run(self):
@@ -252,7 +301,7 @@ class CourseName(Case):
         self.assertFinding(findings, "course-name", "", 0, "tesseract, rsvg-convert missing")
 
     def test_a_slide_that_shows_the_name_only_as_an_image_fails(self):
-        pdf = fake_pdf("a title slide with plenty of text\f", b"FAKE:a title slide", b"FAKE:" + LONG.encode())
+        pdf = fake_pdf("a title slide with plenty of text\f", shot("a title slide"), shot(LONG))
         self.assertNotIn(LONG.encode(), pdf)
         findings = fc.rule_course_name(self.folder({"praesentation/deck.pdf": pdf}), self.programs)
         self.assertFinding(findings, "course-name", "praesentation/deck.pdf", 0, "page 2 shows")
@@ -292,51 +341,68 @@ class CourseName(Case):
 
 
 class Links(Case):
-    def test_a_link_to_a_pull_request_has_no_counterpart(self):
-        copy = self.folder({"README.md": "see\n[#1](https://github.com/erhanuenlue/tarifhub/pull/1)\n"})
-        self.assertFinding(fc.rule_links(copy), "links", "README.md", 2, "no counterpart can be")
+    HOME = "https://github.com/erhanuenlue/tarifhub/"
+
+    def test_a_reference_passes_and_is_listed_with_file_line_and_count(self):
+        references = ("issues/2", "pull/1", "pull/1/files", "actions/runs/123", "commit/c9f1f913", "compare/530f850...main")
+        copy = self.folder({"README.md": "see\n" + " ".join(f"[x]({self.HOME}{r})" for r in references) + "\n"})
+        self.assertEqual(fc.rule_links(copy, self.notes), [])
+        self.assertEqual(self.notes[fc.REFERENCES], ["README.md:2: 6"])
+
+    def test_a_link_to_a_file_or_page_beside_a_reference_still_fails(self):
+        for page, message in (("blob/main/docs/x.md", "docs/x.md is not in the copy"), ("tree/main/docs", "docs is not in the copy"),
+                              ("raw/main/docs/x.png", "docs/x.png is not in the copy"), ("issues", "no counterpart can be"),
+                              ("commits/main", "no counterpart can be"), ("wiki/Start", "no counterpart can be"),
+                              ("blob/main/issues/2", "issues/2 is not in the copy")):
+            with self.subTest(page):
+                copy = self.folder({"README.md": f"[a]({self.HOME}pull/1) [b]({self.HOME}{page})\n"}, page.replace("/", "-"))
+                findings = fc.rule_links(copy, self.notes)
+                self.assertFinding(findings, "links", "README.md", 1, message)
+                self.assertEqual(len(findings), 1)
+        other = self.folder({"README.md": "[x](https://github.com/erhanuenlue/other/pull/1)\n"}, "other")
+        self.assertFinding(fc.rule_links(other, self.notes), "links", "README.md", 1, "another repository")
 
     def test_a_counterpart_missing_from_the_copy_fails(self):
         copy = self.folder({"README.md": "https://github.com/erhanuenlue/tarifhub/blob/main/docs/x.md\n"})
-        self.assertFinding(fc.rule_links(copy), "links", "README.md", 1, "docs/x.md is not in the copy")
+        self.assertFinding(fc.rule_links(copy, self.notes), "links", "README.md", 1, "docs/x.md is not in the copy")
 
     def test_a_counterpart_must_be_reached_by_a_relative_link(self):
         bare = self.folder({"README.md": "https://github.com/erhanuenlue/tarifhub/blob/main/docs/a.md\n", "docs/a.md": "a\n"})
-        self.assertFinding(fc.rule_links(bare), "links", "README.md", 1, "no relative link")
+        self.assertFinding(fc.rule_links(bare, self.notes), "links", "README.md", 1, "no relative link")
         linked = self.folder({
             "README.md": "[a](docs/a.md), also on [GitHub](https://github.com/erhanuenlue/tarifhub/blob/main/docs/a.md)\n",
             "docs/a.md": "a\n",
         }, "linked")
-        self.assertEqual(fc.rule_links(linked), [])
+        self.assertEqual(fc.rule_links(linked, self.notes), [])
 
     def test_a_pages_link_maps_to_the_documentation_source(self):
         files = {"docs/arc42/01-intro.md": "x\n", "docs/index.md": "i\n"}
         bare = self.folder({**files, "README.md": "https://erhanuenlue.github.io/tarifhub/arc42/01-intro/\n"})
-        self.assertFinding(fc.rule_links(bare), "links", "README.md", 1, "docs/arc42/01-intro.md")
+        self.assertFinding(fc.rule_links(bare, self.notes), "links", "README.md", 1, "docs/arc42/01-intro.md")
         linked = self.folder({**files, "README.md": "[intro](docs/arc42/01-intro.md) https://erhanuenlue.github.io/tarifhub/arc42/01-intro/\n"}, "l")
-        self.assertEqual(fc.rule_links(linked), [])
+        self.assertEqual(fc.rule_links(linked, self.notes), [])
 
     def test_a_reference_to_another_project_is_not_checked(self):
         copy = self.folder({"README.md": "[skills](https://github.com/mattpocock/skills) https://github.com/sponsors/x\n"})
-        self.assertEqual(fc.rule_links(copy), [])
+        self.assertEqual(fc.rule_links(copy, self.notes), [])
 
     def test_a_document_of_another_project_has_no_counterpart(self):
         copy = self.folder({"README.md": "x\n[r](https://github.com/mattpocock/skills/blob/main/README.md)\n"})
-        self.assertFinding(fc.rule_links(copy), "links", "README.md", 2, "a document of another project")
+        self.assertFinding(fc.rule_links(copy, self.notes), "links", "README.md", 2, "a document of another project")
 
     def test_an_absolute_link_does_not_reach_the_counterpart(self):
         copy = self.folder({"README.md": "[a](/docs/a.md) https://github.com/erhanuenlue/tarifhub/blob/main/docs/a.md\n", "docs/a.md": "a\n"})
-        findings = fc.rule_links(copy)
+        findings = fc.rule_links(copy, self.notes)
         self.assertFinding(findings, "links", "README.md", 1, "absolute link /docs/a.md")
         self.assertFinding(findings, "links", "README.md", 1, "no relative link")
 
     def test_a_github_address_in_a_code_example_is_no_link(self):
-        copy = self.folder({"README.md": "```bash\ngit clone https://github.com/erhanuenlue/tarifhub/pull/1\n```\n`https://github.com/erhanuenlue/tarifhub/issues/2`\n"})
-        self.assertEqual(fc.rule_links(copy), [])
+        copy = self.folder({"README.md": "```bash\ncurl https://github.com/erhanuenlue/tarifhub/blob/main/x.sh\n```\n`https://github.com/erhanuenlue/tarifhub/wiki`\n"})
+        self.assertEqual(fc.rule_links(copy, self.notes), [])
 
     def test_a_dead_relative_link_fails_and_code_is_ignored(self):
         copy = self.folder({"docs/a.md": "x\n[b](b.md#top) [up](../../out.md)\n```\n[c](c.md)\n```\n`[d](d.md)`\n"})
-        findings = fc.rule_links(copy)
+        findings = fc.rule_links(copy, self.notes)
         self.assertFinding(findings, "links", "docs/a.md", 2, "b.md#top does not resolve")
         self.assertFinding(findings, "links", "docs/a.md", 2, "leaves the copy")
         self.assertEqual(len(findings), 2)
@@ -351,44 +417,205 @@ class Links(Case):
 
 
 class Architecture(Case):
-    def test_missing_architecture_documentation_fails(self):
-        findings = fc.rule_architecture(self.folder({"README.md": "x\n"}))
-        self.assertFinding(findings, "architecture", "docs/arc42")
-        self.assertFinding(findings, "architecture", "docs/mkdocs.yml")
+    NAV = "site_name: x\nnav:\n  - Intro: arc/01.md\n  - Part:\n      - \"ADR-1 · a: b (docs/x.md)\": adr/1.md\n  # - Old: arc/old.md\n  - arc/02.md\ntheme:\n  - no.md\n"
 
-    def test_a_page_of_the_site_missing_from_the_copy_fails(self):
-        copy = self.folder({**{k: v for k, v in CLEAN.items() if k.startswith("docs/")},
-                            "docs/mkdocs.yml": "site_name: x\nnav:\n  - Intro: arc42/01-intro.md\n  - Gone: arc42/02-gone.md\ntheme: x\n"})
-        findings = fc.rule_architecture(copy)
-        self.assertEqual(findings, [fc.Finding("architecture", "docs/mkdocs.yml", 4, "the page arc42/02-gone.md of the documentation is not in the copy")])
+    def test_the_pages_are_what_the_nav_lists(self):
+        self.assertEqual(fc.nav_pages(self.NAV), [(3, "docs/arc/01.md"), (5, "docs/adr/1.md"), (7, "docs/arc/02.md")])
+        self.assertEqual(fc.nav_pages("nav: [index.md, {A: b.md}]\n"), [(1, "docs/index.md"), (1, "docs/b.md")])
+
+    def test_a_page_of_the_nav_missing_from_the_copy_fails(self):
+        copy = self.folder({"docs/mkdocs.yml": self.NAV, "docs/arc/01.md": "x\n", "docs/adr/1.md": "x\n"})
+        self.assertEqual(fc.rule_architecture(copy), [fc.Finding("architecture", "docs/mkdocs.yml", 7, "the page docs/arc/02.md of the nav is not in the copy")])
+
+    def test_a_missing_page_list_or_an_empty_nav_fails(self):
+        self.assertFinding(fc.rule_architecture(self.folder({"README.md": "x\n"})), "architecture", "docs/mkdocs.yml", 0, "not in the copy")
+        for name, config in (("none", "site_name: x\n"), ("empty", "nav:\ntheme: x\n")):
+            self.assertFinding(fc.rule_architecture(self.folder({"docs/mkdocs.yml": config}, name)), "architecture", "docs/mkdocs.yml", 0, "lists no page")
 
 
-class Docker(Case):
-    def test_instructions_fail_and_a_dated_removal_note_passes(self):
-        text = (
-            "# Start\n"
-            "\n"
-            "Run `docker compose up` to start.\n"
-            "\n"
-            "```bash\n"
-            "docker compose -f deploy/docker-compose.yml up\n"
-            "```\n"
-            "\n"
-            "On 13 Dec 2026 the Compose files were removed; `docker compose up` no longer works.\n"
-            "\n"
-            "Docker is not needed.\n"
-        )
-        copy = self.folder({"docs/start.md": text, "deploy/Dockerfile": "FROM x\n", "scripts/up.sh": "docker run x\n"})
-        findings = fc.rule_docker(copy)
-        self.assertFinding(findings, "docker", "docs/start.md", 3, "outside a dated note")
-        self.assertFinding(findings, "docker", "docs/start.md", 6, "code block")
-        self.assertFinding(findings, "docker", "deploy/Dockerfile", 0, "file")
-        self.assertFinding(findings, "docker", "scripts/up.sh", 1)
-        self.assertEqual(sorted(f.line for f in findings if f.path == "docs/start.md"), [3, 6])
+class ContainerTools(Case):
+    def lines(self, files: dict[str, str | bytes], name: str = "copy") -> list[tuple[str, int]]:
+        return [(f.path, f.line) for f in fc.rule_container_tools(self.folder(files, name), self.programs)]
 
-    def test_written_instructions_and_a_broken_command_fail(self):
-        copy = self.folder({"docs/a.md": "Docker installieren.\n\nUse Docker Compose to start.\n\nFirst run `docker\ncompose up` here.\n"})
-        self.assertEqual(sorted(f.line for f in fc.rule_docker(copy)), [1, 3, 5])
+    def test_the_word_fails_in_every_sentence(self):
+        text = "\n".join([
+            "# Start",
+            f"Run `{WORD.lower()} {STACK.lower()} up` to start.",
+            "The project runs natively.",
+            f"The project runs without {WORD}.",
+            f"NO {WORD.upper()} HERE",
+            f"On 13 Dec 2026 the {WORD} files were removed.",
+            f"The {WORD}file and the un{WORD.lower()}ised service.",
+            "Pod" + "man works too.",
+        ])
+        self.assertEqual(self.lines({"docs/a.md": text}), [("docs/a.md", n) for n in (2, 4, 5, 6, 7, 8)])
+
+    def test_the_word_fails_in_code_configuration_and_records(self):
+        word = WORD.lower()
+        files = {
+            "a.py": f"x = 1  # as in {word}\n", "b.ts": f"// {word}\n", "c.sql": f"-- {word}\n", "d.sh": f"# {word}\n",
+            "e.yml": f"# {word}\n", "f.json": f'{{"image": "{word}.io/x"}}\n', "g.jinja": f"{{# {word} #}}\n", "Makefile": f"up:\n\t{word} ps\n",
+            "docs/mkdocs.yml": f"nav:\n  - Images with {WORD}: x.md\n", "LICENSE": f"{word}\n",
+            "utf16.txt": f"the {WORD} file".encode("utf-16"), "latin1.txt": f"f\u00fcr {WORD}".encode("latin-1"), "x.bin": b"\0\x01" + word.encode(),
+        }
+        self.assertEqual({path for path, _ in self.lines(files)}, set(files))
+
+    def test_the_word_fails_in_a_file_or_folder_name(self):
+        files = {f"deploy/{WORD}file": "x\n", f"docs/{WORD.lower()}-notes/a.md": "x\n", f"docs/img/{STACK.lower()}-ps.txt": "x\n", "docs/b.md": "x\n"}
+        self.assertEqual(self.lines(files), [(path, 0) for path in sorted(files) if path != "docs/b.md"])
+
+    def test_the_word_fails_in_a_notebook_a_picture_and_a_pdf(self):
+        cells = '{"cells": [\n{"cell_type": "code", "source": ["run(\'%s\')"],\n"outputs": [{"text": ["%s ps"]}]}]}' % (WORD, WORD)
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg"><text x="1">Dock</text></svg><!-- {WORD} -->'
+        self.assertEqual(self.lines({"n.ipynb": cells}), [("n.ipynb", 2), ("n.ipynb", 3)])
+        found = fc.rule_container_tools(self.folder({
+            "a.png": shot(f"the {WORD} image"), "b.svg": svg, "c.pdf": fake_pdf(f"a page\f with {WORD}"),
+            "d.pdf": fake_pdf("a page", shot(f"{WORD} on a slide")), "e.pdf": fake_pdf("Dock-\n   er files"), "f.png": shot("a harbour"),
+        }, "pictures"), self.programs)
+        for path, line, message in (("a.png", 0, "the image shows"), ("b.svg", 1, "text"), ("c.pdf", 0, "page 2"), ("d.pdf", 0, "page 1 shows"), ("e.pdf", 0, "page 1")):
+            self.assertFinding(found, "container-tools", path, line, message)
+        self.assertFalse([f for f in found if f.path == "f.png"])
+
+    def test_the_related_words_fail_as_words_of_their_own(self):
+        lower = STACK.lower()
+        for word in ("He" + "lm", "he" + "lm", "k3" + "d", "K8" + "s", "Kuber" + "netes", "kube" + "ctl", STACK, f"TARIFHUB_{STACK.upper()}_URL",
+                     f"{lower}.yaml", f"{lower}.override.yml", f"{lower} files", f"{lower}-up", f"in-{lower}", f"a {lower} profile", f"via {lower}"):
+            with self.subTest(word):
+                self.assertEqual(fc.tool_hits(f"It ran on {word}, then.\n") != [], True)
+
+    def test_the_verb_the_container_and_longer_words_pass(self):
+        for text in ("The digit controls compose the cell; it is composed of parts, recomposed and decomposed.", "to compose an answer",
+                     "a container holds water", "overwhelming Wilhelm", "Helminthen, Antihelmintika", "compose_answer(x)", "They re-compose the page."):
+            with self.subTest(text):
+                self.assertEqual(fc.tool_hits(text), [])
+
+    def test_encoded_data_spells_words_by_chance(self):
+        noise = base64.b64encode(bytes(range(7, 250, 3))).decode()
+        for word in (WORD.lower(), "/k3" + "d+", "+K8" + "s/"):
+            for text in (f'"integrity": "sha512-{noise[:44]}{word}{noise[44:80]}=="', f"data:image/png;base64,iVBOR{word}w0KG"):
+                with self.subTest(text):
+                    self.assertEqual(fc.tool_hits(text), [])
+        path = f"/usr/local/share/{WORD.lower()}/configuration/settings/production/environment/values/defaults/region/zone/site"
+        self.assertEqual(len(fc.tool_hits(path)), 1)
+
+    def test_a_finding_carries_origin_and_kind_and_never_the_text(self):
+        files = {"docs/new.md": f"secret plan with {WORD}\n", "db/old.sql": f"-- {WORD}\n", "db/changed.sql": f"-- {WORD} 2\n", "docs/p.png": shot(WORD)}
+        copy = self.folder(files)
+        copy._base = {"db/old.sql": run_git(fc.REPO, "hash-object", str(copy.root / "db/old.sql")), "db/changed.sql": "0" * 40}
+        found = fc.rule_container_tools(copy, self.programs)
+        self.assertEqual({f.path: f.group for f in found}, {
+            "docs/new.md": "project work: document", "docs/p.png": "project work: picture",
+            "db/changed.sql": "inherited, changed since: code or configuration", "db/old.sql": "inherited, unchanged: code or configuration"})
+        report = fc.render(found, self.notes, [])
+        self.assertNotIn("secret plan", report)
+        self.assertLess(report.index("project work: document: 1 in 1 files"), report.index("inherited, unchanged: code"))
+
+    def test_the_files_of_the_tool_pass_their_own_rule(self):
+        for rel in ("tools/ffhs_copy.py", "tools/test_ffhs_copy.py", "tools/submission_check.py", "ABGRENZUNG.md"):
+            path = fc.REPO / rel
+            if path.exists():
+                text = path.read_text(encoding="utf-8")
+                self.assertEqual([text.count("\n", 0, at) + 1 for at in fc.tool_hits(text)], [], rel)
+                self.assertEqual(fc.tool_hits(rel), [], rel)
+
+
+class InheritedDocs(Case):
+    LINES = tuple(f"Sentence number {n} of the chapter says something of its own about part {n * 7}." for n in range(20))
+    PAGE = "# Chapter\n\n" + "\n\n".join(LINES) + "\n"
+    NEW = "# New\n\n" + "\n\n".join(f"The project adds step {n}, which no older page describes in any way." for n in range(20)) + "\n"
+
+    def run_rule(self, files: dict[str, str | bytes], base: dict[str, str | bytes]) -> list:
+        repo, first = make_repo(self.tmp, files, base=base)
+        out = self.tmp / "out"
+        out.mkdir()
+        with mock.patch.object(fc, "BASE", first):
+            fc.export(repo, "HEAD", out)
+            return fc.rule_inherited_docs(fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD")), self.notes)
+
+    def test_an_unchanged_and_a_touched_page_fail_and_a_rewritten_one_passes(self):
+        lines = list(self.LINES)
+        lines[3:6] = ["Three lines are new here."] * 3
+        rewritten = "# Chapter\n\n" + "\n\n".join(self.LINES[:8]) + "\n\n" + self.NEW
+        found = self.run_rule({"docs/touched.md": "\n".join(lines), "docs/rewritten.md": rewritten},
+                              {f"docs/{name}.md": self.PAGE for name in ("same", "touched", "rewritten")})
+        self.assertEqual([f.path for f in found], ["docs/same.md", "docs/touched.md"])
+        self.assertFinding(found, "inherited-docs", "docs/same.md", 0, "21 of 21 lines stand in docs/same.md")
+        self.assertFinding(found, "inherited-docs", "docs/touched.md", 0, "17 of 20 lines")
+        self.assertEqual(self.notes[fc.INHERITED_PAGES], [f"docs/rewritten.md: 9 of 30 lines stand in docs/rewritten.md at {self.base_name()}"])
+
+    def base_name(self) -> str:
+        return run_git(self.tmp / "repo", "rev-list", "--max-parents=0", "HEAD")
+
+    def test_a_renamed_and_a_copied_page_fail(self):
+        repo_base = {"docs/arc/01.md": self.PAGE, "docs/arc/02.md": self.PAGE.replace("chapter", "part")}
+        repo, first = make_repo(self.tmp, {"docs/new/copied.md": self.PAGE}, base=repo_base)
+        run_git(repo, "mv", "docs/arc/02.md", "docs/new/renamed.md")
+        run_git(repo, "commit", "-q", "-m", "rename")
+        with mock.patch.object(fc, "BASE", first):
+            found = fc.rule_inherited_docs(fc.Copy.load(repo, repo, run_git(repo, "rev-parse", "HEAD")), self.notes)
+        self.assertFinding(found, "inherited-docs", "docs/new/copied.md", 0, "stand in docs/arc/01.md")
+        self.assertFinding(found, "inherited-docs", "docs/new/renamed.md", 0, "stand in docs/arc/02.md")
+
+    def test_an_edit_that_rewrites_nothing_does_not_pass(self):
+        chapters = {f"docs/arc/{c}.md": self.PAGE.replace("chapter", f"chapter {c}") for c in "abcd"}
+        words = " ".join(self.LINES).split(" ")
+        found = self.run_rule({
+            "docs/x/joined.md": "\n".join(chapters.values()),  # four pages in one
+            "docs/x/part.md": "\n".join(chapters["docs/arc/a.md"].split("\n")[:12]),  # a quarter of one page
+            "docs/x/indented.md": "\n\n\n".join(f"> - **{line}**" for line in self.LINES),
+            "docs/arc/e.md": "\n".join(" ".join(words[i : i + 17]) for i in range(0, len(words), 17)),  # another line width
+            "elsewhere/moved.md": chapters["docs/arc/b.md"],
+        }, {**chapters, "docs/arc/e.md": self.PAGE})
+        self.assertLessEqual({"docs/x/joined.md", "docs/x/part.md", "docs/x/indented.md", "docs/arc/e.md", "elsewhere/moved.md"}, {f.path for f in found})
+
+    def test_a_new_page_and_the_page_list_pass(self):
+        found = self.run_rule({"docs/new.md": self.NEW}, {"docs/old.md": self.PAGE, "docs/mkdocs.yml": "nav:\n", "services/x/README.md": self.PAGE})
+        self.assertEqual([f.path for f in found], ["docs/old.md"])
+
+    def test_a_picture_stays_only_where_a_kept_page_or_code_uses_it(self):
+        pictures = {f"docs/img/{name}.png": f"picture {name}".encode() * 40 for name in ("shown", "alone", "refused", "code", "site", "old")}
+        found = self.run_rule(
+            {"docs/new.md": self.NEW + "![a](img/shown.png)\n", "apps/x/theme.ts": "// mirrors docs/img/code.png\n",
+             "docs/mkdocs.yml": "logo: img/site.png\nnav:\n", "docs/img/moved.png": pictures["docs/img/old.png"]},
+            {**pictures, "docs/old.md": self.PAGE + "![a](img/refused.png)\n", "docs/s.css": "body {}\n"})
+        self.assertEqual({f.path for f in found if f.group != "pages"},
+                         {"docs/img/alone.png", "docs/img/refused.png", "docs/img/old.png", "docs/img/moved.png", "docs/s.css"})
+        self.assertFinding(found, "inherited-docs", "docs/img/moved.png", 0, "stems from docs/img/old.png")
+
+    def test_away_from_the_repository_the_check_refuses(self):
+        write(self.tmp / "copy", CLEAN)
+        repo, _ = make_repo(self.tmp, {"a.txt": "a\n"})
+        for where in (self.tmp / "copy", repo):  # no repository, and one without the base
+            with self.subTest(where.name), mock.patch("sys.stderr", io.StringIO()):
+                self.assertEqual(fc.main(["--repo", str(where), "check", "--dir", str(self.tmp / "copy"), "--commit", "HEAD"]), 2)
+
+
+class FileView(Case):
+    def view(self, page: str, name: str = "copy", readme: str = "[p](docs/p.md)\n", **more: str) -> list:
+        files = {"README.md": readme, "docs/mkdocs.yml": "nav:\n  - P: p.md\n", "docs/p.md": page, **{k.replace("__", "/") + ".md": v for k, v in more.items()}}
+        return fc.rule_file_view(self.folder(files, name), self.notes)
+
+    def test_site_only_syntax_fails_with_its_line(self):
+        for name, line in (("admonition", '!!! note "Title"'), ("details", "???+ warning"), ("image", "![a](a.png){ width=60% }"),
+                           ("link", "[a](b.md){: .button }"), ("own-line", "{: .center }"), ("html", '<div class="x" markdown>'),
+                           ("html-value", '<details markdown="1">'), ("page", "[a](../x/page.html#top)")):
+            with self.subTest(name):
+                findings = self.view(f"# P\n\n{line}\n", name)
+                self.assertEqual([(f.path, f.line) for f in findings], [("docs/p.md", 3)])
+
+    def test_the_same_in_code_and_ordinary_braces_pass(self):
+        page = "# P\n\n```\n!!! note\n![a](a.png){ width=60% }\n```\n\nThe path `[a](b){x=1}` and {braces} and [a](b.md) {see}. Wow!!!\n"
+        self.assertEqual(self.view(page), [])
+
+    def test_a_page_no_link_leads_to_fails_and_a_chain_or_folder_link_reaches_it(self):
+        found = self.view("x\n", readme="[site](docs/mkdocs.yml)\n")
+        self.assertFinding(found, "file-view", "docs/p.md", 0, "no chain of relative links")
+        self.assertEqual(self.view("x\n", "chain", "[a](a.md)\n", a="[p](docs/p.md)\n"), [])
+        self.assertEqual(self.view("x\n", "folder", "[docs](docs/)\n", docs__index="[p](p.md)\n"), [])
+
+    def test_other_markdown_files_are_listed_and_do_not_refuse(self):
+        self.assertEqual(self.view("x\n", docs__record="a\n!!! note\n"), [])
+        self.assertEqual(self.notes[fc.SITE_SYNTAX_ELSEWHERE], ["docs/record.md:2: an admonition or details marker"])
 
 
 class Candidates(Case):
@@ -405,10 +632,33 @@ class Candidates(Case):
             "small/a.txt": "same\n",
             "small/b.txt": "same\n",
         })
-        findings = fc.rule_candidates(copy)
+        findings = fc.rule_candidates(copy, self.notes)
         for path in ("notes-old.md", "docs/plan_backup.txt", "docs/plan-v2.md", "kursunterlagen/", f"{SHORT.lower()}-harness/", "data/one.json"):
             self.assertFinding(findings, "candidates", path)
         self.assertFalse([f for f in findings if f.path.startswith(("tools/", "small/"))])
+
+    def test_a_version_mark_stays_while_another_file_uses_it(self):
+        used = {"t/judge_v2.py": "x = 1\n", "t/run.py": "from judge_v2 import x\n", "t/v1/rules-v3.md": "r\n", "t/v1/readme.md": "[r](rules-v3.md)\n",
+                "docs/a-v1/data.json": "{}\n", "docs/a.md": "see `docs/a-v1/data.json`\n"}
+        self.assertEqual(fc.rule_candidates(self.folder(used), self.notes), [])
+        self.assertIn("t/judge_v2.py: named by t/run.py", self.notes[fc.IN_USE])
+        alone = {"t/judge_v2.py": "import judge_v2\n", "t/run.py": "judge_v20 = my_judge_v2 = 1\n", "docs/b-v1/x.md": "b-v1\n",
+                 "tools/ffhs_copy.py": "docs/b-v1\n", "ABGRENZUNG.md": "`t/judge_v2.py`\n"}
+        findings = fc.rule_candidates(self.folder(alone, "alone"), self.notes)
+        self.assertEqual([f.path for f in findings], ["docs/b-v1/", "t/judge_v2.py"])
+        self.assertFinding(findings, "candidates", "t/judge_v2.py", 0, "no file of the copy names it")
+
+    def test_identical_files_stay_when_each_is_used_where_it_lies(self):
+        same, folder = "x" * 600, "docs/evidence/2026-12-01-run"
+        used = {"docs/one.png": same, "docs/two.png": same, "docs/one.md": "![a](one.png)\n", "docs/two.md": "![a](two.png)\n",
+                "notebooks/z6-change-analyst/daten/one.png": same, f"{folder}/measurement/new/one.png": same,
+                f"{folder}/before/a.txt": same, f"{folder}.md": "The [records](2026-12-01-run/before/) before the change.\n"}
+        self.assertEqual(fc.rule_candidates(self.folder(used), self.notes), [])
+        for name, change in (("unnamed", {"docs/two.md": "nothing\n"}), ("uncited", {f"{folder}.md": "The records before the change.\n"})):
+            with self.subTest(name):
+                findings = fc.rule_candidates(self.folder({**used, **change}, name), self.notes)
+                self.assertFinding(findings, "candidates", "docs/two.png" if name == "unnamed" else f"{folder}/before/a.txt", 0, "unused copy")
+                self.assertEqual(len(findings), 1)
 
 
 class Readme(Case):
@@ -425,6 +675,13 @@ class Readme(Case):
     def test_a_structure_that_is_not_the_folders_fails(self):
         copy = self.folder({"README.md": "# Declaration of AI use and third-party material\n\n## Infrastruktur\n"})
         self.assertFinding(fc.rule_readme(copy), "readme", "README.md", 3, "second heading")
+
+    def test_a_list_named_verzeichnis_is_not_the_folder_structure(self):
+        for i, (heading, ok) in enumerate((("Inhaltsverzeichnis", False), ("Hilfsmittelverzeichnis", False), ("Verzeichnis der Hilfsmittel", False),
+                                           ("Struktur des Verzeichnis", True), ("Verzeichnisstruktur", True), ("Project structure", True))):
+            with self.subTest(heading):
+                copy = self.folder({"README.md": f"# Declaration of AI use and third-party material\n\n## {heading}\n"}, f"r{i}")
+                self.assertEqual(fc.rule_readme(copy) == [], ok)
 
     def test_a_missing_readme_fails(self):
         self.assertFinding(fc.rule_readme(self.folder({"docs/README.md": "x\n"})), "readme", "README.md", 0, "not at the top")
@@ -471,6 +728,11 @@ class SecretScan(Case):
         copy = self.folder({".env": "VALUE=1\n", ".gitleaks.toml": GITLEAKS_TOML})
         self.assertFinding(fc.rule_secret_scan(copy, self.programs), "secret-scan", "", 0, "not run")
 
+    def test_no_scan_reads_a_file_the_copys_gitignore_ignores(self):
+        copy = self.folder({".gitignore": "*.draft\n", "notes.draft": "local\n", ".gitleaks.toml": GITLEAKS_TOML})
+        programs = fc.Programs(self.programs.pdftotext, None, None, None, None)  # any program: it must not start
+        self.assertFinding(fc.rule_secret_scan(copy, programs), "secret-scan", "", 0, "not run")
+
     def test_a_missing_scanner_fails(self):
         findings = fc.rule_secret_scan(self.folder({"a.txt": "a\n"}), fc.Programs(None, None, None, None, None))
         self.assertFinding(findings, "secret-scan", "", 0, "did not run")
@@ -497,22 +759,33 @@ class Abgrenzung(Case):
             head = run_git(repo, "rev-parse", "HEAD")
             self.assertEqual(fc.rule_abgrenzung(fc.Copy.load(repo, repo, head)), [])
 
-    def test_the_rows_add_up_to_git_diff(self):
-        repo, base = make_repo(self.tmp, {"tools/x/a.py": "a\nb\n", "services/s/m.py": "m\n", "README.md": "r\n"})
+    def test_the_rows_count_the_files_of_the_copy(self):
+        repo, base = make_repo(self.tmp, {"tools/x/a.py": "a\nb\n", "services/s/m.py": "m\n", "services/s/n.py": "new\n", "README.md": "r\n",
+                                          "docs/arc42/01.md": "changed\n", ".gitignore": ".env\n", ".env": "KEY=1\nX=2\n"},
+                               force=(".env",), base={"services/s/m.py": "old\n", "services/s/k.py": "k\n", "docs/arc42/01.md": "a\n", "vault/x.md": "v\n"})
         with mock.patch.object(fc, "BASE", base):
             fc.write_abgrenzung(repo)
-            run_git(repo, "add", "-A")
-            run_git(repo, "commit", "-q", "-m", "fresh")
-        shortstat = run_git(repo, "diff", "--shortstat", "--no-renames", base, "HEAD")
         text = (repo / fc.ABGRENZUNG).read_text()
-        total = next(line for line in text.splitlines() if line.startswith("| **Summe**")).split("|")
-        changed = sum(int(total[i]) for i in (5, 6, 7))
-        self.assertIn(f"{changed} files changed", shortstat)
-        self.assertIn(f"{int(total[8])} insertions", shortstat)
-        self.assertIn("`tools/x/` | neu", text)
-        self.assertIn("Dateien im Wurzelverzeichnis | erweitert", text)
+        self.assertIn("| `services/s/` | erweitert | 3 | 1 | 1 | 1 | 2 | 1 |", text)
+        self.assertIn("| `tools/x/` | neu | 1 | 0 | 0 | 1 | 2 | 0 |", text)
+        self.assertRegex(text, r"\| \*\*Summe\*\* \| \| 8 \| 2 \| 1 \| 5 \|")  # LICENSE, k.py; m.py; four new files and this one
+        for outside in ("vault", "arc42", ".env"):
+            self.assertNotIn(outside, text)
         self.assertIn("ist kein Commit dieses Repositorys", text)
 
+    def test_the_text_names_the_boundary_and_no_path_outside_the_copy(self):
+        text = (fc.REPO / fc.ABGRENZUNG).read_text(encoding="utf-8")
+        self.assertIn(fc.BASE_FULL, text)
+        self.assertIn("Dokumentation und Arbeitsmaterial der Basis sind nicht Teil dieser Kopie.", text)
+        for path in fc.EXCLUDE:
+            self.assertFalse(fc.mentions(text, path), path)
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_the_date_of_the_base_is_gits(self):
+        seconds = int(re.search(r"^committer .* (\d+) [+-]\d+$", run_git(fc.REPO, "cat-file", "-p", fc.BASE_FULL), re.MULTILINE).group(1))
+        self.assertEqual(datetime.datetime.fromtimestamp(seconds, datetime.UTC).date(), datetime.date(2026, 7, 3))
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
     def test_the_line_on_the_local_copy_holds_in_this_repository(self):
         line = fc.local_copy_line(fc.REPO, fc.resolve(fc.REPO, "HEAD"))
         self.assertIn("drei Commits nach 530f850", line)
@@ -520,6 +793,9 @@ class Abgrenzung(Case):
 
 class Build(Case):
     def build(self, files: dict[str, str | bytes], *extra: str) -> tuple[int, Path, Path]:
+        work = mock.patch.object(fc, "PROJECT_WORK", "- x")  # its links lead to files the fixture has not
+        work.start()
+        self.addCleanup(work.stop)
         repo, base = make_repo(self.tmp, files)
         with mock.patch.object(fc, "BASE", base):
             fc.write_abgrenzung(repo)
@@ -541,10 +817,10 @@ class Build(Case):
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_one_finding_refuses_the_folder(self):
-        code, out, report = self.build({**CLEAN, "docs/arc42/02-more.md": f"{LONG}\n"})
+        code, out, report = self.build({**CLEAN, "docs/architecture/02-more.md": f"{LONG}\n"})
         self.assertEqual(code, 1)
         self.assertFalse(out.exists())
-        self.assertIn("docs/arc42/02-more.md:1: [course-name]", report.read_text())
+        self.assertIn("docs/architecture/02-more.md:1: [course-name]", report.read_text())
         self.assertNotIn(LONG, report.read_text())
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
@@ -562,6 +838,15 @@ class Build(Case):
             self.assertEqual(fc.main(args), 1)
         self.assertIn(".env: [protected] environment file in the copy (not read)", report.read_text())
 
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_report_sorts_the_work_by_who_has_to_act(self):
+        code, _, report = self.build({**CLEAN, "docs/a.md": f"{WORD}\n[x](https://github.com/erhanuenlue/tarifhub/pull/1)\n", "plan-v2.md": "x\n"})
+        self.assertEqual(code, 1)
+        text = report.read_text()
+        marks = [text.index(m) for m in ("== For the document tickets", "docs/a.md:1: [container-tools]", "== For Erhan to decide", "plan-v2.md",
+                                         "for information: links to an issue", "docs/a.md:2: 1", "2 finding(s)")]
+        self.assertEqual(marks, sorted(marks))
+
     def test_a_target_inside_the_repository_is_refused(self):
         with mock.patch("sys.stderr", io.StringIO()):
             self.assertEqual(fc.main(["build", "--commit", "HEAD", "--out", str(fc.REPO / "tmp-copy")]), 2)
@@ -574,6 +859,47 @@ class Build(Case):
             self.assertEqual(fc.main(["build", "--commit", "HEAD", "--out", str(out)]), 2)
 
 
+def real_pdf(text: str) -> bytes:
+    """A PDF of one page with one line of text, written by hand."""
+    stream = f"BT /F1 32 Tf 40 100 Td ({text}) Tj ET".encode()
+    objects = [b"<</Type/Catalog/Pages 2 0 R>>", b"<</Type/Pages/Kids[3 0 R]/Count 1>>",
+               b"<</Type/Page/Parent 2 0 R/MediaBox[0 0 900 200]/Contents 4 0 R/Resources<</Font<</F1 5 0 R>>>>>>",
+               b"<</Length %d>>stream\n%s\nendstream" % (len(stream), stream), b"<</Type/Font/Subtype/Type1/BaseFont/Helvetica>>"]
+    out, offsets = b"%PDF-1.4\n", []
+    for n, body in enumerate(objects, 1):
+        offsets.append(len(out))
+        out += b"%d 0 obj%s\nendobj\n" % (n, body)
+    table = b"".join(b"%010d 00000 n \n" % o for o in offsets)
+    return out + b"xref\n0 6\n0000000000 65535 f \n" + table + b"trailer<</Size 6/Root 1 0 R>>\nstartxref\n%d\n%%%%EOF\n" % len(out)
+
+
+@unittest.skipUnless(REAL, "tesseract, rsvg-convert or poppler is not installed")
+class RealPrograms(Case):
+    """The rules on real files, read by the installed programs."""
+
+    def test_a_drawing_and_a_pdf_are_read(self):
+        def drawing(text: str) -> str:
+            return ('<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140"><rect width="100%" height="100%" fill="white"/>'
+                    f'<text x="30" y="90" font-family="Helvetica, Arial, sans-serif" font-size="56">{text}</text></svg>')
+
+        split = "".join(f"<tspan>{c}</tspan>" for c in WORD)  # the file does not spell it, the picture does
+        copy = self.folder({"a.svg": drawing(f"The {split} image"), "b.svg": drawing("The harbour image"), "c.pdf": real_pdf(f"Slide with {WORD}"), "d.pdf": real_pdf(LONG)})
+        programs = fc.Programs.find()
+        words, names = fc.rule_container_tools(copy, programs), fc.rule_course_name(copy, programs)
+        self.assertFinding(words, "container-tools", "a.svg", 0, "the drawing shows")
+        self.assertFinding(words, "container-tools", "c.pdf", 0, "page 1 has")
+        self.assertFinding(words, "container-tools", "c.pdf", 0, "page 1 shows")
+        self.assertFinding(names, "course-name", "d.pdf", 0, "page 1, line")
+        self.assertFinding(names, "course-name", "d.pdf", 0, "page 1 shows")
+        self.assertEqual({f.path for f in words + names}, {"a.svg", "c.pdf", "d.pdf"})
+
+    def test_an_animated_gif_is_readable_on_every_leptonica(self):
+        side = 64
+        pixels = (b"\x80" + b"\0" * side) * side + b"\x81"  # uncompressed: a clear code before each row, then the end
+        copy = self.folder({"spinner.gif": gif(pixels, pixels, side=side)})
+        self.assertEqual(fc.rule_course_name(copy, fc.Programs.find()), [])
+
+
 class SubmissionCheck(unittest.TestCase):
     """The rules this ticket added: each matches its stale statement and nothing on main."""
 
@@ -581,7 +907,6 @@ class SubmissionCheck(unittest.TestCase):
         return next(r for r in sc.RULES if r[0] == rule_id)
 
     # {L} and {D} stand for the two words the rule needs, so that this file does not match it.
-    WORDS = {"L": "lect" "urer", "D": "Doz" "ent"}
     CLAIMS = (  # someone writes that the boundary or the commit was confirmed: false, must match
         "The boundary was confirmed by the {L}.",
         "The {L} confirmed the boundary at commit 530f850.",
@@ -666,10 +991,10 @@ class SubmissionCheck(unittest.TestCase):
         _, pattern, _, _ = self.rule("boundary-confirmed")
         for sentence in self.CLAIMS:
             with self.subTest(claim=sentence):
-                self.assertTrue(pattern.search(sentence.format(**self.WORDS)))
+                self.assertTrue(pattern.search(sentence.format(L="lect" + "urer", D="Doz" + "ent")))
         for sentence in self.TRUE:
             with self.subTest(true=sentence):
-                self.assertFalse(pattern.search(sentence.format(**self.WORDS)))
+                self.assertFalse(pattern.search(sentence.format(L="lect" + "urer", D="Doz" + "ent")))
 
     def test_sentences_no_pattern_decides_never_fail(self):
         """A that-clause, a contrast without a verb and a future are true or false by their meaning alone."""
@@ -677,11 +1002,11 @@ class SubmissionCheck(unittest.TestCase):
         for sentence in ("The {L} confirmed that a boundary is needed.", "The {L} confirmed that the boundary is commit 530f850.",
                          "Den Commit hat der {D} nicht best\u00e4tigt, die Grenze schon.", "Die Grenze wird vom {D}en best\u00e4tigt."):
             with self.subTest(open=sentence):
-                self.assertFalse(pattern.search(sentence.format(**self.WORDS)))
+                self.assertFalse(pattern.search(sentence.format(L="lect" + "urer", D="Doz" + "ent")))
 
     def test_a_claim_is_found_on_its_line_between_true_sentences(self):
         _, pattern, _, _ = self.rule("boundary-confirmed")
-        text = "\n\n".join([self.TRUE[0], self.TRUE[1], self.CLAIMS[0], self.TRUE[2]]).format(**self.WORDS)
+        text = "\n\n".join([self.TRUE[0], self.TRUE[1], self.CLAIMS[0], self.TRUE[2]]).format(L="lect" + "urer", D="Doz" + "ent")
         self.assertEqual([text.count("\n", 0, m.start()) + 1 for m in pattern.finditer(text)], [5])
 
     def test_a_missing_copy_tool_is_stale(self):
