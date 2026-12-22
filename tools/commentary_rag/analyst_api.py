@@ -1356,9 +1356,10 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
-# The deadline in seconds: of each attempt on the comparison page, where the Claude route may ask a
-# question twice (CLAUDE_EFFORTS below), so of an attempt and not of the question (pinned with the
-# product books); on the product page of one run of each model step, the search and the ordering.
+# The deadline in seconds. On the comparison page the Claude route may ask a question twice
+# (CLAUDE_EFFORTS below): the deadline is that of one attempt, not of the question (pinned with the
+# product books), and so are the two searches, the service's own counted in those of each attempt.
+# On the product page it is that of one run of each model step, the search and the ordering.
 AGENT_BUDGET_S = 600.0
 # The Claude route's efforts, in order (#179). Claude Opus 5.5 takes no thinking budget
 # (``budget_tokens`` is a 400): effort is its only control, and thinking counts toward

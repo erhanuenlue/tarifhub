@@ -996,6 +996,28 @@ def test_the_deadline_and_the_two_searches_hold_for_each_attempt_and_not_for_the
     assert len(claude.efforts) - 2 == asked
 
 
+def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_shown(
+    api, monkeypatch, tmp_path
+):
+    """The worst case of an attempt (USD 4.4352) must fit beside what the first one cost (ADR-026,
+    addendum): under USD 5 the second is refused before any call."""
+    claude = ThinkingClaude(exhausted={"high"}, searches={"high": 1})
+    _claude(monkeypatch, claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "5")
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert (run["outcome"], run["detail"]) == ("refused", "admission_budget"), run
+    assert claude.efforts == ["high", "high"]
+    assert [(a["effort"], a["outcome"], a["searches"]) for a in run["attempts"]] == [
+        ("high", "incomplete_generation", 1),
+        ("low", "refused", 0),
+    ]
+    books = (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl").read_text("utf-8")
+    booked = [json.loads(line) for line in books.splitlines()]
+    assert {e["case"] for e in booked if e["event"] == "settle"} == {run["run_id"]}
+
+
 def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(
     api, monkeypatch
 ):

@@ -412,11 +412,12 @@ verlangen. Die gescheiterte Suche verbraucht weiterhin einen der zwei Aufträge.
 
 - Test: `test_a_search_that_failed_may_be_asked_for_again_and_used_up_a_request` in `test_agent_search.py`. Nach einem Fehler läuft dieselbe
   Suche, zwei Fehler ergeben zweimal «Fehler», und eine Suche, die lief, wird bei Wiederholung weiterhin abgelehnt.
-- Keine neue Messung: Etwas anderes erhält das Modell nur nach einer gescheiterten Suche, und keine gespeicherte scheiterte. Am
-  [21. Dezember](2026-12-21-search-ways/README.md) liefen 28 von 28 Suchen der Claude-Route und 33 von 33 lokal, am
-  [20. Dezember](2026-12-20-agent-live/README.md) 8 von 8 auf beiden Routen zusammen. In sechs nachgestellten Läufen ohne gescheiterte Suche
-  sind die Anfragen an das Modell vor und nach der Änderung Byte für Byte gleich, und das
-  [Nachzählen vom 21. Dezember](2026-12-21-search-ways/scripts/recount.py) gibt dasselbe aus wie vorher.
+- Keine neue Messung: Anders ist nur, was mit einer Suche geschieht, die das Modell nach einem Fehler noch einmal verlangt, und keine
+  gespeicherte Suche scheiterte. Am [21. Dezember](2026-12-21-search-ways/README.md) liefen 28 von 28 Suchen der Claude-Route und
+  33 von 33 lokal, am [20. Dezember](2026-12-20-agent-live/README.md) 8 von 8 auf beiden Routen zusammen. Auch nach einem Fehler erhält das
+  Modell nichts anderes als vorher: Die Wiederholung ist sein zweiter und letzter Auftrag, danach wird es nicht mehr gefragt. In acht
+  nachgestellten Läufen, zwei davon mit gescheiterter Suche, sind die Anfragen an das Modell vor und nach der Änderung Byte für Byte
+  gleich, und das [Nachzählen vom 21. Dezember](2026-12-21-search-ways/scripts/recount.py) gibt dasselbe aus wie vorher.
 - Es bleibt: Ob ein Modell eine gescheiterte Suche tatsächlich wiederholt, ist nicht gemessen.
 
 **B4, B5, B6, B7, B9 und B10:** unverändert, so entschieden von Erhan.
