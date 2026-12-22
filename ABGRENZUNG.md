@@ -62,13 +62,13 @@ Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents
 | `apps/` | erweitert | 215 | 62 | 26 | 127 | 77567 | 674 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 1 | 2 | 0 | 7 | 9 | Datenbankschema |
-| `docs/` | erweitert | 814 | 38 | 6 | 770 | 764588 | 27 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `docs/` | erweitert | 818 | 38 | 6 | 774 | 766193 | 27 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
 | `notebooks/` | neu | 154 | 0 | 0 | 154 | 111156 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `scripts/` | erweitert | 6 | 3 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 156 | 117 | 27 | 12 | 6076 | 167 | Dienste der Plattform |
-| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205983 | 21 | Werkzeuge; darin der Change Analyst |
+| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205984 | 21 | Werkzeuge; darin der Change Analyst |
 | Dateien im Wurzelverzeichnis | erweitert | 13 | 3 | 6 | 4 | 542 | 143 |  |
-| **Summe** | | 1697 | 235 | 80 | 1382 | 1167089 | 1233 | |
+| **Summe** | | 1701 | 235 | 80 | 1386 | 1168695 | 1233 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -83,7 +83,7 @@ Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents
 | `services/serving/` | erweitert | 34 | 30 | 3 | 1 | 1041 | 20 | Lese-API (REST, FHIR R4) mit der semantischen Suche |
 | `tools/approval_telegram.py` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 |  |
 | `tools/bench/` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 303 | 0 | 0 | 303 | 202759 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/commentary_rag/` | neu | 303 | 0 | 0 | 303 | 202760 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
 | `tools/ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1829 | 0 | baut und prüft diese Kopie |
 | `tools/hooks/` | übernommen | 5 | 5 | 0 | 0 | 0 | 0 |  |
 | `tools/loop.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 |  |
