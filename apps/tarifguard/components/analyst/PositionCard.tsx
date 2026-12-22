@@ -290,7 +290,7 @@ function Quote({
   const more = evidence.continued;
   return (
     <li className="space-y-1">
-      <blockquote className="rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">
+      <blockquote className="break-words rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">
         {evidence.part === "heading" ? <span className="font-medium text-navy">{evidence.text}</span> : evidence.text}
       </blockquote>
       <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
@@ -305,7 +305,7 @@ function Quote({
       </p>
       {more ? (
         <div className="space-y-1 pl-4" data-testid="evidence-continued">
-          <blockquote className="rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">{more.text}</blockquote>
+          <blockquote className="break-words rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-body">{more.text}</blockquote>
           <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
             <span>Fortsetzung auf S. {more.page}</span>
             <span>{more.page_verified ? "auf der Seite geprüft" : "auf der Seite nicht gefunden"}</span>
