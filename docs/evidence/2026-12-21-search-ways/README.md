@@ -318,6 +318,10 @@ markiert den betreffenden Satz T17 mit «nicht zeigen». Laut [Prüfnotiz zu Z24
 begrenzt das Datum die Evaluation und sagt nichts über den Beginn der Tarifänderung aus.
 Die Belegantwort übernimmt nur freigegebene Sätze. Eine Nachsuche kann diese Entscheidung nicht ändern.
 
+**Nachtrag vom 22. Dezember 2026.** Erhan hat Z24 und zwei Zeilen zu 4700.00 unter einer neuen Rolle freigegeben
+([Nachweis](../2026-12-22-missing-sentences.md)). Diese Messung behält den Stand vom 21. Dezember und liest ihn aus
+[approvals-2026-12-21.json](approvals-2026-12-21.json).
+
 **Grenze von Teil C.** Teil C erfasst nur ganze Passagen ausserhalb der gezeigten Einheiten.
 Im Positionsblock zu 1368.00 stammen Z23 und Z25 (U03 und U04) aus derselben Passage wie Z24.
 Damit entfiel die Passage für B01 und B04 schon vor der Stichprobe. Die fehlende Aussage innerhalb

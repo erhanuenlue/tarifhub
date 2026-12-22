@@ -358,7 +358,8 @@ A commentary sentence is shown only with an approval in the approvals file (`TAR
 `environment.md`). The approval sheet and the file are written from the store, the index revision and the originals:
 
 ```bash
-python tools/commentary_rag/approval_sheet.py build   # docs/evidence/2026-12-20-evidence-answer/approval-sheet.md
+python tools/commentary_rag/approval_sheet.py build   # a blank docs/evidence/2026-12-20-evidence-answer/approval-sheet.md
+python tools/commentary_rag/approval_sheet.py rebuild # the same, the ticks of every block with an unchanged checksum kept
 python tools/commentary_rag/approval_sheet.py read    # the ticks into approvals.json
 python tools/commentary_rag/evidence_fixtures.py console   # the console's fixtures, TEST approvals only
 python tools/commentary_rag/evidence_fixtures.py block1    # tools/commentary_rag/evidence_block1.json for the tests
@@ -367,6 +368,16 @@ python tools/commentary_rag/evidence_queries.py record     # the six questions' 
 
 All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
 `record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
+
+- On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box.
+- The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
+  `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
+- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered only on the rows declared in
+  `approval_sheet.FOLLOW_UPS`, by position and text hash. A block's checksum covers its roles, so an offer on every row
+  would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
+  Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md).
+- The search comparison of 2026-12-21 reads its own copy of that day's approvals file
+  (`docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json`). Never replace that copy.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 

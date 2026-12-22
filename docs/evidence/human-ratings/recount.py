@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 and 22 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -292,22 +292,25 @@ def sheet_rows() -> dict[str, dict]:
 
 
 def entry_17():
-    sheet_rows()
-    # the state this entry counts: the approvals as they were on 21 December, kept with the search comparison
-    rows = data(WAYS / "approvals-2026-12-21.json")["rows"]
-    status, c = Counter(r["status"] for r in rows), Counter(r["role"] for r in rows if r["status"] == "approved")
-    approved, hidden, blocked = status["approved"], status["nicht zeigen"], status["blocked"]
-    same("entry 17: every row is counted", approved + hidden + blocked, len(rows))
-    sentences = len({r["text_sha256"] for r in rows if r["status"] != "blocked"})
-    yield ROW, f"{len(rows)} Zeilen"
-    yield SECTION, f"{len(rows)} Zeilen für vier Positionen"
-    yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
-    yield BOTH, f"{approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt"
-    yield SECTION, (
-        f"Vorgeschichte {c['vorgeschichte']}, Grund {c['grund']}, Inkrafttreten {c['inkrafttreten']}, "
-        f"Zusammenhang {c['zusammenhang']}"
-    )
-    yield SECTION, f"und {approved} nach der"
+    """Two states: 21 December, kept with the search comparison, and the sheet in effect since 22 December."""
+    states = {"21. Dezember": data(WAYS / "approvals-2026-12-21.json")["rows"], "22. Dezember": list(sheet_rows().values())}
+    then, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
+    same("entry 17: rows of the two states", list(then), list(now))
+    changed = [k for k in now if now[k] != then[k]]
+    yield SECTION, f"Neu entschieden sind {len(changed)} Zeilen: {', '.join(changed)}"
+    yield ROW, f"{len(now)} Zeilen"
+    yield SECTION, f"{len(now)} Zeilen für vier Positionen"
+    for date, rows in states.items():
+        status, c = Counter(r["status"] for r in rows), Counter(r["role"] for r in rows if r["status"] == "approved")
+        approved, hidden, blocked = status["approved"], status["nicht zeigen"], status["blocked"]
+        same("entry 17: every row is counted", approved + hidden + blocked, len(rows))
+        sentences = len({r["text_sha256"] for r in rows if r["status"] != "blocked"})
+        yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
+        yield BOTH, f"{date}: {approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt"
+        names = {"vorgeschichte": "Vorgeschichte", "grund": "Grund", "inkrafttreten": "Inkrafttreten", "folge": "Folge", "zusammenhang": "Zusammenhang"}
+        same("entry 17: known roles", set(c) - set(names), set())
+        yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in names.items() if c[role])
+        yield SECTION, f"{approved} seit dem {date}"
 
 
 def entry_21():
@@ -351,7 +354,18 @@ def entry_21():
     yield OVERLAP, f"{size['carried']} der {units['rows']} Einheiten aus Eintrag 21"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21)}
+def entry_22():
+    stated = text(EVIDENCE / "2026-12-22-missing-sentences/urteil-erhan.md")
+    verdicts = re.findall(r"^\d\. (.+): vollständig (ja|nein), brauchbar (ja|nein)\.$", stated, flags=re.MULTILINE)
+    same("entry 22: answers judged", [v[0] for v in verdicts], ["Paar 4700.00 + 1368.00", "4700.00", "1368.00"])
+    n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
+    yield BOTH, f"{n} Antworten"
+    yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
+    for question, complete, use in verdicts:
+        yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21, 22)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

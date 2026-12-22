@@ -19,7 +19,9 @@ dem das Bundesamt für Gesundheit (BAG) die Änderungen der Analysenliste erklä
 neuen und vier der alten Art, waren 122 von 122 Zeilen mit Quelle belegt (Eintrag 15).
 
 **Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember. Einen Tag später fand Erhan
-6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21).
+6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21). Danach gab er drei der vermissten Sätze frei und beurteilte die
+drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Das ist ein
+späteres Urteil in Kenntnis der Änderung und ersetzt die 3 von 6 nicht.
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
@@ -89,11 +91,12 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |
 | 15 | 20. Dez. | zwölf Antworten des laufenden Produkts | 140 Zeilen, 51 verschiedene Einheiten | 122 von 122 Zeilen mit Quelle belegt, 45 von 45 verschiedenen Einheiten; 10 von 12 Antworten vollständig | Entwicklung |
 | 16 | 18. Dez. | Aussagen, die eine Tarifänderung begründen | 51 Aussagen | 9 belegt, 3 teilweise, 39 nicht belegt | Entwicklung |
-| 17 | 20. und 21. Dez. | Freigabebogen für die Sätze der Belegantwort | 36 Zeilen | 21 freigegeben, 10 «nicht zeigen», 5 gesperrt | Produkt |
+| 17 | 20. bis 22. Dez. | Freigabebogen für die Sätze der Belegantwort | 36 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt | Produkt |
 | 18 | 20. Dez. | Trainingslabels des Änderungsextraktors | 28 von 132 Zeilen | 15 richtig, 13 korrigieren, 0 verwerfen | Training und Entwicklung |
 | 19 | 6., 19. und 20. Dez. | Quellen und Nutzungsrechte | 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme, 1 Einschätzung | Kommentare, Handbuch und Seitenaufnahme zugelassen; Texte als nicht geschützt eingeschätzt | Quellen |
 | 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben | Produkt |
 | 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5) | Entwicklung |
+| 22 | 22. Dez. | die drei geänderten Antworten, neu beurteilt | 3 Antworten | 3 von 3 Antworten brauchbar, 1 von 3 vollständig | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -384,23 +387,31 @@ Erhan.
 
 ## Freigaben und Quellen
 
-### 17 · Freigabebogen der Belegantwort (20. und 21. Dezember 2026)
+### 17 · Freigabebogen der Belegantwort (20. bis 22. Dezember 2026)
 
 - **Datei:** [Evidenzseite](2026-12-20-evidence-answer.md), [Bogen](2026-12-20-evidence-answer/approval-sheet.md),
-  [Freigaben](2026-12-20-evidence-answer/approvals.json), Fassung `block1-78cb5f3cf141`, und
-  [Begründungen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md).
+  [Freigaben](2026-12-20-evidence-answer/approvals.json), Fassung `block1-0bc7a7becea7`, und
+  [Begründungen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md). Der Stand vom 21. Dezember, Fassung
+  `block1-78cb5f3cf141`, liegt als [Kopie](2026-12-21-search-ways/approvals-2026-12-21.json) beim Suchvergleich.
 - **Umfang:** 36 Zeilen für vier Positionen und ihre zwei Paare, Paar A (4700.00 und 1368.00) und Paar B (1012.00 und
-  1745.00): 31 Entscheide zu 19 verschiedenen Sätzen, dazu 5 Zeilen, die der Code gesperrt hat.
+  1745.00): an beiden Tagen 31 Entscheide zu 19 verschiedenen Sätzen, dazu 5 Zeilen, die der Code gesperrt hat.
 - **Kriterien:** Steht der Satz genau so im Original? Gehört er sichtbar zur Position? Welche Rolle hat er? Passt keine Rolle,
   gilt «nicht zeigen» ([Anleitung](2026-12-20-evidence-answer/approval-guide.md)).
-- **Ergebnis:** 21 freigegeben, 10 «nicht zeigen», 5 gesperrt. Rollen der freigegebenen: Vorgeschichte 8, Grund 6,
-  Inkrafttreten 4, Zusammenhang 3. Am 20. Dezember prüfte Erhan zudem beide Paaransichten und alle 45 Quellenlinks am
+- **Ergebnis, Stand 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt.** Rollen am 21. Dezember: Vorgeschichte 8,
+  Grund 6, Inkrafttreten 4, Zusammenhang 3.
+- **Ergebnis, Stand 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt.** Rollen am 22. Dezember: Vorgeschichte 8,
+  Grund 6, Inkrafttreten 4, Folge 3, Zusammenhang 3. Neu entschieden sind 3 Zeilen: Z03, Z14, Z24. Sie standen auf «nicht
+  zeigen» und gelten jetzt als «Folge und weiteres Vorgehen». Alle anderen Entscheide sind unverändert.
+- **Ansichten am Original:** Am 20. Dezember prüfte Erhan zudem beide Paaransichten und alle 45 Quellenlinks am
   Original, 28 bei Paar A und 17 bei Paar B. Er fand beide Ansichten im freigegebenen Umfang richtig und vollständig.
 - **Folge:** Nur diese Sätze erscheinen in der Belegantwort. Zuerst waren es 18, dann 19 mit dem
-  [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md) und 21 nach der
-  [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md).
+  [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md), 21 seit dem 21. Dezember nach der
+  [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md) und 24 seit dem 22. Dezember mit der
+  [neuen Rolle](2026-12-22-missing-sentences.md).
 - **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
-  Die Evaluation von 1368.00 steht auf «nicht zeigen» und fehlte Erhan später in Eintrag 21.
+  Die Evaluation von 1368.00 stand am 21. Dezember auf «nicht zeigen» und fehlte Erhan in Eintrag 21. Auf den Bogen kommt nur, was
+  der gespeicherte Änderungsbericht oder eine Passage mit beiden Nummern eines Paars liefert. Der Satz, den Erhan in Eintrag 22
+  vermisst, gehört nicht dazu.
 
 ### 18 · Trainingslabels des Änderungsextraktors (20. Dezember 2026)
 
@@ -474,6 +485,32 @@ Erhan.
   galt am 20. Dezember als vollständig (A01, A05, A07 und A11) und hier als unvollständig (B01). Beide Urteile bleiben stehen.
   Sechs Entwicklungsfragen erlauben keine Aussage über andere Fragen.
 
+## Nach den Freigaben vom 22. Dezember
+
+### 22 · Neues Urteil über die drei geänderten Antworten (22. Dezember 2026)
+
+- **Datei:** [Erhans Wortlaut](2026-12-22-missing-sentences/urteil-erhan.md) und die
+  [Evidenzseite](2026-12-22-missing-sentences.md#erhans-neues-urteil).
+- **Umfang:** 3 Antworten, genau die drei, die in Eintrag 21 unvollständig waren. Dazwischen hatte Erhan drei Sätze freigegeben
+  (Eintrag 17, Stand 22. Dezember).
+- **Kriterien:** wie Teil B in Eintrag 21: Ist die ganze Antwort vollständig, ist sie brauchbar? Dazu in eigenen Worten, was fehlt.
+- **Ergebnis:** 3 von 3 Antworten brauchbar, 1 von 3 vollständig.
+
+| Antwort | vollständig | brauchbar |
+|---|---|---|
+| Paar 4700.00 + 1368.00 | nein | ja |
+| 4700.00 | nein | ja |
+| 1368.00 | ja | ja |
+
+  Bei 4700.00 sind die am 21. Dezember vermissten Punkte da. Es fehlt der Auslöser, die Einigung auf den Verzicht auf «fees for
+  service» (BAG-Kommentar S. 4, Abschnitt 2.4, erster Satz). Derselbe Satz fehlt im Paar. Bei 1368.00 fehlt nichts Wesentliches,
+  zwei Sätze verweisen aber auf Text, der nicht gezeigt wird.
+
+- **Folge:** Die Lücke ist festgehalten und in diesem Schritt nicht behoben. Der «Stand der Prüfung» weist sie nicht aus, weil er
+  nur Sätze zählt, die der Bogen gefunden hat.
+- **Grenzen:** Ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, nicht
+  verblindet. Es ist keine unabhängige Messung und ersetzt das Ergebnis aus Eintrag 21 nicht.
+
 ## Was niemand beurteilt hat
 
 - **30 Zeilen frischer Läufe vom 17. Dezember** (32 Aussagen): Der [Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet.md) ist
@@ -496,7 +533,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
-- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15 und 21 wieder.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21 und 22 wieder.
+- Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -517,13 +555,14 @@ Fachexperte hat nichts davon beurteilt.
 | 11 bis 13 und 16 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
+| 22 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 und 22 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17, 21 und 22 und vergleicht das Ergebnis mit dieser Seite. Es braucht
 nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
 zum Beispiel die Annahmen der Prüfmodelle.
 
