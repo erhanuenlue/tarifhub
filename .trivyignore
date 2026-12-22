@@ -1,0 +1,7 @@
+# CVE-2026-145808 (GHSA-p9cj-vqc4-6qf6, HIGH): transformers < 5.25.0, locked here at 5.11.0.
+# Affected: only the command `transformers serve` (/load_model, /v1/audio/transcriptions).
+# This project does not run it: it loads the embedding model through sentence-transformers.
+# The version stays pinned because the stored retrieval measurements record transformers 5.11.0.
+# Remove this entry with the upgrade to transformers >= 5.25.0 and a re-run of the retrieval
+# measurement (issue #243). From the expiry date on, the finding fails CI again.
+CVE-2026-145808 exp:2027-01-31
