@@ -21,8 +21,10 @@ The stub apps `apps/meldepilot` and `apps/kassenflow` went from 15 each, 2 of th
   is free of all eleven.
 - `semver` 7.8.5 to 7.8.6 (GHSA-rfgr-cjwv-66j6), shipped because `sharp` needs it.
 - 13 packages for development: `cross-spawn` (critical); `brace-expansion`, `browserslist`,
-  `js-yaml`, `ws` (high); `minimatch`, `postcss-selector-parser`, `baseline-browser-mapping`, five
-  of `@typescript-eslint` (moderate). No direct dependency got a new major.
+  `js-yaml`, `ws` (high); `minimatch`, `postcss-selector-parser`, `baseline-browser-mapping`,
+  `@typescript-eslint/eslint-plugin`, `@typescript-eslint/parser`, `@typescript-eslint/type-utils`,
+  `@typescript-eslint/typescript-estree`, `@typescript-eslint/utils` (moderate). No direct
+  dependency got a new major.
 - `next` still asks for `postcss` 8.4.31; the `overrides` in `package.json` replace it by 8.5.32.
 
 ## What the console ships
@@ -50,10 +52,11 @@ own, for mock APIs, a test server and `next dev`. No script passes `--ui`, `--ap
 | `vite-node` | moderate | through `vite` | as `vite` | as `vite` | `vitest` 5.1.2 |
 
 **Two conditions hold.** For `tinypool`, GHSA-85c8-ppgw-ccpr needs a caller that passes its own
-options to `run()`, and Vitest does. But nothing from outside reaches the main process: it handles
-only this repository's files and the locked packages, and test files run in their own processes.
-For GHSA-5gmw-xhrv-c9v3, Vitest sets both options itself. For `vite`, GHSA-rq7h-c2jc-7f22 needs a
-system other than Windows, as here, but also a Vite server open to the network: there is none.
+options to `run()`, and Vitest does. It also needs a changed `Object.prototype` in the main Vitest
+process. No way to do that is known here. That is no proof that there is none: the process also
+reads environment variables and messages from the test processes. For GHSA-5gmw-xhrv-c9v3, Vitest
+sets both options itself. For `vite`, GHSA-rq7h-c2jc-7f22 needs a system other than Windows, as
+here, but also a Vite server open to the network: there is none.
 
 Each remaining fix is a new major of `vitest`, `vite` or `jsdom`. That replaces the test tools just
 before the submission of 8 January 2027 and changes nothing that is shipped, so it waits.
