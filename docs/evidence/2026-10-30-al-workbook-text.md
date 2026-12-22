@@ -221,3 +221,5 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
 - The output grows from 33 106 to 416 656 bytes on these editions.
 - Codes are compared as stored (`1474.1`); the BAG texts cite `1474.10`, and aliases stay a
   separate decision (ADR-021).
+
+Added on 22 December 2026: the two checklists named under "Review", `.claude/agents/determinism-auditor.md` and `.claude/agents/security-reviewer.md`, were removed on 7 December 2026 with #107 (31f4135); their text is in the Git history.
