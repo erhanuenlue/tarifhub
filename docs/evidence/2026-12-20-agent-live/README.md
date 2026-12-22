@@ -280,9 +280,8 @@ Erhans Befunde. Dieser PR ändert keinen Produktcode; jeder Punkt bleibt offen.
 - **b) ist gelöst, seit PR #229.** Erhan hat die Zeile Z05 auf dem Freigabebogen freigegeben, und die Belegantwort zeigt das
   Inkrafttreten für 4700.00 ([Nachweis](../2026-12-20-in-force-bridge.md)).
 - **c) ist für neue Antworten ergänzt.** Seit PR #229 tragen die Hinweise der Belegantwort den Stand der Prüfung. Die zwei
-  Hinweise des Vergleichswegs, «Keine Aussage wurde übernommen.» und der zur zweiten Prüfung, haben mit dem PR dieses
-  Nachtrags je eine erklärende Zeile bekommen. Die gespeicherten Läufe zeigen, was damals gezeigt wurde, und Erhans Urteil
-  darüber gilt.
+  Hinweise des Vergleichswegs, «Keine Aussage wurde übernommen.» und der zur zweiten Prüfung, haben mit PR #248 je eine
+  erklärende Zeile bekommen. Die gespeicherten Läufe zeigen, was damals gezeigt wurde, und Erhans Urteil darüber gilt.
 - **d) bleibt eine Grenze.** Die Sätze in V02 sind Sätze des Modells; nur neue Läufe könnten sie ändern. Die zwei Sätze der
   Vorgeschichte zu 1368.00 auf der Produktseite hat Erhan freigegeben (Z17 und Z19 des Freigabebogens).
 
