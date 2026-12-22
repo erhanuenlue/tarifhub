@@ -1530,8 +1530,7 @@ class SubmissionCheck(unittest.TestCase):
         "see ADR-031\n\n{P} changes follow",
         "| 035 | text | Accepted (Erhan) | \u2026 |",
         "| 032 | text | {P} (measured) | \u2026 |",
-        "([ADR-035](../adr/035-edition-import-section-reading.md),\n"
-        "accepted on 2026-12-12; when this page was written it was only {p}). Captured on",
+        "([ADR-035](../adr/035-x.md),\naccepted on 2026-12-12; when this page was written it was only {p}). Captured on",
         "([ADR-031](../adr/031-passage-index.md), accepted on 2026-12-12; when this page was written it was only {p}): the",
     )
 
