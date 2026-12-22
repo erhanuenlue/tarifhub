@@ -1493,6 +1493,66 @@ class SubmissionCheck(unittest.TestCase):
                                "c.md": "The lect" + "urer confirmed the boundary.\n"})
             self.assertEqual([(rel, rule) for rel, _, rule, _ in sc.matches()], [(rel, "boundary-confirmed") for rel in ("a.md", "b.md", "c.md")])
 
+    # {p}, {P} and {U} stand for the status word in small, capitalised and in capitals, for the same reason.
+    STILL_PROPOSED = (  # an accepted decision (029, 030, 031 or 035) called open: stale, must match
+        "ADR-031 ({p}, not wired)",
+        "ADR-035, {p}",
+        "one action imports the edition ([ADR-035](../adr/035-x.md),\n{p}). Captured on",
+        "the index ([ADR-031](../adr/031-passage-index.md), {P}): the commentaries",
+        "ADR-031 {P}",
+        "ADR-031: Status: {P}",
+        "- ADR-031 | *Status: {P}*",
+        "ADR-030 is still {p}",
+        "ADR-026 and ADR-031 are {p}",
+        "ADR-031 and ADR-026 are {p}",
+        "ADR-031 to ADR-033 ({p})",
+        "ADR-031/ADR-035 {p}",
+        "ADR 035 ({U})",
+        "| 031 | Passage index text | {P} (x) | \u2026 |",
+        "| [035](../adr/035-x.md) | t | {p} |",
+    )
+    NOT_STALE = (  # another decision, a finished history or no status at all: must not match
+        "ADR-026 ({p})",
+        "ADR-026, {p}",
+        "ADR-027 stays {p}",
+        "the search ([ADR-027](../adr/027-x.md), {P})",
+        "ADR-026 and ADR-027 are {p}",
+        "ADR-032 to ADR-034 ({p})",
+        "ADR-036 ({p})",
+        "ADR-031 (accepted)",
+        "ADR-031 was {p} on 2026-12-02 and accepted on 2026-12-12",
+        "ADR-030, ADR-031 and ADR-035 (accepted); ADR-032 to ADR-034 ({p})",
+        "ADR-029 (Accepted by Erhan on 2026-12-01; {p} on 2026-11-30)",
+        "ADR-0310 ({p})",
+        "ADR-031 \u00b7 A passage index (accepted)",
+        "Status: {P} (kept deliberately)",
+        "ADR-035, then {p}; accepted on 2026-12-12",
+        "see ADR-031\n\n{P} changes follow",
+        "| 035 | text | Accepted (Erhan) | \u2026 |",
+        "| 032 | text | {P} (measured) | \u2026 |",
+        "([ADR-035](../adr/035-edition-import-section-reading.md),\n"
+        "accepted on 2026-12-12; when this page was written it was only {p}). Captured on",
+        "([ADR-031](../adr/031-passage-index.md), accepted on 2026-12-12; when this page was written it was only {p}): the",
+    )
+
+    def spelled(self, sentence: str) -> str:
+        return sentence.format(p="prop" + "osed", P="Prop" + "osed", U="PROP" + "OSED")
+
+    def test_an_accepted_decision_called_open_is_stale_in_every_usual_spelling(self):
+        _, pattern, _, exempt = self.rule("adr-accepted-not-proposed")
+        self.assertEqual(exempt, set())
+        for sentence in self.STILL_PROPOSED:
+            with self.subTest(stale=sentence):
+                self.assertTrue(pattern.search(self.spelled(sentence)))
+        for sentence in self.NOT_STALE:
+            with self.subTest(true=sentence):
+                self.assertFalse(pattern.search(self.spelled(sentence)))
+
+    def test_the_search_of_the_repository_finds_an_open_status_in_any_case(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(sc, "ROOT", Path(root)), mock.patch.object(sc, "tracked_files", lambda: ["a.md", "b.md", "c.md"]):
+            write(Path(root), {"a.md": self.spelled("Text.\n\nADR 035 ({U})\n"), "b.md": self.spelled("ADR-031 {P}\n"), "c.md": self.spelled("ADR-036 ({p})\n")})
+            self.assertEqual([(rel, line) for rel, line, _, _ in sc.matches()], [("a.md", 3), ("b.md", 1)])
+
     def test_a_missing_copy_tool_is_stale(self):
         _, pattern, _, _ = self.rule("copy-tool-missing")
         self.assertTrue(pattern.search("There is no " + "copy tool on main."))
