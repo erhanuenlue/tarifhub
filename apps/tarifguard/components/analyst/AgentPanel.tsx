@@ -28,6 +28,7 @@ import {
   longDate,
   nothingReleasedText,
   officialLine,
+  searchesByAttempt,
   searchesText,
   unrelatedCitationsText,
   verificationText,
@@ -50,7 +51,8 @@ import {
  * the code checks, what each mark used means, and everything the run did (provider and model, who
  * searched, each passage and search, each generation call with its tokens and cost, the run ID that
  * names the same run in the run record and the trace). On the Claude route it lists each attempt,
- * and a run that ends without an answer shows the service's notice instead. A mock run (the
+ * with several of them the model's searches under the attempt that asked and every limit per
+ * attempt, and a run that ends without an answer shows the service's notice instead. A mock run (the
  * console's test data) is labelled as such. What the model asked its own search for is generated
  * text too and sits on an AI surface of its own. A stored run (``stored``, the stored runs of
  * 20 December 2026 that the API sends with replay: true) is shown as it is, labelled GESPEICHERT,
@@ -91,7 +93,8 @@ export function AgentPanel({
    * in the drawer has the open position's card alone): the answer names a card's «Offene Punkte»
    * only where one of them has an open point (A-07). */
   carded?: PositionBrief[];
-  /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request. */
+  /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request, and
+   * the introduction keeps the sentence of that day. */
   stored?: AgentRunResponse;
 }) {
   const [run, setRun] = useState<AgentRunResponse | null>(stored ?? null);
@@ -127,6 +130,16 @@ export function AgentPanel({
     }
   }
 
+  const byAttempt = run ? searchesByAttempt(run) : null;
+  // the passages a search found: with several attempts those of the last one, which gave the answer
+  const found = run?.passages.filter((p) => p.how === "search") ?? [];
+  const foundList = found.length ? (
+    <ul className="list-disc pl-5">
+      {found.map((p) => (
+        <li key={p.passage_id}>gefunden: {p.passage_id} (S. {p.page})</li>
+      ))}
+    </ul>
+  ) : null;
   const byId = new Map((run?.passages ?? []).map((p) => [p.passage_id, p]));
   const open = (p: AgentPassage) => {
     if (!p.document_sha256) return;
@@ -156,7 +169,7 @@ export function AgentPanel({
       <p className="text-sm text-body">
         Der Agent erhält die Frage dieses Briefs mit den verifizierten amtlichen Angaben und den
         Kommentarstellen, die der Brief geprüft hat; nennt keine Stelle eine Position, sucht der Dienst nach
-        (höchstens zwei Suchen insgesamt). Werte entscheidet er nie. Gezeigt wird nur, was alle Prüfmodelle oder der Code am amtlichen Änderungsdokument
+        (höchstens zwei Suchen {stored ? "insgesamt" : "je Versuch"}). Werte entscheidet er nie. Gezeigt wird nur, was alle Prüfmodelle oder der Code am amtlichen Änderungsdokument
         bestätigen; alles andere steht ohne Wortlaut unter «Nicht übernommen».
       </p>
       {recorded > 0 ? (
@@ -210,7 +223,7 @@ export function AgentPanel({
             </span>
             <span className="chip-version" data-testid="agent-cost">USD {run.cost_usd.toFixed(6)}</span>
             <span className="chip-version">{(run.elapsed_ms / 1000).toFixed(1)} s</span>
-            <span className="chip-version" data-testid="agent-searches">
+            <span className={byAttempt ? "chip-version !whitespace-normal !leading-tight" : "chip-version"} data-testid="agent-searches">
               {searchesText(run)}
             </span>
           </p>
@@ -290,34 +303,37 @@ export function AgentPanel({
                 </ul>
               </>
             ) : null}
-            <p className="mt-2 font-medium">Suchen des Modells: {run.searches.length}</p>
+            <p className="mt-2 font-medium">
+              Suchen des Modells: {run.searches.length}
+              {byAttempt ? ` in ${byAttempt.length} Versuchen` : ""}
+            </p>
             {run.evidence?.search ? (
               <p data-testid="agent-search-source">
                 Gesucht in:{" "}
                 {run.evidence.search.source === "passage_index"
                   ? `Passagen-Index${DATABASE[run.evidence.search.database ?? ""] ?? ""}, Revision ${run.evidence.search.revision}`
                   : "Kommentarkorpus im Speicher"}
-                ; höchstens {run.evidence.agent_search_rounds} Suchen; Ende des Laufs: {run.outcome}
+                ; höchstens{" "}
+                {byAttempt
+                  ? `${run.evidence.agent_search_rounds} ${run.evidence.agent_search_rounds === 1 ? "Suche" : "Suchen"} des Modells je Versuch`
+                  : `${run.evidence.agent_search_rounds} Suchen`}
+                ; Ende des Laufs: {run.outcome}
               </p>
             ) : null}
-            {run.searches.map((s, i) =>
-              s.arguments != null ? (
-                <div key={i} className="mt-1">
-                  <AiContent className="ai-content-compact font-mono">{JSON.stringify(s.arguments)}</AiContent>
+            {byAttempt ? (
+              byAttempt.map((a, i) => (
+                <div key={i} className="mt-1" data-testid="agent-attempt-searches">
+                  <p data-testid="agent-attempt-heading">{a.heading}</p>
+                  <SearchWords searches={a.searches} />
+                  {i === byAttempt.length - 1 ? foundList : null}
                 </div>
-              ) : (
-                <p key={i} className="font-mono">
-                  {JSON.stringify(s.record)}
-                </p>
-              ),
+              ))
+            ) : (
+              <>
+                <SearchWords searches={run.searches} />
+                {foundList}
+              </>
             )}
-            {run.passages.filter((p) => p.how === "search").length ? (
-              <ul className="list-disc pl-5">
-                {run.passages.filter((p) => p.how === "search").map((p) => (
-                  <li key={p.passage_id}>gefunden: {p.passage_id} (S. {p.page})</li>
-                ))}
-              </ul>
-            ) : null}
             <p className="mt-2 font-medium">Generierungsaufrufe</p>
             <ul className="pl-1">
               {run.calls.map((c, i) => (
@@ -332,6 +348,21 @@ export function AgentPanel({
         </div>
       ) : null}
     </section>
+  );
+}
+
+/** What the model asked its searches for: generated text, each on an AI surface of its own. */
+function SearchWords({ searches }: { searches: AgentRunResponse["searches"] }) {
+  return searches.map((s, i) =>
+    s.arguments != null ? (
+      <div key={i} className="mt-1">
+        <AiContent className="ai-content-compact font-mono">{JSON.stringify(s.arguments)}</AiContent>
+      </div>
+    ) : (
+      <p key={i} className="font-mono">
+        {JSON.stringify(s.record)}
+      </p>
+    ),
   );
 }
 

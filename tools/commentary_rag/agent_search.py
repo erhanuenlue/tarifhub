@@ -52,7 +52,8 @@ MAX_INPUT_TOKENS = evidence_agent.MAX_INPUT_TOKENS  # the input a call's ceiling
 US_INFERENCE = 1.1
 
 # The run's outcome: a closed list, each with its fixed text. ``technical`` outcomes are failures
-# of the infrastructure (provider, network, deadline), never a result of the search decision.
+# of the infrastructure (provider, network, deadline, the state of the installation's books), never
+# a result of the search decision. The console holds the same lists (lib/agent-search.ts).
 OUTCOMES = {
     "finished": "Modell hat die Suche beendet",
     "searches_used": "Alle erlaubten Suchaufträge gebraucht",
@@ -60,6 +61,9 @@ OUTCOMES = {
     "search_model_unavailable": "Suchmodell nicht bereit: keine Nachsuche",
     "search_unavailable": "Einfache Suche nicht ausgeführt: keine Nachsuche",
     "budget": "Kostengrenze erreicht: kein weiterer Modellaufruf",
+    "books_other_limit": "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf",
+    "books_unreadable": "Kostenbücher nicht lesbar: kein weiterer Modellaufruf",
+    "input_too_long": "Anfrage zu lang: kein weiterer Modellaufruf",
     "timeout": "Zeitlimit erreicht",
     "provider_error": "Modell nicht erreichbar",
     "model_mismatch": "Antwort eines anderen Modells: nicht verwendet",
@@ -67,12 +71,18 @@ OUTCOMES = {
     "refused_by_model": "Modell hat die Anfrage abgelehnt",
     "protocol_error": "Modellantwort nicht verwertbar",
 }
-TECHNICAL = frozenset({"timeout", "provider_error", "model_mismatch", "not_configured", "search_model_unavailable"})
+TECHNICAL = frozenset({
+    "timeout", "provider_error", "model_mismatch", "not_configured", "search_model_unavailable",
+    "books_other_limit", "books_unreadable",
+})
 Outcome = Literal[
     "finished", "searches_used", "not_configured", "search_model_unavailable", "search_unavailable",
-    "budget", "timeout", "provider_error", "model_mismatch", "incomplete", "refused_by_model",
-    "protocol_error",
+    "budget", "books_other_limit", "books_unreadable", "input_too_long", "timeout", "provider_error",
+    "model_mismatch", "incomplete", "refused_by_model", "protocol_error",
 ]
+# Why the books admit no call: the call does not fit the limit, they are kept under another limit
+# than the configured one, or they cannot be read (damaged books included).
+Refusal = Literal["budget", "books_other_limit", "books_unreadable"]
 # One search's status: a closed list, each with its fixed text.
 SEARCH_STATUS = {
     "ranked": "ausgeführt",
@@ -208,6 +218,10 @@ def _locked(lock: Path) -> Iterator[None]:
             fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
 
 
+class _OtherLimit(ValueError):
+    """Books kept under another limit than the configured one."""
+
+
 def _limit(line: dict) -> float:
     """The limit a books line carries, in USD; ``ValueError`` when it carries none."""
     value = line.get("limit_usd")
@@ -283,24 +297,28 @@ class Books:
         """Every settlement, and every reservation not settled, in USD."""
         return _committed(_ledger(self.path, pinned=True)[1])
 
-    def reserve(self, run: str, step: int, ceiling: float) -> bool:
-        """Reserve one call's ceiling; False (nothing written) when it does not fit the limit beside
-        what ``elsewhere`` commits, when the books cannot be read, or when they were opened with
-        another limit. New books are opened with their limit first."""
+    def book(self, run: str, step: int, ceiling: float) -> Refusal | None:
+        """Reserve one call's ceiling; None when it is booked, else the reason (nothing written): it
+        does not fit the limit beside what ``elsewhere`` commits, the books were opened with another
+        limit, or they cannot be read. New books are opened with their limit first."""
         with _locked(self._lock()):
             try:
                 pinned = self.pinned()
                 committed = self.committed() + self.elsewhere()
             except Exception:  # noqa: BLE001 - books that cannot be read admit no call
-                return False
+                return "books_unreadable"
             if pinned is not None and pinned != self.limit_usd:
-                return False  # the limit is pinned with the books: a changed one admits nothing
+                return "books_other_limit"  # the limit is pinned with the books: a changed one admits nothing
             if committed + ceiling > self.limit_usd + 1e-9:
-                return False
+                return "budget"
             if pinned is None:
                 _append(self.path, {"event": "books", "limit_usd": self.limit_usd})
             _append(self.path, {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
-            return True
+            return None
+
+    def reserve(self, run: str, step: int, ceiling: float) -> bool:
+        """Whether ``book`` booked the call."""
+        return self.book(run, step, ceiling) is None
 
     def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
         """Record what one reserved call cost (its usage priced, or the reservation kept)."""
@@ -330,19 +348,22 @@ class Route:
         """The books of one of the route's ledgers, as a model step reserves and settles them."""
         return RouteBooks(route=self, name=name)
 
-    def reserve(self, name: str, run: str, step: int, ceiling: float) -> bool:
-        """Reserve one call's ceiling in ``name``'s ledger; False (nothing written) when it does not
-        fit the route's limit beside everything its books commit, or when they are refused."""
+    def book(self, name: str, run: str, step: int, ceiling: float) -> Refusal | None:
+        """Reserve one call's ceiling in ``name``'s ledger; None when it is booked, else the reason
+        (nothing written): it does not fit the route's limit beside everything its books commit, the
+        books are kept under another limit, or they cannot be read."""
         with _locked(self.lock):
             try:
                 recorded, committed = self._check()
-            except Exception:  # noqa: BLE001 - books that cannot be read, or another limit, admit no call
-                return False
+            except _OtherLimit:
+                return "books_other_limit"
+            except Exception:  # noqa: BLE001 - books that cannot be read admit no call
+                return "books_unreadable"
             if sum(committed.values()) + ceiling > self.limit_usd + 1e-9:
-                return False
+                return "budget"
             self._open(recorded)
             _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
-            return True
+            return None
 
     def hold(self, name: str, run: str, step: int, amount: float, beside: Sequence[str]) -> float:
         """Book ``amount`` in ``name``'s ledger whatever the limit: a comparison run's worst case,
@@ -385,7 +406,7 @@ class Route:
         if len(limits) > 1:
             raise ValueError("ledger_damaged: the route's books carry two limits")
         if limits and limits != {self.limit_usd}:
-            raise ValueError("budget_changed: the route's books are kept under another limit")
+            raise _OtherLimit("budget_changed: the route's books are kept under another limit")
         return recorded is not None, committed
 
     def _recorded(self) -> float | None:
@@ -419,9 +440,13 @@ class RouteBooks:
     route: Route
     name: str
 
+    def book(self, run: str, step: int, ceiling: float) -> Refusal | None:
+        """Reserve one call's ceiling, or say why not, as ``Route.book`` does."""
+        return self.route.book(self.name, run, step, ceiling)
+
     def reserve(self, run: str, step: int, ceiling: float) -> bool:
-        """Reserve one call's ceiling, as ``Route.reserve`` admits it."""
-        return self.route.reserve(self.name, run, step, ceiling)
+        """Whether ``book`` booked the call."""
+        return self.book(run, step, ceiling) is None
 
     def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
         """Record what one reserved call cost."""
@@ -474,9 +499,9 @@ def admitted(  # noqa: PLR0913 - one call's count, cap and reservation
     settings: Settings, books: Books | RouteBooks, run_id: str, step: int, left: float,
 ) -> tuple[str | None, float]:
     """Admit one call: on a paid route the provider counts its input first and the call is
-    reserved at that count; a request it cannot count, one over the input cap and one that does
-    not fit the limit are never sent. Returns the outcome that stops the run (None: admitted)
-    and the amount reserved."""
+    reserved at that count; a request it cannot count, one over the input cap and one the books
+    do not admit are never sent. Returns the outcome that stops the run, each reason its own
+    (None: admitted), and the amount reserved."""
     if ceiling(pricing, settings) == 0.0:  # a free route: nothing to count or to reserve beyond zero
         reserved = 0.0
     else:
@@ -484,10 +509,11 @@ def admitted(  # noqa: PLR0913 - one call's count, cap and reservation
         if tokens is None:
             return "provider_error", 0.0
         if tokens > MAX_INPUT_TOKENS:
-            return "budget", 0.0
+            return "input_too_long", 0.0
         reserved = reservation(pricing, settings, tokens)
-    if not books.reserve(run_id, step, reserved):
-        return "budget", 0.0
+    refused = books.book(run_id, step, reserved)
+    if refused is not None:
+        return refused, 0.0
     return None, reserved
 
 
@@ -795,11 +821,11 @@ def _search(  # noqa: PLR0913 - one search request and the question's state
     key = (corpus.normalize(arguments["query"]).casefold(), tuple(chosen))
     if key in searched:
         return "refused_repeat", None, "Search refused: this search repeats an earlier one."
-    searched.add(key)
     try:
         ranks = [pid for pid in rank(arguments["query"], chosen)[: settings.window] if pid in records]
     except Exception:  # noqa: BLE001 - any failure of the search is a status, never raised or shown
         return "tool_error", None, "Search failed: this search could not be run and returned no passages."
+    searched.add(key)  # only a search that ran: one that failed ranked nothing and may be asked for again
     new = [pid for pid in ranks if pid not in supplied]
     seen = [pid for pid in ranks if pid in supplied]
     supplied.extend(new)

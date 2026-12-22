@@ -18,7 +18,9 @@ import hashlib
 import json
 import re
 import sys
+import time
 from pathlib import Path
+from types import SimpleNamespace
 
 import httpx
 import pytest
@@ -714,11 +716,18 @@ class ThinkingClaude:
     allowance on thinking and ends ``max_tokens`` with no text, as call 2 of run
     ca-20261214T205017Z-d7efa5e8 did (Q3, effort max: 32,000 output tokens, all thinking); any
     other effort answers citing the first passage it was given, or, at an effort in ``empty``,
-    with a valid answer that holds no statement at all (Codex review of #178, finding 1)."""
+    with a valid answer that holds no statement at all (Codex review of #178, finding 1). At an
+    effort in ``searches`` it first asks for that many searches, each with words of its own."""
 
-    def __init__(self, exhausted: set[str], empty: frozenset[str] = frozenset()) -> None:
+    def __init__(
+        self,
+        exhausted: set[str],
+        empty: frozenset[str] = frozenset(),
+        searches: dict[str, int] | None = None,
+    ) -> None:
         self.exhausted = exhausted
         self.empty = empty
+        self.searches = searches or {}
         self.efforts: list[str] = []  # the effort of every generation request, in order
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
@@ -736,6 +745,26 @@ class ThinkingClaude:
             "model": generation.MODEL,
             "stop_sequence": None,
         }
+        searched = sum(isinstance(m["content"], list) for m in body["messages"] if m["role"] == "user")
+        if searched < self.searches.get(effort, 0):
+            asked = {"query": f"Tarif {effort} {searched + 1}", "seeking": f"Begründung {effort} {searched + 1}"}
+            return httpx.Response(
+                200,
+                json={
+                    **message,
+                    "stop_reason": "tool_use",
+                    "content": [
+                        {"type": "thinking", "thinking": "", "signature": "s"},
+                        {"type": "tool_use", "id": f"toolu_{searched + 1}", "name": "search_commentary", "input": asked},
+                    ],
+                    "usage": {
+                        "input_tokens": 1500,
+                        "output_tokens": 100,
+                        "cache_creation_input_tokens": 0,
+                        "cache_read_input_tokens": 0,
+                    },
+                },
+            )
         if effort in self.exhausted:
             return httpx.Response(
                 200,
@@ -842,6 +871,129 @@ def test_an_answer_lost_to_thinking_is_asked_again_at_the_lowest_effort(
     ]
     settled = [e for e in ledger if e["event"] == "settle"]
     assert [e["case"] for e in settled] == [run["run_id"], f"{run['run_id']}-low"]
+
+
+@pytest.mark.parametrize(
+    ("positions", "first", "second"),
+    [
+        (["4700.00"], 1, 0),
+        (["4700.00"], 1, 1),
+        (["4700.00"], 2, 2),
+        (["1368.00", "1000.00"], 1, 1),  # no passage names 1000.00: the service searches once itself
+    ],
+)
+def test_the_searches_of_every_attempt_are_counted_once_and_named_by_their_attempt(  # noqa: PLR0913 - three fixtures and the case
+    api, monkeypatch, tmp_path, positions, first, second
+):
+    """Audit of 22 December 2026, B2: an attempt lost to thinking had searched, and the response, the
+    run file and the trace counted the last attempt's searches alone."""
+    exported = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exported))
+    monkeypatch.setattr(analyst_trace, "_TRACER", provider.get_tracer("test"))
+    monkeypatch.setattr(analyst_trace, "_READY", True)
+    claude = ThinkingClaude(exhausted={"high"}, searches={"high": first, "low": second})
+    _claude(monkeypatch, claude)
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": positions, "from": JAN, "to": JUL}
+    ).json()
+    assert run["outcome"] == "answer", run
+    assert claude.efforts == ["high"] * (first + 1) + ["low"] * (second + 1)
+    asked = [("high", n) for n in range(1, first + 1)] + [("low", n) for n in range(1, second + 1)]
+    words = [f"Tarif {effort} {n}" for effort, n in asked]
+    stored = run_record(tmp_path, run)
+
+    # every search once, under the attempt that asked for it
+    for held in (run, stored):
+        assert [s["arguments"]["query"] for s in held["searches"]] == words
+        assert [held["attempts"][s["attempt"] - 1]["effort"] for s in held["searches"]] == [e for e, _ in asked]
+        assert [a["searches"] for a in held["attempts"]] == [first, second]
+    # what a search says it seeks stays out of the response, a lost attempt's too; the run file has it
+    assert "Begründung high" not in json.dumps(run, ensure_ascii=False)
+    assert [s["arguments"]["seeking"] for s in stored["searches"]] == [f"Begründung {e} {n}" for e, n in asked]
+
+    # the limit holds for each attempt, the service's own searches counted in it
+    service = len(run["evidence"]["follow_ups"])
+    assert service == len(positions) - 1
+    counted = run["evidence"]["searches"]
+    assert counted == {"budget": 2, "service": service, "model": first + second, "left": 2 - service - second, "attempts": 2}
+    assert stored["evidence"]["searches"] == counted
+    assert all(0 <= service + a["searches"] <= counted["budget"] for a in run["attempts"])
+    assert run["evidence"]["agent_search_rounds"] == 2 - service
+
+    # the answer's passages are those of the attempt that answered
+    assert {p["passage_id"] for p in run["passages"]} == set(stored["record"]["supplied"])
+
+    spans = exported.get_finished_spans()
+    (root,) = [s for s in spans if s.name == "analyst.agent_run"]
+    assert root.attributes["tarifhub.searches"] == root.attributes["tarifhub.searches.model"] == first + second
+    assert json.loads(root.attributes["tarifhub.searches.by_attempt"]) == [first, second]
+    assert root.attributes["tarifhub.stop_condition"].startswith(
+        f"answer: Modell {first + second} Suche{'' if first + second == 1 else 'n'} in 2 Versuchen (Versuch 1: {first} von {2 - service}, "
+        f"Versuch 2: {second} von {2 - service}), Dienst {service} Nachsuche"
+    )
+    searched = [s for s in spans if s.name == "tool.search_commentary"]
+    assert [s.attributes["tarifhub.search.attempt"] for s in searched] == [1] * first + [2] * second
+
+
+@pytest.mark.parametrize("asked", [0, 1, 2])
+def test_a_run_with_one_attempt_keeps_its_numbers_and_its_trace_line(api, monkeypatch, asked):
+    exported = InMemorySpanExporter()
+    provider = TracerProvider()
+    provider.add_span_processor(SimpleSpanProcessor(exported))
+    monkeypatch.setattr(analyst_trace, "_TRACER", provider.get_tracer("test"))
+    monkeypatch.setattr(analyst_trace, "_READY", True)
+    _claude(monkeypatch, ThinkingClaude(exhausted=set(), searches={"high": asked}))
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert run["outcome"] == "answer", run
+    counted = run["evidence"]["searches"]
+    assert {k: counted[k] for k in ("budget", "service", "model", "left")} == {
+        "budget": 2, "service": 0, "model": asked, "left": 2 - asked,
+    }
+    (root,) = [s for s in exported.get_finished_spans() if s.name == "analyst.agent_run"]
+    assert root.attributes["tarifhub.stop_condition"] == (
+        f"answer: Modell {asked} von 2 Suchen, Dienst 0 Nachsuchen, "
+        f"letzter Aufruf tool_choice={'none' if asked == 2 else 'auto'}, stop_reason=end_turn"
+    )
+
+
+@pytest.mark.parametrize(
+    ("seconds", "searches", "ends", "took", "asked"),
+    [
+        (400, {}, ("answer", None), 800, 0),
+        (150, {"high": 2, "low": 2}, ("answer", None), 900, 4),
+        # the second attempt alone passes 600 seconds: its own deadline ends it
+        (250, {"high": 1, "low": 2}, ("deadline", "after_generation"), 1250, 3),
+    ],
+)
+def test_the_deadline_and_the_two_searches_hold_for_each_attempt_and_not_for_the_question(  # noqa: PLR0913 - two fixtures and the case
+    api, monkeypatch, seconds, searches, ends, took, asked
+):
+    """Audit of 22 December 2026, B1, pinned as it is: a question asked again after an answer lost to
+    thinking gets AGENT_BUDGET_S (600 seconds) and two searches anew (ADR-026, addendum)."""
+    now = [0.0]
+    claude = ThinkingClaude(exhausted={"high"}, searches=searches)
+
+    def slow(request: httpx.Request) -> httpx.Response:
+        """The scripted model, every generation call of which takes ``seconds``."""
+        if not request.url.path.endswith("/count_tokens"):
+            now[0] += seconds
+        return claude(request)
+
+    _claude(monkeypatch, slow)
+    monkeypatch.setattr(
+        analyst_api, "time", SimpleNamespace(monotonic=lambda: now[0], perf_counter=time.perf_counter)
+    )
+    run = api.post(
+        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
+    ).json()
+    assert analyst_api.AGENT_BUDGET_S == 600.0 < took
+    assert (run["outcome"], run["detail"]) == ends, run
+    assert now[0] == took
+    assert claude.efforts == [e for e in ("high", "low") for _ in range(searches.get(e, 0) + 1)]
+    assert len(claude.efforts) - 2 == asked
 
 
 def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(
@@ -1151,6 +1303,7 @@ def test_the_trace_and_the_record_tell_the_model_s_searches_from_the_service_s(
         "service": 1,
         "model": 1,
         "left": 0,
+        "attempts": 1,
     }
     spans = exported.get_finished_spans()
     by_initiator = {

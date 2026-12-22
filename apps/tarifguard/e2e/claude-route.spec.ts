@@ -82,6 +82,32 @@ test.describe("MOCK: the Claude route in the agent panel", () => {
     await shot(page, "claude-mock-low-retry");
   });
 
+  test("MOCK searches in both attempts: each under its attempt, the limit per attempt", async ({ page }) => {
+    const run = await mockRunFor4700(page, "both_searched");
+    await expect(page.getByTestId("agent-panel")).toContainText("(höchstens zwei Suchen je Versuch)");
+    await expect(run.getByTestId("agent-searches")).toHaveText("Suchen: Modell 3 in 2 Versuchen, Dienst 0, höchstens 2 je Versuch");
+    const tools = run.getByTestId("agent-tools");
+    await tools.locator("summary").click();
+    await expect(tools.getByText("Suchen des Modells: 3 in 2 Versuchen", { exact: true })).toBeVisible();
+    await expect(tools.getByTestId("agent-search-source")).toContainText("höchstens 2 Suchen des Modells je Versuch;");
+    await expect(tools.getByTestId("agent-attempt-heading")).toHaveText(["Versuch 1 (Effort high): 2 Suchen", "Versuch 2 (Effort low): 1 Suche"]);
+    const [lost, last] = [tools.getByTestId("agent-attempt-searches").nth(0), tools.getByTestId("agent-attempt-searches").nth(1)];
+    await expect(lost).toContainText("4700.00 Auftragstaxe Senkung");
+    await expect(lost).toContainText("Neugeborenen-Screening Vergütung");
+    await expect(lost).not.toContainText("gefunden");
+    await expect(last).toContainText("4700.00 Inkrafttreten");
+    await expect(last).toContainText("gefunden: 2026-07-01/p5/s2.4/3 (S. 5)");
+    await shot(page, "claude-mock-both-searched");
+    // at a phone's width nothing runs out of the panel
+    await page.setViewportSize({ width: 390, height: 844 });
+    const outside = await page.getByTestId("agent-panel").evaluate((panel) => {
+      const edge = panel.getBoundingClientRect().right;
+      return [...panel.querySelectorAll("*")].filter((e) => e.getBoundingClientRect().right > edge).map((e) => e.outerHTML.slice(0, 120));
+    });
+    expect(outside).toEqual([]);
+    await shot(page, "claude-mock-both-searched-390");
+  });
+
   test("MOCK lost at both efforts: the notice instead of an answer", async ({ page }) => {
     const run = await mockRunFor4700(page, "notice");
     await expect(run.getByTestId("agent-notice")).toHaveText(
