@@ -48,7 +48,8 @@ local runs. All 36 agent runs preserved the answer. Simple search remains the de
   model IDs and file names, no question, answer or passage text; the notebook asserts that it covers every settled call
   of both books.
 - `daten/phoenix-spans-*.json`: the spans read back from Phoenix's REST API, one trace per run ID.
-- `daten/live-tests/`: the reports of the live browser tests; `daten/bilder/`: their screenshots.
+- `daten/live-tests/`: the reports of the live browser tests; `daten/bilder/`: the three of their screenshots that the
+  notebook shows. All nine are in [`docs/img/change-analyst/`](../../docs/img/change-analyst/).
 - `daten/demo-run/`: a real demo run of the edition import (ADR-035) on a fresh standalone installation,
   2 Dec 2026: the editions, the import jobs (the first and its repetitions on unchanged files), the persisted
   comparison with every affected position's brief, the automatic checks against the originals (workbook
@@ -102,13 +103,19 @@ Run records hold only public BAG material (the AL editions of 2026 and their com
 answers generated from it; no credential, no private case and no local path. The Z4 files hold counts, hashes
 and costs only: no question, answer or passage of the protected set.
 
-Execute the notebook again from a fresh kernel, in place, from the repository root:
+To check that the notebook runs, execute it from a fresh kernel, from the repository root. The executed copy goes to the
+file named by `--out`; the tracked notebook stays unchanged:
+
+```bash
+(cd notebooks/z6-change-analyst && uv run --no-project --with nbclient --with nbformat --with ipykernel python ausfuehren.py --out "${TMPDIR:-/tmp}/tarifhub-z6.ipynb")
+```
+
+`ausfuehren.py` runs every cell with nbclient on the files in `daten/` and exits non-zero on any error. Without `--out` it
+rewrites the tracked notebook in place with the new outputs:
 
 ```bash
 (cd notebooks/z6-change-analyst && uv run --no-project --with nbclient --with nbformat --with ipykernel python ausfuehren.py)
 ```
-
-`ausfuehren.py` runs every cell with nbclient, writes the outputs back and exits non-zero on any error.
 
 Dated note (20 Dec 2026) on `demo_export.py`: it last ran on 2 Dec 2026, against the standalone installation, and wrote
 the files in `daten/demo-run/`. It has not run since and has never run against the native start. Without `--out` it

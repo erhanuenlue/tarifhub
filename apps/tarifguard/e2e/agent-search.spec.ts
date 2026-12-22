@@ -72,6 +72,9 @@ test("the simple search is the default and asks no agent", async ({ page }) => {
   await page.goto("/change-analyst");
   await expect(page.getByTestId("way-einfach")).toBeChecked();
   await expect(page.getByTestId("way-agent")).not.toBeChecked();
+  await expect(page.getByTestId("search-way")).toContainText(
+    "Agent: ein Sprachmodell entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird; die Belegantwort bleibt dieselbe.",
+  );
   await page.getByLabel("Frage").selectOption("pair-a");
   await page.getByTestId("ask").click();
   await expect(page.getByTestId("evidence-answer")).toHaveAttribute("data-revision", "2");

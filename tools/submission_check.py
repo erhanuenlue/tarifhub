@@ -152,6 +152,23 @@ class BoundaryClaims:
         return next(cls.finditer(text), None)
 
 
+# --- the status rule --------------------------------------------------------------------------------
+# An accepted decision still called proposed, in prose ("ADR-031 (proposed)", over a link, a line end or
+# a list such as "ADR-026 and ADR-031 are ...") or as a row of a register. Between the number and the
+# word stand only a link, more numbers, punctuation and a verb of state: "was proposed on" and "then
+# proposed" tell a history and pass, and so does a decision that is still open.
+
+_ACCEPTED = r"0(?:29|30|31|35)"
+_LINK = r"(?:\]\([^)\s]*\))?"
+_FILL = r"(?:[ \t,;:()*_|\u2013\u2014-]|\n(?![ \t]*\n))*"  # an empty line ends the sentence
+_MORE = rf"(?:(?:[ \t,/]|\band\b|\bund\b|\bor\b|\bto\b|\bbis\b)+\[?ADR[- ]0\d\d\b{_LINK})*"
+CALLED_PROPOSED = re.compile(
+    rf"ADR[- ]{_ACCEPTED}\b{_LINK}{_MORE}{_FILL}(?:(?:is|are|still|now|currently|status)\b{_FILL})*proposed\b"
+    rf"|^[ \t]*\|[ \t]*\[?{_ACCEPTED}\]?(?:\([^)\s]*\))?[ \t]*\|[^|\n]*\|[ \t]*proposed\b",
+    re.IGNORECASE | re.MULTILINE,
+)
+
+
 # (rule id, pattern, why it is stale, exempt paths)
 RULES = [
     (
@@ -174,7 +191,7 @@ RULES = [
     ),
     (
         "adr-accepted-not-proposed",
-        re.compile(r"ADR-0(?:29|30|31|35),\s+proposed|ADR-0(?:31|35) \(proposed"),
+        CALLED_PROPOSED,
         "ADR-029, ADR-030, ADR-031 and ADR-035 are accepted",
         set(),
     ),
@@ -197,6 +214,7 @@ RULES = [
 
 # Words without which a case-insensitive rule cannot match: a cheap test before its regex.
 NEEDS = {
+    "adr-accepted-not-proposed": ("proposed",),
     "boundary-confirmed": ("dozent", "dozierend", "lecturer"),
     "copy-tool-missing": ("copy tool", "kopier", "abgrenzung.md"),
 }
