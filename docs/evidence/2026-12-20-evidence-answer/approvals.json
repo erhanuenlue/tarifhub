@@ -125,8 +125,43 @@
     "4700.00"
    ],
    "text_sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "start": 0,
+     "end": 164,
+     "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z04",
@@ -405,8 +440,35 @@
     "4700.00"
    ],
    "text_sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 0,
+     "end": 396,
+     "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "4700.00"
+    }
+   ]
   },
   {
    "row_id": "Z15",
@@ -715,8 +777,35 @@
     "1368.00"
    ],
    "text_sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 7,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 290,
+     "end": 484,
+     "sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
   },
   {
    "row_id": "Z25",
