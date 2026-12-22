@@ -162,7 +162,7 @@ KEEP = {
 # The name is never written out in this file: every pattern is joined from parts, so that no file of the
 # repository holds the name and this file passes its own rule.
 _SEP = "[\\s\\-\u2010\u2011\u2012\u2013\u2014_]"
-_LINE_END = r"(?:-?[ \t]*\r?\n[ \t]*)?"  # a word may go on in the next line, with or without a hyphen
+_LINE_END = r"(?:-?[ \t]*(?:\v?\r?\n|\v)[ \t]*)?"  # a word may go on in the next line, with or without a hyphen; \v is a <br>
 
 
 def _over_lines(*parts: str) -> str:
@@ -194,15 +194,19 @@ COURSE_OCR = [
 ]
 B64_RUN = re.compile(r"[A-Za-z0-9+/]{100,}={0,2}")  # embedded payloads spell short words by chance
 _TAG = re.compile(r"</?[A-Za-z!][^<>]*>")
+_BREAK_TAG = re.compile(r"<(?:\w+:)?br\b", re.IGNORECASE)
 _LINE_MARKS = re.compile(r"^[ \t]*(?:>[ \t]*|[#*+/|-]+[ \t]+)+", re.MULTILINE)  # of a list, a quote, a heading or a comment
 _MARKS = re.compile(r"\]\([^()\n]*\)|\]\[[^\]\n]*\]|[\[\]*_`~\\\u00ad\u200b-\u200d\u2060\ufeff]")  # links, emphasis, invisible characters
 
 
 def readings(text: str) -> list[str]:
-    """The text as it is, and without Markdown and HTML marks: a tag once as nothing, once as a space. Lines keep
-    their numbers."""
-    without = [html.unescape(_TAG.sub(lambda tag, gap=gap: gap + "\n" * tag.group(0).count("\n"), text)) for gap in ("", " ")]
-    return [text, *(_MARKS.sub("", _LINE_MARKS.sub("", t)) for t in without)]
+    """The text as it is, and without Markdown and HTML marks: a tag once as nothing, once as a space, a line break
+    as \\v. Lines keep their numbers."""
+    def without(gap: str) -> str:
+        bare = _TAG.sub(lambda tag: ("\v" if _BREAK_TAG.match(tag.group(0)) else gap) + "\n" * tag.group(0).count("\n"), text)
+        return _MARKS.sub("", _LINE_MARKS.sub("", html.unescape(bare)))
+
+    return [text, without(""), without(" ")]
 
 
 def names_course(text: str) -> bool:
@@ -323,11 +327,21 @@ def protected_reason(rel: str) -> str:
     return ""
 
 
+_COLUMN = re.compile(r"[\ufeff\"']*\w[\w .-]*[\"']?")
+
+
 def is_sheet(rel: str, data: bytes) -> bool:
-    """A rater's sheet under another name: a CSV with a column `answer_id`; notes may stand above the header."""
-    if suffix(rel) not in (".csv", ".tsv") or rel == SHEET_EXAMPLE:
-        return False
-    return any("answer_id" in (cell.strip("\ufeff\"' ").lower() for cell in re.split("[,;\t]", line)) for line in (decode(data) or "").splitlines())
+    """A rater's sheet under another name: a table with a column `answer_id`; notes may stand above its header. In a
+    .csv any line with that cell is one. Under another suffix, where code and prose name the column too, a header is a
+    line of names alone, with no space after a comma."""
+    text = "" if rel == SHEET_EXAMPLE else decode(data) or ""
+    for line in text.splitlines() if "answer_id" in text.lower() else []:
+        for mark in ",;\t":
+            cells = [cell for cell in line.split(mark) if cell]
+            if "answer_id" in (cell.strip("\ufeff\"' ").lower() for cell in cells) and (
+                    suffix(rel) in (".csv", ".tsv") or (len(cells) > 1 and all(map(_COLUMN.fullmatch, cells)))):
+                return True
+    return False
 
 
 @dataclasses.dataclass
@@ -579,7 +593,7 @@ def rule_inventory(copy: Copy) -> list[Finding]:
 
 def rule_protected(copy: Copy) -> list[Finding]:
     found = [Finding("protected", rel, 0, f"{protected_reason(rel)} in the copy (not read)") for rel in copy.files if protected_reason(rel)]
-    found += [Finding("protected", rel, 0, "rater's sheet in the copy (a CSV with a column answer_id)") for rel in copy.files
+    found += [Finding("protected", rel, 0, "rater's sheet in the copy (a table with a column answer_id)") for rel in copy.files
               if not protected_reason(rel) and is_sheet(rel, copy.read(rel))]
     found += [Finding("protected", rel, 0, "git folder in the copy") for rel in copy.git_dirs]
     found += [Finding("protected", rel, 0, "symbolic link in the copy") for rel in copy.links]
@@ -641,7 +655,7 @@ def passages(copy: Copy, programs: Programs) -> tuple[list[Passage], list[Findin
         data, ext = copy.read(rel), suffix(rel)
         text, archive = decode(data), archive_format(data)
         if archive == "ZIP" or ext in ZIPPED:
-            failed += zipped(rel, data, found, pictures)
+            failed += zipped(rel, data, programs, found, pictures)
         elif archive:
             failed.append(Finding("course-name", rel, 0, f"archive of the format {archive}; not searched"))
         if ext in RASTER:
@@ -736,26 +750,27 @@ def b64(payload: str) -> bytes:
         return b""
 
 
-def notebook_cells(rel: str, text: str, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
-    """Cells joined (a name broken across source lines), and the images of their outputs."""
+def notebook_cells(rel: str, text: str, found: list[Passage], pictures: list[Picture], inside: str = "") -> list[Finding]:
+    """Cells joined (a name broken across source lines), and the images of their outputs. `inside` names the member
+    of an archive, here and in the functions for PDF files."""
     try:
         cells = json.loads(text).get("cells", [])
     except (json.JSONDecodeError, AttributeError):
-        return [Finding("course-name", rel, 0, "notebook is not valid JSON; cells not searched")]
+        return [Finding("course-name", rel, 0, f"{inside}notebook is not valid JSON; cells not searched")]
     for i, cell in enumerate(cells, 1):
         parts = [cell.get("source", "")] + [o.get("text", "") for o in cell.get("outputs", [])] + [
             v for o in cell.get("outputs", []) for k, v in (o.get("data") or {}).items() if k.startswith("text/")
         ]
         joined = " ".join("".join(p) if isinstance(p, list) else str(p) for p in parts)
-        found.append(Passage(rel, 0, f"cell {i}", joined, "cell"))
-        pictures += embedded(rel, joined, f"embedded image of cell {i}")
+        found.append(Passage(rel, 0, f"{inside}cell {i}", joined, "cell"))
+        pictures += embedded(rel, joined, f"{inside}embedded image of cell {i}")
         shown = [("output image", o.get("data") or {}) for o in cell.get("outputs", [])]
         shown += [("attached image", attachment) for attachment in (cell.get("attachments") or {}).values()]
         for label, images in shown:
             for mime, payload in images.items():
                 if mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
                     raw = "".join(payload) if isinstance(payload, list) else payload
-                    pictures.append(Picture(rel, 0, f"{label} of cell {i}", b64(raw), ".img"))
+                    pictures.append(Picture(rel, 0, f"{inside}{label} of cell {i}", b64(raw), ".img"))
     return []
 
 
@@ -787,49 +802,49 @@ def png_text(data: bytes) -> str:
     return "\n".join(out)
 
 
-def pdf_text(rel: str, data: bytes, programs: Programs, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
-    found.append(Passage(rel, 0, "the raw data of the PDF", data.replace(b"\0", b"").decode("latin-1"), "raw"))
+def pdf_text(rel: str, data: bytes, programs: Programs, found: list[Passage], pictures: list[Picture], inside: str = "") -> list[Finding]:
+    found.append(Passage(rel, 0, f"{inside}the raw data of the PDF", data.replace(b"\0", b"").decode("latin-1"), "raw"))
     if not programs.pdftotext:
-        return [Finding("course-name", rel, 0, "PDF not searched: pdftotext is missing")]
+        return [Finding("course-name", rel, 0, f"{inside}PDF not searched: pdftotext is missing")]
     with tempfile.TemporaryDirectory() as scratch:
         pdf = Path(scratch) / "in.pdf"
         pdf.write_bytes(data)
         proc = subprocess.run([programs.pdftotext, "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=300, check=False)
         if proc.returncode:
-            return [Finding("course-name", rel, 0, f"PDF could not be read (pdftotext exit {proc.returncode})")]
+            return [Finding("course-name", rel, 0, f"{inside}PDF could not be read (pdftotext exit {proc.returncode})")]
         for n, page in enumerate(proc.stdout.decode("utf-8", "replace").split("\f"), 1):
-            found.append(Passage(rel, 0, f"page {n}", page, "page"))
-        return pdf_pages(rel, pdf, programs, pictures)
+            found.append(Passage(rel, 0, f"{inside}page {n}", page, "page"))
+        return pdf_pages(rel, pdf, programs, pictures, inside)
 
 
-def pdf_pages(rel: str, pdf: Path, programs: Programs, pictures: list[Picture]) -> list[Finding]:
+def pdf_pages(rel: str, pdf: Path, programs: Programs, pictures: list[Picture], inside: str) -> list[Finding]:
     """Every page also as an image: a slide may show text that the text layer lacks."""
     if not programs.pdftoppm:
-        return [Finding("course-name", rel, 0, "PDF pages not searched as images: pdftoppm is missing")]
+        return [Finding("course-name", rel, 0, f"{inside}PDF pages not searched as images: pdftoppm is missing")]
     prefix = pdf.parent / "page"
     proc = subprocess.run([programs.pdftoppm, "-r", "150", "-png", str(pdf), str(prefix)], capture_output=True, timeout=600, check=False)
     if proc.returncode:
-        return [Finding("course-name", rel, 0, f"PDF pages could not be rendered (pdftoppm exit {proc.returncode})")]
+        return [Finding("course-name", rel, 0, f"{inside}PDF pages could not be rendered (pdftoppm exit {proc.returncode})")]
     for n, page in enumerate(sorted(pdf.parent.glob("page*.png")), 1):
-        pictures.append(Picture(rel, 0, f"page {n}", page.read_bytes(), ".png"))
+        pictures.append(Picture(rel, 0, f"{inside}page {n}", page.read_bytes(), ".png"))
     return []
 
 
-MAGIC = {rb"\x1f\x8b": "gzip", rb"7z\xbc\xaf\x27\x1c": "7z", rb"\xfd7zXZ\0": "xz", rb"BZh[1-9](?:1AY&SY|\x17rE8P\x90)": "bzip2"}
+MAGIC = {rb"PK(?:\x03\x04|\x05\x06)": "ZIP", rb"\x1f\x8b": "gzip", rb"7z\xbc\xaf\x27\x1c": "7z", rb"\xfd7zXZ\0": "xz", rb"BZh[1-9](?:1AY&SY|\x17rE8P\x90)": "bzip2"}
 
 
 def archive_format(data: bytes) -> str:
-    """The format of an archive, which its bytes say and not its name, or ''."""
-    if data.startswith((b"PK\3\4", b"PK\5\6")) or zipfile.is_zipfile(io.BytesIO(data)):
-        return "ZIP"
+    """The format of an archive, which its bytes say and not its name, or ''. The first bytes decide; a ZIP archive may
+    also stand behind other data, and is_zipfile finds it from the end."""
     try:
         tarfile.TarInfo.frombuf(data[:512], "utf-8", "surrogateescape")  # it checks the sum of the header
         return "tar"
     except tarfile.HeaderError:
-        return next((name for magic, name in MAGIC.items() if re.match(magic, data)), "")
+        first = next((name for magic, name in MAGIC.items() if re.match(magic, data)), "")
+        return first or ("ZIP" if zipfile.is_zipfile(io.BytesIO(data)) else "")
 
 
-def zipped(rel: str, data: bytes, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
+def zipped(rel: str, data: bytes, programs: Programs, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
     """The members of a ZIP archive, office documents included. What cannot be read is a finding."""
     failed = []
 
@@ -860,17 +875,21 @@ def zipped(rel: str, data: bytes, found: list[Passage], pictures: list[Picture])
             except UNREADABLE:
                 unread(f"member {name} could not be read")
                 continue
-            text, inner = decode(member), "PDF" if member.startswith(b"%PDF-") else archive_format(member)
+            text, inner = decode(member), archive_format(member)
             if is_sheet(name, member):
-                failed.append(Finding("protected", rel, 0, f"member {name}: rater's sheet (a CSV with a column answer_id)"))
+                failed.append(Finding("protected", rel, 0, f"member {name}: rater's sheet (a table with a column answer_id)"))
             if inner:
-                unread(f"member {name} is a file of the format {inner} inside the archive")
+                unread(f"member {name} is an archive of the format {inner} inside the archive")
+            elif member.startswith(b"%PDF-"):
+                failed += pdf_text(rel, member, programs, found, pictures, f"member {name}: ")
             elif suffix(name) in RASTER:
                 pictures.append(Picture(rel, 0, f"image {name}", member, suffix(name)))
             elif text is None:
                 found.append(Passage(rel, 0, f"member {name}", member.decode("latin-1"), "raw"))
             else:
                 found.append(Passage(rel, 0, f"member {name}", text, "member"))
+                if suffix(name) == ".ipynb":
+                    failed += notebook_cells(rel, text, found, pictures, f"member {name}: ")
                 if text.lstrip("\ufeff \t\r\n").startswith("<"):  # XML: a tag may part two words, or one word over two runs
                     found += [Passage(rel, 0, f"member {name}", html.unescape(re.sub(r"<[^>]+>", gap, text)), "member") for gap in (" ", "")]
     return failed

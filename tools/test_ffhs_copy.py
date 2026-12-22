@@ -396,6 +396,17 @@ class Protected(Case):
         self.assertEqual({f.path for f in findings if f.rule == "protected"}, set(sheets))
         self.assertFalse([str(f) for f in findings if "X58" in str(f) or "falsch" in str(f)])
 
+    def test_a_raters_sheet_fails_whatever_its_suffix_says(self):
+        sheets = {"notebooks/z6-change-analyst/daten/antworten.txt": self.SHEET, "a": self.SHEET.encode("utf-16"), "b.md": '"nr","answer_id","urteil",\n1,X58,falsch,\n',
+                  "c.csv.bak": "answer_id\turteil\nX58\tfalsch\n", "d.zip": zipped({"antworten.txt": self.SHEET})}
+        code = {"e.py": 'FIELDS = ("answer_id", "urteil")\nfor answer_id, urteil in rows:\n    answer_id, urteil = 1, 2\n    print(\n        "answer_id",\n    )\n',
+                "f.md": "The columns answer_id, urteil and\nnr, answer_id, urteil are named here.\n\nanswer_id\n", "g.json": '{"answer_id": 1, "urteil": 2}\n',
+                "h.txt": "answer_id;\n"}
+        copy = self.folder({**sheets, **code})
+        findings = [*fc.rule_protected(copy), *fc.rule_course_name(copy, self.programs)]
+        self.assertEqual({f.path for f in findings if f.rule == "protected"}, set(sheets))
+        self.assertFalse([str(f) for f in findings if "X58" in str(f) or "falsch" in str(f)])
+
     def test_the_invented_example_passes(self):
         rel = "tools/commentary_rag/z4/beispiel/bewertung-E1.csv"
         self.assertEqual(fc.rule_protected(self.folder({rel: self.SHEET})), [])
@@ -524,6 +535,12 @@ class CourseName(Case):
             with self.subTest(text):
                 self.assertEqual(fc.course_lines(f"one\n{text}\n"), [2])
 
+    def test_the_name_across_an_html_line_break_fails(self):
+        for tag in ("<br>", "<br/>", "<BR />", "<br>\n", "<w:br/>"):
+            for text in (f"{LONG[:6]}-{tag}{LONG[6:]}", f"{LONG[:6]}{tag}{LONG[6:]}", f"{LONG[:6]}-{tag}{LONG[6:].replace(' ', tag, 1)}"):
+                with self.subTest(text):
+                    self.assertEqual(fc.course_lines(f"one\n{text}\n"), [2])
+
     def test_near_words_pass_with_marks_and_line_ends(self):
         for text in ("praise\nraise", "AI\nsearch", "AI-as\u00adsisted search", "**AI**, as\nsisted by a tool", "AI-as" + "sisted\n\n- search", "KI\nseit 2026"):
             with self.subTest(text):
@@ -596,6 +613,26 @@ class Reading(Case):
         findings = fc.rule_course_name(self.folder({**archives, "plain.zip": plain}), self.programs)
         self.assertEqual({f.path for f in findings}, set(archives))
         self.assertFalse([f.message for f in findings if "not searched" not in f.message])
+
+    def test_an_archive_that_ends_in_a_zip_is_known_by_its_first_bytes(self):
+        inner = zipped({"test.txt": "plain\n"})
+        self.assertEqual(fc.archive_format(tarred("a.zip", inner)), "tar")
+        self.assertEqual(fc.archive_format(gzip.compress(b"plain") + inner), "gzip")
+        self.assertEqual(fc.archive_format(b"a text before it\n" + inner), "ZIP")
+        self.assertFinding(fc.rule_course_name(self.folder({"a.tar": tarred("a.zip", inner)}), self.programs), "course-name", "a.tar", 0, "tar; not searched")
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_notebook_and_a_pdf_in_an_archive_are_read_like_the_files(self):
+        notebook = '{"cells": [{"cell_type": "code", "source": ["ONE", "TWO"], "outputs": []}, {"cell_type": "code", "source": ["KEY1", "KEY2"]}]}'
+        for old, new in (("ONE", LONG[:6]), ("TWO", LONG[6:]), ("KEY1", self.KEY[:29]), ("KEY2", self.KEY[29:].strip())):
+            notebook = notebook.replace(old, new)
+        pdf = fake_pdf(f"a page\f{self.KEY}", shot("a page"), shot(WORD))
+        findings = self.found({"a.zip": zipped({"x/n.ipynb": notebook, "p.pdf": pdf})})
+        self.assertEqual({(f.rule, f.message) for f in findings}, {
+            ("course-name", "member x/n.ipynb: cell 1 names the earlier course"), ("secret-scan", "member x/n.ipynb: cell 2: gitleaks rule aws-access-token"),
+            ("secret-scan", "member p.pdf: page 2: gitleaks rule aws-access-token"), ("container-tools", "the member p.pdf: page 2 shows the word")})
+        plain = zipped({"report.pdf": fake_pdf("hello", shot("hello")), "n.ipynb": '{"cells": []}'})
+        self.assertEqual(self.found({"plain.zip": plain}, "plain"), [])
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_a_key_that_only_the_decoded_view_shows_fails_with_file_and_place(self):
