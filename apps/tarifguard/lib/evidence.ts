@@ -47,8 +47,8 @@ export type NoticeCode = keyof typeof NOTICES;
 export const CHECK_STATES = {
   not_checked: "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
   nothing_found: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-  complete: "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
-  incomplete: "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden",
+  complete: "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
+  incomplete: "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
 } as const;
 export type CheckState = keyof typeof CHECK_STATES;
 

@@ -191,6 +191,8 @@ describe("the strict schema of the evidence answer", () => {
     expect(spoiled(() => undefined)).not.toBeNull();
     // the text until 22 December 2026 is no text of today
     expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"))).toBeNull();
+    // nor one that speaks of the whole sheet: the counts are of this block's rows only
+    expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"))).toBeNull();
     expect(spoiled((c) => (c.text = "Alles geprüft"))).toBeNull();
     expect(spoiled((c) => (c.state = "geprüft"))).toBeNull();
     expect(spoiled((c) => (c.counts.found += 1))).toBeNull();

@@ -984,11 +984,12 @@ def test_the_counts_and_cases_are_structured_and_the_texts_fixed() -> None:
 
 def test_the_check_counts_the_sheet_and_not_what_a_search_found() -> None:
     # the sheet is not the whole commentary, and what the search ranked is another thing: «gefunden»
-    # stands for neither in a check with sentences
+    # stands for neither in a check with sentences. A block speaks of its own rows («hierzu»): the
+    # sheet holds undecided or blocked rows of another target beside a complete one
     assert ea.CHECK_COUNTS["found"] == "Sätze im Freigabebogen"
-    assert ea.CHECK_STATES["complete"] == "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden"
+    assert ea.CHECK_STATES["complete"] == "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden"
     assert ea.CHECK_STATES["incomplete"] == (
-        "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"
+        "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
     )
     assert not [t for t in (*ea.CHECK_COUNTS.values(), ea.CHECK_STATES["complete"], ea.CHECK_STATES["incomplete"]) if "gefunden" in t]
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")

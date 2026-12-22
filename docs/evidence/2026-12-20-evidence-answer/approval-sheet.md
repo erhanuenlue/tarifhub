@@ -539,13 +539,13 @@ Satz T20: beginnt «Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes
 
 Brücke (genau eine pro Position):
 
-- [ ] Z37.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [x] Z37.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 - [ ] Z37.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 - [ ] Z37.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 
 Rolle (genau eine):
 
-- [ ] Z37.rolle.grund: Grund der Änderung
+- [x] Z37.rolle.grund: Grund der Änderung
 - [ ] Z37.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z37.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z37.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
@@ -553,8 +553,8 @@ Rolle (genau eine):
 
 Bestätigung:
 
-- [ ] Z37.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z37.brueckensatz: Brückensatz stimmt
+- [x] Z37.satz: Anfang und Ende des Satzes stimmen
+- [x] Z37.brueckensatz: Brückensatz stimmt
 
 #### Z38 · Satz T21 · S. 4
 
@@ -564,11 +564,11 @@ Satz T21: beginnt «Damit sollen potenzielle Fehlanreize, welche durch solche Ge
 
 Brücke (genau eine pro Position):
 
-- [ ] Z38.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+- [x] Z38.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
 
 Rolle (genau eine):
 
-- [ ] Z38.rolle.grund: Grund der Änderung
+- [x] Z38.rolle.grund: Grund der Änderung
 - [ ] Z38.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z38.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z38.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
@@ -576,8 +576,8 @@ Rolle (genau eine):
 
 Bestätigung:
 
-- [ ] Z38.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z38.brueckensatz: Brückensatz stimmt
+- [x] Z38.satz: Anfang und Ende des Satzes stimmen
+- [x] Z38.brueckensatz: Brückensatz stimmt
 
 #### Z39 · Satz T22 · S. 4
 
@@ -587,20 +587,20 @@ Satz T22: beginnt «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z39.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+- [x] Z39.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
 
 Rolle (genau eine):
 
 - [ ] Z39.rolle.grund: Grund der Änderung
 - [ ] Z39.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z39.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z39.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z39.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z39.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z39.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z39.brueckensatz: Brückensatz stimmt
+- [x] Z39.satz: Anfang und Ende des Satzes stimmen
+- [x] Z39.brueckensatz: Brückensatz stimmt
 
 #### Z40 · Satz T23 · S. 5
 
@@ -620,7 +620,7 @@ Rolle (genau eine):
 - [ ] Z40.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z40.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z40.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z40.rolle.nicht-zeigen: nicht zeigen
+- [x] Z40.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -636,21 +636,21 @@ Satz T24: beginnt «Die Kosteneinsparungen der nun beschlossenen Änderungen wer
 Brücke (genau eine pro Position):
 
 - [ ] Z41.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
-- [ ] Z41.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [x] Z41.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 - [ ] Z41.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 
 Rolle (genau eine):
 
 - [ ] Z41.rolle.grund: Grund der Änderung
 - [ ] Z41.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z41.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [x] Z41.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z41.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z41.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z41.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z41.brueckensatz: Brückensatz stimmt
+- [x] Z41.satz: Anfang und Ende des Satzes stimmen
+- [x] Z41.brueckensatz: Brückensatz stimmt
 
 #### Z42 · Satz T25 · S. 5
 
@@ -661,21 +661,21 @@ Satz T25: beginnt «Gleichzeitig läuft das Projekt transAL-2, bei den sämtlich
 Brücke (genau eine pro Position):
 
 - [ ] Z42.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
-- [ ] Z42.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [x] Z42.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 - [ ] Z42.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
 
 Rolle (genau eine):
 
 - [ ] Z42.rolle.grund: Grund der Änderung
 - [ ] Z42.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z42.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [x] Z42.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z42.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z42.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z42.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z42.brueckensatz: Brückensatz stimmt
+- [x] Z42.satz: Anfang und Ende des Satzes stimmen
+- [x] Z42.brueckensatz: Brückensatz stimmt
 
 ### Position 1368.00
 

@@ -1309,8 +1309,70 @@
     "4700.00"
    ],
    "text_sha256": "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 81,
+     "end": 568,
+     "sha256": "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "e",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 686,
+       "end": 997,
+       "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+      }
+     ],
+     "heading": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 0,
+       "end": 80,
+       "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z38",
@@ -1320,8 +1382,57 @@
     "4700.00"
    ],
    "text_sha256": "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 569,
+     "end": 685,
+     "sha256": "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "d",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 686,
+       "end": 997,
+       "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z39",
@@ -1331,8 +1442,57 @@
     "4700.00"
    ],
    "text_sha256": "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 998,
+     "end": 1075,
+     "sha256": "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "d",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 686,
+       "end": 997,
+       "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z40",
@@ -1342,7 +1502,7 @@
     "4700.00"
    ],
    "text_sha256": "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598",
-   "status": "undecided",
+   "status": "nicht zeigen",
    "reason": null
   },
   {
@@ -1353,8 +1513,70 @@
     "4700.00"
    ],
    "text_sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 442,
+     "end": 547,
+     "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "e",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/2",
+       "start": 0,
+       "end": 433,
+       "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+      }
+     ],
+     "heading": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 0,
+       "end": 80,
+       "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z42",
@@ -1364,8 +1586,70 @@
     "4700.00"
    ],
    "text_sha256": "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec",
-   "status": "undecided",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 680,
+     "end": 848,
+     "sha256": "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "e",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/2",
+       "start": 0,
+       "end": 433,
+       "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+      }
+     ],
+     "heading": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 0,
+       "end": 80,
+       "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   }
  ],
  "rejected": []

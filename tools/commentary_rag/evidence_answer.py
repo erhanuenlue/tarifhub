@@ -109,12 +109,13 @@ NoticeCode = Literal[
     "search_unavailable",
 ]
 # the state of the check of one target's commentary sentences (``Check``), a closed list: the
-# block states it once, each role notice of that block carries it as its case
+# block states it once, each role notice of that block carries it as its case. It speaks of the rows
+# of that target («hierzu»), never of the whole sheet
 CHECK_STATES = {
     "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
     "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-    "complete": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
-    "incomplete": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden",
+    "complete": "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
+    "incomplete": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
 }
 CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
 # the counts of a check, in the order the console shows them, with their fixed labels: the target's
