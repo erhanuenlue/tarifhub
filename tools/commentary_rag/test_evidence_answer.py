@@ -473,6 +473,48 @@ def test_in_force_stands_only_beside_the_change_it_was_approved_for() -> None:
     assert ("notice", "no_in_force") in shapes["4700.00"]
 
 
+FOLGE_4700 = sealed(copy.deepcopy(GRUND_4700) | {"row_id": "Z05", "role": "folge"})
+
+
+def test_an_approved_follow_up_stands_after_the_entry_into_force_and_before_the_history() -> None:
+    history = sealed(copy.deepcopy(GRUND_4700) | {"row_id": "Z06", "role": "vorgeschichte"})
+    (block,) = answer(["4700.00"], approvals=[history, FOLGE_4700]).positions
+    assert shape(block)[1:] == [
+        ("notice", "no_reason"),
+        ("notice", "no_in_force"),
+        ("commentary", "folge", CUT),
+        ("commentary", "vorgeschichte", CUT),
+    ]
+    card = block.elements[3]
+    assert (card.role_heading, card.approval) == ("Folge und weiteres Vorgehen laut Kommentar", "test:Z05")
+    assert [(b.kind, b.text) for b in card.bridges] == [("c", "Auftragstaxe")]
+    assert [(s.kind, s.page, s.find) for s in card.sources] == [("commentary_pdf", 6, [CUT])]
+
+
+def test_without_an_approved_follow_up_the_answer_has_no_card_and_no_notice_for_it() -> None:
+    built = answer(["1368.00", "4700.00"], approvals=[GRUND_4700])
+    assert "folge" not in built.model_dump_json() and "Folge und weiteres" not in built.model_dump_json()
+    assert "folge" not in ea._ROLE_NOTICE
+    by = {b.position: shape(b) for b in built.positions}
+    assert by["4700.00"][1:] == [("commentary", "grund", CUT), ("notice", "no_in_force"), ("notice", "no_history")]
+    assert by["1368.00"] == EMPTY_A["1368.00"]
+
+
+def test_a_follow_up_belongs_to_one_position_and_is_void_for_a_pair() -> None:
+    pair = sealed(copy.deepcopy(PAIR_A) | {"role": "folge"})
+    built = answer(["1368.00", "4700.00"], approvals=[pair])
+    assert LAB not in built.model_dump_json()
+    assert [e.code for e in built.pair.elements] == ["no_connection", "no_history", "approval_void"]
+
+
+def test_a_follow_up_whose_bound_change_is_no_longer_one_is_void() -> None:
+    gone = copy.deepcopy(FOLGE_4700)
+    gone["changes"] = [change("4700.00", "text:Bemerkungen")]
+    (block,) = answer(["4700.00"], approvals=[gone]).positions
+    assert [e.code for e in block.elements if e.kind == "notice"][-1] == "approval_void"
+    assert CUT not in block.model_dump_json()
+
+
 def test_a_pair_approval_shows_for_its_pair_in_either_order_and_nowhere_else() -> None:
     pair = answer(["4700.00", "1368.00"], approvals=[PAIR_A])
     swapped = answer(["1368.00", "4700.00"], approvals=[PAIR_A])
@@ -902,6 +944,18 @@ def test_the_console_knows_the_same_check_states_and_count_labels() -> None:
         assert block is not None, name
         assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == expected, name
     assert set(typing.get_args(ea.CheckState)) == set(ea.CHECK_STATES)
+
+
+def test_the_console_knows_the_same_roles_with_the_same_headings() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    block = re.search(r"export const ROLE_HEADINGS = \{(.*?)\} as const;", console, re.S)
+    assert block is not None
+    headings = dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M))
+    assert headings == ea.ROLE_HEADINGS and list(headings) == list(ea.ROLES)
+    accepted = re.search(r"role: z\.enum\(\[(.*?)\]\)", console)
+    assert accepted is not None
+    assert re.findall(r'"(\w+)"', accepted.group(1)) == list(ea.ROLES)
+    assert typing.get_args(ea.CommentaryCard.model_fields["role"].annotation) == ea.ROLES
 
 
 def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> None:

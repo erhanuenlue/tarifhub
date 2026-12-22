@@ -22,6 +22,7 @@ import os
 import re
 import sys
 import tempfile
+from collections.abc import Iterable, Mapping
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -43,6 +44,7 @@ SELECTIONS = {
 }
 # TEST approvals for the mocked journey only: chosen to show every role once, not judged by anyone
 TEST_TICKS = {
+    "Z03": ("c-4700.00", "folge"),
     "Z05": ("e-4700.00-1", "inkrafttreten-taxpunkte"),  # the section bridge e, confirmed below
     "Z13": ("c-4700.00", "grund"),
     "Z17": ("a-1368.00", "vorgeschichte"),
@@ -55,22 +57,27 @@ TEST_TICKS = {
 }
 
 
+def decided(sheet: str, ticks: Mapping[str, Iterable[str]]) -> str:
+    """A copy of the sheet's text in which each named block holds these TEST ticks and no other
+    (none: the block is open); every other block stays as it is. Nothing is written."""
+    for row_id, boxes in ticks.items():
+        sheet = re.sub(rf"^- \[[xX]\] (?={row_id}\.)", "- [ ] ", sheet, flags=re.MULTILINE)
+        for box in boxes:
+            line = f"- [ ] {row_id}.{box}:"
+            if sheet.count(line) != 1:
+                raise SystemExit(f"the sheet offers no box {row_id}.{box}")
+            sheet = sheet.replace(line, f"- [x] {row_id}.{box}:")
+    return sheet
+
+
 def test_approvals() -> dict:
     """The approvals the TEST ticks give, read back through the sheet's own reader."""
     state = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
     sheet = _TICKED.sub("- [ ] ", approval_sheet.SHEET.read_text(encoding="utf-8"))  # blank first
     for row_id, (bridges, role) in TEST_TICKS.items():
         picked = (bridges,) if isinstance(bridges, str) else bridges
-        for box in [
-            *(f"bruecke.{b}" for b in picked),
-            f"rolle.{role}",
-            "satz",
-            *(["brueckensatz"] if any(b.startswith(("d-", "e-")) for b in picked) else []),
-        ]:
-            line = f"- [ ] {row_id}.{box}:"
-            if line not in sheet:
-                raise SystemExit(f"the sheet offers no box {row_id}.{box}")
-            sheet = sheet.replace(line, f"- [x] {row_id}.{box}:")
+        confirmed = ["brueckensatz"] if any(b.startswith(("d-", "e-")) for b in picked) else []
+        sheet = decided(sheet, {row_id: [*(f"bruecke.{b}" for b in picked), f"rolle.{role}", "satz", *confirmed]})
     approvals = approval_sheet.read(sheet, state)
     approved = [r["row_id"] for r in approvals["rows"] if r["status"] == "approved"]
     if sorted(approved) != sorted(TEST_TICKS):

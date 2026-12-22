@@ -1,0 +1,1217 @@
+{
+ "schema": "approvals/1",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "sheet": "block1-78cb5f3cf141",
+ "targets": [
+  [
+   "4700.00"
+  ],
+  [
+   "1368.00"
+  ],
+  [
+   "1012.00"
+  ],
+  [
+   "1745.00"
+  ],
+  [
+   "1368.00",
+   "4700.00"
+  ],
+  [
+   "1012.00",
+   "1745.00"
+  ]
+ ],
+ "rows": [
+  {
+   "row_id": "Z01",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 686,
+     "end": 997,
+     "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z02",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/2",
+     "start": 0,
+     "end": 433,
+     "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z03",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z04",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 0,
+     "end": 838,
+     "sha256": "ec9832b92f50f36a0cb8be8457b3195f1a0f5ac18631643bb7786c1c395b5a13"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z05",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02",
+   "status": "approved",
+   "role": "inkrafttreten",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 548,
+     "end": 679,
+     "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "e",
+     "position": "4700.00",
+     "carries": "c",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/2",
+       "start": 0,
+       "end": 433,
+       "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+      }
+     ],
+     "heading": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 4,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p4/s2.4/1",
+       "start": 0,
+       "end": 80,
+       "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+      }
+     ],
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z06",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+   "status": "blocked",
+   "reason": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+  },
+  {
+   "row_id": "Z07",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "06b3f43ac89cc7d511b4e7b76cf8bceff6f855817ba94f5e47f595ff78fafc2f",
+   "status": "blocked",
+   "reason": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+  },
+  {
+   "row_id": "Z08",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z09",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/2",
+     "start": 694,
+     "end": 932,
+     "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "4700.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z10",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 0,
+     "end": 198,
+     "sha256": "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z11",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z12",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "c09da7268030b666785f3122ae0151770a33bc3974bbd2ddb17520d3d7a292ed",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z13",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z14",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z15",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "9a1ea885acdf91c729d53c8add049e952914bc456a833efee465716c2111accd",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z16",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "4700.00"
+   ],
+   "text_sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd",
+   "status": "blocked",
+   "reason": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+  },
+  {
+   "row_id": "Z17",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/2",
+     "start": 0,
+     "end": 341,
+     "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z18",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "06b3f43ac89cc7d511b4e7b76cf8bceff6f855817ba94f5e47f595ff78fafc2f",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z19",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/2",
+     "start": 500,
+     "end": 693,
+     "sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1368.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/1",
+       "start": 0,
+       "end": 359,
+       "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "row_id": "Z20",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/2",
+     "start": 694,
+     "end": 932,
+     "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z21",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 199,
+     "end": 594,
+     "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z22",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 0,
+     "end": 396,
+     "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z23",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "9a1ea885acdf91c729d53c8add049e952914bc456a833efee465716c2111accd",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 397,
+     "end": 539,
+     "sha256": "028c19958c091eb70745fbcb2c986a0e7897c7ae140156b9869c26bfe29cd0c4"
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 7,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 0,
+     "end": 289,
+     "sha256": "2a4a5ad799702703833f7179fabd993b3a7a22feefdda9f88639e59c59b69307"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "d",
+     "position": "1368.00",
+     "carries": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "start": 0,
+       "end": 396,
+       "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "row_id": "Z24",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z25",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00"
+   ],
+   "text_sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd",
+   "status": "approved",
+   "role": "inkrafttreten",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 7,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 485,
+     "end": 532,
+     "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1368.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/1",
+       "start": 0,
+       "end": 359,
+       "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "row_id": "Z26",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1012.00"
+   ],
+   "text_sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "1012.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "start": 144,
+     "end": 578,
+     "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1012.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z27",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1012.00"
+   ],
+   "text_sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b",
+   "status": "approved",
+   "role": "inkrafttreten",
+   "changes": [
+    {
+     "position": "1012.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "start": 0,
+     "end": 50,
+     "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1012.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 0,
+       "end": 143,
+       "sha256": "66db34e519608fc4f8db713c71b6898a66100ea18f6ee6edbf1accce5f113257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "row_id": "Z28",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1745.00"
+   ],
+   "text_sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "1745.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "start": 144,
+     "end": 578,
+     "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1745.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z29",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1745.00"
+   ],
+   "text_sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b",
+   "status": "approved",
+   "role": "inkrafttreten",
+   "changes": [
+    {
+     "position": "1745.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.2/1",
+     "start": 0,
+     "end": 50,
+     "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1745.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 0,
+       "end": 143,
+       "sha256": "66db34e519608fc4f8db713c71b6898a66100ea18f6ee6edbf1accce5f113257"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "row_id": "Z30",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f",
+   "status": "blocked",
+   "reason": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+  },
+  {
+   "row_id": "Z31",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "06b3f43ac89cc7d511b4e7b76cf8bceff6f855817ba94f5e47f595ff78fafc2f",
+   "status": "blocked",
+   "reason": "Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz"
+  },
+  {
+   "row_id": "Z32",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e",
+   "status": "nicht zeigen",
+   "reason": null
+  },
+  {
+   "row_id": "Z33",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211",
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    },
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/2",
+     "start": 694,
+     "end": 932,
+     "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    },
+    {
+     "kind": "a",
+     "position": "4700.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z34",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
+   "status": "approved",
+   "role": "zusammenhang",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    },
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 0,
+     "end": 396,
+     "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    },
+    {
+     "kind": "a",
+     "position": "4700.00"
+    }
+   ]
+  },
+  {
+   "row_id": "Z35",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1368.00",
+    "4700.00"
+   ],
+   "text_sha256": "9a1ea885acdf91c729d53c8add049e952914bc456a833efee465716c2111accd",
+   "status": "approved",
+   "role": "zusammenhang",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    },
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 397,
+     "end": 539,
+     "sha256": "028c19958c091eb70745fbcb2c986a0e7897c7ae140156b9869c26bfe29cd0c4"
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 7,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 0,
+     "end": 289,
+     "sha256": "2a4a5ad799702703833f7179fabd993b3a7a22feefdda9f88639e59c59b69307"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "d",
+     "position": "1368.00",
+     "carries": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/5",
+       "start": 0,
+       "end": 396,
+       "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+      }
+     ]
+    },
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
+  },
+  {
+   "row_id": "Z36",
+   "sheet": "block1-78cb5f3cf141",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+   "target": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text_sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+   "status": "approved",
+   "role": "zusammenhang",
+   "changes": [
+    {
+     "position": "1012.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    },
+    {
+     "position": "1745.00",
+     "field": "text:Bemerkungen",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "start": 144,
+     "end": 578,
+     "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1012.00"
+    },
+    {
+     "kind": "a",
+     "position": "1745.00"
+    }
+   ]
+  }
+ ],
+ "rejected": []
+}

@@ -31,6 +31,10 @@ describe("the list of stored runs", () => {
     const row = changed.closest("tr") as HTMLElement;
     expect(row).toHaveAttribute("data-cell", "P03");
     expect(within(row).queryByTestId("stored-open")).toBeNull();
+    // a run is also withheld where only a role or a bridge of its sentence changed: the text says so
+    expect(STATE_TEXTS.withheld).toBe(
+      "Zurückgehalten: ein Kommentarsatz dieses Laufs ist in der geltenden Freigabedatei nicht mehr so freigegeben wie am Tag des Laufs",
+    );
     const withheld = screen.getByText(STATE_TEXTS.withheld).closest("tr") as HTMLElement;
     expect(withheld).toHaveAttribute("data-cell", "P05");
     expect(within(withheld).queryByTestId("stored-open")).toBeNull();

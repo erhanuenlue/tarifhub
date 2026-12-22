@@ -75,6 +75,44 @@ describe("the strict schema of the evidence answer", () => {
     expect(parseEvidenceAnswer(heading)).toBeNull();
   });
 
+  // the server's side of the same list: tools/commentary_rag/test_evidence_answer.py
+  it("knows the role folge with its one heading and refuses another heading or an unknown role", () => {
+    const answer = clone(FIXTURES["test-4700.00"][1]);
+    const card = answer.positions[0].elements.find((e) => e.kind === "commentary" && e.role === "folge") as {
+      role: string;
+      role_heading: string;
+      text: string;
+    };
+    expect(card.role_heading).toBe("Folge und weiteres Vorgehen laut Kommentar");
+    const view = within(show(answer));
+    const shown = view.getAllByTestId("card").filter((c) => c.getAttribute("data-role") === "folge");
+    expect(shown).toHaveLength(1);
+    expect(within(shown[0]).getByTestId("commentary-heading").textContent).toBe("Folge und weiteres Vorgehen laut Kommentar");
+    expect(within(shown[0]).getByTestId("commentary-text").textContent).toBe(card.text);
+    // after the entry into force, before the history (its notice in this TEST answer)
+    const order = view.getAllByTestId("card").map((c) => c.getAttribute("data-role") ?? c.getAttribute("data-code") ?? c.getAttribute("data-kind"));
+    expect(order.slice(order.indexOf("folge") - 1, order.indexOf("folge") + 2)).toEqual(["inkrafttreten", "folge", "no_history"]);
+
+    for (const heading of ["Grund der Änderung", "Folge", "Folge und weiteres Vorgehen", ""]) {
+      card.role_heading = heading;
+      expect(parseEvidenceAnswer(answer), heading).toBeNull();
+    }
+    card.role_heading = "Folge und weiteres Vorgehen laut Kommentar";
+    for (const role of ["grund", "folgen", "Folge", "naechster_schritt", ""]) {
+      card.role = role;
+      expect(parseEvidenceAnswer(answer), role).toBeNull();
+    }
+    card.role = "folge";
+    expect(parseEvidenceAnswer(answer)).not.toBeNull();
+  });
+
+  it("shows no card and no notice for the role folge where nothing is approved under it", () => {
+    for (const name of ["empty-4700.00", "test-1368.00", "test-1012.00"]) {
+      const text = show(FIXTURES[name][1]).textContent;
+      expect(text, name).not.toContain("Folge und weiteres Vorgehen");
+    }
+  });
+
   it("knows the section bridge e, shows its label and sources, and still refuses an unknown kind", () => {
     const answer = clone(FIXTURES["test-4700.00"][1]);
     const card = answer.positions[0].elements.find((e) => e.kind === "commentary") as { bridges: { kind: string; label: string }[] };

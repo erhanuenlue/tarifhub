@@ -88,6 +88,28 @@ describe("the order's facts and content", () => {
     card.text = FALSE;
     expect(sameContent(second, changed)).toBe(false);
   });
+
+  it("takes two sentences of the role folge in another order and refuses every other change of them", () => {
+    const single = doubled(FIXTURES["test-4700.00"][1]);
+    const folge = (a: EvidenceAnswer) =>
+      a.positions[0].elements.flatMap((e, i) => (e.kind === "commentary" && e.role === "folge" ? [{ e, i }] : []));
+    expect(folge(single)).toHaveLength(2);
+    const other = swapped(single);
+    expect(folge(other).map((x) => x.e.approval)).toEqual(folge(single).map((x) => x.e.approval).reverse());
+    expect(sameContent(single, other)).toBe(true);
+    expect(parseOrderFacts(facts(other))).not.toBeNull();
+
+    const change = (edit: (a: EvidenceAnswer) => void) => {
+      const out = swapped(single);
+      edit(out);
+      return sameContent(single, out);
+    };
+    expect(change((a) => void a.positions[0].elements.splice(folge(a)[0].i, 1))).toBe(false); // one left out
+    expect(change((a) => void (a.positions[0].elements[folge(a)[0].i] = folge(a)[1].e))).toBe(false); // one twice
+    expect(change((a) => void Object.assign(folge(a)[0].e, { role: "grund", role_heading: "Grund der Änderung" }))).toBe(false);
+    expect(change((a) => void (folge(a)[0].e.bridges[0].label = FALSE))).toBe(false);
+    expect(change((a) => void (folge(a)[0].e.sources[0].page = 5))).toBe(false);
+  });
 });
 
 /* ------------------------------------------------------------------------------------------- */

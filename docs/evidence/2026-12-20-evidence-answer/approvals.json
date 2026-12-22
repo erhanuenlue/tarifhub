@@ -1,7 +1,7 @@
 {
  "schema": "approvals/1",
  "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
- "sheet": "block1-78cb5f3cf141",
+ "sheet": "block1-0bc7a7becea7",
  "targets": [
   [
    "4700.00"
@@ -27,7 +27,7 @@
  "rows": [
   {
    "row_id": "Z01",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -73,7 +73,7 @@
   },
   {
    "row_id": "Z02",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -119,18 +119,53 @@
   },
   {
    "row_id": "Z03",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
    ],
    "text_sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78",
-   "status": "nicht zeigen",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "start": 0,
+     "end": 164,
+     "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "c",
+     "position": "4700.00",
+     "cell": {
+      "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+      "edition": "2026-07-01",
+      "sheet": "Deutsch",
+      "cell": "D1007",
+      "position_cell": "B1007",
+      "text": "Auftragstaxe "
+     }
+    }
+   ]
   },
   {
    "row_id": "Z04",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -176,7 +211,7 @@
   },
   {
    "row_id": "Z05",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -249,7 +284,7 @@
   },
   {
    "row_id": "Z06",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -260,7 +295,7 @@
   },
   {
    "row_id": "Z07",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -271,7 +306,7 @@
   },
   {
    "row_id": "Z08",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -282,7 +317,7 @@
   },
   {
    "row_id": "Z09",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -320,7 +355,7 @@
   },
   {
    "row_id": "Z10",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -366,7 +401,7 @@
   },
   {
    "row_id": "Z11",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -377,7 +412,7 @@
   },
   {
    "row_id": "Z12",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -388,7 +423,7 @@
   },
   {
    "row_id": "Z13",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -399,18 +434,45 @@
   },
   {
    "row_id": "Z14",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
    ],
    "text_sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
-   "status": "nicht zeigen",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "4700.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/5",
+     "start": 0,
+     "end": 396,
+     "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "4700.00"
+    }
+   ]
   },
   {
    "row_id": "Z15",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -421,7 +483,7 @@
   },
   {
    "row_id": "Z16",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "4700.00"
@@ -432,7 +494,7 @@
   },
   {
    "row_id": "Z17",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -470,7 +532,7 @@
   },
   {
    "row_id": "Z18",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -481,7 +543,7 @@
   },
   {
    "row_id": "Z19",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -532,7 +594,7 @@
   },
   {
    "row_id": "Z20",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -570,7 +632,7 @@
   },
   {
    "row_id": "Z21",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -608,7 +670,7 @@
   },
   {
    "row_id": "Z22",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -646,7 +708,7 @@
   },
   {
    "row_id": "Z23",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -709,18 +771,45 @@
   },
   {
    "row_id": "Z24",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
    ],
    "text_sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a",
-   "status": "nicht zeigen",
-   "reason": null
+   "status": "approved",
+   "role": "folge",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 7,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 290,
+     "end": 484,
+     "sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "a",
+     "position": "1368.00"
+    }
+   ]
   },
   {
    "row_id": "Z25",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00"
@@ -771,7 +860,7 @@
   },
   {
    "row_id": "Z26",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1012.00"
@@ -809,7 +898,7 @@
   },
   {
    "row_id": "Z27",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1012.00"
@@ -860,7 +949,7 @@
   },
   {
    "row_id": "Z28",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1745.00"
@@ -898,7 +987,7 @@
   },
   {
    "row_id": "Z29",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1745.00"
@@ -949,7 +1038,7 @@
   },
   {
    "row_id": "Z30",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -961,7 +1050,7 @@
   },
   {
    "row_id": "Z31",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -973,7 +1062,7 @@
   },
   {
    "row_id": "Z32",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -985,7 +1074,7 @@
   },
   {
    "row_id": "Z33",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -1034,7 +1123,7 @@
   },
   {
    "row_id": "Z34",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -1083,7 +1172,7 @@
   },
   {
    "row_id": "Z35",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1368.00",
@@ -1165,7 +1254,7 @@
   },
   {
    "row_id": "Z36",
-   "sheet": "block1-78cb5f3cf141",
+   "sheet": "block1-0bc7a7becea7",
    "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
    "target": [
     "1012.00",
