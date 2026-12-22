@@ -407,8 +407,8 @@ Erhan.
   zeigen» und gelten jetzt als «Folge und weiteres Vorgehen». Alle anderen Entscheide sind unverändert.
 - **Stand 22. Dezember, ergänzt: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt, 6 offen.** Rollen am 22. Dezember, ergänzt:
   Vorgeschichte 8, Grund 6, Inkrafttreten 4, Folge 3, Zusammenhang 3. Neu auf dem Bogen sind 6 Zeilen: Z37, Z38, Z39, Z40, Z41,
-  Z42. Es sind die sechs ganzen Sätze von Abschnitt 2.4, die bisher auf keiner Zeile standen. Erhan hat sie noch nicht
-  entschieden. Die früheren Zeilen und ihre Entscheide sind unverändert.
+  Z42. Es sind die sechs ganzen Sätze im Haupttext von Abschnitt 2.4, die bisher auf keiner Zeile standen. Erhan hat sie noch
+  nicht entschieden. Die früheren Zeilen und ihre Entscheide sind unverändert.
 - **Ansichten am Original:** Am 20. Dezember prüfte Erhan zudem beide Paaransichten und alle 45 Quellenlinks am
   Original, 28 bei Paar A und 17 bei Paar B. Er fand beide Ansichten im freigegebenen Umfang richtig und vollständig.
 - **Folge:** Nur diese Sätze erscheinen in der Belegantwort. Zuerst waren es 18, dann 19 mit dem

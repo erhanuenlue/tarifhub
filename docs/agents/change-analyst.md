@@ -380,8 +380,8 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,
-  `block1` and `console`. The build stops where an entry is not exactly one sentence that is new for its position, with a
-  bridge the rules find and a certain cut. Erhan then ticks the new blocks.
+  `block1` and `console`. The build stops where an entry is not exactly one sentence that stands on no row yet, with a
+  bridge the rules find and a certain cut. Footnotes are never cut into sentences. Erhan then ticks the new blocks.
 - Row and text IDs are only ever appended: a stored run and every approval name a row by its ID. Never put an entry of
   `SECTION_SENTENCES` before another or take one out; `test_stored_runs.py` shows that renumbered rows withhold every product run.
 - Dated states of the approvals file are kept as copies, and counts and tests read them there. Never replace

@@ -100,11 +100,12 @@ class SectionSentence(NamedTuple):
     reason: str
 
 
-# The six whole sentences of section 2.4 that carry neither the number nor the designation of 4700.00
-# nor its entry into force, so that neither way brought them. On 22 December 2026 Erhan missed the first
-# of them, the agreement on «fees for service». Of the section's other units without a row, the title is
-# a bridge and never a row, and the pieces of the table on p. 5 stay out. The declaration decides
-# nothing: a sentence is shown only as Erhan ticks it.
+# The six whole sentences in the main text of section 2.4 that carry neither the number nor the
+# designation of 4700.00 nor its entry into force, so that neither way brought them. On 22 December 2026
+# Erhan missed the first of them, the agreement on «fees for service». Of the section's other units
+# without a row, the title is a bridge and never a row, and the pieces of the table on p. 5 stay out; its
+# footnotes are no units (evidence_cut). The declaration decides nothing: a sentence is shown only as
+# Erhan ticks it.
 # Append only: the rows get their IDs in this order after every other row, and an approval and a stored
 # run name a row by its ID. An entry put before another or taken out would shift the IDs behind it.
 SECTION_SENTENCES = (
@@ -538,7 +539,7 @@ def _section_units(
 ) -> list[tuple[str, ec.Unit]]:
     """The one unit of the cut each declared section sentence names, in the declared order. An entry
     that names a position the sheet does not have, no sentence or more than one, one that is already
-    a candidate of its position, or an entry given twice raises ValueError."""
+    a candidate of any target, or an entry given twice raises ValueError."""
     out: list[tuple[str, ec.Unit]] = []
     for entry in declared:
         name = f"Zusatzsatz: {entry.position}, Text {entry.text_sha256[:12]}"
@@ -548,7 +549,7 @@ def _section_units(
         if len(units) != 1:
             raise ValueError(f"{name}: {'mehr als ein' if units else 'kein'} Satz des Kommentars hat diesen Text")
         (unit,) = units
-        if any(u.unit_id == unit.unit_id for u in found.get((entry.position,), ())):
+        if any(u.unit_id == unit.unit_id for candidates_ in found.values() for u in candidates_):
             raise ValueError(f"{name}: steht schon auf dem Bogen")
         if any((p, u.unit_id) == (entry.position, unit.unit_id) for p, u in out):
             raise ValueError(f"{name}: doppelt angemeldet")

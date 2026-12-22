@@ -517,6 +517,7 @@ def test_a_declared_sentence_that_is_not_one_new_open_row_stops_the_build() -> N
         (added("4700.00", f"2.4 {E_TITLE}"), "kein Satz"),  # a heading is no sentence
         (added("4700.00", E_SAVE), "schon"),  # the brief brings it already
         (added("4700.00", LAB), "schon"),  # the pair passage brings it already
+        (added("1368.00", CUT), "schon"),  # a candidate of 4700.00 only: its row and text exist
         (added("1368.00", E_TABLE), "nicht offen"),  # section 2.4 shows no link to 1368.00
         (added("4710.00", E_TABLE), "keine Position"),  # not a position of the sheet
     ):
