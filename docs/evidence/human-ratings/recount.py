@@ -12,7 +12,6 @@ counting function of its own recount.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import subprocess
@@ -252,17 +251,9 @@ def entry_16():
     yield SECTION, f"{remarks} von {len(sheet)} Zeilen tragen eine Bemerkung"
 
 
-def ticked_bridge(tick: str, line: str) -> tuple[str, str, str]:
-    """Kind, position and, for a bridge over another sentence (d, e), the SHA-256 of that sentence, the last quote."""
-    kind, position = tick.split(".")[1][0], tick.split("-")[1]
-    quote = re.search(r".*: «(.*)»", line) if kind in "de" else None
-    return kind, position, hashlib.sha256(quote[1].encode()).hexdigest() if quote else ""
-
-
-def approved_bridge(bridge: dict) -> tuple[str, str, str]:
-    """The same three values as approvals.json holds them."""
-    over = bridge["segments"] if bridge["kind"] in "de" else []
-    return bridge["kind"], bridge["position"], " ".join(s["sha256"] for s in over)
+def bridge(b: dict) -> tuple[str, str, list[str]]:
+    """Kind, position and, for a bridge over another sentence (d, e), the SHA-256 of each part of that sentence."""
+    return b["kind"], b["position"], [s["sha256"] for s in b["segments"]] if b["kind"] in "de" else []
 
 
 def sheet_rows() -> dict[str, dict]:
@@ -271,6 +262,13 @@ def sheet_rows() -> dict[str, dict]:
     sheet = blocks(text(folder / "approval-sheet.md"), r"Z\d+")
     rows = {r["row_id"]: r for r in data(folder / "approvals.json")["rows"]}
     same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
+    # each box with a bridge as the sheet's generated state offers it: its text and what it binds
+    offered = {
+        (r["row_id"], f"bruecke.{b['option']}"): b
+        for r in data(folder / "sheet-state.json")["rows"]
+        for options in r["bridges"].values()
+        for b in options
+    }
     for k, block in sheet.items():
         lines = re.findall(rf"^- \[x\] {k}\.(\S+?): *(.*)$", block, flags=re.MULTILINE)
         found = [t.removeprefix("rolle.").split("-")[0] for t, _ in lines if t.startswith("rolle.")]
@@ -284,8 +282,9 @@ def sheet_rows() -> dict[str, dict]:
         same(f"entry 17: status of {k}", status, row["status"])
         same(f"entry 17: role of {k}", found if status == "approved" else [], [row["role"]] if "role" in row else [])
         # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
-        ticked = sorted(ticked_bridge(t, line) for t, line in lines if t.startswith("bruecke."))
-        same(f"entry 17: bridges of {k}", ticked, sorted(map(approved_bridge, bridges)))
+        ticked = [(offered[k, t], line) for t, line in lines if t.startswith("bruecke.")]
+        same(f"entry 17: bridge texts of {k}", [b["shown"] for b, _ in ticked], [line for _, line in ticked])
+        same(f"entry 17: bridges of {k}", sorted(bridge(b) for b, _ in ticked), sorted(map(bridge, bridges)))
         marks = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
         needs = (["brueckensatz"] if {b["kind"] for b in bridges} & {"d", "e"} else []) + ["satz"]
         same(f"entry 17: confirmations of {k}", marks, needs if status == "approved" else [])

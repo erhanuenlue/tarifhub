@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import json
 
 import pytest
@@ -13,6 +14,7 @@ import pytest
 import approval_sheet as sheet
 import evidence_answer as ea
 import evidence_cut as ec
+import evidence_fixtures
 
 JUL = "2026-07-01"
 DOC = "9" * 64
@@ -485,6 +487,40 @@ def test_every_other_row_holds_the_decision_and_the_checksum_of_21_december() ->
     state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
     checksums = {r["row_id"]: r["checksum"] for r in state["rows"] if r["row_id"] not in OPEN_AGAIN}
     assert sheet._sha(checksums) == "d748e9d450baa329c0c6394549a087ba493bf8d95019ff50cc41ff714c929bec"
+
+
+@pytest.mark.parametrize("z", OPEN_AGAIN)
+def test_the_recount_of_the_human_ratings_reads_every_decision_its_row_allows(z, monkeypatch) -> None:
+    """docs/evidence/human-ratings/recount.py compares the ticks with approvals.json: it accepts each
+    bridge under each role of the row, a bridge sentence over two pages included, and «nicht zeigen»."""
+    file = sheet.REPO / "docs" / "evidence" / "human-ratings" / "recount.py"
+    spec = importlib.util.spec_from_file_location("human_ratings_recount", file)
+    recount = importlib.util.module_from_spec(spec)
+    monkeypatch.setattr("sys.dont_write_bytecode", True)
+    spec.loader.exec_module(recount)
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    (row,) = [r for r in state["rows"] if r["row_id"] == z]
+    options = [b for bs in row["bridges"].values() for b in bs]
+    decisions = [["rolle.nicht-zeigen"], []] + [
+        [f"bruecke.{b['option']}", f"rolle.{role['option']}", "satz", *(["brueckensatz"] if b["kind"] in "de" else [])]
+        for b in options
+        for role in row["roles"]
+    ]
+    assert len(decisions) == 2 + 4 * len(options)
+    read_text, shipped = recount.text, sheet.SHEET.read_text(encoding="utf-8")
+    for boxes in decisions:
+        filled = evidence_fixtures.decided(shipped, {z: boxes})
+        approvals = sheet.read(filled, state)
+        assert approvals["rejected"] == []
+        given = {"approval-sheet.md": filled, "approvals.json": json.dumps(approvals)}
+        monkeypatch.setattr(recount, "text", lambda path, given=given: given.get(path.name) or read_text(path))
+        assert recount.sheet_rows()[z] == next(r for r in approvals["rows"] if r["row_id"] == z), boxes
+        if len(boxes) > 1 and len(options) > 1:  # another bridge than the ticked one is still a difference
+            other = next(b for b in options if f"bruecke.{b['option']}" != boxes[0])
+            swapped = [f"bruecke.{other['option']}", boxes[1], "satz", *(["brueckensatz"] if other["kind"] in "de" else [])]
+            given["approvals.json"] = json.dumps(sheet.read(evidence_fixtures.decided(shipped, {z: swapped}), state))
+            with pytest.raises(ValueError, match=f"entry 17: bridges of {z}"):
+                recount.sheet_rows()
 
 
 # --- reading the ticks back ---------------------------------------------------------------
