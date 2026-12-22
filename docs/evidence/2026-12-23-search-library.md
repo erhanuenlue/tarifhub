@@ -118,7 +118,7 @@ record was written at 00:18. No run broke and none was repeated.
 | 2. Not worse | holds | no metric differs in any of the 48 and 232 rankings |
 | 3. Recorded product results | holds | the first ten are the recorded ones for 6 of 6 questions in each of the four combinations, and so is every later rank |
 | 4. Inherited search | holds | the self-check passed: MRR@5 0.681 and Recall@5 0.833 with the passage prefix, 0.597 and 0.917 with the query prefix, 12 questions over 1 279 records |
-| 5. Suites, native start, CI | pending | the suites and the CI run are not finished yet |
+| 5. Suites, native start, CI | holds | on 5.25.1: commentary suite 4 971 tests passed, none skipped; ingestion 360 and serving 127 tests, none failed, 4 and 2 skipped (five need a PostgreSQL server, one a Linux file system). Native start: below. CI: the checks of pull request #253 green, `security` with no ignore file in the tree |
 
 The native start ran in a fresh clone with an empty model cache and empty databases: `scripts/analyst provision` fetched 8
 originals and 9 model files (2.1 GB) through the new major version of huggingface-hub, the API started without a key, and
@@ -198,8 +198,9 @@ commit it names, or `9e61ad89`, the main this measurement started from, and inst
 
 ## Run it again
 
-`record.json` holds case, mode, method, role set, the metrics before and after and the order of every ranking. This
-recounts every table of this page and the rule from it, without a model:
+`record.json` holds, for every ranking, its case, mode, method and role set, the metrics before and after, and whether the
+order is the same. This recounts the table at the top, the two tables of what was identical, points 0 to 4 and the
+native start, without a model:
 
 ```sh
 python3 docs/evidence/2026-12-23-search-library/scripts/recount.py
@@ -226,7 +227,7 @@ native start is described in [Change Analyst: commands for agents](../agents/cha
 
 | File | What it holds |
 |---|---|
-| [record.json](2026-12-23-search-library/record.json) | every figure of this page, and time, version and SHA-256 of each raw record |
+| [record.json](2026-12-23-search-library/record.json) | the measured figures, and time, version and SHA-256 of each raw record |
 | `tools/commentary_rag/results/2026-12-23-retrieval-transformers-5.11.0.json` and `...-5.25.1.json` | the two records of the first measurement |
 | [product_rankings.py](2026-12-23-search-library/scripts/product_rankings.py), [inherited_search.py](2026-12-23-search-library/scripts/inherited_search.py) | the product's rankings and the inherited search, one environment per call |
 | [collect.py](2026-12-23-search-library/scripts/collect.py), [recount.py](2026-12-23-search-library/scripts/recount.py) | the raw records made into `record.json`, and the recount |
