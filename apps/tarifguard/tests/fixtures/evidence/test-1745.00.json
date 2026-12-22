@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-a23697cdd1fd478c",
+  "answer_id": "ea-48a3b429462e4116",
   "revision": 1,
-  "created_at": "2026-12-21T18:12:20+00:00",
+  "created_at": "2026-12-22T15:14:00+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -241,7 +241,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z29",
+      "approval": "TEST-block1-0bc7a7becea7:Z29",
       "found": "nicht ermittelt"
      },
      {
@@ -276,9 +276,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-a23697cdd1fd478c",
+  "answer_id": "ea-48a3b429462e4116",
   "revision": 2,
-  "created_at": "2026-12-21T18:12:20+00:00",
+  "created_at": "2026-12-22T15:14:00+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -564,7 +564,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z29",
+      "approval": "TEST-block1-0bc7a7becea7:Z29",
       "found": "alle Teile"
      },
      {

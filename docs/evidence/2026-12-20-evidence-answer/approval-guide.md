@@ -1,8 +1,12 @@
 # Anleitung zum Freigabebogen Block 1
 
-Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-be20388a7a58` (seit dem 20. Dezember 2026 mit Brücke e; die Kreuze der Fassung `block1-edc1f020a919` stehen in jedem Block, dessen Prüfsumme gleich blieb). Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
+Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-0bc7a7becea7` vom 22. Dezember 2026. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 Die Befehle unten laufen im Terminal aus dem Hauptordner des Repositorys (dort, wo `data/` liegt): zuerst `cd` in diesen Ordner. Die Originale liegen unter `data/raw/bag/` (Git ignoriert sie). Die PDF-Befehle öffnen Chrome auf der genannten Seite (`#page=`), die Excel-Befehle öffnen die Arbeitsmappe; die Zelle springen Sie dort mit «Gehe zu» (Ctrl+G) an. Öffnet Chrome nur Seite 1, tippen Sie die Seitenzahl in Chromes PDF-Leiste ein.
+
+**Neu in dieser Fassung: drei offene Blöcke.** Z03 und Z14 (4700.00) und Z24 (1368.00) bieten zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an. Damit hat sich ihre Prüfsumme geändert, das frühere Kreuz «nicht zeigen» wurde nicht übernommen, und Sie entscheiden diese drei Blöcke neu. Alle Kästchen stehen Ihnen offen, auch «nicht zeigen». Die anderen 33 Blöcke (28 entschieden, 5 gesperrt) haben dieselbe Prüfsumme wie in der Fassung `block1-78cb5f3cf141` und bleiben, wie sie sind.
+
+Frühere Fassungen: `block1-edc1f020a919` und `block1-be20388a7a58` vom 20. Dezember 2026 (die zweite mit Brücke e), `block1-78cb5f3cf141` vom 21. Dezember 2026. In dieser waren Z04 und Z10 nicht mehr gesperrt, und Sie haben beide entschieden ([Nachweis](../2026-12-21-footnote-page-check.md)). Teil 3 beschreibt Z04 und Z10 noch als gesperrt, Teil 4 auch Z05. Es gilt der Bogen.
 
 ## 1. Was Sie pro Block entscheiden
 
@@ -62,6 +66,7 @@ Rollen (Überschrift, unter der der Satz in der Antwort steht):
 
 - **Grund der Änderung:** Der Satz sagt, warum der Wert oder Text dieser Position geändert wurde.
 - **Inkrafttreten:** Der Satz sagt, ab wann genau die im Kästchen genannte Änderung gilt; er steht nur neben dieser einen Änderung.
+- **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in den Blöcken Z03, Z14 und Z24 angeboten. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
 - **Zusammenhang der beiden Positionen:** Nur bei Paaren: der Satz verbindet die Änderungen beider Positionen; er erscheint nur, wenn genau dieses Paar gefragt wird, und braucht eine Brücke für jede Nummer.
 - **Vorgeschichte laut Kommentar, kein aktueller Entscheid:** Der Satz erzählt, was vorher war (ein Antrag, ein früherer Tarif, eine Empfehlung); er wird nie als Entscheid gezeigt. Ein eigenes Kästchen «Antrag» gibt es nicht: einen Antrag ordnen Sie hier ein.
 - **nicht zeigen:** Der Satz erscheint in keiner Antwort.
@@ -151,6 +156,8 @@ Gespeicherte Passage `2026-07-01/p4/s2.4/2` (S. 4):
 - Brücke c-4700.00: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
 
 ### Z03 · Position 4700.00 · Satz T03 · S. 4, Abschnitt 2.4
+
+Neu offen seit der Fassung `block1-0bc7a7becea7`: bis dahin mit «nicht zeigen» entschieden. Der Block bietet zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an (Grenze siehe Teil 2). Satz, Brücken und alle anderen Rollen sind unverändert.
 
 Satz, wie er gezeigt würde:
 
@@ -279,6 +286,8 @@ Gespeicherte Passage `2026-07-01/p6/s2.5/4` (S. 6):
 - Brücke c-4700.00: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
 
 ### Z14 · Position 4700.00 · Satz T14 · S. 6, Abschnitt 2.5
+
+Neu offen seit der Fassung `block1-0bc7a7becea7`: bis dahin mit «nicht zeigen» entschieden. Der Block bietet zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an (Grenze siehe Teil 2). Satz, Brücken und alle anderen Rollen sind unverändert.
 
 Satz, wie er gezeigt würde:
 
@@ -427,6 +436,8 @@ Gespeicherte Passage `2026-07-01/p7/s2.5/1` (S. 7):
 - Brücke d-1368.00-2: Satz daneben auf S. 7
 
 ### Z24 · Position 1368.00 · Satz T17 · S. 7, Abschnitt 2.5
+
+Neu offen seit der Fassung `block1-0bc7a7becea7`: bis dahin mit «nicht zeigen» entschieden. Der Block bietet zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an (Grenze siehe Teil 2). Satz, Brücken und alle anderen Rollen sind unverändert.
 
 Satz, wie er gezeigt würde:
 

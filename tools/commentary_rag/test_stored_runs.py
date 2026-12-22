@@ -47,6 +47,7 @@ import second_check
 import section_reader
 import stored_runs
 import stored_shape
+import test_evidence_block1
 
 REPO = Path(__file__).resolve().parents[2]
 FOLDER = REPO / "docs" / "evidence" / "2026-12-20-agent-live"
@@ -381,11 +382,28 @@ def test_a_row_approved_for_something_else_is_announced(api, tmp_path, monkeypat
     assert {rows[c]["state"] for c in PAIR_A if c in PRODUCT} == {"shown"}
 
 
+@pytest.mark.parametrize("approved", [("Z03",), ("Z14",), ("Z24",), ("Z03", "Z14", "Z24")], ids="+".join)
+def test_a_follow_up_approved_after_the_runs_withholds_none_and_is_announced_for_pair_a(api, tmp_path, monkeypatch, approved):
+    """Z03, Z14 and Z24 stand in no stored answer: approved as «Folge» (TEST ticks), each run of
+    20 December stays shown, and only pair A's runs say that their approvals changed since."""
+    assert not {ref.split(":")[1] for c in PRODUCT for ref in refs(c)} & {"Z03", "Z14", "Z24"}
+    granted = test_evidence_block1.with_follow_ups(*approved)
+    assert {r["row_id"] for r in granted["rows"] if r.get("role") == "folge"} == set(approved)
+    path = tmp_path / "approvals.json"
+    path.write_text(json.dumps(granted, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(path))
+    rows = {r["cell"]: r for r in api.get("/api/v1/stored-runs").json()["runs"]}
+    assert {c: (rows[c]["state"], rows[c]["approvals_changed"]) for c in PRODUCT} == {
+        **{c: ("shown", True) for c in ("P01", "P02", "P03", "P04")},
+        **{c: ("shown", False) for c in ("P05", "P06", "P07", "P08")},
+    }
+
+
 def test_the_sheet_id_inside_a_reference_does_not_decide(api):
-    """The stored cards name block1-edc1f020a919, the file in effect block1-78cb5f3cf141: by row id
+    """The stored cards name block1-edc1f020a919, the file in effect block1-0bc7a7becea7: by row id
     and by what it approves (the sheet apart) every row still holds."""
     assert {ref.split(":")[0] for c in PRODUCT for ref in refs(c)} == {"block1-edc1f020a919"}
-    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-78cb5f3cf141"
+    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-0bc7a7becea7"
     assert {r["state"] for r in api.get("/api/v1/stored-runs").json()["runs"]} == {"shown"}
 
 

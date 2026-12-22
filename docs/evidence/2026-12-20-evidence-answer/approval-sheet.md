@@ -1,6 +1,6 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-78cb5f3cf141`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-0bc7a7becea7`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
@@ -216,7 +216,7 @@ Bestätigung:
 
 #### Z03 · Satz T03 · S. 4
 
-Prüfsumme: `ff6f4809ca810999`
+Prüfsumme: `5a616205b8c24227`
 
 Satz T03: beginnt «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit …»
 
@@ -228,8 +228,9 @@ Rolle (genau eine):
 
 - [ ] Z03.rolle.grund: Grund der Änderung
 - [ ] Z03.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z03.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z03.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z03.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z03.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -428,7 +429,7 @@ Bestätigung:
 
 #### Z14 · Satz T14 · S. 6
 
-Prüfsumme: `aa8ea28c663f4761`
+Prüfsumme: `0ada1fe9f3f4c95e`
 
 Satz T14: beginnt «Basierend auf dem per 1. Juli 2025 in Kraft getretenen …»
 
@@ -442,8 +443,9 @@ Rolle (genau eine):
 
 - [ ] Z14.rolle.grund: Grund der Änderung
 - [ ] Z14.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z14.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z14.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z14.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z14.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -645,7 +647,7 @@ Bestätigung:
 
 #### Z24 · Satz T17 · S. 7
 
-Prüfsumme: `4adc019ee1b423b0`
+Prüfsumme: `e4d90d08ee6487ec`
 
 Satz T17: beginnt «Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 …»
 
@@ -658,8 +660,9 @@ Rolle (genau eine):
 
 - [ ] Z24.rolle.grund: Grund der Änderung
 - [ ] Z24.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z24.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z24.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z24.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z24.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 

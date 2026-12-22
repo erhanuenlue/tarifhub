@@ -33,7 +33,7 @@ export type StoredPath = "produkt" | "vergleich";
 /** Why a run is not shown, in fixed words (the API sends only the state). */
 export const STATE_TEXTS: Record<StoredState, string> = {
   shown: "öffnen",
-  withheld: "Zurückgehalten: ein Kommentarsatz dieses Laufs ist in der geltenden Freigabedatei nicht mehr freigegeben",
+  withheld: "Zurückgehalten: ein Kommentarsatz dieses Laufs ist in der geltenden Freigabedatei nicht mehr so freigegeben wie am Tag des Laufs",
   changed: "Nicht gezeigt: eine gespeicherte Datei dieses Laufs weicht von ihrer Prüfsumme ab",
   unreadable: "Nicht gezeigt: der gespeicherte Lauf entspricht nicht der Form vom 20. Dezember 2026",
 };

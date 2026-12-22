@@ -265,39 +265,50 @@ def approved_bridge(bridge: dict) -> tuple[str, str, str]:
     return bridge["kind"], bridge["position"], " ".join(s["sha256"] for s in over)
 
 
-def entry_17():
+def sheet_rows() -> dict[str, dict]:
+    """The rows of approvals.json in effect, after a check that they say what the sheet's ticks say."""
     folder = EVIDENCE / "2026-12-20-evidence-answer"
     sheet = blocks(text(folder / "approval-sheet.md"), r"Z\d+")
     rows = {r["row_id"]: r for r in data(folder / "approvals.json")["rows"]}
-    roles, marks, ticked = {}, {}, {}
+    same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
     for k, block in sheet.items():
         lines = re.findall(rf"^- \[x\] {k}\.(\S+?): *(.*)$", block, flags=re.MULTILINE)
-        found = [t.removeprefix("rolle.") for t, _ in lines if t.startswith("rolle.")]
+        found = [t.removeprefix("rolle.").split("-")[0] for t, _ in lines if t.startswith("rolle.")]
+        if len(found) > 1:
+            raise ValueError(f"entry 17: two roles ticked in {k}")
+        row, bridges = rows[k], rows[k].get("bridges") or []
         if found:
-            (roles[k],) = found
-        ticked[k] = sorted(ticked_bridge(t, line) for t, line in lines if t.startswith("bruecke."))
-        marks[k] = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
-    approved = {k for k, role in roles.items() if role != "nicht-zeigen"}
-    for k, row in rows.items():
-        # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
-        bridges = row.get("bridges") or []
-        status = "approved" if k in approved else "nicht zeigen" if k in roles else "blocked"
+            status = "nicht zeigen" if found == ["nicht"] else "approved"
+        else:
+            status = "undecided" if "- [ ]" in block else "blocked"
         same(f"entry 17: status of {k}", status, row["status"])
-        same(f"entry 17: bridges of {k}", ticked[k], sorted(map(approved_bridge, bridges)))
+        same(f"entry 17: role of {k}", found if status == "approved" else [], [row["role"]] if "role" in row else [])
+        # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
+        ticked = sorted(ticked_bridge(t, line) for t, line in lines if t.startswith("bruecke."))
+        same(f"entry 17: bridges of {k}", ticked, sorted(map(approved_bridge, bridges)))
+        marks = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
         needs = (["brueckensatz"] if {b["kind"] for b in bridges} & {"d", "e"} else []) + ["satz"]
-        same(f"entry 17: confirmations of {k}", marks[k], needs if k in approved else [])
-    same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
-    c = Counter(roles[k].split("-")[0] for k in approved)
-    blocked, sentences = len(sheet) - len(roles), len({rows[k]["text_sha256"] for k in roles})
-    yield ROW, f"{len(sheet)} Zeilen"
-    yield SECTION, f"{len(sheet)} Zeilen für vier Positionen"
-    yield SECTION, f"{len(roles)} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
-    yield BOTH, f"{len(approved)} freigegeben, {len(roles) - len(approved)} «nicht zeigen», {blocked} gesperrt"
+        same(f"entry 17: confirmations of {k}", marks, needs if status == "approved" else [])
+    return rows
+
+
+def entry_17():
+    sheet_rows()
+    # the state this entry counts: the approvals as they were on 21 December, kept with the search comparison
+    rows = data(WAYS / "approvals-2026-12-21.json")["rows"]
+    status, c = Counter(r["status"] for r in rows), Counter(r["role"] for r in rows if r["status"] == "approved")
+    approved, hidden, blocked = status["approved"], status["nicht zeigen"], status["blocked"]
+    same("entry 17: every row is counted", approved + hidden + blocked, len(rows))
+    sentences = len({r["text_sha256"] for r in rows if r["status"] != "blocked"})
+    yield ROW, f"{len(rows)} Zeilen"
+    yield SECTION, f"{len(rows)} Zeilen für vier Positionen"
+    yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
+    yield BOTH, f"{approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt"
     yield SECTION, (
         f"Vorgeschichte {c['vorgeschichte']}, Grund {c['grund']}, Inkrafttreten {c['inkrafttreten']}, "
         f"Zusammenhang {c['zusammenhang']}"
     )
-    yield SECTION, f"und {len(approved)} nach der"
+    yield SECTION, f"und {approved} nach der"
 
 
 def entry_21():

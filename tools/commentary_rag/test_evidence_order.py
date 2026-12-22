@@ -20,6 +20,7 @@ import agent_search
 import evidence_answer
 import evidence_order
 import generation
+import test_evidence_block1
 
 FIXTURES = Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
 SELECTIONS = ["pair-a", "pair-b", "4700.00", "1368.00", "1012.00", "1745.00"]
@@ -110,6 +111,33 @@ def test_a_complete_permutation_reorders_within_position_and_role_and_the_conten
             if not item.startswith(("TEST-", "REAL-")) and item != "commentary":
                 assert after[i] == item
     assert ordered.model_dump(exclude={"positions", "pair"}) == answer.model_dump(exclude={"positions", "pair"})
+
+
+def test_the_model_may_order_the_two_follow_ups_of_4700_00_and_nothing_else(tmp_path):
+    """Z03 and Z14 of the real sheet, both approved as «Folge» by TEST ticks (test_evidence_block1)."""
+    fixed = test_evidence_block1.answer(["4700.00"], test_evidence_block1.with_follow_ups("Z03", "Z14"))
+    model = Model(lambda offered: reply(json.dumps({"groups": [
+        {"group": g["group"], "order": [i["id"] for i in g["items"]][:: -1 if g["role"] == "folge" else 1]} for g in offered
+    ]})))
+    ordered, facts = order(fixed, model, tmp_path)
+    assert (facts.status, facts.moved) == ("ordered", 1)
+    rows = [[a.split(":")[1] if ":" in a else a for a in block] for (block,) in (sequence(fixed), sequence(ordered))]
+    at = rows[0].index("Z03")
+    assert rows[0][at : at + 2] == ["Z03", "Z14"] and rows[1][at : at + 2] == ["Z14", "Z03"]
+    assert rows[0][:at] + rows[0][at + 2 :] == rows[1][:at] + rows[1][at + 2 :]
+    assert evidence_order.content_sha256(ordered) == evidence_order.content_sha256(fixed)
+    # a sentence of this role moved into another group, left out or named twice: the fixed order
+    offered = {g["role"]: g for g in evidence_order.groups(fixed)}
+    folge, history = offered["folge"]["group"], offered["vorgeschichte"]["group"]
+    for wrong in (
+        {folge: ["k1"]}, {folge: ["k1", "k1"]}, {folge: ["k1", "k3"]}, {folge: ["k1", "k2", "k3"], history: ["k1", "k2"]},
+    ):
+        model = Model(lambda given, wrong=wrong: reply(json.dumps({"groups": [
+            {"group": g["group"], "order": wrong.get(g["group"], [i["id"] for i in g["items"]])} for g in given
+        ]})))
+        kept, facts = order(fixed, model, tmp_path)
+        assert (facts.status, facts.origin) == ("not_a_permutation", "fixed")
+        assert sequence(kept) == sequence(fixed)
 
 
 @pytest.mark.parametrize(
