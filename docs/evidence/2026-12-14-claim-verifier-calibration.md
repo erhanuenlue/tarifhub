@@ -44,6 +44,7 @@ The instructions are English and phrased positively; their hash (wording and the
   denials are among the F. The control is the three greedy Qwen3.5-9B runs `fd2ff86e`, `75d4d358` and `6c46af22`,
   six true statements each. The labels are one reader's, written in the session of #174; Erhan's check of a sample
   of twelve is pending. The passage texts come from the local run records and stay local.
+  *Added 2026-12-22: the check is done. Erhan judged the twelve blind on 14 December; 6 of 12 agree exactly, in 4 of 12 the label was too lenient ([human reference](2026-12-14-local-answer-input.md#human-reference-erhans-blind-sample)).*
 - **Halves.** The 23 runs are split by `sha256(run_id)`: 12 in the first half, 11 in the second. Thresholds and the
   default set are chosen on the first half; both halves are reported.
 - **Counted.** Only statements the code checks showed (166 of 174: 146 T, 13 D, 7 F). An error is a D or F statement
