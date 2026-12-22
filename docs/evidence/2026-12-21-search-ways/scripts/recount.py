@@ -11,9 +11,12 @@ import sheet
 from audit import HERE, ROOT, read
 from live.register import order
 
-# The manifest names each input by its path of 21 December. The approvals file has changed there
-# since, so its hash is checked on the copy that sheet.py reads.
-ARCHIVED = {"docs/evidence/2026-12-20-evidence-answer/approvals.json": sheet.APPROVALS}
+# The manifest names each input by its path of 21 December. An input that has changed there since is
+# checked on the copy of that day in this folder.
+ARCHIVED = {
+    "docs/evidence/2026-12-20-evidence-answer/approvals.json": sheet.APPROVALS,
+    "apps/tarifguard/package-lock.json": HERE / "package-lock-2026-12-21.json.txt",
+}
 
 
 def pinned(name):
