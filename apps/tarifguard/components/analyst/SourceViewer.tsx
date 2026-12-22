@@ -98,7 +98,9 @@ export function OriginalPlace({
   const [page, setPage] = useState<number | null>(anchor.page);
   useEffect(() => setPage(anchor.page), [anchor]);
   const marked = page === anchor.page;
-  if (anchor.mode === "cells") return <Cells anchor={anchor} errors={errors} marks={marks} official={official} />;
+  // the key: another row starts empty, so no cell of the first source stands under the second's heading (A-02)
+  const row = anchor.document_sha256 + "/" + anchor.position;
+  if (anchor.mode === "cells") return <Cells key={row} anchor={anchor} errors={errors} marks={marks} official={official} />;
   return page !== null ? <Page anchor={anchor} page={page} marked={marked} onPage={setPage} errors={errors} /> : null;
 }
 
@@ -274,6 +276,7 @@ function Cells({
   const [error, setError] = useState<Problem | null>(null);
   useEffect(() => {
     let live = true;
+    setError(null); // the same row asked again, after a failure
     fetch(
       "/api/analyst/sources/" + anchor.document_sha256 + "/cells?position=" + encodeURIComponent(anchor.position),
     )

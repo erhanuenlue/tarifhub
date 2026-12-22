@@ -225,7 +225,7 @@ describe("the product page's search way", () => {
     await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2"));
     expect(screen.getByTestId("agent-facts").closest(".ai-content")).not.toBeNull();
     expect(screen.getByTestId("agent-not-evaluated").textContent).toBe(
-      "Im Test mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
+      "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
     );
     expect(screen.getByTestId("agent-searched-again").textContent).toBe("ja, 1 Nachsuche ausgeführt");
     expect(all.filter((u) => /\/search$|agent-runs/.test(u))).toEqual([]);

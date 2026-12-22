@@ -121,6 +121,8 @@ def test_a_complete_permutation_reorders_within_position_and_role_and_the_conten
         (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]]} for g in o][1:]})), "not_a_permutation"),
         (lambda o: reply(json.dumps({"groups": [{"group": g["group"], "order": [i["id"] for i in g["items"]], "why": FALSE} for g in o]})), "not_a_permutation"),
         (lambda o: reply(reverse(o) and json.loads(reverse(o))["content"][1]["text"] + " " + FALSE), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": [g["group"]], "order": [i["id"] for i in g["items"]]} for g in o]})), "not_a_permutation"),
+        (lambda o: reply(json.dumps({"groups": [{"group": {"id": g["group"]}, "order": [i["id"] for i in g["items"]]} for g in o]})), "not_a_permutation"),
         (lambda o: reply(FALSE), "not_a_permutation"),
         (lambda o: json.dumps({**json.loads(reverse(o)), "content": [*json.loads(reverse(o))["content"], {"type": "text", "text": FALSE}]}), "not_a_permutation"),
         (lambda o: reply(FALSE, stop="refusal"), "refused_by_model"),

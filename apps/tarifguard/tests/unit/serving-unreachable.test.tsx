@@ -8,10 +8,13 @@ import { GET as search } from "@/app/api/search/route";
 import { GET as tariffs } from "@/app/api/tariffs/route";
 import SearchPage from "@/app/search/page";
 import DetailPage from "@/app/tariffs/[system]/[code]/page";
-import { getTariff, ServingError } from "@/lib/api";
+import { getTariff, ServingError, ServingUnavailable } from "@/lib/api";
 
 const message =
   "Die Tarifdaten sind nicht erreichbar: Der Datendienst antwortet nicht. Der Change Analyst ist davon nicht betroffen.";
+const NOT_SET = "Die Tarifdaten sind nicht erreichbar: Die Adresse des Datendienstes ist nicht eingerichtet.";
+const HTTP_ERROR = "Die Tarifdaten sind nicht verfügbar: Der Datendienst meldet einen Fehler.";
+const UNREADABLE = "Die Tarifdaten sind nicht verfügbar: Die Antwort des Datendienstes ist nicht lesbar.";
 const position = { system: "EAL", code: "1234.00" };
 const detail = () => DetailPage({ params: Promise.resolve(position) });
 const request = (path: string, body?: object) =>
@@ -31,23 +34,69 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-it.each(["network failure", "missing URL"])("getJson maps %s to a serving error", async (failure) => {
-  if (failure === "missing URL") vi.stubEnv("SERVING_BASE_URL", undefined);
-  const result = getTariff(position.system, position.code);
-  await expect(result).rejects.toBeInstanceOf(ServingError);
-  await expect(result).rejects.toMatchObject({ status: 502, message });
-  if (failure === "missing URL") expect(fetch).not.toHaveBeenCalled();
-});
+/** A reply whose connection breaks while its body is read, as undici reports it. */
+const broken = () => new Response(new ReadableStream({ start: (c) => c.error(new TypeError("terminated")) }));
 
 it.each([
+  ["a network failure", () => undefined],
+  ["a connection that breaks while the body is read", () => vi.mocked(fetch).mockResolvedValue(broken())],
+])("getJson maps %s to an unavailable service", async (_, fail) => {
+  fail();
+  const result = getTariff(position.system, position.code);
+  await expect(result).rejects.toBeInstanceOf(ServingUnavailable);
+  await expect(result).rejects.toMatchObject({ status: 502, message });
+  expect(fetch).toHaveBeenCalled();
+});
+
+it.each([undefined, "", " ", "/", "localhost:8000", "/serving", "http://demo@127.0.0.1:8000"])("getJson asks nothing and says so with SERVING_BASE_URL %j", async (url) => {
+  vi.stubEnv("SERVING_BASE_URL", url);
+  const result = getTariff(position.system, position.code);
+  await expect(result).rejects.toBeInstanceOf(ServingUnavailable);
+  await expect(result).rejects.toMatchObject({ status: 502, message: NOT_SET });
+  expect(fetch).not.toHaveBeenCalled();
+});
+
+it.each([500, 502, 404])("getJson keeps the status of an HTTP %i, in a fixed sentence", async (status) => {
+  vi.mocked(fetch).mockResolvedValue(new Response("Traceback", { status, statusText: "Internal Server Error" }));
+  const result = getTariff(position.system, position.code);
+  await expect(result).rejects.toMatchObject({ name: "ServingError", status, message: HTTP_ERROR });
+  await expect(result).rejects.not.toBeInstanceOf(ServingUnavailable);
+});
+
+it.each(["<html>proxy</html>", "", '{"tariff_code": '])("getJson calls the reply %j unreadable, without the parser's text", async (body) => {
+  vi.mocked(fetch).mockResolvedValue(new Response(body));
+  const result = getTariff(position.system, position.code);
+  await expect(result).rejects.toMatchObject({ name: "ServingError", status: 502, message: UNREADABLE });
+  await expect(result).rejects.not.toBeInstanceOf(ServingUnavailable);
+});
+
+const ROUTES = [
   ["list", () => tariffs(request("/api/tariffs?limit=12"))],
   ["search", () => search(request("/api/search?q=Glukose"))],
   ["explain", () => explain(request("/api/explain", { code: position.code }))],
   ["coding check", () => codingCheck(request("/api/coding-check", { positions: [position] }))],
-] as const)("%s returns the German detail on 502", async (_, route) => {
-  const response = await route();
-  expect(response.status).toBe(502);
-  expect(await response.json()).toMatchObject({ status: 502, detail: message });
+] as const;
+
+describe.each([
+  ["no connection", () => undefined, message],
+  ["no address", () => vi.stubEnv("SERVING_BASE_URL", undefined), NOT_SET],
+  ["an HTTP 500", () => vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 500 })), HTTP_ERROR],
+  ["an unreadable reply", () => vi.mocked(fetch).mockResolvedValue(new Response("<html>")), UNREADABLE],
+] as const)("with %s", (_, fail, sentence) => {
+  it.each(ROUTES)("%s returns the fixed German detail on 502", async (_name, route) => {
+    fail();
+    const response = await route();
+    expect(response.status).toBe(502);
+    expect(await response.json()).toMatchObject({ status: 502, detail: sentence });
+  });
+});
+
+it("still treats an upstream 404 as a missing record in explain and in the coding check", async () => {
+  vi.mocked(fetch).mockImplementation(async () => new Response(null, { status: 404 }));
+  expect((await explain(request("/api/explain", { code: position.code }))).status).toBe(404);
+  const checked = await codingCheck(request("/api/coding-check", { positions: [position] }));
+  expect(await checked.json()).toMatchObject({ flags: [{ found: false }] });
+  await expect(detail()).rejects.toMatchObject({ digest: expect.stringContaining("404") });
 });
 
 it("renders the list route's failure on the search page", async () => {
@@ -59,12 +108,16 @@ it("renders the list route's failure on the search page", async () => {
   expect(await screen.findByText(message)).toBeVisible();
 });
 
-it("renders the message on record detail", async () => {
+it.each([
+  ["http://serving.invalid", message],
+  [undefined, NOT_SET],
+])("renders the message on record detail with SERVING_BASE_URL %j", async (url, sentence) => {
+  vi.stubEnv("SERVING_BASE_URL", url);
   render(await detail());
-  expect(screen.getByText(message)).toBeVisible();
+  expect(screen.getByText(sentence)).toBeVisible();
 });
 
 it("keeps an actual upstream HTTP 502 distinct from a connection failure", async () => {
   vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 502 }));
-  await expect(detail()).rejects.toThrow("serving GET /api/v1/tariffs/EAL/1234.00 -> 502");
+  await expect(detail()).rejects.toMatchObject({ status: 502, message: HTTP_ERROR });
 });

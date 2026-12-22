@@ -156,7 +156,7 @@ def accepted(data: dict, offered: list[dict]) -> dict[str, list[str]] | None:
         if not isinstance(item, dict) or set(item) != {"group", "order"}:
             return None
         group, order = item["group"], item["order"]
-        if group not in wanted or group in out or not isinstance(order, list):
+        if not isinstance(group, str) or group not in wanted or group in out or not isinstance(order, list):
             return None
         if len(order) != len(wanted[group]) or sorted(order, key=str) != sorted(wanted[group]):
             return None

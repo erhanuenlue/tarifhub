@@ -20,7 +20,8 @@ import {
  *
  *  1. the remark before and after in full, as the frozen records of both editions hold it, with
  *     the position's row in the amendment that the code checked;
- *  2. the commentary's sentences the brief linked to the position, each with its passage;
+ *  2. the commentary's excerpts the brief linked to the position (a sentence, a heading or a part of
+ *     a paragraph, so the label calls none of them a sentence), each with its passage;
  *  3. the in-force sentence the brief found, as its own line, under its section's number and whole
  *     heading (so that «Diese Änderungen» has its antecedent), opened at the occurrence the brief
  *     counted on its page (F05: page 4 of July 2026 prints it in 2.2 and again in 2.3).
@@ -121,7 +122,7 @@ function Position({
       {item.commentary.length ? (
         <div className="space-y-2">
           <p className="text-xs font-medium text-navy" data-testid="commentary-label">
-            Was der Kommentar dazu sagt · Satz des BAG-Kommentars, vom Brief im Code gefunden, keine Aussage des Modells
+            Was der Kommentar dazu sagt · Auszüge aus dem BAG-Kommentar, vom Brief im Code gefunden, keine Aussage des Modells
           </p>
           <ul className="space-y-2">
             {item.commentary.map((e, i) => (

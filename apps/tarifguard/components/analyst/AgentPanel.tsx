@@ -66,6 +66,7 @@ export function AgentPanel({
   onOpen,
   waiting = null,
   wordingInQuestion = false,
+  carded = items,
   stored,
 }: {
   positions: string[];
@@ -84,6 +85,10 @@ export function AgentPanel({
   /** A pair in the drawer: the wording of a text change stands in the question's evidence above
    * (QuestionEvidence.tsx), not in a card of its own. */
   wordingInQuestion?: boolean;
+  /** The positions whose card stands on the page, where it is not every one of the question's (a pair
+   * in the drawer has the open position's card alone): the answer names a card's «Offene Punkte»
+   * only where one of them has an open point (A-07). */
+  carded?: PositionBrief[];
   /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request. */
   stored?: AgentRunResponse;
 }) {
@@ -236,7 +241,7 @@ export function AgentPanel({
               ) : null}
             </p>
           ) : null}
-          {run.answer ? <Answer run={run} answer={run.answer} verification={run.verification} byId={byId} onPassage={open} onOpen={onOpen} /> : null}
+          {run.answer ? <Answer run={run} answer={run.answer} verification={run.verification} byId={byId} onPassage={open} onOpen={onOpen} openPoints={carded.some((item) => item.open_points.length > 0)} /> : null}
           <details className="text-xs text-body" data-testid="agent-tools">
             <summary className="cursor-pointer text-sm text-navy">Werkzeugaufrufe und Quellen dieses Laufs</summary>
             <p className="mt-2 font-medium">Frage</p>
@@ -410,6 +415,7 @@ function Answer({
   byId,
   onPassage,
   onOpen,
+  openPoints,
 }: {
   run: AgentRunResponse;
   answer: { claims: AgentClaim[] };
@@ -417,6 +423,7 @@ function Answer({
   byId: Map<string, AgentPassage>;
   onPassage: (p: AgentPassage) => void;
   onOpen: (a: Anchor) => void;
+  openPoints: boolean;
 }) {
   const claims = answer.claims.filter((c) => hasPlace(c, byId));
   const unplaced = answer.claims.filter((c) => !hasPlace(c, byId));
@@ -472,7 +479,7 @@ function Answer({
           <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
-      <NotReleased verification={v} />
+      <NotReleased verification={v} openPoints={openPoints} />
       <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-verification">
         {verificationText(v) ? <p className="text-success" data-testid="agent-headline">{verificationText(v)}</p> : null}
         <p className="text-muted" data-testid="agent-code-checks">{CODE_CHECKS_TEXT}</p>
@@ -503,8 +510,9 @@ const MARK_TONE: Record<Exclude<StatementMark, "confirmed">, string> = {
 };
 
 /** The statements that are not part of the answer: name, mark and plain reason, never a wording
- * (the API sends none); the model's hints at missing evidence as a count. */
-function NotReleased({ verification: v }: { verification: AgentVerification }) {
+ * (the API sends none); the model's hints at missing evidence as a count, with the way to the
+ * cards' open points where the page has any. */
+function NotReleased({ verification: v, openPoints }: { verification: AgentVerification; openPoints: boolean }) {
   if (!v.not_released.length && !v.missing_evidence.count) return null;
   return (
     <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-not-released">
@@ -522,7 +530,8 @@ function NotReleased({ verification: v }: { verification: AgentVerification }) {
       ) : null}
       {v.missing_evidence.note ? (
         <p data-testid="agent-missing-evidence">
-          {v.missing_evidence.note}. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».
+          {v.missing_evidence.note}.
+          {openPoints ? " Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte»." : null}
         </p>
       ) : null}
     </div>

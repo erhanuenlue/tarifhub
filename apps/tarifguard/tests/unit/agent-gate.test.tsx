@@ -82,6 +82,7 @@ describe("the official line", () => {
 });
 
 describe("the gated answer", () => {
+  const { item, anchors } = POSITIONS["4700.00"]; // three open points
   it("shows the released statements with their own numbers and who confirmed each", async () => {
     await answered(GATE.run_2);
     expect(texts("agent-summary")).toEqual(["6 von 10 Aussagen des Modells geprüft und übernommen"]);
@@ -119,6 +120,11 @@ describe("the gated answer", () => {
     expect(texts("agent-missing-evidence")).toEqual([
       "4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen. Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».",
     ]);
+  });
+
+  it("counts the hints alone where no brief on the page has an open point: the section it would name is not there (A-07)", async () => {
+    await answered(GATE.run_2, { stored: { item: { ...item, open_points: [] }, anchors } });
+    expect(texts("agent-missing-evidence")).toEqual(["4 Hinweise des Modells auf fehlende Belege wurden nicht übernommen."]);
   });
 
   it("names no judge, no probability and no status of the model", async () => {

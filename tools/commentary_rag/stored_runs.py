@@ -21,10 +21,11 @@ file says "LIVE" (it was live on 20 December), and a comparison run carries ``re
 other key and value is the file's. The date shown is the run's own.
 
 Approvals: a product answer is shown only while each of its commentary sentences is still approved
-in the approvals file in effect (``TARIFHUB_EVIDENCE_APPROVALS``, else the evidence folder's), decided
-by the row ID, the row's target and its text's SHA-256, never by the whole reference: the sheet ID in
-it changed with PR #229 although no row's text did. Otherwise the run is ``withheld``. Where the
-approved rows of its question differ from those of that day, ``approvals_changed`` says so.
+in the approvals file in effect (``TARIFHUB_EVIDENCE_APPROVALS``, else the evidence folder's) as it was
+that day: the same row ID, target, text (SHA-256), role, changes, segments and bridges. The sheet ID in
+the reference does not decide: it changed with PR #229 although no such row did. Otherwise the run is
+``withheld``. Where the approved rows of its question differ from those of that day in any of these,
+``approvals_changed`` says so.
 
     python tools/commentary_rag/stored_runs.py pin       # writes stored-runs.json from the files
     python tools/commentary_rag/stored_runs.py fixture   # the console's offline fixtures
@@ -197,12 +198,14 @@ def _figures_comparison(saved: dict) -> dict:
     }
 
 
+def _approves(row: dict) -> tuple:
+    """What an approved row approves, as one value to compare; its ``sheet`` is not part of it."""
+    fields = (json.dumps(row.get(f), sort_keys=True) for f in ("text_sha256", "role", "changes", "segments", "bridges"))
+    return (row["row_id"], *sorted(row.get("target") or []), *fields)
+
+
 def _approved(rows: list[dict], targets: list[list[str]]) -> set[tuple]:
-    return {
-        (r["row_id"], tuple(sorted(r["target"])), r["role"], r["text_sha256"])
-        for r in rows
-        if r.get("status") == "approved" and sorted(r.get("target") or []) in targets
-    }
+    return {_approves(r) for r in rows if r.get("status") == "approved" and sorted(r.get("target") or []) in targets}
 
 
 def _in_effect(path: Path) -> dict | None:
@@ -228,7 +231,7 @@ def _references(bodies: dict) -> set[str]:
 
 
 def _grants(bodies: dict, day: dict, now: dict | None) -> bool:
-    """Every commentary sentence of the answer is still approved: the same row, target and text."""
+    """Every commentary sentence of the answer is still approved as it was that day (``_approves``)."""
     key = bodies["answer"]["question"]["comparison_key"]
     if now is None or now.get("comparison_key") != key or day.get("comparison_key") != key:
         return False
@@ -239,9 +242,7 @@ def _grants(bodies: dict, day: dict, now: dict | None) -> bool:
         old, new = then.get(row_id), today.get(row_id)
         if old is None or old.get("status") != "approved" or old.get("sheet") != sheet:
             return False  # the stored card does not name a row approved that day
-        if new is None or new.get("status") != "approved":
-            return False
-        if sorted(new.get("target") or []) != sorted(old["target"]) or new.get("text_sha256") != old["text_sha256"]:
+        if new is None or new.get("status") != "approved" or _approves(new) != _approves(old):
             return False
     return True
 

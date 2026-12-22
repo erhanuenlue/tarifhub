@@ -187,7 +187,8 @@ export interface CodingFlag {
   messages: string[];
 }
 
-/** Raised when the serving API returns a non-2xx status. */
+/** Raised when the serving API answers with a non-2xx status or with a reply that is no JSON. Its
+ * message is a fixed sentence that a page may show; the status is for the code (404: no record). */
 export class ServingError extends Error {
   constructor(
     public readonly status: number,
@@ -200,14 +201,23 @@ export class ServingError extends Error {
 
 /** No response from the data service. A real HTTP 502 still follows the HTTP error path. */
 export class ServingUnavailable extends ServingError {
-  constructor() {
-    super(502, "Die Tarifdaten sind nicht erreichbar: Der Datendienst antwortet nicht. Der Change Analyst ist davon nicht betroffen.");
+  constructor(reason = "Der Datendienst antwortet nicht. Der Change Analyst ist davon nicht betroffen.") {
+    super(502, "Die Tarifdaten sind nicht erreichbar: " + reason);
   }
 }
 
+/** SERVING_BASE_URL without its trailing slashes, or null when it is unset or no address that fetch
+ * can ask: http(s) only, and none with a user name or password, which fetch refuses. */
+function baseUrl(): string | null {
+  const url = (process.env.SERVING_BASE_URL ?? "").trim().replace(/\/+$/, "");
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) return null;
+  const { username, password } = new URL(url);
+  return username || password ? null : url;
+}
+
 async function getJson<T>(path: string): Promise<T> {
-  const url = process.env.SERVING_BASE_URL?.replace(/\/+$/, "");
-  if (!url) throw new ServingUnavailable();
+  const url = baseUrl();
+  if (!url) throw new ServingUnavailable("Die Adresse des Datendienstes ist nicht eingerichtet.");
   let res: Response;
   try {
     res = await fetch(`${url}${path}`, {
@@ -219,9 +229,15 @@ async function getJson<T>(path: string): Promise<T> {
     throw new ServingUnavailable();
   }
   if (!res.ok) {
-    throw new ServingError(res.status, `serving GET ${path} -> ${res.status}`);
+    throw new ServingError(res.status, "Die Tarifdaten sind nicht verfügbar: Der Datendienst meldet einen Fehler.");
   }
-  return (await res.json()) as T;
+  try {
+    return (await res.json()) as T;
+  } catch (err) {
+    // a SyntaxError is the parser's: the reply arrived and is no JSON. Anything else broke the connection
+    if ((err as Error).name !== "SyntaxError") throw new ServingUnavailable();
+    throw new ServingError(502, "Die Tarifdaten sind nicht verfügbar: Die Antwort des Datendienstes ist nicht lesbar.");
+  }
 }
 
 /** Semantic tariff search. Maps to GET /api/v1/search?q=...&limit=... */

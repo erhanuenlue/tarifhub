@@ -208,6 +208,45 @@ describe("a stored product run", () => {
   });
 });
 
+/** V02 to V04 as the API serves them: the row of the list, the pinned response and briefs of the
+ * evidence folder, and the one key the API adds (stored_runs.py). */
+const RUNS = path.join(process.cwd(), "..", "..", "docs", "evidence", "2026-12-20-agent-live", "stored");
+const pinned = (name: string) => JSON.parse(readFileSync(path.join(RUNS, name + ".json"), "utf8"));
+const storedComparison = (cell: string) => {
+  const row = LIST.runs.find((r: { cell: string }) => r.cell === cell);
+  const briefs = row.positions.map((code: string) => pinned("briefs/" + code));
+  return comparison({ schema: "stored-run/1", ...row, served: { run: { ...pinned("runs/" + cell), replay: true }, briefs } });
+};
+const POINTER = " Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».";
+
+describe("the open points beside a stored comparison run (A-07)", () => {
+  it("V02 shows the open points of both briefs, each under its position, and the note that names them", () => {
+    render(<StoredRunView run={storedComparison("V02")} />);
+    for (const [code, count] of [["4700.00", 4], ["1368.00", 1]] as const) {
+      const card = within(screen.getByRole("article", { name: "Position " + code }));
+      expect(card.getByRole("heading", { name: /^Offene Punkte/ })).toBeInTheDocument();
+      const points = card.getAllByRole("listitem").map((li) => li.textContent);
+      expect(points).toHaveLength(count);
+      expect(points).toEqual(pinned("briefs/" + code).item.open_points);
+    }
+    expect(screen.getByTestId("agent-missing-evidence").textContent).toBe(
+      "2 Hinweise des Modells auf fehlende Belege wurden nicht übernommen." + POINTER,
+    );
+  });
+
+  it.each([
+    ["V03", 5],
+    ["V04", 4],
+  ])("%s, whose briefs have no open point, shows the count alone and no such section", (cell, count) => {
+    render(<StoredRunView run={storedComparison(cell)} />);
+    expect(screen.getByTestId("agent-missing-evidence").textContent).toBe(
+      count + " Hinweise des Modells auf fehlende Belege wurden nicht übernommen.",
+    );
+    expect(screen.queryByTestId("open-points")).toBeNull();
+    expect(screen.queryByText(/Offene Punkte/)).toBeNull();
+  });
+});
+
 describe("a stored comparison run", () => {
   it("is the agent's panel with the label GESPEICHERT, the replay chip, no button and no request", () => {
     const fetch = vi.spyOn(globalThis, "fetch");

@@ -332,15 +332,29 @@ WITHDRAWN = "Z22"  # a row of pair A's commentary sentences
 
 @pytest.mark.parametrize(
     "withdrawal",
-    [("status", "nicht zeigen"), ("text_sha256", "0" * 64), ("target", ["1368.00", "4700.00"])],
+    [
+        ("status", "nicht zeigen"),
+        ("text_sha256", "0" * 64),
+        ("target", ["1368.00", "4700.00"]),
+        ("role", "inkrafttreten"),
+        ("changes", lambda old: [{**old[0], "field": "remarks"}, *old[1:]]),
+        ("segments", lambda old: [{**old[0], "page": old[0]["page"] + 1}, *old[1:]]),
+        ("bridges", lambda old: [{**old[0], "kind": "b"}, *old[1:]]),
+        ("bridges", lambda old: []),
+        ("bridges", None),
+    ],
 )
 def test_an_answer_with_a_withdrawn_row_is_withheld(api, tmp_path, monkeypatch, withdrawal):
+    """Withdrawn, or approved for something else than on the day of the run: another text, target,
+    role, change, place in the commentary or bridge to its position."""
     field, value = withdrawal
     withdraw = WITHDRAWN
 
     def change(data):
         (row,) = [r for r in data["rows"] if r["row_id"] == withdraw]
-        row[field] = value
+        new = value(row[field]) if callable(value) else value
+        assert new != row[field]
+        row[field] = new
 
     monkeypatch.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(approvals_with(tmp_path, change)))
     holding = {c for c in PRODUCT if any(ref.endswith(":" + withdraw) for ref in refs(c))}
@@ -353,9 +367,23 @@ def test_an_answer_with_a_withdrawn_row_is_withheld(api, tmp_path, monkeypatch, 
         assert (run["state"], run["served"]) == ("withheld", None)
 
 
+@pytest.mark.parametrize("field", ["role", "changes", "segments", "bridges"])
+def test_a_row_approved_for_something_else_is_announced(api, tmp_path, monkeypatch, field):
+    """Pair B, whose approvals are those of the day: a change in one of its rows shows in the list."""
+
+    def change(data):
+        (row,) = [r for r in data["rows"] if r["row_id"] == "Z26"]
+        row[field] = "vorgeschichte" if field == "role" else []
+
+    monkeypatch.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(approvals_with(tmp_path, change)))
+    rows = {r["cell"]: r for r in api.get("/api/v1/stored-runs").json()["runs"]}
+    assert {(rows[c]["state"], rows[c]["approvals_changed"]) for c in PRODUCT if c not in PAIR_A} == {("withheld", True)}
+    assert {rows[c]["state"] for c in PAIR_A if c in PRODUCT} == {"shown"}
+
+
 def test_the_sheet_id_inside_a_reference_does_not_decide(api):
-    """The stored cards name block1-edc1f020a919, the file in effect block1-78cb5f3cf141: by row id,
-    target and text hash every row still holds."""
+    """The stored cards name block1-edc1f020a919, the file in effect block1-78cb5f3cf141: by row id
+    and by what it approves (the sheet apart) every row still holds."""
     assert {ref.split(":")[0] for c in PRODUCT for ref in refs(c)} == {"block1-edc1f020a919"}
     assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-78cb5f3cf141"
     assert {r["state"] for r in api.get("/api/v1/stored-runs").json()["runs"]} == {"shown"}

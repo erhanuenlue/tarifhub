@@ -241,16 +241,23 @@ export function PositionCard({
         </table>
       </Section>
 
-      {item.open_points.length ? (
-        <Section title="Offene Punkte" tag="nicht aufgelöst, nicht geglättet">
-          <ul className="list-disc space-y-1 pl-5 text-sm text-body" data-testid="open-points">
-            {item.open_points.map((point, i) => (
-              <li key={i}>{point}</li>
-            ))}
-          </ul>
-        </Section>
-      ) : null}
+      <OpenPoints points={item.open_points} />
     </article>
+  );
+}
+
+/** What a brief leaves open, in its own words: a section of the position's card, here and beside a
+ * stored comparison run (StoredRunView.tsx). A brief without an open point has no such section. */
+export function OpenPoints({ points }: { points: string[] }) {
+  if (!points.length) return null;
+  return (
+    <Section title="Offene Punkte" tag="nicht aufgelöst, nicht geglättet">
+      <ul className="list-disc space-y-1 pl-5 text-sm text-body" data-testid="open-points">
+        {points.map((point, i) => (
+          <li key={i}>{point}</li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 

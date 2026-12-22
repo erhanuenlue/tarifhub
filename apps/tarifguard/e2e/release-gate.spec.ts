@@ -87,7 +87,8 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await run.getByTestId("agent-tools").locator("summary").click();
     const html = await page.content();
     expect(html).not.toMatch(/\b(luna|astra|jev)\b/i);
-    await expect(page.locator("body")).not.toContainText(/0\.82|0\.76|0\.87|0\.88/);
+    await expect(run).not.toContainText(/0\.82|0\.76|0\.87|0\.88/);
+    await expect(page.locator("body")).not.toContainText(/(?<!\d)0\.(82|76|87|88)/);
     const shown = [0, 2, 3, 5, 6, 8];
     const allowed = [
       ...RAW.claims.filter((_: unknown, i: number) => shown.includes(i)).map((c: { text: string }) => c.text),

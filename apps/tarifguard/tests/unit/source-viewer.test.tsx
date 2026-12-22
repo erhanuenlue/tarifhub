@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import { type Anchor } from "@/lib/analyst";
@@ -69,5 +69,59 @@ describe("SourceViewer of a text printed twice on its page", () => {
     expect(screen.getByTestId("viewer-not-found").textContent).toContain("ohne Markierung");
     expect(screen.getByTestId("viewer-image")).toBeTruthy();
     expect(screen.queryAllByTestId("viewer-mark")).toHaveLength(0);
+  });
+});
+
+/**
+ * A-02 of the review of 20ede78: with the drawer open, the keyboard reaches a second source of the
+ * page behind it. The heading then names the second source, so nothing the first one loaded may
+ * stay below it.
+ */
+describe("SourceViewer when a second workbook source is opened while the first is shown", () => {
+  const CELL: Anchor = { ...ANCHOR, position: "4700.00", claim: "workbook", role: "official_list", kind: "full_list_xlsx", mode: "cells", page: null, find: [], text: null, occurrence: null };
+  const JANUARY: Anchor = { ...CELL, edition: "2026-01-01", document_sha256: "a".repeat(64) };
+  const JULY: Anchor = { ...CELL, edition: "2026-07-01", document_sha256: "b".repeat(64) };
+  const row = (value: string) => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ sheet: "Deutsch", row: 1007, position: "4700.00", cells: [{ column: "TP", cell: "C1007", raw: value, contract_value: value }] }),
+  });
+  const refused = { ok: false, status: 409, json: async () => ({ title: "Original verändert", status: 409, detail: "Januar" }) };
+
+  /** The API's answers in the order of the requests, each given when the test says so. */
+  function requests() {
+    const waiting: ((answer: unknown) => void)[] = [];
+    vi.stubGlobal("fetch", vi.fn(() => new Promise((resolve) => waiting.push(resolve))));
+    return async (n: number, answer: unknown) => {
+      await act(async () => waiting[n](answer));
+    };
+  }
+
+  it("shows no cell of the first workbook under the second one's heading", async () => {
+    const respond = requests();
+    const { rerender } = render(<SourceViewer anchor={JANUARY} onClose={() => undefined} />);
+    await respond(0, row("21.6"));
+    expect(screen.getByTestId("cell-C1007").textContent).toContain("21.6");
+    rerender(<SourceViewer anchor={JULY} onClose={() => undefined} />);
+    expect(screen.getByRole("heading").textContent).toContain("Fassung 1. Juli 2026");
+    expect(screen.queryByTestId("cell-view")).toBeNull();
+    expect(screen.getByTestId("viewer-loading")).toBeTruthy();
+    await respond(1, row("16.6"));
+    expect(screen.getByTestId("cell-C1007").textContent).toContain("16.6");
+  });
+
+  it.each([
+    ["of another workbook", JULY],
+    ["of the same row", { ...JANUARY }],
+  ])("shows no error of the first source once a second one %s is opened", async (_name, second) => {
+    const respond = requests();
+    const { rerender } = render(<SourceViewer anchor={JANUARY} onClose={() => undefined} />);
+    await respond(0, refused);
+    expect(screen.getByTestId("viewer-error").textContent).toContain("Original verändert");
+    rerender(<SourceViewer anchor={second} onClose={() => undefined} />);
+    expect(screen.queryByTestId("viewer-error")).toBeNull();
+    expect(screen.getByTestId("viewer-loading")).toBeTruthy();
+    await respond(1, row("16.6"));
+    expect(screen.getByTestId("cell-view")).toBeTruthy();
   });
 });
