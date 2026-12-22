@@ -1,0 +1,9 @@
+{
+ "about": "The three kinds of statement on causal-support-sheet-erhan.md. The sheet does not show the kind.",
+ "sheet": "causal-support-sheet-erhan.md",
+ "groups": {
+  "wrong_attribution": ["b01", "b12", "b14", "b16", "b17", "b18", "b22", "b24", "b27", "b28", "b29", "b31", "b38", "b40", "b42", "b47"],
+  "control": ["b05", "b07", "b08", "b09", "b23", "b25", "b26", "b34", "b36", "b48", "b50"],
+  "wrong_reason": ["b02", "b03", "b04", "b06", "b10", "b11", "b13", "b15", "b19", "b20", "b21", "b30", "b32", "b33", "b35", "b37", "b39", "b41", "b43", "b44", "b45", "b46", "b49", "b51"]
+ }
+}
