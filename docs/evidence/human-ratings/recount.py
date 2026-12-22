@@ -2,10 +2,12 @@
 
     python3 docs/evidence/human-ratings/recount.py
 
-Every count is written as the phrase the page uses and looked up where the page states it: in the
-opening section, in the entry's row of the overview table and in the entry's own section. Exit 1
-when a phrase is missing, so a changed mark and a changed number on the page both fail. Entry 15 is
-counted by its own count_sheet.py, entry 21 by the counting function of its own recount.
+Every count becomes the phrase the page uses, with its place: the opening, the entry's row of the
+overview, the entry's own section or the list of overlaps. In each place the phrase has to stand,
+and no phrase of the same words may stand there with another number. So a changed mark and a changed
+number on the page both end with exit 1. A sheet that contradicts its own copy, key or label file
+raises an error, which is exit 1 too. Entry 15 is counted by its own count_sheet.py, entry 21 by the
+counting function of its own recount.
 """
 
 from __future__ import annotations
@@ -14,7 +16,7 @@ import json
 import re
 import subprocess
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -24,13 +26,20 @@ JUDGE = EVIDENCE / "2026-12-16-judge-v2"
 LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
 
-OPENING, ROW, SECTION = "opening", "row", "section"
+OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)
-ALL = (OPENING, ROW, SECTION)
+NAMES = {"supported": "belegt", "partly": "teilweise", "false": "unbelegt"}
+
+
+# --- reading -----------------------------------------------------------------------------------------
 
 
 def text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def data(path: Path):
+    return json.loads(text(path))
 
 
 def cells(sheet: str, first: str) -> list[list[str]]:
@@ -51,24 +60,18 @@ def one(pattern: str, block: str) -> str:
     return found.strip()
 
 
+def same(what: str, left, right) -> None:
+    if left != right:
+        raise ValueError(f"{what} differ")
+
+
 def three(c: Counter, last: str = "unbelegt") -> str:
     if set(c) - {"belegt", "teilweise", last}:
         raise ValueError(f"unknown verdict in {dict(c)}")
     return f"{c['belegt']} belegt, {c['teilweise']} teilweise, {c[last]} {last}"
 
 
-def per_route(sheet: dict[int, str], name: str) -> list[str]:
-    routes = json.loads(text(JUDGE / "erhan/zuordnung-je-route.json"))[name]["je_route"]
-    lines = []
-    for route, label in (("claude", "Claude"), ("local", "Lokal")):
-        rows = {n for numbers in routes[route].values() for n in numbers}
-        c = Counter(sheet[n] for n in rows)
-        lines.append(f"| {label} | {len(rows)} | {c['belegt']} | {c['teilweise']} | {c['unbelegt']} |")
-    return lines
-
-
-def judged(path: Path) -> dict[int, str]:
-    return {int(row[0]): row[3] for row in cells(text(path), r"\d+")}
+# --- the entries: (place or places, phrase) ----------------------------------------------------------
 
 
 def entry_9():
@@ -77,70 +80,138 @@ def entry_9():
     mine = {k: one(r"^Verdict: \*\*(.+)\*\*$", b) for k, b in sheet.items()}
     table = cells(text(folder / "sample-comparison.md"), "`[0-9a-f]{6}`")
     key = {row[0].strip("`"): row for row in table if len(row) == 8}
-    if {i: row[5] for i, row in key.items()} != mine:
-        raise ValueError("entry 9: sheet and comparison differ")
+    same("entry 9: sheet and comparison", {i: row[5] for i, row in key.items()}, mine)
     c, n = Counter(mine.values()), len(mine)
-    same = sum(mine[i] == row[6] for i, row in key.items())
+    equal = sum(mine[i] == row[6] for i, row in key.items())
     as_true = sum((mine[i] == "TRUE") == (row[6] == "TRUE") for i, row in key.items())
     lenient = sum(mine[i] != "TRUE" and row[6] == "TRUE" for i, row in key.items())
+    yield BOTH, f"{n} Aussagen"
     yield BOTH, f"{c['TRUE']} richtig, {c['FALSE']} falsch, {c['FALSE IN A DETAIL']} in einem Detail falsch"
-    yield SECTION, f"{same} von {n} Urteilen"
-    yield SECTION, f"{as_true} von {n}"
-    yield ALL, f"in {lenient} von {n} Fällen zu milde"
+    yield SECTION, f"{equal} von {n} Urteilen"
+    yield SECTION, f"sind es {as_true} von {n}"
+    yield (OPENING, *BOTH), f"in {lenient} von {n} Fällen zu milde"
 
 
 def entry_10():
     folder = EVIDENCE / "2026-12-15-verify-display"
-    marks = Counter(row[-1] for row in cells(text(folder / "s4-pruefblatt-bewertet.md"), r"Aussage \d+"))
-    passage = Counter(row[2] for row in cells(text(folder / "s4-pruefblatt-BAG-Abgleich.md"), r"\d+"))
-    yield BOTH, three(marks)
-    yield OPENING, f"{marks['teilweise']} von {marks.total()} Aussagen nur teilweise belegt"
-    yield SECTION, f"bei {passage['belegt']} von {passage.total()} Aussagen"
+    marks = {
+        run: [(row[0].split()[1], row[-1]) for row in cells(block, r"Aussage \d+")]
+        for run, block in blocks(text(folder / "s4-pruefblatt-bewertet.md"), r"(?:Claude|Lokal), Lauf \d|Lauf vom 14").items()
+    }
+    table = cells(text(folder / "s4-pruefblatt-BAG-Abgleich.md"), r"\d+")
+    with_all = [(row[0], row[3].strip("*")) for row in table]
+    same("entry 10: sheet and comparison", [m for run in marks.values() for m in run], with_all)
+    c, passage = Counter(v for _, v in with_all), Counter(row[2] for row in table)
+    before = len(marks["Lauf vom 14"])
+    yield ROW, f"{c.total()} Aussagen"
+    yield SECTION, f"{c.total()} gezeigte Aussagen"
+    yield SECTION, f"{c.total() - before} Aussagen, die die Konsole"
+    yield SECTION, f"{before} Aussage vom Vortag"
+    yield BOTH, three(c)
+    yield OPENING, f"{c['teilweise']} von {c.total()} Aussagen nur teilweise belegt"
+    yield OPENING, f"| Eintrag 10 | erste Prüfung, luna und astra | {c['teilweise'] + c['unbelegt']} Aussagen |"
+    yield SECTION, f"An der zitierten Passage allein: {three(passage)}"
+    yield SECTION, f"alle {c['teilweise']} teilweise belegten"
 
 
 def entry_11():
-    names = {"supported": "belegt", "partly": "teilweise", "false": "unbelegt"}
-    labels = json.loads(text(JUDGE / "bundle/devset/labels.json")).values()
-    pairs = json.loads(text(JUDGE / "bundle/devset/contrast_pairs.json"))["pairs"]
-    of = {s: Counter(names[v["label"]] for v in labels if v["label_source"] == s) for s in {v["label_source"] for v in labels}}
-    blind, shown = of["erhan_blind_16dec"], of["erhan_open_16dec"]
+    labels = data(JUDGE / "bundle/devset/labels.json")
+    pairs = data(JUDGE / "bundle/devset/contrast_pairs.json")["pairs"]
+    of = defaultdict(Counter)
+    for v in labels.values():
+        of[v["label_source"]][NAMES[v["label"]]] += 1
+    blind, shown, s4 = of["erhan_blind_16dec"], of["erhan_open_16dec"], of["erhan_s4"]
+    originals = {p["original_id"]: p["erhan_verdict_original"] for p in pairs}
+    partly = {i: v["label"] for i, v in labels.items() if v["label_source"] == "erhan_blind_16dec" and v["label"] != "supported"}
+    same("entry 11: contrast pairs and labels", originals, partly)
     fixed = sum(p["erhan_verdict_corrected"] == "supported" for p in pairs)
+    mine = blind.total() + shown.total()
+    yield ROW, f"{mine} Urteile, {len(pairs)} Neufassungen"
+    yield SECTION, f"{blind.total()} Aussagen blind, {shown.total()} offen und {len(pairs)} Neufassungen"
     yield BOTH, f"{blind.total()} blind: {three(blind)}"
     yield BOTH, f"{shown.total()} offen: {three(shown)}"
     yield SECTION, f"{fixed} von {len(pairs)} Neufassungen"
-    yield SECTION, (
-        f"Von {len(labels)} Labels stammen {blind.total() + shown.total()} aus diesem Eintrag und "
-        f"{of['erhan_s4'].total()} aus Eintrag 10"
-    )
+    yield SECTION, f"Von {len(labels)} Labels stammen {mine} aus diesem Eintrag und {s4.total()} aus Eintrag 10"
+    yield OVERLAP, f"Die {s4.total()} Urteile aus Eintrag 10, die in S1 stehen, und die {mine} aus Eintrag 11 gehören zum selben Satz von {len(labels)} Labels"
+
+
+def judged(path: Path) -> dict[int, tuple[str, bool]]:
+    """Row number to verdict and whether the row cites a passage."""
+    return {int(row[0]): (row[3], "`2026-" in row[2]) for row in cells(text(path), r"\d+")}
+
+
+def blind_sheet(name: str, file: str) -> tuple[Counter, int, dict[str, Counter], dict[str, int], int]:
+    """Counts of S2 or S3: all rows, rows without a passage, per route, flawed with a passage, on both routes."""
+    sheet = judged(JUDGE / "erhan" / file)
+    labels = {int(k[1:]): NAMES[v] for k, v in data(JUDGE / f"labels-{name}.json")["labels"].items()}
+    same(f"{name}: sheet and labels", {n: v for n, (v, _) in sheet.items()}, labels)
+    routes = {r: {n for ns in v.values() for n in ns} for r, v in data(JUDGE / "erhan/zuordnung-je-route.json")[name]["je_route"].items()}
+    per_route = {r: Counter(sheet[n][0] for n in ns) for r, ns in routes.items()}
+    flawed = {r: sum(sheet[n][0] != "belegt" and sheet[n][1] for n in ns) for r, ns in routes.items()}
+    uncited = [v for v, cited in sheet.values() if not cited]
+    same(f"{name}: verdicts without a passage and «unbelegt»", set(uncited), {"unbelegt"})
+    return Counter(labels.values()), len(uncited), per_route, flawed, len(routes["claude"] & routes["local"])
+
+
+def route_lines(per_route: dict[str, Counter], both: int):
+    for route, label in (("claude", "Claude"), ("local", "Lokal")):
+        c = per_route[route]
+        yield SECTION, f"| {label} | {c.total()} | {c['belegt']} | {c['teilweise']} | {c['unbelegt']} |"
+    yield SECTION, f"Zu beiden Routen gehören {both} Zeilen"
+    yield OVERLAP, f"gehören je {both} Zeilen zu beiden Routen"
 
 
 def entry_12():
-    sheet = judged(JUDGE / "erhan/facts-guard-mixed-erhan-final.md")
-    yield BOTH, three(Counter(sheet.values()))
-    for line in per_route(sheet, "s2"):
-        yield SECTION, line
+    c, uncited, per_route, flawed, both = blind_sheet("s2", "facts-guard-mixed-erhan-final.md")
+    yield ROW, f"{c.total()} Aussagen"
+    yield SECTION, f"{c.total()} freigegebene Aussagen"
+    yield SECTION, f"{c.total()} verschiedene Aussagen"
+    yield BOTH, three(c)
+    yield SECTION, f"Die {uncited} unbelegten nennen keine Passage"
+    yield OPENING, f"| Eintrag 12, Claude | erste Prüfung | {flawed['claude']} Aussagen |"
+    yield from route_lines(per_route, both)
 
 
 def entry_13():
-    sheet = judged(JUDGE / "erhan/blind-sheet-new-questions-erhan-v1.md")
-    yield BOTH, three(Counter(sheet.values()))
-    for line in per_route(sheet, "s3"):
-        yield SECTION, line
-    originals = JUDGE / "erhan/erhan-originale"
-    for version in ("v2", "v3"):
-        c = Counter(judged(originals / f"blind-sheet-new-questions-bewertet-{version}.md").values())
-        yield SECTION, f"{version.upper()}: {three(c)}"
+    file, originals = "blind-sheet-new-questions-erhan-v1.md", JUDGE / "erhan/erhan-originale"
+    same("entry 13: V1 and its original", text(JUDGE / "erhan" / file), text(originals / "blind-sheet-new-questions-bewertet-v1.md"))
+    c, uncited, per_route, flawed, both = blind_sheet("s3", file)
+    later = {v: Counter(m for m, _ in judged(originals / f"blind-sheet-new-questions-bewertet-{v}.md").values()) for v in ("v2", "v3")}
     texts = [row for row in cells(text(originals / "blind-sheet-new-questions-referenz-v4.md"), r"\d+") if len(row) == 3]
+    yield ROW, f"{c.total()} Aussagen"
+    yield SECTION, f"{c.total()} Aussagen zu fünf neuen Fragen"
+    yield SECTION, f"alle {c.total()} verschiedenen Aussagen"
+    yield BOTH, three(c)
+    yield SECTION, f"die {uncited} Zeilen ohne Zitat, dann die {later['v2'].total() - later['v2']['belegt']} noch nicht voll belegten"
+    for version, count in later.items():
+        yield SECTION, f"{version.upper()}: {three(count)}"
     yield SECTION, f"V4: {len(texts)} Referenztexte"
+    yield SECTION, f"Von den {c['unbelegt']} unbelegten nennen {uncited} keine Passage"
+    yield OPENING, f"| Eintrag 13, Claude | erste Prüfung, drei Durchgänge | {flawed['claude']} Aussagen |"
+    yield OPENING, f"| Eintrag 13, lokal | erste Prüfung, drei Durchgänge | {flawed['local']} Aussagen |"
+    yield from route_lines(per_route, both)
 
 
 def entry_14():
-    sheet = blocks(text(EVIDENCE / "2026-12-18-pair-b/label-sheet-erhan.md"), r"Z\d+")
+    folder = EVIDENCE / "2026-12-18-pair-b"
+    sheet = blocks(text(folder / "label-sheet-erhan.md"), r"Z\d+")
     marks = {k: one(r"\[x\] ([^·\n]+)", b) for k, b in sheet.items()}
+    by = {r["row"]: r["confirmed_by"] for r in data(folder / "label-key.json")["rows"]}
+    same("entry 14: sheet and key", set(by), set(sheet))
     c = Counter(marks.values())
     remarks = Counter(marks[k] for k, b in sheet.items() if re.search(r"\*\*Bemerkung\*\*\s+\S", b))
+    flawed = Counter(by[k] for k, v in marks.items() if v != "belegt")
+    n = flawed.total()
+    yield ROW, f"{c.total()} Aussagen"
+    yield SECTION, f"{c.total()} freigegebene Aussagen"
+    yield SECTION, f"{c.total()} Aussagen, die die Freigabe"
     yield BOTH, three(c, "nicht belegt")
-    yield ALL, f"{c['teilweise'] + c['nicht belegt']} von {c.total()}"
+    yield BOTH, f"{n} von {c.total()} nicht voll belegt"
+    yield OPENING, f"{n} von {c.total()} freigegebenen Aussagen nicht voll belegt"
+    yield OPENING, (
+        f"| Eintrag 14 | ganze Freigabe, mit V1b | {n} Aussagen | {n} von {n}, davon {flawed['judges']} durch die "
+        f"Prüfmodelle und {flawed['brief']} durch den Code |"
+    )
     yield SECTION, (
         f"{remarks.total()} Zeilen tragen eine Bemerkung ({remarks['teilweise']} teilweise, "
         f"{remarks['nicht belegt']} nicht belegt, {remarks['belegt']} belegt)"
@@ -150,47 +221,70 @@ def entry_14():
 def entry_15():
     run = subprocess.run([sys.executable, str(LIVE / "scripts/count_sheet.py")], capture_output=True, text=True, check=True)
     rows, units = cells(run.stdout, "alle")
-    yield ALL, f"{rows[3]} Zeilen mit Quelle"
+    same("entry 15: ticks outside their denominator and 0", one(r"^Kreuze ausserhalb ihres Nenners: (\d+)", run.stdout), "0")
+    paths = Counter(b["path"] for b in data(LIVE / "sheet-key.json")["blocks"])
+    yield ROW, f"{rows[2]} Zeilen, {units[2]} verschiedene Einheiten"
+    yield SECTION, f"{paths.total()} Antworten mit {rows[2]} Zeilen, die {units[2]} verschiedene Einheiten zeigen"
+    yield SECTION, f"{paths['produkt']} Antworten sind Belegantworten, in {paths['vergleich']} schrieb"
+    yield (OPENING, *BOTH), f"{rows[3]} Zeilen mit Quelle"
     yield BOTH, f"{units[3]} verschiedenen Einheiten"
-    yield SECTION, f"{rows[4]} Zeilen ({units[4]} Einheiten)"
-    yield SECTION, f"{rows[5]} Zeilen ({units[5]} Einheiten)"
-    yield ALL, f"{rows[6]} Antworten"
+    yield SECTION, f"Zur Frage passen {rows[4]} Zeilen ({units[4]} Einheiten)"
+    yield SECTION, f"Unvollständige Hinweise: {rows[5]} Zeilen ({units[5]} Einheiten)"
+    yield (OPENING, *BOTH), f"{rows[6]} Antworten"
+    yield OVERLAP, f"zeigen {rows[2]} Zeilen nur {units[2]} verschiedene Einheiten"
 
 
 def entry_16():
     sheet = blocks(text(HERE / "causal-support-sheet-erhan.md"), r"b\d+")
-    groups = json.loads(text(HERE / "causal-support-key.json"))["groups"]
-    if sorted(i for ids in groups.values() for i in ids) != sorted(sheet):
-        raise ValueError("entry 16: the key does not name every statement once")
+    groups = data(HERE / "causal-support-key.json")["groups"]
+    same("entry 16: sheet and key", sorted(i for ids in groups.values() for i in ids), sorted(sheet))
     marks = {k: one(r"^Urteil: *(.+)$", b) for k, b in sheet.items()}
+    remarks = sum(bool(re.search(r"^Bemerkung: *\S", b, flags=re.MULTILINE)) for b in sheet.values())
+    yield ROW, f"{len(sheet)} Aussagen"
+    yield SECTION, f"{len(sheet)} Begründungen einer Tarifänderung"
+    yield SECTION, f"{len(sheet)} Aussagen zur Ausgabe"
     yield BOTH, three(Counter(marks.values()), "nicht belegt")
     labels = {"wrong_attribution": "Falsche Zuordnung", "wrong_reason": "Falscher Grund", "control": "Kontrolle"}
     for group, label in labels.items():
         c = Counter(marks[i] for i in groups[group])
         yield SECTION, f"| {label} | {c.total()} | {c['belegt']} | {c['teilweise']} | {c['nicht belegt']} |"
-    remarks = sum(bool(re.search(r"^Bemerkung: *\S", b, flags=re.MULTILINE)) for b in sheet.values())
     yield SECTION, f"{remarks} von {len(sheet)} Zeilen tragen eine Bemerkung"
 
 
 def entry_17():
     folder = EVIDENCE / "2026-12-20-evidence-answer"
     sheet = blocks(text(folder / "approval-sheet.md"), r"Z\d+")
-    rows = {r["row_id"]: r for r in json.loads(text(folder / "approvals.json"))["rows"]}
-    roles = {k: one(r"^- \[x\] Z\d+\.rolle\.([a-z]+(?:-zeigen)?)", b) for k, b in sheet.items() if "GESPERRT" not in b}
-    whole = {k for k, b in sheet.items() if re.search(r"^- \[x\] Z\d+\.satz:", b, flags=re.MULTILINE)}
-    approved = {k: role for k, role in roles.items() if role != "nicht-zeigen"}
-    status = {k: "approved" if k in approved else "nicht zeigen" if k in roles else "blocked" for k in sheet}
-    if whole != set(approved) or status != {k: r["status"] for k, r in rows.items()}:
-        raise ValueError("entry 17: approval sheet and approvals.json differ")
-    c = Counter(approved.values())
-    blocked = len(sheet) - len(roles)
-    sentences = len({rows[k]["text_sha256"] for k in roles})
+    rows = {r["row_id"]: r for r in data(folder / "approvals.json")["rows"]}
+    roles, marks = {}, {}
+    for k, block in sheet.items():
+        ticks = re.findall(rf"^- \[x\] {k}\.(\S+?):", block, flags=re.MULTILINE)
+        found = [t.removeprefix("rolle.") for t in ticks if t.startswith("rolle.")]
+        if found:
+            (roles[k],) = found
+        marks[k] = sorted(t for t in ticks if not t.startswith("rolle."))
+    approved = {k for k, role in roles.items() if role != "nicht-zeigen"}
+    for k, row in rows.items():
+        # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
+        bridges = row.get("bridges") or []
+        status = "approved" if k in approved else "nicht zeigen" if k in roles else "blocked"
+        kinds = sorted((m.split(".")[1][0], m.split("-")[1]) for m in marks[k] if m.startswith("bruecke."))
+        other = [m for m in marks[k] if not m.startswith("bruecke.")]
+        same(f"entry 17: status of {k}", status, row["status"])
+        same(f"entry 17: bridges of {k}", kinds, sorted((b["kind"], b["position"]) for b in bridges))
+        needs = (["brueckensatz"] if {b["kind"] for b in bridges} & {"d", "e"} else []) + ["satz"]
+        same(f"entry 17: confirmations of {k}", other, needs if k in approved else [])
+    same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
+    c = Counter(roles[k].split("-")[0] for k in approved)
+    blocked, sentences = len(sheet) - len(roles), len({rows[k]["text_sha256"] for k in roles})
+    yield ROW, f"{len(sheet)} Zeilen"
+    yield SECTION, f"{len(sheet)} Zeilen für vier Positionen"
+    yield SECTION, f"{len(roles)} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
     yield BOTH, f"{len(approved)} freigegeben, {len(roles) - len(approved)} «nicht zeigen», {blocked} gesperrt"
     yield SECTION, (
         f"Vorgeschichte {c['vorgeschichte']}, Grund {c['grund']}, Inkrafttreten {c['inkrafttreten']}, "
         f"Zusammenhang {c['zusammenhang']}"
     )
-    yield SECTION, f"{len(roles)} Entscheide zu {sentences} verschiedenen Sätzen"
+    yield SECTION, f"und {len(approved)} nach der"
 
 
 def entry_21():
@@ -199,57 +293,81 @@ def entry_21():
 
     ratings = sheet.count_current()
     final, first = ratings["version_2"], ratings["version_1"]
-    units, whole = final["unique"], final["total"]["B"]
-    if (first["unique"], first["total"]["B"]) != (units, whole):
-        raise ValueError("entry 21: the versions differ outside part C")
+    units, whole, size = final["unique"], final["total"]["B"], final["sheet"]
+    same("entry 21: parts A and B of the two versions", (first["unique"], first["total"]["B"]), (units, whole))
+    same("entry 21: notices without a mark", units["without_belegt_all"] + units["incomplete"], units["notices_and_checks"])
+    pairs = data(WAYS / "sheet-key.json")["C"]
+    drawn = size["sample"]["simple"]
 
-    def passages(origin, verdict, route=None):
-        found = []
-        for version in (final, first):
-            total = version["total"]["C_by_route"][route] if route else version["total"]["C"]
-            found.append((total[origin][verdict], total[origin]["rows"]))
-        return found
+    def count(verdict: str, version: dict) -> int:
+        return sum(version["total"]["C"][origin][verdict] for origin in ("agent_only", "simple"))
 
-    missing = [sum(passages(o, "fehlt in der Antwort")[v][0] for o in ("agent_only", "simple")) for v in (0, 1)]
-    surplus = [sum(passages(o, "nicht nötig")[v][0] for o in ("agent_only", "simple")) for v in (0, 1)]
+    missing, surplus = "fehlt in der Antwort", "nicht nötig"
+    yield ROW, f"{units['rows']} Einheiten, {whole['rows']} Antworten, {size['C']} Paare aus Frage und Passage"
+    yield SECTION, f"Teil A {units['rows']} verschiedene Einheiten, Teil B {whole['rows']} ganze Antworten, Teil C {size['C']} Paare"
+    yield SECTION, f"mit {len({p['passage_id'] for p in pairs})} verschiedenen Passagen"
+    yield SECTION, f"{size['A']} Einheiten legte der Bogen neu vor, {size['carried']} von {units['rows']} behielten"
     yield BOTH, f"{units['sources'] - units['not_supported']} von {units['sources']} Einheiten mit Quelle belegt"
-    yield SECTION, f"{units['relevant']} von {units['sources']}"
-    yield SECTION, f"{final['sheet']['A']} Einheiten legte der Bogen neu vor, {final['sheet']['carried']} von {units['rows']}"
-    yield ALL, f"{whole['brauchbar']} von {whole['rows']} Antworten brauchbar, {whole['vollständig']} von {whole['rows']} vollständig"
-    yield BOTH, f"{missing[0]} von {final['sheet']['C']} Passagen fehlen in der Antwort (Version 1: {missing[1]})"
-    yield SECTION, f"{surplus[0]} sind nicht nötig (Version 1: {surplus[1]})"
+    yield SECTION, f"{units['relevant']} von {units['sources']} passen auch zur Frage"
+    yield SECTION, f"Die {units['notices_and_checks']} Hinweise tragen kein Kreuz"
+    yield (OPENING, *BOTH), (
+        f"{whole['brauchbar']} von {whole['rows']} Antworten brauchbar, {whole['vollständig']} von {whole['rows']} vollständig"
+    )
+    yield BOTH, f"bei {count(missing, final)} von {size['C']} Paaren fehlt etwas in der Antwort (Version 1: {count(missing, first)})"
+    yield SECTION, f"{count(surplus, final)} sind nicht nötig (Version 1: {count(surplus, first)})"
+    yield SECTION, "Nur die Zeilen " + " und ".join(sorted(ratings["changed"])) + " änderten sich"
     for label, origin, route in (
         ("Nur vom Agenten gefunden, lokal", "agent_only", "local"),
         ("Nur vom Agenten gefunden, Claude", "agent_only", "claude"),
-        ("Einfache Suche, Stichprobe", "simple", None),
+        ("Einfache Suche, Stichprobe", "simple", "claude"),
     ):
-        (now, rows), (before, _) = passages(origin, "fehlt in der Antwort", route)
-        yield SECTION, f"| {label} | {rows} | {now} | {before} |"
+        now, before = (v["total"]["C_by_route"][route][origin] for v in (final, first))
+        yield SECTION, f"| {label} | {now['rows']} | {now[missing]} | {before[missing]} |"
+    yield SECTION, f"zusammen sind es {final['total']['C']['agent_only']['rows']} verschiedene Paare"
+    yield SECTION, f"Die Stichprobe umfasst {drawn['selected']} von {drawn['eligible']}"
+    yield OVERLAP, f"{size['carried']} der {units['rows']} Einheiten aus Eintrag 21"
 
 
 ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21)}
 
 
-def main() -> int:
-    page = text(EVIDENCE / "human-ratings.md")
-    parts = page.split("\n## ")
-    (overview,) = [part for part in parts if part.startswith("Übersicht\n")]
-    flat = {
-        OPENING: parts[1],
-        ROW: {int(row[0]): " | ".join(row) for row in cells(overview, r"\d+")},
-        SECTION: {int(k): b.split("\n## ")[0] for k, b in blocks(page, r"\d+").items()},
-    }
-    missing = 0
+# --- the comparison ----------------------------------------------------------------------------------
+
+
+def places(page: str) -> dict:
+    """Place to its text, line breaks folded: a named section, or (row or section, entry number)."""
+    named = {part.split("\n", 1)[0]: part for part in page.split("\n## ")[1:]}
+    found = {name: named[name] for name in (OPENING, OVERLAP)}
+    for row in cells(named["Übersicht"], r"\d+"):
+        found[ROW, int(row[0])] = " | ".join(row)
+    for number, block in blocks(page, r"\d+").items():
+        found[SECTION, int(number)] = block.split("\n## ")[0]
+    return {place: " ".join(content.split()) for place, content in found.items()}
+
+
+def differences(page: str) -> list[str]:
+    expected = defaultdict(set)
     for number, count in ENTRIES.items():
-        for places, phrase in count():
-            for place in (places,) if isinstance(places, str) else places:
-                where = flat[place] if place == OPENING else flat[place][number]
-                if phrase not in " ".join(where.split()):
-                    missing += 1
-                    print(f"entry {number}, {place}: the sheets give «{phrase}», the page does not say so")
-        print(f"entry {number}: counted")
-    print(f"{missing} difference(s) between the sheets and {EVIDENCE.name}/human-ratings.md")
-    return 1 if missing else 0
+        for where, phrase in count():
+            for place in (where,) if isinstance(where, str) else where:
+                expected[place if place in (OPENING, OVERLAP) else (place, number)].add(phrase)
+    out, contents = [], places(page)
+    for place, phrases in expected.items():
+        for phrase in sorted(phrases):
+            exact = re.escape(phrase)
+            words = re.sub(r"\d+", r"\\d+", exact)
+            if not re.search(rf"(?<!\d){exact}(?!\d)", contents[place]):
+                out.append(f"{place}: the sheets give «{phrase}», the page does not say so")
+            for stated in re.findall(rf"(?<!\d){words}(?!\d)", contents[place]):
+                if not any(stated in counted for counted in phrases):  # or part of a longer counted phrase
+                    out.append(f"{place}: the page says «{stated}», the sheets do not")
+    return list(dict.fromkeys(out))
+
+
+def main() -> int:
+    found = differences(text(EVIDENCE / "human-ratings.md"))
+    print(*found, f"{len(ENTRIES)} entries counted, {len(found)} difference(s)", sep="\n")
+    return 1 if found else 0
 
 
 if __name__ == "__main__":

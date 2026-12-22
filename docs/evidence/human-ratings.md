@@ -43,7 +43,7 @@ Routen des Produkts: Das Modell, das antwortet, läuft über die Claude API oder
 | Eintrag 12, Claude | erste Prüfung | 3 Aussagen | 3 von 3; mit V1b 0 von 3 |
 | Eintrag 13, Claude | erste Prüfung, drei Durchgänge | 7 Aussagen | 2 von 5, 2 von 7, 2 von 7; mit V1b 2 von 7 |
 | Eintrag 13, lokal | erste Prüfung, drei Durchgänge | 21 Aussagen | 6 von 17, 7 von 21, 7 von 21; mit V1b 1, 1 und 0 von 21 |
-| Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35 |
+| Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35, davon 34 durch die Prüfmodelle und 1 durch den Code |
 
 Die Bögen der Einträge 10, 12 und 14 enthalten nur Aussagen, die die Freigabe durchgelassen hatte. Dass dort alle Mängel
 angenommen waren, folgt aus dieser Auswahl und ist keine Fehlerquote. Die Zahlen zu den Einträgen 12 und 13 stehen in der
@@ -93,7 +93,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 18 | 20. Dez. | Trainingslabels des Änderungsextraktors | 28 von 132 Zeilen | 15 richtig, 13 korrigieren, 0 verwerfen | Training und Entwicklung |
 | 19 | 6., 19. und 20. Dez. | Quellen und Nutzungsrechte | 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme, 1 Einschätzung | Kommentare, Handbuch und Seitenaufnahme zugelassen; Texte als nicht geschützt eingeschätzt | Quellen |
 | 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben | Produkt |
-| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Passagen | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; 3 von 81 Passagen fehlen in der Antwort (Version 1: 5) | Entwicklung |
+| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5) | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -260,8 +260,8 @@ Erhan.
   Bogens.
 - **Kriterien:** «belegt»: Die Quelle sagt genau das. «teilweise»: Ein Teil steht so nicht da. «unbelegt»: Die Quelle trägt die
   Aussage nicht. Für das Urteil zählt der ganze Kommentar.
-- **Ergebnis:** 22 belegt, 3 teilweise, 0 unbelegt. Die zitierte Passage allein genügte bei 19 von 25 Aussagen. Beide
-  Prüfmodelle hatten alle 3 teilweise belegten bestätigt.
+- **Ergebnis:** 22 belegt, 3 teilweise, 0 unbelegt. An der zitierten Passage allein: 19 belegt, 6 teilweise,
+  0 unbelegt. Beide Prüfmodelle hatten alle 3 teilweise belegten bestätigt.
 - **Folge:** Der strengere Massstab (Eintrag 11) und die Messung einer zweiten Prüfung (Einträge 12 und 13).
 - **Grenzen:** Die Evidenzseite nennt das Urteil blind, der Bogen zeigt aber Route und Lauf. Wiederholte Aussagen zählen
   einzeln, die drei lokalen sind wortgleich. Geurteilt wurde vor dem strengeren Massstab.
@@ -271,7 +271,7 @@ Erhan.
 - **Datei:** [Evidenzseite, «What counts»](2026-12-16-judge-v2.md#question-and-hypotheses),
   [Labels](2026-12-16-judge-v2/bundle/devset/labels.json) und
   [Neufassungen](2026-12-16-judge-v2/bundle/devset/contrast_pairs.json).
-- **Umfang:** 9 Aussagen blind, 3 offen und 6 Neufassungen, die Erhan selbst schrieb. Die 3 offenen sind derselbe Satz aus drei
+- **Umfang:** 9 Aussagen blind, 3 offen und 6 Neufassungen, die Erhan selbst schrieb. Die offenen sind derselbe Satz aus drei
   Läufen.
 - **Kriterien:** Erhans Linie vom 16. Dezember. «belegt» gilt nur, wenn jede wesentliche Angabe und ihre Verknüpfung in den
   zitierten Passagen steht. «teilweise» gilt auch für eine weggelassene Einschränkung, Werte ohne ihre Bezugsgruppe, ein Ziel
@@ -301,7 +301,7 @@ Erhan.
 - **Folge:** Zusammen mit Eintrag 13 entschied der Bogen über die zweite Prüfung.
 - **Grenzen:** Erhan kannte kein Urteil der Prüfmodelle. Er beurteilte zuerst einen Bogen, der Route und Frage zeigt, danach
   diesen gemischten. Sein zweites Urteil stimmt in 44 von 45 Zeilen mit dem ersten überein. Das ist Übereinstimmung mit sich
-  selbst. Zwei Zeilen gehören zu beiden Routen.
+  selbst. Zu beiden Routen gehören 2 Zeilen.
 
 ### 13 · 60 Aussagen zu fünf neuen Fragen, Bogen S3 (16. Dezember 2026)
 
@@ -319,7 +319,7 @@ Erhan.
 | Claude | 36 | 27 | 5 | 4 |
 | Lokal | 26 | 5 | 15 | 6 |
 
-  Danach las Erhan an den BAG-Originalen nach, zuerst die zwei Zeilen ohne Zitat, dann die 26 noch nicht voll belegten.
+  Danach las Erhan an den BAG-Originalen nach, zuerst die 2 Zeilen ohne Zitat, dann die 26 noch nicht voll belegten.
   V2: 34 belegt, 20 teilweise, 6 unbelegt. V3: 42 belegt, 17 teilweise, 1 unbelegt. V4: 60 Referenztexte, die er korrigiert
   hat. V2 und V3 zeigen, wie oft eine Aussage stimmt, obwohl ihr Zitat sie nicht trägt. V4 zählt nie als Erfolg eines Modells.
 
@@ -327,7 +327,7 @@ Erhan.
   gilt sie auf beiden Routen. Auf der lokalen Route waren zwei der fünf Regeln nicht auswertbar, dort ist es Erhans
   Produktentscheid unter Unsicherheit ([Entscheid](2026-12-17-judge-v2-evaluation.md#product-decision)).
 - **Grenzen:** Fünf Fragen, ein Lauf je Frage und Route. Von den 8 unbelegten nennen 2 keine Passage, 2 weitere hatte der Code
-  am Änderungsdokument bestätigt. Zwei Zeilen gehören zu beiden Routen.
+  am Änderungsdokument bestätigt. Zu beiden Routen gehören 2 Zeilen.
 
 ### 14 · 71 freigegebene Aussagen, Bogen zu Paar B (19. Dezember 2026)
 
@@ -451,22 +451,22 @@ Erhan.
 - **Datei:** [Evidenzseite, «Wie Erhan die Antworten beurteilt hat»](2026-12-21-search-ways/README.md#wie-erhan-die-antworten-beurteilt-hat),
   [Version 2, massgebend](2026-12-21-search-ways/sheet-erhan.md), [Version 1](2026-12-21-search-ways/sheet-erhan-v1.md) und
   [Nachtrag](2026-12-21-search-ways/evidenz-nachtrag-erhan-v2.md).
-- **Umfang:** Teil A 36 verschiedene Einheiten, Teil B 6 ganze Antworten, Teil C 81 weitere Passagen des BAG.
-  14 Einheiten legte der Bogen neu vor, 22 von 36 behielten ihr Urteil aus Eintrag 15.
+- **Umfang:** Teil A 36 verschiedene Einheiten, Teil B 6 ganze Antworten, Teil C 81 Paare aus einer Frage und einer weiteren
+  Passage des BAG, mit 27 verschiedenen Passagen. 14 Einheiten legte der Bogen neu vor, 22 von 36 behielten ihr Urteil aus Eintrag 15.
 - **Kriterien:** Teil A wie in Eintrag 15. Teil B: Ist die ganze Antwort vollständig, ist sie brauchbar? Teil C: Fehlt in der
   Antwort etwas aus dieser Passage? Der Bogen zeigte nicht, welche Suche eine Passage gefunden hatte.
 - **Ergebnis, Teile A und B, in beiden Versionen gleich:** 27 von 27 Einheiten mit Quelle belegt, 25 von 27 passen auch zur Frage.
   Die 9 Hinweise tragen kein Kreuz, weil der Bogen dort keines verlangte. 6 von 6 Antworten brauchbar, 3 von 6 vollständig.
-- **Ergebnis, Teil C:** 3 von 81 Passagen fehlen in der Antwort (Version 1: 5), 78 sind nicht nötig (Version 1: 76). Nur die Zeilen
-  C09 und C39 änderten sich.
+- **Ergebnis, Teil C:** bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5), 78 sind nicht nötig (Version 1: 76). Nur
+  die Zeilen C09 und C39 änderten sich.
 
-| Herkunft der Passage | Passagen | fehlt, Version 2 | fehlt, Version 1 |
+| Herkunft der Passage | Paare | fehlt, Version 2 | fehlt, Version 1 |
 |---|---|---|---|
 | Nur vom Agenten gefunden, lokal | 18 | 0 | 0 |
 | Nur vom Agenten gefunden, Claude | 51 | 2 | 4 |
 | Einfache Suche, Stichprobe | 20 | 1 | 1 |
 
-  Die beiden Zeilen zum Agenten überschneiden sich, zusammen sind es 61 verschiedene Passagen. Die Stichprobe umfasst 20 von 44.
+  Die beiden Zeilen zum Agenten überschneiden sich, zusammen sind es 61 verschiedene Paare. Die Stichprobe umfasst 20 von 44.
 
 - **Folge:** Die einfache Suche bleibt die Vorgabe. Das folgt aus der vorab festgelegten Regel, weil beide Wege dieselbe Antwort
   zeigten, und nicht aus Erhans Urteilen. Sein Nachtrag empfiehlt, Folgeänderungen und Evaluationsfristen als eigene Aussagen
@@ -494,7 +494,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 
 - Eintrag 2 betrifft denselben Fall wie der Fall D1 in Eintrag 1, und E1 aus Eintrag 3 braucht dieselbe Passage.
 - Die 20 Urteile aus Eintrag 10, die in S1 stehen, und die 12 aus Eintrag 11 gehören zum selben Satz von 101 Labels.
-- In den Einträgen 12 und 13 gehören je zwei Zeilen zu beiden Routen.
+- In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
 - Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15 und 21 wieder.
@@ -525,7 +525,8 @@ Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fra
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 und vergleicht das Ergebnis mit dieser Seite. Es braucht
-nur Python ab 3.10. Weicht eine Zahl ab, endet es mit 1.
+nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
+zum Beispiel die Annahmen der Prüfmodelle.
 
 ```bash
 python3 docs/evidence/human-ratings/recount.py
