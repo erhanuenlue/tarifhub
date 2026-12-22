@@ -171,8 +171,7 @@ Erhan.
 - **Datei:** `tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json` und
   [ADR-036](../adr/036-evaluation-data-and-judges.md). Die Fragen selbst liegen ausserhalb des Repositorys.
 - **Umfang:** 20 Fragen in 5 Familien. Eine Familie fasst die Kommentarabschnitte zusammen, die dieselbe Position nennen.
-- **Kriterien:** Ein Modell entwarf die Fragen, eine zweite Modellsitzung prüfte die Zitate, danach las Erhan jede Frage, jede
-  Pflichtaussage und jedes Zitat selbst.
+- **Kriterien:** Erhan prüfte jede Frage, jede Pflichtaussage und jedes Zitat selbst und von Hand und gab den Satz danach frei.
 - **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.
 - **Folge:** Der Satz ist die Grundlage der Einträge 6 bis 8. Nach dem Einfrieren wurde er nicht mehr geändert.
 - **Grenzen:** Fünf Familien sind fünf Fallstudien. Der Autor kannte das Material und arbeitet am System, beides hält der

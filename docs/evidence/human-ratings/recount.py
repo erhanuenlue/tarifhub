@@ -12,6 +12,7 @@ counting function of its own recount.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -251,28 +252,40 @@ def entry_16():
     yield SECTION, f"{remarks} von {len(sheet)} Zeilen tragen eine Bemerkung"
 
 
+def ticked_bridge(tick: str, line: str) -> tuple[str, str, str]:
+    """Kind, position and, for a bridge over another sentence (d, e), the SHA-256 of that sentence, the last quote."""
+    kind, position = tick.split(".")[1][0], tick.split("-")[1]
+    quote = re.search(r".*: «(.*)»", line) if kind in "de" else None
+    return kind, position, hashlib.sha256(quote[1].encode()).hexdigest() if quote else ""
+
+
+def approved_bridge(bridge: dict) -> tuple[str, str, str]:
+    """The same three values as approvals.json holds them."""
+    over = bridge["segments"] if bridge["kind"] in "de" else []
+    return bridge["kind"], bridge["position"], " ".join(s["sha256"] for s in over)
+
+
 def entry_17():
     folder = EVIDENCE / "2026-12-20-evidence-answer"
     sheet = blocks(text(folder / "approval-sheet.md"), r"Z\d+")
     rows = {r["row_id"]: r for r in data(folder / "approvals.json")["rows"]}
-    roles, marks = {}, {}
+    roles, marks, ticked = {}, {}, {}
     for k, block in sheet.items():
-        ticks = re.findall(rf"^- \[x\] {k}\.(\S+?):", block, flags=re.MULTILINE)
-        found = [t.removeprefix("rolle.") for t in ticks if t.startswith("rolle.")]
+        lines = re.findall(rf"^- \[x\] {k}\.(\S+?): *(.*)$", block, flags=re.MULTILINE)
+        found = [t.removeprefix("rolle.") for t, _ in lines if t.startswith("rolle.")]
         if found:
             (roles[k],) = found
-        marks[k] = sorted(t for t in ticks if not t.startswith("rolle."))
+        ticked[k] = sorted(ticked_bridge(t, line) for t, line in lines if t.startswith("bruecke."))
+        marks[k] = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
     approved = {k for k, role in roles.items() if role != "nicht-zeigen"}
     for k, row in rows.items():
         # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
         bridges = row.get("bridges") or []
         status = "approved" if k in approved else "nicht zeigen" if k in roles else "blocked"
-        kinds = sorted((m.split(".")[1][0], m.split("-")[1]) for m in marks[k] if m.startswith("bruecke."))
-        other = [m for m in marks[k] if not m.startswith("bruecke.")]
         same(f"entry 17: status of {k}", status, row["status"])
-        same(f"entry 17: bridges of {k}", kinds, sorted((b["kind"], b["position"]) for b in bridges))
+        same(f"entry 17: bridges of {k}", ticked[k], sorted(map(approved_bridge, bridges)))
         needs = (["brueckensatz"] if {b["kind"] for b in bridges} & {"d", "e"} else []) + ["satz"]
-        same(f"entry 17: confirmations of {k}", other, needs if k in approved else [])
+        same(f"entry 17: confirmations of {k}", marks[k], needs if k in approved else [])
     same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
     c = Counter(roles[k].split("-")[0] for k in approved)
     blocked, sentences = len(sheet) - len(roles), len({rows[k]["text_sha256"] for k in roles})
@@ -359,7 +372,8 @@ def differences(page: str) -> list[str]:
             if not re.search(rf"(?<!\d){exact}(?!\d)", contents[place]):
                 out.append(f"{place}: the sheets give «{phrase}», the page does not say so")
             for stated in re.findall(rf"(?<!\d){words}(?!\d)", contents[place]):
-                if not any(stated in counted for counted in phrases):  # or part of a longer counted phrase
+                part = re.compile(rf"(?<!\d){re.escape(stated)}(?!\d)")
+                if not any(part.search(counted) for counted in phrases):  # or part of a longer counted phrase
                     out.append(f"{place}: the page says «{stated}», the sheets do not")
     return list(dict.fromkeys(out))
 
