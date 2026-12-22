@@ -178,7 +178,7 @@ def cut24(records: dict, *, unspelled: str = "") -> list[ec.Unit]:
     return ec.checked(ec.units(records, NoLists()), words)
 
 
-def body24(*, title: str = E_TITLE, unspelled: str = "") -> dict:
+def body24(*, title: str = E_TITLE, unspelled: str = "", added: tuple = ()) -> dict:
     records = records24(title)
     hits = copy.deepcopy(BRIEFS)
     hits["4700.00"]["item"]["commentary"] += [
@@ -187,7 +187,7 @@ def body24(*, title: str = E_TITLE, unspelled: str = "") -> dict:
     ]
     return sheet.state(
         briefs=hits, records=records, cut=cut24(records, unspelled=unspelled), designation=designation,
-        rows=lambda s, p: None, provenance={},
+        rows=lambda s, p: None, provenance={}, section_sentences=added,
     )
 
 
@@ -455,6 +455,116 @@ def test_a_rebuild_with_the_new_role_keeps_every_tick_but_those_of_the_declared_
     assert (after[lab]["status"], after[lab]["reason"]) == ("undecided", None)
 
 
+# --- sentences no brief hit and no pair passage brings: declared, appended after every other row ---
+
+
+def added(position: str, text: str) -> sheet.SectionSentence:
+    return sheet.SectionSentence(position=position, text_sha256=hashlib.sha256(text.encode()).hexdigest(), reason="Test")
+
+
+def test_a_declared_sentence_is_a_row_after_all_others_which_stay_as_they_were() -> None:
+    plain = body24()
+    texts = [r["text"] for r in plain["rows"]]
+    assert E_TABLE not in texts and E_DECIDED not in texts  # neither a brief nor a pair passage brings them
+    new = body24(added=(added("4700.00", E_TABLE), added("4700.00", E_DECIDED)))
+    n, m = len(plain["rows"]), len(plain["texts"])
+    assert (new["rows"][:n], new["texts"][:m]) == (plain["rows"], plain["texts"])  # IDs and checksums included
+    assert new["lost"] == plain["lost"] and new["sheet"] != plain["sheet"]
+    table, decided = new["rows"][n:]
+    # in the declared order, not the reading order (E_DECIDED stands a page earlier)
+    assert [(r["row_id"], r["text_id"], r["text"]) for r in (table, decided)] == [
+        (f"Z{n + 1:02d}", f"T{m + 1:02d}", E_TABLE), (f"Z{n + 2:02d}", f"T{m + 2:02d}", E_DECIDED),
+    ]
+    assert [t["text"] for t in new["texts"][m:]] == [E_TABLE, E_DECIDED]
+    for row in (table, decided):
+        assert (row["target"], row["status"], row["problems"]) == (["4700.00"], "open", [])
+        assert [r["option"] for r in row["roles"]] == ["grund", "inkrafttreten-taxpunkte", "folge", "vorgeschichte"]
+    # the bridges are those the rules find for any sentence of the section
+    assert [b["option"] for b in table["bridges"]["4700.00"]] == ["e-4700.00-1", "e-4700.00-2"]
+    assert [b["option"] for b in decided["bridges"]["4700.00"]] == ["c-4700.00"]
+    assert "- [x]" not in sheet.render(new)
+
+
+def test_a_declared_sentence_leaves_every_tick_of_the_other_rows_and_arrives_open() -> None:
+    plain = body24()
+    in_force, save, asked = (row_id(plain, t, x) for t, x in ((["4700.00"], E_IN_FORCE), (["4700.00"], E_SAVE), (["1368.00"], ASKED)))
+    filled = ticked(
+        sheet.render(plain), f"{save}.rolle.nicht-zeigen", f"{asked}.rolle.nicht-zeigen", f"{in_force}.bruecke.e-4700.00-2",
+        f"{in_force}.rolle.inkrafttreten-taxpunkte", f"{in_force}.satz", f"{in_force}.brueckensatz",
+    )
+    new = body24(added=(added("4700.00", E_DECIDED),))
+    text, carried, dropped = sheet.carry(filled, plain, new)
+    assert (sorted(carried), dropped) == (sorted([in_force, save, asked]), [])
+    before, after = ({r["row_id"]: {**r, "sheet": None} for r in sheet.read(t, b)["rows"]} for t, b in ((filled, plain), (text, new)))
+    z = row_id(new, ["4700.00"], E_DECIDED)
+    assert {k: v for k, v in after.items() if k != z} == before
+    assert (after[z]["status"], after[z]["reason"]) == ("undecided", None)
+    assert E_DECIDED not in [e.text for e in answer24(sheet.read(text, new)).positions[0].elements if e.kind == "commentary"]
+
+
+def test_a_declared_sentence_stands_only_under_the_role_and_bridge_ticked_for_it() -> None:
+    b = body24(added=(added("4700.00", E_TABLE),))
+    z = row_id(b, ["4700.00"], E_TABLE)
+    approvals = sheet.read(ticked(sheet.render(b), f"{z}.bruecke.e-4700.00-2", f"{z}.rolle.folge", f"{z}.satz", f"{z}.brueckensatz"), b)
+    (card,) = [e for e in answer24(approvals).positions[0].elements if e.kind == "commentary"]
+    assert (card.role, card.text, [(x.kind, x.text) for x in card.bridges]) == ("folge", E_TABLE, [("e", E_DECIDED)])
+
+
+def test_a_declared_sentence_that_is_not_one_new_open_row_stops_the_build() -> None:
+    assert body24(added=(added("4700.00", E_DECIDED),))
+    for wrong, why in (
+        (added("4700.00", E_DECIDED + " "), "kein Satz"),  # another text
+        (added("4700.00", f"2.4 {E_TITLE}"), "kein Satz"),  # a heading is no sentence
+        (added("4700.00", E_SAVE), "schon"),  # the brief brings it already
+        (added("4700.00", LAB), "schon"),  # the pair passage brings it already
+        (added("1368.00", E_TABLE), "nicht offen"),  # section 2.4 shows no link to 1368.00
+        (added("4710.00", E_TABLE), "keine Position"),  # not a position of the sheet
+    ):
+        with pytest.raises(ValueError, match=f"Zusatzsatz: .*{why}"):
+            body24(added=(added("4700.00", E_DECIDED), wrong))
+    with pytest.raises(ValueError, match="Zusatzsatz: .*doppelt"):
+        body24(added=(added("4700.00", E_DECIDED), added("4700.00", E_DECIDED)))
+
+
+def test_a_declared_text_that_stands_twice_or_fails_its_page_stops_the_build() -> None:
+    records = {**records24(), f"{JUL}/p5/s2.4/3": rec24(f"{JUL}/p5/s2.4/3", E_DECIDED)}
+    hits = {"briefs": BRIEFS, "designation": designation, "rows": lambda s, p: None, "provenance": {}}
+    with pytest.raises(ValueError, match="Zusatzsatz: .*mehr als ein Satz"):
+        sheet.state(records=records, cut=cut24(records), section_sentences=(added("4700.00", E_DECIDED),), **hits)
+    with pytest.raises(ValueError, match="Zusatzsatz: .*nicht offen"):  # its page does not spell it: blocked
+        body24(unspelled="die Auftragstaxe zu kürzen.", added=(added("4700.00", E_DECIDED),))
+
+
+# the six whole sentences of section 2.4 that neither way brings on the sheet, in the commentary's
+# order: page, beginning, first digits of the text's hash, bridges offered
+SECTION_2_4 = {
+    "Z37": (4, "Mit Blick auf die Einhaltung der Vorgaben ", "7e7d7420ae37", ["e-4700.00-1", "e-4700.00-2", "e-4700.00-3"]),
+    "Z38": (4, "Damit sollen potenzielle Fehlanreize, ", "b7b31cac8267", ["d-4700.00-1"]),
+    "Z39": (4, "Mit dieser Massnahme sollen jährlich ", "2aec40e9bf37", ["d-4700.00-1"]),
+    "Z40": (5, "In den letzten Jahren wurden bei den Laboranalysen ", "02c6b8ccc164", ["e-4700.00-1", "e-4700.00-2", "e-4700.00-3"]),
+    "Z41": (5, "Die Kosteneinsparungen der nun beschlossenen ", "d350d3e4056d", ["e-4700.00-1", "e-4700.00-2", "e-4700.00-3"]),
+    "Z42": (5, "Gleichzeitig läuft das Projekt transAL-2, ", "148ba8217088", ["e-4700.00-1", "e-4700.00-2", "e-4700.00-3"]),
+}
+
+
+def test_the_shipped_sheet_holds_the_six_sentences_of_section_2_4_after_every_earlier_row() -> None:
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    assert [r["row_id"] for r in state["rows"]] == [f"Z{n:02d}" for n in range(1, 43)]
+    assert [t["text_id"] for t in state["texts"]] == [f"T{n:02d}" for n in range(1, 26)]
+    rows = {r["row_id"]: r for r in state["rows"]}
+    assert [s.text_sha256 for s in sheet.SECTION_SENTENCES] == [
+        hashlib.sha256(rows[z]["text"].encode()).hexdigest() for z in SECTION_2_4
+    ]
+    assert len(sheet.SECTION_SENTENCES) == 6 and all(len(s.reason) > 40 for s in sheet.SECTION_SENTENCES)
+    for n, (z, (page, beginning, digits, bridges)) in enumerate(SECTION_2_4.items(), start=20):
+        row = rows[z]
+        assert (row["target"], row["status"], row["text_id"]) == (["4700.00"], "open", f"T{n}")
+        assert [(s["page"], s["section"], s["occurrence"]) for s in row["segments"]] == [(page, "2.4", 0)]
+        assert row["text"].startswith(beginning) and hashlib.sha256(row["text"].encode()).hexdigest().startswith(digits)
+        assert [b["option"] for b in row["bridges"]["4700.00"]] == bridges
+        assert [r["option"] for r in row["roles"]] == ["grund", "inkrafttreten-taxpunkte", "folge", "vorgeschichte"]
+
+
 def test_the_shipped_sheet_offers_the_role_on_the_declared_rows_and_no_other() -> None:
     state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
     offering = [
@@ -462,10 +572,12 @@ def test_the_shipped_sheet_offers_the_role_on_the_declared_rows_and_no_other() -
         for r in state["rows"]
         if any(x["role"] == "folge" for x in r["roles"])
     ]
-    assert sorted(offering) == sorted(((f.position,), f.text_sha256) for f in sheet.FOLLOW_UPS)
-    assert len(offering) == 3 and all(len(f.reason) > 40 for f in sheet.FOLLOW_UPS)
+    assert sorted(offering) == sorted(((f.position,), f.text_sha256) for f in (*sheet.FOLLOW_UPS, *sheet.SECTION_SENTENCES))
+    assert (len(sheet.FOLLOW_UPS), len(offering)) == (3, 9) and all(len(f.reason) > 40 for f in sheet.FOLLOW_UPS)
     # the rows' numbers are no part of the declaration: they are what the state gives for it
-    assert [r["row_id"] for r in state["rows"] if any(x["role"] == "folge" for x in r["roles"])] == ["Z03", "Z14", "Z24"]
+    assert [r["row_id"] for r in state["rows"] if any(x["role"] == "folge" for x in r["roles"])] == [
+        "Z03", "Z14", "Z24", *SECTION_2_4,
+    ]
 
 
 OF_21_DECEMBER = sheet.REPO / "docs" / "evidence" / "2026-12-21-search-ways" / "approvals-2026-12-21.json"
@@ -479,25 +591,51 @@ def test_every_other_row_holds_the_decision_and_the_checksum_of_21_december() ->
     assert {k: now[k] for k in ("schema", "comparison_key", "targets")} == {k: then[k] for k in ("schema", "comparison_key", "targets")}
 
     def others(approvals: dict) -> list[dict]:
-        return [{k: v for k, v in r.items() if k != "sheet"} for r in approvals["rows"] if r["row_id"] not in OPEN_AGAIN]
+        apart = (*OPEN_AGAIN, *SECTION_2_4)
+        return [{k: v for k, v in r.items() if k != "sheet"} for r in approvals["rows"] if r["row_id"] not in apart]
 
     assert len(others(now)) == 33 and others(now) == others(then)
     assert {r["sheet"] for r in now["rows"]} == {now["sheet"]}
     # the 33 checksums of block1-78cb5f3cf141, as one hash (a32f8e81:.../sheet-state.json)
     state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
-    checksums = {r["row_id"]: r["checksum"] for r in state["rows"] if r["row_id"] not in OPEN_AGAIN}
+    checksums = {r["row_id"]: r["checksum"] for r in state["rows"] if r["row_id"] not in (*OPEN_AGAIN, *SECTION_2_4)}
     assert sheet._sha(checksums) == "d748e9d450baa329c0c6394549a087ba493bf8d95019ff50cc41ff714c929bec"
 
 
-@pytest.mark.parametrize("z", OPEN_AGAIN)
+OF_22_DECEMBER = sheet.REPO / "docs" / "evidence" / "2026-12-22-missing-sentences" / "approvals-2026-12-22.json"
+
+
+def test_every_row_of_22_december_holds_its_decision_and_its_checksum_beside_the_six_new_ones() -> None:
+    raw = OF_22_DECEMBER.read_bytes()  # d2b3be0e:.../approvals.json, byte for byte
+    assert hashlib.sha256(raw).hexdigest() == "2f36f88d62be54e705910d2a11ef3617335ad71f99a7f2c74f6726e48be7bc11"
+    then, now = json.loads(raw), json.loads(sheet.APPROVALS.read_text(encoding="utf-8"))
+    assert then["sheet"] == "block1-0bc7a7becea7" and now["sheet"] != then["sheet"]
+    assert {k: now[k] for k in ("schema", "comparison_key", "targets", "rejected")} == {
+        k: then[k] for k in ("schema", "comparison_key", "targets", "rejected")
+    }
+    def without_sheet(rows: list[dict]) -> list[dict]:
+        return [{k: v for k, v in r.items() if k != "sheet"} for r in rows]
+
+    assert len(then["rows"]) == 36
+    # status, role, changes, segments, bridges, text hash and place in the file: all 36, in order
+    assert without_sheet(now["rows"][:36]) == without_sheet(then["rows"])
+    assert [r["row_id"] for r in now["rows"][36:]] == list(SECTION_2_4)
+    # the 36 checksums of block1-0bc7a7becea7, as one hash (d2b3be0e:.../sheet-state.json); a checksum
+    # covers its row's ID, text ID, text, segments, bridges, roles and status
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    checksums = {r["row_id"]: r["checksum"] for r in state["rows"][:36]}
+    assert sheet._sha(checksums) == "d7a0a0197724460a9a11ae7cd6ed1930a5141b91affb46d0cd54f43faab6ed10"
+    assert sheet._sha(state["texts"][:19]) == "7c23c6f322082e571d70d1756b1b75c251e1499ad49aaf886c40e08c3d09baa9"
+    # and the decisions counted: what the six new rows add is counted apart
+    counts = {s: sum(r["status"] == s for r in now["rows"][:36]) for s in ("approved", "nicht zeigen", "blocked")}
+    assert counts == {"approved": 24, "nicht zeigen": 7, "blocked": 5}
+
+
+@pytest.mark.parametrize("z", (*OPEN_AGAIN, *SECTION_2_4))
 def test_the_recount_of_the_human_ratings_reads_every_decision_its_row_allows(z, monkeypatch) -> None:
     """docs/evidence/human-ratings/recount.py compares the ticks with approvals.json: it accepts each
     bridge under each role of the row, a bridge sentence over two pages included, and «nicht zeigen»."""
-    file = sheet.REPO / "docs" / "evidence" / "human-ratings" / "recount.py"
-    spec = importlib.util.spec_from_file_location("human_ratings_recount", file)
-    recount = importlib.util.module_from_spec(spec)
-    monkeypatch.setattr("sys.dont_write_bytecode", True)
-    spec.loader.exec_module(recount)
+    recount = human_ratings_recount(monkeypatch)
     state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
     (row,) = [r for r in state["rows"] if r["row_id"] == z]
     options = [b for bs in row["bridges"].values() for b in bs]
@@ -521,6 +659,36 @@ def test_the_recount_of_the_human_ratings_reads_every_decision_its_row_allows(z,
             given["approvals.json"] = json.dumps(sheet.read(evidence_fixtures.decided(shipped, {z: swapped}), state))
             with pytest.raises(ValueError, match=f"entry 17: bridges of {z}"):
                 recount.sheet_rows()
+
+
+@pytest.mark.parametrize("approved", [0, 2, 6])
+def test_the_recount_reads_the_two_dated_states_from_their_copies_whatever_the_sheet_says_now(approved, monkeypatch) -> None:
+    recount = human_ratings_recount(monkeypatch)
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    first = {r["row_id"]: r["bridges"]["4700.00"][0]["option"] for r in state["rows"] if r["row_id"] in SECTION_2_4}
+    boxes = {z: (f"bruecke.{o}", "rolle.vorgeschichte", "satz", "brueckensatz") for z, o in first.items()}
+    ticks = {z: boxes[z] if n < approved else ["rolle.nicht-zeigen"] for n, z in enumerate(SECTION_2_4)}  # TEST ticks
+    filled = evidence_fixtures.decided(sheet.SHEET.read_text(encoding="utf-8"), ticks)
+    given = {"approval-sheet.md": filled, "approvals.json": json.dumps(sheet.read(filled, state))}
+    read_text = recount.text
+    monkeypatch.setattr(recount, "text", lambda path: given.get(path.name) or read_text(path))
+    phrases = {phrase for _, phrase in recount.entry_17()}
+    assert {
+        "21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt",
+        "22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt",
+        "Neu entschieden sind 3 Zeilen: Z03, Z14, Z24",
+        "Neu auf dem Bogen sind 6 Zeilen: Z37, Z38, Z39, Z40, Z41, Z42",
+        f"{recount.IN_EFFECT}: {24 + approved} freigegeben, {13 - approved} «nicht zeigen», 5 gesperrt",
+    } <= phrases
+
+
+def human_ratings_recount(monkeypatch):
+    file = sheet.REPO / "docs" / "evidence" / "human-ratings" / "recount.py"
+    spec = importlib.util.spec_from_file_location("human_ratings_recount", file)
+    recount = importlib.util.module_from_spec(spec)
+    monkeypatch.setattr("sys.dont_write_bytecode", True)
+    spec.loader.exec_module(recount)
+    return recount
 
 
 # --- reading the ticks back ---------------------------------------------------------------

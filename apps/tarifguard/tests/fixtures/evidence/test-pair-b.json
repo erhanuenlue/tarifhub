@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-dc5f4b05f6ab4f62",
+  "answer_id": "ea-cdfe702334484843",
   "revision": 1,
-  "created_at": "2026-12-22T15:13:59+00:00",
+  "created_at": "2026-12-22T21:53:54+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -216,7 +216,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z26",
+      "approval": "TEST-block1-27a2498b3571:Z26",
       "found": "nicht ermittelt"
      },
      {
@@ -290,7 +290,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z27",
+      "approval": "TEST-block1-27a2498b3571:Z27",
       "found": "nicht ermittelt"
      },
      {
@@ -301,12 +301,12 @@
       "column": null,
       "reference": null,
       "check": "complete",
-      "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
+      "check_text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden"
      }
     ],
     "check": {
      "state": "complete",
-     "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+     "text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
      "counts": {
       "found": 2,
       "shown": 2,
@@ -465,7 +465,7 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
+      "check_text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -538,7 +538,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z29",
+      "approval": "TEST-block1-27a2498b3571:Z29",
       "found": "nicht ermittelt"
      },
      {
@@ -549,12 +549,12 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
+      "check_text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"
      }
     ],
     "check": {
      "state": "incomplete",
-     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 2,
       "shown": 1,
@@ -643,7 +643,7 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
       }
      ],
-     "approval": "TEST-block1-0bc7a7becea7:Z36",
+     "approval": "TEST-block1-27a2498b3571:Z36",
      "found": "nicht ermittelt"
     },
     {
@@ -654,12 +654,12 @@
      "column": null,
      "reference": null,
      "check": "complete",
-     "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
+     "check_text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden"
     }
    ],
    "check": {
     "state": "complete",
-    "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
     "counts": {
      "found": 1,
      "shown": 1,
@@ -676,9 +676,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-dc5f4b05f6ab4f62",
+  "answer_id": "ea-cdfe702334484843",
   "revision": 2,
-  "created_at": "2026-12-22T15:14:00+00:00",
+  "created_at": "2026-12-22T21:53:55+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -940,7 +940,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z26",
+      "approval": "TEST-block1-27a2498b3571:Z26",
       "found": "alle Teile"
      },
      {
@@ -1014,7 +1014,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z27",
+      "approval": "TEST-block1-27a2498b3571:Z27",
       "found": "alle Teile"
      },
      {
@@ -1025,12 +1025,12 @@
       "column": null,
       "reference": null,
       "check": "complete",
-      "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
+      "check_text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden"
      }
     ],
     "check": {
      "state": "complete",
-     "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+     "text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
      "counts": {
       "found": 2,
       "shown": 2,
@@ -1189,7 +1189,7 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
+      "check_text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"
      },
      {
       "kind": "commentary",
@@ -1262,7 +1262,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-0bc7a7becea7:Z29",
+      "approval": "TEST-block1-27a2498b3571:Z29",
       "found": "alle Teile"
      },
      {
@@ -1273,12 +1273,12 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"
+      "check_text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"
      }
     ],
     "check": {
      "state": "incomplete",
-     "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+     "text": "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 2,
       "shown": 1,
@@ -1367,7 +1367,7 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
       }
      ],
-     "approval": "TEST-block1-0bc7a7becea7:Z36",
+     "approval": "TEST-block1-27a2498b3571:Z36",
      "found": "alle Teile"
     },
     {
@@ -1378,12 +1378,12 @@
      "column": null,
      "reference": null,
      "check": "complete",
-     "check_text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden"
+     "check_text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden"
     }
    ],
    "check": {
     "state": "complete",
-    "text": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
+    "text": "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
     "counts": {
      "found": 1,
      "shown": 1,

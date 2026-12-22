@@ -5,7 +5,8 @@ show, decided by Erhan, one tick at a time.
 (January to July 2026), the passages of its index revision, the checked commentary PDF's pages and
 the list workbook's rows. No model is called and no wording rule decides anything: a sentence is a
 candidate because its brief found it (``commentary``, ``content``, ``in_force``) or because its
-passage names both numbers of a demo pair; it is cut by ``evidence_cut``; it is offered only with a
+passage names both numbers of a demo pair; a sentence that neither way brings is on the sheet only
+where ``SECTION_SENTENCES`` declares it. It is cut by ``evidence_cut``; it is offered only with a
 bridge the data shows (a number in it, its section's title, the workbook's designation, the
 sentence right beside it carrying one of those, or, only where none of these exists, another
 sentence of its section carrying one of those while the section's title names no position). A
@@ -20,8 +21,8 @@ its status, and an approved row only with exactly one role, one bridge per posit
 confirmation.
 
 The roles follow from the target. One role is the exception: «Folge und weiteres Vorgehen» (``folge``)
-is offered only on the rows declared in ``FOLLOW_UPS``, because a row's checksum covers its roles and
-an offer on every row would drop the decisions made on them.
+is offered only on declared rows (``FOLLOW_UPS`` and ``SECTION_SENTENCES``), because a row's checksum
+covers its roles and an offer on every row would drop the decisions made on them.
 
     python tools/commentary_rag/approval_sheet.py build    # writes the sheet and its state
     python tools/commentary_rag/approval_sheet.py rebuild  # the same, the ticks of unchanged blocks kept
@@ -87,6 +88,55 @@ FOLLOW_UPS = (
         "1368.00",
         "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a",
         "p. 7, 2.5: 1368.00 stays in evaluation until 30 June 2028 and has to be recalculated in transAL-2",
+    ),
+)
+
+class SectionSentence(NamedTuple):
+    """One sentence on the sheet that no brief hit and no pair passage brings (``candidates``): for a
+    single position, by the SHA-256 of its text, with the reason why it is put before Erhan."""
+
+    position: str
+    text_sha256: str
+    reason: str
+
+
+# The six whole sentences of section 2.4 that carry neither the number nor the designation of 4700.00
+# nor its entry into force, so that neither way brought them. On 22 December 2026 Erhan missed the first
+# of them, the agreement on «fees for service». Of the section's other units without a row, the title is
+# a bridge and never a row, and the pieces of the table on p. 5 stay out. The declaration decides
+# nothing: a sentence is shown only as Erhan ticks it.
+# Append only: the rows get their IDs in this order after every other row, and an approval and a stored
+# run name a row by its ID. An entry put before another or taken out would shift the IDs behind it.
+SECTION_SENTENCES = (
+    SectionSentence(
+        "4700.00",
+        "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32",
+        "p. 4, 2.4: the round table and the laboratories' association agree to end «fees for service» from 1 July 2026",
+    ),
+    SectionSentence(
+        "4700.00",
+        "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772",
+        "p. 4, 2.4: what the end of these payments is meant to remove, right after that agreement",
+    ),
+    SectionSentence(
+        "4700.00",
+        "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9",
+        "p. 4, 2.4: the yearly savings meant by the measure of the sentence before it",
+    ),
+    SectionSentence(
+        "4700.00",
+        "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598",
+        "p. 5, 2.4: the tariff cuts of earlier years and what they saved in 2023",
+    ),
+    SectionSentence(
+        "4700.00",
+        "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887",
+        "p. 5, 2.4: the savings of the changes decided now will be monitored as well",
+    ),
+    SectionSentence(
+        "4700.00",
+        "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec",
+        "p. 5, 2.4: the project transAL-2, which sets new tariffs, goes on as planned",
     ),
 )
 
@@ -394,10 +444,13 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     rows: ea.RowReader,
     provenance: Mapping[str, object],
     follow_ups: Sequence[FollowUp] = (),
+    section_sentences: Sequence[SectionSentence] = (),
 ) -> dict:
     """The sheet's generated state: the texts once each, every target row with its card, bridges,
-    roles and status (``open`` or ``blocked`` with its reasons), and the sheet's version. Each
-    declared follow-up must be exactly one open row, else there is no state (ValueError)."""
+    roles and status (``open`` or ``blocked`` with its reasons), and the sheet's version. The rows of
+    the declared section sentences come after all others, in the declared order. Each declared
+    follow-up must be exactly one open row, and each section sentence exactly one sentence that no
+    candidate row holds and one open row, else there is no state (ValueError)."""
     declared = [((f.position,), f.text_sha256) for f in follow_ups]
     if len(set(declared)) != len(declared):
         raise ValueError("folge: doppelt angemeldet")
@@ -410,45 +463,54 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
         names[p] = designation(workbook["document_sha256"], p) if workbook else None
     texts: dict[str, dict] = {}
     rows_out = []
+
+    def add(target: tuple[str, ...], unit: ec.Unit, *, declared_follow_up: bool) -> dict:
+        """The next row of the sheet: the unit under the target, with what the data shows for it."""
+        text_id = texts.setdefault(
+            unit.unit_id, {"text_id": f"T{len(texts) + 1:02d}", **_text_entry(unit, cut, records)}
+        )["text_id"]
+        problems = list(unit.problems)
+        segments = [_seg(s) for s in unit.segments]
+        for s in segments:
+            if s["occurrence"] is not None and s["occurrence"] != ea._occurrence(s, records):
+                problems.append(
+                    f"S. {s['page']}: die Passagen zählen das Vorkommen anders als die Seite"
+                )
+        offered = {p: bridges(unit, p, cut, records, names[p]) for p in target}
+        for p, options in offered.items():
+            if not options:
+                problems.append(f"Keine Brücke zu {p}: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
+        row = {
+            "row_id": f"Z{len(rows_out) + 1:02d}",
+            "target": list(target),
+            "text_id": text_id,
+            "unit_id": unit.unit_id,
+            "text": unit.text,
+            "segments": segments,
+            "status": "blocked" if problems else "open",
+            "problems": list(dict.fromkeys(problems)),
+            "bridges": {p: _options(p, options) for p, options in offered.items()}
+            if not problems
+            else {},
+            "roles": roles(target, changes, follow_up=declared_follow_up) if not problems else [],
+        }
+        row["checksum"] = _sha(row)[:16]
+        rows_out.append(row)
+        return row
+
     for target in targets():
         for unit in found.get(target, []):
-            text_id = texts.setdefault(
-                unit.unit_id, {"text_id": f"T{len(texts) + 1:02d}", **_text_entry(unit, cut, records)}
-            )["text_id"]
-            problems = list(unit.problems)
-            segments = [_seg(s) for s in unit.segments]
-            for s in segments:
-                if s["occurrence"] is not None and s["occurrence"] != ea._occurrence(s, records):
-                    problems.append(
-                        f"S. {s['page']}: die Passagen zählen das Vorkommen anders als die Seite"
-                    )
-            offered = {p: bridges(unit, p, cut, records, names[p]) for p in target}
-            for p, options in offered.items():
-                if not options:
-                    problems.append(f"Keine Brücke zu {p}: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
-            identity = (target, hashlib.sha256(unit.text.encode("utf-8")).hexdigest())
-            follow_up = not problems and identity in declared
-            if follow_up:
+            identity = (target, _text_sha(unit))
+            row = add(target, unit, declared_follow_up=identity in declared)
+            if identity in declared and row["status"] == "open":
                 matched.append(identity)
-            row = {
-                "row_id": f"Z{len(rows_out) + 1:02d}",
-                "target": list(target),
-                "text_id": text_id,
-                "unit_id": unit.unit_id,
-                "text": unit.text,
-                "segments": segments,
-                "status": "blocked" if problems else "open",
-                "problems": list(dict.fromkeys(problems)),
-                "bridges": {p: _options(p, options) for p, options in offered.items()}
-                if not problems
-                else {},
-                "roles": roles(target, changes, follow_up=follow_up) if not problems else [],
-            }
-            row["checksum"] = _sha(row)[:16]
-            rows_out.append(row)
     wrong = [f"{position}, Text {sha[:12]}" for (position,), sha in declared if matched.count(((position,), sha)) != 1]
     if wrong:
         raise ValueError(f"folge: nicht genau eine offene Zeile für {'; '.join(wrong)}")
+    for position, unit in _section_units(section_sentences, cut, found):
+        row = add((position,), unit, declared_follow_up=True)
+        if row["status"] != "open":
+            raise ValueError(f"Zusatzsatz: {position}, Text {_text_sha(unit)[:12]} ist nicht offen: {'; '.join(row['problems'])}")
     cards = {p: _cards(briefs[p], rows) for p in SINGLES}
     body = {
         "schema": STATE_SCHEMA,
@@ -463,6 +525,35 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     }
     body["sheet"] = f"block1-{_sha(body)[:12]}"
     return body
+
+
+def _text_sha(unit: ec.Unit) -> str:
+    return hashlib.sha256(unit.text.encode("utf-8")).hexdigest()
+
+
+def _section_units(
+    declared: Sequence[SectionSentence],
+    cut: Sequence[ec.Unit],
+    found: Mapping[tuple[str, ...], Sequence[ec.Unit]],
+) -> list[tuple[str, ec.Unit]]:
+    """The one unit of the cut each declared section sentence names, in the declared order. An entry
+    that names a position the sheet does not have, no sentence or more than one, one that is already
+    a candidate of its position, or an entry given twice raises ValueError."""
+    out: list[tuple[str, ec.Unit]] = []
+    for entry in declared:
+        name = f"Zusatzsatz: {entry.position}, Text {entry.text_sha256[:12]}"
+        if entry.position not in SINGLES:
+            raise ValueError(f"{name}: keine Position des Bogens")
+        units = [u for u in cut if u.kind != "heading" and _text_sha(u) == entry.text_sha256]
+        if len(units) != 1:
+            raise ValueError(f"{name}: {'mehr als ein' if units else 'kein'} Satz des Kommentars hat diesen Text")
+        (unit,) = units
+        if any(u.unit_id == unit.unit_id for u in found.get((entry.position,), ())):
+            raise ValueError(f"{name}: steht schon auf dem Bogen")
+        if any((p, u.unit_id) == (entry.position, unit.unit_id) for p, u in out):
+            raise ValueError(f"{name}: doppelt angemeldet")
+        out.append((entry.position, unit))
+    return out
 
 
 def _text_entry(unit: ec.Unit, cut: Sequence[ec.Unit], records: Mapping[str, dict]) -> dict:
@@ -936,6 +1027,7 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
             "documents": sorted(documents),
         },
         "follow_ups": FOLLOW_UPS,
+        "section_sentences": SECTION_SENTENCES,
     }
 
 

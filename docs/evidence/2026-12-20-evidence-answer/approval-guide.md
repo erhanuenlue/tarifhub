@@ -1,12 +1,14 @@
 # Anleitung zum Freigabebogen Block 1
 
-Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-0bc7a7becea7` vom 22. Dezember 2026. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
+Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-27a2498b3571` vom 22. Dezember 2026. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 Die Befehle unten laufen im Terminal aus dem Hauptordner des Repositorys (dort, wo `data/` liegt): zuerst `cd` in diesen Ordner. Die Originale liegen unter `data/raw/bag/` (Git ignoriert sie). Die PDF-Befehle öffnen Chrome auf der genannten Seite (`#page=`), die Excel-Befehle öffnen die Arbeitsmappe; die Zelle springen Sie dort mit «Gehe zu» (Ctrl+G) an. Öffnet Chrome nur Seite 1, tippen Sie die Seitenzahl in Chromes PDF-Leiste ein.
 
-**Neu in dieser Fassung: drei wieder geöffnete Blöcke, am 22. Dezember 2026 entschieden** ([Nachweis](../2026-12-22-missing-sentences.md)). Z03 und Z14 (4700.00) und Z24 (1368.00) bieten zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an. Damit hat sich ihre Prüfsumme geändert, das frühere Kreuz «nicht zeigen» wurde nicht übernommen, und die drei Blöcke waren neu zu entscheiden, wie jeder andere mit allen Kästchen, auch «nicht zeigen». Die anderen 33 Blöcke (28 entschieden, 5 gesperrt) haben dieselbe Prüfsumme wie in der Fassung `block1-78cb5f3cf141` und bleiben, wie sie sind.
+**Neu in dieser Fassung: sechs neue Blöcke, Z37 bis Z42, alle zur Position 4700.00.** Es sind die sechs ganzen Sätze von Abschnitt 2.4, die bisher auf keiner Zeile standen: drei auf S. 4 (Z37, Z38, Z39) und drei auf S. 5 (Z40, Z41, Z42). Der gespeicherte Änderungsbericht führt sie nicht als Fundstelle, weil sie weder die Nummer noch die Bezeichnung der Position noch das Inkrafttreten der Änderung nennen, und ihre Passagen nennen nicht beide Nummern eines Paars. Nur auf diesen zwei Wegen kam bisher ein Satz auf den Bogen. Im Bogen stehen die Blöcke am Ende der Position 4700.00, nach Z16, und ihre Sätze T20 bis T25 am Ende von Teil 1. Jeder ist zu entscheiden wie jeder andere, auch «nicht zeigen» ist eine vollständige Antwort. Die anderen 36 Blöcke (31 entschieden, 5 gesperrt) haben dieselbe Prüfsumme wie in der Fassung `block1-0bc7a7becea7` und bleiben, wie sie sind.
 
-Frühere Fassungen: `block1-edc1f020a919` und `block1-be20388a7a58` vom 20. Dezember 2026 (die zweite mit Brücke e), `block1-78cb5f3cf141` vom 21. Dezember 2026. In dieser waren Z04 und Z10 nicht mehr gesperrt, und Sie haben beide entschieden ([Nachweis](../2026-12-21-footnote-page-check.md)). Teil 3 beschreibt Z04 und Z10 noch als gesperrt, Teil 4 auch Z05. Es gilt der Bogen.
+Nicht auf dem Bogen sind von Abschnitt 2.4 der Titel, der nur als Brücke dient, und die Teile der Tabelle auf S. 5. Der übrige Kommentar steht nur so weit auf dem Bogen, wie die Zeilen Z01 bis Z36 reichen.
+
+Frühere Fassungen: `block1-edc1f020a919` und `block1-be20388a7a58` vom 20. Dezember 2026 (die zweite mit Brücke e), `block1-78cb5f3cf141` vom 21. Dezember 2026. In dieser waren Z04 und Z10 nicht mehr gesperrt, und Sie haben beide entschieden ([Nachweis](../2026-12-21-footnote-page-check.md)). `block1-0bc7a7becea7` vom 22. Dezember 2026 öffnete Z03, Z14 und Z24 wieder, weil sie zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» anbieten; Sie haben alle drei am selben Tag entschieden ([Nachweis](../2026-12-22-missing-sentences.md)). Teil 3 beschreibt Z04 und Z10 noch als gesperrt, Teil 4 auch Z05. Es gilt der Bogen.
 
 ## 1. Was Sie pro Block entscheiden
 
@@ -66,9 +68,9 @@ Rollen (Überschrift, unter der der Satz in der Antwort steht):
 
 - **Grund der Änderung:** Der Satz sagt, warum der Wert oder Text dieser Position geändert wurde.
 - **Inkrafttreten:** Der Satz sagt, ab wann genau die im Kästchen genannte Änderung gilt; er steht nur neben dieser einen Änderung.
-- **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in den Blöcken Z03, Z14 und Z24 angeboten. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
+- **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in neun Blöcken angeboten: Z03, Z14, Z24 und Z37 bis Z42. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
 - **Zusammenhang der beiden Positionen:** Nur bei Paaren: der Satz verbindet die Änderungen beider Positionen; er erscheint nur, wenn genau dieses Paar gefragt wird, und braucht eine Brücke für jede Nummer.
-- **Vorgeschichte laut Kommentar, kein aktueller Entscheid:** Der Satz erzählt, was vorher war (ein Antrag, ein früherer Tarif, eine Empfehlung); er wird nie als Entscheid gezeigt. Ein eigenes Kästchen «Antrag» gibt es nicht: einen Antrag ordnen Sie hier ein.
+- **Vorgeschichte laut Kommentar, kein aktueller Entscheid:** Der Satz erzählt, was vorher war (ein Antrag, ein früherer Tarif, eine Empfehlung); er wird nie als Entscheid gezeigt. Die Beispiele in der Klammer sind keine abschliessende Liste. Ein eigenes Kästchen «Antrag» gibt es nicht: einen Antrag ordnen Sie hier ein.
 - **nicht zeigen:** Der Satz erscheint in keiner Antwort.
 
 ## 3. Die Quellen pro Block
@@ -619,7 +621,123 @@ Gespeicherte Passage `2026-07-01/p3/s2.2/1` (S. 3):
 - Brücke b-1012.00: Abschnittstitel auf S. 3
 - Brücke b-1745.00: Abschnittstitel auf S. 3
 
+### Z37 · Position 4700.00 · Satz T20 · S. 4, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`. Im Original steht im Satz ein hochgestelltes Fussnotenzeichen. Die gespeicherte Passage enthält es nicht, die Seitenprüfung hat es als Fussnote bestätigt (wie bei Z04 und Z10).
+
+Satz, wie er im Bogen steht:
+
+> Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.
+
+Gespeicherte Passage `2026-07-01/p4/s2.4/1` (S. 4):
+
+> 2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 4: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Titel von Abschnitt 2.4 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, Zeichen 0 bis 80: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke e-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`
+- Brücke e-4700.00-2: der Satz von Z02 auf S. 4, Passage `2026-07-01/p4/s2.4/2`
+- Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
+### Z38 · Position 4700.00 · Satz T21 · S. 4, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`.
+
+Satz, wie er im Bogen steht:
+
+> Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.
+
+Gespeicherte Passage `2026-07-01/p4/s2.4/1` (S. 4):
+
+> 2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 4: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke d-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, direkt daneben
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
+### Z39 · Position 4700.00 · Satz T22 · S. 4, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`.
+
+Satz, wie er im Bogen steht:
+
+> Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.
+
+Gespeicherte Passage `2026-07-01/p4/s2.4/1` (S. 4):
+
+> 2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird. Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden. In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 4: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke d-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, direkt daneben
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
+### Z40 · Position 4700.00 · Satz T23 · S. 5, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`. Im Original steht «Vitamin-D-» am Zeilenende. Im Bogen fehlt dieser Bindestrich («Vitamin-DAnalysen»); die Antwort zeigt ihn wie gedruckt («Vitamin-D-Analysen»).
+
+Satz, wie er im Bogen steht:
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.
+
+Gespeicherte Passage `2026-07-01/p5/s2.4/3` (S. 5):
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
+- Titel von Abschnitt 2.4 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, Zeichen 0 bis 80: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke e-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`
+- Brücke e-4700.00-2: der Satz von Z02 auf S. 4, Passage `2026-07-01/p4/s2.4/2`
+- Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
+### Z41 · Position 4700.00 · Satz T24 · S. 5, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`.
+
+Satz, wie er im Bogen steht:
+
+> Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.
+
+Gespeicherte Passage `2026-07-01/p5/s2.4/3` (S. 5):
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
+- Titel von Abschnitt 2.4 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, Zeichen 0 bis 80: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke e-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`
+- Brücke e-4700.00-2: der Satz von Z02 auf S. 4, Passage `2026-07-01/p4/s2.4/2`
+- Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
+### Z42 · Position 4700.00 · Satz T25 · S. 5, Abschnitt 2.4
+
+Neu seit der Fassung `block1-27a2498b3571`.
+
+Satz, wie er im Bogen steht:
+
+> Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+Gespeicherte Passage `2026-07-01/p5/s2.4/3` (S. 5):
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben. Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden. Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft. Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+  - S. 5: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"`
+- Titel von Abschnitt 2.4 auf S. 4, Passage `2026-07-01/p4/s2.4/1`, Zeichen 0 bis 80: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"`
+- Brücke e-4700.00-1: der Satz von Z01 auf S. 4, Passage `2026-07-01/p4/s2.4/1`
+- Brücke e-4700.00-2: der Satz von Z02 auf S. 4, Passage `2026-07-01/p4/s2.4/2`
+- Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
+- Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
+
 ## 4. Die schnellste Reihenfolge
+
+**Nur die sechs neuen Blöcke:** S. 4 für Z37, Z38 und Z39, dann S. 5 für Z40, Z41 und Z42. Ihre Sätze stehen in keinem anderen Block. Die Liste unten gilt für die Blöcke Z01 bis Z36.
 
 Mehrere Blöcke teilen sich einen Satz (eine Position, die andere Position, das Paar). Am schnellsten öffnen Sie jede Seite einmal, lesen jeden Satz einmal und entscheiden dann alle Blöcke dieses Satzes nacheinander. Die gesperrten Blöcke überspringen Sie; dort ist nichts anzukreuzen. Reihenfolge nach Seiten:
 

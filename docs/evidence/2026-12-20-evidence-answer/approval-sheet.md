@@ -1,6 +1,6 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-0bc7a7becea7`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-27a2498b3571`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
@@ -9,7 +9,7 @@ Fassung `block1-0bc7a7becea7`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - «nicht zeigen» und Blöcke ohne Kreuz geben nichts frei.
 - Ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt: bitte nur die Kästchen ändern.
 - Die Rolle sagt, wofür der Satz in der Antwort steht. Inkrafttreten gilt nur für die genannte Änderung; Zusammenhang nur für genau dieses Paar.
-- Umfang: 31 Entscheidungen zu 19 verschiedenen Sätzen, 5 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 30 Minuten.
+- Umfang: 37 Entscheidungen zu 25 verschiedenen Sätzen, 5 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 35 Minuten.
 - Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 ## Teil 1: Die Sätze, jeder einmal
@@ -165,6 +165,54 @@ Fassung `block1-0bc7a7becea7`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - Davor: «Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.»
 - Danach: nichts im Abschnitt
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 4, Abschnitt 2.2 «Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4), SHA-256 `fe1856df9f7d`
+
+### T20 · S. 4, Abschnitt 2.4
+
+> Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.
+
+- Davor: «2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»
+- Danach: «Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4), SHA-256 `fe1856df9f7d`
+
+### T21 · S. 4, Abschnitt 2.4
+
+> Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.
+
+- Davor: «Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.»
+- Danach: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4), SHA-256 `fe1856df9f7d`
+
+### T22 · S. 4, Abschnitt 2.4
+
+> Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.
+
+- Davor: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+- Danach: «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 4, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4), SHA-256 `fe1856df9f7d`
+
+### T23 · S. 5, Abschnitt 2.4
+
+> In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.
+
+- Davor: «Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.»
+- Danach: «Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5), SHA-256 `fe1856df9f7d`
+
+### T24 · S. 5, Abschnitt 2.4
+
+> Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.
+
+- Davor: «In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.»
+- Danach: «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5), SHA-256 `fe1856df9f7d`
+
+### T25 · S. 5, Abschnitt 2.4
+
+> Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.
+
+- Davor: «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»
+- Danach: nichts im Abschnitt
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5), SHA-256 `fe1856df9f7d`
 
 ## Teil 2: Die Entscheidungen, pro Ziel
 
@@ -482,6 +530,152 @@ Prüfsumme: `0df60dfea8611fec`
 Satz T16: beginnt «Diese Änderung tritt per 1. Juli 2026 in Kraft.»
 
 Gesperrt, nicht freigebbar: Keine Brücke zu 4700.00: weder Nummer, Titel, Bezeichnung noch Nachbarsatz.
+
+#### Z37 · Satz T20 · S. 4
+
+Prüfsumme: `527c3dbefea8d7c7`
+
+Satz T20: beginnt «Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z37.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z37.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z37.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+
+Rolle (genau eine):
+
+- [ ] Z37.rolle.grund: Grund der Änderung
+- [ ] Z37.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z37.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z37.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z37.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z37.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z37.brueckensatz: Brückensatz stimmt
+
+#### Z38 · Satz T21 · S. 4
+
+Prüfsumme: `4730d719297a0444`
+
+Satz T21: beginnt «Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z38.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+
+Rolle (genau eine):
+
+- [ ] Z38.rolle.grund: Grund der Änderung
+- [ ] Z38.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z38.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z38.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z38.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z38.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z38.brueckensatz: Brückensatz stimmt
+
+#### Z39 · Satz T22 · S. 4
+
+Prüfsumme: `1cc55dee7961e7fa`
+
+Satz T22: beginnt «Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z39.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»
+
+Rolle (genau eine):
+
+- [ ] Z39.rolle.grund: Grund der Änderung
+- [ ] Z39.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z39.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z39.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z39.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z39.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z39.brueckensatz: Brückensatz stimmt
+
+#### Z40 · Satz T23 · S. 5
+
+Prüfsumme: `733df8ac08fb0ec1`
+
+Satz T23: beginnt «In den letzten Jahren wurden bei den Laboranalysen bereits mehrere …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z40.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z40.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z40.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+
+Rolle (genau eine):
+
+- [ ] Z40.rolle.grund: Grund der Änderung
+- [ ] Z40.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z40.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z40.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z40.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z40.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z40.brueckensatz: Brückensatz stimmt
+
+#### Z41 · Satz T24 · S. 5
+
+Prüfsumme: `cd6dc06fab320f2d`
+
+Satz T24: beginnt «Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z41.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z41.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z41.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+
+Rolle (genau eine):
+
+- [ ] Z41.rolle.grund: Grund der Änderung
+- [ ] Z41.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z41.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z41.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z41.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z41.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z41.brueckensatz: Brückensatz stimmt
+
+#### Z42 · Satz T25 · S. 5
+
+Prüfsumme: `9f0ee0babebb81e6`
+
+Satz T25: beginnt «Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z42.bruecke.e-4700.00-1: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z42.bruecke.e-4700.00-2: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+- [ ] Z42.bruecke.e-4700.00-3: Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.
+
+Rolle (genau eine):
+
+- [ ] Z42.rolle.grund: Grund der Änderung
+- [ ] Z42.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z42.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z42.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z42.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z42.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z42.brueckensatz: Brückensatz stimmt
 
 ### Position 1368.00
 

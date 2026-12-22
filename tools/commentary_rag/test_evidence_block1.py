@@ -113,7 +113,7 @@ def row_of(card: ea.CommentaryCard) -> str:
 ANSWERS = {asked: answer(list(asked)) for asked in OUTLINE}
 
 
-@pytest.mark.parametrize("row_id", ["Z04", "Z10"])
+@pytest.mark.parametrize("row_id", ["Z04", "Z10", "Z37"])
 def test_full_marked_segment_on_the_recorded_page(row_id):
     row = next(r for r in STATE["rows"] if r["row_id"] == row_id)
     (seg,) = row["segments"]
@@ -173,7 +173,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 24, "nicht zeigen": 7, "blocked": 5})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 24, "nicht zeigen": 7, "blocked": 5, "undecided": 6})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -247,6 +247,84 @@ def test_an_approved_follow_up_is_the_only_thing_its_answers_gain(approved) -> N
             if expected:  # after the entry into force, before the history
                 at = roles.index("folge")
                 assert roles[at - 1] == "inkrafttreten" and roles[at + len(expected)] == "vorgeschichte"
+
+
+# the six rows of section 2.4 that approval_sheet.SECTION_SENTENCES declares, all of 4700.00, with their
+# pages: TEST ticks in memory, no decision of Erhan's
+SIX = {"Z37": 4, "Z38": 4, "Z39": 4, "Z40": 5, "Z41": 5, "Z42": 5}
+ROLE_BOXES = {"grund": "grund", "inkrafttreten": "inkrafttreten-taxpunkte", "folge": "folge", "vorgeschichte": "vorgeschichte"}
+SIX_OPEN = evidence_fixtures.decided(approval_sheet.SHEET.read_text(encoding="utf-8"), dict.fromkeys(SIX, ()))
+OFFERED = {r["row_id"]: r["bridges"]["4700.00"] for r in STATE["rows"] if r["row_id"] in SIX}
+# where a line of the page ends, the stored passage lost the hyphen; the answer prints it
+PRINTED = {"Z40": ("Vitamin-DAnalysen", "Vitamin-D-Analysen")}
+
+
+def with_the_six(ticks: dict[str, tuple[str, str]]) -> dict:
+    """The approvals of the shipped sheet, the six rows open but for these: row to role and bridge."""
+    boxes = {
+        z: (f"bruecke.{bridge}", f"rolle.{ROLE_BOXES[role]}", "satz", "brueckensatz") for z, (role, bridge) in ticks.items()
+    }
+    return approval_sheet.read(evidence_fixtures.decided(SIX_OPEN, boxes), STATE)
+
+
+def as_printed(z: str) -> str:
+    stored, printed = PRINTED.get(z, ("", ""))
+    assert stored in STORED[z]
+    return STORED[z].replace(stored, printed) if stored else STORED[z]
+
+
+@pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
+def test_before_the_ticks_none_of_the_six_sentences_of_section_2_4_is_in_any_answer(asked) -> None:
+    undecided = with_the_six({})
+    assert undecided["rejected"] == []
+    assert {r["status"] for r in undecided["rows"] if r["row_id"] in SIX} == {"undecided"}
+    text = answer(list(asked), undecided).model_dump_json()
+    for z in SIX:
+        assert STORED[z] not in text and as_printed(z) not in text and f":{z}\"" not in text
+    assert "approval_void" not in text
+
+
+@pytest.mark.parametrize("z", list(SIX))
+def test_an_approved_sentence_of_the_six_is_the_only_gain_under_the_ticked_role_and_bridge(z) -> None:
+    undecided = with_the_six({})
+    before = {asked: elements_of(answer(list(asked), undecided)) for asked in OUTLINE}
+    for role in ROLE_BOXES:
+        for bridge in OFFERED[z]:
+            granted = with_the_six({z: (role, bridge["option"])})
+            assert granted["rejected"] == []
+            for asked in OUTLINE:
+                for name, elements in elements_of(answer(list(asked), granted)).items():
+                    gained = [e for e in elements if e not in before[asked][name]]
+                    assert [e for e in elements if e not in gained] == before[asked][name]  # nothing lost, nothing moved
+                    assert len(gained) == (name == "4700.00")  # not under 1368.00, not for the pair
+                    for card in gained:
+                        assert (card["role"], card["role_heading"]) == (role, ea.ROLE_HEADINGS[role])
+                        assert (card["positions"], card["text"]) == (["4700.00"], as_printed(z))
+                        assert card["approval"] == f"{STATE['sheet']}:{z}"
+                        (shown,) = card["bridges"]
+                        assert (shown["kind"], shown["position"]) == (bridge["kind"], "4700.00")
+                        assert shown["text"] == " ".join(
+                            INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in bridge["segments"]
+                        )
+                        assert [(s["kind"], s["page"], s["find"]) for s in card["sources"]] == [
+                            ("commentary_pdf", SIX[z], [STORED[z]])
+                        ]
+
+
+def test_the_six_stand_within_each_role_in_the_order_of_the_commentary() -> None:
+    # 4700.00's reading order: Z37, Z38, Z01, Z39, Z02, Z03 on p. 4, Z04, Z40, Z41, Z05, Z42 on p. 5, then p. 6
+    today = {role: [line.split()[1] for line in OUTLINE[("4700.00",)]["4700.00"] if line.startswith(role)] for role in ROLE_BOXES}
+    expected = {
+        "grund": ["Z37", "Z38", "Z39", "Z02", "Z04", "Z40", "Z41", "Z42"],
+        "inkrafttreten": ["Z37", "Z38", "Z39", "Z40", "Z41", "Z05", "Z42"],
+        "folge": ["Z37", "Z38", "Z39", "Z03", "Z40", "Z41", "Z42", "Z14"],
+        "vorgeschichte": ["Z37", "Z38", "Z01", "Z39", "Z40", "Z41", "Z42", "Z09", "Z10"],
+    }
+    for role, order in expected.items():
+        built = answer(["4700.00"], with_the_six({z: (role, OFFERED[z][0]["option"]) for z in SIX}))
+        shown = {r: [row_of(c) for c in cards(built) if c.role == r] for r in ROLE_BOXES}
+        assert shown == {**today, role: order}
+        assert [z for z in order if z not in SIX] == today[role]
 
 
 def test_a_repeated_in_force_sentence_is_bound_to_its_own_section() -> None:
@@ -379,7 +457,7 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
 # the state of the check per block, counted by hand from Erhan's decisions (approvals.json):
 # found, shown, read and not shown, blocked by class; every other count is 0
 CHECKS = {
-    "4700.00": ("incomplete", {"found": 16, "shown": 8, "not_shown": 5, "no_link": 3}),
+    "4700.00": ("incomplete", {"found": 22, "shown": 8, "not_shown": 5, "undecided": 6, "no_link": 3}),
     "1368.00": ("complete", {"found": 9, "shown": 8, "not_shown": 1}),
     "1012.00": ("complete", {"found": 2, "shown": 2}),
     "1745.00": ("complete", {"found": 2, "shown": 2}),

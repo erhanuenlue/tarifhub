@@ -6,7 +6,7 @@ import { vi } from "vitest";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
 import { StoredRunPage, StoredRunView } from "@/components/analyst/StoredRunView";
-import { CHECK_HEADING, DIFFERENCE_HEADING } from "@/lib/evidence";
+import { CHECK_HEADING, CHECK_SCOPE, DIFFERENCE_HEADING, FOUND_LABEL, LIST_NOTE } from "@/lib/evidence";
 import {
   APPROVALS_LINE,
   finalView,
@@ -182,6 +182,19 @@ describe("a stored product run", () => {
     expect(answer.querySelector('[data-testid="notice-check"]')).toBeNull();
     expect(answer.textContent).not.toContain(CHECK_HEADING);
     expect(answer.textContent).not.toContain(DIFFERENCE_HEADING);
+  });
+
+  it.each([["P04", P04], ["P05", P05]])("%s shows neither of the fixed lines that came later, and that day's label of the search", (_cell, raw) => {
+    render(<StoredRunView run={product(raw)} />);
+    const answer = screen.getByTestId("evidence-answer");
+    const quotes = within(answer).getAllByTestId("commentary-text").map((q) => q.textContent ?? "");
+    if (raw === P04) expect(quotes.filter((q) => q.includes("•"))).toHaveLength(2); // T15, under 1368.00 and the pair
+    expect(within(answer).queryAllByTestId("list-note")).toHaveLength(0);
+    expect(within(answer).queryAllByTestId("check-scope")).toHaveLength(0);
+    for (const line of [LIST_NOTE, CHECK_SCOPE, FOUND_LABEL]) expect(answer.textContent).not.toContain(line);
+    for (const found of within(answer).getAllByTestId("commentary-found")) {
+      expect(found.textContent).toMatch(/^Von der Suche gefunden: (alle Teile|einzelne Teile|kein Teil|nicht ermittelt)$/);
+    }
   });
 
   it("pair B's text cards stand with both wordings, without the computed difference; no approvals line", () => {

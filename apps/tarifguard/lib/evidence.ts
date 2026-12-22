@@ -47,14 +47,14 @@ export type NoticeCode = keyof typeof NOTICES;
 export const CHECK_STATES = {
   not_checked: "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
   nothing_found: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-  complete: "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
-  incomplete: "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+  complete: "Vollständig geprüft: jeder Satz im Freigabebogen wurde gelesen und entschieden",
+  incomplete: "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden",
 } as const;
 export type CheckState = keyof typeof CHECK_STATES;
 
 /** The counts of a check, in the order shown, with their fixed labels (evidence_answer.CHECK_COUNTS). */
 export const CHECK_COUNTS = {
-  found: "gefunden",
+  found: "Sätze im Freigabebogen",
   shown: "gezeigt",
   not_shown: "gelesen und nicht gezeigt",
   void: "freigegeben, passt nicht mehr zu den Quellen",
@@ -65,6 +65,9 @@ export const CHECK_COUNTS = {
 } as const;
 export type CheckCountKey = keyof typeof CHECK_COUNTS;
 export const CHECK_HEADING = "Stand der Prüfung";
+/** Stands with the counts of a live answer: they count the approval sheet, not the commentary. */
+export const CHECK_SCOPE =
+  "Der Freigabebogen umfasst nicht den ganzen Kommentar: Ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt.";
 /** The notices that stand where a role has no approved sentence: only they carry a case. The role
  * folge has none, because the approval sheet offers it on single rows only. */
 export const ROLE_NOTICES: NoticeCode[] = ["no_reason", "no_in_force", "no_connection", "no_history"];
@@ -576,4 +579,15 @@ export function problemTitle(status: number): string {
  * the question asked. */
 export const UNREADABLE = "Antwort nicht lesbar: sie entspricht nicht dem Format evidence-answer/1 und wird nicht gezeigt";
 
-export const FOUND_LABEL = "Von der Suche gefunden";
+/** Before a sentence's place in the simple search (evidence_answer.SEARCH_K passages): the values
+ * after it are the answer's own (Found). */
+export const FOUND_LABEL = "Unter den ersten zehn Suchtreffern";
+/** The same label as the page showed it on 20 December 2026: a stored answer keeps it. */
+export const STORED_FOUND_LABEL = "Von der Suche gefunden";
+
+/** Under a quoted list of the commentary in a live answer: it is approved and shown whole. */
+export const LIST_NOTE = "Ganze Aufzählung des Kommentars: Nicht jeder Punkt muss die gefragte Position betreffen.";
+/** A quoted sentence that is a list holds the bullets its page prints (evidence_cut.py). */
+export function isList(text: string): boolean {
+  return text.includes("•");
+}

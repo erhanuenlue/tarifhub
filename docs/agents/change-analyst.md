@@ -372,12 +372,21 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 - On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box.
 - The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
   `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
-- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered only on the rows declared in
-  `approval_sheet.FOLLOW_UPS`, by position and text hash. A block's checksum covers its roles, so an offer on every row
-  would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
+- Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows.
+- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on nine rows, all declared in `approval_sheet.py` by
+  position and text hash: the three of `FOLLOW_UPS` and the six of `SECTION_SENTENCES`. A block's checksum covers its roles,
+  so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md).
-- The search comparison of 2026-12-21 reads its own copy of that day's approvals file
-  (`docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json`). Never replace that copy.
+- The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
+  both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
+  SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,
+  `block1` and `console`. The build stops where an entry is not exactly one sentence that is new for its position, with a
+  bridge the rules find and a certain cut. Erhan then ticks the new blocks.
+- Row and text IDs are only ever appended: a stored run and every approval name a row by its ID. Never put an entry of
+  `SECTION_SENTENCES` before another or take one out; `test_stored_runs.py` shows that renumbered rows withhold every product run.
+- Dated states of the approvals file are kept as copies, and counts and tests read them there. Never replace
+  `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21) or
+  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json` (read by `human-ratings/recount.py`).
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 
