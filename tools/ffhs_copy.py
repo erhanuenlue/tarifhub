@@ -214,8 +214,9 @@ def encoded(text: str, start: int, end: int) -> bool:
     run = text[a:b]
     if text[max(0, a - 7) : a] == "base64,":
         return True
-    if len(run) < 40:
-        return False
+    segment = text[a:start].rpartition("/")[2] + text[start:end] + text[end:b].partition("/")[0]
+    if len(run) < 40 or (len(segment) > 5 and segment.isalpha() and segment[1:] in (segment[1:].lower(), segment[1:].upper())):
+        return False  # a whole part of a path that is a word, whatever long hash stands beside it
     kinds = [next((k for test, k in _CLASSES if test(c)), c) for c in run]
     changes = sum(x != y for x, y in itertools.pairwise(kinds))  # words keep one kind of letter, base64 does not
     return changes / len(run) > 0.3 or (len(run) >= 100 and max(map(len, run.split("/"))) > 50)

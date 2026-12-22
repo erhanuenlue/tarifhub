@@ -496,7 +496,10 @@ class ContainerTools(Case):
                 with self.subTest(text):
                     self.assertEqual(fc.tool_hits(text), [])
         path = f"/usr/local/share/{WORD.lower()}/configuration/settings/production/environment/values/defaults/region/zone/site"
-        self.assertEqual(len(fc.tool_hits(path)), 1)
+        digest = "3f2a9b1c4d5e6f708192a3b4c5d6e7f8" * 2
+        for real in (path, f"/var/lib/{WORD.lower()}/containers/{digest}/{digest}", f"lib/{WORD}files/{digest}"):
+            with self.subTest(real):
+                self.assertEqual(len(fc.tool_hits(real)), 1)
 
     def test_a_finding_carries_origin_and_kind_and_never_the_text(self):
         files = {"docs/new.md": f"secret plan with {WORD}\n", "db/old.sql": f"-- {WORD}\n", "db/changed.sql": f"-- {WORD} 2\n", "docs/p.png": shot(WORD)}
