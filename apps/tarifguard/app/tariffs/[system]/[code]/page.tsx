@@ -1,12 +1,13 @@
 import { notFound } from "next/navigation";
 
 import { DetailPanel } from "@/components/DetailPanel";
-import { getExplain, getTariff, ServingError, ServingUnavailable, type TariffRecord } from "@/lib/api";
+import { getExplain, getTariff, ServingError, type TariffRecord } from "@/lib/api";
 
 /**
  * Frozen-record detail (server component). Fetches the record on the server so
  * SERVING_BASE_URL stays server-side, then best-effort enriches it with the deterministic
- * explain endpoint (version history + cross-system presence). A missing record is a 404.
+ * explain endpoint (version history + cross-system presence). A missing record is a 404; any other
+ * failure of the data service shows the fixed sentence of its ServingError.
  */
 export default async function DetailPage({
   params,
@@ -22,7 +23,7 @@ export default async function DetailPage({
     record = await getTariff(sys, cod);
   } catch (err) {
     if (err instanceof ServingError && err.status === 404) notFound();
-    if (err instanceof ServingUnavailable) {
+    if (err instanceof ServingError) {
       return <p role="alert" className="blocked rounded-md px-3 py-2 text-sm">{err.message}</p>;
     }
     throw err;

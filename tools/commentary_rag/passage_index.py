@@ -1690,9 +1690,10 @@ class PassageIndex:
     ) -> IngestReport:
         """Add, correct or confirm ``sources`` in a new development revision, if anything changed.
 
-        Locked sources are skipped unread; a source locked since the last revision is withdrawn;
-        sections the list locks are left out. Refuses (nothing published) when a source fails
-        its hash, cannot be parsed, or the development revision was built with other settings.
+        Locked sources are skipped unread; a source locked since the last revision, by the list or by
+        a date stated now (:meth:`_locks`), is withdrawn; sections the list locks are left out.
+        Refuses (nothing published) when a source fails its hash, cannot be parsed, or the
+        development revision was built with other settings.
         """
 
         if not isinstance(exclusions, ExclusionList):
@@ -1709,8 +1710,8 @@ class PassageIndex:
                         f"({built[:12]}); a rebuild under new settings needs a new schema"
                     ]
                 )
-        locks = [exclusions.lock(s.sha256, s.effective_dates) for s in sources]
-        unlocked = [s for s, lock in zip(sources, locks, strict=True) if lock is None]
+        locks = self._locks(sources, exclusions)
+        unlocked = [s for s in sources if locks[s.sha256] is None]
         self._check_stored_dates(unlocked)
         parsed = self._parse_all(unlocked)
         for item in parsed.values():
@@ -1728,7 +1729,8 @@ class PassageIndex:
         )
         with self._db.transaction():
             self._check_stored_dates(unlocked)  # again under the lock: another ingest may have
-            return self._publish_development(  # recorded these bytes since the first check
+            locks = self._locks(sources, exclusions)  # recorded these bytes since the first check
+            return self._publish_development(
                 sources, locks, parsed, exclusions, note, embedded
             )
 
@@ -1819,6 +1821,23 @@ class PassageIndex:
                     problems.append(f"{label}: {d!r} is not an ISO date")
         if problems:
             raise PassageIndexError(problems)
+
+    def _locks(
+        self, sources: Sequence[Source], exclusions: ExclusionList
+    ) -> dict[str, Exclusion | None]:
+        """The lock of each document, by hash, judged by every effective date that a source of this
+        ingest or the index states for its bytes: one locked date locks the document, whichever
+        source states it."""
+
+        stated: dict[str, set[str]] = {}
+        for s in sources:
+            stated.setdefault(s.sha256, set()).update(s.effective_dates)
+        for sha, dates in stated.items():
+            for row in self._db.rows(
+                "SELECT effective_dates FROM {p}document WHERE document_sha256 = %s", (sha,)
+            ):
+                dates.update(json.loads(row["effective_dates"]))
+        return {sha: exclusions.lock(sha, sorted(dates)) for sha, dates in stated.items()}
 
     def _check_stored_dates(self, sources: Sequence[Source]) -> None:
         """Refuse when the index holds another publication date for a source's bytes.
@@ -1996,7 +2015,7 @@ class PassageIndex:
     def _publish_development(  # noqa: PLR0913 - the plan of one ingest
         self,
         sources: list[Source],
-        locks: list[Exclusion | None],
+        locks: dict[str, Exclusion | None],
         parsed: dict[str, _Parsed],
         exclusions: ExclusionList,
         note: str | None,
@@ -2007,8 +2026,9 @@ class PassageIndex:
         outcomes: list[DocumentOutcome] = []
         new_documents: dict[str, dict] = {}
         removed: set[str] = set()
-        for source, lock in zip(sources, locks, strict=True):
+        for source in sources:
             sha = source.sha256
+            lock = locks[sha]
             if lock is not None:
                 outcomes.append(_outcome(source, "skipped_locked", reason=lock.reason))
                 continue
@@ -2058,7 +2078,9 @@ class PassageIndex:
             if action == "added" and stored is not None:
                 new_documents[sha] = stored
         for sha, document in sorted(members.items()):
-            lock = exclusions.lock(sha, json.loads(document["effective_dates"]))
+            lock = locks.get(sha) or exclusions.lock(
+                sha, json.loads(document["effective_dates"])
+            )
             if lock is not None and sha not in removed:
                 removed.add(sha)
                 outcomes = [o for o in outcomes if o.document_sha256 != sha]

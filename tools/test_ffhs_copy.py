@@ -14,15 +14,20 @@ so that no file of the repository holds them.
 from __future__ import annotations
 
 import base64
+import bz2
+import contextlib
 import datetime
+import gzip
 import importlib
 import io
+import lzma
 import os
 import re
 import shutil
 import struct
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 import zipfile
@@ -73,6 +78,28 @@ def gif(*frames: bytes, side: int = 1) -> bytes:
     body = b"".join(b"\x21\xf9\x04\0\x0a\0\0\0" + b"\x2c" + struct.pack("<HHHH", 0, 0, side, side) + b"\0\x07"
                     + b"".join(bytes([len(f[i : i + 255])]) + f[i : i + 255] for i in range(0, len(f), 255)) + b"\0" for f in frames)
     return head + body + b"\x3b"
+
+
+def zipped(members: dict[str, str | bytes], encrypted: bool = False) -> bytes:
+    """A ZIP archive; `encrypted` sets the flag of an encrypted member in both of its headers."""
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as archive:
+        for name, content in members.items():
+            archive.writestr(name, content)
+    data = bytearray(buf.getvalue())
+    for header, flag in ((b"PK\x03\x04", 6), (b"PK\x01\x02", 8)):
+        if encrypted:
+            data[data.index(header) + flag] |= 1
+    return bytes(data)
+
+
+def tarred(name: str, content: bytes) -> bytes:
+    buf = io.BytesIO()
+    with tarfile.open(fileobj=buf, mode="w") as archive:
+        info = tarfile.TarInfo(name)
+        info.size = len(content)
+        archive.addfile(info, io.BytesIO(content))
+    return buf.getvalue()
 
 
 def write(root: Path, files: dict[str, str | bytes]) -> None:
@@ -182,6 +209,15 @@ class Excluded(Case):
         self.assertFinding(findings, "excluded", ".claude/skills/grill/SKILL.md")
         self.assertEqual(len(findings), 1)
 
+    def test_a_skills_folder_fails_at_every_depth_and_in_every_spelling(self):
+        for n, rel in enumerate(("apps/x/.claude/skills/a/SKILL.md", ".Claude/Skills/a.md", "a/b/.CLAUDE/skills/c.md")):
+            with self.subTest(rel):
+                findings = fc.rule_excluded(self.folder({rel: "skill\n"}, f"copy{n}"))
+                self.assertFinding(findings, "excluded", rel, 0, "agent skills")
+                self.assertEqual(len(findings), 1)
+        near = {".claude/skills.md": "x\n", "docs/.claude/agents/skills/a.md": "x\n", "x.claude/skills/a.md": "x\n", "skills/.claude/a.md": "x\n"}
+        self.assertEqual(fc.rule_excluded(self.folder(near, "near")), [])
+
     def test_every_entry_names_the_decision_it_rests_on(self):
         for path, why in {**fc.EXCLUDE, **fc.KEEP}.items():
             self.assertRegex(why, r"Dec 2026|issue #\d+|same brief", path)
@@ -199,6 +235,94 @@ class Excluded(Case):
         self.assertTrue(fc.under("docs/evidence/2026-01-01-x/measurement/new/a.json", "docs/evidence/*/measurement"))
         self.assertFalse(fc.under("docs/evidence/measurement/a.json", "docs/evidence/*/measurement"))
         self.assertFalse(fc.under("docs/evidence/a/b/measurement/c.json", "docs/evidence/*/measurement"))
+
+
+class Inventory(Case):
+    """The folder holds exactly the files of its commit."""
+
+    def exported(self, files: dict[str, str | bytes], force: tuple[str, ...] = ()) -> fc.Copy:
+        repo, _ = make_repo(self.tmp, files, force)
+        out = self.tmp / "out"
+        out.mkdir()
+        fc.export(repo, "HEAD", out)
+        return fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD"))
+
+    def again(self, copy: fc.Copy) -> list[tuple[str, str]]:
+        return [(f.path, f.message) for f in fc.rule_inventory(fc.Copy.load(copy.root, copy.repo, copy.commit))]
+
+    def test_each_difference_is_one_finding(self):
+        copy = self.exported({"a.md": "a\n", "b.md": "b\n", "c.sh": "c\n", "d.md": "d\n"})
+        self.assertEqual(self.again(copy), [])
+        write(copy.root, {"a.md": "A\n", "new/e.md": "e\n"})
+        (copy.root / "b.md").unlink()
+        (copy.root / "c.sh").chmod(0o755)
+        self.assertEqual(self.again(copy), [("a.md", "its content differs from the commit's"), ("b.md", "missing in the folder"),
+                                            ("c.sh", "its executable bit differs from the commit's"), ("new/e.md", "not in the commit")])
+
+    def test_only_the_owners_executable_bit_counts(self):
+        repo, _ = make_repo(self.tmp, {"run.sh": "x\n", "a.md": "a\n"})
+        (repo / "run.sh").chmod(0o755)
+        run_git(repo, "commit", "-q", "-a", "-m", "mode")
+        out = self.tmp / "out"
+        out.mkdir()
+        fc.export(repo, "HEAD", out)
+        copy = fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD"))
+        for script, page in ((0o755, 0o644), (0o700, 0o600), (0o775, 0o664), (0o744, 0o655)):
+            (out / "run.sh").chmod(script)
+            (out / "a.md").chmod(page)
+            self.assertEqual(self.again(copy), [], (oct(script), oct(page)))
+        (out / "run.sh").chmod(0o655)
+        self.assertEqual(self.again(copy), [("run.sh", "its executable bit differs from the commit's")])
+
+    def test_protected_and_excluded_paths_are_neither_missed_nor_read(self):
+        copy = self.exported({".env": "VALUE=1\n", ".claude/skills/a.md": "x\n", "a.md": "a\n"}, force=(".env",))
+        self.assertEqual(copy.files, ["LICENSE", "a.md"])
+        self.assertEqual(self.again(copy), [])
+        write(copy.root, {".env": "VALUE=2\n", ".claude/skills/b.md": "x\n"})  # the rules protected and excluded report them
+        read = Path.read_bytes
+        with mock.patch.object(Path, "read_bytes", lambda path: self.fail(f"{path} was read") if path.name == ".env" else read(path)):
+            self.assertEqual(self.again(copy), [])
+
+    def test_two_names_that_a_disk_takes_for_one_are_found(self):
+        repo, _ = make_repo(self.tmp, {"one.md": "one\n", "two.md": "two\n"})
+        for name, source in (("docs/Note.md", "one.md"), ("docs/note.md", "two.md")):  # by the index: no work tree is needed
+            run_git(repo, "update-index", "--add", "--cacheinfo", f"100644,{run_git(repo, 'rev-parse', f'HEAD:{source}')},{name}")
+        run_git(repo, "commit", "-q", "-m", "two names")
+        out, real = self.tmp / "out", fc.safe_join
+        out.mkdir()
+        with mock.patch.object(fc, "safe_join", lambda root, rel: real(root, rel.replace("Note", "note"))):  # what such a disk does
+            fc.export(repo, "HEAD", out)
+        self.assertEqual(self.again(fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD"))), [("docs/Note.md", "missing in the folder")])
+
+    def test_a_replaced_object_changes_no_byte_and_no_history(self):
+        repo, first = make_repo(self.tmp, {"a.md": "what the commit holds\n"})
+        other = self.tmp / "other.md"
+        other.write_text("something else\n")
+        run_git(repo, "replace", run_git(repo, "rev-parse", "HEAD:a.md"), run_git(repo, "hash-object", "-w", str(other)))
+        head = run_git(repo, "rev-parse", "HEAD")
+        run_git(repo, "replace", "--graft", head)  # and the commit has no parent any more
+        out = self.tmp / "out"
+        out.mkdir()
+        fc.export(repo, head, out)
+        self.assertEqual((out / "a.md").read_text(), "what the commit holds\n")
+        self.assertTrue(fc.is_ancestor(repo, first, head))
+        self.assertEqual(fc.git(repo, "cat-file", "blob", f"{head}:a.md"), b"what the commit holds\n")
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_no_git_call_reads_replaced_objects(self):
+        calls, popen = [], subprocess.Popen  # subprocess.run starts its programs with it too
+        repo, base = make_repo(self.tmp, {**CLEAN, ".gitignore": "*.x\n"})
+
+        def seen(args, *rest, **options):
+            calls.append(list(args))
+            return popen(args, *rest, **options)
+
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
+                mock.patch("sys.stdout", io.StringIO()), mock.patch.object(subprocess, "Popen", seen):
+            fc.main(["--repo", str(repo), "build", "--commit", "HEAD", "--out", str(self.tmp / "delivered")])
+        of_git = [c for c in calls if c[0] == "git"]
+        self.assertLess({"ls-tree", "cat-file", "merge-base", "rev-parse", "check-ignore"}, {word for c in of_git for word in c})
+        self.assertEqual([c for c in of_git if c[1] != "--no-replace-objects"], [])
 
 
 class Protected(Case):
@@ -236,6 +360,56 @@ class Protected(Case):
         self.assertFinding(findings, "protected", "sub/.env.production", text="not read")
         self.assertFinding(findings, "protected", "hosts-link")
 
+
+    SHEET = "Hinweis;X58 war falsch\n\nanswer_id;urteil;bemerkung\nX58;falsch;geheim\n"
+
+    def test_a_raters_sheet_fails_by_its_name_and_is_not_read(self):
+        names = ("ursachen-E1.csv", "notebooks/z6-change-analyst/daten/bewertung-E2.csv", "docs/Bewertung-E1.CSV", "tools/commentary_rag/z4/bewertung-E1.csv")
+        copy = self.folder(dict.fromkeys(names, "x\n"))
+        self.assertTrue(any(fc.under(names[1], k) for k in fc.KEEP))
+        findings = fc.rule_protected(copy)
+        for rel in names:
+            self.assertFinding(findings, "protected", rel, 0, "rater's sheet in the copy (not read)")
+            with self.assertRaises(fc.Refused):
+                copy.read(rel)
+        self.assertEqual(len(findings), len(names))
+
+    def test_a_tracked_raters_sheet_is_not_exported_and_not_counted(self):
+        repo, base = make_repo(self.tmp, {"a.csv": "a\n", "daten/ursachen-E1.csv": self.SHEET})
+        out = self.tmp / "out"
+        out.mkdir()
+        findings, _ = fc.export(repo, "HEAD", out)
+        self.assertFinding(findings, "protected", "daten/ursachen-E1.csv", 0, "not copied, not read")
+        self.assertFalse((out / "daten").exists())
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc, "git", side_effect=fc.git) as git:
+            self.assertNotIn("daten/ursachen-E1.csv", fc.file_stats(repo, "HEAD", None))
+        diff = next(call.args for call in git.call_args_list if call.args[1] == "diff")
+        self.assertIn(":(exclude,literal)daten/ursachen-E1.csv", diff)
+
+    def test_a_raters_sheet_fails_by_its_header_under_any_name(self):
+        sheets = {
+            "notebooks/z6-change-analyst/daten/antworten.csv": self.SHEET, "a.CSV": '\ufeff"nr","answer_id","urteil"\n1,X58,falsch\n',
+            "b.tsv": "answer_id\turteil\nX58\tfalsch\n", "c.csv": self.SHEET.encode("utf-16"), "d.csv": self.SHEET.replace("\n", "\r\n"),
+            "e.zip": zipped({"daten/f.csv": self.SHEET}), "g.zip": zipped({"daten/bewertung-E1.csv": "x\n"})}
+        copy = self.folder({**sheets, "h.csv": "frage;antwort\nanswer_id im Text;ja\n"})
+        findings = [*fc.rule_protected(copy), *fc.rule_course_name(copy, self.programs)]
+        self.assertEqual({f.path for f in findings if f.rule == "protected"}, set(sheets))
+        self.assertFalse([str(f) for f in findings if "X58" in str(f) or "falsch" in str(f)])
+
+    def test_a_raters_sheet_fails_whatever_its_suffix_says(self):
+        sheets = {"notebooks/z6-change-analyst/daten/antworten.txt": self.SHEET, "a": self.SHEET.encode("utf-16"), "b.md": '"nr","answer_id","urteil",\n1,X58,falsch,\n',
+                  "c.csv.bak": "answer_id\turteil\nX58\tfalsch\n", "d.zip": zipped({"antworten.txt": self.SHEET})}
+        code = {"e.py": 'FIELDS = ("answer_id", "urteil")\nfor answer_id, urteil in rows:\n    answer_id, urteil = 1, 2\n    print(\n        "answer_id",\n    )\n',
+                "f.md": "The columns answer_id, urteil and\nnr, answer_id, urteil are named here.\n\nanswer_id\n", "g.json": '{"answer_id": 1, "urteil": 2}\n',
+                "h.txt": "answer_id;\n"}
+        copy = self.folder({**sheets, **code})
+        findings = [*fc.rule_protected(copy), *fc.rule_course_name(copy, self.programs)]
+        self.assertEqual({f.path for f in findings if f.rule == "protected"}, set(sheets))
+        self.assertFalse([str(f) for f in findings if "X58" in str(f) or "falsch" in str(f)])
+
+    def test_the_invented_example_passes(self):
+        rel = "tools/commentary_rag/z4/beispiel/bewertung-E1.csv"
+        self.assertEqual(fc.rule_protected(self.folder({rel: self.SHEET})), [])
 
     def test_no_rule_reads_a_protected_file(self):
         copy = self.folder({**CLEAN, "README.md": "[x](x.local.md) [y](docs/.env.y.md)\n", "x.local.md": "secret\n", "docs/.env.y.md": "secret\n",
@@ -345,12 +519,158 @@ class CourseName(Case):
         findings = fc.rule_course_name(self.folder({"n.ipynb": nb}), self.programs)
         self.assertFinding(findings, "course-name", "n.ipynb", 0, "cell 1")
 
+    def test_the_name_under_markdown_or_html_marks_fails(self):
+        first, second, rest = LONG.split("-")[0], LONG.split("-")[1].split(" ")[0], LONG.split(" ", 1)[1]
+        for text in (f"{first}-**{second}** {rest}", f"**{first}-{second}** _{rest}_", f"{first}-<b>{second}</b> {rest}", f"{first}-{second}<br>{rest}",
+                     f"[{first}-{second}](x.md) {rest}", f"{first}&#8209;{second}&nbsp;{rest}", f"{first}-{second[:3]}&shy;{second[3:]} {rest}",
+                     f"`{first}`-`{second}` {rest}", f"{SHORT[:1]}<b>{SHORT[1:]}</b>", f"{first}\\-{second} {rest}"):
+            with self.subTest(text):
+                self.assertEqual(fc.course_lines(f"one\n\n{text}\n"), [3])
+
+    def test_the_name_across_a_line_end_fails_with_and_without_a_hyphen(self):
+        first, second, rest = LONG.split("-")[0], LONG.split("-")[1].split(" ")[0], LONG.split(" ", 1)[1]
+        for text in (f"{first}-{second[:3]}-\n{second[3:]} {rest}", f"{first}-{second[:3]}\n{second[3:]} {rest}", f"{first}-{second[:3]}-\n  {second[3:]}\n{rest}",
+                     f"{first}-{second} {rest[:4]}-\r\n{rest[4:]}", f"# {first}-{second}\n# {rest}", f"> {first}-{second[:3]}-\n> {second[3:]} {rest}",
+                     f"> {first}-{second}\n>{rest}", f"{SHORT[:2]}\n{SHORT[2:]}", f"KI-gest\u00fc-\ntzte {rest}", f" * {first}-**{second}**\n * {rest}"):
+            with self.subTest(text):
+                self.assertEqual(fc.course_lines(f"one\n{text}\n"), [2])
+
+    def test_the_name_across_an_html_line_break_fails(self):
+        for tag in ("<br>", "<br/>", "<BR />", "<br>\n", "<w:br/>"):
+            for text in (f"{LONG[:6]}-{tag}{LONG[6:]}", f"{LONG[:6]}{tag}{LONG[6:]}", f"{LONG[:6]}-{tag}{LONG[6:].replace(' ', tag, 1)}"):
+                with self.subTest(text):
+                    self.assertEqual(fc.course_lines(f"one\n{text}\n"), [2])
+
+    def test_near_words_pass_with_marks_and_line_ends(self):
+        for text in ("praise\nraise", "AI\nsearch", "AI-as\u00adsisted search", "**AI**, as\nsisted by a tool", "AI-as" + "sisted\n\n- search", "KI\nseit 2026"):
+            with self.subTest(text):
+                self.assertEqual(fc.course_lines(text), [])
+
     def test_the_files_of_this_ticket_hold_no_name(self):
         for rel in ("tools/ffhs_copy.py", "tools/test_ffhs_copy.py", "tools/submission_check.py", "ABGRENZUNG.md"):
             path = fc.REPO / rel
             if path.exists():
                 self.assertEqual(fc.course_lines(path.read_text(encoding="utf-8")), [], rel)
                 self.assertFalse(fc.names_course(rel), rel)
+
+
+class Reading(Case):
+    """One reading of the files for all rules: encodings, archives, notebooks, PDF pages."""
+
+    KEY = f"aws_access_key_id = {AWS_SHAPE}\n"
+
+    def found(self, files: dict[str, str | bytes], name: str = "copy") -> list[fc.Finding]:
+        copy = self.folder({**files, ".gitleaks.toml": GITLEAKS_TOML}, name)
+        return [*fc.rule_course_name(copy, self.programs), *fc.rule_container_tools(copy, self.programs), *fc.rule_secret_scan(copy, self.programs)]
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_utf16_is_text_with_and_without_a_byte_order_mark(self):
+        text = f"eine Zeile f\u00fcr \u201edas\u201c\n{LONG}\n{WORD}\n{self.KEY}"
+        for name, encoding in (("bom", "utf-16"), ("le", "utf-16-le"), ("be", "utf-16-be")):
+            with self.subTest(name):
+                self.assertEqual(fc.decode(text.encode(encoding)), text)
+                findings = self.found({"a.txt": text.encode(encoding)}, name)
+                self.assertEqual([(f.rule, f.line) for f in findings], [("course-name", 2), ("container-tools", 3), ("secret-scan", 4)])
+                self.assertFalse([str(f) for f in findings if AWS_SHAPE in str(f)])
+
+    def test_a_binary_file_is_no_utf16_text(self):
+        for data in (b"\0\x01" + b"abc" * 9, bytes(range(256)) * 4, struct.pack("<40H", *range(40)), b"\0" * 64, struct.pack("<20f", *range(20)),
+                     "\u6f22\u5b57".encode("utf-16-le") * 20 + b"\0\0"):
+            with self.subTest(data[:8]):
+                self.assertIsNone(fc.decode(data))
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_an_archive_is_known_by_its_bytes_and_every_text_in_it_is_read(self):
+        members = {"a/notes.md": f"# Notes\n{LONG}\n", "run.txt": f"{WORD} ps\n", "conf.ini": self.KEY, "u.txt": LONG.encode("utf-16-le")}
+        for name in ("archive.zip", "archive.dat", "archive.md", "book.xlsx"):
+            with self.subTest(name):
+                findings = self.found({name: zipped(members)}, name)
+                for rule, member in (("course-name", "a/notes.md"), ("container-tools", "run.txt"), ("secret-scan", "conf.ini"), ("course-name", "u.txt")):
+                    self.assertFinding(findings, rule, name, 0, f"member {member}")
+                self.assertFalse([str(f) for f in findings if AWS_SHAPE in str(f)])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_word_split_over_two_runs_is_found(self):
+        def runs(text: str, at: int) -> str:
+            return f"<w:p><w:r><w:t>{text[:at]}</w:t></w:r><w:r><w:t>{text[at:]}</w:t></w:r></w:p>"
+
+        document = "<w:document>" + runs(LONG, 6) + runs(WORD, 3) + runs(self.KEY.strip(), 30) + "</w:document>"
+        findings = self.found({"report.docx": zipped({"word/document.xml": document})})
+        self.assertEqual({f.rule for f in findings if "word/document.xml" in f.message}, {"course-name", "container-tools", "secret-scan"})
+        cells = "<sst><si><t>AI-" + "as" + "sisted</t></si><si><t>soft" + "ware course</t></si></sst>"  # two cells, one after the other
+        self.assertFinding(self.found({"book.xlsx": zipped({"xl/sharedStrings.xml": cells})}, "cells"), "course-name", "book.xlsx", 0, "sharedStrings.xml")
+        self.assertEqual(self.found({"book.xlsx": zipped({"xl/a.xml": "<t>a harbour</t>", "xl/b.bin": b"\0\x01\x02", "xl/c/": ""})}, "plain"), [])
+
+    def test_an_archive_that_cannot_be_read_fails(self):
+        plain = zipped({"a.txt": "plain\n"})
+        damaged = bytearray(zipped({"a.txt": "plain text " * 50}))
+        damaged[40:50] = b"\xff" * 10
+        archives = {
+            "encrypted.zip": zipped({"a.txt": "plain\n"}, encrypted=True), "nested.zip": zipped({"inner.dat": plain}), "damaged.zip": bytes(damaged),
+            "cut.zip": plain[:30], "no.xlsx": b"no archive", "a.gz": gzip.compress(b"plain"), "b.log": bz2.compress(b"plain"), "c.xz": lzma.compress(b"plain"),
+            "d.7z": b"7z\xbc\xaf\x27\x1c\0\4" + b"\0" * 24, "e.tar": tarred("a.txt", b"plain"), "f.tgz": gzip.compress(tarred("a.txt", b"plain")),
+            "g.zip": zipped({"inner.txt": gzip.compress(b"plain")}), "h.dat": zipped({"inner.bin": tarred("a.txt", b"plain")})}
+        findings = fc.rule_course_name(self.folder({**archives, "plain.zip": plain}), self.programs)
+        self.assertEqual({f.path for f in findings}, set(archives))
+        self.assertFalse([f.message for f in findings if "not searched" not in f.message])
+
+    def test_an_archive_that_ends_in_a_zip_is_known_by_its_first_bytes(self):
+        inner = zipped({"test.txt": "plain\n"})
+        self.assertEqual(fc.archive_format(tarred("a.zip", inner)), "tar")
+        self.assertEqual(fc.archive_format(gzip.compress(b"plain") + inner), "gzip")
+        self.assertEqual(fc.archive_format(b"a text before it\n" + inner), "ZIP")
+        self.assertFinding(fc.rule_course_name(self.folder({"a.tar": tarred("a.zip", inner)}), self.programs), "course-name", "a.tar", 0, "tar; not searched")
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_notebook_and_a_pdf_in_an_archive_are_read_like_the_files(self):
+        notebook = '{"cells": [{"cell_type": "code", "source": ["ONE", "TWO"], "outputs": []}, {"cell_type": "code", "source": ["KEY1", "KEY2"]}]}'
+        for old, new in (("ONE", LONG[:6]), ("TWO", LONG[6:]), ("KEY1", self.KEY[:29]), ("KEY2", self.KEY[29:].strip())):
+            notebook = notebook.replace(old, new)
+        pdf = fake_pdf(f"a page\f{self.KEY}", shot("a page"), shot(WORD))
+        findings = self.found({"a.zip": zipped({"x/n.ipynb": notebook, "p.pdf": pdf})})
+        self.assertEqual({(f.rule, f.message) for f in findings}, {
+            ("course-name", "member x/n.ipynb: cell 1 names the earlier course"), ("secret-scan", "member x/n.ipynb: cell 2: gitleaks rule aws-access-token"),
+            ("secret-scan", "member p.pdf: page 2: gitleaks rule aws-access-token"), ("container-tools", "the member p.pdf: page 2 shows the word")})
+        plain = zipped({"report.pdf": fake_pdf("hello", shot("hello")), "n.ipynb": '{"cells": []}'})
+        self.assertEqual(self.found({"plain.zip": plain}, "plain"), [])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_key_that_only_the_decoded_view_shows_fails_with_file_and_place(self):
+        cell = '{"cells": [{"cell_type": "markdown", "source": ["ok"]}, {"cell_type": "code", "source": ["aws_access_key_id = KEY1", "KEY2"], "outputs": []}]}'
+        findings = self.found({
+            "n.ipynb": cell.replace("KEY1", AWS_SHAPE[:9]).replace("KEY2", AWS_SHAPE[9:]), "slides.pdf": fake_pdf(f"a page\f\n{self.KEY}", shot("a page")),
+            "book.xlsx": zipped({"xl/sharedStrings.xml": f"<sst><t>{self.KEY}</t></sst>"}), "plain.txt": "nothing\n"})
+        self.assertEqual({(f.path, f.line, f.message) for f in findings}, {
+            ("n.ipynb", 0, "cell 2: gitleaks rule aws-access-token"), ("slides.pdf", 0, "page 2: gitleaks rule aws-access-token"),
+            ("book.xlsx", 0, "member xl/sharedStrings.xml: gitleaks rule aws-access-token")})
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_decoded_views_are_scanned_with_the_repositorys_configuration(self):
+        line = '"comparison_' + 'key": "' + "0123456789abcdef" * 4 + '",\n'
+        self.assertEqual(self.found({"a.txt": ("{\n" + line + "}\n").encode("utf-16")}), [])
+        other = line.replace("comparison_", "service_api_")
+        self.assertFinding(self.found({"a.txt": ("{\n" + other + "}\n").encode("utf-16")}, "other"), "secret-scan", "a.txt", 2, "generic-api-key")
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_decoded_views_never_stay_on_the_disk(self):
+        scratch, run = self.tmp / "scratch", subprocess.run
+        scratch.mkdir()
+        copy = self.folder({"a.txt": self.KEY.encode("utf-16"), ".gitleaks.toml": GITLEAKS_TOML})
+        written = []
+
+        def stopped(args, *rest, **options):
+            if args[0] == GITLEAKS and Path(options["cwd"]) != copy.root:
+                written.extend(p.read_text() for p in Path(options["cwd"]).rglob("*") if p.is_file())
+                raise subprocess.TimeoutExpired(args, 1)
+            return run(args, *rest, **options)
+
+        with mock.patch.object(tempfile, "tempdir", str(scratch)):
+            self.assertFinding(fc.rule_secret_scan(copy, self.programs), "secret-scan", "a.txt", 1)
+            self.assertEqual(list(scratch.iterdir()), [])
+            with mock.patch.object(subprocess, "run", stopped), contextlib.suppress(subprocess.TimeoutExpired):
+                fc.rule_secret_scan(copy, self.programs)
+        self.assertEqual(written, [self.KEY])
+        self.assertEqual(list(scratch.iterdir()), [])
 
 
 class Links(Case):
@@ -623,6 +943,15 @@ class InheritedDocs(Case):
         }, {**chapters, **{f"docs/arc/{c}.md": self.PAGE for c in "efg"}})
         self.assertLessEqual({"docs/x/joined.md", "docs/x/part.md", "docs/x/indented.md", "docs/arc/e.md", "docs/arc/f.md", "docs/arc/g.md", "elsewhere/moved.md"},
                              {f.path for f in found})
+
+    def test_a_base_page_whose_sentences_carry_list_numbers_is_no_new_page(self):
+        marks = {"dot": "{n}. ", "bracket": "{n}) ", "section": "3.{n} ", "bold": "**{n}.** ", "nested": "- {n}.{n}. ", "own-line": "{n}.\n"}
+        pages = {f"docs/{name}.md": "# 1. Chapter\n\n" + "\n\n".join(mark.format(n=n) + line for n, line in enumerate(self.LINES, 1)) for name, mark in marks.items()}
+        found = self.run_rule(pages, {f"docs/{name}.md": self.PAGE for name in marks})
+        self.assertEqual([(f.path, f.message.split(" lines")[0]) for f in found], [(path, "a page of the inherited base: 21 of 21") for path in sorted(pages)])
+
+    def test_a_number_that_marks_no_list_stays_a_word(self):
+        self.assertEqual(fc.page_lines("2026 was a year\n3 files\n3.x\n(3) three\n"), ["2026 was a year", "3 files", "3.x", "(3) three"])
 
     def test_a_heading_shared_with_a_base_page_proves_no_origin(self):
         self.assertEqual([f.path for f in self.run_rule({"docs/new.md": "# Chapter\n\nThis is new.\n"}, {"docs/old.md": self.PAGE})], ["docs/old.md"])
@@ -920,6 +1249,48 @@ class Build(Case):
             write(out, {".env": "VALUE=1\n"})
             self.assertEqual(fc.main(args), 1)
         self.assertIn(".env: [protected] environment file in the copy (not read)", report.read_text())
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_check_runs_every_rule_of_the_docstring(self):
+        page = InheritedDocs.PAGE
+        files = {
+            "README.md": f"# Start\n\n{WORD}\n\n[gone](docs/gone.md)\n",  # readme, container-tools, links, slides (none), abgrenzung (none)
+            ".claude/skills/a.md": "x\n",  # excluded
+            "daten/a.csv": "answer_id;urteil\n",  # protected, by a header that does not stop the secret scan
+            ".gitleaks.toml": GITLEAKS_TOML, "conf.txt": f"aws_access_key_id = {AWS_SHAPE}\n",  # secret-scan
+            "a.txt": f"{LONG}\n",  # course-name
+            "docs/mkdocs.yml": "nav:\n  - gone.md\n  - alone.md\n",  # architecture
+            "docs/alone.md": "x\n",  # file-view: no link leads here
+            "plan-v2.md": "x\n",  # candidates
+        }
+        repo, base = make_repo(self.tmp, files, base={"docs/old.md": page})  # inherited-docs
+        out, report = self.tmp / "folder", self.tmp / "report.txt"
+        out.mkdir()
+        fc.export(repo, "HEAD", out)
+        write(out, {".claude/skills/a.md": "x\n", "more.txt": "x\n"})  # inventory
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
+                mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(fc.main(["--repo", str(repo), "check", "--dir", str(out), "--commit", "HEAD", "--report", str(report)]), 1)
+        rules = re.findall(r"^  ([a-z]+(?:-[a-z]+)*) {2,}\S", fc.__doc__, re.MULTILINE)
+        self.assertEqual(len(rules), 14)
+        self.assertEqual({rule for rule in rules if f"[{rule}]" not in report.read_text()}, set())
+        self.assertEqual({rule for _, group in fc.WORK for rule in group}, set(rules))  # and the report prints every one
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_check_compares_the_folder_with_the_commit(self):
+        code, out, _ = self.build(CLEAN)
+        self.assertEqual(code, 0)
+        repo = self.tmp / "repo"
+        base, report = run_git(repo, "rev-list", "--max-parents=0", "HEAD"), self.tmp / "check.txt"
+        write(out, {"docs/agents/cas-ai-engineering.md": "# Project Frame\n", "docs/agents/more.md": "x\n"})
+        (out / "LICENSE").unlink()
+        (out / "README.md").chmod(0o755)
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
+                mock.patch("sys.stdout", io.StringIO()):
+            self.assertEqual(fc.main(["--repo", str(repo), "check", "--dir", str(out), "--commit", "HEAD", "--report", str(report)]), 1)
+        self.assertEqual([line.strip() for line in report.read_text().splitlines() if line.startswith("  ") and "[" in line], [
+            "LICENSE: [inventory] missing in the folder", "README.md: [inventory] its executable bit differs from the commit's",
+            "docs/agents/cas-ai-engineering.md: [inventory] its content differs from the commit's", "docs/agents/more.md: [inventory] not in the commit"])
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_the_report_sorts_the_work_by_who_has_to_act(self):
