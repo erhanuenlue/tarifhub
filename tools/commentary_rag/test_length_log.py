@@ -45,12 +45,11 @@ def small_model(limit: int) -> SimpleNamespace:
 
 
 @pytest.fixture
-def library_log(caplog):
-    """The records of transformers' own logger, which hands nothing on to the root logger."""
-    library = logging.getLogger("transformers")
-    library.addHandler(caplog.handler)
-    yield caplog
-    library.removeHandler(caplog.handler)
+def library_log(caplog, monkeypatch):
+    """The log with transformers' records in it: the library hands them on to the root logger only
+    where the variable CI is set."""
+    monkeypatch.setattr(logging.getLogger("transformers"), "propagate", True)
+    return caplog
 
 
 def test_the_count_of_a_long_text_is_whole_and_logs_nothing(library_log) -> None:
