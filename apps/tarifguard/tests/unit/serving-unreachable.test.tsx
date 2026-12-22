@@ -48,7 +48,7 @@ it.each([
   expect(fetch).toHaveBeenCalled();
 });
 
-it.each([undefined, "", " ", "/", "localhost:8000", "/serving"])("getJson asks nothing and says so with SERVING_BASE_URL %j", async (url) => {
+it.each([undefined, "", " ", "/", "localhost:8000", "/serving", "http://demo@127.0.0.1:8000"])("getJson asks nothing and says so with SERVING_BASE_URL %j", async (url) => {
   vi.stubEnv("SERVING_BASE_URL", url);
   const result = getTariff(position.system, position.code);
   await expect(result).rejects.toBeInstanceOf(ServingUnavailable);

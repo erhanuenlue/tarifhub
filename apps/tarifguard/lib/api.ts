@@ -206,10 +206,13 @@ export class ServingUnavailable extends ServingError {
   }
 }
 
-/** SERVING_BASE_URL without its trailing slashes, or null when it is unset or no http(s) address. */
+/** SERVING_BASE_URL without its trailing slashes, or null when it is unset or no address that fetch
+ * can ask: http(s) only, and none with a user name or password, which fetch refuses. */
 function baseUrl(): string | null {
   const url = (process.env.SERVING_BASE_URL ?? "").trim().replace(/\/+$/, "");
-  return /^https?:\/\//i.test(url) && URL.canParse(url) ? url : null;
+  if (!/^https?:\/\//i.test(url) || !URL.canParse(url)) return null;
+  const { username, password } = new URL(url);
+  return username || password ? null : url;
 }
 
 async function getJson<T>(path: string): Promise<T> {
