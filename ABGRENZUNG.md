@@ -66,9 +66,9 @@ Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents
 | `notebooks/` | neu | 154 | 0 | 0 | 154 | 111156 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `scripts/` | erweitert | 6 | 3 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 156 | 117 | 27 | 12 | 6076 | 167 | Dienste der Plattform |
-| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205789 | 21 | Werkzeuge; darin der Change Analyst |
+| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205793 | 21 | Werkzeuge; darin der Change Analyst |
 | Dateien im Wurzelverzeichnis | erweitert | 12 | 3 | 6 | 3 | 535 | 143 |  |
-| **Summe** | | 1696 | 235 | 80 | 1381 | 1166882 | 1233 | |
+| **Summe** | | 1696 | 235 | 80 | 1381 | 1166886 | 1233 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -84,14 +84,14 @@ Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents
 | `tools/approval_telegram.py` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 |  |
 | `tools/bench/` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | Messung der Antwortzeit der semantischen Suche |
 | `tools/commentary_rag/` | neu | 303 | 0 | 0 | 303 | 202759 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
-| `tools/ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1755 | 0 | baut und prüft diese Kopie |
+| `tools/ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1756 | 0 | baut und prüft diese Kopie |
 | `tools/hooks/` | übernommen | 5 | 5 | 0 | 0 | 0 | 0 |  |
 | `tools/loop.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 |  |
 | `tools/search_eval/` | übernommen, angepasst | 4 | 2 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
 | `tools/shipboard/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 4 | 4 |  |
 | `tools/submission_check.py` | neu | 1 | 0 | 0 | 1 | 228 | 0 | prüft das Repository auf veraltete Aussagen |
 | `tools/switch_model.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 15 | 14 |  |
-| `tools/test_ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1025 | 0 | Tests dazu |
+| `tools/test_ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1028 | 0 | Tests dazu |
 
 ## Nachprüfen
 
