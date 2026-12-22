@@ -16,18 +16,37 @@ exists. The report goes beside the folder, never into it, and names file, line a
 around a finding. Exit 0: no finding; 1: findings (build delivers nothing); 2: refused.
 
 Rules, by the id the report prints:
-  excluded      the confirmed exclusions (EXCLUDE) are not in the copy
-  protected     no environment file, local evaluation material, ignored file, link or submodule
-  course-name   the earlier course's name, in any spelling, in no path, text, PDF, archive or image
-  links         every link to this project on GitHub has a counterpart in the copy that a relative
-                link of the same file reaches; every relative link resolves inside the copy
-  architecture  the architecture documentation (docs/arc42/ and the pages of docs/mkdocs.yml) is there
-  docker        no Docker or Compose instruction outside a dated note about its removal
-  candidates    material folders, old versions and unused copies, unless confirmed (EXCLUDE, KEEP)
-  readme        README.md at the top; its first heading the declaration, its second the folder structure
-  slides        a subfolder holds the slides PDF (--allow-missing-slides until they exist)
-  secret-scan   the repository's own gitleaks scan (.gitleaks.toml, .gitleaksignore) over the folder
-  abgrenzung    ABGRENZUNG.md agrees with git for the exported commit
+  excluded         the confirmed exclusions (EXCLUDE) are not in the copy
+  protected        no environment file, local evaluation material, ignored file, link or submodule
+  secret-scan      the repository's own gitleaks scan (.gitleaks.toml, .gitleaksignore) over the folder
+  course-name      the earlier course's name, in any spelling, in no path, text, PDF, archive or picture
+  container-tools  no word about the container tools the project left behind, in no path, text, PDF or picture
+  inherited-docs   no documentation page or picture of the inherited base that the project did not rewrite or use
+  architecture     every page of the architecture documentation (the nav of docs/mkdocs.yml) is there
+  file-view        the pages read in a repository's file view: no site-only syntax, every page reached by links
+  links            every link to a file or page of this project on GitHub has a counterpart in the copy that a
+                   relative link of the same file reaches; every relative link resolves inside the copy, in a
+                   byte copy of another file from where that file lies
+  readme           README.md at the top; its first heading the declaration, its second the folder structure
+  candidates       no material folder, and no old version or copy that nothing uses, unless confirmed (KEEP)
+  slides           a subfolder holds the slides PDF (--allow-missing-slides until they exist)
+  abgrenzung       ABGRENZUNG.md agrees with git for the exported commit
+
+What a rule lets through on a decision (a link to an issue, an old version in use, a rewritten page of the
+base) stands in the report under its own heading, outside the findings.
+
+The copy holds no git objects. `inherited-docs`, `abgrenzung` and the origin of a file in `container-tools` read
+the base version, commit 530f850, from the repository named by --repo (default: the one holding this tool).
+Away from it, for example when the tool runs from inside the copy, `check` refuses with exit 2 instead of
+passing a folder it cannot compare.
+
+Limits: a GitHub address between ~~~ fences inside a notebook cell, or in an indented code block, is read as a
+link (no file of main holds one). OCR reads what tesseract reads. Compressed metadata inside a PDF is not read.
+Accepted on 22 Dec 2026, each passes unseen: `from a import x_v2` counts for an x_v2.py beside the importing file.
+A bare file name counts in every folder the page links into. A link to a dated record folder covers a version mark
+directly inside it. A reference definition that only a picture or a link text names counts as a link to its page.
+An SVG attached to a notebook cell is not searched. The lower-case product name before "up to" is read as the verb.
+An escaped quote before a # in a nav title hides that nav entry.
 
 The tool never writes to the repository except `abgrenzung --write`, never commits or pushes, and opens
 no network connection.
@@ -41,8 +60,10 @@ import binascii
 import concurrent.futures
 import dataclasses
 import datetime
+import fnmatch
 import hashlib
 import io
+import itertools
 import json
 import os
 import re
@@ -68,15 +89,61 @@ OWNER, PROJECT = "erhanuenlue", "tarifhub"
 LOCAL_COPY_ID = "312e" "0ef8"
 LOCAL_COPY_FULL = LOCAL_COPY_ID + "a05bebb3b8f5343406c02a91067350f6"
 
-# Confirmed decisions, keyed by a path prefix compared by segment. Only Erhan or an issue he decided
-# adds an entry; the reason names the decision.
+# --- confirmed decisions ----------------------------------------------------------------------------
+# Keyed by a path prefix compared by segment; `*` stands for one segment. Only Erhan or an issue he decided
+# adds an entry; the reason names the decision. D1 to D4 are his decisions of 21 Dec 2026. Names that the
+# rules below refuse are joined from parts, here and everywhere in this file.
+
+_WORD = "dock" + "er"
+_MATERIAL = "working material of the inherited base (D3 b, 21 Dec 2026)"
+_BASE_DOCS = "documentation of the inherited base (D3 c, 21 Dec 2026)"
+_REMOVED = "a page only about the container tools the project left behind (D3 d, 21 Dec 2026)"
+
+BASE_MATERIAL = (
+    "a" "i" "s" "e" + "-har" + "ness", "prompts", "vault", "knowledge",
+    "docs/pitch", "docs/presentation", "docs/cockpit",
+    *(f"docs/method/{page}.md" for page in (
+        "a" + "i-se-framework", "ai-tools", "decision-matrix", "eigenstaendigkeit", "fazit", "journal")),
+    "docs/criterion-map.md", "docs/report-structure.md",
+    "tools/curate.sh", "tools/cas_check.py", "tools/cas_baseline.json",
+)
+BASE_DOCS = (
+    "docs/arc42", "docs/summary.md", "docs/adr/legacy",
+    *(f"docs/adr/{page}.md" for page in (
+        "001-python-first-core", "002-freeze-line-decomposition", "003-canonical-record-model",
+        "004-freeze-content-hash-lineage", "005-single-ai-seam", "006-postgres-pgvector",
+        "007-object-store-raw-artifacts", "008-api-styles", f"009-{_WORD}-kuber" + "netes-he" + "lm",
+        "010-github-actions-devsecops", "011-opentelemetry-observability", "012-data-residency-llm-region",
+        "013-demo-scope", "014-arc42-light", "015-epl-sl-fhir-ingestion", "016-decimal-scale-contract",
+        "017-deterministic-search-fallback-explain", "018-orchestrator-model-lifecycle", "019-rfc7807-error-handling")),
+    *(f"docs/evidence/{page}.md" for page in (
+        "2026-06-11-fr-ranking-eval", "2026-06-11-postgres-serving-pgvector", "2026-06-12-sl-live-ingest",
+        "2026-06-13-distribution", "2026-07-03-live-com" + "pose-smoke")),
+    *(f"docs/diagrams/{source}.eraser" for source in (
+        "c4-component-ingestion", "c4-container", "c4-context", "er-data-model", "runtime-harmonise-freeze",
+        "seq-review-freeze", "seq-search-serving", "state-record-lifecycle", "use-cases")),
+    *(f"docs/img/diagrams/{source}.eraser" for source in (
+        "cicd-pipeline", "console-master-detail", "data-flow-ingestion", "deployment-view", "four-layer-architecture",
+        "freeze-line-boundary", "interface-contract-view", "loop-engineering", "model-effort-map", "quality-gates",
+        "ship-pipeline")),
+)
 EXCLUDE = {
     ".claude/skills": "agent skills of the inherited base, copied from a third party (Erhan, 12 Dec 2026)",
     "docs/diagrams/change-analyst-request-path.html": "viewer page with embedded third-party code (issue #140, item 1)",
+    **dict.fromkeys(BASE_MATERIAL, _MATERIAL),
+    **dict.fromkeys(BASE_DOCS, _BASE_DOCS),
+    "docs/adr/022-locked-image-builds.md": _REMOVED,
+    "docs/evidence/2026-11-29-com" + "pose-loopback-smoke.md": _REMOVED,
 }
+# D4: a version-marked name or an identical file stays while a file of the copy names it; the candidates rule
+# finds that use itself. An entry here covers what is used where it lies, without being named.
 KEEP = {
     "tools/ffhs_copy.py": "the copy tool, named in Erhan's brief of 20 Dec 2026",
     "tools/test_ffhs_copy.py": "the tests of the copy tool, same brief",
+    "notebooks/z6-change-analyst/daten": "the notebook's inputs, read where they lie by the notebook and ausfuehren.py (D4, 21 Dec 2026)",
+    "docs/evidence/*/measurement": "measurement snapshots inside a dated evidence folder (D4, 21 Dec 2026)",
+    "apps/*/tsconfig.json": "compiler settings that each app's own `next build` reads (D4, 21 Dec 2026)",
+    "apps/tarifguard/app/icon.svg": "the console's icon, which Next.js loads by this name (D4, 21 Dec 2026)",
 }
 
 # --- the earlier course's name ---------------------------------------------------------------------
@@ -119,6 +186,57 @@ def course_lines(text: str) -> list[int]:
     return sorted({clean.count("\n", 0, m.start()) + 1 for p in COURSE for m in p.finditer(clean)})
 
 
+# --- the word about the container tools (D1) ---------------------------------------------------------------
+# The two tools' names anywhere, also inside a longer word. What came with them only as a word of its own:
+# "overwhelm" is no finding. One of them is also an English verb: with a capital, joined by a hyphen, as a file
+# name or as a noun it is the product, else the verb in lower case, which passes.
+
+_COM = "com" + "pose"
+_CAPITAL = "Com" + "pose"
+_LONG_NAMES = "kuber" + "netes|kube" + "ctl"
+_OWN = r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])"
+_NOUNS = r"files?|stack|project|profile|services?|containers?|setup|installation|smoke|up(?!\s+to\b)|down|ps"
+_NO_VERB = "".join(rf"(?<!\b(?i:{word}) )" for word in ("to", "we", "they", "you", "can", "will", "must", "and"))
+TOOLS = [
+    re.compile(f"{_WORD}|pod" + "man", re.IGNORECASE),
+    re.compile(_OWN % (_LONG_NAMES + "|k8" + "s|k3" + "d|he" + "lm"), re.IGNORECASE),
+    re.compile(_OWN % f"{_CAPITAL}|{_CAPITAL.upper()}"),
+    re.compile(rf"(?<![A-Za-z0-9]){_COM}(?:-\w|(?:\.[\w-]+)*\.ya?ml\b)"),
+    re.compile(rf"{_NO_VERB}(?<![A-Za-z0-9]){_COM}\s+(?:{_NOUNS})\b"),
+    re.compile(rf"(?<!\bre)(?<!\bde)(?<=\w)-{_COM}(?![A-Za-z0-9])"),
+    re.compile(rf"\b(?:an?|the|via|under|with|in|live|isolated|unter|mit)\s+{_COM}\b(?!\s+(?:the|an?)\b)"),
+]
+TOOLS_BINARY = [re.compile(f"{_WORD}|pod" + f"man|{_LONG_NAMES}", re.IGNORECASE)]  # short words occur in any binary
+TOOLS_OCR = [*TOOLS, re.compile("d[o0][ce]k[ec]r|p[o0]d" + "man", re.IGNORECASE)]
+_ENCODED = re.compile(r"[A-Za-z0-9+/=]")
+_PATH_PART = re.compile(r"(?:[A-Z]?[a-z]+){1,4}|[A-Z]+|[0-9a-f]{16,}|[a-z]\d[a-z]")  # a word, a hex digest, a short name
+_CLASSES = ((str.islower, "a"), (str.isupper, "A"), (str.isdigit, "0"))
+
+
+def encoded(text: str, start: int, end: int) -> bool:
+    """Does the match lie in base64 data? Such data spells short words by chance."""
+    a, b = start, end
+    while a > 0 and start - a < 2000 and _ENCODED.match(text[a - 1]):
+        a -= 1
+    while b < len(text) and b - end < 2000 and _ENCODED.match(text[b]):
+        b += 1
+    if text[max(0, a - 7) : a] == "base64,":
+        return True
+    part = text[a:start].rpartition("/")[2] + text[start:end] + text[end:b].partition("/")[0]
+    if len(part) > 3 and part.isalpha() and _PATH_PART.fullmatch(part):
+        return False  # a word between slashes is a part of a path, whatever stands beside it
+    rest = [s for s in text[a:b].split("/") if not _PATH_PART.fullmatch(s)]  # what no path would hold
+    data = "".join(rest)
+    kinds = [next((k for test, k in _CLASSES if test(c)), c) for c in data]
+    changes = sum(x != y for x, y in itertools.pairwise(kinds))  # words keep one kind of letter, base64 does not
+    return len(data) >= 24 and (changes / len(data) > 0.3 or max(map(len, rest)) > 50)
+
+
+def tool_hits(text: str, patterns: list[re.Pattern] | None = None) -> list[int]:
+    """Where the text says the word, encoded data left out."""
+    return sorted({m.start() for p in patterns or TOOLS for m in p.finditer(text) if not encoded(text, *m.span())})
+
+
 # --- findings and the folder ------------------------------------------------------------------------
 
 
@@ -132,15 +250,27 @@ class Finding:
     path: str
     line: int  # 0: no line
     message: str
+    group: str = ""  # a heading inside the rule's part of the report
 
     def __str__(self) -> str:
         where = (self.path or "(copy)") + (f":{self.line}" if self.line else "")
         return f"{where}: [{self.rule}] {self.message}"
 
 
+class Notes(dict):
+    """What a decision lets through: heading -> lines, for the report. No note refuses the folder."""
+
+    def add(self, heading: str, line: str) -> None:
+        self.setdefault(heading, []).append(line)
+
+
 def under(path: str, prefix: str) -> bool:
-    prefix = prefix.rstrip("/")
-    return path == prefix or path.startswith(prefix + "/")
+    """Is the path the prefix or below it? Compared by segment; `*` in the prefix stands for one segment."""
+    if "*" not in prefix:
+        prefix = prefix.rstrip("/")
+        return path == prefix or path.startswith(prefix + "/")
+    parts, wanted = path.split("/"), prefix.split("/")
+    return len(parts) >= len(wanted) and all(map(fnmatch.fnmatchcase, parts, wanted))
 
 
 def suffix(rel: str) -> str:
@@ -168,6 +298,8 @@ class Copy:
     git_dirs: list[str]
     repo: Path
     commit: str
+    _passages: dict = dataclasses.field(default_factory=dict)
+    _base: dict[str, str] | None = None
 
     @classmethod
     def load(cls, root: Path, repo: Path, commit: str) -> Copy:
@@ -196,20 +328,44 @@ class Copy:
         return cls(root, sorted(files), dirs, sorted(links), sorted(git_dirs), repo, commit)
 
     def read(self, rel: str) -> bytes:
+        if protected_reason(rel):
+            raise Refused(f"{rel} is protected and never read")
         return (self.root / rel).read_bytes()
 
     def text(self, rel: str) -> str | None:
         return decode(self.read(rel))
 
+    def shown(self, programs: Programs) -> tuple[list[Passage], list[Finding]]:
+        """Every text the files show, and what could not be read; read once for all rules."""
+        key = dataclasses.astuple(programs)
+        if key not in self._passages:
+            self._passages[key] = passages(self, programs)
+        return self._passages[key]
+
+    def base(self) -> dict[str, str]:
+        """Path -> git object of every file at the base commit."""
+        if self._base is None:
+            self._base = {path: sha for _, _, sha, path in tree(self.repo, BASE)}
+        return self._base
+
+    def origin(self, rel: str) -> str:
+        if rel not in self.base() or protected_reason(rel):
+            return "project work"
+        data = self.read(rel)
+        same = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == self.base()[rel]
+        return "inherited, unchanged" if same else "inherited, changed since"
+
 
 def decode(data: bytes) -> str | None:
-    """UTF-8 text, or None for a binary file."""
+    """The text of a text file, or None for a binary file."""
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return data.decode("utf-16", "replace")
     if b"\0" in data:
         return None
     try:
         return data.decode("utf-8")
-    except UnicodeDecodeError:
-        return None
+    except UnicodeDecodeError:  # an old single-byte encoding, unless control characters show a binary
+        return None if re.search(rb"[\x01-\x08\x0e-\x1a]", data) else data.decode("latin-1")
 
 
 @dataclasses.dataclass
@@ -249,6 +405,14 @@ def resolve(repo: Path, ref: str) -> str:
     if not re.fullmatch(r"[0-9a-f]{40}", sha):
         raise Refused(f"{ref} is not a commit of {repo}")
     return sha
+
+
+def commit_after_base(repo: Path, ref: str) -> str:
+    """The commit to compare with the base; refused where the repository holds one of the two not."""
+    commit = resolve(repo, ref)
+    if not is_ancestor(repo, resolve(repo, BASE), commit):
+        raise Refused(f"{BASE} is not an ancestor of {commit}")
+    return commit
 
 
 def tree(repo: Path, commit: str) -> list[tuple[str, str, str, str]]:
@@ -358,7 +522,7 @@ def ignored(copy: Copy) -> list[str]:
 
 RASTER = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 ZIPPED = {".xlsx", ".docx", ".pptx", ".odt", ".ods", ".odp"}
-DATA_URI = re.compile(r"data:image/(?:png|jpe?g|gif|webp)[^;,\"')\s]*;base64,([A-Za-z0-9+/=%\s]+)", re.IGNORECASE)
+DATA_URI = re.compile(r"data:image/(png|jpe?g|gif|webp|svg\+xml)[^;,\"')\s]*;base64,([A-Za-z0-9+/=%\s]+)", re.IGNORECASE)
 
 
 @dataclasses.dataclass
@@ -370,36 +534,111 @@ class Picture:
     kind: str  # suffix of the data: .png, .svg, .pdf-page ...
 
 
-def rule_course_name(copy: Copy, programs: Programs) -> list[Finding]:
-    found: list[Finding] = []
+@dataclasses.dataclass
+class Passage:
+    """A text that a file shows, however it is stored."""
+
+    path: str
+    line: int  # where the picture or cell stands in the file; a text or page counts its own lines
+    where: str  # "the text", "page 3", "the drawing" ...
+    text: str
+    kind: str  # path, text, page, cell, member, raw (the undecoded bytes) or ocr
+
+
+def passages(copy: Copy, programs: Programs) -> tuple[list[Passage], list[Finding]]:
+    """The texts of all files but the protected ones: paths, text, PDF pages, archives, notebooks, pictures."""
+    found: list[Passage] = []
+    failed: list[Finding] = []
     pictures: list[Picture] = []
     for rel in copy.files:
-        if names_course(rel):
-            found.append(Finding("course-name", rel, 0, "the path names the earlier course"))
+        found.append(Passage(rel, 0, "the path", rel, "path"))
         if protected_reason(rel):
             continue
         data, ext = copy.read(rel), suffix(rel)
         text = decode(data)
         if ext in RASTER:
-            if ext == ".png" and names_course(png_text(data)):
-                found.append(Finding("course-name", rel, 0, "the image's text chunks name the earlier course"))
+            if ext == ".png":
+                found.append(Passage(rel, 0, "the image's text chunks", png_text(data), "member"))
+            found.append(Passage(rel, 0, "the image file", data.decode("latin-1"), "raw"))
             pictures.append(Picture(rel, 0, "image", data, ext))
         elif ext == ".pdf":
-            found += pdf_text(rel, data, programs, pictures)
+            failed += pdf_text(rel, data, programs, found, pictures)
         elif ext in ZIPPED:
-            found += zipped(rel, data, pictures)
+            failed += zipped(rel, data, found, pictures)
         elif text is not None:
-            found += [Finding("course-name", rel, n, "the text names the earlier course") for n in course_lines(text)]
+            found.append(Passage(rel, 0, "the text", text, "text"))
             if ext == ".svg":
                 pictures.append(Picture(rel, 0, "drawing", data, ".svg"))
             elif ext == ".ipynb":
-                found += notebook_cells(rel, text, pictures)
+                failed += notebook_cells(rel, text, found, pictures)
             else:
-                for m in DATA_URI.finditer(text):
-                    pictures.append(Picture(rel, text.count("\n", 0, m.start()) + 1, "embedded image", b64(m.group(1)), ".img"))
-        elif COURSE[0].search(data.decode("latin-1")):
-            found.append(Finding("course-name", rel, 0, "the binary file holds the earlier course's name"))
-    return found + read_pictures(pictures, programs)
+                pictures += embedded(rel, text, "embedded image", lines=True)
+        else:
+            found.append(Passage(rel, 0, "the binary file", data.decode("latin-1"), "raw"))
+    read, unread = read_pictures(pictures, programs)
+    return found + read, failed + unread
+
+
+def rule_course_name(copy: Copy, programs: Programs) -> list[Finding]:
+    shown, found = copy.shown(programs)
+    found = list(found)
+    for p in shown:
+        def hit(line: int, message: str, p: Passage = p) -> None:
+            found.append(Finding("course-name", p.path, line, message))
+
+        if p.kind == "text":
+            for n in course_lines(p.text):
+                hit(n, "the text names the earlier course")
+        elif p.kind == "page":
+            for n in course_lines(p.text):
+                hit(0, f"{p.where}, line {n} names the earlier course")
+        elif p.kind == "ocr":
+            if any(c.search(p.text) for c in COURSE_OCR) or names_course(p.text):
+                hit(p.line, f"{p.where} shows the earlier course's name (OCR)")
+        elif COURSE[0].search(p.text) if p.kind == "raw" else names_course(B64_RUN.sub("", p.text)):
+            hit(p.line, f"{p.where} names the earlier course")
+    return found
+
+
+# container tools ---------------------------------------------------------------------------------------
+
+ORIGINS = ("project work", "inherited, changed since", "inherited, unchanged")
+DOCUMENTS = {".md", ".markdown", ".html", ".htm", ".ipynb", ".txt", ".rst", ".pdf", *ZIPPED}
+
+
+def work_kind(rel: str) -> str:
+    """Who works a finding off: a document (with the records beside it), a picture, or code."""
+    if suffix(rel) in RASTER | {".svg", ".eraser"}:
+        return "picture"
+    if suffix(rel) in DOCUMENTS or under(rel, "docs/evidence") or under(rel, "notebooks/*/daten"):
+        return "document"
+    return "code or configuration"
+
+
+def rule_container_tools(copy: Copy, programs: Programs) -> list[Finding]:
+    """D1: the word in no file. What could not be read is a finding of the course-name rule already."""
+    hits: set[tuple[str, int, str]] = set()
+    for p in copy.shown(programs)[0]:
+        if p.kind in ("text", "page"):
+            text = re.sub(r"-[ \t]*\n[ \t]*([a-z]+)", r"\1\n", p.text) if p.kind == "page" else p.text  # a word split at the line end
+            for at in tool_hits(text):
+                n = text.count("\n", 0, at) + 1
+                hits.add((p.path, n, "the text has the word") if p.kind == "text" else (p.path, 0, f"{p.where}, line {n} has the word"))
+            continue
+        in_text = p.kind == "cell" and any(path == p.path and line for path, line, _ in hits)  # the cell's lines are found
+        if not in_text and tool_hits(p.text, {"raw": TOOLS_BINARY, "ocr": TOOLS_OCR}.get(p.kind)):
+            hits.add((p.path, p.line, f"{p.where} {'shows' if p.kind == 'ocr' else 'has'} the word"))
+    return [Finding("container-tools", path, line, message, f"{copy.origin(path)}: {work_kind(path)}")
+            for path, line, message in sorted(hits)]
+
+
+# reading pictures, PDF, archives and notebooks -----------------------------------------------------------
+
+
+def embedded(rel: str, text: str, label: str, lines: bool = False) -> list[Picture]:
+    """The pictures a text embeds as data URIs."""
+    return [Picture(rel, text.count("\n", 0, m.start()) + 1 if lines else 0, label, b64(m.group(2)),
+                    ".svg" if m.group(1).lower().startswith("svg") else ".img") for m in DATA_URI.finditer(text)]
 
 
 def b64(payload: str) -> bytes:
@@ -411,26 +650,27 @@ def b64(payload: str) -> bytes:
         return b""
 
 
-def notebook_cells(rel: str, text: str, pictures: list[Picture]) -> list[Finding]:
+def notebook_cells(rel: str, text: str, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
     """Cells joined (a name broken across source lines), and the images of their outputs."""
     try:
         cells = json.loads(text).get("cells", [])
     except (json.JSONDecodeError, AttributeError):
         return [Finding("course-name", rel, 0, "notebook is not valid JSON; cells not searched")]
-    found = []
     for i, cell in enumerate(cells, 1):
         parts = [cell.get("source", "")] + [o.get("text", "") for o in cell.get("outputs", [])] + [
             v for o in cell.get("outputs", []) for k, v in (o.get("data") or {}).items() if k.startswith("text/")
         ]
         joined = " ".join("".join(p) if isinstance(p, list) else str(p) for p in parts)
-        if names_course(B64_RUN.sub("", joined)):
-            found.append(Finding("course-name", rel, 0, f"cell {i} names the earlier course"))
-        for o in cell.get("outputs", []):
-            for mime, payload in (o.get("data") or {}).items():
+        found.append(Passage(rel, 0, f"cell {i}", joined, "cell"))
+        pictures += embedded(rel, joined, f"embedded image of cell {i}")
+        shown = [("output image", o.get("data") or {}) for o in cell.get("outputs", [])]
+        shown += [("attached image", attachment) for attachment in (cell.get("attachments") or {}).values()]
+        for label, images in shown:
+            for mime, payload in images.items():
                 if mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
                     raw = "".join(payload) if isinstance(payload, list) else payload
-                    pictures.append(Picture(rel, 0, f"output image of cell {i}", b64(raw), ".img"))
-    return found
+                    pictures.append(Picture(rel, 0, f"{label} of cell {i}", b64(raw), ".img"))
+    return []
 
 
 def png_text(data: bytes) -> str:
@@ -461,23 +701,19 @@ def png_text(data: bytes) -> str:
     return "\n".join(out)
 
 
-def pdf_text(rel: str, data: bytes, programs: Programs, pictures: list[Picture]) -> list[Finding]:
-    found = []
-    if COURSE[0].search(data.decode("latin-1")):
-        found.append(Finding("course-name", rel, 0, "the PDF's raw bytes hold the earlier course's name"))
+def pdf_text(rel: str, data: bytes, programs: Programs, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
+    found.append(Passage(rel, 0, "the raw data of the PDF", data.replace(b"\0", b"").decode("latin-1"), "raw"))
     if not programs.pdftotext:
-        return found + [Finding("course-name", rel, 0, "PDF not searched: pdftotext is missing")]
+        return [Finding("course-name", rel, 0, "PDF not searched: pdftotext is missing")]
     with tempfile.TemporaryDirectory() as scratch:
         pdf = Path(scratch) / "in.pdf"
         pdf.write_bytes(data)
         proc = subprocess.run([programs.pdftotext, "-layout", "-enc", "UTF-8", str(pdf), "-"], capture_output=True, timeout=300, check=False)
         if proc.returncode:
-            return found + [Finding("course-name", rel, 0, f"PDF could not be read (pdftotext exit {proc.returncode})")]
-        pages = proc.stdout.decode("utf-8", "replace").split("\f")
-        for n, page in enumerate(pages, 1):
-            found += [Finding("course-name", rel, 0, f"page {n}, line {m} names the earlier course") for m in course_lines(page)]
-        found += pdf_pages(rel, pdf, programs, pictures)
-    return found
+            return [Finding("course-name", rel, 0, f"PDF could not be read (pdftotext exit {proc.returncode})")]
+        for n, page in enumerate(proc.stdout.decode("utf-8", "replace").split("\f"), 1):
+            found.append(Passage(rel, 0, f"page {n}", page, "page"))
+        return pdf_pages(rel, pdf, programs, pictures)
 
 
 def pdf_pages(rel: str, pdf: Path, programs: Programs, pictures: list[Picture]) -> list[Finding]:
@@ -493,51 +729,86 @@ def pdf_pages(rel: str, pdf: Path, programs: Programs, pictures: list[Picture]) 
     return []
 
 
-def zipped(rel: str, data: bytes, pictures: list[Picture]) -> list[Finding]:
+def zipped(rel: str, data: bytes, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except zipfile.BadZipFile:
         return [Finding("course-name", rel, 0, "archive could not be opened; not searched")]
-    found = []
+    failed = []
     with archive:
         for info in archive.infolist():
             if info.file_size > 200_000_000:
-                found.append(Finding("course-name", rel, 0, f"member {info.filename} too large; not searched"))
+                failed.append(Finding("course-name", rel, 0, f"member {info.filename} too large; not searched"))
             elif info.filename.endswith((".xml", ".rels")):
                 text = re.sub(r"<[^>]+>", " ", archive.read(info).decode("utf-8", "replace"))
-                if names_course(text):
-                    found.append(Finding("course-name", rel, 0, f"member {info.filename} names the earlier course"))
+                found.append(Passage(rel, 0, f"member {info.filename}", text, "member"))
             elif suffix(info.filename) in RASTER:
                 pictures.append(Picture(rel, 0, f"image {info.filename}", archive.read(info), suffix(info.filename)))
-    return found
+    return failed
 
 
 def ocr_control_name() -> str:
     return " ".join(["A" + "I-" + _ASSISTED.capitalize(), _SOFTWARE.capitalize(), "Engi" + "neering"])
 
 
-def read_pictures(pictures: list[Picture], programs: Programs) -> list[Finding]:
-    """OCR of every picture, after a positive control that must find the name in a rendered drawing."""
+def read_pictures(pictures: list[Picture], programs: Programs) -> tuple[list[Passage], list[Finding]]:
+    """OCR of every picture, after a positive control: a rendered drawing with the name and the word on it."""
+    def failed(message: str) -> tuple[list[Passage], list[Finding]]:
+        return [], [Finding("course-name", "", 0, message)]
+
     if not pictures:
-        return []
+        return [], []
     missing = [n for n, p in (("tesseract", programs.tesseract), ("rsvg-convert", programs.rsvg)) if not p]
     if missing:
-        return [Finding("course-name", "", 0, f"{len(pictures)} images not searched: {', '.join(missing)} missing")]
+        return failed(f"{len(pictures)} images not searched: {', '.join(missing)} missing")
     control = Picture("(control)", 0, "control", (
-        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="140"><rect width="100%" height="100%" fill="white"/>'
-        f'<text x="30" y="90" font-family="Helvetica, Arial, sans-serif" font-size="56">{ocr_control_name()}</text></svg>'
+        '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="240"><rect width="100%" height="100%" fill="white"/>'
+        f'<text x="30" y="90" font-family="Helvetica, Arial, sans-serif" font-size="56">{ocr_control_name()}</text>'
+        f'<text x="30" y="190" font-family="Helvetica, Arial, sans-serif" font-size="56">{_WORD.capitalize()}</text></svg>'
     ).encode(), ".svg")
     text, error = ocr(control, programs)
-    if error or not any(p.search(text) for p in COURSE_OCR):
-        return [Finding("course-name", "", 0, f"OCR control failed ({error or 'name not read'}): {len(pictures)} images not searched")]
-    found = []
+    if error or not any(p.search(text) for p in COURSE_OCR) or not tool_hits(text, TOOLS_OCR):
+        return failed(f"OCR control failed ({error or 'name not read'}): {len(pictures)} images not searched")
+    single = [Picture(p.path, p.line, p.label, frame, p.kind) for p in pictures for frame in gif_frames(p.data)]
+    read, unread = [], []
     with concurrent.futures.ThreadPoolExecutor(max(1, (os.cpu_count() or 2))) as pool:
-        for pic, (text, error) in zip(pictures, pool.map(lambda p: ocr(p, programs), pictures), strict=True):
+        for pic, (text, error) in zip(single, pool.map(lambda p: ocr(p, programs), single), strict=True):
             if error:
-                found.append(Finding("course-name", pic.path, pic.line, f"{pic.label} could not be read ({error})"))
-            elif any(p.search(text) for p in COURSE_OCR) or names_course(text):
-                found.append(Finding("course-name", pic.path, pic.line, f"the {pic.label} shows the earlier course's name (OCR)"))
-    return found
+                unread.append(Finding("course-name", pic.path, pic.line, f"{pic.label} could not be read ({error})"))
+            else:
+                read.append(Passage(pic.path, pic.line, f"the {pic.label}", text, "ocr"))
+    return read, unread
+
+
+def gif_frames(data: bytes) -> list[bytes]:
+    """The frames of an animated GIF as single pictures; any other picture as it is. Whether tesseract reads an
+    animated GIF depends on the Leptonica it is built with: 1.86 refuses the file, older versions read one frame."""
+    if data[:6] not in (b"GIF87a", b"GIF89a"):
+        return [data]
+
+    def table(flags: int) -> int:
+        return 3 * 2 ** ((flags & 7) + 1) if flags & 0x80 else 0
+
+    def blocks(at: int) -> int:
+        while data[at]:
+            at += data[at] + 1
+        return at + 1
+
+    try:
+        pos = 13 + table(data[10])
+        head, before, frames = data[:pos], b"", []
+        while data[pos] != 0x3B:
+            if data[pos] == 0x21:  # an extension belongs to the frame after it
+                end = blocks(pos + 2)
+                before += data[pos:end]
+            else:
+                end = blocks(pos + 11 + table(data[pos + 9]))
+                frames.append(head + before + data[pos:end] + b"\x3b")
+                before = b""
+            pos = end
+    except IndexError:
+        return [data]
+    return frames if len(frames) > 1 else [data]
 
 
 def ocr(pic: Picture, programs: Programs) -> tuple[str, str]:
@@ -573,40 +844,53 @@ def ocr(pic: Picture, programs: Programs) -> tuple[str, str]:
 
 PROSE = {".md", ".markdown", ".html", ".htm", ".ipynb", ".txt", ".rst"}
 LINKED = {".md", ".markdown", ".html", ".htm", ".ipynb"}
-FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+FENCE = re.compile(r"^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})")  # also inside a list item or a quote
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
+BLOCK = re.compile(r"^\s*(?:$|#{1,6}\s|\||[-*+]\s|\d+[.)]\s)")  # a line that starts a block: no code span crosses it
 URL = re.compile(r"https?://[^\s<>\"'`)\]\\]+", re.IGNORECASE)
 MD_LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(\s*(<[^>]*>|[^)\s]+)")
-MD_DEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)")
+MD_INNER = re.compile(r"\[!\[[^\]]*\]\(\s*(<[^>]*>|[^)\s]+)")  # the picture inside a link
+MD_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(<[^>]*>|\S+)")
+MD_USE = re.compile(r"\[([^\[\]]+)\](?![(:])")  # [name], also the second part of [text][name]
 HTML_LINK = re.compile(r"\b(?:href|src)\s*=\s*\\?[\"']([^\"'\\]+)\\?[\"']", re.IGNORECASE)
 SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
 
 def code_free_lines(text: str, markdown: bool) -> list[str]:
     """The lines with fenced blocks and inline code blanked (markdown only), so that numbers stay."""
-    lines, out, fence = text.split("\n"), [], ""
-    for line in lines:
-        m = FENCE.match(line) if markdown else None
-        if fence:
-            out.append("")
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = ""
-        elif m:
-            fence = m.group(1)
-            out.append("")
+    lines = text.split("\n")
+    if not markdown:
+        return lines
+    out, i = [], 0
+    while i < len(lines):
+        m, end = FENCE.match(lines[i]), i + 1
+        if m:
+            closing = re.compile(rf"^[ \t>]*{re.escape(m.group(1)[0])}{{{len(m.group(1))},}}\s*$")
+            end = next((n + 1 for n in range(i + 1, len(lines)) if closing.match(lines[n])), len(lines))
+            out += [""] * (end - i)
         else:
-            out.append(re.sub(r"`+[^`]*`+", lambda c: " " * len(c.group(0)), line) if markdown else line)
+            while end < len(lines) and not BLOCK.match(lines[end]) and not FENCE.match(lines[end]):
+                end += 1
+            paragraph = CODE_SPAN.sub(lambda c: re.sub(r"[^\n]", " ", c.group(0)), "\n".join(lines[i:end]))
+            out += paragraph.split("\n")
+        i = end
     return out
 
 
-def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
+def relative_targets(rel: str, text: str, clickable: bool = False) -> list[tuple[int, str, str]]:
     """(line, written target, resolved path) of every link to a path; the path is '' when the link leaves the
-    copy and '/' when it is absolute (it points at the root of the reader's file system, not into the copy)."""
+    copy and '/' when it is absolute (it points at the root of the reader's file system, not into the copy).
+    `clickable` leaves out what a reader cannot follow: pictures, and definitions that no link uses."""
     markdown = suffix(rel) in (".md", ".markdown", ".ipynb")
+    lines = code_free_lines(text, markdown)
+    used = {name.lower() for line in lines if not MD_DEF.match(line) for name in MD_USE.findall(line)} if clickable else set()
     found = []
-    for n, line in enumerate(code_free_lines(text, markdown), 1):
-        targets = [m.group(1) for m in HTML_LINK.finditer(line)]
+    for n, line in enumerate(lines, 1):
+        targets = [m.group(1) for m in HTML_LINK.finditer(line) if not (clickable and m.group(0).lower().startswith("src"))]
         if markdown:
-            targets += [m.group(1) for m in MD_LINK.finditer(line)] + [m.group(1) for m in MD_DEF.finditer(line)]
+            targets += [m.group(1) for m in MD_LINK.finditer(line) if not (clickable and m.group(0).startswith("!"))]
+            targets += [] if clickable else [m.group(1) for m in MD_INNER.finditer(line)]
+            targets += [m.group(2) for m in MD_DEF.finditer(line) if not clickable or m.group(1).lower() in used]
         for raw in targets:
             target = raw.strip("<>").strip()
             if not target or target.startswith(("#", "//", "{", "$", "%")) or SCHEME.match(target):
@@ -628,6 +912,18 @@ def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
                     parts.append(part)
             found.append((n, target, "" if parts == ["\0"] else "/".join(parts)))
     return found
+
+
+# D2: these pages of this project on GitHub are additional references, no documents of the submission.
+REFERENCE = re.compile(r"(?:issues|pull)/\d+(?:/.*)?|actions/runs/\d+(?:/.*)?|commit/[0-9a-f]{7,40}|compare/.+")
+REFERENCES = "links to an issue, pull request, Actions run, commit or comparison, let through as additional references (D2)"
+
+
+def is_reference(url: str) -> bool:
+    parsed = urllib.parse.urlsplit(url.rstrip(".,;:!?*"))
+    parts = [urllib.parse.unquote(p) for p in parsed.path.split("/") if p]
+    return (parsed.netloc.lower().split(":")[0] in ("github.com", "www.github.com") and len(parts) > 2
+            and parts[0].lower() == OWNER and parts[1].lower() == PROJECT and bool(REFERENCE.fullmatch("/".join(parts[2:]))))
 
 
 def own_counterparts(url: str) -> tuple[bool, list[str], str]:
@@ -668,7 +964,22 @@ def own_counterparts(url: str) -> tuple[bool, list[str], str]:
     return False, [], ""
 
 
-def rule_links(copy: Copy) -> list[Finding]:
+LINKS_OF_COPIES = "relative links that are dead in a byte copy and resolve from the identical file it copies"
+
+
+def resolving_twin(copy: Copy, rel: str, text: str, link: int) -> str:
+    """The file with the same bytes from where the link (by its position in the text) resolves, or ''."""
+    data = copy.read(rel)
+    for other in copy.files:
+        if other == rel or suffix(other) != suffix(rel) or protected_reason(other) or (copy.root / other).stat().st_size != len(data):
+            continue
+        path = relative_targets(other, text)[link][2]
+        if (path in copy.files or path in copy.dirs) and copy.read(other) == data:
+            return other
+    return ""
+
+
+def rule_links(copy: Copy, notes: Notes) -> list[Finding]:
     found = []
     files, dirs = set(copy.files), copy.dirs
     for rel in copy.files:
@@ -680,16 +991,23 @@ def rule_links(copy: Copy) -> list[Finding]:
             continue
         targets = relative_targets(rel, text) if ext in LINKED else []
         reached = {path for _, _, path in targets if path not in ("", "/")}
-        for n, written, path in targets:
-            if not path:
-                found.append(Finding("links", rel, n, f"relative link {written} leaves the copy"))
-            elif path == "/":
+        for i, (n, written, path) in enumerate(targets):
+            if path == "/":
                 found.append(Finding("links", rel, n, f"absolute link {written}: only a relative link reaches the copy"))
             elif path not in files and path not in dirs:
-                found.append(Finding("links", rel, n, f"relative link {written} does not resolve in the copy"))
+                twin = resolving_twin(copy, rel, text, i)
+                if twin:
+                    notes.add(LINKS_OF_COPIES, f"{rel}:{n}: {written}, as in {twin}")
+                else:
+                    found.append(Finding("links", rel, n, f"relative link {written} {'does not resolve in' if path else 'leaves'} the copy"))
         lines = code_free_lines(text, markdown=ext in (".md", ".markdown", ".ipynb"))
         for n, line in enumerate(lines, 1):
+            references = sum(is_reference(m.group(0)) for m in URL.finditer(line))
+            if references:
+                notes.add(REFERENCES, f"{rel}:{n}: {references}")
             for m in URL.finditer(line):
+                if is_reference(m.group(0)):
+                    continue
                 own, candidates, shows = own_counterparts(m.group(0))
                 if not own:
                     continue
@@ -703,98 +1021,179 @@ def rule_links(copy: Copy) -> list[Finding]:
     return found
 
 
-def rule_architecture(copy: Copy) -> list[Finding]:
-    found = []
-    if not any(under(f, "docs/arc42") and f.endswith(".md") for f in copy.files):
-        found.append(Finding("architecture", "docs/arc42", 0, "the architecture documentation is not in the copy"))
-    if "docs/mkdocs.yml" not in copy.files:
-        return found + [Finding("architecture", "docs/mkdocs.yml", 0, "the documentation site's page list is not in the copy")]
-    in_nav = False
-    for n, line in enumerate((copy.text("docs/mkdocs.yml") or "").split("\n"), 1):
-        if re.match(r"^\S", line):
+# architecture and file view ----------------------------------------------------------------------------
+
+SITE = "docs/mkdocs.yml"
+MARKDOWN = (".md", ".markdown")
+
+
+def nav_pages(config: str) -> list[tuple[int, str]]:
+    """(line, path in the repository) of every page the nav of the site configuration lists."""
+    pages, in_nav = [], False
+    for n, line in enumerate(config.split("\n"), 1):
+        line = re.sub(r"(\"[^\"]*\"|'[^']*')|(?:^|\s)#.*", lambda m: m.group(1) or "", line)  # a comment, not a # in quotes
+        if re.match(r"\S", line) and not line.startswith("-"):
             in_nav = line.startswith("nav:")
-            continue
+            line = line.removeprefix("nav:")
         if in_nav:
-            for page in re.findall(r"([\w./-]+\.md)\b", line):
-                if f"docs/{page}" not in copy.files:
-                    found.append(Finding("architecture", "docs/mkdocs.yml", n, f"the page {page} of the documentation is not in the copy"))
-    return found
+            for m in re.finditer(r"(?:^|[:\[,{])\s*([\"']?)([^\"'\[\]{},:]+\.(?:md|markdown))\1\s*(?=$|[\]},])", re.sub(r"^\s*(?:-\s+)+", "", line)):
+                pages.append((n, f"docs/{m.group(2).strip().removeprefix('./')}"))
+    return pages
 
 
-# docker ------------------------------------------------------------------------------------------------
-
-_DOCKER_VERBS = ("compose|run|build|buildx|up|down|pull|push|exec|ps|logs|start|stop|restart|rm|rmi|image|images|"
-                 "volume|network|login|logout|tag|inspect|cp|system|version|info|context|container|save|load|kill")
-DOCKER = re.compile(
-    rf"\b(?:docker|podman)\s+(?:{_DOCKER_VERBS})\b|\b(?:docker|podman)\s+--?[a-z]"  # a command, typed in lower case
-    r"|\bdocker-compose\b"  # the old command or a Compose file
-    r"|(?i:\b(?:docker-)?compose(?:[.-][\w-]+)*\.ya?ml\b|\bdockerfiles?\b|\.dockerignore\b)"
-    r"|(?i:\b(?:install|start|run|use|launch|open)\w*\s+(?:the\s+)?(?:docker|podman)\b)"
-    r"|(?i:\b(?:docker|podman)(?:\s+compose|\s+desktop)?\s+(?:installieren|starten|ausf\u00fchren|verwenden|nutzen|einrichten)\b)"
-    r"|(?i:\bmit\s+(?:docker|podman)\b)"
-)
-DOCKER_FILE = re.compile(r"(?i)^(?:dockerfile(?:\..*)?|.*\.dockerfile|\.dockerignore|(?:docker-)?compose(?:[.-].*)?\.ya?ml)$")
-SHELL = {".sh", ".bash", ".zsh"}
-_MONTHS = "jan|feb|m(?:a|\u00e4)r|apr|ma[iy]|jun|jul|aug|sep|o[ck]t|nov|de[cz]"
-DATE = re.compile(rf"(?i)\b(?:\d{{4}}-\d{{2}}-\d{{2}}|\d{{1,2}}\.\s?\d{{1,2}}\.\s?\d{{4}}|\d{{1,2}}\.?\s+(?:{_MONTHS})[a-z\u00e4]*\.?\s+\d{{4}}|(?:{_MONTHS})[a-z]*\.?\s+\d{{1,2}},?\s+\d{{4}})\b")
-REMOVAL = re.compile(r"(?i)\b(?:remov(?:ed|al|es)|delet(?:ed|ion)|dropped|retired|no longer|superseded|replaced|entfernt|gel(?:\u00f6|oe)scht|gestrichen|abgel(?:\u00f6|oe)st|ersetzt|nicht mehr)\b")
-LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
-HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
+def rule_architecture(copy: Copy) -> list[Finding]:
+    if SITE not in copy.files:
+        return [Finding("architecture", SITE, 0, "the page list of the architecture documentation is not in the copy")]
+    pages = nav_pages(copy.text(SITE) or "")
+    if not pages:
+        return [Finding("architecture", SITE, 0, "the nav lists no page: there is no architecture documentation")]
+    return [Finding("architecture", SITE, n, f"the page {page} of the nav is not in the copy") for n, page in pages if page not in copy.files]
 
 
-def markdown_units(lines: list[str]) -> list[tuple[int, int, bool]]:
-    """(first, end, in code) units: each fenced line, a table row, a heading, a list item with its
-    indented continuation, or a paragraph."""
-    units, i, fence = [], 0, ""
-    while i < len(lines):
-        line, m = lines[i], FENCE.match(lines[i])
-        if fence or m:
-            units.append((i, i + 1, True))
-            if fence and m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = ""
-            elif not fence:
-                fence = m.group(1)
-            i += 1
-            continue
-        if not line.strip():
-            i += 1
-            continue
-        j = i + 1
-        if line.lstrip().startswith("|") or HEADING.match(line):
-            pass
-        elif LIST_ITEM.match(line):
-            while j < len(lines) and lines[j].strip() and lines[j][:1] in (" ", "\t") and not LIST_ITEM.match(lines[j]) and not FENCE.match(lines[j]):
-                j += 1
-        else:
-            while j < len(lines) and lines[j].strip() and not (FENCE.match(lines[j]) or LIST_ITEM.match(lines[j]) or HEADING.match(lines[j]) or lines[j].lstrip().startswith("|")):
-                j += 1
-        units.append((i, j, False))
-        i = j
-    return units
+_ATTRIBUTES = r"\{:?\s*(?:[#.][\w-]|[\w-]+\s*=)[^}\n]*\}"
+SITE_ONLY = [  # what only the site generator renders; a file view shows it as text
+    (re.compile(r"^\s*(?:!!!|\?\?\?\+?)\s+[\"\w]"), "an admonition or details marker"),
+    (re.compile(rf"(?:\]\([^)\n]*\)|\]\[[^\]\n]*\])\s?{_ATTRIBUTES}|^\s*{_ATTRIBUTES}\s*$"), "an attribute list after an image or link"),
+]
+TAG = re.compile(r"""<[a-z][\w-]*((?:\s+[\w:@.-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*/?>""", re.IGNORECASE)
+ATTRIBUTE = re.compile(r"""([\w:@.-]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?""")
+SITE_SYNTAX_ELSEWHERE = "site-only syntax and links to .html files in Markdown files outside the nav"
 
 
-def rule_docker(copy: Copy) -> list[Finding]:
+def site_only(rel: str, text: str) -> list[tuple[int, str]]:
+    """(line, what) of everything on a page that a repository's file view does not render."""
+    lines = code_free_lines(text, markdown=True)
+    found = [(n, what) for n, line in enumerate(lines, 1) for rx, what in SITE_ONLY if rx.search(line)]
+    prose = "\n".join(lines)
+    found += [(prose.count("\n", 0, m.start()) + 1, "HTML with a markdown attribute") for m in TAG.finditer(prose)
+              if "markdown" in (name.lower() for name in ATTRIBUTE.findall(m.group(1)))]
+    found += [(n, f"a link to {written}, which a file view shows as source") for n, written, path in relative_targets(rel, text)
+              if path.lower().endswith((".html", ".htm"))]
+    return sorted(found)
+
+
+def reached(copy: Copy, start: str) -> set[str]:
+    """The Markdown files that relative links between Markdown files lead to; a folder shows its README or index."""
+    files, seen, queue = set(copy.files), {start}, [start]
+    while queue:
+        rel = queue.pop()
+        for _, _, path in relative_targets(rel, copy.text(rel) or "", clickable=True) if rel in files else []:
+            targets = [path] if path in files else [f"{path}/{name}" for name in ("README.md", "index.md")]
+            for page in targets:
+                if page in files and suffix(page) in MARKDOWN and page not in seen and not protected_reason(page):
+                    seen.add(page)
+                    queue.append(page)
+    return seen
+
+
+def rule_file_view(copy: Copy, notes: Notes) -> list[Finding]:
+    """The grader reads the pages in the file view of a repository, not on the site."""
+    nav = [page for _, page in nav_pages(copy.text(SITE) or "")] if SITE in copy.files else []
+    pages = {page for page in ["README.md", ABGRENZUNG, *nav] if page in copy.files}
     found = []
     for rel in copy.files:
-        name, ext = rel.rsplit("/", 1)[-1], suffix(rel)
-        if DOCKER_FILE.match(name):
-            found.append(Finding("docker", rel, 0, "Docker or Compose file"))
-        if (ext not in PROSE and ext not in SHELL and name not in ("Makefile", "package.json")) or protected_reason(rel):
+        if suffix(rel) not in MARKDOWN or protected_reason(rel):
             continue
-        text = copy.text(rel)
-        if text is None:
-            continue
-        lines = text.split("\n")
-        units = markdown_units(lines) if ext in (".md", ".markdown") else [(i, i + 1, False) for i in range(len(lines))]
-        for first, end, code in units:
-            unit = "\n".join(lines[first:end])
-            if not DOCKER.search(unit):
-                continue
-            if not code and DATE.search(unit) and REMOVAL.search(unit):
-                continue
-            what = "in a code block" if code else "outside a dated note about its removal"
-            hit_lines = sorted({first + 1 + unit.count("\n", 0, m.start()) for m in DOCKER.finditer(unit)})
-            found += [Finding("docker", rel, n, f"Docker or Compose {what}") for n in hit_lines]
+        for n, what in site_only(rel, copy.text(rel) or ""):
+            if rel in pages:
+                found.append(Finding("file-view", rel, n, what))
+            else:
+                notes.add(SITE_SYNTAX_ELSEWHERE, f"{rel}:{n}: {what}")
+    linked = reached(copy, "README.md")
+    return found + [Finding("file-view", rel, 0, "no chain of relative links leads here from README.md") for rel in sorted(pages - linked - {ABGRENZUNG})]
+
+
+# documentation of the base ------------------------------------------------------------------------------
+
+PAGES = {".md", ".markdown", ".html", ".htm"}
+INHERITED_PAGES = "pages of the inherited base that the copy keeps: less than half of their lines are the base's"
+_SHINGLE = 6
+
+
+def page_lines(text: str) -> list[str]:
+    """The lines that say something, without indentation and marks: a blank line is nobody's text."""
+    text = re.sub(r"</?[A-Za-z!][^<>]*>", lambda tag: re.sub(r"[^\n]", " ", tag.group(0)), text)
+    lines = (re.sub(r"\s+", " ", re.sub(r"^[\s>#+-]+|[*_`]", "", line)).strip() for line in text.split("\n"))
+    return [line for line in lines if re.search(r"\w", line)]
+
+
+class BaseText:
+    """The lines of base pages, to find them again after a move, a new line width or a split of the page."""
+
+    def __init__(self, texts: list[str]) -> None:
+        self.lines, self.runs = set(), set()
+        for text in texts:
+            lines = page_lines(text)
+            self.lines.update(lines)
+            words = " ".join(lines).split(" ")
+            self.runs.update(" ".join(words[i : i + _SHINGLE]) for i in range(len(words) - _SHINGLE + 1))
+
+    def unchanged(self, lines: list[str], whole: bool = True) -> int:
+        """How many of the lines stand in the base pages: as a whole line, or as words of a longer run that may
+        go on in the next line. Without `whole` only the runs count: a heading like "Context" proves nothing."""
+        words = [(word, n) for n, line in enumerate(lines) for word in line.split(" ")]
+        found = [False] * len(words)
+        for i in range(len(words) - _SHINGLE + 1):
+            if " ".join(word for word, _ in words[i : i + _SHINGLE]) in self.runs:
+                found[i : i + _SHINGLE] = [True] * _SHINGLE
+        new = {n for (_, n), old in zip(words, found, strict=True) if not old}
+        return sum(n not in new or (whole and line in self.lines) for n, line in enumerate(lines))
+
+
+def base_sources(copy: Copy) -> dict[str, str]:
+    """File of the copy under docs/ -> the base file it stems from: the same path, or git's rename or copy."""
+    base = {path: sha for path, sha in copy.base().items() if under(path, "docs")}
+    source = {rel: rel for rel in copy.files if rel in base}
+    if copy.commit:
+        names = git(copy.repo, "diff", "--name-status", "-z", "-l0", "--find-renames", "--find-copies-harder", BASE, copy.commit,
+                    "--", "docs").decode("utf-8", "surrogateescape").split("\0")
+        while len(names) > 1:
+            status = names.pop(0)
+            old, new = names.pop(0), names.pop(0) if status[0] in "RC" else ""
+            if new in copy.files:
+                source.setdefault(new, old)
+    by_content = {sha: path for path, sha in base.items()}
+    for rel in copy.files:  # a folder may hold what the commit does not
+        if under(rel, "docs") and rel not in source and not protected_reason(rel):
+            data = copy.read(rel)
+            sha = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+            if data and sha in by_content:
+                source[rel] = by_content[sha]
+    return source
+
+
+def rule_inherited_docs(copy: Copy, notes: Notes) -> list[Finding]:
+    """D3 f: under docs/, a page of the base must be rewritten and any other file of it used by the copy."""
+    source, found = base_sources(copy), []
+    source.pop(SITE, None)  # configuration
+    texts = {path: git(copy.repo, "cat-file", "blob", sha).decode("utf-8", "replace")
+             for path, sha in copy.base().items() if under(path, "docs") and suffix(path) in PAGES}
+    whole_base = BaseText(list(texts.values()))
+    notes.setdefault(INHERITED_PAGES, [])
+    for rel in copy.files:
+        if suffix(rel) not in PAGES or protected_reason(rel) or (rel in copy.base() and not under(rel, "docs")):
+            continue  # the README of a service of the base belongs to its code
+        lines = page_lines(copy.text(rel) or "")
+        of, unchanged = source.get(rel, ""), 0
+        if of in texts:
+            unchanged = BaseText([texts[of]]).unchanged(lines)
+        if 2 * unchanged < len(lines) and 2 * whole_base.unchanged(lines, whole=False) >= len(lines):
+            of, unchanged = "pages of docs/", whole_base.unchanged(lines)  # split off, or put together from several pages
+        numbers = f"{unchanged} of {len(lines)} lines stand in {of or 'no page'} at {BASE}"
+        if lines and 2 * unchanged >= len(lines):
+            found.append(Finding("inherited-docs", rel, 0, f"a page of the inherited base: {numbers}", "pages"))
+        elif rel in source:
+            notes.add(INHERITED_PAGES, f"{rel}: {numbers}")
+    refused = {f.path for f in found}
+    used = {path for rel in copy.files if suffix(rel) in LINKED and rel not in refused and not protected_reason(rel)
+            for _, _, path in relative_targets(rel, copy.text(rel) or "")}
+    others = [rel for rel in source if suffix(rel) not in PAGES and rel not in used]
+    config = copy.text(SITE) or "" if SITE in copy.files else ""
+    outside = [copy.text(rel) or "" for rel in copy.files if not under(rel, "docs") and rel not in OWN_FILES and not protected_reason(rel)]
+    for rel in others:
+        if not mentions(config, rel.removeprefix("docs/")) and not any(mentions(text, rel) for text in outside):
+            kind = "pictures" if work_kind(rel) == "picture" else "other files"
+            found.append(Finding("inherited-docs", rel, 0, f"stems from {source[rel]} at {BASE}, and nothing the copy keeps shows or names it", kind))
     return found
 
 
@@ -803,6 +1202,7 @@ def rule_docker(copy: Copy) -> list[Finding]:
 OLD_WORDS = {"copy", "kopie", "old", "alt", "backup", "bak", "orig", "legacy", "archive", "archiv", "deprecated", "obsolete", "unused"}
 MATERIAL_WORDS = {"material", "materials", "materialien", "unterlagen", "kursunterlagen", "moodle"}
 VERSION = re.compile(r"[-_]v\d+(?![a-z])", re.IGNORECASE)
+VERSION_MARK = "an old version (version mark in the name)"
 DUPLICATE_MIN = 512
 
 
@@ -815,36 +1215,114 @@ def candidate_reason(segment: str) -> str:
     if words & OLD_WORDS or segment.endswith(("~", ".bak", ".orig", ".old", ".swp")):
         return f"an old version or copy ({', '.join(sorted(words & OLD_WORDS)) or 'suffix'})"
     if VERSION.search(segment):
-        return "an old version (version mark in the name)"
+        return VERSION_MARK
     return ""
 
 
-def rule_candidates(copy: Copy) -> list[Finding]:
+OWN_FILES = {"tools/ffhs_copy.py", "tools/test_ffhs_copy.py", ABGRENZUNG}  # they name paths without using them
+IN_USE = "old-looking names and identical files that stay because the copy uses them (D4)"
+
+
+def mentions(text: str, path: str, start: bool = False) -> bool:
+    """Does the text name the path, and not a longer name that contains it? With `start` the path must not go on
+    to the left either: "../a/x.png" does not name the x.png beside the page."""
+    before = r"(?<![\w/-])(?:\./)?" if start and not path.startswith("/") else r"(?<![\w-])"
+    return path in text and bool(re.search(rf"{before}{re.escape(path)}(?![\w-]|\.\w)", text))
+
+
+DATED = re.compile(r"(?:^|/)\d{4}-\d{2}-\d{2}[^/]*(?:/|$)")
+
+
+class Uses:
+    """Which file of the copy imports, reads or cites a file or folder."""
+
+    def __init__(self, copy: Copy) -> None:
+        self.texts = {rel: text for rel in copy.files
+                      if rel not in OWN_FILES and not protected_reason(rel) and (text := copy.text(rel))}
+        self.paths = [*copy.files, *copy.dirs]
+        # A bare file name in a text means the file beside it, in the folder of the same name (a page and its
+        # records), or in a folder the page links into.
+        self.homes = {rel: {str(PurePosixPath(rel).parent), rel.rsplit(".", 1)[0]} for rel in self.texts}
+        self.links = {rel: {path for _, _, path in relative_targets(rel, text)} for rel, text in self.texts.items() if suffix(rel) in LINKED}
+        for rel, paths in self.links.items():
+            self.homes[rel] |= {str(PurePosixPath(path).parent) for path in paths}
+
+    def label(self, path: str) -> str:
+        """The shortest end of the path that names nothing else in the copy."""
+        parts = path.split("/")
+        for i in range(len(parts) - 1, 0, -1):
+            end = "/".join(parts[i:])
+            if sum(other == end or other.endswith("/" + end) for other in self.paths) == 1:
+                return end
+        return path
+
+    def user(self, path: str) -> str:
+        """The first file outside the path that names it, or ''."""
+        folder, _, name = path.rpartition("/")
+        label, stem = self.label(path), PurePosixPath(name).stem
+        # A text that names a dated record folder as a whole, by a path, cites the files directly in it.
+        records = "/".join(folder.split("/")[-max(2, self.label(folder).count("/") + 1) :])
+        record = re.compile(rf"(?<![\w-]){re.escape(records)}/?(?![\w./-])") if DATED.search(folder) else None
+        module = re.compile(rf"\b(?:import|from)\s+([\w.]*\.)?{re.escape(stem)}\b|[\"']{re.escape(stem)}[\"']") if name.endswith(".py") else None
+        alone = sum(other.rpartition("/")[2] == name for other in self.texts) == 1
+        for rel, text in self.texts.items():
+            if under(rel, path):
+                continue
+            beside = [path[len(home) + 1 :] for home in self.homes[rel] if home != "." and path.startswith(home + "/")]
+            app, _, asset = path.partition("/public/")  # Next.js serves public/ at the root of the app
+            if asset and under(rel, app):
+                beside.append("/" + asset)
+            if mentions(text, label) or any(mentions(text, short, start=True) for short in beside) or path in self.links.get(rel, ()):
+                return rel
+            if module and rel.endswith(".py"):
+                for m in module.finditer(text):
+                    package = (m.group(1) or "").strip(".").replace(".", "/")
+                    if under(folder[::-1], package[::-1]) if package else alone or rel.rpartition("/")[0] == folder:
+                        return rel
+            if record and not under(rel, folder) and record.search(text):
+                return rel
+        return ""
+
+
+def rule_candidates(copy: Copy, notes: Notes) -> list[Finding]:
+    def kept(rel: str) -> bool:
+        return any(under(rel, k) for k in KEEP)
+
+    uses, found = Uses(copy), []
     groups: dict[str, list] = {}
+    users: dict[str, str] = {}
     for rel in copy.files:
-        if any(under(rel, k) for k in KEEP):
-            continue
         parts = rel.split("/")
         for i, segment in enumerate(parts):
-            why = candidate_reason(segment)
-            if why:
-                prefix = "/".join(parts[: i + 1]) + ("/" if i < len(parts) - 1 else "")
+            why = "" if kept(rel) else candidate_reason(segment)
+            if not why:
+                continue
+            path = "/".join(parts[: i + 1])
+            prefix = path + ("/" if i < len(parts) - 1 else "")
+            if prefix not in users:
+                users[prefix] = uses.user(path) if why == VERSION_MARK else ""
+            if not users[prefix]:
                 groups.setdefault(prefix, [why, 0])[1] += 1
-                break
-    found = [
-        Finding("candidates", prefix, 0, f"{why}{f' ({n} files)' if prefix.endswith('/') else ''}; exclude or keep only on Erhan's word")
-        for prefix, (why, n) in sorted(groups.items())
-    ]
+                break  # a used folder answers for itself, not for the version marks inside it
+    for prefix, user in sorted(users.items()):
+        if user:
+            notes.add(IN_USE, f"{prefix}: named by {user}")
+    for prefix, (why, n) in sorted(groups.items()):
+        nobody = ", and no file of the copy names it" if why == VERSION_MARK else ""
+        found.append(Finding("candidates", prefix, 0, f"{why}{f' ({n} files)' if prefix.endswith('/') else ''}{nobody}; exclude or keep only on Erhan's word"))
     by_content: dict[str, list[str]] = {}
     for rel in copy.files:
-        if protected_reason(rel) or any(under(rel, k) for k in KEEP):
-            continue
-        data = copy.read(rel)
-        if len(data) >= DUPLICATE_MIN:
+        if not protected_reason(rel) and len(data := copy.read(rel)) >= DUPLICATE_MIN:
             by_content.setdefault(hashlib.sha256(data).hexdigest(), []).append(rel)
     for paths in sorted(p for p in by_content.values() if len(p) > 1):
-        others = ", ".join(paths[1:6]) + (f" and {len(paths) - 6} more" if len(paths) > 6 else "")
-        found.append(Finding("candidates", paths[0], 0, f"unused copy? identical content in {len(paths)} files: also {others}"))
+        user = {rel: next((f"kept: {why}" for k, why in KEEP.items() if under(rel, k)), "") or uses.user(rel) for rel in paths}
+        unused = [rel for rel in paths if not user[rel]]
+        if unused:
+            others = [rel for rel in paths if rel != unused[0]]
+            also = ", ".join(others[:5]) + (f" and {len(others) - 5} more" if len(others) > 5 else "")
+            found.append(Finding("candidates", unused[0], 0, f"unused copy? no file of the copy names it; identical content in {len(paths)} files: also {also}"))
+        else:
+            notes.add(IN_USE, "; ".join(f"{rel} ({user[rel] if user[rel].startswith('kept') else 'named by ' + user[rel]})" for rel in paths))
     return found
 
 
@@ -852,7 +1330,15 @@ def rule_candidates(copy: Copy) -> list[Finding]:
 
 AI_WORD = re.compile(r"(?i)\b(?:ai|ki)\b|k\u00fcnstliche intelligenz|artificial intelligence")
 THIRD_PARTY = re.compile(r"(?i)third[- ]party|dritt|fremd")
-STRUCTURE = re.compile(r"(?i)ordner|verzeichnis|folder|director(?:y|ies)|dateistruktur|projektstruktur|repository[- ]?(?:struktur|structure|layout)|project (?:structure|layout)")
+STRUCTURE = re.compile(  # the folder structure as words of their own: a "Hilfsmittelverzeichnis" is a list, no folder
+    r"(?i)\b(?:ordner|verzeichnis|datei|projekt)struktur\b"
+    r"|\b(?:struktur|aufbau|structure|layout)\b.*\b(?:ordners?|verzeichniss?(?:es)?|repositor(?:y|ys|iums)|folders?|director(?:y|ies)|projekts?|project)\b"
+    r"|\b(?:folder|directory|repository|project|file)\s+(?:structure|layout|tree)\b|^\W*(?:ordner|verzeichnisse?|folders?|directories)\W*$"
+)
+
+
+HEADING = re.compile(r"^ {0,3}(#{1,6})\s+(.*?)\s*#*\s*$")
+LIST_ITEM = re.compile(r"^\s*(?:[-*+]|\d+[.)])\s")
 
 
 def headings(text: str) -> list[tuple[int, str]]:
@@ -898,7 +1384,7 @@ def rule_secret_scan(copy: Copy, programs: Programs) -> list[Finding]:
     not run while a protected file (never to be read) is in the folder."""
     if not programs.gitleaks:
         return [Finding("secret-scan", "", 0, "gitleaks not found: the repository's secret scan did not run")]
-    if any(protected_reason(f) for f in copy.files) or copy.git_dirs or copy.links:
+    if any(protected_reason(f) for f in copy.files) or copy.git_dirs or copy.links or ignored(copy):
         return [Finding("secret-scan", "", 0, "not run: the folder holds protected files (see protected), which no program may read")]
     if not (copy.root / ".gitleaks.toml").is_file():
         return [Finding("secret-scan", ".gitleaks.toml", 0, "the repository's gitleaks configuration is not in the copy; the scan did not run")]
@@ -926,12 +1412,14 @@ def rule_abgrenzung(copy: Copy) -> list[Finding]:
     return []
 
 
-def run_rules(copy: Copy, programs: Programs, allow_missing_slides: bool) -> list[Finding]:
+def run_rules(copy: Copy, programs: Programs, allow_missing_slides: bool) -> tuple[list[Finding], Notes]:
+    notes = Notes()
     return (
-        rule_excluded(copy) + rule_protected(copy) + rule_course_name(copy, programs) + rule_links(copy)
-        + rule_architecture(copy) + rule_docker(copy) + rule_candidates(copy) + rule_readme(copy)
-        + rule_slides(copy, allow_missing_slides) + rule_secret_scan(copy, programs) + rule_abgrenzung(copy)
-    )
+        rule_excluded(copy) + rule_protected(copy) + rule_secret_scan(copy, programs) + rule_course_name(copy, programs)
+        + rule_container_tools(copy, programs) + rule_inherited_docs(copy, notes) + rule_architecture(copy)
+        + rule_file_view(copy, notes) + rule_links(copy, notes) + rule_readme(copy) + rule_candidates(copy, notes)
+        + rule_slides(copy, allow_missing_slides) + rule_abgrenzung(copy)
+    ), notes
 
 
 # --- ABGRENZUNG.md ------------------------------------------------------------------------------------------
@@ -942,8 +1430,9 @@ DESCRIPTIONS = {
     "apps/": "Konsole TarifGuard und zwei Platzhalter",
     "data/": "datierte Manifeste der BAG-Dokumente mit SHA-256",
     "db/": "Datenbankschema",
-    "docs/": "Architekturdokumentation (arc42), ADR, Nachweise, Bilder",
+    "docs/": "Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder",
     "notebooks/": "ausgeführtes Notebook Z6 mit seinen Eingaben",
+    "scripts/": "Startskripte",
     "services/": "Dienste der Plattform",
     "tools/": "Werkzeuge; darin der Change Analyst",
     "apps/tarifguard/": "Konsole; im Projekt die Seite `/change-analyst`",
@@ -951,193 +1440,184 @@ DESCRIPTIONS = {
     "services/serving/": "Lese-API (REST, FHIR R4) mit der semantischen Suche",
     "services/mcp/": "MCP-Server mit lesenden Werkzeugen",
     "services/intelligence/": "TarifIQ, Regelprüfungen ohne Sprachmodell",
+    "tools/bench/": "Messung der Antwortzeit der semantischen Suche",
     "tools/commentary_rag/": "Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung",
     "tools/search_eval/": "Auswertung der semantischen Suche",
-    "tools/ffhs_copy.py": "baut und prüft die Kopie für FFHS-GitLab",
+    "tools/ffhs_copy.py": "baut und prüft diese Kopie",
     "tools/test_ffhs_copy.py": "Tests dazu",
     "tools/submission_check.py": "prüft das Repository auf veraltete Aussagen",
 }
+# (folder, what the base brought) and (paths, text) of the project work. The links rule checks every path.
+TAKEN_OVER = (
+    ("services/ingestion/", """Import der Analysenliste aus einer Datei und der Spezialitätenliste, die KI-Zuordnung vor dem
+  Einfrieren (`ai_map`), eingefrorene und versionierte Datensätze mit Hash;"""),
+    ("services/serving/", """Lese-API (REST, FHIR R4) mit Stichtag und Versionsvergleich, die regelbasierte Erklärung ohne
+  Sprachmodell und **die semantische Suche über Tarifdaten** (pgvector, e5-Embedder);"""),
+    ("services/mcp/", "**der MCP-Server** mit lesenden Werkzeugen;"),
+    ("services/intelligence/", "TarifIQ, Regelprüfungen ohne Sprachmodell;"),
+    ("apps/", "die Konsole TarifGuard und zwei Platzhalter;"),
+    ("db/", "das Datenbankschema;"),
+    ("tools/search_eval/", "die Auswertung der semantischen Suche."),
+)
+PROJECT_WORK = """\
+- Der **Change Analyst** ([`tools/commentary_rag/`](tools/commentary_rag/)): Vergleich zweier datierter Ausgaben ohne
+  Sprachmodell, der Änderungsbericht mit den amtlichen Belegen, die Belegantwort aus geprüften Quellen, die Suche in
+  den Kommentaren des BAG, seine API und die Konsolenseite `/change-analyst` ([`apps/tarifguard/`](apps/tarifguard/)).
+- Die **agentische Erweiterung**: der begrenzte Belegagent, der über weitere Suchen entscheidet
+  ([`evidence_agent.py`](tools/commentary_rag/evidence_agent.py),
+  [`agent_search.py`](tools/commentary_rag/agent_search.py)), und sein **Vergleich mit der einfachen Suche**
+  ([Nachweis](docs/evidence/2026-12-21-search-ways/README.md)).
+- Die **Auswertung gegen die menschliche Referenz** (Z4, Z5): vier Modelle als Prüfer, gemessen an den Urteilen des
+  Autors ([`tools/commentary_rag/z4/`](tools/commentary_rag/z4/), [Nachweis](docs/evidence/2026-12-11-z4-primary-run.md)).
+- Das getrennte **Experiment zum Fine-Tuning** (LoRA, Z3), nicht Teil des Produkts
+  ([`change_extractor.py`](tools/commentary_rag/change_extractor.py),
+  [Nachweis](docs/evidence/2026-12-03-z3-change-extractor.md)).
+- Der datierte Import mehrerer Ausgaben
+  ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
+  ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).
+- Der **Dokumentenkorpus**: die Kommentare des BAG zu den Ausgaben der Analysenliste und das Handbuch zur
+  Analysenliste. Die Manifeste in [`data/manifests/`](data/manifests/) nennen Quelle und SHA-256 jedes Dokuments; die
+  Dokumente selbst liegen nicht im Repository.
+- Das ausgeführte **Notebook** ([`notebooks/z6-change-analyst/`](notebooks/z6-change-analyst/README.md)): Kosten,
+  Tokens, Latenz, Traces, Z4 und Z5."""
 
 
 @dataclasses.dataclass
 class Row:
     key: str
-    base: int = 0
-    now: int = 0
-    added: int = 0
-    modified: int = 0
-    deleted: int = 0
+    unchanged: int = 0
+    changed: int = 0
+    new: int = 0
     plus: int = 0
     minus: int = 0
 
     def kind(self) -> str:
-        if not self.base:
+        if not self.unchanged + self.changed:
             return "neu"
-        if not self.now:
-            return "entfernt"
-        if self.added:
+        if self.new:
             return "erweitert"
-        if self.modified or self.deleted:
-            return "übernommen, angepasst"
-        return "übernommen"
-
-    def add(self, other: Row) -> None:
-        for f in ("base", "now", "added", "modified", "deleted", "plus", "minus"):
-            setattr(self, f, getattr(self, f) + getattr(other, f))
+        return "übernommen, angepasst" if self.changed else "übernommen"
 
 
-def file_stats(repo: Path, base: str, commit: str, self_text: str | None) -> tuple[set[str], set[str], dict[str, tuple[str, int, int]]]:
-    """Files at the base, files now, and (status, lines added, lines removed) per changed file."""
-    base_files = {p.decode() for p in git(repo, "ls-tree", "-r", "-z", "--name-only", base).split(b"\0") if p}
-    now_files = {p.decode() for p in git(repo, "ls-tree", "-r", "-z", "--name-only", commit).split(b"\0") if p}
-    names = [x.decode() for x in git(repo, "diff", "--no-renames", "--name-status", "-z", base, commit).split(b"\0") if x]
-    status = dict(zip(names[1::2], (s[0] for s in names[0::2]), strict=True))
-    changes = {}
-    for rec in git(repo, "diff", "--no-renames", "--numstat", "-z", base, commit).split(b"\0"):
+def copied(repo: Path, commit: str) -> dict[str, str]:
+    """Path -> git object of every file of the commit that the export writes."""
+    return {path: sha for mode, kind, sha, path in tree(repo, commit)
+            if kind == "blob" and mode != "120000" and not protected_reason(path) and not any(under(path, p) for p in EXCLUDE)}
+
+
+def file_stats(repo: Path, commit: str, self_text: str | None) -> dict[str, tuple[str, int, int]]:
+    """Per file of the copy: unchanged, changed or new since the base, lines added, lines removed."""
+    base = {path: sha for _, _, sha, path in tree(repo, BASE)}
+    now = copied(repo, commit)
+    lines = {}
+    # git reads the changed files to count their lines: never the protected ones.
+    protected = [":(exclude,glob)**/.env*", ":(exclude,glob)**/*.local.*", ":(exclude)tools/commentary_rag/local"]
+    for rec in git(repo, "diff", "--no-renames", "--numstat", "-z", BASE, commit, "--", ".", *protected).split(b"\0"):
         if rec:
-            plus, minus, path = rec.decode().split("\t", 2)
-            changes[path] = (status[path], int(plus) if plus != "-" else 0, int(minus) if minus != "-" else 0)
-    if self_text is not None and ABGRENZUNG not in base_files:
-        now_files.add(ABGRENZUNG)
-        changes[ABGRENZUNG] = ("A", self_text.count("\n"), 0)
-    return base_files, now_files, changes
+            plus, minus, path = rec.decode("utf-8", "surrogateescape").split("\t", 2)
+            lines[path] = (int(plus) if plus != "-" else 0, int(minus) if minus != "-" else 0)
+    stats = {path: ("new" if path not in base else "unchanged" if base[path] == sha else "changed", *lines.get(path, (0, 0)))
+             for path, sha in now.items()}
+    if self_text is not None and ABGRENZUNG not in base:
+        stats[ABGRENZUNG] = ("new", self_text.count("\n"), 0)
+    return stats
 
 
 def top_key(path: str) -> str:
     return path.split("/", 1)[0] + "/" if "/" in path else ""
 
 
-def module_key(path: str) -> str:
+def module_key(path: str) -> str | None:
     parts = path.split("/")
     if parts[0] in ("tools", "services", "apps") and len(parts) > 1:
         return "/".join(parts[:2]) + ("/" if len(parts) > 2 else "")
-    return ""
+    return None
 
 
-def rows(base_files: set[str], now_files: set[str], changes: dict, key) -> dict[str, Row]:
+def rows(stats: dict[str, tuple[str, int, int]], key) -> list[Row]:
     table: dict[str, Row] = {}
-    for path in base_files | now_files:
+    for path, (state, plus, minus) in stats.items():
         k = key(path)
-        if k == "" and key is module_key:
-            continue
-        row = table.setdefault(k, Row(k))
-        row.base += path in base_files
-        row.now += path in now_files
-        if path in changes:
-            st, plus, minus = changes[path]
-            row.added += st == "A"
-            row.modified += st == "M"
-            row.deleted += st == "D"
+        if k is not None:
+            row = table.setdefault(k, Row(k))
+            setattr(row, state, getattr(row, state) + 1)
             row.plus += plus
             row.minus += minus
-    return table
+    return sorted(table.values(), key=lambda r: (r.key == "", r.key))
 
 
-def shown(key: str) -> str:
-    if not key:
-        return "Dateien im Wurzelverzeichnis"
-    return "Ordner der übernommenen Basis" if names_course(key) else f"`{key}`"
-
-
-def table(title: str, table_rows: list[Row], total: Row | None) -> list[str]:
+def table(title: str, table_rows: list[Row], total: bool = False) -> list[str]:
     out = [
-        f"| {title} | Einordnung | Dateien Basis | Dateien jetzt | hinzugefügt | geändert | gelöscht | Zeilen hinzu | Zeilen weg | Inhalt |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---|",
+        f"| {title} | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---|",
     ]
+
+    def cells(r: Row) -> str:
+        return f"{r.unchanged + r.changed + r.new} | {r.unchanged} | {r.changed} | {r.new} | {r.plus} | {r.minus}"
+
     for r in table_rows:
-        out.append(f"| {shown(r.key)} | {r.kind()} | {r.base} | {r.now} | {r.added} | {r.modified} | {r.deleted} | {r.plus} | {r.minus} | {DESCRIPTIONS.get(r.key, '')} |")
+        name = f"`{r.key}`" if r.key else "Dateien im Wurzelverzeichnis"
+        out.append(f"| {name} | {r.kind()} | {cells(r)} | {DESCRIPTIONS.get(r.key, '')} |")
     if total:
-        out.append(f"| **Summe** | | {total.base} | {total.now} | {total.added} | {total.modified} | {total.deleted} | {total.plus} | {total.minus} | |")
+        everything = Row("", *(sum(getattr(r, f) for r in table_rows) for f in ("unchanged", "changed", "new", "plus", "minus")))
+        out.append(f"| **Summe** | | {cells(everything)} | |")
     return out
 
 
-def abgrenzung_text(repo: Path, commit: str, base: str | None = None, self_text: str | None = None) -> str:
-    """The text of ABGRENZUNG.md for the commit, derived from git alone."""
-    base_files, now_files, changes = file_stats(repo, base or BASE, commit, self_text)
-    top = rows(base_files, now_files, changes, top_key)
-    total = Row("")
-    for r in top.values():
-        total.add(r)
-    if (total.added + total.modified + total.deleted, total.plus, total.minus) != (
-        len(changes), sum(c[1] for c in changes.values()), sum(c[2] for c in changes.values())
-    ):
-        raise Refused("the rows do not add up to git diff")
-    modules = rows(base_files, now_files, changes, module_key)
-    root_now = sorted(shown_name(p) for p in now_files if "/" not in p)
-    lines = [
+def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> str:
+    """The text of ABGRENZUNG.md for the commit: the numbers from git, over the files that are in the copy."""
+    stats = file_stats(repo, commit, self_text)
+    taken = [f"- `{folder}`: {what}" for folder, what in TAKEN_OVER if any(under(path, folder) for path in stats)]
+    return "\n".join([
         "# Abgrenzung: übernommene Basis und Projektarbeit",
         "",
-        "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Alle Zahlen sind aus git",
+        "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Die Zahlen sind aus git",
         "abgeleitet; `python3 tools/ffhs_copy.py abgrenzung --check` prüft sie, `--write` schreibt die Datei neu.",
         "",
         "## Die Grenze",
         "",
-        f"- **Übernommene Basis (Commit 530f850):** der Commit `{BASE_FULL}` vom 3. Juli 2026, der bereits",
-        "  bewertete Stand. Was dieser Commit enthält, ist übernommen.",
-        "- **Projektarbeit:** alle Commits im Bereich `530f850..main`, also alles, was danach auf `main` hinzukam,",
-        "  geändert oder gelöscht wurde.",
-        "- Die Einordnung je Ordner und Modul folgt allein aus git: **neu** (bei 530f850 keine Datei),",
-        "  **erweitert** (Dateien hinzugefügt), **übernommen, angepasst** (nur geändert oder gelöscht),",
-        "  **übernommen** (unverändert), **entfernt** (heute keine Datei).",
-        "- Die Zahlen schliessen Vorbereitung und Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile",
-        "  zählen nicht als Beitrag. Die Pull Requests und Nachweise je Schritt stehen in `docs/agents/cas-ai-engineering.md`.",
+        f"- **Übernommene Basis:** der Commit `{BASE_FULL}` vom 3. Juli 2026. Was die Kopie",
+        "  daraus enthält, steht unten je Ordner.",
+        "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
+        "- Dokumentation und Arbeitsmaterial der Basis sind nicht Teil dieser Kopie.",
         "",
         "## Übernommene Basis",
         "",
-        "Zur übernommenen Basis gehört die Plattform, wie sie in Commit 530f850 vorliegt:",
-        "",
-        "- Import der Analysenliste aus einer Datei und der Spezialitätenliste, die KI-Zuordnung vor dem Einfrieren",
-        "  (`ai_map`), eingefrorene und versionierte Datensätze mit Hash;",
-        "- die Lese-API (REST, FHIR R4) mit Stichtag und Versionsvergleich und die regelbasierte Erklärung ohne",
-        "  Sprachmodell;",
-        "- **die semantische Suche über Tarifdaten**: pgvector mit dem e5-Embedder (`services/serving/`,",
-        "  `services/ingestion/`) und ihre Auswertung (`tools/search_eval/`);",
-        "- **der MCP-Server** mit lesenden Werkzeugen (`services/mcp/`);",
-        "- TarifIQ (`services/intelligence/`), die Konsole TarifGuard (`apps/tarifguard/`) und ADR-001 bis ADR-019.",
+        *taken,
         "",
         "Die semantische Suche und der MCP-Server sind übernommene Basis, auch wo spätere Commits in ihren Ordnern",
         "Wartung oder kleine Ergänzungen zeigen.",
         "",
         "## Projektarbeit",
         "",
-        "- Der **Change Analyst** (`tools/commentary_rag/`): Vergleich zweier datierter Ausgaben ohne Sprachmodell,",
-        "  der Änderungsbericht mit den amtlichen Belegen, die Suche in den Kommentaren des BAG, der begrenzte",
-        "  Belegagent, seine API, die Konsolenseite `/change-analyst` (`apps/tarifguard/`) und die Auswertungen.",
-        "- Der datierte Import mehrerer Ausgaben und der Ausgabenvergleich in `services/ingestion/`.",
-        "- Der **Dokumentenkorpus**: die Kommentare des BAG zu den Ausgaben der Analysenliste und das Handbuch zur",
-        "  Analysenliste. Die Manifeste in `data/manifests/` nennen Quelle und SHA-256 jedes Dokuments; die",
-        "  Dokumente selbst liegen nicht im Repository.",
-        "- Das ausgeführte Notebook in `notebooks/z6-change-analyst/`.",
+        PROJECT_WORK,
         "",
         "## Ordner",
         "",
-        "Eine Zeile je Ordner der obersten Ebene; die Summe entspricht `git diff --stat --no-renames 530f850..main`.",
+        "Gezählt sind die Dateien dieser Kopie: **neu** (nicht in 530f850), **erweitert** (Dateien kamen hinzu),",
+        "**übernommen, angepasst** (nur geändert), **übernommen** (unverändert). Die Zahlen schliessen Vorbereitung und",
+        "Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile zählen nicht als Beitrag. Die Pull Requests und",
+        "Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).",
         "",
-        *table("Ordner", sorted(top.values(), key=lambda r: (r.key == "", r.key)), total),
-        "",
-        f"Dateien im Wurzelverzeichnis heute: {', '.join(root_now)}.",
+        *table("Ordner", rows(stats, top_key), total=True),
         "",
         "## Module unter `tools/`, `services/` und `apps/`",
         "",
-        *table("Modul", sorted(modules.values(), key=lambda r: r.key), None),
+        *table("Modul", rows(stats, module_key)),
         "",
         "## Nachprüfen",
         "",
-        "Aus dem Wurzelverzeichnis eines vollständigen Klons:",
+        "Aus dem Wurzelverzeichnis eines vollständigen Klons; der zweite Befehl gibt die geänderten und neuen Dateien und",
+        "die Zeilen eines Ordners, hier von `services/mcp/`:",
         "",
         "```bash",
-        "git diff --stat --no-renames 530f850..main | tail -n 1",
-        "git ls-tree -r --name-only 530f850 | wc -l",
         "python3 tools/ffhs_copy.py abgrenzung --check --commit main",
+        "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
         "```",
-        "",
-        "Die erste Zeile gibt die Summe der Tabelle «Ordner» (geänderte Dateien, Zeilen hinzu, Zeilen weg), die",
-        "zweite die Dateien der Basis, die dritte vergleicht diese Datei mit git.",
         "",
         local_copy_line(repo, commit),
         "",
-    ]
-    return "\n".join(lines)
+    ])
 
 
 def local_copy_line(repo: Path, commit: str) -> str:
@@ -1150,14 +1630,8 @@ def local_copy_line(repo: Path, commit: str) -> str:
         raise Refused(f"{LOCAL_COPY_ID} is no longer the commit ABGRENZUNG.md describes: rewrite its last line")
     return (
         f"Die in Zwischenbericht 1 als lokale Kopie genannte Kennung `{LOCAL_COPY_ID}` ist der Commit `{sha[:12]}` vom\n"
-        "15. Juli 2026 auf `main`, drei Commits nach 530f850: die Vorbereitung aus PR #49 (Anweisungsdateien, ADR-020)\n"
-        "und zwei Journal-Commits. Er liegt im Bereich der Projektarbeit, enthält aber keinen Beitrag; die Grenze dieser\n"
-        "Datei bleibt 530f850."
+        "15. Juli 2026 auf `main`, drei Commits nach 530f850: nur Vorbereitung, kein Beitrag. Die Grenze bleibt 530f850."
     )
-
-
-def shown_name(name: str) -> str:
-    return "eine Datei der übernommenen Basis" if names_course(name) else f"`{name}`"
 
 
 def write_abgrenzung(repo: Path) -> Path:
@@ -1199,20 +1673,34 @@ def refuse_target(repo: Path, out: Path, report: Path) -> None:
         raise Refused("the report must lie outside the copy")
 
 
-RULES = ("excluded", "protected", "course-name", "links", "architecture", "docker", "candidates", "readme",
-         "slides", "secret-scan", "abgrenzung")
+# The report is the work list: who has to act, then the rules in the order they are worked off.
+WORK = (
+    ("Stop: this must never leave the repository", ("excluded", "protected", "secret-scan", "course-name")),
+    ("For the document tickets", ("inherited-docs", "architecture", "file-view", "links", "readme", "container-tools")),
+    ("For Erhan to decide", ("candidates",)),
+    ("Shortly before the transfer", ("slides", "abgrenzung")),
+)
+GROUPS = ("pages", "pictures", "other files", *(f"{o}: {k}" for o in ORIGINS for k in ("document", "code or configuration", "picture")))
 
 
-def render(findings: list[Finding], head: list[str]) -> str:
+def render(findings: list[Finding], notes: Notes, head: list[str]) -> str:
     out = list(head)
-    by_rule: dict[str, list[Finding]] = {}
-    for f in sorted(set(findings)):
-        by_rule.setdefault(f.rule, []).append(f)
-    for rule in sorted(by_rule, key=RULES.index):
-        items = by_rule[rule]
-        out += ["", f"{rule}: {len(items)}"] + [f"  {f}" for f in items]
-    total = sum(len(v) for v in by_rule.values())
-    out += ["", f"{total} finding(s): the folder is refused" if total else "no finding: the folder may be transferred"]
+    found = sorted(set(findings))
+    for who, rules in WORK:
+        if any(f.rule in rules for f in found):
+            out += ["", f"== {who}"]
+        for rule in rules:
+            items = [f for f in found if f.rule == rule]
+            if items:
+                out += ["", f"{rule}: {len(items)}"]
+            for group in ("", *GROUPS):
+                members = [f for f in items if f.group == group]
+                if members and group:
+                    out.append(f"  {group}: {len(members)} in {len({f.path for f in members})} files")
+                out += [f"  {f}" for f in members]
+    for heading, lines in notes.items():
+        out += ["", f"-- no finding, for information: {heading}: {len(lines)}"] + [f"  {line}" for line in lines]
+    out += ["", f"{len(found)} finding(s): the folder is refused" if found else "no finding: the folder may be transferred"]
     return "\n".join(out) + "\n"
 
 
@@ -1240,9 +1728,7 @@ def header(mode: str, commit: str, folder: Path, programs: Programs, excluded: d
 
 def build(args: argparse.Namespace, programs: Programs) -> int:
     repo = Path(args.repo).resolve()
-    commit = resolve(repo, args.commit)
-    if not is_ancestor(repo, resolve(repo, BASE), commit):
-        raise Refused(f"{BASE} is not an ancestor of {commit}")
+    commit = commit_after_base(repo, args.commit)
     out = Path(args.out).expanduser().resolve()
     report = Path(args.report).expanduser().resolve() if args.report else out.with_name(out.name + ".findings.txt")
     refuse_target(repo, out, report)
@@ -1250,8 +1736,9 @@ def build(args: argparse.Namespace, programs: Programs) -> int:
     try:
         findings, excluded = export(repo, commit, staging)
         os.chmod(staging, 0o755)
-        findings += run_rules(Copy.load(staging, repo, commit), programs, args.allow_missing_slides)
-        text = render(findings, header("build", commit, out, programs, excluded))
+        more, notes = run_rules(Copy.load(staging, repo, commit), programs, args.allow_missing_slides)
+        findings += more
+        text = render(findings, notes, header("build", commit, out, programs, excluded))
         report.write_text(text, encoding="utf-8")
         sys.stdout.write(text + f"report: {report}\n")
         if findings:
@@ -1275,15 +1762,15 @@ def build(args: argparse.Namespace, programs: Programs) -> int:
 
 def check(args: argparse.Namespace, programs: Programs) -> int:
     repo = Path(args.repo).resolve()
-    commit = resolve(repo, args.commit)
+    commit = commit_after_base(repo, args.commit)
     folder = Path(args.dir).expanduser().resolve()
     if not folder.is_dir():
         raise Refused(f"{folder} is not a folder")
     report = Path(args.report).expanduser().resolve() if args.report else folder.with_name(folder.name + ".findings.txt")
     if folder == report or folder in report.parents:
         raise Refused("the report must lie outside the copy")
-    findings = run_rules(Copy.load(folder, repo, commit), programs, args.allow_missing_slides)
-    text = render(findings, header("check", commit, folder, programs, None))
+    findings, notes = run_rules(Copy.load(folder, repo, commit), programs, args.allow_missing_slides)
+    text = render(findings, notes, header("check", commit, folder, programs, None))
     report.write_text(text, encoding="utf-8")
     sys.stdout.write(text + f"report: {report}\n")
     return 1 if findings else 0
