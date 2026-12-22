@@ -26,7 +26,7 @@ JUDGE = EVIDENCE / "2026-12-16-judge-v2"
 LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
 SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
-IN_EFFECT = "22. Dezember, ergänzt"  # what the page calls the approval sheet in effect
+IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
 
 OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)

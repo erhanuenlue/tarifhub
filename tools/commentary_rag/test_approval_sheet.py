@@ -630,6 +630,9 @@ def test_every_row_of_22_december_holds_its_decision_and_its_checksum_beside_the
     # and the decisions counted: what the six new rows add is counted apart
     counts = {s: sum(r["status"] == s for r in now["rows"][:36]) for s in ("approved", "nicht zeigen", "blocked")}
     assert counts == {"approved": 24, "nicht zeigen": 7, "blocked": 5}
+    assert {r["row_id"]: r.get("role", r["status"]) for r in now["rows"][36:]} == {
+        "Z37": "grund", "Z38": "grund", "Z39": "vorgeschichte", "Z40": "nicht zeigen", "Z41": "folge", "Z42": "folge",
+    }
 
 
 @pytest.mark.parametrize("z", (*OPEN_AGAIN, *SECTION_2_4))
