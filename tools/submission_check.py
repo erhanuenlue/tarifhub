@@ -100,7 +100,7 @@ def claims_confirmation(sentence):
     sentence = re.sub(r"\([^()]*\)", " ", sentence)
     for pattern in (NOT_ONLY, BETWEEN):
         sentence = pattern.sub(" ", sentence)
-    leads = [c for c in (re.sub(r"\s+", " ", c).strip() for c in JOINT.split(sentence)) if c]
+    leads = [c for c in (re.sub(r"\s+", " ", c).strip(" -–—+") for c in JOINT.split(sentence)) if c]
     clauses = [re.sub(rf"^(?:{_LEAD}\s+)+", "", c) for c in leads]
     for i, (lead, clause) in enumerate(zip(leads, clauses)):
         before = clauses[i - 1] if i else ""

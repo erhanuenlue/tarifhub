@@ -492,7 +492,7 @@ class ContainerTools(Case):
     def test_encoded_data_spells_words_by_chance(self):
         noise = base64.b64encode(bytes(range(7, 250, 3))).decode()
         for word in (WORD.lower(), "/k3" + "d+", "+K8" + "s/"):
-            for text in (f'"integrity": "sha512-{noise[:44]}{word}{noise[44:80]}=="', f"data:image/png;base64,iVBOR{word}w0KG"):
+            for text in (f'"integrity": "sha512-{noise[:44]}{word}{noise[44:80]}=="', f"data:image/png;base64,{'iVBOR'}{word}w0KG"):
                 with self.subTest(text):
                     self.assertEqual(fc.tool_hits(text), [])
         path = f"/usr/local/share/{WORD.lower()}/configuration/settings/production/environment/values/defaults/region/zone/site"
