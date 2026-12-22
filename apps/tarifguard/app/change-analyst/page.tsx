@@ -270,8 +270,8 @@ export default function ChangeAnalystPage() {
             ))}
           </div>
           <p className="text-xs text-muted">
-            Einfache Suche: ohne Modell. Agent: ein Sprachmodell entscheidet, ob im Kommentar nachgesucht wird; die
-            Belegantwort bleibt dieselbe.
+            Einfache Suche: ohne Modell. Agent: ein Sprachmodell entscheidet, ob und mit welchen Suchwörtern im Kommentar
+            nachgesucht wird; die Belegantwort bleibt dieselbe.
           </p>
         </fieldset>
         <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="order-way">

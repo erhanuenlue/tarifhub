@@ -22,6 +22,7 @@ covers in the database: the query selects the permitted documents' passages only
 from __future__ import annotations
 
 import hashlib
+import logging
 import re
 import shutil
 import subprocess
@@ -38,6 +39,7 @@ import retrieval
 from tarifhub_ingest.ingestion import manifest as manifest_io
 
 HERE = Path(__file__).resolve().parent
+LOG = logging.getLogger(__name__)
 # The first product index (``analyst_index``, until #186) holds passages with the footnotes joined to
 # the body text. An index never mixes two cuts (PassageIndex.ingest refuses one built with other
 # settings), and stored runs still cite the old one, so a new cut gets a new schema and the old
@@ -99,11 +101,21 @@ class ProductIndex(pi.PassageIndex):
 
     def _pieces(self, source: pi.Source, pages: list[str], result):
         """The parser's passages made the product's, from the same bytes: read once more, they
-        are checked against the source's SHA-256 again."""
+        are checked against the source's SHA-256 again. A passage over the model's input limit is
+        logged: WholeTextEmbedder embeds it in parts."""
         data, problems = manifest_io._verify(source.root, source.document, keep=True)
         if problems or data is None:
             raise pi.PassageIndexError(problems)
         made = product_passages.cut(result.passages, data, self._count_passage)
+        for p in made.passages:
+            if p.tokens > self.settings.model_limit:
+                LOG.warning(
+                    "passage %s has %d tokens, over the model's limit of %d: embedded in parts, "
+                    "nothing is cut off",
+                    p.passage_id,
+                    p.tokens,
+                    self.settings.model_limit,
+                )
         return super()._pieces(source, pages, replace(result, passages=list(made.passages)))
 
     def uncut(

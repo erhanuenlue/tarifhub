@@ -193,3 +193,5 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
   removed position, and this slice does not change `as_of`.
 - Codes are compared as stored (`1779`); the BAG texts cite `1779.00`, and aliases stay a
   separate decision (ADR-021).
+
+Added on 22 December 2026: the two checklists named under "Review", `.claude/agents/determinism-auditor.md` and `.claude/agents/security-reviewer.md`, were removed on 7 December 2026 with #107 (31f4135); their text is in the Git history.

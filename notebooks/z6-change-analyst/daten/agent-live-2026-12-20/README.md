@@ -272,6 +272,19 @@ Erhans Befunde. Dieser PR ändert keinen Produktcode; jeder Punkt bleibt offen.
   am 1. Juli 2025 in Kraft trat; je viermal gezeigt), auf dem Vergleichsweg in V02 die Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 und die
   Geburtenzahlen. Von den 18 Hinweisen sind 14 nicht «passt zur Frage».
 
+**Nachtrag vom 22. Dezember 2026: was aus den vier Punkten wurde.** Der Text oben bleibt, wie er am 20. Dezember stand.
+
+- **a) bleibt eine Grenze.** Das Modell liess das Referenzdatum weg; nur neue Modellläufe könnten das ändern. Die amtliche
+  Zeile über der Antwort, die Code schreibt, sagt, dass der veröffentlichte Text geändert ist, und die Belegantwort zeigt
+  beide Wortlaute.
+- **b) ist gelöst, seit PR #229.** Erhan hat die Zeile Z05 auf dem Freigabebogen freigegeben, und die Belegantwort zeigt das
+  Inkrafttreten für 4700.00 ([Nachweis](../2026-12-20-in-force-bridge.md)).
+- **c) ist für neue Antworten ergänzt.** Seit PR #229 tragen die Hinweise der Belegantwort den Stand der Prüfung. Die zwei
+  Hinweise des Vergleichswegs, «Keine Aussage wurde übernommen.» und der zur zweiten Prüfung, haben mit PR #248 je eine
+  erklärende Zeile bekommen. Die gespeicherten Läufe zeigen, was damals gezeigt wurde, und Erhans Urteil darüber gilt.
+- **d) bleibt eine Grenze.** Die Sätze in V02 sind Sätze des Modells; nur neue Läufe könnten sie ändern. Die zwei Sätze der
+  Vorgeschichte zu 1368.00 auf der Produktseite hat Erhan freigegeben (Z17 und Z19 des Freigabebogens).
+
 ## Gespeicherte Läufe
 
 Die zwölf Läufe öffnen in der echten Konsole als gespeicherte Läufe, ohne Modell, ohne Schlüssel und ohne Ollama: die Liste

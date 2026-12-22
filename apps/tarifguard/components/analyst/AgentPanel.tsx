@@ -23,8 +23,10 @@ import {
   attemptText,
   checksRanText,
   confirmedText,
+  gateNoticeText,
   hasPlace,
   longDate,
+  nothingReleasedText,
   officialLine,
   searchesText,
   unrelatedCitationsText,
@@ -430,6 +432,8 @@ function Answer({
   const v = unplaced.length
     ? { ...verification, released: claims.length, not_released: [...verification.not_released, ...unplaced.map(withoutPlace)] }
     : verification;
+  // a stored run shows what it showed on its day: the two explaining lines came later
+  const affected = run.replay ? null : gateNoticeText(v);
   return (
     <>
       <div className="space-y-0.5">
@@ -447,6 +451,7 @@ function Answer({
           {v.notice}
         </p>
       ) : null}
+      {affected ? <p className="px-3 text-sm text-body" data-testid="agent-gate-affected">{affected}</p> : null}
       <AiContent className="space-y-2 text-sm">
         {claims.length ? (
           <ol className="list-decimal space-y-2 pl-6">
@@ -479,6 +484,7 @@ function Answer({
           <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
+      {claims.length || run.replay ? null : <p className="text-sm text-body" data-testid="agent-nothing-meaning">{nothingReleasedText(v)}</p>}
       <NotReleased verification={v} openPoints={openPoints} />
       <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-verification">
         {verificationText(v) ? <p className="text-success" data-testid="agent-headline">{verificationText(v)}</p> : null}

@@ -70,7 +70,9 @@ def _counter(model, kind: str):
 
     def count(text: str) -> int:
         encoded = _e5_input(text, kind=kind)
-        tokens = len(model.tokenizer(encoded, add_special_tokens=True)["input_ids"])
+        # A whole section is counted here before it is cut, on purpose; verbose=False keeps the
+        # library from warning as if that text were embedded whole (#180).
+        tokens = len(model.tokenizer(encoded, add_special_tokens=True, verbose=False)["input_ids"])
         # SentenceTransformer's own path (truncates at max_seq_length): equal when it fits.
         own = len(model.preprocess([encoded])["input_ids"][0])
         if tokens <= model.max_seq_length and own != tokens:

@@ -811,6 +811,41 @@ export function verificationText(v: Pick<AgentVerification, "released">): string
   return v.released > 0 ? "Jede übernommene Aussage ist bestätigt; bei jeder steht, von wem." : "";
 }
 
+/** What it means that no statement was released: how many the model wrote, that this says nothing about
+ * the change itself, and where the reasons stand. */
+export function nothingReleasedText({ statements: n, not_released }: Pick<AgentVerification, "statements" | "not_released">): string {
+  const wrote =
+    n === 0
+      ? "Das Modell hat keine Aussage geschrieben."
+      : n === 1
+        ? "Das Modell hat 1 Aussage geschrieben, sie hat nicht alle Prüfungen bestanden."
+        : `Das Modell hat ${n} Aussagen geschrieben, keine davon hat alle Prüfungen bestanden.`;
+  return (
+    wrote +
+    " Das sagt nichts darüber, ob sich etwas geändert hat: Den Stand aus den amtlichen Dokumenten zeigt oben «Amtliche Änderung»." +
+    (not_released.length ? " Der Grund je Aussage steht unter «Nicht übernommen»." : "")
+  );
+}
+
+/** The causes of a statement held because the second check gave no usable verdict on it (answer_gate.py). */
+const NO_VERDICT = ["judge_no_verdict", "judge_quote_invalid"];
+
+/** What the gate's notice leaves open where the second check gave no usable verdict: which statements
+ * it means, that they are not called false, and which ones it counts. Null where it means none. */
+export function gateNoticeText(
+  v: Pick<AgentVerification, "notice" | "statements" | "not_released" | "second_check">,
+): string | null {
+  const held = v.not_released.filter((s) => NO_VERDICT.includes(s.cause));
+  if (!v.notice || !held.length) return null;
+  const asked = v.second_check?.status === "ran" ? v.second_check.asked : null;
+  const counted = asked === 1 ? "die 1 Aussage, die bis zur zweiten Prüfung kam" : `die ${asked} Aussagen, die bis zur zweiten Prüfung kamen`;
+  return (
+    `Betroffen: ${held.map((s) => s.name).join(", ")}. ` +
+    `Das heisst nicht, dass sie falsch ${held.length === 1 ? "ist" : "sind"}, nur dass ihre Prüfung nicht zu Ende kam.` +
+    (asked !== null && asked < v.statements ? ` Der Hinweis zählt nur ${counted}; geschrieben hat das Modell ${v.statements}.` : "")
+  );
+}
+
 /** Which checks ran on an answer, as one line. A replayed answer was not checked now; a mock run
  * ran nothing. When the source check did not run, the gate's notice says why and what follows. */
 export function checksRanText(

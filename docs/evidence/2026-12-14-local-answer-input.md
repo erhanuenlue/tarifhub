@@ -738,6 +738,7 @@ Each run is recorded as the console received it, without passage texts, in
 - **The import log:** the API logged e5's warning "521 > 512" during the import. It is the splitter counting
   a whole section before it splits it; no stored passage is near the limit (at most 254 of 512 tokens).
   Read-only evidence and a proposal in #180. Retrieval is unchanged here.
+  Added on 22 December 2026: counting a whole section no longer logs this warning, and the count is the same. The import now logs one line for each stored passage over the limit; today that is footnote 1 of July 2026 (653 tokens, a passage of its own since #187), which is embedded in parts, with nothing cut off.
 
 | LIVE screenshot | Run |
 | --- | --- |
