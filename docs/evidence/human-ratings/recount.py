@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 and 22 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -12,7 +12,6 @@ counting function of its own recount.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import re
 import subprocess
@@ -252,52 +251,66 @@ def entry_16():
     yield SECTION, f"{remarks} von {len(sheet)} Zeilen tragen eine Bemerkung"
 
 
-def ticked_bridge(tick: str, line: str) -> tuple[str, str, str]:
-    """Kind, position and, for a bridge over another sentence (d, e), the SHA-256 of that sentence, the last quote."""
-    kind, position = tick.split(".")[1][0], tick.split("-")[1]
-    quote = re.search(r".*: «(.*)»", line) if kind in "de" else None
-    return kind, position, hashlib.sha256(quote[1].encode()).hexdigest() if quote else ""
+def bridge(b: dict) -> tuple[str, str, list[str]]:
+    """Kind, position and, for a bridge over another sentence (d, e), the SHA-256 of each part of that sentence."""
+    return b["kind"], b["position"], [s["sha256"] for s in b["segments"]] if b["kind"] in "de" else []
 
 
-def approved_bridge(bridge: dict) -> tuple[str, str, str]:
-    """The same three values as approvals.json holds them."""
-    over = bridge["segments"] if bridge["kind"] in "de" else []
-    return bridge["kind"], bridge["position"], " ".join(s["sha256"] for s in over)
-
-
-def entry_17():
+def sheet_rows() -> dict[str, dict]:
+    """The rows of approvals.json in effect, after a check that they say what the sheet's ticks say."""
     folder = EVIDENCE / "2026-12-20-evidence-answer"
     sheet = blocks(text(folder / "approval-sheet.md"), r"Z\d+")
     rows = {r["row_id"]: r for r in data(folder / "approvals.json")["rows"]}
-    roles, marks, ticked = {}, {}, {}
+    same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
+    # each box with a bridge as the sheet's generated state offers it: its text and what it binds
+    offered = {
+        (r["row_id"], f"bruecke.{b['option']}"): b
+        for r in data(folder / "sheet-state.json")["rows"]
+        for options in r["bridges"].values()
+        for b in options
+    }
     for k, block in sheet.items():
         lines = re.findall(rf"^- \[x\] {k}\.(\S+?): *(.*)$", block, flags=re.MULTILINE)
-        found = [t.removeprefix("rolle.") for t, _ in lines if t.startswith("rolle.")]
+        found = [t.removeprefix("rolle.").split("-")[0] for t, _ in lines if t.startswith("rolle.")]
+        if len(found) > 1:
+            raise ValueError(f"entry 17: two roles ticked in {k}")
+        row, bridges = rows[k], rows[k].get("bridges") or []
         if found:
-            (roles[k],) = found
-        ticked[k] = sorted(ticked_bridge(t, line) for t, line in lines if t.startswith("bruecke."))
-        marks[k] = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
-    approved = {k for k, role in roles.items() if role != "nicht-zeigen"}
-    for k, row in rows.items():
-        # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
-        bridges = row.get("bridges") or []
-        status = "approved" if k in approved else "nicht zeigen" if k in roles else "blocked"
+            status = "nicht zeigen" if found == ["nicht"] else "approved"
+        else:
+            status = "undecided" if "- [ ]" in block else "blocked"
         same(f"entry 17: status of {k}", status, row["status"])
-        same(f"entry 17: bridges of {k}", ticked[k], sorted(map(approved_bridge, bridges)))
+        same(f"entry 17: role of {k}", found if status == "approved" else [], [row["role"]] if "role" in row else [])
+        # An approval needs one bridge per position, the sentence and, for a bridge over another sentence, that one too.
+        ticked = [(offered[k, t], line) for t, line in lines if t.startswith("bruecke.")]
+        same(f"entry 17: bridge texts of {k}", [b["shown"] for b, _ in ticked], [line for _, line in ticked])
+        same(f"entry 17: bridges of {k}", sorted(bridge(b) for b, _ in ticked), sorted(map(bridge, bridges)))
+        marks = sorted(t for t, _ in lines if not t.startswith(("rolle.", "bruecke.")))
         needs = (["brueckensatz"] if {b["kind"] for b in bridges} & {"d", "e"} else []) + ["satz"]
-        same(f"entry 17: confirmations of {k}", marks[k], needs if k in approved else [])
-    same("entry 17: rows of sheet and approvals.json", set(sheet), set(rows))
-    c = Counter(roles[k].split("-")[0] for k in approved)
-    blocked, sentences = len(sheet) - len(roles), len({rows[k]["text_sha256"] for k in roles})
-    yield ROW, f"{len(sheet)} Zeilen"
-    yield SECTION, f"{len(sheet)} Zeilen für vier Positionen"
-    yield SECTION, f"{len(roles)} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
-    yield BOTH, f"{len(approved)} freigegeben, {len(roles) - len(approved)} «nicht zeigen», {blocked} gesperrt"
-    yield SECTION, (
-        f"Vorgeschichte {c['vorgeschichte']}, Grund {c['grund']}, Inkrafttreten {c['inkrafttreten']}, "
-        f"Zusammenhang {c['zusammenhang']}"
-    )
-    yield SECTION, f"und {len(approved)} nach der"
+        same(f"entry 17: confirmations of {k}", marks, needs if status == "approved" else [])
+    return rows
+
+
+def entry_17():
+    """Two states: 21 December, kept with the search comparison, and the sheet in effect since 22 December."""
+    states = {"21. Dezember": data(WAYS / "approvals-2026-12-21.json")["rows"], "22. Dezember": list(sheet_rows().values())}
+    then, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
+    same("entry 17: rows of the two states", list(then), list(now))
+    changed = [k for k in now if now[k] != then[k]]
+    yield SECTION, f"Neu entschieden sind {len(changed)} Zeilen: {', '.join(changed)}"
+    yield ROW, f"{len(now)} Zeilen"
+    yield SECTION, f"{len(now)} Zeilen für vier Positionen"
+    for date, rows in states.items():
+        status, c = Counter(r["status"] for r in rows), Counter(r["role"] for r in rows if r["status"] == "approved")
+        approved, hidden, blocked = status["approved"], status["nicht zeigen"], status["blocked"]
+        same("entry 17: every row is counted", approved + hidden + blocked, len(rows))
+        sentences = len({r["text_sha256"] for r in rows if r["status"] != "blocked"})
+        yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
+        yield BOTH, f"{date}: {approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt"
+        names = {"vorgeschichte": "Vorgeschichte", "grund": "Grund", "inkrafttreten": "Inkrafttreten", "folge": "Folge", "zusammenhang": "Zusammenhang"}
+        same("entry 17: known roles", set(c) - set(names), set())
+        yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in names.items() if c[role])
+        yield SECTION, f"{approved} seit dem {date}"
 
 
 def entry_21():
@@ -341,7 +354,18 @@ def entry_21():
     yield OVERLAP, f"{size['carried']} der {units['rows']} Einheiten aus Eintrag 21"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21)}
+def entry_22():
+    stated = text(EVIDENCE / "2026-12-22-missing-sentences/urteil-erhan.md")
+    verdicts = re.findall(r"^\d\. (.+): vollständig (ja|nein), brauchbar (ja|nein)\.$", stated, flags=re.MULTILINE)
+    same("entry 22: answers judged", [v[0] for v in verdicts], ["Paar 4700.00 + 1368.00", "4700.00", "1368.00"])
+    n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
+    yield BOTH, f"{n} Antworten"
+    yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
+    for question, complete, use in verdicts:
+        yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21, 22)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

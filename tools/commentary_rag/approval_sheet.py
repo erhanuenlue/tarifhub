@@ -19,6 +19,10 @@ the one approvals file the answer reads (``approvals.json``); every target row i
 its status, and an approved row only with exactly one role, one bridge per position and every
 confirmation.
 
+The roles follow from the target. One role is the exception: «Folge und weiteres Vorgehen» (``folge``)
+is offered only on the rows declared in ``FOLLOW_UPS``, because a row's checksum covers its roles and
+an offer on every row would drop the decisions made on them.
+
     python tools/commentary_rag/approval_sheet.py build    # writes the sheet and its state
     python tools/commentary_rag/approval_sheet.py rebuild  # the same, the ticks of unchanged blocks kept
     python tools/commentary_rag/approval_sheet.py read     # the ticks into approvals.json
@@ -33,6 +37,7 @@ import re
 import sys
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from pathlib import Path
+from typing import NamedTuple
 
 import evidence_answer as ea
 import evidence_cut as ec
@@ -53,6 +58,37 @@ PARTS = ("commentary", "content", "in_force")
 STATE_SCHEMA = "approval-sheet/1"
 WORDS_PER_MINUTE = 150  # careful reading of official German, not skimming
 SECONDS_PER_BLOCK = 30  # one decision: bridge, role, confirmation
+
+
+class FollowUp(NamedTuple):
+    """One row that is offered the role ``folge``: a single position's sentence, by the SHA-256 of its
+    text, with the reason for the offer."""
+
+    position: str
+    text_sha256: str
+    reason: str
+
+
+# On 21 December 2026 Erhan missed these three sentences in the answers. He had ticked «nicht zeigen» on
+# their rows: each states a consequence of the change or a next step, and no role was offered for that.
+# The offer decides nothing: a sentence is shown only as he ticks it.
+FOLLOW_UPS = (
+    FollowUp(
+        "4700.00",
+        "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78",
+        "p. 4, 2.4: the cut of 4700.00 lowers the daily cap of the surcharges 4707.10 and 4707.20",
+    ),
+    FollowUp(
+        "4700.00",
+        "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570",
+        "p. 6, 2.5: 1368.00 is raised because 4700.00 is cut, so that the total stays the same",
+    ),
+    FollowUp(
+        "1368.00",
+        "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a",
+        "p. 7, 2.5: 1368.00 stays in evaluation until 30 June 2028 and has to be recalculated in transAL-2",
+    ),
+)
 
 # what a designation (bridge c) shows, and what it does not
 _DESIGNATION_LIMIT = (
@@ -309,10 +345,12 @@ def _field_option(field: str) -> str:
     return "text-" + re.sub(r"[^a-z0-9]+", "-", field[5:].lower()).strip("-")
 
 
-def roles(target: tuple[str, ...], changes: Mapping[str, list[ea.ChangeId]]) -> list[dict]:
+def roles(
+    target: tuple[str, ...], changes: Mapping[str, list[ea.ChangeId]], *, follow_up: bool = False
+) -> list[dict]:
     """The roles offered for a target, none suggested: a single position's reason, each change's
-    entry into force and the history; a pair's connection and history. Each binds the changes it
-    is for."""
+    entry into force, on a declared row the follow-up (``FOLLOW_UPS``), and the history; a pair's
+    connection and history. Each binds the changes it is for."""
     every = [c for p in target for c in changes[p]]
     out = []
     if len(target) == 1:
@@ -326,6 +364,8 @@ def roles(target: tuple[str, ...], changes: Mapping[str, list[ea.ChangeId]]) -> 
                     "for": _change_label(change),
                 }
             )
+        if follow_up:
+            out.append({"option": "folge", "role": "folge", "changes": every})
     else:
         out.append({"option": "zusammenhang", "role": "zusammenhang", "changes": every})
     out.append({"option": "vorgeschichte", "role": "vorgeschichte", "changes": every})
@@ -353,9 +393,15 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     designation: Designation,
     rows: ea.RowReader,
     provenance: Mapping[str, object],
+    follow_ups: Sequence[FollowUp] = (),
 ) -> dict:
     """The sheet's generated state: the texts once each, every target row with its card, bridges,
-    roles and status (``open`` or ``blocked`` with its reasons), and the sheet's version."""
+    roles and status (``open`` or ``blocked`` with its reasons), and the sheet's version. Each
+    declared follow-up must be exactly one open row, else there is no state (ValueError)."""
+    declared = [((f.position,), f.text_sha256) for f in follow_ups]
+    if len(set(declared)) != len(declared):
+        raise ValueError("folge: doppelt angemeldet")
+    matched: list[tuple] = []
     found, lost = candidates(briefs, records, cut)
     changes = {p: ea.changes(briefs[p], FROM, TO) for p in SINGLES}
     names = {}
@@ -380,6 +426,10 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
             for p, options in offered.items():
                 if not options:
                     problems.append(f"Keine Brücke zu {p}: weder Nummer, Titel, Bezeichnung noch Nachbarsatz")
+            identity = (target, hashlib.sha256(unit.text.encode("utf-8")).hexdigest())
+            follow_up = not problems and identity in declared
+            if follow_up:
+                matched.append(identity)
             row = {
                 "row_id": f"Z{len(rows_out) + 1:02d}",
                 "target": list(target),
@@ -392,10 +442,13 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
                 "bridges": {p: _options(p, options) for p, options in offered.items()}
                 if not problems
                 else {},
-                "roles": roles(target, changes) if not problems else [],
+                "roles": roles(target, changes, follow_up=follow_up) if not problems else [],
             }
             row["checksum"] = _sha(row)[:16]
             rows_out.append(row)
+    wrong = [f"{position}, Text {sha[:12]}" for (position,), sha in declared if matched.count(((position,), sha)) != 1]
+    if wrong:
+        raise ValueError(f"folge: nicht genau eine offene Zeile für {'; '.join(wrong)}")
     cards = {p: _cards(briefs[p], rows) for p in SINGLES}
     body = {
         "schema": STATE_SCHEMA,
@@ -882,6 +935,7 @@ def load() -> dict:  # pragma: no cover - the installation's data, run by hand
             "current_brief_version": edition_import.BRIEF_VERSION,
             "documents": sorted(documents),
         },
+        "follow_ups": FOLLOW_UPS,
     }
 
 

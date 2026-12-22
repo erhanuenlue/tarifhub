@@ -998,6 +998,19 @@
      "heading": "Inkrafttreten"
     },
     {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
      "option": "vorgeschichte",
      "role": "vorgeschichte",
      "changes": [
@@ -1011,7 +1024,7 @@
      "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
     }
    ],
-   "checksum": "ff6f4809ca810999"
+   "checksum": "5a616205b8c24227"
   },
   {
    "row_id": "Z04",
@@ -2015,6 +2028,19 @@
      "heading": "Inkrafttreten"
     },
     {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
      "option": "vorgeschichte",
      "role": "vorgeschichte",
      "changes": [
@@ -2028,7 +2054,7 @@
      "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
     }
    ],
-   "checksum": "aa8ea28c663f4761"
+   "checksum": "0ada1fe9f3f4c95e"
   },
   {
    "row_id": "Z15",
@@ -3001,6 +3027,19 @@
      "heading": "Inkrafttreten"
     },
     {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
      "option": "vorgeschichte",
      "role": "vorgeschichte",
      "changes": [
@@ -3014,7 +3053,7 @@
      "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
     }
    ],
-   "checksum": "4adc019ee1b423b0"
+   "checksum": "e4d90d08ee6487ec"
   },
   {
    "row_id": "Z25",
@@ -4262,5 +4301,5 @@
   }
  ],
  "lost": [],
- "sheet": "block1-78cb5f3cf141"
+ "sheet": "block1-0bc7a7becea7"
 }

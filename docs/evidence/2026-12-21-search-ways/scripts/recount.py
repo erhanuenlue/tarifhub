@@ -11,6 +11,15 @@ import sheet
 from audit import HERE, ROOT, read
 from live.register import order
 
+# The manifest names each input by its path of 21 December. The approvals file has changed there
+# since, so its hash is checked on the copy that sheet.py reads.
+ARCHIVED = {"docs/evidence/2026-12-20-evidence-answer/approvals.json": sheet.APPROVALS}
+
+
+def pinned(name):
+    """The file whose bytes the manifest pins under this name."""
+    return ARCHIVED.get(name, (ROOT if "/" in name else HERE) / name)
+
 
 def group(manifest, dry):
     plan = manifest["dry" if dry else "cells"]
@@ -94,7 +103,7 @@ def recount():
             ]
             data = ast.literal_eval(prompt).encode()
         else:
-            data = ((ROOT if "/" in name else HERE) / name).read_bytes()
+            data = pinned(name).read_bytes()
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Changed measurement input: {name}")
     rankings = read(HERE / "rankings.json")

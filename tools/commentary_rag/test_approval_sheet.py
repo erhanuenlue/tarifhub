@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import copy
 import hashlib
+import importlib.util
 import json
 
 import pytest
@@ -13,6 +14,7 @@ import pytest
 import approval_sheet as sheet
 import evidence_answer as ea
 import evidence_cut as ec
+import evidence_fixtures
 
 JUL = "2026-07-01"
 DOC = "9" * 64
@@ -366,6 +368,159 @@ def test_roles_are_offered_without_a_suggestion_and_bind_their_change() -> None:
     assert single["roles"][1]["changes"] == [{"position": "4700.00", "field": "tax_points", "from_edition": "2026-01-01", "to_edition": JUL}]
     text = sheet.render(b)
     assert "- [x]" not in text and "empfohlen" not in text
+
+
+# --- the role «Folge und weiteres Vorgehen», offered on declared rows only -------------------
+
+
+def declared(position: str, text: str) -> sheet.FollowUp:
+    return sheet.FollowUp(position=position, text_sha256=hashlib.sha256(text.encode()).hexdigest(), reason="Test")
+
+
+def body_with(*entries: sheet.FollowUp) -> dict:
+    return sheet.state(
+        briefs=BRIEFS, records=RECORDS, cut=cut(), designation=designation, rows=lambda s, p: None,
+        provenance={"index_schema": "analyst_index_v3", "index_revision": 1, "brief_version": 5}, follow_ups=entries,
+    )
+
+
+def test_the_follow_up_role_is_offered_on_the_declared_row_only_and_every_other_row_stays_as_it_was() -> None:
+    plain, new = body(), body_with(declared("4700.00", LAB))
+    z = row_id(new, ["4700.00"], LAB)
+    changed = [r["row_id"] for r, old in zip(new["rows"], plain["rows"], strict=True) if r != old]
+    assert changed == [z]  # not the same sentence under 1368.00 or the pair
+    (row,) = [r for r in new["rows"] if r["row_id"] == z]
+    (old,) = [r for r in plain["rows"] if r["row_id"] == z]
+    assert {k: v for k, v in row.items() if k not in ("roles", "checksum")} == {
+        k: v for k, v in old.items() if k not in ("roles", "checksum")
+    }
+    assert row["checksum"] != old["checksum"]
+    assert [r["option"] for r in row["roles"]] == ["grund", "inkrafttreten-taxpunkte", "folge", "vorgeschichte"]
+    by = {r["option"]: r for r in row["roles"]}
+    assert (by["folge"]["role"], by["folge"]["heading"]) == ("folge", "Folge und weiteres Vorgehen laut Kommentar")
+    assert by["folge"]["changes"] == by["grund"]["changes"]  # every change of the position
+    assert sheet.render(new).count(".rolle.folge:") == 1
+    assert "- [x]" not in sheet.render(new)
+
+
+def test_a_declared_follow_up_that_matches_no_open_row_stops_the_build() -> None:
+    hits = copy.deepcopy(BRIEFS)
+    hits["4700.00"]["item"]["commentary"].append(entry(f"{JUL}/p6/s2.5/5", OTHER))  # blocked: no bridge
+
+    def built(*entries: sheet.FollowUp) -> dict:
+        return sheet.state(briefs=hits, records=RECORDS, cut=cut(), designation=designation, rows=lambda s, p: None,
+                           provenance={}, follow_ups=entries)
+
+    assert built(declared("4700.00", LAB))
+    for wrong in (
+        declared("4700.00", LAB + " "),  # another text
+        declared("1012.00", LAB),  # another position
+        declared("4700.00", ASKED),  # a sentence the sheet offers for the other position only
+        declared("4700.00", OTHER),  # a blocked row takes no role
+    ):
+        with pytest.raises(ValueError, match="folge: nicht genau eine offene Zeile für"):
+            built(declared("4700.00", LAB), wrong)
+    with pytest.raises(ValueError, match="folge: doppelt"):
+        built(declared("4700.00", LAB), declared("4700.00", LAB))
+
+
+def test_a_ticked_follow_up_is_approved_under_that_role_and_shown_there() -> None:
+    b = body_with(declared("4700.00", CUT))
+    z = row_id(b, ["4700.00"], CUT)
+    approvals = sheet.read(ticked(sheet.render(b), f"{z}.bruecke.c-4700.00", f"{z}.rolle.folge", f"{z}.satz"), b)
+    (row,) = [r for r in approvals["rows"] if r["status"] == "approved"]
+    assert (row["row_id"], row["role"], approvals["rejected"]) == (z, "folge", [])
+    built = answer24(approvals)
+    (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+    assert (card.role, card.text) == ("folge", CUT)
+    # the box of a row that does not offer the role is unknown there and grants nothing
+    other = row_id(b, ["4700.00"], LAB)
+    forged = sheet.render(b).replace(f"- [ ] {other}.rolle.grund:", f"- [x] {other}.rolle.folge:")
+    (row,) = [r for r in sheet.read(forged, b)["rows"] if r["row_id"] == other]
+    assert (row["status"], row["reason"]) == ("undecided", "abgelehnt: unbekanntes Kästchen")
+
+
+def test_a_rebuild_with_the_new_role_keeps_every_tick_but_those_of_the_declared_row() -> None:
+    plain = body()
+    asked, lab = row_id(plain, ["1368.00"], ASKED), row_id(plain, ["4700.00"], LAB)
+    cut_, pair = row_id(plain, ["4700.00"], CUT), row_id(plain, ["1368.00", "4700.00"], LAB)
+    filled = ticked(sheet.render(plain), f"{asked}.rolle.nicht-zeigen", f"{lab}.rolle.nicht-zeigen", f"{pair}.rolle.nicht-zeigen",
+                    f"{cut_}.bruecke.c-4700.00", f"{cut_}.rolle.grund", f"{cut_}.satz")
+    new = body_with(declared("4700.00", LAB))
+    text, carried, dropped = sheet.carry(filled, plain, new)
+    assert (sorted(carried), dropped) == (sorted([asked, cut_, pair]), [lab])
+    before = {r["row_id"]: {**r, "sheet": None} for r in sheet.read(filled, plain)["rows"]}
+    after = {r["row_id"]: {**r, "sheet": None} for r in sheet.read(text, new)["rows"]}
+    assert {k: v for k, v in after.items() if k != lab} == {k: v for k, v in before.items() if k != lab}
+    assert (after[lab]["status"], after[lab]["reason"]) == ("undecided", None)
+
+
+def test_the_shipped_sheet_offers_the_role_on_the_declared_rows_and_no_other() -> None:
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    offering = [
+        (tuple(r["target"]), hashlib.sha256(r["text"].encode()).hexdigest())
+        for r in state["rows"]
+        if any(x["role"] == "folge" for x in r["roles"])
+    ]
+    assert sorted(offering) == sorted(((f.position,), f.text_sha256) for f in sheet.FOLLOW_UPS)
+    assert len(offering) == 3 and all(len(f.reason) > 40 for f in sheet.FOLLOW_UPS)
+    # the rows' numbers are no part of the declaration: they are what the state gives for it
+    assert [r["row_id"] for r in state["rows"] if any(x["role"] == "folge" for x in r["roles"])] == ["Z03", "Z14", "Z24"]
+
+
+OF_21_DECEMBER = sheet.REPO / "docs" / "evidence" / "2026-12-21-search-ways" / "approvals-2026-12-21.json"
+OPEN_AGAIN = ("Z03", "Z14", "Z24")
+
+
+def test_every_other_row_holds_the_decision_and_the_checksum_of_21_december() -> None:
+    then = json.loads(OF_21_DECEMBER.read_text(encoding="utf-8"))
+    now = json.loads(sheet.APPROVALS.read_text(encoding="utf-8"))
+    assert then["sheet"] == "block1-78cb5f3cf141" and now["sheet"] != then["sheet"]
+    assert {k: now[k] for k in ("schema", "comparison_key", "targets")} == {k: then[k] for k in ("schema", "comparison_key", "targets")}
+
+    def others(approvals: dict) -> list[dict]:
+        return [{k: v for k, v in r.items() if k != "sheet"} for r in approvals["rows"] if r["row_id"] not in OPEN_AGAIN]
+
+    assert len(others(now)) == 33 and others(now) == others(then)
+    assert {r["sheet"] for r in now["rows"]} == {now["sheet"]}
+    # the 33 checksums of block1-78cb5f3cf141, as one hash (a32f8e81:.../sheet-state.json)
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    checksums = {r["row_id"]: r["checksum"] for r in state["rows"] if r["row_id"] not in OPEN_AGAIN}
+    assert sheet._sha(checksums) == "d748e9d450baa329c0c6394549a087ba493bf8d95019ff50cc41ff714c929bec"
+
+
+@pytest.mark.parametrize("z", OPEN_AGAIN)
+def test_the_recount_of_the_human_ratings_reads_every_decision_its_row_allows(z, monkeypatch) -> None:
+    """docs/evidence/human-ratings/recount.py compares the ticks with approvals.json: it accepts each
+    bridge under each role of the row, a bridge sentence over two pages included, and «nicht zeigen»."""
+    file = sheet.REPO / "docs" / "evidence" / "human-ratings" / "recount.py"
+    spec = importlib.util.spec_from_file_location("human_ratings_recount", file)
+    recount = importlib.util.module_from_spec(spec)
+    monkeypatch.setattr("sys.dont_write_bytecode", True)
+    spec.loader.exec_module(recount)
+    state = json.loads(sheet.STATE.read_text(encoding="utf-8"))
+    (row,) = [r for r in state["rows"] if r["row_id"] == z]
+    options = [b for bs in row["bridges"].values() for b in bs]
+    decisions = [["rolle.nicht-zeigen"], []] + [
+        [f"bruecke.{b['option']}", f"rolle.{role['option']}", "satz", *(["brueckensatz"] if b["kind"] in "de" else [])]
+        for b in options
+        for role in row["roles"]
+    ]
+    assert len(decisions) == 2 + 4 * len(options)
+    read_text, shipped = recount.text, sheet.SHEET.read_text(encoding="utf-8")
+    for boxes in decisions:
+        filled = evidence_fixtures.decided(shipped, {z: boxes})
+        approvals = sheet.read(filled, state)
+        assert approvals["rejected"] == []
+        given = {"approval-sheet.md": filled, "approvals.json": json.dumps(approvals)}
+        monkeypatch.setattr(recount, "text", lambda path, given=given: given.get(path.name) or read_text(path))
+        assert recount.sheet_rows()[z] == next(r for r in approvals["rows"] if r["row_id"] == z), boxes
+        if len(boxes) > 1 and len(options) > 1:  # another bridge than the ticked one is still a difference
+            other = next(b for b in options if f"bruecke.{b['option']}" != boxes[0])
+            swapped = [f"bruecke.{other['option']}", boxes[1], "satz", *(["brueckensatz"] if other["kind"] in "de" else [])]
+            given["approvals.json"] = json.dumps(sheet.read(evidence_fixtures.decided(shipped, {z: swapped}), state))
+            with pytest.raises(ValueError, match=f"entry 17: bridges of {z}"):
+                recount.sheet_rows()
 
 
 # --- reading the ticks back ---------------------------------------------------------------

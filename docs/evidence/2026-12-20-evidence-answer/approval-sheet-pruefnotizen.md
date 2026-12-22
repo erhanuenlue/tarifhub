@@ -56,3 +56,13 @@ Erhans Freigaben für die Fassung `block1-78cb5f3cf141` ergänzen die bisherigen
 | --- | --- | --- |
 | 5 · T04 | Z04 · Grund | Der erste Aufzählungspunkt begründet die Kürzung der Auftragstaxe um CHF 5 ausdrücklich mit dem Gebot der Wirtschaftlichkeit und Billigkeit, wobei die direkte Nennung der Auftragstaxe den Bezug zur Position 4700.00 über Brücke c herstellt. |
 | 6 · T10 | Z10 · Vorgeschichte | Der Satz beschreibt die frühere Empfehlung des Runden Tisches zur Senkung der Auftragstaxe um CHF 10, ohne einen aktuellen Entscheid festzuhalten, wobei die direkte Nennung der Auftragstaxe den Bezug zur Position 4700.00 über Brücke c herstellt. |
+
+## Ergänzung vom 22. Dezember 2026
+
+Die Fassung `block1-0bc7a7becea7` bietet auf drei Zeilen zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» an. Erhan hat diese drei Zeilen neu entschieden. Die Begründungen vom 20. Dezember zu Z03, Z14 und Z24 bleiben oben stehen, sie galten für die damals angebotenen Rollen. Die Begründungen unten sind Erhans Wortlaut.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 4 · T03 | Z03 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 4700.00 als «Folge und weiteres Vorgehen» frei, weil die Bezeichnung «Auftragstaxe» die Verbindung zu dieser Position herstellt und der Satz die Senkung der gemeinsamen Obergrenze der Zuschläge von 18 auf 13 TP pro Tag als Folge ihrer Tarifkürzung beschreibt. |
+| 6 · T14 | Z14 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 4700.00 als «Folge und weiteres Vorgehen» frei, weil er die Positionsnummer ausdrücklich nennt und die Erhöhung von 1368.00 von 59.4 auf 64.4 TP als Ausgleich für die Kürzung der Auftragstaxe um 5 TP beschreibt, nicht als Grund für diese Kürzung. |
+| 7 · T17 | Z24 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 1368.00 als «Folge und weiteres Vorgehen» frei, weil er die Positionsnummer ausdrücklich nennt und mit der Evaluation bis 30. Juni 2028 sowie der Neuberechnung im Rahmen von transAL-2 das weitere Vorgehen für diesen Tarif festhält. |

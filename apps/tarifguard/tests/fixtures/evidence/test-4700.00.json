@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-9a88b89de9654e3e",
+  "answer_id": "ea-68394e7d6651443e",
   "revision": 1,
-  "created_at": "2026-12-21T18:12:20+00:00",
+  "created_at": "2026-12-22T15:14:00+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -179,7 +179,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z13",
+      "approval": "TEST-block1-0bc7a7becea7:Z13",
       "found": "nicht ermittelt"
      },
      {
@@ -284,7 +284,82 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z05",
+      "approval": "TEST-block1-0bc7a7becea7:Z05",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "folge",
+      "role_heading": "Folge und weiteres Vorgehen laut Kommentar",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "TEST-block1-0bc7a7becea7:Z03",
       "found": "nicht ermittelt"
      },
      {
@@ -303,10 +378,10 @@
      "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 16,
-      "shown": 2,
+      "shown": 3,
       "not_shown": 0,
       "void": 0,
-      "undecided": 11,
+      "undecided": 10,
       "no_link": 3,
       "page_check": 0,
       "cut": 0
@@ -319,9 +394,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-9a88b89de9654e3e",
+  "answer_id": "ea-68394e7d6651443e",
   "revision": 2,
-  "created_at": "2026-12-21T18:12:20+00:00",
+  "created_at": "2026-12-22T15:14:00+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -545,7 +620,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z13",
+      "approval": "TEST-block1-0bc7a7becea7:Z13",
       "found": "kein Teil"
      },
      {
@@ -650,7 +725,82 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-78cb5f3cf141:Z05",
+      "approval": "TEST-block1-0bc7a7becea7:Z05",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "folge",
+      "role_heading": "Folge und weiteres Vorgehen laut Kommentar",
+      "positions": [
+       "4700.00"
+      ],
+      "changes": [
+       {
+        "position": "4700.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "c",
+        "position": "4700.00",
+        "label": "Bezeichnung der Position 4700.00 laut Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007",
+        "text": "Auftragstaxe ",
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "4700.00",
+          "cells": [
+           "B1007",
+           "D1007"
+          ],
+          "bag_url": null
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "TEST-block1-0bc7a7becea7:Z03",
       "found": "kein Teil"
      },
      {
@@ -669,10 +819,10 @@
      "text": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 16,
-      "shown": 2,
+      "shown": 3,
       "not_shown": 0,
       "void": 0,
-      "undecided": 11,
+      "undecided": 10,
       "no_link": 3,
       "page_check": 0,
       "cut": 0

@@ -65,7 +65,8 @@ export const CHECK_COUNTS = {
 } as const;
 export type CheckCountKey = keyof typeof CHECK_COUNTS;
 export const CHECK_HEADING = "Stand der Prüfung";
-/** The notices that stand where a role has no approved sentence: only they carry a case. */
+/** The notices that stand where a role has no approved sentence: only they carry a case. The role
+ * folge has none, because the approval sheet offers it on single rows only. */
 export const ROLE_NOTICES: NoticeCode[] = ["no_reason", "no_in_force", "no_connection", "no_history"];
 
 export const SOURCE_LABELS = {
@@ -79,6 +80,7 @@ export type SourceKind = keyof typeof SOURCE_LABELS;
 export const ROLE_HEADINGS = {
   grund: "Grund der Änderung",
   inkrafttreten: "Inkrafttreten",
+  folge: "Folge und weiteres Vorgehen laut Kommentar",
   zusammenhang: "Zusammenhang der beiden Positionen",
   vorgeschichte: "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
 } as const;
@@ -400,7 +402,7 @@ const BridgeSchema = z.strictObject({
 const CommentaryCardSchema = z
   .strictObject({
     kind: z.literal("commentary"),
-    role: z.enum(["grund", "inkrafttreten", "zusammenhang", "vorgeschichte"]),
+    role: z.enum(["grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]),
     role_heading: z.string(),
     positions: z.array(code),
     changes: z.array(ChangeIdSchema),

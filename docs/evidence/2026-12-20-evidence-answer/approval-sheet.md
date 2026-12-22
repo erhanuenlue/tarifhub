@@ -1,6 +1,6 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-78cb5f3cf141`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-0bc7a7becea7`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
@@ -216,24 +216,25 @@ Bestätigung:
 
 #### Z03 · Satz T03 · S. 4
 
-Prüfsumme: `ff6f4809ca810999`
+Prüfsumme: `5a616205b8c24227`
 
 Satz T03: beginnt «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit …»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z03.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
+- [x] Z03.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 
 Rolle (genau eine):
 
 - [ ] Z03.rolle.grund: Grund der Änderung
 - [ ] Z03.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z03.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z03.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z03.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z03.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z03.satz: Anfang und Ende des Satzes stimmen
+- [x] Z03.satz: Anfang und Ende des Satzes stimmen
 
 #### Z04 · Satz T04 · S. 5
 
@@ -428,13 +429,13 @@ Bestätigung:
 
 #### Z14 · Satz T14 · S. 6
 
-Prüfsumme: `aa8ea28c663f4761`
+Prüfsumme: `0ada1fe9f3f4c95e`
 
 Satz T14: beginnt «Basierend auf dem per 1. Juli 2025 in Kraft getretenen …»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z14.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
+- [x] Z14.bruecke.a-4700.00: Die Nummer 4700.00 steht im Satz
 - [ ] Z14.bruecke.c-4700.00: Die Bezeichnung «Auftragstaxe » der Position 4700.00 steht im Satz (Arbeitsmappe vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007). Die Bezeichnung zeigt nur, dass der Satz diese Position meint, nicht welche Änderung.
 - [ ] Z14.bruecke.d-4700.00-1: Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen: • Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet. • Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.»
 
@@ -442,12 +443,13 @@ Rolle (genau eine):
 
 - [ ] Z14.rolle.grund: Grund der Änderung
 - [ ] Z14.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z14.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z14.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z14.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z14.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z14.satz: Anfang und Ende des Satzes stimmen
+- [x] Z14.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z14.brueckensatz: Brückensatz stimmt
 
 #### Z15 · Satz T15 · S. 6, 7
@@ -645,25 +647,26 @@ Bestätigung:
 
 #### Z24 · Satz T17 · S. 7
 
-Prüfsumme: `4adc019ee1b423b0`
+Prüfsumme: `e4d90d08ee6487ec`
 
 Satz T17: beginnt «Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 …»
 
 Brücke (genau eine pro Position):
 
-- [ ] Z24.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
+- [x] Z24.bruecke.a-1368.00: Die Nummer 1368.00 steht im Satz
 - [ ] Z24.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z24.rolle.grund: Grund der Änderung
 - [ ] Z24.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [x] Z24.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z24.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z24.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z24.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z24.satz: Anfang und Ende des Satzes stimmen
+- [x] Z24.satz: Anfang und Ende des Satzes stimmen
 
 #### Z25 · Satz T16 · S. 7
 

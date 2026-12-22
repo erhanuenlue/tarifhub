@@ -12,6 +12,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -30,13 +31,14 @@ APPROVALS = approval_sheet.read(approval_sheet.SHEET.read_text(encoding="utf-8")
 STORED = {r["row_id"]: r["text"] for r in STATE["rows"]}
 TEXT_OF = {r["row_id"]: r["text_id"] for r in STATE["rows"]}
 IN_FORCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+OF_21_DECEMBER = approval_sheet.OUT.parent / "2026-12-21-search-ways" / "approvals-2026-12-21.json"
 
 # Erhan's decisions per answer, in the answer's fixed order (row IDs of the sheet)
 OUTLINE = {
     ("1368.00", "4700.00"): {
-        "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "vorgeschichte Z17",
+        "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
                     "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
-        "4700.00": ["value", "grund Z02", "grund Z04", "inkrafttreten Z05",
+        "4700.00": ["value", "grund Z02", "grund Z04", "inkrafttreten Z05", "folge Z03", "folge Z14",
                     "vorgeschichte Z01", "vorgeschichte Z09", "vorgeschichte Z10"],
         "pair": ["zusammenhang Z34", "zusammenhang Z35", "vorgeschichte Z33"],
     },
@@ -171,7 +173,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 21, "nicht zeigen": 10, "blocked": 5})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 24, "nicht zeigen": 7, "blocked": 5})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -182,6 +184,69 @@ def test_each_answer_shows_the_approved_sentences_under_their_roles_and_nothing_
         shown["pair"] = outline(built.pair.elements)
     assert shown == OUTLINE[asked]
     assert "approval_void" not in built.model_dump_json()
+
+
+# the three rows offered the role «Folge und weiteres Vorgehen» (approval_sheet.FOLLOW_UPS), each
+# with a bridge its block offers: TEST ticks in memory, no decision of Erhan's
+FOLLOW_UPS = {"Z03": "c-4700.00", "Z14": "a-4700.00", "Z24": "b-1368.00"}
+BLANK = evidence_fixtures.decided(approval_sheet.SHEET.read_text(encoding="utf-8"), dict.fromkeys(FOLLOW_UPS, ()))
+
+
+def with_follow_ups(*row_ids: str) -> dict:
+    """The approvals of the shipped sheet, the three rows open but for these, approved as ``folge``."""
+    ticks = {z: (f"bruecke.{FOLLOW_UPS[z]}", "rolle.folge", "satz") for z in row_ids}
+    return approval_sheet.read(evidence_fixtures.decided(BLANK, ticks), STATE)
+
+
+def elements_of(built: ea.EvidenceAnswer) -> dict[str, list[dict]]:
+    """Per block its elements without the case of the check, which counts the open rows."""
+    blocks = {b.position: b for b in built.positions} | ({"pair": built.pair} if built.pair else {})
+    return {
+        name: [e.model_dump(exclude={"check", "check_text"} if e.kind == "notice" else None) for e in block.elements]
+        for name, block in blocks.items()
+    }
+
+
+@pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
+def test_before_the_ticks_none_of_the_three_sentences_stands_under_its_position(asked) -> None:
+    undecided = with_follow_ups()
+    status = {r["row_id"]: r["status"] for r in undecided["rows"]}
+    assert (undecided["rejected"], {status[z] for z in FOLLOW_UPS}) == ([], {"undecided"})
+    built = answer(list(asked), undecided)
+    assert not {row_of(c) for c in cards(built)} & set(FOLLOW_UPS)
+    assert all(c.role != "folge" for c in cards(built))
+    position = {r["row_id"]: r["target"][0] for r in STATE["rows"]}
+    for block in built.positions:
+        shown = [e.text for e in block.elements if e.kind == "commentary"]
+        assert not [z for z in FOLLOW_UPS if position[z] == block.position and STORED[z] in shown]
+    assert "approval_void" not in built.model_dump_json()
+
+
+@pytest.mark.parametrize("approved", [("Z03",), ("Z14",), ("Z24",), ("Z03", "Z14", "Z24")], ids="+".join)
+def test_an_approved_follow_up_is_the_only_thing_its_answers_gain(approved) -> None:
+    undecided, granted = with_follow_ups(), with_follow_ups(*approved)
+    assert granted["rejected"] == []
+    position = {r["row_id"]: r["target"][0] for r in STATE["rows"]}
+    for asked in OUTLINE:
+        before, after = elements_of(answer(list(asked), undecided)), elements_of(answer(list(asked), granted))
+        for name, elements in after.items():
+            gained = [e for e in elements if e not in before[name]]
+            assert [e for e in elements if e not in gained] == before[name]  # nothing lost, nothing moved
+            expected = [z for z in approved if position[z] == name]
+            assert [(e["role"], e["approval"].split(":")[1], e["text"]) for e in gained] == [
+                ("folge", z, STORED[z]) for z in expected
+            ]
+            for card, z in zip(gained, expected, strict=True):
+                assert card["role_heading"] == "Folge und weiteres Vorgehen laut Kommentar"
+                assert [b["kind"] for b in card["bridges"]] == [FOLLOW_UPS[z][0]]
+                assert [(s["kind"], s["page"], s["find"]) for s in card["sources"]] == [
+                    ("commentary_pdf", {"Z03": 4, "Z14": 6, "Z24": 7}[z], [STORED[z]])
+                ]
+                assert [c["field"] for c in card["changes"]] == ["tax_points"]
+            roles = [e.get("role") or e.get("code") or e["kind"] for e in elements]
+            if expected:  # after the entry into force, before the history
+                at = roles.index("folge")
+                assert roles[at - 1] == "inkrafttreten" and roles[at + len(expected)] == "vorgeschichte"
 
 
 def test_a_repeated_in_force_sentence_is_bound_to_its_own_section() -> None:
@@ -229,7 +294,9 @@ def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reas
     assert roles["T01"] == roles["T10"] == {"vorgeschichte"}  # the round table's recommendation
     assert roles["T02"] == {"grund"}  # the EDI's decision
     assert roles["T06"] == roles["T11"] == {"vorgeschichte"}  # the laboratory's applications
-    assert roles["T14"] == {"grund", "zusammenhang"}  # the decided compensation
+    # the decided compensation: the reason of 1368.00, for 4700.00 a consequence of its cut
+    assert roles["T14"] == {"grund", "zusammenhang", "folge"}
+    assert roles["T03"] == roles["T17"] == {"folge"}
     by_position = {b.position: b for b in built.positions}
     grund_4700 = [e for e in by_position["4700.00"].elements if e.kind == "commentary" and e.role == "grund"]
     assert [row_of(c) for c in grund_4700] == ["Z02", "Z04"]
@@ -259,7 +326,30 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 21
+    assert len(seen) == 24
+
+
+def test_the_three_sentences_of_22_december_stand_as_erhan_approved_them() -> None:
+    # his ticks of 22 December 2026: the bridge, the role, the place of each source
+    expected = {
+        "Z03": ("4700.00", 4, "c", "maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag"),
+        "Z14": ("4700.00", 6, "a", "der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird"),
+        "Z24": ("1368.00", 7, "a", "bleibt bis 30. Juni 2028 in Evaluation"),
+    }
+    for asked, built in ANSWERS.items():
+        blocks = {b.position: [e for e in b.elements if e.kind == "commentary" and e.role == "folge"] for b in built.positions}
+        assert {row_of(c) for cs in blocks.values() for c in cs} == {z for z, (p, *_) in expected.items() if p in asked}
+        assert not built.pair or all(e.kind != "commentary" or e.role != "folge" for e in built.pair.elements)
+        for position, shown in blocks.items():
+            for card in shown:
+                target, page, bridge, part = expected[row_of(card)]
+                assert (target, card.role_heading) == (position, "Folge und weiteres Vorgehen laut Kommentar")
+                assert part in card.text and card.text == STORED[row_of(card)]
+                assert [(b.kind, b.position) for b in card.bridges] == [(bridge, position)]
+                assert [(s.kind, s.page, s.find) for s in card.sources] == [("commentary_pdf", page, [card.text])]
+    # BAG names no date for the recalculation: the answer states only the end of the evaluation
+    (card,) = [c for c in cards(ANSWERS[("1368.00",)]) if c.role == "folge"]
+    assert re.findall(r"\d{1,2}\. \w+ \d{4}", card.text) == ["30. Juni 2028"]
 
 
 def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_section_bridge() -> None:
@@ -289,8 +379,8 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
 # the state of the check per block, counted by hand from Erhan's decisions (approvals.json):
 # found, shown, read and not shown, blocked by class; every other count is 0
 CHECKS = {
-    "4700.00": ("incomplete", {"found": 16, "shown": 6, "not_shown": 7, "no_link": 3}),
-    "1368.00": ("complete", {"found": 9, "shown": 7, "not_shown": 2}),
+    "4700.00": ("incomplete", {"found": 16, "shown": 8, "not_shown": 5, "no_link": 3}),
+    "1368.00": ("complete", {"found": 9, "shown": 8, "not_shown": 1}),
     "1012.00": ("complete", {"found": 2, "shown": 2}),
     "1745.00": ("complete", {"found": 2, "shown": 2}),
     "pair-a": ("incomplete", {"found": 6, "shown": 3, "not_shown": 1, "no_link": 2}),
@@ -316,8 +406,9 @@ def test_each_block_states_the_check_of_its_target_from_the_approvals_file() -> 
 
 def test_before_z05_was_decided_the_entry_into_force_of_4700_00_read_as_incomplete() -> None:
     # In block1-edc1f020a919, Z05 lacked a link and Z04 and Z10 failed the page check.
-    # That file predates the list of targets. A target with rows was searched.
-    before = copy.deepcopy(APPROVALS)
+    # That file predates the list of targets. A target with rows was searched. The other rows are
+    # those of 21 December 2026, before three of them were opened again.
+    before = json.loads(OF_21_DECEMBER.read_text(encoding="utf-8"))
     before.pop("targets")
     reasons = {
         "Z04": "Seitenprüfung: die Wörter von S. 5 ergeben den Text nicht genau",

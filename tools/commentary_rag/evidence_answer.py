@@ -49,10 +49,11 @@ MODEL = "ohne Modell"
 # the columns the workbook cell reader offers (analyst_api._ROW_COLUMNS): a text change of another
 # column has no original to open here, so it is reported as open
 READABLE_COLUMNS = ("Bezeichnung", "Limitationen", "Bemerkungen")
-ROLES = ("grund", "inkrafttreten", "zusammenhang", "vorgeschichte")
+ROLES = ("grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte")
 ROLE_HEADINGS = {
     "grund": "Grund der Änderung",
     "inkrafttreten": "Inkrafttreten",
+    "folge": "Folge und weiteres Vorgehen laut Kommentar",
     "zusammenhang": "Zusammenhang der beiden Positionen",
     "vorgeschichte": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
 }
@@ -129,6 +130,8 @@ CHECK_COUNTS = {
 }
 CHECK_HEADING = "Stand der Prüfung"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
+# the notice that stands where a role has no approved sentence; "folge" has none: the approval sheet
+# offers it on declared rows only (approval_sheet.FOLLOW_UPS), so its absence says nothing
 _ROLE_NOTICE = {
     "grund": "no_reason",
     "inkrafttreten": "no_in_force",
@@ -358,7 +361,7 @@ class Bridge(_Strict):
 
 class CommentaryCard(_Strict):
     kind: Literal["commentary"] = "commentary"
-    role: Literal["grund", "inkrafttreten", "zusammenhang", "vorgeschichte"]
+    role: Literal["grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]
     role_heading: str
     positions: list[str]
     changes: list[ChangeId]
@@ -1242,7 +1245,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         own = [r for r in approved if sorted(r.get("target") or []) == [position]]
         check = _target_check([position], approvals, held)
         void = any(not held(r) for r in own)
-        for role in ("grund", "inkrafttreten", "vorgeschichte"):
+        for role in ("grund", "inkrafttreten", "folge", "vorgeschichte"):
             good = [r for r in own if r.get("role") == role and held(r)]
             if role == "inkrafttreten":
                 for change in changes(payload, start, end):
@@ -1263,7 +1266,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                 continue
             if good:
                 elements += [_card(r, records, search, lines) for r in good]
-            else:
+            elif role in _ROLE_NOTICE:
                 elements.append(notice(_ROLE_NOTICE[role], check.state, position=position))
         if void:
             elements.append(notice("approval_void", position=position))

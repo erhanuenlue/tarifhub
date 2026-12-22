@@ -15,7 +15,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
 OLD = HERE.parent / "2026-12-20-agent-live"
-APPROVALS = HERE.parent / "2026-12-20-evidence-answer" / "approvals.json"
+# The approvals the measured answers were built with, byte for byte. The file in effect under
+# 2026-12-20-evidence-answer/ goes on with Erhan's decisions and is no input of this measurement.
+APPROVALS = HERE / "approvals-2026-12-21.json"
 QUESTIONS = ("pair-a", "pair-b", "4700.00", "1368.00", "1012.00", "1745.00")
 ROUTES = ("local", "claude")
 LABELS = {
