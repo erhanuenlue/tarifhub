@@ -580,14 +580,109 @@ class SubmissionCheck(unittest.TestCase):
     def rule(self, rule_id: str):
         return next(r for r in sc.RULES if r[0] == rule_id)
 
+    # {L} and {D} stand for the two words the rule needs, so that this file does not match it.
+    WORDS = {"L": "lect" "urer", "D": "Doz" "ent"}
+    CLAIMS = (  # someone writes that the boundary or the commit was confirmed: false, must match
+        "The boundary was confirmed by the {L}.",
+        "The {L} confirmed the boundary at commit 530f850.",
+        "The {L} has confirmed the commit in writing.",
+        "The {L} confirmed the boundary, not the commit.",
+        "The {L} confirmed the boundary but not the commit.",
+        "The {L} did not confirm the boundary but confirmed the commit.",
+        "The {L} confirmed the date and the boundary.",
+        "The {L} and Erhan confirmed the boundary.",
+        "The boundary was confirmed by Erhan and the {L}.",
+        "The boundary and the commit were confirmed by the {L}.",
+        "The boundary, not the commit, was confirmed by the {L}.",
+        "Not the boundary but the commit was confirmed by the {L}.",
+        "The boundary (commit 530f850) was confirmed by the {L}.",
+        "The boundary, at commit 530f850, was confirmed by the {L}.",
+        "The boundary between the base and the project work was confirmed by the {L}.",
+        "The boundary, which the {L} confirmed, is commit 530f850.",
+        "The file is on main (the boundary was confirmed by the {L}).",
+        "The **boundary** was confirmed\nby the {L}.",
+        "The {L} confirmed not only the boundary but also the commit.",
+        "The {L}, who read the file, confirmed the boundary.",
+        "The boundary was confirmed by the {L} before the development began.",
+        "Der {D} best\u00e4tigte die Grenze, nicht den Commit.",
+        "Der {D} best\u00e4tigte die Grenze.",
+        "Der {D} hat die Abgrenzung best\u00e4tigt.",
+        "Der {D} hat den Termin und die Grenze best\u00e4tigt.",
+        "Die Grenze hat der {D} best\u00e4tigt.",
+        "Die Grenze wurde vom {D}en best\u00e4tigt (Commit 530f850).",
+        "Die Grenze wurde vor der Entwicklung mit dem {D}en best\u00e4tigt.",
+        "Die Grenze zwischen Basis und Projektarbeit wurde vom {D}en best\u00e4tigt.",
+        "Vom {D}en wurde der Commit best\u00e4tigt.",
+        "Die vom {D}en best\u00e4tigte Grenze liegt bei 530f850.",
+        "Die Grenze, die der {D} best\u00e4tigt hat, ist der Commit 530f850.",
+        "Der {D} best\u00e4tigte nicht nur die Grenze, sondern auch den Commit.",
+        "Die Grenze wurde von Erhan und dem {D}en best\u00e4tigt.",
+    )
+    TRUE = (  # negated, open, asked for, or about something else: must not match
+        "The {L} confirmed no boundary and no commit in writing.",
+        "The {L} confirmed neither the boundary nor the commit.",
+        "Die Grenze wurde nicht vom {D}en best\u00e4tigt (Commit 530f850).",
+        "The {L} confirmed no commit in writing, so the file states the boundary and claims no confirmation.",
+        "The {L} has not confirmed the boundary.",
+        "The {L} hasn't confirmed the boundary.",
+        "The {L} never confirmed the boundary.",
+        "The boundary was not confirmed by the {L}.",
+        "The boundary was never confirmed by the {L}.",
+        "No boundary was confirmed by the {L}.",
+        "Neither the boundary nor the commit was confirmed by the {L}.",
+        "There is no boundary confirmed by the {L}.",
+        "The boundary was confirmed by Erhan, not by the {L}.",
+        "Neither the {L} nor the FFHS confirmed the boundary.",
+        "No sentence says that the {L} confirmed the boundary.",
+        "The claim that the {L} confirmed the boundary is false.",
+        "The boundary must be confirmed by the {L}.",
+        "If the {L} confirmed the boundary, the file would say so.",
+        "Has the {L} confirmed the boundary?",
+        "The {L} confirmed that the two variants are alternatives.",
+        "The {L} confirmed the deadline; the boundary is commit 530f850.",
+        "The {L} confirmed the deadline and the file states the boundary.",
+        "The {L} confirmed the date and the boundary stays at commit 530f850.",
+        "The date of the commit was confirmed by the {L}.",
+        "The boundary was\nnot confirmed by the {L}.",
+        "The boundary was confirmed by Erhan and the {L} asked for a table.",
+        "The {L} replied, Erhan read it and confirmed the boundary.",
+        "Before the {L} confirmed the boundary, Erhan stated it.",
+        "Die Grenze wurde vom {D}en nicht best\u00e4tigt.",
+        "Die Grenze wurde nie vom {D}en best\u00e4tigt.",
+        "Der {D} best\u00e4tigte die Grenze nicht.",
+        "Der {D} best\u00e4tigte keine Grenze und keinen Commit.",
+        "Der {D} hat weder die Grenze noch den Commit best\u00e4tigt.",
+        "Weder die Grenze noch der Commit wurde vom {D}en best\u00e4tigt.",
+        "Kein {D} hat die Grenze best\u00e4tigt.",
+        "Nicht der {D}, sondern Erhan best\u00e4tigte die Grenze.",
+        "Eine vom {D}en best\u00e4tigte Grenze gibt es nicht.",
+        "Es stimmt nicht, dass der {D} die Grenze best\u00e4tigt hat.",
+        "Die Grenze muss vom {D}en best\u00e4tigt werden.",
+        "Der {D} best\u00e4tigte den Termin und die Datei nennt die Grenze.",
+        "Der {D} best\u00e4tigte den Umfang der Abgrenzung.",
+    )
+
     def test_a_confirmed_boundary_is_stale(self):
         _, pattern, _, _ = self.rule("boundary-confirmed")
-        self.assertTrue(pattern.search("Die Grenze wurde vor der Entwicklung mit dem " + "Dozenten best\u00e4tigt."))
-        who = "The lecturer"
-        self.assertTrue(pattern.search(f"{who} confirmed the boundary at commit 530f850."))
-        self.assertFalse(pattern.search("the lecturer confirmed that the two variants are alternatives"))
-        self.assertFalse(pattern.search("Die Grenze wurde vom " + "Dozenten nicht best\u00e4tigt."))
-        self.assertFalse(pattern.search(f"{who} has not confirmed the boundary."))
+        for sentence in self.CLAIMS:
+            with self.subTest(claim=sentence):
+                self.assertTrue(pattern.search(sentence.format(**self.WORDS)))
+        for sentence in self.TRUE:
+            with self.subTest(true=sentence):
+                self.assertFalse(pattern.search(sentence.format(**self.WORDS)))
+
+    def test_sentences_no_pattern_decides_never_fail(self):
+        """A that-clause, a contrast without a verb and a future are true or false by their meaning alone."""
+        _, pattern, _, _ = self.rule("boundary-confirmed")
+        for sentence in ("The {L} confirmed that a boundary is needed.", "The {L} confirmed that the boundary is commit 530f850.",
+                         "Den Commit hat der {D} nicht best\u00e4tigt, die Grenze schon.", "Die Grenze wird vom {D}en best\u00e4tigt."):
+            with self.subTest(open=sentence):
+                self.assertFalse(pattern.search(sentence.format(**self.WORDS)))
+
+    def test_a_claim_is_found_on_its_line_between_true_sentences(self):
+        _, pattern, _, _ = self.rule("boundary-confirmed")
+        text = "\n\n".join([self.TRUE[0], self.TRUE[1], self.CLAIMS[0], self.TRUE[2]]).format(**self.WORDS)
+        self.assertEqual([text.count("\n", 0, m.start()) + 1 for m in pattern.finditer(text)], [5])
 
     def test_a_missing_copy_tool_is_stale(self):
         _, pattern, _, _ = self.rule("copy-tool-missing")
