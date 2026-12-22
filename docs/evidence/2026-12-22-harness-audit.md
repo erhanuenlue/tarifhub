@@ -1,5 +1,7 @@
 # Audit der Agent-Schleifen des Change Analyst nach Anthropics Leitfäden
 
+*Nachtrag vom 23. Dezember 2026: B2, B3 und B8 sind behoben, B1 ist jetzt richtig beschrieben, siehe [am Ende der Seite](#nachtrag-vom-23-dezember-2026).*
+
 **Ergebnis.** Der Vergleich des Codes mit Anthropics Leitfäden für Agent-Schleifen und Prompts ergab zehn Befunde: acht tragen
 die Marke «eingefroren, Entscheid nötig», zwei die Marke «nicht eingefroren». Drei stehen zuerst, weil eine Grenze anders gilt
 als beschrieben oder die Konsole etwas Falsches sagt: Ein zweiter Versuch beginnt mit neuer Zeit und neuen Suchen (B1), die
@@ -358,3 +360,69 @@ Texten, Werkzeug oder Grenzen das verändert, womit die berichteten Messungen en
 Produktseite bräuchte die 36 Agent-Läufe vom 21. Dezember 2026 auf beiden Routen erneut, eine am Vergleichsweg neue Läufe mit
 einer Beurteilung jeder Aussage, und für mehr als die vorbereiteten Entwicklungsfragen bräuchte es neue Fragen. Ob eine solche
 Änderung etwas verbessert, ist offen.
+
+## Nachtrag vom 23. Dezember 2026
+
+Erhan hat entschieden: B2, B3 und B8 werden behoben, B1 wird richtig beschrieben, die übrigen sechs Befunde bleiben, wie sie sind.
+Geändert wurde das im Pull Request #254. Der Stand davor, auf dem die neuen Tests zu B2, B3 und B8
+scheitern, ist Commit `9e61ad89`. Der Text oben bleibt, seine Codestellen nennen weiterhin Commit `cbc1a8eb`. Etikett: **Offline-Test, kein Lauf**. Den Anbieter spielt ein nachgestelltes Programm, ohne
+Modell, ohne Netz und ohne Schlüssel. Dateinamen ohne Ordner liegen unter `tools/commentary_rag/`.
+
+**B1: beschrieben, nicht geändert.** Zeit- und Suchgrenze gelten weiterhin je Versuch. Der Kommentar bei `AGENT_BUDGET_S` sagt das jetzt,
+und ein Nachtrag in [ADR-026](../adr/026-commentary-evidence-search.md) nennt, was es für eine Frage höchstens bedeutet: zwei
+Zeitgrenzen von je 600 Sekunden, vier Suchen, sechs Aufrufe des Modells.
+
+- Test: `test_the_deadline_and_the_two_searches_hold_for_each_attempt_and_not_for_the_question` in `test_analyst_api.py` hält das
+  Verhalten fest. Mit einer nachgestellten Uhr nimmt der Dienst nach 800 und nach 900 Sekunden eine Antwort an, im zweiten Fall
+  nach vier Suchen. Ein zweiter Versuch, der allein mehr als 600 Sekunden braucht, endet ohne Antwort.
+- Es bleibt: Die Konsole wartet 900 Sekunden. Käme die Antwort des zweiten Versuchs später, wären ihre Aufrufe verbucht, zu sehen
+  wäre sie nicht. Das folgt aus dem Code, ein Test dazu lief nicht.
+
+**B2: behoben.** Die Antwort des Dienstes, die Laufdatei und das technische Protokoll (Trace) zählen die Suchen des Modells über alle
+Versuche und nennen zu jeder Suche den Versuch. Die Seite sagt «höchstens zwei Suchen je Versuch», zeigt die Summe und führt die
+Suchwörter unter ihrem Versuch auf, auch wenn ein Versuch keine Suche verlangte.
+
+- Test: `test_the_searches_of_every_attempt_are_counted_once_and_named_by_their_attempt` in `test_analyst_api.py`, für 1 und 0, 1 und 1,
+  2 und 2 Suchen und für 1 und 1 neben einer Nachsuche des Dienstes. Dieselben Fälle prüft
+  `apps/tarifguard/tests/unit/agent-claude-route.test.tsx` auf der Seite, dazu ein Testlauf im Browser
+  (`apps/tarifguard/e2e/claude-route.spec.ts`).
+- Es bleibt: Was ein verlorener Versuch fand, erhielt der nächste nicht. Die gezeigten Passagen sind darum die des letzten Versuchs.
+  Ein Lauf mit einem Versuch liest sich wie vorher. Die gespeicherten Läufe zeigen, was sie an ihrem Tag zeigten: Für die vier Läufe des
+  Vergleichswegs vom 20. Dezember (V01 bis V04) ist der erzeugte Seiteninhalt vor und nach der Änderung Zeichen für Zeichen gleich.
+
+**B3: behoben.** Jeder Grund hat einen eigenen Satz, im Dienst und in der Konsole. Beim Ordnen der Sätze endet er mit «feste Reihenfolge»
+statt «kein weiterer Modellaufruf».
+
+| Grund | Satz beim Suchentscheid | Gilt als |
+|---|---|---|
+| Das Geld reicht nicht | «Kostengrenze erreicht: kein weiterer Modellaufruf» | kein technischer Fehler |
+| Die Kostenbücher gelten für eine andere Grenze | «Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf» | technischer Fehler |
+| Die Kostenbücher sind nicht lesbar oder beschädigt | «Kostenbücher nicht lesbar: kein weiterer Modellaufruf» | technischer Fehler |
+| Die Anfrage hat mehr als 80 000 Eingabe-Tokens | «Anfrage zu lang: kein weiterer Modellaufruf» | kein technischer Fehler |
+
+- Test: `test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_or_booked` in `test_agent_route.py`, für beide Schritte und
+  auf jeder Route, auf der es den Grund gibt. Auf der lokalen Route kostet nichts und wird nichts gezählt, darum gibt es dort nur die
+  beiden Gründe der Bücher. Dass Dienst und Konsole dieselben Listen haben, prüft
+  `test_the_console_holds_the_same_codes_texts_and_technical_flags` in `test_evidence_order.py`.
+- Es bleibt: Wie vorher wird in keinem der vier Fälle das Modell gefragt oder etwas verbucht. Treffen mehrere Gründe zu, nennt die Seite nur den
+  zuerst geprüften: Länge, Lesbarkeit der Bücher, deren Grenze, Geld. Ein Lauf vom 20. oder 21. Dezember behält seine alten Texte.
+
+**B8: behoben.** Der Code merkt sich eine Suche erst, wenn sie gelaufen ist. Scheitert sie, darf das Modell dieselben Wörter noch einmal
+verlangen. Die gescheiterte Suche verbraucht weiterhin einen der zwei Aufträge.
+
+- Test: `test_a_search_that_failed_may_be_asked_for_again_and_used_up_a_request` in `test_agent_search.py`. Nach einem Fehler läuft dieselbe
+  Suche, zwei Fehler ergeben zweimal «Fehler», und eine Suche, die lief, wird bei Wiederholung weiterhin abgelehnt.
+- Keine neue Messung: Etwas anderes erhält das Modell nur nach einer gescheiterten Suche, und keine gespeicherte scheiterte. Am
+  [21. Dezember](2026-12-21-search-ways/README.md) liefen 28 von 28 Suchen der Claude-Route und 33 von 33 lokal, am
+  [20. Dezember](2026-12-20-agent-live/README.md) 8 von 8 auf beiden Routen zusammen. In sechs nachgestellten Läufen ohne gescheiterte Suche
+  sind die Anfragen an das Modell vor und nach der Änderung Byte für Byte gleich, und das
+  [Nachzählen vom 21. Dezember](2026-12-21-search-ways/scripts/recount.py) gibt dasselbe aus wie vorher.
+- Es bleibt: Ob ein Modell eine gescheiterte Suche tatsächlich wiederholt, ist nicht gemessen.
+
+**B4, B5, B6, B7, B9 und B10:** unverändert, so entschieden von Erhan.
+
+Die Tests des Dienstes laufen im Stammordner des Repositorys mit diesem Befehl:
+
+```bash
+scripts/analyst python -m pytest tools/commentary_rag/test_analyst_api.py tools/commentary_rag/test_agent_route.py tools/commentary_rag/test_agent_search.py tools/commentary_rag/test_evidence_order.py -q
+```
