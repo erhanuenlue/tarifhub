@@ -25,7 +25,8 @@ Rules, by the id the report prints:
   architecture     every page of the architecture documentation (the nav of docs/mkdocs.yml) is there
   file-view        the pages read in a repository's file view: no site-only syntax, every page reached by links
   links            every link to a file or page of this project on GitHub has a counterpart in the copy that a
-                   relative link of the same file reaches; every relative link resolves inside the copy
+                   relative link of the same file reaches; every relative link resolves inside the copy, in a
+                   byte copy of another file from where that file lies
   readme           README.md at the top; its first heading the declaration, its second the folder structure
   candidates       no material folder, and no old version or copy that nothing uses, unless confirmed (KEEP)
   slides           a subfolder holds the slides PDF (--allow-missing-slides until they exist)
@@ -41,6 +42,11 @@ passing a folder it cannot compare.
 
 Limits: a GitHub address between ~~~ fences inside a notebook cell, or in an indented code block, is read as a
 link (no file of main holds one). OCR reads what tesseract reads. Compressed metadata inside a PDF is not read.
+Accepted on 22 Dec 2026, each passes unseen: `from a import x_v2` counts for an x_v2.py beside the importing file.
+A bare file name counts in every folder the page links into. A link to a dated record folder covers a version mark
+directly inside it. A reference definition that only a picture or a link text names counts as a link to its page.
+An SVG attached to a notebook cell is not searched. The lower-case product name before "up to" is read as the verb.
+An escaped quote before a # in a nav title hides that nav entry.
 
 The tool never writes to the repository except `abgrenzung --write`, never commits or pushes, and opens
 no network connection.
@@ -958,6 +964,21 @@ def own_counterparts(url: str) -> tuple[bool, list[str], str]:
     return False, [], ""
 
 
+LINKS_OF_COPIES = "relative links that are dead in a byte copy and resolve from the identical file it copies"
+
+
+def resolving_twin(copy: Copy, rel: str, text: str, link: int) -> str:
+    """The file with the same bytes from where the link (by its position in the text) resolves, or ''."""
+    data = copy.read(rel)
+    for other in copy.files:
+        if other == rel or suffix(other) != suffix(rel) or protected_reason(other) or (copy.root / other).stat().st_size != len(data):
+            continue
+        path = relative_targets(other, text)[link][2]
+        if (path in copy.files or path in copy.dirs) and copy.read(other) == data:
+            return other
+    return ""
+
+
 def rule_links(copy: Copy, notes: Notes) -> list[Finding]:
     found = []
     files, dirs = set(copy.files), copy.dirs
@@ -970,13 +991,15 @@ def rule_links(copy: Copy, notes: Notes) -> list[Finding]:
             continue
         targets = relative_targets(rel, text) if ext in LINKED else []
         reached = {path for _, _, path in targets if path not in ("", "/")}
-        for n, written, path in targets:
-            if not path:
-                found.append(Finding("links", rel, n, f"relative link {written} leaves the copy"))
-            elif path == "/":
+        for i, (n, written, path) in enumerate(targets):
+            if path == "/":
                 found.append(Finding("links", rel, n, f"absolute link {written}: only a relative link reaches the copy"))
             elif path not in files and path not in dirs:
-                found.append(Finding("links", rel, n, f"relative link {written} does not resolve in the copy"))
+                twin = resolving_twin(copy, rel, text, i)
+                if twin:
+                    notes.add(LINKS_OF_COPIES, f"{rel}:{n}: {written}, as in {twin}")
+                else:
+                    found.append(Finding("links", rel, n, f"relative link {written} {'does not resolve in' if path else 'leaves'} the copy"))
         lines = code_free_lines(text, markdown=ext in (".md", ".markdown", ".ipynb"))
         for n, line in enumerate(lines, 1):
             references = sum(is_reference(m.group(0)) for m in URL.finditer(line))

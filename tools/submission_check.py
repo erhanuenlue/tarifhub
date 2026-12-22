@@ -25,6 +25,8 @@ ROOT = pathlib.Path(
 # commit"). The rule therefore reads a sentence clause by clause. What no reading of the words decides
 # passes: a that-clause ("confirmed that a boundary is needed"), a contrast without a verb of its own
 # ("den Commit nicht, die Grenze schon") and a future or wish ("wird bestätigt", "must be confirmed").
+# Two claims pass as well, as an accepted limit: a time straight after the noun ("confirmed the commit
+# yesterday", "the boundary after the meeting"), and a German subject with an adjective or in the plural.
 
 _THING = r"\b(?:grenze|abgrenzung|boundary|commit|530f850)\b(?!-|\s+(?:messages?|hash(?:es)?|history|dates?|ids?)\b)"
 _WHO = r"\b(?:lecturer|dozent(?:in|en)?|dozierenden?)\b"
@@ -42,7 +44,8 @@ NOT_ONLY = re.compile(r"\b(?:not only|nicht nur)\b")
 # "The boundary between X and Y": its "and" joins no clauses.
 BETWEEN = re.compile(rf"\b(?:between|zwischen)(?:\s+(?!(?:and|und)\b)\S+){{1,6}}\s+(?:and|und)(?:\s+(?!{_HELPER}\b|{_CONFIRMED})[\w-]+){{1,4}}")
 NEGATED = re.compile(r"\b(?:no|not|never|none|nobody|nothing|nowhere|nor|cannot|hardly|kein\w*|nicht|nichts|nie|niemals|niemand|"
-                     r"nirgends|kaum|weder|neither|false|wrong|untrue|stale|falsch|veraltet)\b|n['’]t\b")
+                     r"nirgends|kaum|weder|neither|false|wrong|untrue|stale|falsch|veraltet)\b|n['’]t\b"
+                     rf"|\b(?:ohne|without)\s+{_DET}(?:\w+\s+)?{_WHO}")  # but "ohne Vorbehalt" denies nothing
 OPEN = re.compile(rf"\b(?:must|should|shall|could|would|{_MODAL_MAY}|might|can|will|to be|needs?|muss|müsste|soll\w*|kann|könnte|"
                   r"würden?|wird|werden)\b")
 _OPEN_LEAD = r"(?:if|whether|until|unless|before|once|ob|wenn|falls|sobald|bis|bevor)"
@@ -106,8 +109,8 @@ def claims_confirmation(sentence):
     if any(claims_confirmation(inner) for inner in re.findall(r"\(([^()]*)\)", sentence)):
         return True
     sentence = re.sub(r"\([^()]*\)", " ", sentence)
-    for pattern in (NOT_ONLY, BETWEEN):
-        sentence = pattern.sub(" ", sentence)
+    sentence = NOT_ONLY.sub(" ", sentence)
+    sentence = BETWEEN.sub(lambda m: " nicht " if NEGATED.search(m.group(0)) else " ", sentence)  # keep a denial it holds
     if re.search(r"\bweder\b", sentence):
         sentence = re.sub(r"\bnoch\b", "nicht", sentence)  # "weder ..., noch ...": the second half is denied too
     leads = [c for c in (re.sub(r"\s+", " ", c).strip(" -–—+") for c in JOINT.split(sentence)) if c]

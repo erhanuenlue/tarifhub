@@ -420,6 +420,27 @@ class Links(Case):
         self.assertFinding(findings, "links", "docs/a.md", 2, "leaves the copy")
         self.assertEqual(len(findings), 2)
 
+    PAGE = "# Record\n\n" + "The run is described here in full. " * 20 + "\n\n[code](../code/run.py) [gone](../gone.md)\n"
+
+    def twins(self, copied: str, name: str, original: str = "") -> list:
+        original = original or self.PAGE.replace(" [gone](../gone.md)", "")
+        return fc.rule_links(self.folder({"docs/page.md": original, "code/run.py": "x\n", "notebook/data/run/page.md": copied}, name), self.notes)
+
+    def test_a_dead_link_in_a_byte_copy_passes_where_the_original_resolves_it(self):
+        original = self.PAGE.replace(" [gone](../gone.md)", "")
+        self.assertEqual(self.twins(original, "same"), [])
+        self.assertEqual(self.notes[fc.LINKS_OF_COPIES], ["notebook/data/run/page.md:5: ../code/run.py, as in docs/page.md"])
+
+    def test_a_copy_that_differs_by_one_character_is_no_byte_copy(self):
+        findings = self.twins(self.PAGE.replace(" [gone](../gone.md)", "").replace("Record", "Records"), "changed")
+        self.assertEqual([(f.path, f.line) for f in findings], [("notebook/data/run/page.md", 5)])
+        self.assertNotIn(fc.LINKS_OF_COPIES, self.notes)
+
+    def test_a_link_that_is_dead_in_the_original_too_stays_a_finding_in_both(self):
+        findings = self.twins(self.PAGE, "dead", self.PAGE)
+        self.assertEqual([(f.path, "gone.md" in f.message) for f in findings], [("docs/page.md", True), ("notebook/data/run/page.md", True)])
+        self.assertEqual(len(self.notes[fc.LINKS_OF_COPIES]), 1)
+
     def test_the_export_never_rewrites_a_link(self):
         readme = "# x\n[#1](https://github.com/erhanuenlue/tarifhub/pull/1) [b](b.md)\n"
         repo, _ = make_repo(self.tmp, {"README.md": readme})
@@ -1037,6 +1058,10 @@ class SubmissionCheck(unittest.TestCase):
         "Erhan hat dem {D}en die Grenze best\u00e4tigt.",
         "Erhan hat der {D}in die Grenze best\u00e4tigt.",
         "Die Grenze wurde ohne den {D}en best\u00e4tigt.",
+        "Die Grenze wurde ohne die {D}in best\u00e4tigt.",
+        "Der {D} hat die Grenze zwischen Basis und Projektarbeit nicht best\u00e4tigt.",
+        "Der {D} hat die Grenze zwischen der Basis und der Projektarbeit nie schriftlich best\u00e4tigt.",
+        "The boundary was set without the {L} having confirmed the commit.",
         "The {L} confirmed the date and not the boundary.",
         "Der {D} best\u00e4tigte den Termin, aber keine Grenze.",
         "Neither the {L} nor the FFHS confirmed the boundary.",
