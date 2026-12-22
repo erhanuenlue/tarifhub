@@ -630,6 +630,104 @@ def test_a_source_locked_after_indexing_leaves_the_next_development_revision(
     assert index.resolve(1, cited.passage_key).note == "entfernt in Revision 2"
 
 
+SEAL = pi.ExclusionList(version=1, status="frozen", sealed_from=SEALED, excluded=())
+
+
+def test_a_document_locked_by_its_new_dates_leaves_the_next_revision_unread(open_index, tmp_path):
+    index = open_index()
+    plain = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index.ingest(plain, exclusions=SEAL)
+    cited = index.search("Neugeborenen-Screening", editions=[JUL], k=1).hits[0]
+    january, july = plain
+    (july.root / july.document.path).unlink()  # any attempt to read it would refuse the ingest
+
+    report = index.ingest(
+        [january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL
+    )
+
+    assert [(d.edition, d.action, d.reason) for d in report.documents] == [
+        (JAN, "duplicate", None),
+        (JUL, "withdrawn_locked", "sealed"),
+    ]
+    assert (report.published, report.revision) == (True, 2)
+    assert {h.edition for h in index.search("Position Tarif", k=20).hits} == {JAN}
+    assert index.resolve(1, cited.passage_key).note == "entfernt in Revision 2"
+
+
+@pytest.mark.parametrize("sealed_first", [True, False])
+def test_one_batch_that_states_a_locked_date_for_the_same_bytes_adds_nothing(
+    open_index, tmp_path, sealed_first
+):
+    [plain] = sources(tmp_path, "a.json", (JUL, JULY, "Kommentar.pdf", False))
+    batch = [plain, replace(plain, effective_dates=(JUL, SEALED))]
+    index = open_index()
+
+    report = index.ingest(batch[::-1] if sealed_first else batch, exclusions=SEAL)
+
+    assert [(d.edition, d.action) for d in report.documents] == [(JUL, "skipped_locked")] * 2
+    assert index.coverage().documents == []
+
+
+def test_the_date_the_index_stores_for_the_bytes_locks_them_too(open_index, tmp_path):
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january], exclusions=SEAL)
+    index.ingest_locked(
+        [replace(july, effective_dates=(JUL, SEALED))],
+        exclusions=SEAL,
+        frozen_settings=write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True),
+    )
+
+    report = index.ingest([january, july], exclusions=SEAL)
+
+    assert [(d.edition, d.action) for d in report.documents] == [
+        (JAN, "duplicate"),
+        (JUL, "skipped_locked"),
+    ]
+    assert {h.edition for h in index.search("Position Tarif", k=20).hits} == {JAN}
+
+
+def test_a_locked_date_stored_while_the_same_bytes_are_embedded_still_locks_them(
+    database, tmp_path
+):
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    frozen = write_settings(tmp_path / "frozen.json", SETTINGS, frozen=True)
+
+    def opened(embedder: Embedder) -> pi.PassageIndex:
+        return pi.PassageIndex.open(
+            database,
+            embedder=embedder,
+            count_passage_tokens=words,
+            count_query_tokens=words,
+            settings=SETTINGS,
+            clock=lambda: NOW,
+        )
+
+    other = opened(Embedder())
+    other.ingest([january], exclusions=SEAL)
+
+    class Meanwhile(Embedder):
+        """Lets another ingest store the sealed date before the first vector of this one."""
+
+        def embed(self, text: str) -> list[float]:
+            if self.passages == 0:
+                other.ingest_locked(
+                    [replace(july, effective_dates=(JUL, SEALED))],
+                    exclusions=SEAL,
+                    frozen_settings=frozen,
+                )
+            return super().embed(text)
+
+    index = opened(Meanwhile())
+    try:
+        report = index.ingest([july], exclusions=SEAL)
+        assert [(d.edition, d.action) for d in report.documents] == [(JUL, "skipped_locked")]
+        assert {h.edition for h in index.search("Position Tarif", k=20).hits} == {JAN}
+    finally:
+        index.close()
+        other.close()
+
+
 def test_locked_sources_enter_only_an_evaluation_revision_under_frozen_settings(
     open_index, tmp_path
 ):

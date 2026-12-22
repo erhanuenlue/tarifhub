@@ -117,7 +117,17 @@ it.each([
   expect(screen.getByText(sentence)).toBeVisible();
 });
 
-it("keeps an actual upstream HTTP 502 distinct from a connection failure", async () => {
-  vi.mocked(fetch).mockResolvedValue(new Response(null, { status: 502 }));
-  await expect(detail()).rejects.toMatchObject({ status: 502, message: HTTP_ERROR });
+it.each([
+  ["an HTTP 500", () => new Response(null, { status: 500 }), HTTP_ERROR],
+  ["an upstream HTTP 502, distinct from a connection failure", () => new Response(null, { status: 502 }), HTTP_ERROR],
+  ["an unreadable reply", () => new Response("<html>"), UNREADABLE],
+])("renders the message on record detail after %s", async (_, reply, sentence) => {
+  vi.mocked(fetch).mockResolvedValue(reply());
+  render(await detail());
+  expect(screen.getByRole("alert")).toHaveTextContent(sentence);
+});
+
+it("still throws an error on record detail that is none of the data service", async () => {
+  // half a character pair has no address: the request fails before it is sent
+  await expect(DetailPage({ params: Promise.resolve({ system: "EAL", code: "\ud800" }) })).rejects.toThrow(URIError);
 });

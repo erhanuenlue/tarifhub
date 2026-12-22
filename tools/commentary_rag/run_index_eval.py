@@ -2,7 +2,8 @@
 
 Builds a development snapshot of the BAG commentaries in a passage index (PostgreSQL with
 pgvector in a scratch database on the server ``--database-url-env`` names, or a SQLite file),
-skipping every source the exclusion list locks, then ranks each dev case through
+skipping every source the exclusion list locks (the list the frozen split implies; any other is
+refused), then ranks each dev case through
 :meth:`passage_index.PassageIndex.search`: BM25, dense and hybrid, with the edition filter, over
 both 2026 editions, at the case's reference date (``as_of``, any edition) and over every edition
 of the development snapshot (no parity check there); hybrid also re-scored by the
@@ -63,6 +64,7 @@ import retrieval
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 TEMPORAL = HERE / "temporal_cases.json"
+SPLIT = HERE / "split" / "split.json"
 MANIFESTS = (
     "data/manifests/bag-al.json",
     "data/manifests/bag-al-commentaries-2021-2023.json",
@@ -581,7 +583,23 @@ def _pgvector_version(url: str) -> str | None:
     return row[0] if row else None
 
 
+def checked_exclusions(path: Path, sources: Sequence[pi.Source]) -> pi.ExclusionList:
+    """The exclusion list at ``path``, refused unless it is the one the frozen split implies for
+    ``sources``: a list may call itself frozen and lock less."""
+
+    given, implied = pi.load_exclusions(path), pi.exclusions_from_split(SPLIT, sources)
+    if given.sha256() != implied.sha256():
+        raise SystemExit(
+            f"refused: {path} is not the list the frozen split implies "
+            f"(content {given.sha256()[:12]}, implied {implied.sha256()[:12]})"
+        )
+    return given
+
+
 def _run(args: argparse.Namespace) -> dict:
+    sources = [s for m in MANIFESTS for s in pi.sources_from_manifest(REPO / m)]
+    exclusions = checked_exclusions(args.exclusions, sources)  # before any document is opened
+
     import run_eval  # noqa: PLC0415 - loads the e5 embedder the baseline used
 
     timings: dict[str, float] = {}
@@ -604,9 +622,7 @@ def _run(args: argparse.Namespace) -> dict:
         embedding_model=f"{run_eval.MODEL_ID}@{e5_revision}",
         model_limit=limit,
     )
-    exclusions = pi.load_exclusions(args.exclusions)
     temporal = load_temporal(args.temporal, args.cases)
-    sources = [s for m in MANIFESTS for s in pi.sources_from_manifest(REPO / m)]
     dates = pi.load_index_dates(args.dates) if args.dates else None
     if dates is not None:
         sources = pi.with_dates(sources, dates)
@@ -892,7 +908,7 @@ def main(argv: list[str] | None = None) -> int:
         "--exclusions",
         type=Path,
         required=True,
-        help="the split's exclusion list (provisional until frozen)",
+        help="the exclusion list split/split.json implies; any other is refused",
     )
     parser.add_argument(
         "--out", type=Path, required=True, help="write the JSON record here"

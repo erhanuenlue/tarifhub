@@ -419,6 +419,60 @@ def test_every_measurement_is_compared_with_the_same_role_set_of_an_earlier_reco
         rie.same_as([{"roles": ["handbuch"], "runs": base}], earlier)
 
 
+def test_only_the_list_the_frozen_split_implies_is_accepted(tmp_path, monkeypatch):
+    """A list that calls itself frozen and locks less is refused before a model or a document is opened."""
+    write_manifest(tmp_path, "m.json", [(JAN, JANUARY, "a.pdf", False), (JUL, JULY, "b.pdf", False)])
+    split = tmp_path / "split.json"
+    family = {"family_id": "F-test", "role": "test", "sections": [f"{JUL}|2.5 Screening"], "pages": []}
+    split.write_text(
+        json.dumps(
+            {
+                "split": "tarifhub-shared-split",
+                "version": 1,
+                "reserved": [{"slot": "sealed-2027", "role": "test"}],
+                "families": [family],
+            }
+        ),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(rie, "REPO", tmp_path)
+    monkeypatch.setattr(rie, "MANIFESTS", ("data/manifests/m.json",))
+    monkeypatch.setattr(rie, "SPLIT", split)
+
+    class Started(Exception):
+        """The run got past its checks: the next thing it does is to load the model."""
+
+    def started() -> None:
+        raise Started
+
+    monkeypatch.setitem(sys.modules, "run_eval", type("Model", (), {"_e5": staticmethod(started)}))
+    given, out = tmp_path / "list.json", tmp_path / "o.json"
+    derived = pi.exclusions_from_split(split, pi.sources_from_manifest(tmp_path / "data/manifests/m.json"))
+    [entry] = derived.excluded
+    for changes in (
+        {"sealed_from": None, "excluded": ()},
+        {"sealed_from": None},
+        {"excluded": ()},
+        {"excluded": (entry.model_copy(update={"sections": ("2.5.1",)}),)},
+        {"split_sha256": None},
+        {"status": "provisional"},
+    ):
+        given.write_text(derived.model_copy(update=changes).model_dump_json(), encoding="utf-8")
+        with pytest.raises(SystemExit, match="refused: .*list.json is not the list the frozen split implies"):
+            rie.main(["--exclusions", str(given), "--out", str(out)])
+    given.write_text(derived.model_dump_json(), encoding="utf-8")
+    with pytest.raises(Started):
+        rie.main(["--exclusions", str(given), "--out", str(out)])
+    assert not out.exists()
+
+
+def test_the_published_split_implies_the_list_of_the_recorded_runs():
+    """docs/evidence/2026-12-20-index-handbook.md and 2026-12-20-index-dates.md name this hash."""
+    listed = [s for m in rie.MANIFESTS for s in pi.sources_from_manifest(rie.REPO / m)]
+    derived = pi.exclusions_from_split(rie.SPLIT, listed)
+    assert derived.sha256() == "6aa7c8d26d24a53aea6ce184b37c2ace937be1460eb456b9712850873dc6d792"
+
+
 def test_the_role_options_are_checked_before_anything_runs(tmp_path):
     assert rie._roles("kommentar, handbuch") == ["kommentar", "handbuch"]
     for bad in ("", "memo", "kommentar,memo"):
