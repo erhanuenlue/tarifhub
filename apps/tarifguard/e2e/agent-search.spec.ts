@@ -97,7 +97,7 @@ test("the agent's search facts and cost fields, each cost its tokens at the rout
   await expect(facts.getByTestId("agent-searched-again")).toHaveText("ja, 2 Nachsuchen ausgeführt");
   await expect(facts.getByTestId("agent-requests")).toHaveText("2 von 2 erlaubten Suchaufträgen");
   await expect(facts.getByTestId("agent-not-evaluated")).toHaveText(
-    "Im Test mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
+    "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
   );
   await expect(facts.getByTestId("agent-outcome")).toHaveText("Alle erlaubten Suchaufträge gebraucht");
   const searches = facts.getByTestId("agent-search");

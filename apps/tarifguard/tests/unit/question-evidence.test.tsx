@@ -102,7 +102,7 @@ describe("QuestionEvidence: pair B", () => {
     for (const code of ["1012.00", "1745.00"]) {
       const own = within(screen.getByTestId("question-evidence-" + code));
       expect(own.getByTestId("commentary-label").textContent).toBe(
-        "Was der Kommentar dazu sagt · Satz des BAG-Kommentars, vom Brief im Code gefunden, keine Aussage des Modells",
+        "Was der Kommentar dazu sagt · Auszüge aus dem BAG-Kommentar, vom Brief im Code gefunden, keine Aussage des Modells",
       );
       const places = own.getAllByTestId("commentary-place").map((p) => p.textContent);
       expect(places).toEqual([

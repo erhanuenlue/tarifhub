@@ -74,6 +74,20 @@ describe("the question's evidence on the page", () => {
     }
   });
 
+  it.each([
+    ["1012.00", "4700.00", false],
+    ["4700.00", "1012.00", true],
+  ])("with the card of %s open and %s asked with it, the answer points to «Offene Punkte» only where the page has them (A-07)", async (code, partner, there) => {
+    api();
+    await open(code, partner);
+    fireEvent.click(screen.getByTestId("agent-start"));
+    await screen.findByTestId("agent-run");
+    expect(screen.queryAllByTestId("open-points")).toHaveLength(there ? 1 : 0);
+    const note = screen.getByTestId("agent-missing-evidence").textContent;
+    expect(note).toMatch(/^5 Hinweise des Modells auf fehlende Belege wurden nicht übernommen\./);
+    expect(note?.includes("«Offene Punkte»")).toBe(there);
+  });
+
   it("is absent for pair A, whose official lines stay as they were", async () => {
     api();
     await open("4700.00", "1368.00");

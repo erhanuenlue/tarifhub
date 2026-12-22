@@ -9,6 +9,7 @@ import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
 import { OrderView } from "@/components/analyst/OrderView";
+import { OpenPoints } from "@/components/analyst/PositionCard";
 import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
 import { ROUTE_LABELS } from "@/lib/agent-search";
@@ -44,8 +45,9 @@ import {
  * A product run (P01 to P08, under /change-analyst/gespeichert/) shows the page's end state of that
  * run: the model's order, the evidence answer and, for the way "Agent", the search decision. A
  * comparison run (V01 to V04, under /change-analyst/vergleichsarm/gespeichert/, the comparison
- * page's subtree, because a model wrote its statements) shows the question's evidence from the stored
- * briefs and the agent's panel with the stored run, its statements on the panel's AI surface.
+ * page's subtree, because a model wrote its statements) shows the question's evidence and the open
+ * points from the stored briefs and the agent's panel with the stored run, its statements on the
+ * panel's AI surface.
  */
 export function StoredRunPage({ path }: { path: StoredPath }) {
   const params = useParams<{ cell: string }>();
@@ -163,6 +165,21 @@ function StoredComparison({ run }: { run: StoredComparisonRun }) {
   return (
     <div className="space-y-5">
       <QuestionEvidence items={items} anchors={anchors} from={from} to={to} onOpen={setOpen} />
+      {items
+        .filter((item) => item.open_points.length)
+        .map((item) => (
+          <article
+            key={item.bag_code}
+            aria-label={"Position " + item.bag_code}
+            className="space-y-3 rounded-lg border border-line bg-card p-5"
+          >
+            <h2 className="flex flex-wrap items-baseline gap-3">
+              <span className="font-mono text-lg font-semibold text-navy">{item.bag_code}</span>
+              <span className="text-sm text-body">{item.designation}</span>
+            </h2>
+            <OpenPoints points={item.open_points} />
+          </article>
+        ))}
       <AgentPanel
         positions={briefs.map((b) => b.code)}
         from={from}

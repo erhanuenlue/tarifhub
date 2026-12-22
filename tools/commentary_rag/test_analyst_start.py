@@ -40,7 +40,7 @@ def launch(tmp_path):
     root = tmp_path / "envs"
     root.mkdir()
 
-    def invoke(*args):
+    def invoke(*args, root=root):
         return subprocess.run(
             ["bash", "scripts/analyst", *(args or ["python", "-V"])],
             cwd=ROOT,
@@ -89,14 +89,39 @@ def test_failed_sync_has_one_action(launch, tmp_path):
     assert "scripts/analyst repair" in result.stderr
 
 
-@pytest.mark.parametrize("outside", [True, False])
-def test_refuse_symlink_escape_and_unmarked_directory(launch, tmp_path, outside):
+def test_an_environment_without_its_cfg_is_kept_beside_the_new_one(launch):
+    """A missing cfg makes even an environment the script built ineligible for deletion."""
+    invoke, venv, _ = launch
+    assert invoke().returncode == 0
+    (venv / "keep").write_text("mine")
+    files = {p.relative_to(venv) for p in venv.rglob("*")} - {Path("pyvenv.cfg")}
+    (venv / "pyvenv.cfg").unlink()
+    assert invoke().returncode == 0
+    (kept,) = venv.parent.glob(NAME + ".damaged.*")
+    assert {p.relative_to(kept) for p in kept.rglob("*")} == files
+    assert (kept / "keep").read_text() == "mine"
+    assert (venv / "pyvenv.cfg").exists() and not (venv / "keep").exists()
+
+
+def test_refuse_a_relative_root(launch):
+    invoke, _, log = launch
+    name = "relative-venv-root"
+    result = invoke(root=name)
+    assert result.returncode and "absolute TARIFHUB_VENV_ROOT" in result.stderr
+    assert not (ROOT / name).exists() and not log.exists()
+
+
+@pytest.mark.parametrize("unsafe", ["linked environment", "linked cfg", "unmarked"])
+def test_refuse_symlink_escape_and_unmarked_directory(launch, tmp_path, unsafe):
     invoke, venv, log = launch
-    if outside:
+    if unsafe == "linked environment":
         (tmp_path / "pyvenv.cfg").touch()
         venv.symlink_to(tmp_path)
     else:
         venv.mkdir()
+    if unsafe == "linked cfg":
+        (tmp_path / "other.cfg").touch()
+        (venv / "pyvenv.cfg").symlink_to(tmp_path / "other.cfg")
     sentinel = venv / "keep"
     sentinel.touch()
     assert invoke().returncode

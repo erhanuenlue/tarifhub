@@ -293,10 +293,12 @@ das Etikett GESPEICHERT mit Route, Modell, Datum und ID des Laufs.
   weder «Stand der Prüfung» noch «Unterschied im Wortlaut»; eine feste Zeile neben dem Etikett sagt, dass beides erst nach
   diesem Lauf kam.
 - **Freigaben.** Eine gespeicherte Belegantwort wird nur gezeigt, solange jeder Kommentarsatz darin in der geltenden
-  Freigabedatei freigegeben ist, entschieden nach Zeilen-ID, Ziel und Hash des Textes, nicht nach dem ganzen Verweis (die
-  Bogen-ID darin änderte sich mit PR #229). Sonst wird der Lauf mit festem Text zurückgehalten. Paar A wurde mit den Freigaben
-  dieses Tages gebaut, vor der Freigabe von Z05: Seine Läufe zeigen den Hinweis «Kein Inkrafttreten für diese Änderung
-  freigegeben» und eine feste Zeile, dass sich die Freigaben seither geändert haben.
+  Freigabedatei so freigegeben ist wie am Tag des Laufs: gleiche Zeilen-ID, gleiches Ziel, gleicher Hash des Textes, gleiche
+  Rolle, Änderungen, Textstellen und Brücken. Die Bogen-ID im Verweis zählt nicht (sie änderte sich mit PR #229). Sonst wird
+  der Lauf mit festem Text zurückgehalten. Paar A wurde mit den Freigaben vom 20. Dezember gebaut, vor der Freigabe von Z05:
+  Seine Läufe zeigen den Hinweis «Kein Inkrafttreten für diese Änderung freigegeben» und eine feste Zeile, dass sich die
+  Freigaben seither geändert haben. Rolle, Änderungen, Textstellen und Brücken zählen erst seit dem 22. Dezember 2026; vorher
+  entschieden nur Zeilen-ID, Ziel und Hash des Textes.
 - **Vergleichsweg.** Die vier Laufdateien lagen in der Arbeitskopie der Läufe. `scripts/stored_extract.py` zog daraus die Antwort,
   die die API sandte (die Laufdatei hält dazu die rohe Modellantwort mit den zurückgehaltenen Sätzen; sie steht nicht im
   Repository), und aus der Kopie des Stores die Briefs der vier Positionen. Ein Lauf des Vergleichswegs wird durch die Tafel des

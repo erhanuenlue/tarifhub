@@ -96,6 +96,6 @@ passed and that console then answered 404 on `/`. Stop it first.
 
 | Variable | Purpose |
 |---|---|
-| `SERVING_BASE_URL` | Base URL of the deterministic serving API. Required, with no default: while it is unset, search and detail answer 500 (`lib/api.ts`). Server-side only; never exposed to the browser. |
+| `SERVING_BASE_URL` | Base URL of the deterministic serving API. Required, with no default: while it is unset or not an `http(s)` address, no request is made; the search, explain and coding check routes answer 502, and they and the detail page say that the address is not set up (`lib/api.ts`). Server-side only; never exposed to the browser. |
 | `ANALYST_BASE_URL` | Base URL of the Change Analyst API. While it is unset, the `/change-analyst` page reports that the service is not configured. Server-side only. |
 | `INGEST_BASE_URL` | Optional. When set, the review BFF proxies approve/correct to the future ingestion review endpoint; otherwise it serves fixtures and simulates the server-side freeze. |

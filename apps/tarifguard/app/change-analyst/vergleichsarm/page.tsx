@@ -287,6 +287,7 @@ export default function ComparisonArmPage() {
             onOpen={setOpen}
             waiting={waiting}
             wordingInQuestion={pair !== null}
+            carded={[position.item]}
           />
         </div>
       ) : null}

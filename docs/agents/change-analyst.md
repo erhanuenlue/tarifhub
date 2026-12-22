@@ -385,7 +385,8 @@ none; the originals only to open a source).
   (their hashes stand in the list). Never pass a stored body through `evidence_answer.EvidenceAnswer`: it fills in the fields
   PR #229 added. A change to either reader changes its hash: run `python tools/commentary_rag/stored_runs.py pin` and say why.
 - A stored product answer is shown only while each of its commentary sentences is approved in the approvals file in effect
-  (`TARIFHUB_EVIDENCE_APPROVALS`), by row ID, target and text hash; otherwise it is withheld with a fixed text.
+  (`TARIFHUB_EVIDENCE_APPROVALS`) as on the day of the run: the same row ID, target, text hash, role, changes, segments and
+  bridges (the sheet ID does not count). Otherwise it is withheld with a fixed text.
 - The console's offline fixtures of these responses: `python tools/commentary_rag/stored_runs.py fixture`; the journey on a real
   stack: `e2e-live/stored-runs.live.spec.ts`.
 
