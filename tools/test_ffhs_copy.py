@@ -465,7 +465,7 @@ class ContainerTools(Case):
         self.assertEqual(self.lines(files), [(path, 0) for path in sorted(files) if path != "docs/b.md"])
 
     def test_the_word_fails_in_a_notebook_a_picture_and_a_pdf(self):
-        cells = '{"cells": [\n{"cell_type": "code", "source": ["run(\'%s\')"],\n"outputs": [{"text": ["%s ps"]}]}]}' % (WORD, WORD)
+        cells = '{"cells": [\n{"cell_type": "code", "source": ["run(\'WORD\')"],\n"outputs": [{"text": ["WORD ps"]}]}]}'.replace("WORD", WORD)
         svg = f'<svg xmlns="http://www.w3.org/2000/svg"><text x="1">Dock</text></svg><!-- {WORD} -->'
         self.assertEqual(self.lines({"n.ipynb": cells}), [("n.ipynb", 2), ("n.ipynb", 3)])
         found = fc.rule_container_tools(self.folder({

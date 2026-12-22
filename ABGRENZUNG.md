@@ -1,113 +1,107 @@
 # Abgrenzung: übernommene Basis und Projektarbeit
 
-Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Alle Zahlen sind aus git
+Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Die Zahlen sind aus git
 abgeleitet; `python3 tools/ffhs_copy.py abgrenzung --check` prüft sie, `--write` schreibt die Datei neu.
 
 ## Die Grenze
 
-- **Übernommene Basis (Commit 530f850):** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026, der bereits
-  bewertete Stand. Was dieser Commit enthält, ist übernommen.
-- **Projektarbeit:** alle Commits im Bereich `530f850..main`, also alles, was danach auf `main` hinzukam,
-  geändert oder gelöscht wurde.
-- Die Einordnung je Ordner und Modul folgt allein aus git: **neu** (bei 530f850 keine Datei),
-  **erweitert** (Dateien hinzugefügt), **übernommen, angepasst** (nur geändert oder gelöscht),
-  **übernommen** (unverändert), **entfernt** (heute keine Datei).
-- Die Zahlen schliessen Vorbereitung und Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile
-  zählen nicht als Beitrag. Die Pull Requests und Nachweise je Schritt stehen in `docs/agents/cas-ai-engineering.md`.
+- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie
+  daraus enthält, steht unten je Ordner.
+- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.
+- Dokumentation und Arbeitsmaterial der Basis sind nicht Teil dieser Kopie.
 
 ## Übernommene Basis
 
-Zur übernommenen Basis gehört die Plattform, wie sie in Commit 530f850 vorliegt:
-
-- Import der Analysenliste aus einer Datei und der Spezialitätenliste, die KI-Zuordnung vor dem Einfrieren
-  (`ai_map`), eingefrorene und versionierte Datensätze mit Hash;
-- die Lese-API (REST, FHIR R4) mit Stichtag und Versionsvergleich und die regelbasierte Erklärung ohne
-  Sprachmodell;
-- **die semantische Suche über Tarifdaten**: pgvector mit dem e5-Embedder (`services/serving/`,
-  `services/ingestion/`) und ihre Auswertung (`tools/search_eval/`);
-- **der MCP-Server** mit lesenden Werkzeugen (`services/mcp/`);
-- TarifIQ (`services/intelligence/`), die Konsole TarifGuard (`apps/tarifguard/`) und ADR-001 bis ADR-019.
+- `services/ingestion/`: Import der Analysenliste aus einer Datei und der Spezialitätenliste, die KI-Zuordnung vor dem
+  Einfrieren (`ai_map`), eingefrorene und versionierte Datensätze mit Hash;
+- `services/serving/`: Lese-API (REST, FHIR R4) mit Stichtag und Versionsvergleich, die regelbasierte Erklärung ohne
+  Sprachmodell und **die semantische Suche über Tarifdaten** (pgvector, e5-Embedder);
+- `services/mcp/`: **der MCP-Server** mit lesenden Werkzeugen;
+- `services/intelligence/`: TarifIQ, Regelprüfungen ohne Sprachmodell;
+- `apps/`: die Konsole TarifGuard und zwei Platzhalter;
+- `db/`: das Datenbankschema;
+- `tools/search_eval/`: die Auswertung der semantischen Suche.
 
 Die semantische Suche und der MCP-Server sind übernommene Basis, auch wo spätere Commits in ihren Ordnern
 Wartung oder kleine Ergänzungen zeigen.
 
 ## Projektarbeit
 
-- Der **Change Analyst** (`tools/commentary_rag/`): Vergleich zweier datierter Ausgaben ohne Sprachmodell,
-  der Änderungsbericht mit den amtlichen Belegen, die Suche in den Kommentaren des BAG, der begrenzte
-  Belegagent, seine API, die Konsolenseite `/change-analyst` (`apps/tarifguard/`) und die Auswertungen.
-- Der datierte Import mehrerer Ausgaben und der Ausgabenvergleich in `services/ingestion/`.
+- Der **Change Analyst** ([`tools/commentary_rag/`](tools/commentary_rag/)): Vergleich zweier datierter Ausgaben ohne
+  Sprachmodell, der Änderungsbericht mit den amtlichen Belegen, die Belegantwort aus geprüften Quellen, die Suche in
+  den Kommentaren des BAG, seine API und die Konsolenseite `/change-analyst` ([`apps/tarifguard/`](apps/tarifguard/)).
+- Die **agentische Erweiterung**: der begrenzte Belegagent, der über weitere Suchen entscheidet
+  ([`evidence_agent.py`](tools/commentary_rag/evidence_agent.py),
+  [`agent_search.py`](tools/commentary_rag/agent_search.py)), und sein **Vergleich mit der einfachen Suche**
+  ([Nachweis](docs/evidence/2026-12-21-search-ways/README.md)).
+- Die **Auswertung gegen die menschliche Referenz** (Z4, Z5): vier Modelle als Prüfer, gemessen an den Urteilen des
+  Autors ([`tools/commentary_rag/z4/`](tools/commentary_rag/z4/), [Nachweis](docs/evidence/2026-12-11-z4-primary-run.md)).
+- Das getrennte **Experiment zum Fine-Tuning** (LoRA, Z3), nicht Teil des Produkts
+  ([`change_extractor.py`](tools/commentary_rag/change_extractor.py),
+  [Nachweis](docs/evidence/2026-12-03-z3-change-extractor.md)).
+- Der datierte Import mehrerer Ausgaben
+  ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
+  ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).
 - Der **Dokumentenkorpus**: die Kommentare des BAG zu den Ausgaben der Analysenliste und das Handbuch zur
-  Analysenliste. Die Manifeste in `data/manifests/` nennen Quelle und SHA-256 jedes Dokuments; die
+  Analysenliste. Die Manifeste in [`data/manifests/`](data/manifests/) nennen Quelle und SHA-256 jedes Dokuments; die
   Dokumente selbst liegen nicht im Repository.
-- Das ausgeführte Notebook in `notebooks/z6-change-analyst/`.
+- Das ausgeführte **Notebook** ([`notebooks/z6-change-analyst/`](notebooks/z6-change-analyst/README.md)): Kosten,
+  Tokens, Latenz, Traces, Z4 und Z5.
 
 ## Ordner
 
-Eine Zeile je Ordner der obersten Ebene; die Summe entspricht `git diff --stat --no-renames 530f850..main`.
+Gezählt sind die Dateien dieser Kopie: **neu** (nicht in 530f850), **erweitert** (Dateien kamen hinzu),
+**übernommen, angepasst** (nur geändert), **übernommen** (unverändert). Die Zahlen schliessen Vorbereitung und
+Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile zählen nicht als Beitrag. Die Pull Requests und
+Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
 
-| Ordner | Einordnung | Dateien Basis | Dateien jetzt | hinzugefügt | geändert | gelöscht | Zeilen hinzu | Zeilen weg | Inhalt |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `.claude/` | erweitert | 23 | 44 | 38 | 6 | 17 | 1615 | 708 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
-| `.github/` | übernommen, angepasst | 2 | 2 | 0 | 1 | 0 | 75 | 17 | CI |
-| Ordner der übernommenen Basis | übernommen | 4 | 4 | 0 | 0 | 0 | 0 | 0 |  |
-| `apps/` | erweitert | 91 | 195 | 107 | 24 | 3 | 67292 | 780 | Konsole TarifGuard und zwei Platzhalter |
-| `data/` | neu | 0 | 8 | 8 | 0 | 0 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
-| `db/` | übernommen, angepasst | 3 | 3 | 0 | 2 | 0 | 7 | 9 | Datenbankschema |
-| `deploy/` | entfernt | 17 | 0 | 0 | 0 | 17 | 0 | 1191 |  |
-| `docs/` | erweitert | 147 | 802 | 655 | 45 | 0 | 681074 | 149 | Architekturdokumentation (arc42), ADR, Nachweise, Bilder |
-| `knowledge/` | übernommen | 6 | 6 | 0 | 0 | 0 | 0 | 0 |  |
-| `notebooks/` | neu | 0 | 133 | 133 | 0 | 0 | 70568 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
-| `prompts/` | übernommen | 21 | 21 | 0 | 0 | 0 | 0 | 0 |  |
-| `scripts/` | übernommen, angepasst | 5 | 5 | 0 | 2 | 0 | 15 | 6 |  |
-| `services/` | erweitert | 148 | 156 | 12 | 27 | 4 | 6076 | 336 | Dienste der Plattform |
-| `tools/` | erweitert | 18 | 310 | 292 | 8 | 0 | 200372 | 29 | Werkzeuge; darin der Change Analyst |
-| `vault/` | erweitert | 18 | 19 | 1 | 1 | 0 | 22 | 0 |  |
-| Dateien im Wurzelverzeichnis | erweitert | 10 | 12 | 3 | 6 | 1 | 490 | 288 |  |
-| **Summe** | | 513 | 1720 | 1249 | 122 | 42 | 1028411 | 3513 | |
-
-Dateien im Wurzelverzeichnis heute: `.env.example`, `.gitignore`, `.gitleaks.toml`, `.gitleaksignore`, `.graphifyignore`, `.mcp.json`, `ABGRENZUNG.md`, `AGENTS.md`, `CLAUDE.md`, `LEARNINGS.md`, `LICENSE`, `README.md`.
+| Ordner | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `.claude/` | übernommen, angepasst | 5 | 0 | 5 | 0 | 161 | 169 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
+| `.github/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 75 | 17 | CI |
+| `apps/` | erweitert | 215 | 62 | 26 | 127 | 77567 | 674 | Konsole TarifGuard und zwei Platzhalter |
+| `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
+| `db/` | übernommen, angepasst | 3 | 1 | 2 | 0 | 7 | 9 | Datenbankschema |
+| `docs/` | erweitert | 814 | 38 | 6 | 770 | 764588 | 27 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `notebooks/` | neu | 154 | 0 | 0 | 154 | 111156 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
+| `scripts/` | erweitert | 6 | 3 | 2 | 1 | 105 | 6 | Startskripte |
+| `services/` | erweitert | 156 | 117 | 27 | 12 | 6076 | 167 | Dienste der Plattform |
+| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205788 | 21 | Werkzeuge; darin der Change Analyst |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 3 | 6 | 3 | 535 | 143 |  |
+| **Summe** | | 1696 | 235 | 80 | 1381 | 1166863 | 1233 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
-| Modul | Einordnung | Dateien Basis | Dateien jetzt | hinzugefügt | geändert | gelöscht | Zeilen hinzu | Zeilen weg | Inhalt |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---|
-| `apps/kassenflow/` | übernommen, angepasst | 17 | 16 | 0 | 4 | 1 | 236 | 230 |  |
-| `apps/meldepilot/` | übernommen, angepasst | 17 | 16 | 0 | 4 | 1 | 236 | 230 |  |
-| `apps/tarifguard/` | erweitert | 57 | 163 | 107 | 16 | 1 | 66820 | 320 | Konsole; im Projekt die Seite `/change-analyst` |
-| `services/ingestion/` | erweitert | 73 | 83 | 11 | 18 | 1 | 4939 | 114 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
-| `services/intelligence/` | übernommen, angepasst | 30 | 29 | 0 | 3 | 1 | 10 | 50 | TarifIQ, Regelprüfungen ohne Sprachmodell |
-| `services/mcp/` | übernommen, angepasst | 11 | 10 | 0 | 3 | 1 | 86 | 114 | MCP-Server mit lesenden Werkzeugen |
-| `services/serving/` | erweitert | 34 | 34 | 1 | 3 | 1 | 1041 | 58 | Lese-API (REST, FHIR R4) mit der semantischen Suche |
-| `tools/approval_telegram.py` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | 0 |  |
-| `tools/bench/` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | 0 |  |
-| `tools/cas_baseline.json` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 0 | 3 |  |
-| `tools/cas_check.py` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 1 | 3 |  |
-| `tools/commentary_rag/` | neu | 0 | 289 | 289 | 0 | 0 | 198294 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
-| `tools/curate.sh` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 2 | 2 |  |
-| `tools/ffhs_copy.py` | neu | 0 | 1 | 1 | 0 | 0 | 1342 | 0 | baut und prüft die Kopie für FFHS-GitLab |
-| `tools/hooks/` | übernommen | 5 | 5 | 0 | 0 | 0 | 0 | 0 |  |
-| `tools/loop.sh` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 1 | 1 |  |
-| `tools/search_eval/` | übernommen, angepasst | 4 | 4 | 0 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
-| `tools/shipboard/` | übernommen, angepasst | 2 | 2 | 0 | 1 | 0 | 4 | 4 |  |
-| `tools/submission_check.py` | neu | 0 | 1 | 1 | 0 | 0 | 112 | 0 | prüft das Repository auf veraltete Aussagen |
-| `tools/switch_model.sh` | übernommen, angepasst | 1 | 1 | 0 | 1 | 0 | 15 | 14 |  |
-| `tools/test_ffhs_copy.py` | neu | 0 | 1 | 1 | 0 | 0 | 599 | 0 | Tests dazu |
+| Modul | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
+|---|---|---:|---:|---:|---:|---:|---:|---|
+| `apps/kassenflow/` | übernommen, angepasst | 16 | 12 | 4 | 0 | 236 | 192 |  |
+| `apps/meldepilot/` | übernommen, angepasst | 16 | 12 | 4 | 0 | 236 | 192 |  |
+| `apps/tarifguard/` | erweitert | 183 | 38 | 18 | 127 | 77095 | 290 | Konsole; im Projekt die Seite `/change-analyst` |
+| `services/ingestion/` | erweitert | 83 | 54 | 18 | 11 | 4939 | 66 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
+| `services/intelligence/` | übernommen, angepasst | 29 | 26 | 3 | 0 | 10 | 10 | TarifIQ, Regelprüfungen ohne Sprachmodell |
+| `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 86 | 71 | MCP-Server mit lesenden Werkzeugen |
+| `services/serving/` | erweitert | 34 | 30 | 3 | 1 | 1041 | 20 | Lese-API (REST, FHIR R4) mit der semantischen Suche |
+| `tools/approval_telegram.py` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 |  |
+| `tools/bench/` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | Messung der Antwortzeit der semantischen Suche |
+| `tools/commentary_rag/` | neu | 303 | 0 | 0 | 303 | 202759 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1755 | 0 | baut und prüft diese Kopie |
+| `tools/hooks/` | übernommen | 5 | 5 | 0 | 0 | 0 | 0 |  |
+| `tools/loop.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 |  |
+| `tools/search_eval/` | übernommen, angepasst | 4 | 2 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
+| `tools/shipboard/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 4 | 4 |  |
+| `tools/submission_check.py` | neu | 1 | 0 | 0 | 1 | 233 | 0 | prüft das Repository auf veraltete Aussagen |
+| `tools/switch_model.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 15 | 14 |  |
+| `tools/test_ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1019 | 0 | Tests dazu |
 
 ## Nachprüfen
 
-Aus dem Wurzelverzeichnis eines vollständigen Klons:
+Aus dem Wurzelverzeichnis eines vollständigen Klons; der zweite Befehl gibt die geänderten und neuen Dateien und
+die Zeilen eines Ordners, hier von `services/mcp/`:
 
 ```bash
-git diff --stat --no-renames 530f850..main | tail -n 1
-git ls-tree -r --name-only 530f850 | wc -l
 python3 tools/ffhs_copy.py abgrenzung --check --commit main
+git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp
 ```
 
-Die erste Zeile gibt die Summe der Tabelle «Ordner» (geänderte Dateien, Zeilen hinzu, Zeilen weg), die
-zweite die Dateien der Basis, die dritte vergleicht diese Datei mit git.
-
 Die in Zwischenbericht 1 als lokale Kopie genannte Kennung `312e0ef8` ist der Commit `312e0ef8a05b` vom
-15. Juli 2026 auf `main`, drei Commits nach 530f850: die Vorbereitung aus PR #49 (Anweisungsdateien, ADR-020)
-und zwei Journal-Commits. Er liegt im Bereich der Projektarbeit, enthält aber keinen Beitrag; die Grenze dieser
-Datei bleibt 530f850.
+15. Juli 2026 auf `main`, drei Commits nach 530f850: nur Vorbereitung, kein Beitrag. Die Grenze bleibt 530f850.
