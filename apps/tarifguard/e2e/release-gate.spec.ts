@@ -186,6 +186,11 @@ test.describe("the release gate in the console (MOCK API, gated live run)", () =
     await expect(run.getByTestId("agent-origin")).toHaveText("Mock-Antwort (Testdaten, nicht erzeugt)");
     await expect(run.getByTestId("official-line-4700.00")).toContainText("21.6 → 16.6");
     await expect(run.getByTestId("agent-nothing")).toHaveText("Keine Aussage wurde übernommen.");
+    await expect(run.getByTestId("agent-nothing-meaning")).toHaveText(
+      "Das Modell hat 5 Aussagen geschrieben, keine davon hat alle Prüfungen bestanden. Das sagt nichts darüber, ob sich etwas " +
+        "geändert hat: Den Stand aus den amtlichen Dokumenten zeigt oben «Amtliche Änderung». Der Grund je Aussage steht unter " +
+        "«Nicht übernommen».",
+    );
     await expect(run.getByTestId("agent-headline")).toHaveCount(0);
     await expect(run.getByTestId("agent-refused").first()).toHaveText(
       "Aussage 1: nicht bestätigt. Die Zahl 52,5 steht in keiner der zitierten Passagen.",

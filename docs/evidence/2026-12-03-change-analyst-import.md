@@ -3,7 +3,7 @@
 Record of the second milestone of the product implementation (Erhan's mandate of 2026-12-02, evening): the
 standalone installation starts with the January 2026 edition, one browser action imports the approved July
 2026 edition, and everything after it runs by itself ([ADR-035](../adr/035-edition-import-section-reading.md),
-proposed). Captured on 2026-12-02 between 22:32 and 23:15 MEZ from the working tree of branch
+accepted on 2026-12-12; when this page was written it was only proposed). Captured on 2026-12-02 between 22:32 and 23:15 MEZ from the working tree of branch
 `feat/change-analyst` (draft PR #87), before the commit that records it. (A branch commit cited here until 2026-12-03 was removed: only squash-merge commits are cited.) Every model call
 ran on the local model in the installation (Qwen3-4B in Ollama, CPU only, USD 0); no paid API was called.
 

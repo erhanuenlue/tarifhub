@@ -62,3 +62,10 @@ Erhan Ünlü, 20. Dezember 2026, nach dem ersten Lauf auf `381f6591`, unverände
 > My verdict on both pair views: both are domain-correct and complete for the approved scope of block 1. Values, evidence, roles, relevance to the question and completeness are all correct; evidence links 28/28 (pair A) and 17/17 (pair B), all 45 opened and checked against the originals.
 
 Die Ansichten des zweiten Laufs mit den Chips hat der Autor noch nicht gesehen.
+
+**Nachtrag vom 22. Dezember 2026.** Später am 20. Dezember beurteilte Erhan die zwölf Antworten der Live-Läufe, darunter die
+acht der Produktseite (P01 bis P08). Deren Wertkarten zeigen dieselben Chips: «eingefroren» mit dem Datum der Fassung, dazu
+Version und gekürzte Prüfsumme der Datensätze. Sein Urteil steht auf der Seite dieser Läufe unter
+[Erhans Urteil](../../2026-12-20-agent-live/README.md#erhans-urteil) und als Eintrag 15 in
+[Erhans Bewertungen](../../human-ratings.md). Ein eigenes Urteil über die hier abgelegten Bilder des zweiten Laufs ist nicht
+festgehalten.
