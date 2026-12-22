@@ -237,6 +237,19 @@ class Protected(Case):
         self.assertFinding(findings, "protected", "hosts-link")
 
 
+    def test_no_rule_reads_a_protected_file(self):
+        copy = self.folder({**CLEAN, "README.md": "[x](x.local.md) [y](docs/.env.y.md)\n", "x.local.md": "secret\n", "docs/.env.y.md": "secret\n",
+                            f"tools/commentary_rag/local/{WORD}.md": "secret\n"})
+        read = Path.read_bytes
+        with mock.patch.object(Path, "read_bytes", lambda path: self.fail(f"{path} was read") if fc.protected_reason(path.name) or "/local/" in str(path) else read(path)):
+            found = [*fc.rule_protected(copy), *fc.rule_course_name(copy, self.programs), *fc.rule_container_tools(copy, self.programs),
+                     *fc.rule_file_view(copy, self.notes), *fc.rule_links(copy, self.notes), *fc.rule_candidates(copy, self.notes),
+                     *fc.rule_inherited_docs(copy, self.notes), *fc.rule_architecture(copy), *fc.rule_slides(copy, False)]
+        self.assertFinding(found, "protected", "x.local.md")
+        with self.assertRaises(fc.Refused):
+            copy.read("x.local.md")
+
+
 class CourseName(Case):
     def test_every_spelling_fails_with_its_line(self):
         text = "\n".join([
@@ -344,10 +357,10 @@ class Links(Case):
     HOME = "https://github.com/erhanuenlue/tarifhub/"
 
     def test_a_reference_passes_and_is_listed_with_file_line_and_count(self):
-        references = ("issues/2", "pull/1", "pull/1/files", "actions/runs/123", "commit/c9f1f913", "compare/530f850...main")
+        references = ("issues/2", "pull/1", "pull/1/files", "actions/runs/123", "commit/c9f1f913", "compare/530f850...main", "compare/main...feature/copy-rules")
         copy = self.folder({"README.md": "see\n" + " ".join(f"[x]({self.HOME}{r})" for r in references) + "\n"})
         self.assertEqual(fc.rule_links(copy, self.notes), [])
-        self.assertEqual(self.notes[fc.REFERENCES], ["README.md:2: 6"])
+        self.assertEqual(self.notes[fc.REFERENCES], ["README.md:2: 7"])
 
     def test_a_link_to_a_file_or_page_beside_a_reference_still_fails(self):
         for page, message in (("blob/main/docs/x.md", "docs/x.md is not in the copy"), ("tree/main/docs", "docs is not in the copy"),
@@ -422,6 +435,7 @@ class Architecture(Case):
     def test_the_pages_are_what_the_nav_lists(self):
         self.assertEqual(fc.nav_pages(self.NAV), [(3, "docs/arc/01.md"), (5, "docs/adr/1.md"), (7, "docs/arc/02.md")])
         self.assertEqual(fc.nav_pages("nav: [index.md, {A: b.md}]\n"), [(1, "docs/index.md"), (1, "docs/b.md")])
+        self.assertEqual(fc.nav_pages("nav:\n  - \"Part #1\": a.md  # first\n  - 'No #2': b.md\n"), [(2, "docs/a.md"), (3, "docs/b.md")])
 
     def test_a_page_of_the_nav_missing_from_the_copy_fails(self):
         copy = self.folder({"docs/mkdocs.yml": self.NAV, "docs/arc/01.md": "x\n", "docs/adr/1.md": "x\n"})
@@ -476,6 +490,19 @@ class ContainerTools(Case):
             self.assertFinding(found, "container-tools", path, line, message)
         self.assertFalse([f for f in found if f.path == "f.png"])
 
+    def test_the_line_on_a_pdf_page_is_named(self):
+        found = fc.rule_container_tools(self.folder({"a.pdf": fake_pdf(f"one\ntwo {WORD}\nthree Dock-\n  er files\nfive {WORD}")}), self.programs)
+        self.assertEqual([f.message for f in found if "page" in f.message], [f"page 1, line {n} has the word" for n in (2, 3, 5)])
+
+    def test_a_picture_attached_to_or_embedded_in_a_notebook_cell_is_read(self):
+        picture = base64.b64encode(shot(WORD)).decode()
+        attached = '{"cells": [{"cell_type": "markdown", "source": ["![p](attachment:p.png)"], "attachments": {"p.png": {"image/png": "PICTURE"}}}]}'
+        embedded = '{"cells": [{"cell_type": "code", "source": [], "outputs": [{"data": {"text/html": ["<img src=\\"data:image/png;base64,", "PICTURE\\">"]}}]}]}'
+        for name, notebook in (("attached", attached), ("embedded", embedded)):
+            with self.subTest(name):
+                found = fc.rule_container_tools(self.folder({"n.ipynb": notebook.replace("PICTURE", picture)}, name), self.programs)
+                self.assertFinding(found, "container-tools", "n.ipynb", 0, "of cell 1 shows")
+
     def test_the_related_words_fail_as_words_of_their_own(self):
         lower = STACK.lower()
         for word in ("He" + "lm", "he" + "lm", "k3" + "d", "K8" + "s", "Kuber" + "netes", "kube" + "ctl", STACK, f"TARIFHUB_{STACK.upper()}_URL",
@@ -485,7 +512,8 @@ class ContainerTools(Case):
 
     def test_the_verb_the_container_and_longer_words_pass(self):
         for text in ("The digit controls compose the cell; it is composed of parts, recomposed and decomposed.", "to compose an answer",
-                     "a container holds water", "overwhelming Wilhelm", "Helminthen, Antihelmintika", "compose_answer(x)", "They re-compose the page."):
+                     "a container holds water", "overwhelming Wilhelm", "Helminthen, Antihelmintika", "compose_answer(x)", "They re-compose the page.",
+                     "We compose file names from the date.", "They compose up to ten messages.", "Use it to compose files."):
             with self.subTest(text):
                 self.assertEqual(fc.tool_hits(text), [])
 
@@ -497,7 +525,8 @@ class ContainerTools(Case):
                     self.assertEqual(fc.tool_hits(text), [])
         path = f"/usr/local/share/{WORD.lower()}/configuration/settings/production/environment/values/defaults/region/zone/site"
         digest = "3f2a9b1c4d5e6f708192a3b4c5d6e7f8" * 2
-        for real in (path, f"/var/lib/{WORD.lower()}/containers/{digest}/{digest}", f"lib/{WORD}files/{digest}"):
+        for real in (path, f"/var/lib/{WORD.lower()}/containers/{digest}/{digest}", f"lib/{WORD}files/{digest}",
+                     f"lib/{WORD}Files/{digest}", "lib/He" + f"lm/{digest}", "lib/k3" + f"d/{digest}"):
             with self.subTest(real):
                 self.assertEqual(len(fc.tool_hits(real)), 1)
 
@@ -567,9 +596,15 @@ class InheritedDocs(Case):
             "docs/x/part.md": "\n".join(chapters["docs/arc/a.md"].split("\n")[:12]),  # a quarter of one page
             "docs/x/indented.md": "\n\n\n".join(f"> - **{line}**" for line in self.LINES),
             "docs/arc/e.md": "\n".join(" ".join(words[i : i + 17]) for i in range(0, len(words), 17)),  # another line width
+            "docs/arc/f.md": "# Chapter\n" + "\n".join(" ".join(words[i : i + 5]) for i in range(0, len(words), 5)),  # five words a line
+            "docs/arc/g.md": self.PAGE.replace("\n\n", "\n\n<br>\n<div class='x'>\n</div>\n\n"),  # padded with markup
             "elsewhere/moved.md": chapters["docs/arc/b.md"],
-        }, {**chapters, "docs/arc/e.md": self.PAGE})
-        self.assertLessEqual({"docs/x/joined.md", "docs/x/part.md", "docs/x/indented.md", "docs/arc/e.md", "elsewhere/moved.md"}, {f.path for f in found})
+        }, {**chapters, **{f"docs/arc/{c}.md": self.PAGE for c in "efg"}})
+        self.assertLessEqual({"docs/x/joined.md", "docs/x/part.md", "docs/x/indented.md", "docs/arc/e.md", "docs/arc/f.md", "docs/arc/g.md", "elsewhere/moved.md"},
+                             {f.path for f in found})
+
+    def test_a_heading_shared_with_a_base_page_proves_no_origin(self):
+        self.assertEqual([f.path for f in self.run_rule({"docs/new.md": "# Chapter\n\nThis is new.\n"}, {"docs/old.md": self.PAGE})], ["docs/old.md"])
 
     def test_a_new_page_and_the_page_list_pass(self):
         found = self.run_rule({"docs/new.md": self.NEW}, {"docs/old.md": self.PAGE, "docs/mkdocs.yml": "nav:\n", "services/x/README.md": self.PAGE})
@@ -584,6 +619,10 @@ class InheritedDocs(Case):
         self.assertEqual({f.path for f in found if f.group != "pages"},
                          {"docs/img/alone.png", "docs/img/refused.png", "docs/img/old.png", "docs/img/moved.png", "docs/s.css"})
         self.assertFinding(found, "inherited-docs", "docs/img/moved.png", 0, "stems from docs/img/old.png")
+
+    def test_a_picture_inside_a_link_is_shown(self):
+        found = self.run_rule({"docs/new.md": self.NEW + "[![a](img/a.png)](img/b.svg)\n"}, {"docs/img/a.png": "a" * 90, "docs/img/b.svg": "b" * 90})
+        self.assertEqual(found, [])
 
     def test_away_from_the_repository_the_check_refuses(self):
         write(self.tmp / "copy", CLEAN)
@@ -609,10 +648,20 @@ class FileView(Case):
     def test_the_same_in_code_and_ordinary_braces_pass(self):
         page = "# P\n\n```\n!!! note\n![a](a.png){ width=60% }\n```\n\nThe path `[a](b){x=1}` and {braces} and [a](b.md) {see}. Wow!!!\n"
         self.assertEqual(self.view(page), [])
+        for name, code in (("span", "Show `this\n<a markdown=\"1\">\nexample` in text."), ("double", "``a ` b [a](b){ .c }`` text"),
+                           ("list", "- item\n\n    ```\n    !!! note\n    ```\n"), ("value", '<div title="some markdown example">')):
+            with self.subTest(name):
+                self.assertEqual(self.view(f"# P\n\n{code}\n", name), [])
+        self.assertFinding(self.view('# P\n\n<div class="x"\n markdown="1">\n', "two-lines"), "file-view", "docs/p.md", 3, "HTML with a markdown attribute")
+        self.assertFinding(self.view("# P\n\na ` b\n\n!!! note\n\nc ` d\n", "paragraphs"), "file-view", "docs/p.md", 5)
 
     def test_a_page_no_link_leads_to_fails_and_a_chain_or_folder_link_reaches_it(self):
         found = self.view("x\n", readme="[site](docs/mkdocs.yml)\n")
         self.assertFinding(found, "file-view", "docs/p.md", 0, "no chain of relative links")
+        for name, readme in (("definition", "[p]: docs/p.md\n"), ("picture", "![p](docs/p.md)\n")):
+            self.assertFinding(self.view("x\n", name, readme), "file-view", "docs/p.md", 0, "no chain of relative links")
+        self.assertEqual(self.view("x\n", "reference", "The [page][p].\n\n[p]: docs/p.md\n"), [])
+        self.assertEqual(self.view("x\n", "around-a-picture", "[![P](p.png)](docs/p.md)\n"), [])
         self.assertEqual(self.view("x\n", "chain", "[a](a.md)\n", a="[p](docs/p.md)\n"), [])
         self.assertEqual(self.view("x\n", "folder", "[docs](docs/)\n", docs__index="[p](p.md)\n"), [])
 
@@ -650,6 +699,16 @@ class Candidates(Case):
         findings = fc.rule_candidates(self.folder(alone, "alone"), self.notes)
         self.assertEqual([f.path for f in findings], ["docs/b-v1/", "t/judge_v2.py"])
         self.assertFinding(findings, "candidates", "t/judge_v2.py", 0, "no file of the copy names it")
+
+    def test_a_use_belongs_to_the_file_it_leads_to(self):
+        same = "x" * 600
+        copy = self.folder({"a/image.png": same, "b/image.png": same, "b/p.md": "![one](../a/image.png)\n",
+                            "a/judge_v2.py": "x = 1\n", "b/judge_v2.py": "y = 1\n", "run.py": "from a.judge_v2 import x\n"})
+        self.assertEqual([f.path for f in fc.rule_candidates(copy, self.notes)], ["b/judge_v2.py", "b/image.png"])
+
+    def test_a_version_mark_inside_a_used_folder_needs_its_own_use(self):
+        copy = self.folder({"docs/a-v1/data-v2.json": "{}\n", "docs/a-v1/data-v3.json": "{}\n", "docs/a.md": "the folder `docs/a-v1/` and data-v3.json\n"})
+        self.assertEqual([f.path for f in fc.rule_candidates(copy, self.notes)], ["docs/a-v1/data-v2.json"])
 
     def test_identical_files_stay_when_each_is_used_where_it_lies(self):
         same, folder = "x" * 600, "docs/evidence/2026-12-01-run"
@@ -890,7 +949,7 @@ class RealPrograms(Case):
         programs = fc.Programs.find()
         words, names = fc.rule_container_tools(copy, programs), fc.rule_course_name(copy, programs)
         self.assertFinding(words, "container-tools", "a.svg", 0, "the drawing shows")
-        self.assertFinding(words, "container-tools", "c.pdf", 0, "page 1 has")
+        self.assertFinding(words, "container-tools", "c.pdf", 0, "page 1, line 1 has")
         self.assertFinding(words, "container-tools", "c.pdf", 0, "page 1 shows")
         self.assertFinding(names, "course-name", "d.pdf", 0, "page 1, line")
         self.assertFinding(names, "course-name", "d.pdf", 0, "page 1 shows")
@@ -934,6 +993,11 @@ class SubmissionCheck(unittest.TestCase):
         "The boundary was confirmed by the {L} before the development began.",
         "The {L} confirmed 530f850 as the boundary.",
         "- The boundary: confirmed by the {L}",
+        "The {L} confirmed the boundary in May.",
+        "The {L} confirmed the boundary by e-mail.",
+        "On 6 September the {L} confirmed the boundary.",
+        "Der {D} hat die Grenze zwischen Basis und Projektarbeit best\u00e4tigt.",
+        "Der {D} hat die Grenze ohne Vorbehalt best\u00e4tigt.",
         "Der {D} best\u00e4tigte am 6. September 2026 die Grenze.",
         "Der {D} best\u00e4tigte die Grenze, nicht den Commit.",
         "Der {D} best\u00e4tigte die Grenze.",
@@ -964,6 +1028,15 @@ class SubmissionCheck(unittest.TestCase):
         "There is no boundary confirmed by the {L}.",
         "The boundary was confirmed by Erhan, not by the {L}.",
         "The {L} confirmed a date but no boundary.",
+        "The {L} confirmed the commit was missing.",
+        "The {L} confirmed the commit author.",
+        "The mail to the {L} confirmed the boundary.",
+        "The boundary was not confirmed by the {L}, nor was the commit confirmed by the {L}.",
+        "The {L} confirmed nothing, neither the date nor the boundary.",
+        "Weder hat der {D} die Grenze best\u00e4tigt, noch hat der {D} den Commit best\u00e4tigt.",
+        "Erhan hat dem {D}en die Grenze best\u00e4tigt.",
+        "Erhan hat der {D}in die Grenze best\u00e4tigt.",
+        "Die Grenze wurde ohne den {D}en best\u00e4tigt.",
         "The {L} confirmed the date and not the boundary.",
         "Der {D} best\u00e4tigte den Termin, aber keine Grenze.",
         "Neither the {L} nor the FFHS confirmed the boundary.",
@@ -1017,6 +1090,12 @@ class SubmissionCheck(unittest.TestCase):
         _, pattern, _, _ = self.rule("boundary-confirmed")
         text = "\n\n".join([self.TRUE[0], self.TRUE[1], self.CLAIMS[0], self.TRUE[2]]).format(L="lect" + "urer", D="Doz" + "ent")
         self.assertEqual([text.count("\n", 0, m.start()) + 1 for m in pattern.finditer(text)], [5])
+
+    def test_the_search_of_the_repository_knows_every_form_of_the_word(self):
+        with tempfile.TemporaryDirectory() as root, mock.patch.object(sc, "ROOT", Path(root)), mock.patch.object(sc, "tracked_files", lambda: ["a.md", "b.md", "c.md"]):
+            write(Path(root), {"a.md": "Die Doz" + "ierende hat die Grenze best\u00e4tigt.\n", "b.md": "Die Doz" + "entin hat die Grenze best\u00e4tigt.\n",
+                               "c.md": "The lect" + "urer confirmed the boundary.\n"})
+            self.assertEqual([(rel, rule) for rel, _, rule, _ in sc.matches()], [(rel, "boundary-confirmed") for rel in ("a.md", "b.md", "c.md")])
 
     def test_a_missing_copy_tool_is_stale(self):
         _, pattern, _, _ = self.rule("copy-tool-missing")

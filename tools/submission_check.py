@@ -29,6 +29,7 @@ ROOT = pathlib.Path(
 _THING = r"\b(?:grenze|abgrenzung|boundary|commit|530f850)\b(?!-|\s+(?:messages?|hash(?:es)?|history|dates?|ids?)\b)"
 _WHO = r"\b(?:lecturer|dozent(?:in|en)?|dozierenden?)\b"
 _CONFIRMED = r"\b(?:confirmed|confirms|bestätigt(?:e[nrms]?)?)\b"
+_MODAL_MAY = r"(?<!\bin )(?<!\d )may(?!\s+\d)"  # not the month
 _SHA = r"(?:\s+[0-9a-f]{7,40}\b)?"
 _ARTICLE = r"(?:the|a|an|any|this|that|our|his|her|die|der|das|den|dem|des|eine[nrms]?|ein|diese[nrms]?|unsere[nrms]?)"
 _DET = rf"(?:{_ARTICLE}\s+)?"
@@ -39,10 +40,10 @@ _ADVERB = r"(?:\w+ly|also|already|again|later|then|since|in writing|schriftlich|
 
 NOT_ONLY = re.compile(r"\b(?:not only|nicht nur)\b")
 # "The boundary between X and Y": its "and" joins no clauses.
-BETWEEN = re.compile(rf"\b(?:between|zwischen)(?:\s+(?!(?:and|und)\b)\S+){{1,6}}\s+(?:and|und)(?:\s+(?!{_HELPER}\b)[\w-]+){{1,4}}")
-NEGATED = re.compile(r"\b(?:no|not|never|none|nobody|nothing|nowhere|cannot|hardly|kein\w*|nicht|nichts|nie|niemals|niemand|"
-                     r"nirgends|kaum|weder|neither|without|ohne|false|wrong|untrue|stale|falsch|veraltet)\b|n['’]t\b")
-OPEN = re.compile(r"\b(?:must|should|shall|could|would|may|might|can|will|to be|needs?|muss|müsste|soll\w*|kann|könnte|"
+BETWEEN = re.compile(rf"\b(?:between|zwischen)(?:\s+(?!(?:and|und)\b)\S+){{1,6}}\s+(?:and|und)(?:\s+(?!{_HELPER}\b|{_CONFIRMED})[\w-]+){{1,4}}")
+NEGATED = re.compile(r"\b(?:no|not|never|none|nobody|nothing|nowhere|nor|cannot|hardly|kein\w*|nicht|nichts|nie|niemals|niemand|"
+                     r"nirgends|kaum|weder|neither|false|wrong|untrue|stale|falsch|veraltet)\b|n['’]t\b")
+OPEN = re.compile(rf"\b(?:must|should|shall|could|would|{_MODAL_MAY}|might|can|will|to be|needs?|muss|müsste|soll\w*|kann|könnte|"
                   r"würden?|wird|werden)\b")
 _OPEN_LEAD = r"(?:if|whether|until|unless|before|once|ob|wenn|falls|sobald|bis|bevor)"
 _LEAD = r"(?:but|aber|sondern|because|weil|while|während|and|und|or|oder|so|also|auch)"
@@ -55,7 +56,13 @@ CONFIRMED = re.compile(_CONFIRMED)
 # The noun hangs on another word: "the date of the commit", "zur Abgrenzung", "der Umfang der Grenze".
 OBLIQUE = re.compile(rf"\b(?:{_PREPOSITION}\s+{_DET}|(?:dem|des)\s+|(?:der|einer|dieser|unserer)\s+(?!.*commit$))"
                      r"(?:(?!bestätigt)\w+e[nrms]?\s+)?\S+$")
-ACTIVE = re.compile(rf"{_WHO}(?:\s+\w+){{0,6}}?\s+(?:confirmed|confirms)\s+(?:{_ADVERB}\s+)*{THING.pattern}")
+# The subject confirms the noun itself, not "the commit author" or that "the commit was missing".
+ACTIVE = re.compile(rf"(?P<who>{WHO.pattern})(?:\s+\w+){{0,6}}?\s+(?:confirmed|confirms)\s+(?:{_ADVERB}\s+)*{THING.pattern}"
+                    rf"(?=$|\s+(?:{_PREPOSITION}|{_ADVERB}|as|via|during|today|too|again)\b)")
+# German, in any order: the one who confirms is a subject ("der ...") or follows "vom", "von", "durch", "mit".
+AGENT = re.compile(r"\b(?:vom|von|durch|mit)\b(?:\s+(?!ohne\b)\w+){0,4}?\s+(?:dozent(?:in|en)?|dozierenden?)\b"
+                   r"|\b(?:der|ein|unser)\s+(?:dozent|dozierende)\b|\b(?:die|eine|unsere)\s+(?:dozentin|dozierende)\b"
+                   r"|^(?:dozent(?:in)?|dozierende)\b")
 PASSIVE = re.compile(rf"({_THING}){_SHA}(?:\s+(?:at|of|from|in|on)(?:\s+(?!{_HELPER}\b)\w+){{1,4}}?)?(?:\s+(?:{_HELPER}|{_ADVERB}))*"
                      rf"\s+confirmed(?:\s+\w+){{0,4}}?\s+by\s+(?:\w+\s+){{0,3}}?{_WHO}")
 
@@ -64,16 +71,17 @@ def says_confirmed(clause):
     """Does this one clause say that the lecturer confirmed the boundary or the commit?"""
     if NEGATED.search(clause) or OPEN.search(clause):
         return False
-    if ACTIVE.search(clause):
+    if any(not re.search(rf"\b{_PREPOSITION}\s+$", clause[: m.start("who")]) for m in ACTIVE.finditer(clause)):
         return True
-    if re.search(r"\bbestätigt", clause) and re.search(_WHO, clause):  # German: the order of the words is free
+    if re.search(r"\bbestätigt", clause) and AGENT.search(clause):
         return any(not OBLIQUE.search(clause[: m.end()]) for m in re.finditer(_THING, clause))
     return any(not OBLIQUE.search(clause[: m.end(1)]) for m in PASSIVE.finditer(clause))
 
 
 def with_boundary(clause):
-    """The clause with the boundary as the object of its verb."""
-    return CONFIRMED.sub(r"\g<0> the boundary", clause, count=1)
+    """The clause up to its verb, with the boundary as the object; '' for a clause that denies or asks."""
+    verb = CONFIRMED.search(clause)
+    return clause[: verb.end()] + " the boundary" if verb and not NEGATED.search(clause) and not OPEN.search(clause) else ""
 
 
 def completed(lead, clause, before, opening):
@@ -100,6 +108,8 @@ def claims_confirmation(sentence):
     sentence = re.sub(r"\([^()]*\)", " ", sentence)
     for pattern in (NOT_ONLY, BETWEEN):
         sentence = pattern.sub(" ", sentence)
+    if re.search(r"\bweder\b", sentence):
+        sentence = re.sub(r"\bnoch\b", "nicht", sentence)  # "weder ..., noch ...": the second half is denied too
     leads = [c for c in (re.sub(r"\s+", " ", c).strip(" -–—+") for c in JOINT.split(sentence)) if c]
     clauses = [re.sub(rf"^(?:{_LEAD}\s+)+", "", c) for c in leads]
     for i, (lead, clause) in enumerate(zip(leads, clauses)):
@@ -184,7 +194,7 @@ RULES = [
 
 # Words without which a case-insensitive rule cannot match: a cheap test before its regex.
 NEEDS = {
-    "boundary-confirmed": ("dozent", "lecturer"),
+    "boundary-confirmed": ("dozent", "dozierend", "lecturer"),
     "copy-tool-missing": ("copy tool", "kopier", "abgrenzung.md"),
 }
 

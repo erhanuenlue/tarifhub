@@ -189,37 +189,41 @@ _COM = "com" + "pose"
 _CAPITAL = "Com" + "pose"
 _LONG_NAMES = "kuber" + "netes|kube" + "ctl"
 _OWN = r"(?<![A-Za-z0-9])(?:%s)(?![A-Za-z0-9])"
-_NOUNS = "files?|stack|project|profile|services?|containers?|setup|installation|smoke|up|down|ps"
+_NOUNS = r"files?|stack|project|profile|services?|containers?|setup|installation|smoke|up(?!\s+to\b)|down|ps"
+_NO_VERB = "".join(rf"(?<!\b(?i:{word}) )" for word in ("to", "we", "they", "you", "can", "will", "must", "and"))
 TOOLS = [
     re.compile(f"{_WORD}|pod" + "man", re.IGNORECASE),
     re.compile(_OWN % (_LONG_NAMES + "|k8" + "s|k3" + "d|he" + "lm"), re.IGNORECASE),
     re.compile(_OWN % f"{_CAPITAL}|{_CAPITAL.upper()}"),
-    re.compile(rf"(?<![A-Za-z0-9]){_COM}(?:-\w|(?:\.[\w-]+)*\.ya?ml\b|\s+(?:{_NOUNS})\b)"),
+    re.compile(rf"(?<![A-Za-z0-9]){_COM}(?:-\w|(?:\.[\w-]+)*\.ya?ml\b)"),
+    re.compile(rf"{_NO_VERB}(?<![A-Za-z0-9]){_COM}\s+(?:{_NOUNS})\b"),
     re.compile(rf"(?<!\bre)(?<!\bde)(?<=\w)-{_COM}(?![A-Za-z0-9])"),
     re.compile(rf"\b(?:an?|the|via|under|with|in|live|isolated|unter|mit)\s+{_COM}\b(?!\s+(?:the|an?)\b)"),
 ]
 TOOLS_BINARY = [re.compile(f"{_WORD}|pod" + f"man|{_LONG_NAMES}", re.IGNORECASE)]  # short words occur in any binary
 TOOLS_OCR = [*TOOLS, re.compile("d[o0][ce]k[ec]r|p[o0]d" + "man", re.IGNORECASE)]
 _ENCODED = re.compile(r"[A-Za-z0-9+/=]")
+_PATH_PART = re.compile(r"(?:[A-Z]?[a-z]+){1,4}|[A-Z]+|[0-9a-f]{16,}|[a-z]\d[a-z]")  # a word, a hex digest, a short name
 _CLASSES = ((str.islower, "a"), (str.isupper, "A"), (str.isdigit, "0"))
 
 
 def encoded(text: str, start: int, end: int) -> bool:
-    """Does the match lie in encoded data (base64, a hash)? Such data spells short words by chance."""
+    """Does the match lie in base64 data? Such data spells short words by chance."""
     a, b = start, end
     while a > 0 and start - a < 2000 and _ENCODED.match(text[a - 1]):
         a -= 1
     while b < len(text) and b - end < 2000 and _ENCODED.match(text[b]):
         b += 1
-    run = text[a:b]
     if text[max(0, a - 7) : a] == "base64,":
         return True
-    segment = text[a:start].rpartition("/")[2] + text[start:end] + text[end:b].partition("/")[0]
-    if len(run) < 40 or (len(segment) > 5 and segment.isalpha() and segment[1:] in (segment[1:].lower(), segment[1:].upper())):
-        return False  # a whole part of a path that is a word, whatever long hash stands beside it
-    kinds = [next((k for test, k in _CLASSES if test(c)), c) for c in run]
+    part = text[a:start].rpartition("/")[2] + text[start:end] + text[end:b].partition("/")[0]
+    if len(part) > 3 and part.isalpha() and _PATH_PART.fullmatch(part):
+        return False  # a word between slashes is a part of a path, whatever stands beside it
+    rest = [s for s in text[a:b].split("/") if not _PATH_PART.fullmatch(s)]  # what no path would hold
+    data = "".join(rest)
+    kinds = [next((k for test, k in _CLASSES if test(c)), c) for c in data]
     changes = sum(x != y for x, y in itertools.pairwise(kinds))  # words keep one kind of letter, base64 does not
-    return changes / len(run) > 0.3 or (len(run) >= 100 and max(map(len, run.split("/"))) > 50)
+    return len(data) >= 24 and (changes / len(data) > 0.3 or max(map(len, rest)) > 50)
 
 
 def tool_hits(text: str, patterns: list[re.Pattern] | None = None) -> list[int]:
@@ -318,6 +322,8 @@ class Copy:
         return cls(root, sorted(files), dirs, sorted(links), sorted(git_dirs), repo, commit)
 
     def read(self, rel: str) -> bytes:
+        if protected_reason(rel):
+            raise Refused(f"{rel} is protected and never read")
         return (self.root / rel).read_bytes()
 
     def text(self, rel: str) -> str | None:
@@ -337,7 +343,7 @@ class Copy:
         return self._base
 
     def origin(self, rel: str) -> str:
-        if rel not in self.base():
+        if rel not in self.base() or protected_reason(rel):
             return "project work"
         data = self.read(rel)
         same = hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() == self.base()[rel]
@@ -560,9 +566,7 @@ def passages(copy: Copy, programs: Programs) -> tuple[list[Passage], list[Findin
             elif ext == ".ipynb":
                 failed += notebook_cells(rel, text, found, pictures)
             else:
-                for m in DATA_URI.finditer(text):
-                    kind = ".svg" if m.group(1).lower().startswith("svg") else ".img"
-                    pictures.append(Picture(rel, text.count("\n", 0, m.start()) + 1, "embedded image", b64(m.group(2)), kind))
+                pictures += embedded(rel, text, "embedded image", lines=True)
         else:
             found.append(Passage(rel, 0, "the binary file", data.decode("latin-1"), "raw"))
     read, unread = read_pictures(pictures, programs)
@@ -610,10 +614,10 @@ def rule_container_tools(copy: Copy, programs: Programs) -> list[Finding]:
     hits: set[tuple[str, int, str]] = set()
     for p in copy.shown(programs)[0]:
         if p.kind in ("text", "page"):
-            text = re.sub(r"-[ \t]*\n[ \t]*(?=[a-z])", "", p.text) if p.kind == "page" else p.text  # hyphenation
+            text = re.sub(r"-[ \t]*\n[ \t]*([a-z]+)", r"\1\n", p.text) if p.kind == "page" else p.text  # a word split at the line end
             for at in tool_hits(text):
                 n = text.count("\n", 0, at) + 1
-                hits.add((p.path, n, "the text has the word") if p.kind == "text" else (p.path, 0, f"{p.where} has the word"))
+                hits.add((p.path, n, "the text has the word") if p.kind == "text" else (p.path, 0, f"{p.where}, line {n} has the word"))
             continue
         in_text = p.kind == "cell" and any(path == p.path and line for path, line, _ in hits)  # the cell's lines are found
         if not in_text and tool_hits(p.text, {"raw": TOOLS_BINARY, "ocr": TOOLS_OCR}.get(p.kind)):
@@ -623,6 +627,12 @@ def rule_container_tools(copy: Copy, programs: Programs) -> list[Finding]:
 
 
 # reading pictures, PDF, archives and notebooks -----------------------------------------------------------
+
+
+def embedded(rel: str, text: str, label: str, lines: bool = False) -> list[Picture]:
+    """The pictures a text embeds as data URIs."""
+    return [Picture(rel, text.count("\n", 0, m.start()) + 1 if lines else 0, label, b64(m.group(2)),
+                    ".svg" if m.group(1).lower().startswith("svg") else ".img") for m in DATA_URI.finditer(text)]
 
 
 def b64(payload: str) -> bytes:
@@ -646,11 +656,14 @@ def notebook_cells(rel: str, text: str, found: list[Passage], pictures: list[Pic
         ]
         joined = " ".join("".join(p) if isinstance(p, list) else str(p) for p in parts)
         found.append(Passage(rel, 0, f"cell {i}", joined, "cell"))
-        for o in cell.get("outputs", []):
-            for mime, payload in (o.get("data") or {}).items():
+        pictures += embedded(rel, joined, f"embedded image of cell {i}")
+        shown = [("output image", o.get("data") or {}) for o in cell.get("outputs", [])]
+        shown += [("attached image", attachment) for attachment in (cell.get("attachments") or {}).values()]
+        for label, images in shown:
+            for mime, payload in images.items():
                 if mime in ("image/png", "image/jpeg", "image/gif", "image/webp"):
                     raw = "".join(payload) if isinstance(payload, list) else payload
-                    pictures.append(Picture(rel, 0, f"output image of cell {i}", b64(raw), ".img"))
+                    pictures.append(Picture(rel, 0, f"{label} of cell {i}", b64(raw), ".img"))
     return []
 
 
@@ -683,7 +696,7 @@ def png_text(data: bytes) -> str:
 
 
 def pdf_text(rel: str, data: bytes, programs: Programs, found: list[Passage], pictures: list[Picture]) -> list[Finding]:
-    found.append(Passage(rel, 0, "the PDF's raw bytes", data.replace(b"\0", b"").decode("latin-1"), "raw"))
+    found.append(Passage(rel, 0, "the raw data of the PDF", data.replace(b"\0", b"").decode("latin-1"), "raw"))
     if not programs.pdftotext:
         return [Finding("course-name", rel, 0, "PDF not searched: pdftotext is missing")]
     with tempfile.TemporaryDirectory() as scratch:
@@ -825,40 +838,53 @@ def ocr(pic: Picture, programs: Programs) -> tuple[str, str]:
 
 PROSE = {".md", ".markdown", ".html", ".htm", ".ipynb", ".txt", ".rst"}
 LINKED = {".md", ".markdown", ".html", ".htm", ".ipynb"}
-FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+FENCE = re.compile(r"^[ \t>]*(?:(?:[-*+]|\d+[.)])[ \t]+)?(`{3,}|~{3,})")  # also inside a list item or a quote
+CODE_SPAN = re.compile(r"(?<!`)(`+)(?!`)(.+?)(?<!`)\1(?!`)", re.DOTALL)
+BLOCK = re.compile(r"^\s*(?:$|#{1,6}\s|\||[-*+]\s|\d+[.)]\s)")  # a line that starts a block: no code span crosses it
 URL = re.compile(r"https?://[^\s<>\"'`)\]\\]+", re.IGNORECASE)
 MD_LINK = re.compile(r"!?\[(?:[^\[\]]|\[[^\]]*\])*\]\(\s*(<[^>]*>|[^)\s]+)")
-MD_DEF = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)")
+MD_INNER = re.compile(r"\[!\[[^\]]*\]\(\s*(<[^>]*>|[^)\s]+)")  # the picture inside a link
+MD_DEF = re.compile(r"^\s{0,3}\[([^\]]+)\]:\s*(<[^>]*>|\S+)")
+MD_USE = re.compile(r"\[([^\[\]]+)\](?![(:])")  # [name], also the second part of [text][name]
 HTML_LINK = re.compile(r"\b(?:href|src)\s*=\s*\\?[\"']([^\"'\\]+)\\?[\"']", re.IGNORECASE)
 SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 
 
 def code_free_lines(text: str, markdown: bool) -> list[str]:
     """The lines with fenced blocks and inline code blanked (markdown only), so that numbers stay."""
-    lines, out, fence = text.split("\n"), [], ""
-    for line in lines:
-        m = FENCE.match(line) if markdown else None
-        if fence:
-            out.append("")
-            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence):
-                fence = ""
-        elif m:
-            fence = m.group(1)
-            out.append("")
+    lines = text.split("\n")
+    if not markdown:
+        return lines
+    out, i = [], 0
+    while i < len(lines):
+        m, end = FENCE.match(lines[i]), i + 1
+        if m:
+            closing = re.compile(rf"^[ \t>]*{re.escape(m.group(1)[0])}{{{len(m.group(1))},}}\s*$")
+            end = next((n + 1 for n in range(i + 1, len(lines)) if closing.match(lines[n])), len(lines))
+            out += [""] * (end - i)
         else:
-            out.append(re.sub(r"`+[^`]*`+", lambda c: " " * len(c.group(0)), line) if markdown else line)
+            while end < len(lines) and not BLOCK.match(lines[end]) and not FENCE.match(lines[end]):
+                end += 1
+            paragraph = CODE_SPAN.sub(lambda c: re.sub(r"[^\n]", " ", c.group(0)), "\n".join(lines[i:end]))
+            out += paragraph.split("\n")
+        i = end
     return out
 
 
-def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
+def relative_targets(rel: str, text: str, clickable: bool = False) -> list[tuple[int, str, str]]:
     """(line, written target, resolved path) of every link to a path; the path is '' when the link leaves the
-    copy and '/' when it is absolute (it points at the root of the reader's file system, not into the copy)."""
+    copy and '/' when it is absolute (it points at the root of the reader's file system, not into the copy).
+    `clickable` leaves out what a reader cannot follow: pictures, and definitions that no link uses."""
     markdown = suffix(rel) in (".md", ".markdown", ".ipynb")
+    lines = code_free_lines(text, markdown)
+    used = {name.lower() for line in lines if not MD_DEF.match(line) for name in MD_USE.findall(line)} if clickable else set()
     found = []
-    for n, line in enumerate(code_free_lines(text, markdown), 1):
-        targets = [m.group(1) for m in HTML_LINK.finditer(line)]
+    for n, line in enumerate(lines, 1):
+        targets = [m.group(1) for m in HTML_LINK.finditer(line) if not (clickable and m.group(0).lower().startswith("src"))]
         if markdown:
-            targets += [m.group(1) for m in MD_LINK.finditer(line)] + [m.group(1) for m in MD_DEF.finditer(line)]
+            targets += [m.group(1) for m in MD_LINK.finditer(line) if not (clickable and m.group(0).startswith("!"))]
+            targets += [] if clickable else [m.group(1) for m in MD_INNER.finditer(line)]
+            targets += [m.group(2) for m in MD_DEF.finditer(line) if not clickable or m.group(1).lower() in used]
         for raw in targets:
             target = raw.strip("<>").strip()
             if not target or target.startswith(("#", "//", "{", "$", "%")) or SCHEME.match(target):
@@ -883,7 +909,7 @@ def relative_targets(rel: str, text: str) -> list[tuple[int, str, str]]:
 
 
 # D2: these pages of this project on GitHub are additional references, no documents of the submission.
-REFERENCE = re.compile(r"(?:issues|pull)/\d+(?:/.*)?|actions/runs/\d+(?:/.*)?|commit/[0-9a-f]{7,40}|compare/[^/]+")
+REFERENCE = re.compile(r"(?:issues|pull)/\d+(?:/.*)?|actions/runs/\d+(?:/.*)?|commit/[0-9a-f]{7,40}|compare/.+")
 REFERENCES = "links to an issue, pull request, Actions run, commit or comparison, let through as additional references (D2)"
 
 
@@ -982,7 +1008,7 @@ def nav_pages(config: str) -> list[tuple[int, str]]:
     """(line, path in the repository) of every page the nav of the site configuration lists."""
     pages, in_nav = [], False
     for n, line in enumerate(config.split("\n"), 1):
-        line = re.sub(r"(?:^|\s)#.*", "", line)
+        line = re.sub(r"(\"[^\"]*\"|'[^']*')|(?:^|\s)#.*", lambda m: m.group(1) or "", line)  # a comment, not a # in quotes
         if re.match(r"\S", line) and not line.startswith("-"):
             in_nav = line.startswith("nav:")
             line = line.removeprefix("nav:")
@@ -1005,14 +1031,19 @@ _ATTRIBUTES = r"\{:?\s*(?:[#.][\w-]|[\w-]+\s*=)[^}\n]*\}"
 SITE_ONLY = [  # what only the site generator renders; a file view shows it as text
     (re.compile(r"^\s*(?:!!!|\?\?\?\+?)\s+[\"\w]"), "an admonition or details marker"),
     (re.compile(rf"(?:\]\([^)\n]*\)|\]\[[^\]\n]*\])\s?{_ATTRIBUTES}|^\s*{_ATTRIBUTES}\s*$"), "an attribute list after an image or link"),
-    (re.compile(r"<\w+[^>]*\smarkdown(?:\s*=|[\s>])", re.IGNORECASE), "HTML with a markdown attribute"),
 ]
+TAG = re.compile(r"""<[a-z][\w-]*((?:\s+[\w:@.-]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*/?>""", re.IGNORECASE)
+ATTRIBUTE = re.compile(r"""([\w:@.-]+)(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?""")
 SITE_SYNTAX_ELSEWHERE = "site-only syntax and links to .html files in Markdown files outside the nav"
 
 
 def site_only(rel: str, text: str) -> list[tuple[int, str]]:
     """(line, what) of everything on a page that a repository's file view does not render."""
-    found = [(n, what) for n, line in enumerate(code_free_lines(text, markdown=True), 1) for rx, what in SITE_ONLY if rx.search(line)]
+    lines = code_free_lines(text, markdown=True)
+    found = [(n, what) for n, line in enumerate(lines, 1) for rx, what in SITE_ONLY if rx.search(line)]
+    prose = "\n".join(lines)
+    found += [(prose.count("\n", 0, m.start()) + 1, "HTML with a markdown attribute") for m in TAG.finditer(prose)
+              if "markdown" in (name.lower() for name in ATTRIBUTE.findall(m.group(1)))]
     found += [(n, f"a link to {written}, which a file view shows as source") for n, written, path in relative_targets(rel, text)
               if path.lower().endswith((".html", ".htm"))]
     return sorted(found)
@@ -1023,10 +1054,10 @@ def reached(copy: Copy, start: str) -> set[str]:
     files, seen, queue = set(copy.files), {start}, [start]
     while queue:
         rel = queue.pop()
-        for _, _, path in relative_targets(rel, copy.text(rel) or "") if rel in files else []:
+        for _, _, path in relative_targets(rel, copy.text(rel) or "", clickable=True) if rel in files else []:
             targets = [path] if path in files else [f"{path}/{name}" for name in ("README.md", "index.md")]
             for page in targets:
-                if page in files and suffix(page) in MARKDOWN and page not in seen:
+                if page in files and suffix(page) in MARKDOWN and page not in seen and not protected_reason(page):
                     seen.add(page)
                     queue.append(page)
     return seen
@@ -1058,6 +1089,7 @@ _SHINGLE = 6
 
 def page_lines(text: str) -> list[str]:
     """The lines that say something, without indentation and marks: a blank line is nobody's text."""
+    text = re.sub(r"</?[A-Za-z!][^<>]*>", lambda tag: re.sub(r"[^\n]", " ", tag.group(0)), text)
     lines = (re.sub(r"\s+", " ", re.sub(r"^[\s>#+-]+|[*_`]", "", line)).strip() for line in text.split("\n"))
     return [line for line in lines if re.search(r"\w", line)]
 
@@ -1073,12 +1105,16 @@ class BaseText:
             words = " ".join(lines).split(" ")
             self.runs.update(" ".join(words[i : i + _SHINGLE]) for i in range(len(words) - _SHINGLE + 1))
 
-    def unchanged(self, lines: list[str]) -> int:
-        return sum(line in self.lines or self.holds(line.split(" ")) for line in lines)
-
-    def holds(self, words: list[str]) -> bool:
-        runs = [" ".join(words[i : i + _SHINGLE]) for i in range(len(words) - _SHINGLE + 1)]
-        return bool(runs) and all(run in self.runs for run in runs)
+    def unchanged(self, lines: list[str], whole: bool = True) -> int:
+        """How many of the lines stand in the base pages: as a whole line, or as words of a longer run that may
+        go on in the next line. Without `whole` only the runs count: a heading like "Context" proves nothing."""
+        words = [(word, n) for n, line in enumerate(lines) for word in line.split(" ")]
+        found = [False] * len(words)
+        for i in range(len(words) - _SHINGLE + 1):
+            if " ".join(word for word, _ in words[i : i + _SHINGLE]) in self.runs:
+                found[i : i + _SHINGLE] = [True] * _SHINGLE
+        new = {n for (_, n), old in zip(words, found, strict=True) if not old}
+        return sum(n not in new or (whole and line in self.lines) for n, line in enumerate(lines))
 
 
 def base_sources(copy: Copy) -> dict[str, str]:
@@ -1118,8 +1154,8 @@ def rule_inherited_docs(copy: Copy, notes: Notes) -> list[Finding]:
         of, unchanged = source.get(rel, ""), 0
         if of in texts:
             unchanged = BaseText([texts[of]]).unchanged(lines)
-        if 2 * unchanged < len(lines) and 2 * whole_base.unchanged(lines) >= len(lines):  # put together from several pages
-            of, unchanged = "pages of docs/", whole_base.unchanged(lines)
+        if 2 * unchanged < len(lines) and 2 * whole_base.unchanged(lines, whole=False) >= len(lines):
+            of, unchanged = "pages of docs/", whole_base.unchanged(lines)  # split off, or put together from several pages
         numbers = f"{unchanged} of {len(lines)} lines stand in {of or 'no page'} at {BASE}"
         if lines and 2 * unchanged >= len(lines):
             found.append(Finding("inherited-docs", rel, 0, f"a page of the inherited base: {numbers}", "pages"))
@@ -1164,9 +1200,11 @@ OWN_FILES = {"tools/ffhs_copy.py", "tools/test_ffhs_copy.py", ABGRENZUNG}  # the
 IN_USE = "old-looking names and identical files that stay because the copy uses them (D4)"
 
 
-def mentions(text: str, path: str) -> bool:
-    """Does the text name the path, and not a longer name that contains it?"""
-    return path in text and bool(re.search(rf"(?<![\w-]){re.escape(path)}(?![\w-]|\.\w)", text))
+def mentions(text: str, path: str, start: bool = False) -> bool:
+    """Does the text name the path, and not a longer name that contains it? With `start` the path must not go on
+    to the left either: "../a/x.png" does not name the x.png beside the page."""
+    before = r"(?<![\w/-])(?:\./)?" if start and not path.startswith("/") else r"(?<![\w-])"
+    return path in text and bool(re.search(rf"{before}{re.escape(path)}(?![\w-]|\.\w)", text))
 
 
 DATED = re.compile(r"(?:^|/)\d{4}-\d{2}-\d{2}[^/]*(?:/|$)")
@@ -1182,9 +1220,9 @@ class Uses:
         # A bare file name in a text means the file beside it, in the folder of the same name (a page and its
         # records), or in a folder the page links into.
         self.homes = {rel: {str(PurePosixPath(rel).parent), rel.rsplit(".", 1)[0]} for rel in self.texts}
-        for rel, text in self.texts.items():
-            if suffix(rel) in LINKED:
-                self.homes[rel] |= {str(PurePosixPath(path).parent) for _, _, path in relative_targets(rel, text)}
+        self.links = {rel: {path for _, _, path in relative_targets(rel, text)} for rel, text in self.texts.items() if suffix(rel) in LINKED}
+        for rel, paths in self.links.items():
+            self.homes[rel] |= {str(PurePosixPath(path).parent) for path in paths}
 
     def label(self, path: str) -> str:
         """The shortest end of the path that names nothing else in the copy."""
@@ -1197,20 +1235,27 @@ class Uses:
 
     def user(self, path: str) -> str:
         """The first file outside the path that names it, or ''."""
-        label, stem, folder = self.label(path), PurePosixPath(path).stem, path.rpartition("/")[0]
-        module = re.compile(rf"\b(?:import|from)\s+(?:[\w.]+\.)?{re.escape(stem)}\b|[\"']{re.escape(stem)}[\"']") if path.endswith(".py") else None
+        folder, _, name = path.rpartition("/")
+        label, stem = self.label(path), PurePosixPath(name).stem
         # A text that names a dated record folder as a whole, by a path, cites the files directly in it.
         records = "/".join(folder.split("/")[-max(2, self.label(folder).count("/") + 1) :])
         record = re.compile(rf"(?<![\w-]){re.escape(records)}/?(?![\w./-])") if DATED.search(folder) else None
+        module = re.compile(rf"\b(?:import|from)\s+([\w.]*\.)?{re.escape(stem)}\b|[\"']{re.escape(stem)}[\"']") if name.endswith(".py") else None
+        alone = sum(other.rpartition("/")[2] == name for other in self.texts) == 1
         for rel, text in self.texts.items():
             if under(rel, path):
                 continue
-            names = [label, *(path[len(home) + 1 :] for home in self.homes[rel] if home != "." and path.startswith(home + "/"))]
+            beside = [path[len(home) + 1 :] for home in self.homes[rel] if home != "." and path.startswith(home + "/")]
             app, _, asset = path.partition("/public/")  # Next.js serves public/ at the root of the app
             if asset and under(rel, app):
-                names.append("/" + asset)
-            if any(mentions(text, name) for name in names) or (module and rel.endswith(".py") and module.search(text)):
+                beside.append("/" + asset)
+            if mentions(text, label) or any(mentions(text, short, start=True) for short in beside) or path in self.links.get(rel, ()):
                 return rel
+            if module and rel.endswith(".py"):
+                for m in module.finditer(text):
+                    package = (m.group(1) or "").strip(".").replace(".", "/")
+                    if under(folder[::-1], package[::-1]) if package else alone or rel.rpartition("/")[0] == folder:
+                        return rel
             if record and not under(rel, folder) and record.search(text):
                 return rel
         return ""
@@ -1222,21 +1267,26 @@ def rule_candidates(copy: Copy, notes: Notes) -> list[Finding]:
 
     uses, found = Uses(copy), []
     groups: dict[str, list] = {}
+    users: dict[str, str] = {}
     for rel in copy.files:
         parts = rel.split("/")
         for i, segment in enumerate(parts):
             why = "" if kept(rel) else candidate_reason(segment)
-            if why:
-                prefix = "/".join(parts[: i + 1]) + ("/" if i < len(parts) - 1 else "")
+            if not why:
+                continue
+            path = "/".join(parts[: i + 1])
+            prefix = path + ("/" if i < len(parts) - 1 else "")
+            if prefix not in users:
+                users[prefix] = uses.user(path) if why == VERSION_MARK else ""
+            if not users[prefix]:
                 groups.setdefault(prefix, [why, 0])[1] += 1
-                break
-    for prefix, (why, n) in sorted(groups.items()):
-        user = uses.user(prefix.rstrip("/")) if why == VERSION_MARK else ""
+                break  # a used folder answers for itself, not for the version marks inside it
+    for prefix, user in sorted(users.items()):
         if user:
             notes.add(IN_USE, f"{prefix}: named by {user}")
-        else:
-            nobody = ", and no file of the copy names it" if why == VERSION_MARK else ""
-            found.append(Finding("candidates", prefix, 0, f"{why}{f' ({n} files)' if prefix.endswith('/') else ''}{nobody}; exclude or keep only on Erhan's word"))
+    for prefix, (why, n) in sorted(groups.items()):
+        nobody = ", and no file of the copy names it" if why == VERSION_MARK else ""
+        found.append(Finding("candidates", prefix, 0, f"{why}{f' ({n} files)' if prefix.endswith('/') else ''}{nobody}; exclude or keep only on Erhan's word"))
     by_content: dict[str, list[str]] = {}
     for rel in copy.files:
         if not protected_reason(rel) and len(data := copy.read(rel)) >= DUPLICATE_MIN:

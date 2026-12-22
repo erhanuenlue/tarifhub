@@ -240,8 +240,8 @@ jobs:
       - name: No stale submission statements (tools/submission_check.py)
         run: python3 tools/submission_check.py
       - name: Tests of the FFHS copy tool (tools/test_ffhs_copy.py), none skipped
-        # A test skips when its program or the base commit is missing; the last line fails the step then,
-        # because unittest prints "OK (skipped=n)" instead of "OK".
+        # `python3 -m unittest tools/test_ffhs_copy.py` passes with skipped tests, and a test skips when its
+        # program or the base commit is missing. The same run is started from Python to read its result.
         env:
           GITLEAKS: gitleaks_8.30.1_linux_x64.tar.gz
           GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
@@ -255,8 +255,14 @@ jobs:
           mkdir gitleaks-bin && tar -xzf "$GITLEAKS" -C gitleaks-bin gitleaks
           cd "$GITHUB_WORKSPACE"
           git fetch --quiet --unshallow origin
-          PATH="$RUNNER_TEMP/gitleaks-bin:$PATH" python3 -m unittest tools/test_ffhs_copy.py 2>&1 | tee "$RUNNER_TEMP/ffhs-copy.txt"
-          grep -qx OK "$RUNNER_TEMP/ffhs-copy.txt"
+          PATH="$RUNNER_TEMP/gitleaks-bin:$PATH" python3 - <<'PY'
+          import sys
+          import unittest
+          result = unittest.main(module=None, argv=["unittest", "tools/test_ffhs_copy.py"], exit=False).result
+          print(f"{result.testsRun} tests of the copy tool ran, {len(result.skipped)} skipped")
+          if not result.testsRun or result.skipped or not result.wasSuccessful():
+              sys.exit("the tests of the copy tool did not all run and pass")
+          PY
       - name: CAS status artifact
         if: always()
         run: python3 tools/cas_check.py --ci --json > cas-status.json
