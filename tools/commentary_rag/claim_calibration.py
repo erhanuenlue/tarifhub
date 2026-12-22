@@ -6,7 +6,8 @@ The development set is the 174 statements of the local model comparison of 13 an
 false in a detail (``D``) or false (``F``). The committed ``results.json`` of that comparison keys
 the labels by statement ID and holds no passage text; the passages are read from the local run
 records of the comparison (``passages[].text``), never copied into Git. One reader made the labels;
-Erhan's check of a sample of twelve is pending.
+Erhan judged a sample of twelve blind on 14 December 2026: 6 of 12 agree exactly, in 4 of 12 the
+label was too lenient.
 
 ``collect`` (paid) puts every statement of every answer to each judge, through the product's own
 ``claim_verifier.run_judges`` (all judges in parallel, as an answer would be checked), and keeps

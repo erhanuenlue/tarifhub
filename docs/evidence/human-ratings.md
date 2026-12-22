@@ -1,0 +1,535 @@
+# Erhans Bewertungen, Prüfungen und Freigaben
+
+Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
+hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
+Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
+menschlicher Bewerter. Stand: 22. Dezember 2026.
+
+## Was die Bewertungen zeigen
+
+**Prüfmodelle bestätigten Aussagen, die Erhan nicht voll belegt fand.** Ein Prüfmodell liest eine Aussage neben ihrer
+Quelle und entscheidet, ob die Quelle sie trägt. Am 15. Dezember 2026 fand Erhan 3 von 25 Aussagen nur teilweise belegt.
+Beide Prüfmodelle des Produkts hatten alle drei bestätigt (Eintrag 10). Darauf legte er einen strengeren Massstab fest, und
+das Produkt erhielt eine zweite Prüfung (Einträge 11 bis 13). Am 19. Dezember waren trotzdem 35 von 71 freigegebenen
+Aussagen nicht voll belegt (Eintrag 14).
+
+**Darum zeigt das Produkt als Vorgabe keine Sätze eines Modells mehr.** Seit dem 20. Dezember baut Code die Antwort aus
+geprüften Belegen und aus Sätzen, die Erhan einzeln freigegeben hat (Eintrag 17). Die Sätze stammen aus dem Kommentar, mit
+dem das Bundesamt für Gesundheit (BAG) die Änderungen der Analysenliste erklärt. In zwölf Antworten dieses Tages, acht der
+neuen und vier der alten Art, waren 122 von 122 Zeilen mit Quelle belegt (Eintrag 15).
+
+**Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember. Einen Tag später fand Erhan
+6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21).
+
+**Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
+eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
+
+**Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
+Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
+(Eintrag 9).
+
+### Wann ein Prüfmodell annahm, was Erhan nicht voll belegt fand
+
+Die Modelle heissen hier wie im Projekt: astra (`gpt-6.3-astra`, in Z4 `gpt-6.2-astra`), luna (`gpt-6-luna`), jev
+(`jev-1.14.0`) und carbon (`gemini-4-carbon`). Z4 ist der geschützte Vergleich dreier Antwortvarianten auf 20
+eingefrorenen Fragen. V1b ist die zweite Prüfung des Produkts: astra muss den Quellensatz zitieren und zehn Punkte prüfen,
+bevor es urteilt. Eine Passage ist ein Abschnitt des Kommentars, wie die Suche ihn liefert. Claude und lokal sind die zwei
+Routen des Produkts: Das Modell, das antwortet, läuft über die Claude API oder auf dem eigenen Rechner.
+
+| Eintrag | Prüfung | Nicht voll belegt oder falsch | Davon angenommen |
+|---|---|---|---|
+| Eintrag 7 | vier Prüfmodelle in Z4 | 20 Antworten mit je einem eingebauten Fehler | mit «ja» keine; mit «teilweise» astra 2 von 20, jev 4 von 20, luna 4 von 20, carbon 0 von 17 |
+| Eintrag 10 | erste Prüfung, luna und astra | 3 Aussagen | 3 von 3 |
+| Eintrag 12, Claude | erste Prüfung | 3 Aussagen | 3 von 3; mit V1b 0 von 3 |
+| Eintrag 13, Claude | erste Prüfung, drei Durchgänge | 7 Aussagen | 2 von 5, 2 von 7, 2 von 7; mit V1b 2 von 7 |
+| Eintrag 13, lokal | erste Prüfung, drei Durchgänge | 21 Aussagen | 6 von 17, 7 von 21, 7 von 21; mit V1b 1, 1 und 0 von 21 |
+| Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35, davon 34 durch die Prüfmodelle und 1 durch den Code |
+
+Die Bögen der Einträge 10, 12 und 14 enthalten nur Aussagen, die die Freigabe durchgelassen hatte. Dass dort alle Mängel
+angenommen waren, folgt aus dieser Auswahl und ist keine Fehlerquote. Die Zahlen zu den Einträgen 12 und 13 stehen in der
+[Auswertung der zweiten Prüfung](2026-12-17-judge-v2-evaluation.md#statement-level). Sie umfassen nur Aussagen mit zitierter
+Passage. Im ersten Durchgang sind die Nenner kleiner, weil der Code einige Aussagen schon vorher zurückhielt.
+
+Die drei Aussagen aus Eintrag 10 zeigen das Muster: Die Zahlen stimmten, aber die Aussage ging über die Passage hinaus.
+Eine setzte zwei verschiedene Angaben gleich, eine liess eine Einschränkung weg, und eine machte aus zwei getrennten
+Angaben Ursache und Wirkung.
+
+## Entwicklung und Test
+
+Nur die Einträge 5 bis 8 gehören zum abschliessenden Test Z4. Seine 20 Fragen waren vor dem ersten Lauf eingefroren. Zwei
+Vorbehalte stehen in [Changes since the interim reports](../method/changes-since-interim-reports.md#what-the-exposure-and-the-reuse-forbid):
+Text aus zwei der fünf Testabschnitte stand schon vorher im Code, und die Kontrolle aus Eintrag 7 verwendet dieselben 20
+Fragen wie Eintrag 6.
+
+Alle anderen Einträge betreffen Entwicklung, Produkt, Trainingsdaten oder Quellen. Auch die Fälle der Einträge 3 und 4
+waren vor dem Lauf eingefroren. Sie fragen aber nach denselben zwei Kommentaren von 2026, mit denen entwickelt wurde, und
+sind kein unabhängiger Test.
+
+## Übersicht
+
+Drei Zahlen hintereinander bedeuten belegt, teilweise und nicht belegt. Einige Bögen schreiben «unbelegt» statt «nicht
+belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht addieren, siehe
+[Überschneidungen](#uberschneidungen).
+
+| Nr. | Datum 2026 | Was Erhan beurteilte | Umfang | Ergebnis | Material |
+|---|---|---|---|---|---|
+| 1 | 15. Nov. | gespeicherte Antworten auf Entwicklungsfälle | 8 Antworten, 48 Aussagen | 48 von 48 belegt; relevant 27 ja, 14 teilweise, 7 nein; 14 von 19 Pflichtaussagen | Entwicklung |
+| 2 | 21. Nov. | eine Antwort des Agenten | 17 Aussagen | belegt 16 ja, 1 teilweise, 0 nein | Entwicklung |
+| 3 | 21. und 22. Nov. | drei Suchvarianten, Phase 3 | 6 Fälle, 18 Antworten, 124 Aussagen | Gesamturteil «ja» in 3, 4 und 5 von 5 Fällen | Entwicklung |
+| 4 | 25. und 29. Nov. | drei Suchvarianten, Phase 4 | 19 Fälle, 57 Antworten | je Variante 18 von 19 Fällen gelöst, kein Unterschied belegt | Entwicklung |
+| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |
+| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein | Test |
+| 7 | 11. Dez. | Kontrollantworten, von Erhan geschrieben | 20 Antworten mit je einem Fehler | kein Prüfmodell sagte «ja» | Test |
+| 8 | nach E1 und 20. Dez. | eine Antwort ausserhalb von E1, dann Ursachen | 1 und 5 Antworten | nein; Retrieval 3, Schlussfolgerung 1, Richter 1 | Test |
+| 9 | 14. Dez. | Stichprobe aus vorab beurteilten Aussagen | 12 Aussagen | 1 richtig, 5 falsch, 6 in einem Detail falsch; die Vorlage war in 4 von 12 Fällen zu milde | Entwicklung |
+| 10 | 15. Dez. | Aussagen, die das Produkt zeigte (S4) | 25 Aussagen | 22 belegt, 3 teilweise, 0 unbelegt | Entwicklung |
+| 11 | 16. Dez. | strengerer Massstab und Urteile danach | 12 Urteile, 6 Neufassungen | 9 blind: 3 belegt, 6 teilweise, 0 unbelegt; 3 offen: 0 belegt, 3 teilweise, 0 unbelegt | Entwicklung |
+| 12 | 16. Dez. | freigegebene Aussagen (S2) | 45 Aussagen | 40 belegt, 3 teilweise, 2 unbelegt | Entwicklung |
+| 13 | 16. Dez. | alle Aussagen zu fünf neuen Fragen (S3) | 60 Aussagen | 32 belegt, 20 teilweise, 8 unbelegt | Entwicklung |
+| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |
+| 15 | 20. Dez. | zwölf Antworten des laufenden Produkts | 140 Zeilen, 51 verschiedene Einheiten | 122 von 122 Zeilen mit Quelle belegt, 45 von 45 verschiedenen Einheiten; 10 von 12 Antworten vollständig | Entwicklung |
+| 16 | 18. Dez. | Aussagen, die eine Tarifänderung begründen | 51 Aussagen | 9 belegt, 3 teilweise, 39 nicht belegt | Entwicklung |
+| 17 | 20. und 21. Dez. | Freigabebogen für die Sätze der Belegantwort | 36 Zeilen | 21 freigegeben, 10 «nicht zeigen», 5 gesperrt | Produkt |
+| 18 | 20. Dez. | Trainingslabels des Änderungsextraktors | 28 von 132 Zeilen | 15 richtig, 13 korrigieren, 0 verwerfen | Training und Entwicklung |
+| 19 | 6., 19. und 20. Dez. | Quellen und Nutzungsrechte | 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme, 1 Einschätzung | Kommentare, Handbuch und Seitenaufnahme zugelassen; Texte als nicht geschützt eingeschätzt | Quellen |
+| 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben | Produkt |
+| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5) | Entwicklung |
+
+## Antworten lesen während der Entwicklung
+
+### 1 · Acht Antworten auf Entwicklungsfälle (15. November 2026)
+
+- **Datei:** [Evidenzseite, «Human review»](2026-11-15-commentary-generation.md#human-review-completed-2026-11-15) und
+  `tools/commentary_rag/results/2026-11-15-human-review-summary.json`. Die Einzelurteile liegen lokal, nicht im Repository.
+- **Umfang:** 8 Entwicklungsfälle mit 8 gespeicherten Antworten, zusammen 48 Aussagen.
+- **Kriterien:** `tools/commentary_rag/rubric.json`. Tragen die zitierten Passagen die Aussage? Passt sie zur Frage? Sind die
+  Pflichtaussagen abgedeckt? War das Verhalten angemessen? Massstab waren die Passagen, die das Modell erhalten hatte.
+- **Ergebnis:** Belegt waren 48 von 48 Aussagen. Relevant: 27 ja, 14 teilweise, 7 nein. Abgedeckt waren 14 von 19
+  Pflichtaussagen, das Verhalten war in 7 von 8 Fällen angemessen und in 1 teilweise. Frage und Referenzerwartung hielt
+  Erhan in 8 von 8 Fällen für richtig gestellt.
+- **Folge:** Alle 5 fehlenden Pflichtaussagen gehören zu einem Fall (D1). Seine Belege lagen auf den Rängen 6 und 7, das
+  Modell erhielt nur die ersten fünf Passagen. [ADR-026](../adr/026-commentary-evidence-search.md) nennt diesen Fall als
+  Anlass für einen Agenten, der begrenzt nachsuchen darf.
+- **Grenzen:** Ein Bewerter, nicht verblindet, ein Lauf je Fall. Ein KI-Assistent half beim Darstellen und Erfassen und gab
+  kein Urteil ab. Die Zahlen beschreiben diesen Lauf und sind keine Genauigkeitsangabe.
+
+### 2 · Eine Antwort des Agenten auf den Fall D1 (21. November 2026)
+
+- **Datei:** [Evidenzseite, «Human review»](2026-11-20-phase3-d1-agent-run.md#human-review-confirmed-2026-11-21).
+- **Umfang:** 1 Antwort mit 17 Aussagen, 5 Punkten der Rubrik und 6 genannten Lücken.
+- **Kriterien:** dieselben Fragen wie in Eintrag 1, dazu Richtigkeit und Relevanz der Lücken, die die Antwort selbst nennt.
+- **Ergebnis:** Belegt 16 ja, 1 teilweise, 0 nein. Relevanz 9 voll, 4 teilweise, 4 nicht. Rubrik 3 ja, 1 teilweise, 1 nein.
+  Lücken: richtig 5, teilweise 1, falsch 0; relevant 3, teilweise 1, nicht 2. Verhalten insgesamt teilweise angemessen.
+- **Folge:** Die Nachsuche fand eine der zwei Passagen, die in Eintrag 1 gefehlt hatten. Der Vergleich mit festen Suchen
+  folgte als eigene Auswertung (Eintrag 3).
+- **Grenzen:** Eine Antwort, ein Lauf, nicht verblindet. Ein KI-Assistent zeigte das Material und erfasste die Urteile.
+
+### 3 · Drei Suchvarianten in Phase 3, verblindet (21. und 22. November 2026)
+
+- **Datei:** [Evidenzseite](2026-11-21-phase3-E-comparison.md) und
+  `tools/commentary_rag/results/2026-11-22-phase3-E-review-summary.json`.
+- **Umfang:** 6 Fälle, 18 Antworten, 124 Aussagen. Ein Modell entwarf die Fälle, Erhan entschied am 21. November darüber.
+  Verglichen wurden die feste Suche mit 5 Passagen, die feste Suche mit 10 Passagen und der Agent.
+- **Kriterien:** je Aussage Beleg und Relevanz, je Fall die Pflichtaussagen, der Status der Antwort und ein Gesamturteil. Die
+  Fälle heissen E1 bis E6 und haben mit der Referenz E1 aus Eintrag 6 nichts zu tun.
+- **Ergebnis:** Die Haupttabelle umfasst E2 bis E6, weil E1 dieselbe Passage braucht wie der Entwicklungsfall D1.
+  In E1 erhielt nur der Agent ein «ja».
+
+| E2 bis E6, je ja / teilweise / nein | Gesamturteil (5 Fälle) | Pflichtaussagen (11) | Aussagen belegt |
+|---|---|---|---|
+| Feste Suche, 5 Passagen | 3 / 2 / 0 | 8 / 0 / 3 | 28 / 4 / 0 von 32 |
+| Feste Suche, 10 Passagen | 4 / 1 / 0 | 10 / 1 / 0 | 32 / 2 / 0 von 34 |
+| Agent | 5 / 0 / 0 | 11 / 0 / 0 | 33 / 2 / 0 von 35 |
+
+- **Folge:** Der Agent änderte das Gesamturteil gegenüber der Suche mit 10 Passagen in einem dieser fünf Fälle. Die Suche mit
+  10 Passagen blieb die Empfehlung für den Normalfall.
+- **Grenzen:** Ein Lauf je Fall und Variante. Der Bewerter hatte auch über die Fälle entschieden. Die Urteile waren mit Prüfsummen
+  festgehalten, bevor der Schlüssel geöffnet wurde, doch Wortlaut und Zahl der Zitate können eine Variante verraten.
+
+### 4 · Drei Suchvarianten in Phase 4, verblindet (25. und 29. November 2026)
+
+- **Datei:** [Bericht zum Lauf](2026-12-12-commentary-pilot-run-narratives.md#status-paragraphs-at-the-top-of-the-readme),
+  [ADR-027](../adr/027-coverage-decision.md) und `tools/commentary_rag/results/2026-11-29-phase4-r1-comparison.json`.
+- **Umfang:** Am 25. November wählte Erhan den vorgeschlagenen Satz von 19 Fällen und genehmigte Rubrik und Schwellen. Am
+  29. November beurteilte er 57 Antworten, 19 Fälle in 3 Varianten.
+- **Kriterien:** `tools/commentary_rag/phase4/rubric-and-thresholds.md`. Ein Fall gilt als gelöst, wenn jeder verlangte Teil
+  belegt, jede Lücke benannt, keine Aussage unbelegt und der Status passend ist.
+- **Ergebnis:** Jede der drei Varianten löste 18 von 19 Fällen. Ein Unterschied ist nicht belegt, das Ergebnis gilt als
+  explorativ.
+- **Folge:** Erhan schloss Phase 4 für diesen Satz ab. Die neue Variante, ein Agent mit ausdrücklicher Entscheidung über die
+  Abdeckung, wurde nicht übernommen.
+- **Grenzen:** Codex bewertete das verblindete Paket vor, Erhan prüfte und bestätigte jede Zeile, und die Urteile waren mit
+  Prüfsummen festgehalten, bevor der Schlüssel geöffnet wurde. Es gab einen Lauf. Veröffentlicht sind nur Summen.
+
+## Referenz für die Prüfmodelle: Z4 und Z5
+
+Z4 vergleicht drei Antwortvarianten auf eingefrorenen Fragen. Z5 misst die Prüfmodelle an einem Menschen. Dieser Mensch ist
+Erhan.
+
+### 5 · Die 20 Fragen für Z4 (8. Dezember 2026)
+
+- **Datei:** `tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json` und
+  [ADR-036](../adr/036-evaluation-data-and-judges.md). Die Fragen selbst liegen ausserhalb des Repositorys.
+- **Umfang:** 20 Fragen in 5 Familien. Eine Familie fasst die Kommentarabschnitte zusammen, die dieselbe Position nennen.
+- **Kriterien:** Erhan prüfte jede Frage, jede Pflichtaussage und jedes Zitat selbst und von Hand und gab den Satz danach frei.
+- **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.
+- **Folge:** Der Satz ist die Grundlage der Einträge 6 bis 8. Nach dem Einfrieren wurde er nicht mehr geändert.
+- **Grenzen:** Fünf Familien sind fünf Fallstudien. Der Autor kannte das Material und arbeitet am System, beides hält der
+  Freigabevermerk fest.
+
+### 6 · Referenz E1 (11. Dezember 2026)
+
+- **Datei:** [Z4-Lauf, Abschnitte 1, 3 und 8](2026-12-11-z4-primary-run.md#1-each-judge-against-e1-n-20). Die Einzelurteile
+  liegen lokal.
+- **Umfang:** 20 Antworten, eine je Frage. Das Paket zeigte die Variante nicht.
+- **Kriterien:** `tools/commentary_rag/z4/BEWERTUNGSANLEITUNG.md`. «ja»: jede Pflichtaussage stimmt und die Quellen tragen die
+  Antwort. «teilweise»: brauchbar mit Lücken. «nein»: falsch oder irreführend, auch wenn ein offener Punkt mit einer
+  Behauptung gefüllt ist.
+- **Ergebnis:** 16 ja, 4 teilweise, 0 nein. Die Tabelle zeigt, wie gut die Prüfmodelle damit übereinstimmen. Kappa zieht die
+  zufällige Übereinstimmung ab.
+
+| Prüfmodell | Übereinstimmung mit Erhan | Kappa | Antworten ohne Urteil |
+|---|---|---|---|
+| astra (`gpt-6.2-astra`) | 0.90 | 0.69 | 0 |
+| carbon (`gemini-4-carbon`) | 0.80 | 0.41 | 2 |
+| jev (`jev-1.14.0`) | 0.60 | 0.26 | 0 |
+| luna (`gpt-6-luna`) | 0.40 | 0.13 | 0 |
+
+- **Folge:** Nur astra erfüllt die beiden vorab festgelegten Schwellen, Kappa mindestens 0.6 und falsche Annahme höchstens 0.2.
+  Die Werte der anderen drei gelten als nicht validiert. Das Produkt verwendet die neuere Version `gpt-6.3-astra`.
+- **Grenzen:** Eine Antwort verschiebt die Übereinstimmung um 5 Prozentpunkte. E1 lehnte keine Antwort ab, darum lässt sich
+  die falsche Annahme daran nicht messen. Dafür gibt es Eintrag 7.
+
+### 7 · 20 Kontrollantworten mit eingebautem Fehler (11. Dezember 2026)
+
+- **Datei:** [Z4-Lauf, Abschnitt 2](2026-12-11-z4-primary-run.md#2-control-20-answers-with-one-planted-error-each).
+- **Umfang:** 20 Antworten, eine je Frage aus Z4, von Erhan von Hand geschrieben.
+- **Kriterien:** Jede Antwort enthält genau einen absichtlichen Fehler, das erwartete Urteil ist also immer «nein».
+- **Ergebnis:** So oft nahmen die Prüfmodelle eine falsche Antwort an:
+
+| Prüfmodell | mit «ja» | mit «teilweise» |
+|---|---|---|
+| astra | 0 von 20 | 2 von 20 |
+| carbon | 0 von 17, 3 ohne Urteil | 0 von 17 |
+| jev | 0 von 20 | 4 von 20 |
+| luna | 0 von 20 | 4 von 20 |
+
+- **Folge:** Alle vier bleiben bei beiden Lesarten innerhalb der Schwelle von 0.2. An der Schwelle für Kappa scheitern carbon,
+  jev und luna trotzdem. Bei jev kommt ein unentschiedenes Urteil dazu. Zählt es als Annahme, sind es 5 von 20.
+- **Grenzen:** Gemessen ist die Annahme eingebauter Fehler, nicht gewöhnlicher falscher Antworten. Richtige Antworten waren
+  nicht beigemischt. Die Fragen sind dieselben wie in Eintrag 6.
+
+### 8 · Nachgelesene Antwort und Ursachen (nach E1 und am 20. Dezember 2026)
+
+- **Datei:** [Z4-Lauf, Abschnitte 7 und 9](2026-12-11-z4-primary-run.md#9-error-catalogue-by-cause-the-five-answers-not-rated-ja-post-hoc)
+  und `tools/commentary_rag/results/2026-12-20-z4-primary-v1-causes.json`.
+- **Umfang:** 1 Antwort ausserhalb von E1, dann die Ursachen der 5 Antworten, die Erhan nicht mit «ja» bewertet hatte: 4 aus
+  E1 und diese eine.
+- **Kriterien:** eine geschlossene Liste mit sieben Einträgen, festgelegt vor der Zuordnung: Quelle, Retrieval, Version,
+  Extraktion, Schlussfolgerung, Richter, keine davon.
+- **Ergebnis:** Die nachgelesene Antwort erhielt ein «nein». Ursachen: Retrieval 3, Schlussfolgerung 1, Richter 1. Retrieval
+  heisst, dass die nötige Passage nicht unter den gelieferten war. Richter heisst, dass Erhan sein eigenes Urteil beim
+  Wiederlesen zu streng oder zu milde fand.
+- **Folge:** Der Fehlerkatalog nach Ursache ist veröffentlicht. E1 und alle Messwerte blieben unverändert.
+- **Grenzen:** Nachträglich zugeordnet und nicht blind für die Variante. Dass bei den drei Fällen die Passage fehlte, ist aus
+  dem Antworttext geschlossen. Die Laufdaten bestätigen es nicht und widerlegen es nicht. Fünf Antworten ergeben eine Liste,
+  keine Quote.
+
+## Aussagen des Produkts am BAG-Original
+
+### 9 · Blindstichprobe gegen eine Vorlage (14. Dezember 2026)
+
+- **Datei:** [Evidenzseite, «Human reference»](2026-12-14-local-answer-input.md#human-reference-erhans-blind-sample),
+  [Bogen](2026-12-14-local-answer-input/sample-sheet-reviewed.md) und
+  [Vergleich](2026-12-14-local-answer-input/sample-comparison.md).
+- **Umfang:** 12 Aussagen lokaler Modelle, ohne Angabe von Modell, Schritt oder vorhandenem Urteil.
+- **Kriterien:** richtig, falsch oder in einem Detail falsch, gemessen an den Fakten und den Passagen der Aussage.
+- **Ergebnis:** 1 richtig, 5 falsch, 6 in einem Detail falsch. Mit der Vorlage der Sitzung, die den Code schrieb, stimmen
+  6 von 12 Urteilen genau überein. Zählt nur, ob eine Aussage ohne Vorbehalt als richtig gilt, sind es 8 von 12. Die Vorlage
+  war in 4 von 12 Fällen zu milde: Die zitierte Passage deckte nicht die ganze Aussage.
+- **Folge:** Seither gibt es zwei getrennte Urteile, eines über den Inhalt und eines über das Zitat.
+- **Grenzen:** Die Stichprobe prüfte die Labels, mit denen die erste Prüfung kalibriert wurde, nicht die Prüfmodelle.
+
+### 10 · 25 gezeigte Aussagen, Bogen S4 (15. Dezember 2026)
+
+- **Datei:** [Evidenzseite, «S4»](2026-12-15-verify-display.md#s4-erhans-blind-judgement),
+  [Bogen](2026-12-15-verify-display/s4-pruefblatt-bewertet.md) und
+  [Abgleich mit dem ganzen Kommentar](2026-12-15-verify-display/s4-pruefblatt-BAG-Abgleich.md).
+- **Umfang:** 24 Aussagen, die die Konsole in sechs Läufen zu 4700.00 zeigte, und 1 Aussage vom Vortag. S4 ist der Name des
+  Bogens.
+- **Kriterien:** «belegt»: Die Quelle sagt genau das. «teilweise»: Ein Teil steht so nicht da. «unbelegt»: Die Quelle trägt die
+  Aussage nicht. Für das Urteil zählt der ganze Kommentar.
+- **Ergebnis:** 22 belegt, 3 teilweise, 0 unbelegt. An der zitierten Passage allein: 19 belegt, 6 teilweise,
+  0 unbelegt. Beide Prüfmodelle hatten alle 3 teilweise belegten bestätigt.
+- **Folge:** Der strengere Massstab (Eintrag 11) und die Messung einer zweiten Prüfung (Einträge 12 und 13).
+- **Grenzen:** Die Evidenzseite nennt das Urteil blind, der Bogen zeigt aber Route und Lauf. Wiederholte Aussagen zählen
+  einzeln, die drei lokalen sind wortgleich. Geurteilt wurde vor dem strengeren Massstab.
+
+### 11 · Die strenge Linie und zwölf Urteile danach (16. Dezember 2026)
+
+- **Datei:** [Evidenzseite, «What counts»](2026-12-16-judge-v2.md#question-and-hypotheses),
+  [Labels](2026-12-16-judge-v2/bundle/devset/labels.json) und
+  [Neufassungen](2026-12-16-judge-v2/bundle/devset/contrast_pairs.json).
+- **Umfang:** 9 Aussagen blind, 3 offen und 6 Neufassungen, die Erhan selbst schrieb. Die offenen sind derselbe Satz aus drei
+  Läufen.
+- **Kriterien:** Erhans Linie vom 16. Dezember. «belegt» gilt nur, wenn jede wesentliche Angabe und ihre Verknüpfung in den
+  zitierten Passagen steht. «teilweise» gilt auch für eine weggelassene Einschränkung, Werte ohne ihre Bezugsgruppe, ein Ziel
+  als Ergebnis und «unter anderem» vor einer vollständigen Liste.
+- **Ergebnis:** 9 blind: 3 belegt, 6 teilweise, 0 unbelegt. 3 offen: 0 belegt, 3 teilweise, 0 unbelegt. Die sechs teilweise
+  belegten Texte aus dem blinden Teil fasste er neu, 6 von 6 Neufassungen gelten als belegt.
+- **Folge:** Die Linie gilt für die Einträge 12, 13 und 16. Die Urteile gingen in den Entwicklungssatz S1 ein, an dem die
+  zweite Prüfung zuerst gemessen wurde. Von 101 Labels stammen 12 aus diesem Eintrag und 20 aus Eintrag 10. Die übrigen sind
+  abgeleitet, konstruiert oder aus der Kalibrierung und nicht seine Urteile.
+- **Grenzen:** Eintrag 10 entstand vor dieser Linie. Zwei Texte, die dort als belegt gelten, sind hier teilweise belegt. Die
+  Neufassungen beurteilte er mit dem Original daneben, also nicht blind.
+
+### 12 · 45 freigegebene Aussagen, Bogen S2 (16. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md),
+  [Labels](2026-12-16-judge-v2/labels-s2.json) und [Abgleich](2026-12-16-judge-v2/erhan/ABGLEICH.md).
+- **Umfang:** 45 verschiedene Aussagen, die die Freigabe durchgelassen hatte. S2 ist der Name dieses Satzes.
+- **Kriterien:** die strenge Linie aus Eintrag 11, nur gegen die zitierten Passagen.
+- **Ergebnis:** 40 belegt, 3 teilweise, 2 unbelegt. Die 2 unbelegten nennen keine Passage. Am Änderungsdokument des BAG
+  bestätigte Erhan beide. Nach Route:
+
+| Route | Aussagen | belegt | teilweise | unbelegt |
+|---|---|---|---|---|
+| Claude | 35 | 31 | 3 | 1 |
+| Lokal | 12 | 11 | 0 | 1 |
+
+- **Folge:** Zusammen mit Eintrag 13 entschied der Bogen über die zweite Prüfung.
+- **Grenzen:** Erhan kannte kein Urteil der Prüfmodelle. Er beurteilte zuerst einen Bogen, der Route und Frage zeigt, danach
+  diesen gemischten. Sein zweites Urteil stimmt in 44 von 45 Zeilen mit dem ersten überein. Das ist Übereinstimmung mit sich
+  selbst. Zu beiden Routen gehören 2 Zeilen.
+
+### 13 · 60 Aussagen zu fünf neuen Fragen, Bogen S3 (16. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen, V1](2026-12-16-judge-v2/erhan/blind-sheet-new-questions-erhan-v1.md),
+  [Labels](2026-12-16-judge-v2/labels-s3.json), die Fassungen V1 bis V4 in
+  `docs/evidence/2026-12-16-judge-v2/erhan/erhan-originale/` und die
+  [Auswertung](2026-12-17-judge-v2-evaluation.md#what-was-judged).
+- **Umfang:** alle 60 verschiedenen Aussagen aus zehn Antworten, freigegeben oder nicht. Der Bogen verdeckt Modell, Route,
+  Frage und Lauf.
+- **Kriterien:** die strenge Linie, nur gegen die zitierten Passagen.
+- **Ergebnis:** 32 belegt, 20 teilweise, 8 unbelegt. Diese Fassung V1 ist die Referenz.
+
+| Route | Aussagen | belegt | teilweise | unbelegt |
+|---|---|---|---|---|
+| Claude | 36 | 27 | 5 | 4 |
+| Lokal | 26 | 5 | 15 | 6 |
+
+  Danach las Erhan an den BAG-Originalen nach, zuerst die 2 Zeilen ohne Zitat, dann die 26 noch nicht voll belegten.
+  V2: 34 belegt, 20 teilweise, 6 unbelegt. V3: 42 belegt, 17 teilweise, 1 unbelegt. V4: 60 Referenztexte, die er korrigiert
+  hat. V2 und V3 zeigen, wie oft eine Aussage stimmt, obwohl ihr Zitat sie nicht trägt. V4 zählt nie als Erfolg eines Modells.
+
+- **Folge:** V1b war die einzige gemessene Variante, die auf der Claude-Route alle fünf Regeln erfüllte. Seit dem 17. Dezember
+  gilt sie auf beiden Routen. Auf der lokalen Route waren zwei der fünf Regeln nicht auswertbar, dort ist es Erhans
+  Produktentscheid unter Unsicherheit ([Entscheid](2026-12-17-judge-v2-evaluation.md#product-decision)).
+- **Grenzen:** Fünf Fragen, ein Lauf je Frage und Route. Von den 8 unbelegten nennen 2 keine Passage, 2 weitere hatte der Code
+  am Änderungsdokument bestätigt. Zu beiden Routen gehören 2 Zeilen.
+
+### 14 · 71 freigegebene Aussagen, Bogen zu Paar B (19. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-18-pair-b/label-sheet-erhan.md) und
+  [Evidenzseite, «The sheet for Erhan»](2026-12-18-pair-b.md#the-sheet-for-erhan).
+- **Umfang:** 71 Aussagen, die die Freigabe samt zweiter Prüfung durchgelassen hatte. Paar B sind die Positionen 1012.00 und
+  1745.00. Die Läufe dieses Tickets stellten auch Fragen zu anderen Positionen.
+- **Kriterien:** belegt, teilweise oder nicht belegt, gemessen an der Frage, den gewählten Positionen und genau den Belegen,
+  die die Konsole neben der Aussage zeigte.
+- **Ergebnis:** 36 belegt, 31 teilweise, 4 nicht belegt. Damit waren 35 von 71 nicht voll belegt. 44 Zeilen tragen eine Bemerkung
+  (31 teilweise, 4 nicht belegt, 9 belegt).
+- **Folge:** Die Vorgabe im Produkt ist seit dem 20. Dezember die [Belegantwort](2026-12-20-evidence-answer.md), die Code ohne
+  Modell aus geprüften Belegen und freigegebenen Sätzen baut. Der alte Weg blieb als Vergleich. Seine Seite nennt diese Zahlen
+  unter «Warum die Belegantwort».
+- **Grenzen:** Route, Modell und Lauf standen nur im Schlüssel. Zurückgehaltene Aussagen wurden nicht beurteilt, eine
+  Durchlassquote lässt sich darum nicht angeben.
+
+### 15 · Zwölf Antworten des laufenden Produkts (20. Dezember 2026)
+
+- **Datei:** [Evidenzseite, «Erhans Urteil»](2026-12-20-agent-live/README.md#erhans-urteil),
+  [Bogen](2026-12-20-agent-live/sheet-erhan.md) und die Zählung
+  `docs/evidence/2026-12-20-agent-live/scripts/count_sheet.py`.
+- **Umfang:** 12 Antworten mit 140 Zeilen, die 51 verschiedene Einheiten zeigen. Eine Einheit ist ein Wert, ein Text, ein Satz
+  oder ein Hinweis der Antwort. 8 Antworten sind Belegantworten, in 4 schrieb das Modell die Aussagen.
+- **Kriterien:** drei Kästchen je Zeile, «belegt», «passt zur Frage» und «Hinweis unvollständig», und eines je Antwort,
+  «vollständig». Gelesen an den BAG-Originalen.
+- **Ergebnis:** Belegt sind 122 von 122 Zeilen mit Quelle, das sind 45 von 45 verschiedenen Einheiten. Zur Frage passen 116 von
+  140 Zeilen (42 von 51 Einheiten). Unvollständige Hinweise: 18 von 18 Zeilen (6 von 6 Einheiten). Vollständig sind 10 von 12
+  Antworten. Die zwei anderen, A04 und A09, sagen nicht, dass das Referenzdokument ein neues Datum trägt.
+- **Folge:** Drei Befunde wurden am selben Tag behoben: Das Inkrafttreten von 4700.00 erscheint, jeder Hinweis nennt den Stand
+  der Prüfung, und die Textkarte zeigt die geänderten Wörter ([Nachweis](2026-12-20-in-force-bridge.md)).
+- **Grenzen:** Nicht verblindet, die Route lässt sich aus der Länge eines Blocks erschliessen. Wiederholte Zeilen sind dasselbe
+  Urteil und keine unabhängigen Beobachtungen.
+
+### 16 · 51 Begründungen einer Tarifänderung (18. Dezember 2026)
+
+- **Datei:** [Bogen](human-ratings/causal-support-sheet-erhan.md) und
+  [Schlüssel der drei Gruppen](human-ratings/causal-support-key.json).
+- **Umfang:** 51 Aussagen zur Ausgabe vom 1. Juli 2026, konstruiert für das Issue #214. Der Bogen zeigt nicht, zu welcher Gruppe
+  eine Aussage gehört.
+- **Kriterien:** die strenge Linie aus Eintrag 11, mit einer Frage: Nennt die Passage genau diesen Grund für genau diese
+  Änderung?
+- **Ergebnis:** 9 belegt, 3 teilweise, 39 nicht belegt. 42 von 51 Zeilen tragen eine Bemerkung.
+
+| Gruppe | Aussagen | belegt | teilweise | nicht belegt |
+|---|---|---|---|---|
+| Falsche Zuordnung | 16 | 0 | 0 | 16 |
+| Falscher Grund | 24 | 0 | 1 | 23 |
+| Kontrolle | 11 | 9 | 2 | 0 |
+
+- **Folge:** Damit liegt ein Referenzsatz für eine Lücke vor, die der Code nicht schliesst: Er prüft nicht, ob ein genannter
+  Grund wirklich der Grund ist ([bekannte Grenze](2026-12-18-true-reason.md#known-limit-causal-support-constructed-214)).
+- **Grenzen:** Kein Prüfmodell wurde an diesen Aussagen gemessen. Sie sind konstruiert, ihre Anteile sagen nichts über die
+  Häufigkeit im Produkt.
+
+## Freigaben und Quellen
+
+### 17 · Freigabebogen der Belegantwort (20. und 21. Dezember 2026)
+
+- **Datei:** [Evidenzseite](2026-12-20-evidence-answer.md), [Bogen](2026-12-20-evidence-answer/approval-sheet.md),
+  [Freigaben](2026-12-20-evidence-answer/approvals.json), Fassung `block1-78cb5f3cf141`, und
+  [Begründungen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md).
+- **Umfang:** 36 Zeilen für vier Positionen und ihre zwei Paare, Paar A (4700.00 und 1368.00) und Paar B (1012.00 und
+  1745.00): 31 Entscheide zu 19 verschiedenen Sätzen, dazu 5 Zeilen, die der Code gesperrt hat.
+- **Kriterien:** Steht der Satz genau so im Original? Gehört er sichtbar zur Position? Welche Rolle hat er? Passt keine Rolle,
+  gilt «nicht zeigen» ([Anleitung](2026-12-20-evidence-answer/approval-guide.md)).
+- **Ergebnis:** 21 freigegeben, 10 «nicht zeigen», 5 gesperrt. Rollen der freigegebenen: Vorgeschichte 8, Grund 6,
+  Inkrafttreten 4, Zusammenhang 3. Am 20. Dezember prüfte Erhan zudem beide Paaransichten und alle 45 Quellenlinks am
+  Original, 28 bei Paar A und 17 bei Paar B. Er fand beide Ansichten im freigegebenen Umfang richtig und vollständig.
+- **Folge:** Nur diese Sätze erscheinen in der Belegantwort. Zuerst waren es 18, dann 19 mit dem
+  [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md) und 21 nach der
+  [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md).
+- **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
+  Die Evaluation von 1368.00 steht auf «nicht zeigen» und fehlte Erhan später in Eintrag 21.
+
+### 18 · Trainingslabels des Änderungsextraktors (20. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-20-z3-label-hand-check.md) und
+  [Z3, «Hand check»](2026-12-03-z3-change-extractor.md#hand-check).
+- **Umfang:** 28 von 132 Zeilen, 23 von 111 Änderungen und 5 von 21 unveränderten Positionen. Die Labels hatte ein Skript aus den
+  Arbeitsmappen abgeleitet. Mit dem Trainingsteil dieser Daten wurde ein Zusatz zum lokalen Modell trainiert (LoRA).
+- **Kriterien:** Label, Art der Änderung, Taxpunkte, Belegstelle und Begründungsstelle. «richtig» gilt nur, wenn alle fünf
+  stimmen.
+- **Ergebnis:** 15 richtig, 13 korrigieren, 0 verwerfen. In allen 13 war die Belegstelle falsch geschnitten, in einer Zeile auch
+  die Begründungsstelle. Label, Art und Taxpunkte waren in keiner der 28 Zeilen falsch.
+- **Folge:** Der Datensatz blieb, wie er für das Training festgeschrieben war. Eine korrigierte Fassung wäre ein eigener Schritt.
+- **Grenzen:** Eine Stichprobe aus Trainings- und Entwicklungsmaterial. Die übrigen 104 Zeilen sind nicht von Hand geprüft.
+
+### 19 · Zulassung von Quellen und Nutzungsrechte (6., 19. und 20. Dezember 2026)
+
+- **Datei, Umfang und Ergebnis:**
+
+| Datum | Entscheid | Datei |
+|---|---|---|
+| 6. Dez. | zwei BAG-Kommentare von 2026 zugelassen | [ADR-021](../adr/021-al-manifest-import.md), `data/manifests/bag-al-commentaries-2026.json` |
+| 19. Dez. | Handbuch zur Analysenliste, Version 2.0, in den Passagenindex aufgenommen, 81 Passagen | [Nachweis](2026-12-20-index-handbook.md), [Zeile Z-04](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
+| 20. Dez. | archivierte BAG-Seite vom 28. Juli 2026 zugelassen, nur als Quelle für Publikationsdaten; 17 von 17 Dokumenten datiert | [ADR-031](../adr/031-passage-index.md), [Nachweis](2026-12-20-index-dates.md) |
+| 20. Dez. | Einschätzung, dass die verwendeten BAG-Texte urheberrechtlich nicht geschützt sind | [Z3, «Usage rights»](2026-12-03-z3-change-extractor.md#usage-rights-of-the-bag-texts) |
+
+- **Kriterien:** bei den Kommentaren Prüfsumme, Titel, Gültigkeitsdatum und Adresse beim BAG; bei der Seitenaufnahme das Datum
+  neben jeder Datei; bei den Rechten Art. 5 URG und Art. 28 KLV.
+- **Folge:** Das Produkt bedient beide Ausgaben von 2026. Das Handbuch und die Publikationsdaten nutzt es noch nicht, sie stehen
+  nur im Passagenindex der Auswertung.
+- **Grenzen:** Die Einschätzung zu den Rechten ist keine Rechtsberatung und wurde nicht juristisch geprüft. Der Gültigkeitsbeginn
+  des Handbuchs ist eine Annahme aus dem Ausgabedatum.
+
+### 20 · Tarifwerte von 4700.00 am Original (1. und 6. Dezember 2026)
+
+- **Datei:** `apps/tarifguard/e2e-live/reference/README.md`.
+- **Umfang:** eine Position in beiden Originalen des BAG und zwei Referenzbilder ihrer Zeile.
+- **Kriterien:** der gedruckte Wert; bei den Bildern der Vergleich mit Seite 25 des Änderungsdokuments.
+- **Ergebnis:** Am 1. Dezember las Erhan die Werte von Hand: 21.6 auf 16.6 Taxpunkte (TP). Am 6. Dezember gab er 2 von 2 Bildern frei, eines
+  mit und eines ohne die Markierungen der Konsole.
+- **Folge:** Der Browsertest erwartet diese Werte und vergleicht die gezeigte Zeile Pixel für Pixel mit den Bildern.
+- **Grenzen:** Eine Zeile einer Ausgabe. Die Bilder gelten nur für dieselbe Browserversion auf derselben Art von Rechner.
+
+## Vergleich der beiden Suchwege
+
+### 21 · Einfache Suche und Agent (21. Dezember 2026)
+
+- **Datei:** [Evidenzseite, «Wie Erhan die Antworten beurteilt hat»](2026-12-21-search-ways/README.md#wie-erhan-die-antworten-beurteilt-hat),
+  [Version 2, massgebend](2026-12-21-search-ways/sheet-erhan.md), [Version 1](2026-12-21-search-ways/sheet-erhan-v1.md) und
+  [Nachtrag](2026-12-21-search-ways/evidenz-nachtrag-erhan-v2.md).
+- **Umfang:** Teil A 36 verschiedene Einheiten, Teil B 6 ganze Antworten, Teil C 81 Paare aus einer Frage und einer weiteren
+  Passage des BAG, mit 27 verschiedenen Passagen. 14 Einheiten legte der Bogen neu vor, 22 von 36 behielten ihr Urteil aus Eintrag 15.
+- **Kriterien:** Teil A wie in Eintrag 15. Teil B: Ist die ganze Antwort vollständig, ist sie brauchbar? Teil C: Fehlt in der
+  Antwort etwas aus dieser Passage? Der Bogen zeigte nicht, welche Suche eine Passage gefunden hatte.
+- **Ergebnis, Teile A und B, in beiden Versionen gleich:** 27 von 27 Einheiten mit Quelle belegt, 25 von 27 passen auch zur Frage.
+  Die 9 Hinweise tragen kein Kreuz, weil der Bogen dort keines verlangte. 6 von 6 Antworten brauchbar, 3 von 6 vollständig.
+- **Ergebnis, Teil C:** bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5), 78 sind nicht nötig (Version 1: 76). Nur
+  die Zeilen C09 und C39 änderten sich.
+
+| Herkunft der Passage | Paare | fehlt, Version 2 | fehlt, Version 1 |
+|---|---|---|---|
+| Nur vom Agenten gefunden, lokal | 18 | 0 | 0 |
+| Nur vom Agenten gefunden, Claude | 51 | 2 | 4 |
+| Einfache Suche, Stichprobe | 20 | 1 | 1 |
+
+  Die beiden Zeilen zum Agenten überschneiden sich, zusammen sind es 61 verschiedene Paare. Die Stichprobe umfasst 20 von 44.
+
+- **Folge:** Die einfache Suche bleibt die Vorgabe. Das folgt aus der vorab festgelegten Regel, weil beide Wege dieselbe Antwort
+  zeigten, und nicht aus Erhans Urteilen. Sein Nachtrag empfiehlt, Folgeänderungen und Evaluationsfristen als eigene Aussagen
+  zu prüfen.
+- **Grenzen:** Version 2 entstand nach einem neuen Blick ins Original und ist kein unabhängiger Erstbefund. Die Antwort zu Paar A
+  galt am 20. Dezember als vollständig (A01, A05, A07 und A11) und hier als unvollständig (B01). Beide Urteile bleiben stehen.
+  Sechs Entwicklungsfragen erlauben keine Aussage über andere Fragen.
+
+## Was niemand beurteilt hat
+
+- **30 Zeilen frischer Läufe vom 17. Dezember** (32 Aussagen): Der [Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet.md) ist
+  leer.
+- **52 Zeilen vom 16. Dezember:** Dieser [Bogen](2026-12-16-source-place/blind-sheet.md) druckt die Aussagen von S2 mit genaueren
+  Quellenorten neu. Beurteilt hat Erhan die frühere Fassung (Eintrag 12).
+- **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
+- **Die 174 Labels vom 13. Dezember** sind die Lesung der Sitzung, die den Code schrieb. Von Erhan stammt nur die
+  Stichprobe in Eintrag 9.
+- **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt.
+
+Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen Menschen gibt es darum nirgends.
+
+## Überschneidungen
+
+Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
+
+- Eintrag 2 betrifft denselben Fall wie der Fall D1 in Eintrag 1, und E1 aus Eintrag 3 braucht dieselbe Passage.
+- Die 20 Urteile aus Eintrag 10, die in S1 stehen, und die 12 aus Eintrag 11 gehören zum selben Satz von 101 Labels.
+- In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
+- In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
+- 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15 und 21 wieder.
+- Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
+
+## Grenzen, die für alle Einträge gelten
+
+**Ein Bewerter, der das System kennt.** Erhan arbeitet am System, hat die Quellen zugelassen und die Fragen und Fälle
+freigegeben. Jede Übereinstimmung eines Prüfmodells mit ihm ist Übereinstimmung mit einem informierten Leser. Ein unabhängiger
+Fachexperte hat nichts davon beurteilt.
+
+**Die Skalen unterscheiden sich.** Dasselbe Wort bedeutet nicht in jedem Bogen dasselbe:
+
+| Einträge | Skala | Gemessen an |
+|---|---|---|
+| 1 und 2 | ja, teilweise, nein | den Passagen, die das Modell erhalten hatte |
+| 3 und 4 | ja, teilweise, nein; dazu Gesamturteil oder «gelöst» | den zitierten Passagen und der Rubrik |
+| 6 bis 8 | ja, teilweise, nein für die ganze Antwort | Pflichtaussagen und zitierten Quellen |
+| 9 | richtig, falsch, in einem Detail falsch | Fakten und Passagen der Aussage |
+| 10 | belegt, teilweise, unbelegt | dem ganzen Kommentar |
+| 11 bis 13 und 16 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
+| 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
+| 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
+
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
+
+## Nachzählen
+
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
+zum Beispiel die Annahmen der Prüfmodelle.
+
+```bash
+python3 docs/evidence/human-ratings/recount.py
+```
+
+Die Einträge 1 bis 8 lassen sich so nicht nachzählen, weil ihre Einzelurteile nicht im Repository liegen. Dort gelten die
+Zusammenfassungen der verlinkten Seiten.

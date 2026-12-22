@@ -430,6 +430,7 @@ agent; the negative result above stands as measured.
   does to the answers.
 - The hand classification is one reader's. The author checks a sample of twelve statements; until then the
   verdicts are unconfirmed.
+  *Added 2026-12-22: the check is done. The author judged the twelve blind on 14 December; 6 of 12 agree exactly, in 4 of 12 the verdict here was too lenient ([human reference](2026-12-14-local-answer-input.md#human-reference-erhans-blind-sample)).*
 - Determinism beyond three identical greedy runs of A1 on the control.
 - Memory beside anything but the API and the console: no browser, no Docker and no second model was open in
   stage 3.
