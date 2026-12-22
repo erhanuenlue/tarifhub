@@ -131,7 +131,7 @@ export function AgentPanel({
   }
 
   const byAttempt = run ? searchesByAttempt(run) : null;
-  // the passages a search found: with several attempts those of the last one, which gave the answer
+  // the passages the searches found: with several attempts those of the last one alone
   const found = run?.passages.filter((p) => p.how === "search") ?? [];
   const foundList = found.length ? (
     <ul className="list-disc pl-5">
