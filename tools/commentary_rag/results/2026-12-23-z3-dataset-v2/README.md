@@ -43,11 +43,11 @@ python3 -I tools/commentary_rag/extractor_v2_decision.py --v1 <runs>/data-v1 --v
 ```
 
 `run.sh` refuses changed inputs and an output that exists, so no arm runs twice. Its commands for training and generation are those
-of 12 December; only `--data` differs. V1 was also scored on its own old reference, from a folder `v1-old/` that links `base/` and
+of 12 December; only `--data` differs. V1 was also scored on its own reference, from a folder `v1-own/` that links `base/` and
 the V1 adapters under the names the older report expects:
 
 ```bash
-python3 -I tools/commentary_rag/extractor_dev_report.py --data <runs>/data-v1 --runs <runs>/v1-old --out <runs>/v1-on-its-old-reference.json
+python3 -I tools/commentary_rag/extractor_dev_report.py --data <runs>/data-v1 --runs <runs>/v1-own --out <runs>/v1-on-its-own-reference.json
 ```
 
 ## Load on the machine
@@ -72,7 +72,7 @@ percent, for a short system process before the span step of V2 seed 0.
 |---|---|
 | `run.sh` | the frozen order of the runs |
 | `report.json` | `extractor_v2_decision.py`: the verdict, all scores, both diagnostics (sentence IDs and positions, no sentence) |
-| `v1-on-its-old-reference.json` | `extractor_dev_report.py` on V1's files; equal to the report of 12 December except for the run times |
+| `v1-on-its-own-reference.json` | `extractor_dev_report.py` on V1's files; equal to the report of 12 December except for the run times |
 | `v1/`, `v2/` with `adapter-seed-<n>/` | `extractor_mlx.py`: `train-log.json`, `adapter_config.json`, `dev-answers.meta.json`; `extractor_v2_runs.py`: `spans.meta.json`, `train-answers.meta.json` |
 | `base/` | the same two generations for the base model |
 | `written-spans.json`, `not-judged.json` | `extractor_v2_recount.py --from-runs`: how often each span was written; the entries of the sentences nobody judged |

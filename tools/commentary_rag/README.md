@@ -1303,6 +1303,7 @@ Two of them are used by the product today (`split/` and `passage_index.py`); the
   `extractor_v2_rows.json` lists every row of V1 and V2 without a sentence, `extractor_rules_v2.py` holds the corrected
   span rules, `extractor_v2_decision.py` and `extractor_v2_runs.py` the comparison frozen in `extractor_v2_freeze.json`,
   `extractor_v2_recount.py` recounts its evidence page and `extractor_sheet_check.py` compares positions over the three
-  language sheets.
+  language sheets. Tests: `test_extractor_rules_v2.py`, `test_extractor_dataset_v2.py`, `test_extractor_v2_decision.py`,
+  `test_extractor_v2_recount.py` and `test_extractor_sheet_check.py`.
 - `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
   (`BEWERTUNGSANLEITUNG.md`), the curator rules for the 2027 test material and its count.

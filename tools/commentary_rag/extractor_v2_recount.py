@@ -90,7 +90,7 @@ class Sources:
 
     def __init__(self, results: Path = RESULTS) -> None:
         self.report = data(results / "report.json")
-        self.old = data(results / "v1-on-its-old-reference.json")
+        self.old = data(results / "v1-on-its-own-reference.json")
         self.published = data(REPEAT / "dev-report.json")
         self.sheets = data(results / "sheet-check.json")
         self.written = data(results / "written-spans.json")
