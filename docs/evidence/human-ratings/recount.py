@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 28 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 29 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -9,7 +9,8 @@ number on the page both end with exit 1. A sheet that contradicts its own copy, 
 raises an error, which is exit 1 too. Entry 15 is counted by its own count_sheet.py, entry 21 by the
 counting function of its own recount. The filled sheets of entries 24 and 25 are compared row by row
 with the blank ones, with the file of the verdicts and, where a row keeps an earlier verdict, with the
-sheet of entry 12.
+sheet of entry 12. Entry 29 is counted from the file of Erhan's marks, which has to agree with the list
+of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there.
 """
 
 from __future__ import annotations
@@ -36,6 +37,8 @@ PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
 VERDICTS = HERE / "open-sheets-erhan.json"
+MARKS = EVIDENCE.parents[1] / "tools/commentary_rag/extractor_v2_marks.json"
+LABELS = EVIDENCE.parents[1] / "tools/commentary_rag/extractor_v2_rows.json"
 IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
 DECIDED_AGAIN = ("Z18",)  # the rows Erhan decided a second time after the state with 42 rows
 DECIDED_SINCE = ("Z48", "Z53")  # the rows he decided a second time after the first state with 53 rows; they name the one in effect
@@ -438,6 +441,26 @@ def entry_28():
     yield from on_one_line(28, FIRST, ["1368.00", "Paar 4700.00 + 1368.00"])
 
 
+def entry_29():
+    names = {"angaben_stimmen": "bestaetigt", "angaben_falsch": "korrigiert", "verwerfen": "verworfen"}
+    marks, rows = data(MARKS)["marken"], data(LABELS)["zeilen"]
+    mine = {m["zeile"]: names[m["urteil"]] for m in marks}
+    same("entry 29: marks and row numbers", len(mine), len(marks))
+    same("entry 29: marks and list of rows", mine, {r["zeile"]: r["urteil"] for r in rows if r["tag"] != "2026-12-20"})
+    c, n, changed = Counter(mine.values()), len(marks), sum(m["geaendert"] for m in marks)
+    corrected, gone = ([str(z) for z, v in mine.items() if v == word] for word in ("korrigiert", "verworfen"))
+    yield BOTH, f"{n} von {len(rows)} Zeilen"
+    yield SECTION, f"{n} Trainingslabels"
+    yield SECTION, f"Zeilen in {len({m['satz_id'] for m in marks})} Sätzen, {changed} als Änderung und {n - changed} als unverändert"
+    yield SECTION, f"Mit den {len(rows) - n} Zeilen aus Eintrag 18"
+    yield BOTH, f"{c['bestaetigt']} bestätigt, {c['korrigiert']} korrigiert, {c['verworfen']} verworfen"
+    yield SECTION, f"Korrigiert sind die Zeilen {', '.join(corrected)}: Sie"
+    yield SECTION, f"Verworfen sind die Zeilen {', '.join(gone)}, weil"
+    yield SECTION, f"behält {sum(r['v2'] is not None for r in rows)} von {len(rows)} Zeilen"
+    yield SECTION, f"Die {len(corrected)} Korrekturen"
+    yield OVERLAP, f"Bei {sum(m['grund'] == 'am_20_12_geprueft' for m in marks)} der {n} Zeilen aus Eintrag 29"
+
+
 # --- entries 24 and 25: the two sheets that stayed blank until 23 December ----------------------------
 
 
@@ -609,7 +632,7 @@ def entry_25():
     yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 29))}
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 30))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

@@ -1,0 +1,228 @@
+{
+ "format": "tarifhub-z3-v2-sheets/1",
+ "geprueft": 21,
+ "verschieden": 8,
+ "gleich_in_allen_drei": 12,
+ "in_keiner_liste": 1,
+ "zeilen": [
+  {
+   "satz_id": "2022-07-01/p3/n12",
+   "paar": "2022-02-01->2022-08-01",
+   "position": "3186.00",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "TP"
+    ],
+    "Français": [
+     "PT"
+    ],
+    "Italiano": [
+     "PT"
+    ]
+   }
+  },
+  {
+   "satz_id": "2022-07-01/p4/n30",
+   "paar": "2022-02-01->2022-08-01",
+   "position": "6241.55",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "TP"
+    ],
+    "Français": [
+     "PT"
+    ],
+    "Italiano": [
+     "PT"
+    ]
+   }
+  },
+  {
+   "satz_id": "2022-07-01/p4/n30",
+   "paar": "2022-02-01->2022-08-01",
+   "position": "6241.56",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "TP"
+    ],
+    "Français": [
+     "PT"
+    ],
+    "Italiano": [
+     "PT"
+    ]
+   }
+  },
+  {
+   "satz_id": "2023-01-01/p3/n9",
+   "paar": "2022-08-01->2023-01-01",
+   "position": "3330.00",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2023-01-01/p3/n9",
+   "paar": "2022-08-01->2023-01-01",
+   "position": "3332.00",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2023-01-01/p4/n27",
+   "paar": "2022-08-01->2023-01-01",
+   "position": "1749.00",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2023-11-01/p3/n12",
+   "paar": "2023-07-01->2023-11-01",
+   "position": "1778.01",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "neu"
+    ],
+    "Français": [
+     "neu"
+    ],
+    "Italiano": [
+     "neu"
+    ]
+   }
+  },
+  {
+   "satz_id": "2023-11-01/p4/n31",
+   "paar": "2023-07-01->2023-11-01",
+   "position": "1778.01",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "neu"
+    ],
+    "Français": [
+     "neu"
+    ],
+    "Italiano": [
+     "neu"
+    ]
+   }
+  },
+  {
+   "satz_id": "2024-01-01/p4/n31",
+   "paar": "2023-11-01->2024-01-01",
+   "position": "6002.04",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2024-01-01/p4/n36",
+   "paar": "2023-11-01->2024-01-01",
+   "position": "1207.00",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n28",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6010.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n28",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6011.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n28",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6012.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n29",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6003.02",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n31",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6010.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n31",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6011.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-01-01/p4/n31",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "6012.08",
+   "benutzt": true,
+   "verschieden": {}
+  },
+  {
+   "satz_id": "2025-07-01/p5/n44",
+   "paar": "2025-01-01->2025-07-01",
+   "position": "3340.00",
+   "benutzt": true,
+   "verschieden": {
+    "Italiano": [
+     "Cumulabilità"
+    ]
+   }
+  },
+  {
+   "satz_id": "2025-07-01/p5/n44",
+   "paar": "2025-01-01->2025-07-01",
+   "position": "3341.00",
+   "benutzt": true,
+   "verschieden": {
+    "Italiano": [
+     "Cumulabilità"
+    ]
+   }
+  },
+  {
+   "satz_id": "2025-07-01/p5/n47",
+   "paar": "2025-01-01->2025-07-01",
+   "position": "1690.00",
+   "benutzt": true,
+   "verschieden": {
+    "Italiano": [
+     "Limitazioni"
+    ]
+   }
+  },
+  {
+   "satz_id": "2025-01-01/p4/n18",
+   "paar": "2024-07-01->2025-01-01",
+   "position": "2346.06",
+   "benutzt": true,
+   "verschieden": {
+    "Deutsch": [
+     "fehlt in beiden"
+    ],
+    "Français": [
+     "fehlt in beiden"
+    ],
+    "Italiano": [
+     "fehlt in beiden"
+    ]
+   }
+  }
+ ]
+}

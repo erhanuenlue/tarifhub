@@ -47,7 +47,10 @@ and run only on Erhan's explicit authorisation.
   [Phase 3 comparison](../../docs/evidence/2026-11-21-phase3-E-comparison.md) and the
   [change brief](../../docs/evidence/2026-11-30-change-brief.md).
 - The Z3 LoRA experiment (change extractor, base against LoRA):
-  [`docs/evidence/2026-12-03-z3-change-extractor.md`](../../docs/evidence/2026-12-03-z3-change-extractor.md).
+  [`docs/evidence/2026-12-03-z3-change-extractor.md`](../../docs/evidence/2026-12-03-z3-change-extractor.md) on data set V1
+  (the three seeds find 2, 0 and 1 of 17 development entries) and
+  [`docs/evidence/2026-12-23-z3-dataset-v2.md`](../../docs/evidence/2026-12-23-z3-dataset-v2.md) on V2, corrected by hand
+  (0, 7 and 10 of 17; V2 against V1: not decidable).
 - The recorded evaluation in aggregate:
   [arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
 
@@ -1301,5 +1304,12 @@ Two of them are used by the product today (`split/` and `passage_index.py`); the
 - `ocr_compare/`: the Z1 parser comparison (ADR-032), with its own README and scratch environments.
 - `change_extractor.py`, `extractor_*.py`, `templates/`: the Z3 change extractor (ADR-033, ADR-034);
   training and export need scratch environments (MLX, llama.cpp), listed in the evidence page.
+  Data set V2 (23 December 2026): `extractor_dataset_v2.py` builds it from Erhan's marks (`extractor_v2_marks.json`),
+  `extractor_v2_rows.json` lists every row of V1 and V2 without a sentence, `extractor_rules_v2.py` holds the corrected
+  span rules, `extractor_v2_decision.py` and `extractor_v2_runs.py` the comparison frozen in `extractor_v2_freeze.json`,
+  `extractor_v2_recount.py` recounts its evidence page and compares the freeze record, and the files under its `files`
+  and `code_at_run`, with those of the runs, and `extractor_sheet_check.py` compares positions over the three language
+  sheets. Tests: `test_extractor_rules_v2.py`, `test_extractor_dataset_v2.py`, `test_extractor_v2_decision.py`,
+  `test_extractor_v2_recount.py` and `test_extractor_sheet_check.py`.
 - `z4/`: the Z4/Z5 evaluation preparation; its README, the rater instructions
   (`BEWERTUNGSANLEITUNG.md`), the curator rules for the 2027 test material and its count.

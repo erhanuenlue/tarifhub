@@ -1,5 +1,7 @@
 # Z3 change extractor: matched base-versus-LoRA comparison on the dev families (exploratory)
 
+**Added 23 December 2026:** This page describes version 1 of the data set (V1); its text and numbers stay as they are. Erhan has since checked all 132 labels. In V1 five labels, the reasons of rows 83 and 93 and the sentence cuts of three rows (17, 18 and 22) were found to be wrong. The corrected version V2 and its comparison with V1, «nicht entscheidbar», are on [a page of their own](2026-12-23-z3-dataset-v2.md).
+
 Run of 2 December 2026 on the M1 Pro (32 GB), local models only, USD 0: no provider, API or cloud GPU was called. Everything below was computed from the frozen split (`tools/commentary_rag/split/`, `split.json` SHA-256 `01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c`, verified before every step) and the probe records of 1 December 2026 (`finetune-probe/derived/records.json`, SHA-256 `f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df`, rebuilt byte for byte from the public BAG documents by `tools/commentary_rag/probe_records/`). No model saw a sentence of a test family or anything of the sealed 2027 material; the test evaluation is written and frozen, not run. Decisions are in [ADR-033](../adr/033-local-models.md) and [ADR-034](../adr/034-change-extractor.md) (both Proposed).
 
 **Result: H2 is not decidable on this material, and the dev comparison says why.** The three LoRA seeds answer in the contract's format every time (11 of 11) but return almost nothing: 2, 0 and 1 of the 17 dev gold entries. The base finds none under the frozen contract, because it writes `art` as a string, and 4 of 17 when that one format slip is forgiven. The dev families carry one kind of change only (text, 17 of 17), fewer than 20 gold entries, so rule H2 reports "nicht entscheidbar" even before the test; the five test families hold enumeration sentences only, so H2 is not decidable on the pre-2026 holdout either. The adapters do not even reproduce their own training data: seed 0 answers non-empty on 7 of its 66 training sentences, whose targets are non-empty in 55 cases, although the training loss fell to about 0.14. Measured with the reloaded adapter, teacher-forced, at the one token where the answer either opens a record or closes the list: the gold token is the most probable in 8 of the 55 positive training sentences (base model: 27 of 55) and in 1 of the 10 positive dev sentences (base: 5 of 10); the negatives are right in 11 of 11. A plausible reading, not tested as a cause: fine-tuning taught the format (mean loss over the gold answers 0.82 for the base, 0.13 for the adapter) and moved that one decision towards abstention. The exported adapter (GGUF f16 and Q8_0, served by Ollama) answers byte for byte like the native MLX adapter on all 13 dev sentences and on 63 of 66 train sentences.
@@ -132,6 +134,8 @@ What follows for this page:
 
 Every test gold span is to be checked by hand before the test run (ZB1); no test gold has been built.
 
+**Added 23 December 2026:** Erhan checked the other 104 rows on 22 and 23 December: 96 confirmed, 5 corrected, 3 discarded. So V1 has five wrong labels (rows 98, 101, 130, 131 and 132, called unchanged), two reasons that explain an earlier decision (rows 83 and 93) and three rows with a wrong sentence cut (17, 18 and 22). The corrected data set is [V2](2026-12-23-z3-dataset-v2.md), with its own hashes and runs.
+
 ## Limits
 
 - Dev measures one kind: a constant "text" answer would be perfect on `art`, and a three-kind adapter is not tested at all. The dev comparison is development evidence on 4 families and 17 entries, not an H2 result.
@@ -191,6 +195,7 @@ What would test the causes of the abstention is named under Limits: a configurat
 Added 12 December 2026.
 
 - **Adapted modules:** the adapter configuration of the repeat run (`tools/commentary_rag/results/2026-12-12-z3-repeat/adapter-seed-0/adapter_config.json`) sets rank 8, scale 20, dropout 0, 8 layers and 66 training items and names no target modules; `extractor_mlx.py` calls `linear_to_lora_layers` without a `keys` entry, so the library default applies. The adapted module names are not recorded in the repository. Read from the source of mlx-lm 0.32.2, not from the adapter weights (which are not committed): without `keys`, `mlx_lm/tuner/utils.py` converts every linear and embedding module of the last `num_layers` decoder blocks, and a decoder block of `mlx_lm/models/qwen3.py` holds the linear modules `self_attn.q_proj`, `self_attn.k_proj`, `self_attn.v_proj`, `self_attn.o_proj`, `mlp.gate_proj`, `mlp.up_proj` and `mlp.down_proj` (no embedding). By that reading these seven projections in the last 8 blocks were adapted; the weights file of a run would confirm it. Checked again on 2026-12-20: the repeat run's `adapter_config.json` and `train-log.json` name no module and no count of trainable parameters, and a search of this Apple M1 Pro (32 GB) on 2026-12-20 found the adapter weights of neither run, so the reading from the library source is all there is.
+- **Adapted modules, read from the weights on 23 December 2026:** the three V1 adapters were trained again that day as the control for [V2](2026-12-23-z3-dataset-v2.md) and came out with the SHA-256 of 12 December. Each `adapters.safetensors` holds 112 tensors, `lora_a` and `lora_b` for seven modules in the last 8 of the 36 decoder blocks (`model.layers.28` to `model.layers.35`): `self_attn.q_proj`, `self_attn.k_proj`, `self_attn.v_proj`, `self_attn.o_proj`, `mlp.gate_proj`, `mlp.up_proj` and `mlp.down_proj`, together 3,670,016 parameters. This confirms the reading from the library source.
 
 ## Labelling criteria
 
@@ -217,6 +222,8 @@ The BAG's website links its legal notice in the footer ("Rechtliches") to the no
 What this leaves open: the assessment is the author's and was not checked by a lawyer. Whether a single commentary qualifies as a report under letter c was not checked document by document. The adapters and the dataset files stay unpublished as before (the weights and the JSONL files are not committed; the records are rebuilt from the public documents by `tools/commentary_rag/probe_records/`).
 
 ## Where each part is
+
+**Added 23 December 2026:** The corrected data set, named below as a later ticket, exists as [V2](2026-12-23-z3-dataset-v2.md). It corrects five labels, the reasons of rows 83 and 93 and the sentence cuts of three rows (17, 18 and 22) that were found to be wrong in V1. The adapted modules are now read from the weights (section "What this page does not yet record").
 
 | Item asked for | Where | What is missing |
 |---|---|---|

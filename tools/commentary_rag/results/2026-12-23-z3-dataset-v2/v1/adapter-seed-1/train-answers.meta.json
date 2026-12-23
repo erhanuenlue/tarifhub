@@ -1,0 +1,9 @@
+{
+ "command": "train-answers",
+ "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+ "adapter": "v1/adapter-seed-1",
+ "version": "v1",
+ "items": 66,
+ "answers": 66,
+ "wall_s": 92.2
+}

@@ -1,0 +1,131 @@
+== base-generate | start 2026-12-23T10:47:52Z | load { 1.92 2.11 3.24 } | waited 0s
+ 15.0 T3 Code (Beta) Helper (Renderer)
+  7.7 iTerm2
+  7.6 T3 Code (Beta)
+== base-generate | end 2026-12-23T10:48:27Z
+== base-spans | start 2026-12-23T10:48:27Z | load { 1.80 2.03 3.15 } | waited 0s
+  8.2 WindowServer
+  8.1 iTerm2
+  4.3 T3 Code (Beta) Helper (Renderer)
+== base-spans | end 2026-12-23T10:49:27Z
+== v1-train-seed-0 | start 2026-12-23T10:49:27Z | load { 1.10 1.79 2.99 } | waited 0s
+ 10.7 iTerm2
+  6.4 WindowServer
+  3.2 macmon
+== v1-train-seed-0 | end 2026-12-23T10:57:22Z
+== v1-generate-seed-0 | start 2026-12-23T10:57:22Z | load { 0.84 1.02 2.06 } | waited 0s
+  6.9 iTerm2
+  1.3 iStat Menus Menubar
+  1.1 macmon
+== v1-generate-seed-0 | end 2026-12-23T10:57:44Z
+== v1-spans-seed-0 | start 2026-12-23T10:57:44Z | load { 0.67 0.96 2.02 } | waited 0s
+  6.1 iTerm2
+  3.3 system_profiler
+  2.1 WindowServer
+== v1-spans-seed-0 | end 2026-12-23T10:58:44Z
+== v1-train-answers-seed-0 | start 2026-12-23T10:58:44Z | load { 0.40 0.83 1.90 } | waited 0s
+ 10.8 iTerm2
+  2.0 macmon
+  1.5 WindowServer
+== v1-train-answers-seed-0 | end 2026-12-23T11:00:26Z
+== v1-train-seed-1 | start 2026-12-23T11:00:26Z | load { 0.99 0.99 1.84 } | waited 0s
+  9.0 iTerm2
+  2.8 macmon
+  1.9 WindowServer
+== v1-train-seed-1 | end 2026-12-23T11:08:17Z
+== v1-generate-seed-1 | start 2026-12-23T11:08:17Z | load { 0.54 0.64 1.30 } | waited 0s
+  6.0 iTerm2
+  1.9 WindowServer
+  1.2 cfprefsd
+== v1-generate-seed-1 | end 2026-12-23T11:08:36Z
+== v1-spans-seed-1 | start 2026-12-23T11:08:36Z | load { 0.62 0.65 1.28 } | waited 0s
+  9.3 iTerm2
+  1.6 WindowServer
+  0.2 Claude Helper
+== v1-spans-seed-1 | end 2026-12-23T11:09:36Z
+== v1-train-answers-seed-1 | start 2026-12-23T11:09:36Z | load { 0.66 0.66 1.24 } | waited 0s
+  6.9 iTerm2
+  1.3 powermetrics
+  1.0 WindowServer
+== v1-train-answers-seed-1 | end 2026-12-23T11:11:09Z
+== v1-train-seed-2 | start 2026-12-23T11:11:09Z | load { 0.61 0.64 1.17 } | waited 0s
+  8.6 iTerm2
+  3.1 macmon
+  2.0 WindowServer
+== v1-train-seed-2 | end 2026-12-23T11:19:00Z
+== v1-generate-seed-2 | start 2026-12-23T11:19:00Z | load { 0.67 1.19 1.24 } | waited 0s
+  8.3 iTerm2
+  3.1 WindowServer
+  3.0 macmon
+== v1-generate-seed-2 | end 2026-12-23T11:19:20Z
+== v1-spans-seed-2 | start 2026-12-23T11:19:20Z | load { 0.83 1.20 1.24 } | waited 0s
+  8.1 iTerm2
+  1.0 macmon
+  0.9 WindowServer
+== v1-spans-seed-2 | end 2026-12-23T11:20:21Z
+== v1-train-answers-seed-2 | start 2026-12-23T11:20:21Z | load { 0.50 1.04 1.18 } | waited 0s
+  6.3 iTerm2
+  2.5 WindowServer
+  0.5 T3 Code (Beta) Helper
+== v1-train-answers-seed-2 | end 2026-12-23T11:21:55Z
+== v2-train-seed-0 | start 2026-12-23T11:21:55Z | load { 0.84 1.01 1.15 } | waited 0s
+  7.1 iTerm2
+  5.2 powermetrics
+  1.0 WindowServer
+== v2-train-seed-0 | end 2026-12-23T11:29:41Z
+== v2-generate-seed-0 | start 2026-12-23T11:29:41Z | load { 0.50 0.74 0.96 } | waited 0s
+  5.5 iTerm2
+  1.3 powermetrics
+  0.4 WindowServer
+== v2-generate-seed-0 | end 2026-12-23T11:30:01Z
+== v2-spans-seed-0 | start 2026-12-23T11:30:01Z | load { 0.57 0.74 0.96 } | waited 0s
+ 36.3 history
+  8.9 iTerm2
+  7.0 iStat Menus Menubar
+== v2-spans-seed-0 | end 2026-12-23T11:31:01Z
+== v2-train-answers-seed-0 | start 2026-12-23T11:31:01Z | load { 0.76 0.75 0.94 } | waited 0s
+  7.1 iTerm2
+  1.2 iStat Menus Menubar
+  1.0 WindowServer
+== v2-train-answers-seed-0 | end 2026-12-23T11:32:34Z
+== v2-train-seed-1 | start 2026-12-23T11:32:34Z | load { 0.60 0.75 0.92 } | waited 0s
+  6.5 iTerm2
+  4.0 launchd
+  1.9 powermetrics
+== v2-train-seed-1 | end 2026-12-23T11:40:20Z
+== v2-generate-seed-1 | start 2026-12-23T11:40:20Z | load { 0.94 0.67 0.77 } | waited 0s
+  7.1 iTerm2
+  3.1 powermetrics
+  1.5 Python
+== v2-generate-seed-1 | end 2026-12-23T11:40:47Z
+== v2-spans-seed-1 | start 2026-12-23T11:40:47Z | load { 0.96 0.69 0.78 } | waited 0s
+  8.7 iTerm2
+  2.1 powermetrics
+  1.7 WindowServer
+== v2-spans-seed-1 | end 2026-12-23T11:41:47Z
+== v2-train-answers-seed-1 | start 2026-12-23T11:41:47Z | load { 0.62 0.65 0.75 } | waited 0s
+  8.0 iTerm2
+  1.4 macmon
+  1.0 WindowServer
+== v2-train-answers-seed-1 | end 2026-12-23T11:43:50Z
+== v2-train-seed-2 | start 2026-12-23T11:43:50Z | load { 1.06 0.83 0.81 } | waited 0s
+  9.1 iTerm2
+  2.8 powermetrics
+  1.6 macmon
+== v2-train-seed-2 | end 2026-12-23T11:51:36Z
+== v2-generate-seed-2 | start 2026-12-23T11:51:36Z | load { 0.95 0.74 0.74 } | waited 0s
+  8.4 iTerm2
+  7.9 Claude
+  3.5 trustd
+== v2-generate-seed-2 | end 2026-12-23T11:52:18Z
+== v2-spans-seed-2 | start 2026-12-23T11:52:18Z | load { 1.03 0.81 0.77 } | waited 0s
+  7.3 iTerm2
+  3.3 powermetrics
+  1.0 WindowServer
+== v2-spans-seed-2 | end 2026-12-23T11:53:19Z
+== v2-train-answers-seed-2 | start 2026-12-23T11:53:19Z | load { 0.78 0.78 0.76 } | waited 0s
+ 10.3 iTerm2
+  4.5 macmon
+  2.9 WindowServer
+== v2-train-answers-seed-2 | end 2026-12-23T11:56:16Z
+== done | 2026-12-23T11:56:17Z
