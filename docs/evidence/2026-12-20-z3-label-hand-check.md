@@ -512,4 +512,4 @@ Date: 2026-12-20
 
 Count: 15 of 28 `richtig`, 13 `korrigieren`, 0 `verwerfen`.
 
-Added 23 December 2026: Erhan judged the other 104 rows on 22 and 23 December. The data set with all 132 judgements is [V2](2026-12-23-z3-dataset-v2.md).
+Added 23 December 2026: Erhan judged the other 104 rows on 22 and 23 December. The data set corrected by all 132 judgements is [V2](2026-12-23-z3-dataset-v2.md); it keeps 129 of the rows.

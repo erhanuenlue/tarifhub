@@ -1,4 +1,4 @@
-"""Recounts every number of the evidence page on data set V2 from the committed files.
+"""Compares the evidence page on data set V2 with the committed files, and those with the runs.
 
     python3 tools/commentary_rag/extractor_v2_recount.py          # exit 1 on any difference
     python3 tools/commentary_rag/extractor_v2_recount.py --write  # renew the tables of the page
@@ -7,12 +7,17 @@
 The last form counts, from the answers and data files that are not committed, how often each span was
 written (``written-spans.json``) and what the sentences nobody judged hold (``not-judged.json``).
 
+Every form first compares the frozen files and the freeze record with the runs
+(:func:`frozen_changes`).
+
 Sources: the reports, logs and the sheet check in ``results/2026-12-23-z3-dataset-v2/``, the ledger, the
 marks, the hand-check page and the freeze file. A table of the page stands between
-``<!-- recount: name -->`` and ``<!-- /recount -->`` and must be the one this script builds. In the text,
-every sentence part of :func:`phrases` must stand on the page, and after these parts, the tables, code,
-links, dates and the names in ``NAMES`` are taken out, no digit may be left: a number nobody counts
-is a difference too.
+``<!-- recount: name -->`` and ``<!-- /recount -->``, once, and must be the one this script builds. In the
+text, every sentence part of :func:`phrases` must stand on the page; the verdict comes from the report and
+the rule from the freeze record. After these parts, the tables and what ``_NOT_COUNTED`` lists (code,
+links, dates, names, the times of the commits) are taken out, no digit and no verdict may be left: a
+number nobody counts is a difference too. What the page says in words alone is compared only as far as
+:func:`facts` goes.
 """
 
 from __future__ import annotations
@@ -33,6 +38,8 @@ import extractor_v2_decision as dec
 HERE = Path(__file__).resolve().parent
 RESULTS = HERE / "results" / "2026-12-23-z3-dataset-v2"
 REPEAT = HERE / "results" / "2026-12-12-z3-repeat"
+RUN_COMMIT = "4651dcf9"
+FREEZE_SHA256 = "b4668745418343574ac2c180ec5571212802472da6d9b9d06aa4e7c9d11aebae"  # on RUN_COMMIT
 PAGE = HERE.parents[1] / "docs" / "evidence" / "2026-12-23-z3-dataset-v2.md"
 ARMS = ("base", *(f"{v}-seed-{s}" for v in dec.VERSIONS for s in dec.SEEDS))
 LABEL = {"base": "base model", "regex": "regex"} | {
@@ -43,6 +50,11 @@ CONTROLS = {
     "erste_100": "first 100 characters",
     "regel_v1": "rule E of V1",
     "regel_neu": "corrected rule E",
+}
+ENGLISH = {
+    "besser": "better",
+    "nicht besser": "not better",
+    "nicht entscheidbar": "not decidable",
 }
 FIELDS = {
     "beleg": "Evidence span",
@@ -83,6 +95,25 @@ def signed(value: float, digits: int = 2) -> str:
 
     text = f"{value:+.{digits}f}"
     return text[1:] if float(text) == 0 else text
+
+
+def frozen_changes() -> list[str]:
+    """The freeze record, and each file it names under ``files`` or ``code_at_run``, that is not the
+    one of the runs. The frozen evaluation script checks ``code_at_run`` before the runs but not when
+    it writes the report, and it does not notice every edit of the record."""
+
+    keep = f"the published result belongs to {RUN_COMMIT}: restore the file, do not renew the hash"
+    out = []
+    if v2.ds.sha256_file(dec.FREEZE_FILE) != FREEZE_SHA256:
+        out.append(f"{dec.FREEZE_FILE.name} changed; {keep}")
+    record = data(dec.FREEZE_FILE)
+    out += [
+        f"{name} is not the file in the freeze record ({key}); {keep}"
+        for key in ("files", "code_at_run")
+        for name, digest in record[key].items()
+        if v2.ds.sha256_file(HERE / name) != digest
+    ]
+    return out
 
 
 class Sources:
@@ -422,11 +453,78 @@ def _sizes(s: Sources) -> str:
     return table(head, rows)
 
 
+def reason_rows(s: Sources) -> tuple[list[int], list[int]]:
+    """The rows V2 keeps whose reason only V1 has, and those whose reason only V2 has."""
+
+    kept = [r for r in s.rows if r["v2"] is not None]
+    pairs = [(r["zeile"], r["v1"]["begruendung"], r["v2"]["begruendung"]) for r in kept]
+    lost = [row for row, old, new in pairs if old is not None and new is None]
+    gained = [row for row, old, new in pairs if old is None and new is not None]
+    return lost, gained
+
+
+def rule_text(s: Sources) -> list[str]:
+    """The rule of the freeze record in full, one part per verdict, as the page quotes it."""
+
+    parts = re.split(r"(?:^|(?<=\. ))(nicht besser|besser|nicht entscheidbar): ", s.freeze["rule"])
+    rule = dict(zip(parts[1::2], parts[2::2], strict=True))
+    if set(rule) != set(ENGLISH):
+        raise ValueError("the rule does not name the three verdicts once each")
+    return [f"**{verdict}:** {text.strip()}" for verdict, text in rule.items()]
+
+
+def _arms(names: list[str]) -> str:
+    """Arms of one version by name: "V2 seed 2", "V2 seeds 1 and 2"."""
+
+    (version,) = {n[:2] for n in names}
+    seeds = [n[-1] for n in names]
+    if len(seeds) == 1:
+        return f"{version.upper()} seed {seeds[0]}"
+    return f"{version.upper()} seeds {_row_list(seeds)}"
+
+
+def _seed_phrases(s: Sources) -> list[str]:
+    """What the text says of single adapters, each named by the source and not by the text."""
+
+    arms, long = s.report["arme"], s.report["aufzaehlungen"]
+    own = {a: x["eigene_daten"] for a, x in s.report["diagnose_training"].items()}
+    mine = [f"v2-seed-{x}" for x in dec.SEEDS]
+    slip = s.report["art_vergeben"]["base"]["gefunden"]
+    n = s.report["referenz"]["eintraege"]
+    below = [a for a in mine if arms[a]["gefunden"] < slip]
+    above = [a for a in mine if arms[a]["gefunden"] > slip]
+    most = max(x["mit_eintrag"] for a, x in own.items() if a not in mine)
+    far = [a for a in mine if own[a]["mit_eintrag"] > most]
+    little = [a for a in mine if a not in far]
+    (extra,) = [a for a in ARMS if arms[a]["ausgegeben"] > arms[a]["gefunden"]]
+    (finder,) = [a for a in ARMS if long[a]["gefunden"]]
+    (broken,) = [a for a in own if own[a]["ungueltig"]]
+    better = [
+        a
+        for a in mine
+        if min(arms[a]["beleg_f1_ganzer_satz"], arms[a]["beleg_f1_erste_100"])
+        > arms[a]["beleg_f1"]
+    ]
+    first, last = dec.SEEDS[0], dec.SEEDS[-1]
+    return [
+        f"V1 seeds {first} to {last} (trained again as the control), V2 seeds {first} to {last}",
+        f"{_arms([extra])} also names a change in the only development sentence without one",
+        f"finds {slip} of {n} once the slip is forgiven: more than every V1 seed and {_arms(below)}, "
+        f"fewer than {_arms(above)}",
+        f"Of the seven models, only {_arms([finder])} finds anything there: "
+        f"{long[finder]['gefunden']} of {long[finder]['eintraege']}",
+        f"For {_arms(better)} both controls beat the adapter's own spans",
+        f"{_arms(far)} answer far more of what they were trained on, {_arms(little)} as little as V1",
+        f"{_arms([broken])} pays with {own[broken]['ungueltig']} answers of its own "
+        f"{own[broken]['saetze']} that break the contract",
+    ]
+
+
 def phrases(s: Sources) -> list[str]:
-    """Every part of the text that states a count, built from the sources."""
+    """Every part of the text that states a count, a verdict or the rule, built from the sources."""
 
     report, decision = s.report, s.report["entscheid"]
-    arms, forgiven = report["arme"], report["art_vergeben"]
+    arms = report["arme"]
     n = report["referenz"]["eintraege"]
     sentences = report["referenz"]["saetze"]
     found = {a: arms[a]["gefunden"] for a in arms}
@@ -456,7 +554,12 @@ def phrases(s: Sources) -> list[str]:
         for a, e in (("v2-seed-1", 100), ("v2-seed-2", 120))
     }
     shared = training["v2-seed-0"]["gemeinsame_saetze"]
-    broken = training["v2-seed-2"]["eigene_daten"]
+    lost, gained = reason_rows(s)
+    (without,) = [z for z in lost if z not in back]
+    if {m["zeile"]: m["grund"] for m in s.marks["marken"]}[without] != v2.NO_REASON:
+        raise ValueError(f"row {without} lost its reason without a mark of his")
+    marked = agreement(s, "begruendung", groups["alle"])["regel_neu"]
+    mentions = s.sheets["zeilen"]
     unused = s.not_judged
     reasons = sum(x["mit_grund"] for x in unused.values())
     if {
@@ -466,16 +569,22 @@ def phrases(s: Sources) -> list[str]:
         "ohne_aenderung": 0,
     } != s.ledger["umfang"]["v2"]["train_aufzaehlungen"]:
         raise ValueError("the sentences nobody judged differ from the ledger")
+    verdict = decision["urteil"]
+    (h2,) = {x["verdict"] for x in report["h2_zur_illustration"].values()}
+    hypothesis = s.freeze["hypothesis"]
     return [
+        f"**The result is «{verdict}» ({ENGLISH[verdict]}):**",
+        f"it says «{h2}» for both versions",
+        *rule_text(s),
+        f"The hypothesis was: {hypothesis[0].lower()}{hypothesis[1:]}",
+        *_seed_phrases(s),
         f"{sentences} sentences with at most three position codes, from {len(report['referenz']['eintraege_je_familie'])} families",
         f"The gold entry (sentence and position): {n}, all of one kind",
         f"The mean gain is {f3(means['gefunden'])} in found entries and {f3(means['beleg_f1'])} in evidence F1, both above the required 0.05",
         f"The {decision['zusaetzliche_eintraege']} entries that a V2 seed finds",
         f"does not come from all {len(decision['familien_der_zusaetzlichen'])} families",
         f"Seed 0 falls from {found['v1-seed-0']} of {n} to {found['v2-seed-0']} of {n}",
-        f"finds {forgiven['base']['gefunden']} of {n} once the slip is forgiven",
         f"The two longer development sentences ({long['base']['eintraege']} entries)",
-        f"which finds {long['v2-seed-2']['gefunden']} of {long['v2-seed-2']['eintraege']}",
         "there are fewer than 20 gold entries and three kinds of change without any",
         f"over all {n} entries. An entry that was not found counts 0",
         "or its first 100 characters in place of the adapter's own span",
@@ -487,16 +596,17 @@ def phrases(s: Sources) -> list[str]:
         f"and seed 2 wrote 120 {end['v2-seed-2', 120]} times out of {sum(written['v2-seed-2'].values())}",
         f"Of the {total} spans, {sum(c for k, c in all_written if 'ausserhalb' in k)} end after the end",
         f"On the {shared['saetze']} training sentences whose text is the same",
-        f"with {broken['ungueltig']} answers of its own {broken['saetze']} that break the contract",
         f"their mean F1 is {f3(-spans['regel']['mittlere_differenz'])} below V1's",
         f"the mean is {f3(-spans['regel']['mittel_v2_minus_ganzer_satz'])} below the whole sentence",
         "at least 20 percent of the derived labels",
-        f"Erhan checked all {len(s.rows)} labels in use: {len(first)} on 20 December 2026",
+        f"Erhan checked all {len(s.rows)} labels in use, the rows of V1: {len(first)} on 20 December 2026",
         f"the other {len(second)} on 22 and 23 December",
         f"rows {_row_list(corrected)}. V1 called them unchanged",
         f"rows {_row_list(gone)}. They stand in two sentences",
         f"in rows {_row_list(back)} the reason in the sentence explains an earlier decision",
         *_sheet_phrases(s),
+        f"compared the {s.sheets['geprueft']} mentions V1 calls unchanged, which cover "
+        f"{len({r['position'] for r in mentions})} different positions",
         f"confirms his {len(corrected)} corrections and finds no further one",
         f"the {len(corrected)} corrected rows are change records, the sentence of rows {_row_list(gone[:2])} is gone, "
         f"and of the sentence of rows {gone[2]} and {gone[2] + 1} only the part from character "
@@ -510,21 +620,24 @@ def phrases(s: Sources) -> list[str]:
         f"rule E misses {evidence[1] - evidence[0]} of {evidence[1]} spans",
         f"the {len(groups['neu'])} rows whose sentence holds none of the {len(first)} rows",
         f"Left out are the {len(corrected)} corrected rows and, for the reasons, rows {_row_list(back)}",
-        f"For {kept} of the {len(groups['alle']) - len(back)} reasons",
+        f"Of the {marked[1]} reason judgements, {marked[3]} mark a span; the others say that the sentence gives no reason",
+        f"For {kept} of the {marked[1]} Erhan kept his answer",
         f"{n} gold entries in {len(report['referenz']['eintraege_je_familie'])} families, "
         f"{max(report['referenz']['eintraege_je_familie'].values())} of them in one family",
         f"V2's seeds find {_seeds(found, 'v2')} entries",
-        f"V2 changes spans, {len(corrected)} labels and {len(gone) - 1} sentences and takes {len(back)} reasons out",
+        f"V2 changes spans, {len(corrected)} labels and {len(gone) - 1} sentences, takes the reason out of "
+        f"{len(lost)} rows it keeps and adds one in {len(gained)}",
+        f"V2 has no reason where V1 had one in rows {_row_list(lost)}, and one where V1 had none in rows "
+        f"{_row_list(gained)}. In row {without} Erhan marked that the sentence gives none",
+        f"V2 keeps {len(s.rows) - len(gone)} of the {len(s.rows)} rows",
         f"falls from {v1['ohne_aenderung']} of {v1['saetze']} to {new['ohne_aenderung']} of {new['saetze']}",
-        "Nobody else checked the 132 rows",
+        f"Nobody else checked the {len(s.rows)} rows",
         "misses the amendment sheet of 1778.01",
         f"more than the {len(first)} rows",
         f"which are among the {len(groups['alle'])}",
         f"V2's {_seeds(found, 'v2')} found entries and V1's "
         + _seeds({a: x["eigene_daten"]["mit_eintrag"] for a, x in training.items()}, "v1")
         + " answered training sentences",
-        "every seed's difference is above 0 and the mean difference is at least 0.05",
-        "the mean difference is 0 or below in at least one",
         f"freeze version {s.freeze['version']} of {s.freeze['frozen_at'][11:19]}",
         *_order_phrases(s),
     ]
@@ -536,7 +649,6 @@ def facts(s: Sources) -> None:
     report, arms = s.report, s.report["arme"]
     training = {a: x["eigene_daten"] for a, x in report["diagnose_training"].items()}
     checks = {
-        "the verdict": report["entscheid"]["urteil"] == "nicht entscheidbar",
         "one failed condition": [
             k for k, ok in report["entscheid"]["bedingungen"].items() if not ok
         ]
@@ -580,7 +692,7 @@ def facts(s: Sources) -> None:
         ),
         "the published V1 figures again": _without_runtime(s.old)
         == _without_runtime(s.published),
-        "all runs on one commit": s.environment.startswith("commit 4651dcf9"),
+        "all runs on one commit": s.environment.startswith(f"commit {RUN_COMMIT}"),
     }
     wrong = [name for name, ok in checks.items() if not ok]
     if wrong:
@@ -609,7 +721,6 @@ def _sheet_phrases(s: Sources) -> list[str]:
     if len(new) + len(italian) + len(value) != s.sheets["verschieden"]:
         raise ValueError("the sheet check has another kind of difference")
     return [
-        f"the {s.sheets['geprueft']} positions V1 calls unchanged",
         f"{s.sheets['gleich_in_allen_drei']} are equal in all three, and "
         f"{s.sheets['in_keiner_liste']} ({', '.join(absent)}) stands in neither list",
         f"The other {s.sheets['verschieden']} differ",
@@ -652,7 +763,6 @@ _NOT_COUNTED = (
     r"\| \d\d:\d\d:\d\d \|",  # the times of the commits
     r"\b(?:V[12]|Z3|H2|F1|ADR-034)\b",
     r"Interim report 1 \(4\.1\)",
-    r"\b[Ss]eeds? \d(?: (?:to|and) \d)?\b",
     r"Apple M1 Pro, 32 GB",
     r"USD 0\b",
     r"[Ii]ssue #257|pull request #256",
@@ -667,9 +777,11 @@ def differences(page: str, s: Sources) -> list[str]:
     facts(s)
     out = []
     built = tables(s)
-    stated = dict(_BLOCK.findall(page))
-    out += [f"table {k} is missing" for k in built if k not in stated]
-    out += [f"table {k} differs" for k, t in stated.items() if built[k] != t.strip()]
+    stated = _BLOCK.findall(page)
+    times = Counter(k for k, _ in stated)
+    out += [f"table {k} is missing" for k in built if k not in times]
+    out += [f"table {k} stands {n} times" for k, n in times.items() if n > 1]
+    out += [f"table {k} differs" for k, t in stated if built.get(k) != t.strip()]
     text = " ".join(_BLOCK.sub(" ", page).replace("\n> ", "\n").split())
     rest = text
     for phrase in sorted(phrases(s), key=len, reverse=True):
@@ -683,6 +795,10 @@ def differences(page: str, s: Sources) -> list[str]:
         f"nobody counts «{m[0].strip()}»"
         for m in re.finditer(r"(?:\S+ ){0,4}\S*\d\S*(?: \S+){0,3}", rest)
     ]
+    out += [
+        f"a verdict the report does not give: «{m[0].strip()}»"
+        for m in re.finditer(rf"(?:\S+ ){{0,4}}\S*(?:{'|'.join(ENGLISH)})\S*(?: \S+){{0,3}}", rest)
+    ]
     return out
 
 
@@ -693,6 +809,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--write", action="store_true")
     parser.add_argument("--from-runs", type=Path, help="a runs folder")
     args = parser.parse_args(argv)
+    changed = frozen_changes()
+    if changed:
+        print(*changed, f"{len(changed)} frozen file(s) changed", sep="\n")
+        return 1
     if args.from_runs:
         for name, count in (("written-spans", written_spans), ("not-judged", not_judged)):
             text = json.dumps(count(args.from_runs), ensure_ascii=False, indent=1)

@@ -241,6 +241,32 @@ def test_the_run_checks_both_datasets_before_its_first_step(tmp_path: Path) -> N
     assert sorted(p.name for p in tmp_path.iterdir()) == ["data-v1", "data-v2"]
 
 
+@pytest.mark.parametrize("name", ["dev.jsonl", "train.jsonl"])
+def test_a_sound_v1_does_not_cover_for_v2(
+    name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The check before the runs, on invented datasets: V1 as pinned, one file of V2 changed."""
+
+    files = ("counts.json", "dev.jsonl", "train.jsonl")
+    pins = dict.fromkeys(files, hashlib.sha256(b"").hexdigest())
+    folders = {v: tmp_path / f"data-{v}" for v in dec.VERSIONS}
+    for version, folder in folders.items():
+        folder.mkdir()
+        for file in files:
+            (folder / file).write_bytes(b"")
+        monkeypatch.setitem(dec.DATA_SHA256, version, pins)
+    record = json.loads(dec.FREEZE_FILE.read_text(encoding="utf-8"))
+    freeze = tmp_path / "freeze.json"
+    freeze.write_text(json.dumps(record | {"data": dec.DATA_SHA256}), encoding="utf-8")
+    verify = dec.verify_freeze
+    monkeypatch.setattr(dec, "verify_freeze", lambda: verify(freeze))
+    call = [a for v, folder in folders.items() for a in (f"--{v}", str(folder))]
+    assert dec.main(call) == 0
+    (folders["v2"] / name).write_bytes(b"\n")
+    with pytest.raises(dec.FreezeMismatch, match=f"{name} is not the frozen v2 file"):
+        dec.main(call)
+
+
 def test_the_frozen_order_of_the_run_starts_with_the_check() -> None:
     text = (Path(dec.__file__).parent / dec.RUN_SCRIPT).read_text(encoding="utf-8")
     assert text.index("extractor_v2_decision.py") < text.index("\nstep base-generate")

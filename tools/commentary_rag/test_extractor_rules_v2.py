@@ -190,7 +190,7 @@ def test_evidence_rule(sentence: str, code: str, expected: str) -> None:
             "Aufgrund neuer Leitlinien wird 1234.56 angepasst",
         ),
         ("Die Position 1234.56 ist veraltet.", "Die Position 1234.56 ist veraltet."),
-        ("Sie wird daher aus der Position 1234.56 gestrichen.", None),
+        ("Das Labor verrechnet 1234.56 deshalb nur einmal pro Tag.", None),
         ("Der Tarif von 1234.56 wird um 5 TP gesenkt.", None),
     ],
 )

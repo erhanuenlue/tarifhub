@@ -19,7 +19,7 @@ sentences only: no test item, no 2027 material, no provider, USD 0. Each arm ran
   the runs and after them.
 - Code: commit `4651dcf983b3270239c4005873433c3f78ca40c8` of [pull request #256](https://github.com/erhanuenlue/tarifhub/pull/256),
   committed at 10:47:46 UTC. The first run began at 10:47:52 UTC, the first training at 10:49:27 UTC. The independent review
-  did not see this commit (see the evidence page).
+  before the training did not see this commit, the one after the runs did (see the evidence page).
 
 ## Input
 
@@ -72,7 +72,7 @@ percent, for a short system process before the span step of V2 seed 0.
 |---|---|
 | `run.sh` | the frozen order of the runs |
 | `report.json` | `extractor_v2_decision.py`: the verdict, all scores, both diagnostics (sentence IDs and positions, no sentence) |
-| `v1-on-its-own-reference.json` | `extractor_dev_report.py` on V1's files; equal to the report of 12 December except for the run times |
+| `v1-on-its-own-reference.json` | `extractor_dev_report.py` on V1's files; the scores and counts of the report of 12 December; run times, peak process memory and the names of the adapter folders differ |
 | `v1/`, `v2/` with `adapter-seed-<n>/` | `extractor_mlx.py`: `train-log.json`, `adapter_config.json`, `dev-answers.meta.json`; `extractor_v2_runs.py`: `spans.meta.json`, `train-answers.meta.json` |
 | `base/` | the same two generations for the base model |
 | `written-spans.json`, `not-judged.json` | `extractor_v2_recount.py --from-runs`: how often each span was written; the entries of the sentences nobody judged |

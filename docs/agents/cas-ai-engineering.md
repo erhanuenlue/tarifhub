@@ -45,7 +45,7 @@ Each ADR's status stands in its first lines.
 | Local models | larger local models measured against Qwen3-4B (native, Ollama); a one-token count request | ADR-033 | #174 `1cb264d`, #181 `6488f1f` (2026-12-15) |
 | Release gate | a source check of each statement against its passages; only confirmed statements shown; passages that match the original; facts the code confirms; a checked source place per statement; the edition date on the official line; no entry into force confirmed by code; explanations only beside their position; true reasons for a withheld statement; the decision regression; the demo core | | #177 `0f1c84d`, #183 `32b36b6`, #187 `3f9a835`, #190 `a6d4878`, #195 `19a7038`, #203 `4fa8eb1`, #206 `1b3e31a`, #210 `5f8424f`, #215 `352d7ce`, #217 `7bbc23b`, #218 `5e1f13b` (2026-12-14 to 2026-12-19) |
 | Second check | a second judge measured with two models and two forms, then one variant enforced on both routes | | #193 `eba9c3c`, #196 `3b0806e` (2026-12-16, 2026-12-17) |
-| Z3, LoRA experiment | the training input rebuilt from public BAG documents; the repeat run of 12 December; the author's hand check of the labels; data set V2 with all 132 labels checked, compared with V1 | ADR-034 | #149 `d91006c`, #164 `8eed75c`, #222 `b211f6b`, #223 `92f1838`, #256 (2026-12-23) |
+| Z3, LoRA experiment | the training input rebuilt from public BAG documents; the repeat run of 12 December; the author's hand check of the labels; data set V2, with the 129 labels kept after the check of all 132, compared with V1 | ADR-034 | #149 `d91006c`, #164 `8eed75c`, #222 `b211f6b`, #223 `92f1838`, #256 (2026-12-23) |
 | Evidence answer and agent | the evidence answer that code builds from checked evidence and approved sentences; on the product page the agent's search decision and the model's order beside it, the model-written answer as a labelled comparison arm; the author's judgement sheet of the live runs; the entry into force through a section bridge | | #220 `c87d855`, #224 `0f6c15a`, #227 `dddb233`, #229 `45bebe0` (2026-12-20) |
 | Index | the AL handbook indexed beside the commentaries, with publication dates and date filters; every indexed document dated from the BAG page | ADR-031 | #225 `ed85e83`, #226 `8c41833` (2026-12-20) |
 | Notebook | Z4 and Z5 in the notebook, each output labelled with its origin and exact model; the model of every research cost row | | #228 `307f6f0`, #230 `fa901d6` (2026-12-20) |
@@ -114,9 +114,9 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
   [larger local models](../evidence/2026-12-13-local-model-comparison.md).
 - Z3, LoRA experiment: [the change extractor on data set V1](../evidence/2026-12-03-z3-change-extractor.md),
   [the hand check of its first 28 labels](../evidence/2026-12-20-z3-label-hand-check.md) and
-  [data set V2](../evidence/2026-12-23-z3-dataset-v2.md), all 132 labels checked by hand. Of 17 development entries the
-  three V1 seeds find 2, 0 and 1, the three V2 seeds 0, 7 and 10. By the rule frozen before the training this is not
-  decidable, because one V2 seed got worse.
+  [data set V2](../evidence/2026-12-23-z3-dataset-v2.md), with the 129 labels kept after the hand check of
+  all 132. Of 17 development entries the three V1 seeds find 2, 0 and 1, the three V2 seeds 0, 7 and 10. By the rule
+  frozen before the training this is not decidable, because one V2 seed got worse.
 - Z4 and Z5: [the protected run and the control](../evidence/2026-12-11-z4-primary-run.md). Only `gpt-6.2-astra`
   meets the thresholds of ADR-036 (kappa 0.69 against the human reference; no `ja` to 20 answers with a planted
   error). By its verdicts B 19, A 18, C 16 `ja` of 20: a description of this run, not a demonstrated difference.

@@ -32,7 +32,7 @@ We keep the extractor in `tools/commentary_rag/`, never on the value path: it co
 
 ## Addendum of 23 December 2026: data set V2
 
-Erhan has now checked all 132 labels in use, 28 on 20 December and 104 on 22 and 23 December. The corrected data set is a version of its own, V2; V1 keeps its files, hashes and results. In V2 every evidence and reason span of these rows is his; five labels, two reasons and two wrongly joined sentences are corrected as well.
+Erhan has now checked all 132 labels in use, 28 on 20 December and 104 on 22 and 23 December. The corrected data set is a version of its own, V2; V1 keeps its files, hashes and results. V2 keeps 129 of these rows (three were discarded), and every evidence and reason span in them is his. Five labels and two wrongly joined sentences are corrected as well, and two reasons that explain an earlier decision are taken out.
 
 Three adapters were trained on V2 and compared with three V1 adapters, trained again as the control, on the 17 development entries. The rule was frozen before the first training. The result is «nicht entscheidbar»: V2's seeds find 0, 7 and 10 entries, V1's 2, 0 and 1, and the rule asks for a gain in every seed. The adapters do not place the evidence better than the whole sentence would. Rule H2 stays as it is and stays not decidable on this material.
 
