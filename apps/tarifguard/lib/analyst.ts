@@ -655,8 +655,11 @@ export interface AgentEvidence {
   /** Where the agent's searches ran: the passage index revision of a persisted comparison. */
   search?: { source: "passage_index" | "in_memory_corpus"; schema?: string; revision?: number; database?: string };
   /** Who searched: the model's own searches and the service's follow-ups share one budget
-   * (absent in a run recorded before 2026-12-03). */
-  searches?: { budget: number; service: number; model: number; left: number };
+   * (absent in a run recorded before 2026-12-03). The budget holds for each attempt, the follow-ups
+   * counted in it; ``model`` counts over all attempts, ``left`` is what the last one did not use.
+   * ``attempts`` is absent in a run recorded before 2026-12-23, whose ``model`` counts the last
+   * attempt alone. */
+  searches?: { budget: number; service: number; model: number; left: number; attempts?: number };
 }
 
 /** What the release gate made of one statement (tools/commentary_rag/answer_gate.py, #182). Only a
@@ -773,16 +776,36 @@ export function answerProblemsText(problems: Record<string, number> | null | und
   return "Fehlgeschlagene Prüfungen: " + kinds.map(([k, n]) => `${PROBLEM_LABEL[k] ?? k} ${n}`).join(" · ");
 }
 
-/** Who searched in a run: "Suchen: Modell 0, Dienst 1 von 2". A run recorded before the count
- * names the model's searches and the service's follow-ups, with no budget made up. */
+/** Who searched in a run: "Suchen: Modell 0, Dienst 1 von 2"; with several attempts the model's
+ * searches of all of them and the limit of each: "Suchen: Modell 3 in 2 Versuchen, Dienst 0,
+ * höchstens 2 je Versuch". A run recorded before the count names the model's searches and the
+ * service's follow-ups, with no budget made up. */
 export function searchesText(run: {
   searches: unknown[];
-  evidence?: { searches?: { budget: number; service: number; model: number }; follow_ups?: unknown[] } | null;
+  evidence?: { searches?: { budget: number; service: number; model: number; attempts?: number }; follow_ups?: unknown[] } | null;
 }): string {
   const counted = run.evidence?.searches;
+  if (counted?.attempts && counted.attempts > 1)
+    return `Suchen: Modell ${counted.model} in ${counted.attempts} Versuchen, Dienst ${counted.service}, höchstens ${counted.budget} je Versuch`;
   if (counted) return `Suchen: Modell ${counted.model}, Dienst ${counted.service} von ${counted.budget}`;
   const service = run.evidence?.follow_ups;
   return `Suchen: Modell ${run.searches.length}` + (service ? `, Dienst ${service.length}` : "");
+}
+
+/** The model's searches under the attempt that asked for them, an attempt that asked for none too:
+ * "Versuch 1 (Effort high): 1 Suche". Null for a run with one attempt, and for one recorded before
+ * the searches named their attempt: its list is shown as it is. */
+export function searchesByAttempt(
+  run: Pick<AgentRunResponse, "searches" | "attempts"> & { evidence?: Pick<AgentEvidence, "searches"> | null },
+): { heading: string; searches: AgentRunResponse["searches"] }[] | null {
+  const attempts = run.evidence?.searches?.attempts ?? 1;
+  if (attempts < 2) return null;
+  return Array.from({ length: attempts }, (_, i) => {
+    const searches = run.searches.filter((s) => s.attempt === i + 1);
+    const effort = run.attempts?.[i]?.effort;
+    const many = searches.length === 0 ? "keine Suche" : searches.length === 1 ? "1 Suche" : `${searches.length} Suchen`;
+    return { heading: `Versuch ${i + 1}${effort ? ` (Effort ${effort})` : ""}: ${many}`, searches };
+  });
 }
 
 /** A check's citations that belong to other changes, as one line; "" when there are none. */
@@ -890,7 +913,9 @@ export interface AgentRunResponse {
   /** The released statements; null when the run has no accepted answer. */
   answer: { claims: AgentClaim[] } | null;
   passages: AgentPassage[];
-  searches: { record: Record<string, unknown>; arguments: Record<string, unknown> | null }[];
+  /** The model's searches over all attempts, in order; ``attempt`` (from 1) is the one that asked
+   * (absent in a run recorded before 2026-12-23, which lists the last attempt's alone). */
+  searches: { attempt?: number; record: Record<string, unknown>; arguments: Record<string, unknown> | null }[];
   calls: { call: number; tool_choice: string | null; counted_input_tokens: number; usage: Record<string, number> | null; cost_usd: number; stop_reason: string | null; effort?: string | null }[];
   evidence: AgentEvidence;
   verification: AgentVerification;
@@ -913,13 +938,15 @@ export interface AgentRunResponse {
   notice?: string | null;
 }
 
-/** One attempt of the Claude route (#179): the effort it asked at, how it ended, what it cost. */
+/** One attempt of the Claude route (#179): the effort it asked at, how it ended, what it cost, how
+ * many searches the model asked for in it (absent in a run recorded before 2026-12-23). */
 export interface AgentAttempt {
   effort: string;
   case?: string | null;
   outcome: string;
   detail: string | null;
   cost_usd: number;
+  searches?: number;
 }
 
 /** How an attempt ended, in plain words. */

@@ -13,6 +13,7 @@ from __future__ import annotations
 import inspect
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 import anthropic
@@ -291,3 +292,74 @@ def test_a_model_step_fits_the_routes_one_limit_beside_its_product_ledger(api, a
     assert ordered["status"] in {"budget", "nothing_to_order"} and ordered["steps"] == []
     assert provider.bodies == []  # counted at most, never sent
     assert len(provider.counted) == 1 and "max_tokens" not in provider.counted[0]
+
+
+# --------------------------------------------------------------------------- #
+# Audit of 22 December 2026, B3: why a model step is not admitted. Each reason has its own code and
+# text in both steps; before, all four read «Kostengrenze erreicht».
+# --------------------------------------------------------------------------- #
+
+NOT_ADMITTED = {  # the reason's code, its text without the step's own end, technical
+    "budget": ("Kostengrenze erreicht", False),
+    "books_other_limit": ("Kostengrenze geändert, die Kostenbücher gelten noch für die alte", True),
+    "books_unreadable": ("Kostenbücher nicht lesbar", True),
+    "input_too_long": ("Anfrage zu lang", False),
+}
+
+
+@pytest.mark.parametrize(
+    ("route", "reason"),
+    # the local route costs nothing: nothing is counted there and no amount is too much
+    [("claude", r) for r in NOT_ADMITTED] + [("local", "books_other_limit"), ("local", "books_unreadable")],
+)
+def test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_or_booked(  # noqa: PLR0913 - four fixtures and the case
+    api, asked, monkeypatch, tmp_path, route, reason,  # noqa: F811 - the fixture imported above
+):
+    import test_evidence_order  # noqa: PLC0415 - its answers with two sentences of each role
+
+    sent: list[dict] = []
+
+    def answer(request: httpx.Request) -> httpx.Response:
+        if request.url.path.endswith("/count_tokens"):
+            return httpx.Response(200, json={"input_tokens": 80_001 if reason == "input_too_long" else 1500})
+        sent.append(json.loads(request.content))
+        return httpx.Response(500)
+
+    client = anthropic.Anthropic(api_key="test-key", base_url="http://provider.test", max_retries=0,
+                                 http_client=httpx.Client(transport=httpx.MockTransport(answer)))
+    monkeypatch.setattr(analyst_api.generation, "client", lambda *_, **__: client)
+    monkeypatch.setattr(analyst_api.local_provider, "client", lambda *_, **__: client)
+    books = tmp_path / "books"
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(books))
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", route)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-a-secret")
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "10")
+    first = asked(["4700.00", "1368.00"])
+    # an earlier run opened the route's books (under USD 10 where the limit is what changes)
+    product = analyst_api._provider()[3]
+    opened = replace(product, limit_usd=10.0) if reason == "books_other_limit" else product
+    spent = 9.9 if reason == "budget" else 0.0
+    assert analyst_api._step_books(opened, route, "agent-search").reserve("as-earlier", 1, spent)
+    if reason == "books_other_limit":
+        monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "11")
+    if reason == "books_unreadable":
+        (books / f"analyst-{route}-evidence-order-ledger.jsonl").write_text("not a line of the books\n", encoding="utf-8")
+    before = {p.name: p.read_bytes() for p in books.iterdir()}
+
+    searched = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()
+    doubled = test_evidence_order.doubled("pair-a").model_copy(update={"answer_id": first["answer_id"], "revision": 3})
+    monkeypatch.setattr(analyst_api, "_evidence_built", lambda *args: doubled)
+    ordered = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/order").json()
+
+    text, technical = NOT_ADMITTED[reason]
+    assert (searched["outcome"], searched["outcome_text"], searched["technical"]) == (
+        reason, f"{text}: kein weiterer Modellaufruf", technical)
+    assert (ordered["status"], ordered["status_text"], ordered["technical"]) == (
+        reason, f"{text}: feste Reihenfolge", technical)
+    for facts in (searched, ordered):
+        assert (facts["route"], facts["steps"], facts["cost_usd"]) == (route, [], 0.0)
+        said = json.dumps({k: v for k, v in facts.items() if k != "answer"}, ensure_ascii=False)
+        # no amount, path or exception text
+        assert not any(word in said for word in ("USD", "limit_usd", str(tmp_path), "ledger", "budget_changed", "ValueError"))
+    assert sent == []
+    assert {p.name: p.read_bytes() for p in books.iterdir()} == before

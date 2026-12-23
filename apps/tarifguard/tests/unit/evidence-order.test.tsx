@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import ChangeAnalystPage from "@/app/change-analyst/page";
+import { OrderView } from "@/components/analyst/OrderView";
 import type { EvidenceAnswer } from "@/lib/evidence";
-import { ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
+import { ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 
 import { evidenceFixtures, type RecordedAnswer } from "../evidence-expect";
 
@@ -69,6 +70,29 @@ describe("the order's facts and content", () => {
     expect(parseOrderFacts({ ...unmeasured, cost_usd: 0 })).toBeNull();
     expect(parseOrderFacts({ ...unmeasured, cost_usd: 0, cost_complete: false })).not.toBeNull();
     expect(parseOrderFacts({ ...facts(swapped(second)), cost_usd: 0.0096 })).toBeNull();
+  });
+
+  // audit of 22 December 2026, B3: each reason a call is not admitted has its own text
+  it.each([
+    ["claude", "budget", "Kostengrenze erreicht: feste Reihenfolge"],
+    ["claude", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["claude", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["claude", "input_too_long", "Anfrage zu lang: feste Reihenfolge"],
+  ] as const)("on the route %s says why no call was admitted: %s", (route, status, text) => {
+    const refused = {
+      ...facts({ ...second, revision: 3 }, false), route, status, status_text: ORDER_STATUS[status],
+      technical: status.startsWith("books_"), steps: [], cost_usd: 0,
+    };
+    expect(parseOrderFacts({ ...refused, status_text: ORDER_STATUS.timeout })).toBeNull();
+    expect(parseOrderFacts({ ...refused, technical: !refused.technical })).toBeNull();
+    const parsed = parseOrderFacts(refused);
+    if (!parsed) throw new Error("the facts do not parse");
+    render(<OrderView facts={parsed} />);
+    expect(screen.getByTestId("order-status").textContent).toBe(text);
+    expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
+    expect(screen.queryByTestId("order-step")).toBeNull();
   });
 
   // review recheck point 4: the total is the step's cost to the micro-dollar, in whole micro-dollars

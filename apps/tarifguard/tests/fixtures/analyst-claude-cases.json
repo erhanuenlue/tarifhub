@@ -1,5 +1,5 @@
 {
- "_provenance": "MOCK. Hand-written runs of the Claude route for the console's tests (e2e/claude-route.spec.ts, tests/unit/agent-claude-route.test.tsx); no model call, no judge call. Built from the synthetic 4700.00 run of analyst-dates.json (its passages, its code-check withholdings of claims 0 and 2); the attempts, costs, notices and the source check's verdicts are invented; on 2026-12-15 each answer was read back through the release gate (answer_gate.gate, issue #182), so it holds released statements only; on 2026-12-16 its passages got the commentary's SHA-256 (issue #194: a place the console can open). tests/mock-analyst.mjs serves them with mock: true, which the real API never sends.",
+ "_provenance": "MOCK. Hand-written runs of the Claude route for the console's tests (e2e/claude-route.spec.ts, tests/unit/agent-claude-route.test.tsx); no model call, no judge call. Built from the synthetic 4700.00 run of analyst-dates.json (its passages, its code-check withholdings of claims 0 and 2); the attempts, costs, notices and the source check's verdicts are invented; on 2026-12-15 each answer was read back through the release gate (answer_gate.gate, issue #182), so it holds released statements only; on 2026-12-16 its passages got the commentary's SHA-256 (issue #194: a place the console can open). tests/mock-analyst.mjs serves them with mock: true, which the real API never sends. On 2026-12-23 the runs with two attempts got the counts the API sends since then (searches per attempt, the number of attempts beside the limit of each), and both_searched was added: its searches, their words and records, its calls and costs are invented like the others'.",
  "answered": {
   "run_id": "mock-claude-answered",
   "brief_run_id": null,
@@ -256,7 +256,7 @@
    "facts": "",
    "seeded": [],
    "follow_ups": [],
-   "agent_search_rounds": 0,
+   "agent_search_rounds": 2,
    "search": {
     "source": "passage_index",
     "schema": "analyst_index",
@@ -267,7 +267,8 @@
     "budget": 2,
     "service": 0,
     "model": 0,
-    "left": 2
+    "left": 2,
+    "attempts": 2
    }
   },
   "verification": {
@@ -315,14 +316,333 @@
     "case": "mock",
     "outcome": "incomplete_generation",
     "detail": "stop_max_tokens",
-    "cost_usd": 0.6764
+    "cost_usd": 0.6764,
+    "searches": 0
    },
    {
     "effort": "low",
     "case": "mock",
     "outcome": "answer",
     "detail": null,
-    "cost_usd": 0.0955
+    "cost_usd": 0.0955,
+    "searches": 0
+   }
+  ],
+  "notice": null
+ },
+ "both_searched": {
+  "run_id": "mock-claude-both-searched",
+  "brief_run_id": null,
+  "created_at": "2026-12-03T00:00:00+00:00",
+  "provider": {
+   "route": "claude",
+   "model": "claude-opus-5-5",
+   "base": "https://api.anthropic.com"
+  },
+  "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+  "editions": [
+   "2026-07-01"
+  ],
+  "outcome": "answer",
+  "detail": null,
+  "answer": {
+   "claims": [
+    {
+     "index": 0,
+     "name": "Aussage 1",
+     "text": "Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.",
+     "citations": [
+      "2026-07-01/p6/s2.5/5"
+     ],
+     "mark": "confirmed",
+     "confirmed_by": "judges",
+     "judged": true,
+     "anchors": []
+    }
+   ]
+  },
+  "passages": [
+   {
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "edition": "2026-07-01",
+    "page": 4,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "initial",
+    "rank": 1
+   },
+   {
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "edition": "2026-07-01",
+    "page": 6,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "initial",
+    "rank": 2
+   },
+   {
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "edition": "2026-07-01",
+    "page": 7,
+    "section": "2.5",
+    "section_title": "Titel",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden. Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "initial",
+    "rank": 3
+   },
+   {
+    "passage_id": "2026-07-01/p5/s2.4/3",
+    "edition": "2026-07-01",
+    "page": 5,
+    "section": "2.4",
+    "section_title": "Titel",
+    "text": "Synthetische Passage einer Nachsuche des Modells: Die Auftragstaxe wird per 1. Juli 2026 angepasst.",
+    "context": null,
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+    "how": "search",
+    "rank": null
+   }
+  ],
+  "searches": [
+   {
+    "attempt": 1,
+    "record": {
+     "round": 1,
+     "outcome": "passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [
+      {
+       "passage_id": "2026-07-01/p9/s4.1/2",
+       "rank": 4,
+       "score": 0.03,
+       "edition": "2026-07-01",
+       "page": 9,
+       "section": "4.1",
+       "text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ],
+     "already_supplied": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "rounds_left": 1,
+     "passages_left": 6
+    },
+    "arguments": {
+     "query": "4700.00 Auftragstaxe Senkung"
+    }
+   },
+   {
+    "attempt": 1,
+    "record": {
+     "round": 2,
+     "outcome": "no_new_passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [],
+     "already_supplied": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "rounds_left": 0,
+     "passages_left": 7
+    },
+    "arguments": {
+     "query": "Neugeborenen-Screening Vergütung",
+     "editions": [
+      "2026-07-01"
+     ]
+    }
+   },
+   {
+    "attempt": 2,
+    "record": {
+     "round": 1,
+     "outcome": "passages",
+     "method": "hybrid",
+     "editions": [
+      "2026-07-01"
+     ],
+     "window": 10,
+     "returned": [
+      {
+       "passage_id": "2026-07-01/p5/s2.4/3",
+       "rank": 4,
+       "score": 0.03,
+       "edition": "2026-07-01",
+       "page": 5,
+       "section": "2.4",
+       "text_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      }
+     ],
+     "already_supplied": [
+      "2026-07-01/p4/s2.4/1",
+      "2026-07-01/p6/s2.5/5",
+      "2026-07-01/p7/s2.5/1"
+     ],
+     "rounds_left": 1,
+     "passages_left": 6
+    },
+    "arguments": {
+     "query": "4700.00 Inkrafttreten"
+    }
+   }
+  ],
+  "calls": [
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 180
+    },
+    "cost_usd": 0.0401,
+    "stop_reason": "tool_use",
+    "effort": "high"
+   },
+   {
+    "call": 2,
+    "tool_choice": "auto",
+    "counted_input_tokens": 10200,
+    "usage": {
+     "input_tokens": 10200,
+     "output_tokens": 150
+    },
+    "cost_usd": 0.0438,
+    "stop_reason": "tool_use",
+    "effort": "high"
+   },
+   {
+    "call": 3,
+    "tool_choice": "none",
+    "counted_input_tokens": 10900,
+    "usage": {
+     "input_tokens": 10900,
+     "output_tokens": 32000
+    },
+    "cost_usd": 0.6836,
+    "stop_reason": "max_tokens",
+    "effort": "high"
+   },
+   {
+    "call": 1,
+    "tool_choice": "auto",
+    "counted_input_tokens": 9120,
+    "usage": {
+     "input_tokens": 9120,
+     "output_tokens": 140
+    },
+    "cost_usd": 0.0393,
+    "stop_reason": "tool_use",
+    "effort": "low"
+   },
+   {
+    "call": 2,
+    "tool_choice": "auto",
+    "counted_input_tokens": 10400,
+    "usage": {
+     "input_tokens": 10400,
+     "output_tokens": 2900
+    },
+    "cost_usd": 0.0996,
+    "stop_reason": "end_turn",
+    "effort": "low"
+   }
+  ],
+  "evidence": {
+   "mode": "brief",
+   "question": "Was hat sich zum 1. Juli 2026 bei der Position 4700.00 geändert?",
+   "facts": "",
+   "seeded": [],
+   "follow_ups": [],
+   "agent_search_rounds": 2,
+   "search": {
+    "source": "passage_index",
+    "schema": "analyst_index",
+    "revision": 0
+   },
+   "uncovered": [],
+   "searches": {
+    "budget": 2,
+    "service": 0,
+    "model": 3,
+    "left": 1,
+    "attempts": 2
+   }
+  },
+  "verification": {
+   "status": "consistent",
+   "released": 1,
+   "statements": 1,
+   "summary": "1 von 1 Aussagen des Modells geprüft und übernommen",
+   "notice": null,
+   "not_released": [],
+   "missing_evidence": {
+    "count": 1,
+    "note": "1 Hinweis des Modells auf fehlende Belege wurde nicht übernommen"
+   },
+   "source_check": {
+    "status": "ran",
+    "reason": null,
+    "judges": 2,
+    "latency_s": 3.5,
+    "cost_usd": 0.0053,
+    "versions": {
+     "gate": "answer-gate/1",
+     "brief_confirmation": "brief-confirmation/3",
+     "number_guard": "number-guard/3"
+    }
+   },
+   "checks": [
+    {
+     "position": "4700.00",
+     "official_change": "not_reported",
+     "commentary": "cited",
+     "reason": "n/a",
+     "unrelated_citations": []
+    }
+   ]
+  },
+  "cost_usd": 0.9064,
+  "elapsed_ms": 214600,
+  "books": {
+   "ledger": "analyst-claude-ledger.jsonl",
+   "limit_usd": 25
+  },
+  "attempts": [
+   {
+    "effort": "high",
+    "case": "mock",
+    "outcome": "incomplete_generation",
+    "detail": "stop_max_tokens",
+    "cost_usd": 0.7675,
+    "searches": 2
+   },
+   {
+    "effort": "low",
+    "case": "mock",
+    "outcome": "answer",
+    "detail": null,
+    "cost_usd": 0.1389,
+    "searches": 1
    }
   ],
   "notice": null
@@ -414,7 +734,7 @@
    "facts": "",
    "seeded": [],
    "follow_ups": [],
-   "agent_search_rounds": 0,
+   "agent_search_rounds": 2,
    "search": {
     "source": "passage_index",
     "schema": "analyst_index",
@@ -425,7 +745,8 @@
     "budget": 2,
     "service": 0,
     "model": 0,
-    "left": 2
+    "left": 2,
+    "attempts": 2
    }
   },
   "verification": {
@@ -473,14 +794,16 @@
     "case": "mock",
     "outcome": "incomplete_generation",
     "detail": "stop_max_tokens",
-    "cost_usd": 0.6764
+    "cost_usd": 0.6764,
+    "searches": 0
    },
    {
     "effort": "low",
     "case": "mock",
     "outcome": "incomplete_generation",
     "detail": "stop_max_tokens",
-    "cost_usd": 0.6764
+    "cost_usd": 0.6764,
+    "searches": 0
    }
   ],
   "notice": "Keine Antwort: Claude hat das Ausgabelimit von 32'000 Tokens in 2 Versuchen (Effort high, dann low) mit Nachdenken ausgeschöpft, bevor die Antwort vollständig war. Alle Versuche sind verbucht."
@@ -572,7 +895,7 @@
    "facts": "",
    "seeded": [],
    "follow_ups": [],
-   "agent_search_rounds": 0,
+   "agent_search_rounds": 2,
    "search": {
     "source": "passage_index",
     "schema": "analyst_index",
@@ -583,7 +906,8 @@
     "budget": 2,
     "service": 0,
     "model": 0,
-    "left": 2
+    "left": 2,
+    "attempts": 2
    }
   },
   "verification": {
@@ -631,14 +955,16 @@
     "case": "mock",
     "outcome": "incomplete_generation",
     "detail": "stop_max_tokens",
-    "cost_usd": 0.6764
+    "cost_usd": 0.6764,
+    "searches": 0
    },
    {
     "effort": "low",
     "case": "mock",
     "outcome": "answer",
     "detail": null,
-    "cost_usd": 0.0444
+    "cost_usd": 0.0444,
+    "searches": 0
    }
   ],
   "notice": "Keine Antwort: Claude hat eine Antwort ohne eine Aussage und ohne einen offenen Punkt geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle Versuche sind verbucht."
