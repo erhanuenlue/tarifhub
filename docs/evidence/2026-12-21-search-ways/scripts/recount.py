@@ -16,6 +16,7 @@ from live.register import order
 ARCHIVED = {
     "docs/evidence/2026-12-20-evidence-answer/approvals.json": sheet.APPROVALS,
     "apps/tarifguard/package-lock.json": HERE / "package-lock-2026-12-21.json.txt",
+    "services/ingestion/uv.lock": HERE / "uv.lock-2026-12-21.txt",
 }
 
 
