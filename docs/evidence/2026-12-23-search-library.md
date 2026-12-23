@@ -182,6 +182,13 @@ These results keep their date and transformers 5.11.0. Nothing here measures the
 The commands on those pages install what the lock says today. To repeat one of them with its own library, check out the
 commit it names, or `9e61ad89`, the main this measurement started from, and install from there.
 
+**Main moved between the measurement and the landing.** #254 changed `agent_search.py` and `analyst_api.py`, #250 the
+approval sheet and `evidence_answer.py`. No ranking file, no function of `analyst_api.py` this measurement calls and no
+Python lock changed. After #254 only the 48 rankings of the first measurement, the product rankings and the 33 question
+vectors were checked again, with both versions and the same result. The 232 rankings of the second measurement were not
+repeated, and nothing was computed again after #250. The answer for 4700.00 described above, with its eight sentences, is
+the one before #250, which [shows thirteen](2026-12-23-section-sentences.md).
+
 ## If you already have an installation
 
 - Run `scripts/analyst repair` once after the update. Until then the existing environment keeps 5.11.0, and nothing says so.
