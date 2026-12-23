@@ -371,27 +371,35 @@ python tools/commentary_rag/evidence_queries.py record     # the six questions' 
 All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
 `record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
 
-- On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box.
+- On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box. Where he decided in a file instead of on the sheet, a
+  script may transfer his ticks: it checks the file's SHA-256 and each entry's position, checksum and text hash, sets exactly the
+  boxes named and writes nothing at a mismatch. Never add, drop or repair a tick.
 - The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
   `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
 - Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows.
-- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on nine rows, all declared in `approval_sheet.py` by
-  position and text hash: the three of `FOLLOW_UPS` and the six of `SECTION_SENTENCES`. A block's checksum covers its roles,
+- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on twenty rows, all declared in `approval_sheet.py` by
+  position and text hash: the three of `FOLLOW_UPS` and the seventeen of `SECTION_SENTENCES`. A block's checksum covers its roles,
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), [2026-12-23](../evidence/2026-12-23-section-sentences.md).
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,
-  `block1` and `console`. The build stops where an entry is not exactly one sentence that stands on no row yet, with a
-  bridge the rules find and a certain cut. Footnotes are never cut into sentences. Erhan then ticks the new blocks.
-- «Vollständig geprüft» says that every row of the block's own target was decided. It says nothing about sentences of the
-  commentary that stand on no row, and is no judgement of the answer: the [open points](../evidence/2026-12-23-section-sentences.md#offene-punkte)
-  name four gaps of the pair and this display.
+  `block1` and `console`. The build stops where an entry is not exactly one sentence that is no candidate of the same position,
+  with a bridge the rules find and a certain cut. A sentence that is a candidate of another position only may be declared: it
+  gets a row of its own, the text entry stays one, and the other position's row and decision stay. Footnotes are never cut into
+  sentences. Erhan then ticks the new blocks.
+- No text of the console may call an answer complete because its sheet is decided. «Stand des Freigabebogens» describes the work on
+  the sheet: whether every row of the block's own target has a decision. It says nothing about sentences of the commentary that stand
+  on no row. Whether an answer is complete is judged apart, by Erhan at the original, and the line below the counts says so
+  (`CHECK_SCOPE`). Until 23 December 2026 the block said «Vollständig geprüft», and he named that his main finding
+  ([his words](../evidence/2026-12-23-section-sentences/urteil-erhan.md)).
 - Row and text IDs are only ever appended: a stored run and every approval name a row by its ID. Never put an entry of
   `SECTION_SENTENCES` before another or take one out; `test_stored_runs.py` shows that renumbered rows withhold every product run.
 - Dated states of the approvals file are kept as copies, and counts and tests read them there. Never replace
-  `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21) or
-  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json` (read by `human-ratings/recount.py`).
+  `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21),
+  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json` or
+  `docs/evidence/2026-12-23-section-sentences/approvals-2026-12-23.json` (both read by `human-ratings/recount.py`). Before
+  `approvals.json` changes, keep the state it has in the same way.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 

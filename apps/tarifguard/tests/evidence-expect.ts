@@ -138,7 +138,7 @@ function card(block: string, e: Json): ExpectedCard {
  * lists of labels). */
 export const LIST_LINE = "Ganze Aufzählung des Kommentars: Nicht jeder Punkt muss die gefragte Position betreffen.";
 export const SCOPE_LINE =
-  "Der Freigabebogen umfasst nicht den ganzen Kommentar: Ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt.";
+  "Das sagt nicht, ob die Antwort inhaltlich vollständig ist. Der Bogen umfasst nicht den ganzen Kommentar, und ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt. Massgebend ist das Original des BAG.";
 const COUNT_LABELS: [string, string][] = [
   ["found", "Sätze im Freigabebogen"],
   ["shown", "gezeigt"],
@@ -152,14 +152,14 @@ const COUNT_LABELS: [string, string][] = [
 
 /** The state of a block's check, last in its block: its heading, its fixed text, the number of
  * sentences on the sheet and every other count that is not zero, each with its label, and with the
- * counts the line that the sheet is not the whole commentary. */
+ * counts the line that this does not say whether the answer is complete. */
 function checkCard(block: string, check: Json): ExpectedCard {
   const counts = check.counts as Record<string, number> | null;
   return {
     block,
     kind: "check",
     texts: [
-      "Stand der Prüfung",
+      "Stand des Freigabebogens",
       String(check.text),
       ...(counts
         ? [

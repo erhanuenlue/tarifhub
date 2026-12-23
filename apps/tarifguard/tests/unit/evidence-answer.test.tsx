@@ -169,7 +169,22 @@ describe("the strict schema of the evidence answer", () => {
     expect(within(unchecked as HTMLElement).queryByTestId("check-scope")).toBeNull(); // no counts, no line
   });
 
-  it("says beside every count of the sheet that the sheet is not the whole commentary", () => {
+  it("calls no answer completely checked: the state is the one of the approval sheet", () => {
+    for (const [name, answer] of ALL) {
+      expect(JSON.stringify(answer), name).not.toMatch(/ollständig geprüft|Stand der Prüfung/);
+      const shown = show(answer).textContent ?? "";
+      expect(shown, name).not.toMatch(/ollständig geprüft|Stand der Prüfung/);
+    }
+    const answer = clone(FIXTURES["test-pair-b"][1]);
+    expect(answer.pair?.check?.state).toBe("complete");
+    const check = within(show(answer)).getAllByTestId("card").filter((c) => c.getAttribute("data-kind") === "check").at(-1);
+    expect(check?.textContent).toContain("Stand des Freigabebogens");
+    expect(within(check as HTMLElement).getByTestId("check-text").textContent).toBe(
+      "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+    );
+  });
+
+  it("says beside every count of the sheet that it does not say whether the answer is complete", () => {
     for (const [name, answer] of ALL) {
       const container = show(answer);
       const checks = Array.from(container.querySelectorAll('[data-kind="check"]'));
@@ -189,7 +204,18 @@ describe("the strict schema of the evidence answer", () => {
       return parseEvidenceAnswer(answer);
     };
     expect(spoiled(() => undefined)).not.toBeNull();
-    // the text until 22 December 2026 is no text of today
+    // no text of an earlier day is a text of today: those of 23 December 2026 ...
+    expect(
+      spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden")),
+    ).toBeNull();
+    expect(
+      spoiled((c) => (c.text = "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden")),
+    ).toBeNull();
+    // ... nor the text of the other state
+    expect(
+      spoiled((c) => (c.text = "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor")),
+    ).toBeNull();
+    // ... nor the one until 22 December 2026
     expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"))).toBeNull();
     // nor one that speaks of the whole sheet: the counts are of this block's rows only
     expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"))).toBeNull();

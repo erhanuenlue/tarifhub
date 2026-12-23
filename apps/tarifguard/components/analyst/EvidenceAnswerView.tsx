@@ -42,8 +42,9 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
  * approved sentence names the same state as its case. The details hold only identifiers and numbers.
- * Two fixed lines say what the reader must not read into it: the approval sheet the counts are of is
- * not the whole commentary, and not every item of a quoted list has to concern the asked position.
+ * Two fixed lines say what the reader must not read into it: a decided approval sheet does not make the
+ * answer complete, because the sheet is not the whole commentary, and not every item of a quoted list has
+ * to concern the asked position.
  * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
  * checks, the differences of the wording and these two lines, which came after it, and with that day's
  * label of the search.
@@ -347,9 +348,9 @@ function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
   );
 }
 
-/** The state of a block's check: its fixed text, the sentences on the approval sheet and every other
+/** The state of the approval sheet for a block: its fixed text, the sentences on the sheet and every other
  * count that is not zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the
- * server), and with the counts the line that the sheet is not the whole commentary. */
+ * server), and with the counts the line that this does not say whether the answer is complete. */
 function CheckView({ check }: { check: Check }) {
   const counts = check.counts;
   const shown = counts

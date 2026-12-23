@@ -100,9 +100,10 @@ export async function expectProductOfItsDay(page: Page, cell: Cell) {
   await expect(answer.locator('[data-kind="check"]')).toHaveCount(0);
   await expect(answer.getByTestId("text-difference")).toHaveCount(0);
   await expect(answer.getByTestId("notice-check")).toHaveCount(0);
-  await expect(answer).not.toContainText("Stand der Prüfung");
+  await expect(answer).not.toContainText("Stand des Freigabebogens");
+  await expect(answer).not.toContainText("Stand der Prüfung"); // its heading until 23 December
   await expect(answer).not.toContainText("Unterschied im Wortlaut");
-  await expect(page.getByTestId("stored-later")).toContainText("«Stand der Prüfung» und «Unterschied im Wortlaut»");
+  await expect(page.getByTestId("stored-later")).toContainText("«Stand des Freigabebogens» und «Unterschied im Wortlaut»");
   await expect(page.getByTestId("stored-approvals")).toHaveCount(cell.pair === "A" ? 1 : 0);
   expect(await productUnits(page)).toEqual(saved(cell.id).units);
 }
