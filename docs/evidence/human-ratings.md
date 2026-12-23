@@ -3,7 +3,7 @@
 Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
 hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
-menschlicher Bewerter. Stand: 23. Dezember 2026.
+menschlicher Bewerter. Stand: 24. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -121,6 +121,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 26 | 23. Dez. | 1368.00 und das Paar mit 4700.00, nach den Entscheiden zu Abschnitt 2.5 neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
+| 29 | 22. und 23. Dez. | die übrigen Trainingslabels des Änderungsextraktors | 104 von 132 Zeilen | 96 bestätigt, 5 korrigiert, 3 verworfen | Training und Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -476,6 +477,8 @@ Erhan.
   die Begründungsstelle. Label, Art und Taxpunkte waren in keiner der 28 Zeilen falsch.
 - **Folge:** Der Datensatz blieb, wie er für das Training festgeschrieben war. Eine korrigierte Fassung wäre ein eigener Schritt.
 - **Grenzen:** Eine Stichprobe aus Trainings- und Entwicklungsmaterial. Die übrigen 104 Zeilen sind nicht von Hand geprüft.
+- **Nachtrag vom 24. Dezember 2026:** Der letzte Satz gilt nicht mehr. Erhan hat die übrigen 104 Zeilen am 22. und 23. Dezember
+  geprüft (Eintrag 29). Die korrigierte Fassung heisst V2.
 
 ### 19 · Zulassung von Quellen und Nutzungsrechte (6., 19. und 20. Dezember 2026)
 
@@ -829,6 +832,24 @@ Erhan.
 - **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, keine
   unabhängige Messung. Er hatte vorher eine Vorschau gesehen und die umgesetzte Variante selbst gewählt. Eintrag 27 bleibt daneben stehen.
 
+## Die übrigen Trainingslabels
+
+### 29 · 104 Trainingslabels des Änderungsextraktors (22. und 23. Dezember 2026)
+
+- **Datei:** `tools/commentary_rag/extractor_v2_marks.json` (Marken und Bemerkungen, ohne Sätze) und die
+  [Evidenzseite zu V2](2026-12-23-z3-dataset-v2.md#what-erhan-judged).
+- **Umfang:** 104 von 132 Zeilen in 69 Sätzen, 88 als Änderung und 16 als unverändert abgeleitet. Es ist Trainings- und
+  Entwicklungsmaterial. Mit den 28 Zeilen aus Eintrag 18 sind damit alle benutzten Labels geprüft.
+- **Kriterien:** Stimmen Label, Art der Änderung und Taxpunkte, und welche Stelle belegt sie? Er sah den Satz und das Label, aber keine
+  Stelle einer Regel. Die Belegstelle und die Begründungsstelle markierte er selbst.
+- **Ergebnis:** 96 bestätigt, 5 korrigiert, 3 verworfen. Korrigiert sind die Zeilen 98, 101, 130, 131, 132: Sie galten als
+  unverändert und sind Änderungen. Verworfen sind die Zeilen 17, 18, 22, weil ihre zwei Sätze falsch zusammengefügt waren.
+- **Folge:** der Datensatz V2. Er behält 129 von 132 Zeilen und übernimmt alle Urteile aus den Einträgen 18 und 29. Ob ein Adapter
+  auf V2 besser arbeitet als auf V1, ist nach der vorher festgelegten Regel
+  [nicht entscheidbar](2026-12-23-z3-dataset-v2.md).
+- **Grenzen:** Ein Bewerter, der auch der Autor ist. Die Testfamilien sind nicht geprüft. Die 5 Korrekturen lassen sich nicht mit den
+  13 aus Eintrag 18 vergleichen: Dort zählte auch eine falsch geschnittene Belegstelle als Korrektur, hier setzte er die Stelle selbst.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -836,6 +857,8 @@ Erhan.
   Stichprobe in Eintrag 9.
 - **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt. Zu fünf neuen Fragen vom
   16. Dezember und zu drei vom 17. Dezember gibt es diese Urteile (Einträge 13 und 25).
+- **Zehn Trainingssätze des Änderungsextraktors mit mehr als drei Positionen:** Kein Lauf benutzt sie. Auch die Sätze seiner
+  Testfamilien hat niemand geprüft.
 
 Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen Menschen gibt es darum nirgends.
 
@@ -856,6 +879,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 28 beurteilt sie ein weiteres Mal, mit denselben Sätzen in neuer Anordnung.
 - 46 der 52 Zeilen aus Eintrag 24 und 1 der 30 Zeilen aus Eintrag 25 tragen ein Urteil aus Eintrag 12, zusammen 47 von 82 Zeilen.
   Sie zählen nirgends ein zweites Mal.
+- Die Einträge 18 und 29 haben keine Zeile gemeinsam, aber Sätze: Bei 16 der 104 Zeilen aus Eintrag 29 gilt für die Begründung sein
+  Urteil aus Eintrag 18 weiter.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -878,15 +903,17 @@ Fachexperte hat nichts davon beurteilt.
 | 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
 | 22, 23 und 26 bis 28 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
+| 18 | richtig, korrigieren, verwerfen | dem Satz; auch die Stellen der Regeln mussten stimmen |
+| 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 
 **Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 28 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28 und vergleicht das Ergebnis mit dieser Seite. Es braucht
-nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
-zum Beispiel die Annahmen der Prüfmodelle.
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28 und die Markendatei zu Eintrag 29 und vergleicht das
+Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle.
 
 ```bash
 python3 docs/evidence/human-ratings/recount.py

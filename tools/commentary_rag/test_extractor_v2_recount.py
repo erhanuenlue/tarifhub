@@ -3,12 +3,15 @@ files are those of the runs."""
 
 from __future__ import annotations
 
+import copy
+import importlib.util
 import json
 import shutil
 import subprocess
 import sys
 from collections.abc import Callable
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -41,7 +44,14 @@ def test_every_number_of_the_page_is_counted(
         ("rows 17, 18 and 22", "rows 17, 18 and 23"),
         ("No test set.", "No test set of 40 sentences."),
         ("| 10:49:27 | first training", "| 10:46:27 | first training"),
-        ("V2 seed 2 pays with 7 answers", "V2 seed 0 pays with 7 answers"),
+        ("V2 seed 2 hardly ever abstains", "V2 seed 1 hardly ever abstains"),
+        ("it answered 57 with an entry", "it answered 56 with an entry"),
+        ("and 7 with an answer that breaks", "and 6 with an answer that breaks"),
+        ("leaves 1 valid empty answer", "leaves 8 valid empty answers"),
+        ("8 of the 65 sentences have no change", "7 of the 65 sentences have no change"),
+        ("at most 1 of these 8", "at most 2 of these 8"),
+        ("beside 57 targets", "beside 65 targets"),
+        ("How much of its 10 of 17", "How much of its 11 of 17"),
         ("V2 seed 2 also names a change", "V2 seed 1 also names a change"),
         ("at least two of the", "at least three of the"),
         ("«nicht entscheidbar» (not decidable):**", "«besser» (better):**"),
@@ -54,6 +64,19 @@ def test_a_changed_or_added_claim_is_found(
 ) -> None:
     assert page.count(old) >= 1
     assert recount.differences(page.replace(old, new), sources)
+
+
+def test_the_count_of_empty_answers_follows_the_report(
+    sources: recount.Sources, page: str
+) -> None:
+    """One broken answer less in the report leaves two valid empty answers, not one."""
+
+    other = copy.copy(sources)
+    other.report = copy.deepcopy(sources.report)
+    own = other.report["diagnose_training"]["v2-seed-2"]["eigene_daten"]
+    own["ungueltig"] -= 1
+    found = recount.differences(page, other)
+    assert any("leaves 2 valid empty" in d and "at most 2 of these 8" in d for d in found)
 
 
 def test_a_table_that_stands_twice_is_found(
@@ -94,6 +117,43 @@ def test_the_committed_results_hold_no_sentence(sources: recount.Sources) -> Non
         for k in range(len(words) - 5):
             part = " ".join(words[k : k + 6])
             assert not any(part in t for t in texts), (judged.zeile, k)
+
+
+@pytest.fixture
+def ratings(monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    """The recount of Erhan's ratings, for the entry on the second sheet alone."""
+
+    path = recount.PAGE.parent / "human-ratings" / "recount.py"
+    spec = importlib.util.spec_from_file_location("ratings_recount", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    monkeypatch.setattr(module, "ENTRIES", {29: module.entry_29})
+    return module
+
+
+def test_the_ratings_page_counts_the_second_sheet(ratings: ModuleType) -> None:
+    page = ratings.text(ratings.EVIDENCE / "human-ratings.md")
+    assert ratings.differences(page) == []
+    for old, new in (
+        ("96 bestätigt, 5 korrigiert", "97 bestätigt, 4 korrigiert"),
+        ("in 69 Sätzen", "in 79 Sätzen"),
+        ("129 von 132 Zeilen", "132 von 132 Zeilen"),
+    ):
+        assert old in page
+        assert ratings.differences(page.replace(old, new)), old
+
+
+def test_a_changed_mark_is_no_longer_what_the_row_list_says(
+    ratings: ModuleType, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    marks = ratings.data(ratings.MARKS)
+    marks["marken"][0]["urteil"] = "verwerfen"
+    read = ratings.data
+    monkeypatch.setattr(
+        ratings, "data", lambda path: marks if path == ratings.MARKS else read(path)
+    )
+    with pytest.raises(ValueError, match="entry 29"):
+        list(ratings.entry_29())
 
 
 @pytest.fixture

@@ -499,6 +499,10 @@ def _seed_phrases(s: Sources) -> list[str]:
     (extra,) = [a for a in ARMS if arms[a]["ausgegeben"] > arms[a]["gefunden"]]
     (finder,) = [a for a in ARMS if long[a]["gefunden"]]
     (broken,) = [a for a in own if own[a]["ungueltig"]]
+    if extra != broken:
+        raise ValueError("the adapter with a wrong entry is not the one that hardly ever abstains")
+    all_own, given, targets = (own[broken][k] for k in ("saetze", "mit_eintrag", "ziele_mit_eintrag"))
+    empty, without = all_own - given - own[broken]["ungueltig"], all_own - targets
     better = [
         a
         for a in mine
@@ -515,8 +519,12 @@ def _seed_phrases(s: Sources) -> list[str]:
         f"{long[finder]['gefunden']} of {long[finder]['eintraege']}",
         f"For {_arms(better)} both controls beat the adapter's own spans",
         f"{_arms(far)} answer far more of what they were trained on, {_arms(little)} as little as V1",
-        f"{_arms([broken])} pays with {own[broken]['ungueltig']} answers of its own "
-        f"{own[broken]['saetze']} that break the contract",
+        f"**{_arms([broken])} hardly ever abstains.** Of its own {all_own} training sentences it answered {given} with "
+        f"an entry and {own[broken]['ungueltig']} with an answer that breaks the contract. That leaves {empty} valid "
+        f"empty answer{'s' * (empty != 1)}. But {without} of the {all_own} sentences have no change, so at most "
+        f"{min(empty, without)} of these {without} got the right answer",
+        f"The {given} answers with an entry beside {targets} targets with one",
+        f"How much of its {arms[broken]['gefunden']} of {n} comes from answering almost always was not measured",
     ]
 
 
