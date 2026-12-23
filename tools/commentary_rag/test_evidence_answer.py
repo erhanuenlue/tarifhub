@@ -853,6 +853,46 @@ def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored
     assert card.segments[0].sha256 == digest  # and the approval stays bound to it
 
 
+@pytest.mark.parametrize("kind", ["b", "d", "e"])
+def test_a_bridge_shows_its_heading_and_its_neighbour_as_printed_and_stays_bound_to_the_stored_text(kind) -> None:
+    title = "Position 4700.00 im NeugeborenenScreening" if kind == "b" else "Tarife im NeugeborenenScreening"
+    heading, named, own = f"2.4 {title}", "Das EDI senkt 4700.00 im NeugeborenenScreening.", "Das gilt ab Juli."
+    pid = "2026-07-01/p4/s2.4/1"
+    record = rec(pid, f"{heading} {named} {own}", "2.4") | {"section_title": title}
+    page = [w.replace("NeugeborenenScreening", "Neugeborenen-\nScreening") for w in record["text"].split()]
+    printed = [line.split() for line in " ".join(page).split("\n")]
+
+    def part(text: str) -> dict:
+        start = record["text"].index(text)
+        return {"document_sha256": COMMENT, "edition": JUL, "section": "2.4", "page": 4, "occurrence": 0, "passage_id": pid,
+                "start": start, "end": start + len(text), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+    bridge = {
+        "b": {"segments": [part(heading)]},
+        "d": {"carries": "a", "segments": [part(named)]},
+        "e": {"carries": "a", "segments": [part(named)], "heading": [part(heading)]},
+    }[kind] | {"kind": kind, "position": "4700.00"}
+    row = copy.deepcopy(GRUND_4700) | {"segments": [part(own)], "bridges": [bridge], "text_sha256": part(own)["sha256"]}
+
+    def shown(lines) -> ea.Bridge:
+        built = ea.build(
+            answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+            question=ea.Question(positions=["4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+            status=ea.Currency(), briefs={"4700.00": briefs()["4700.00"]}, records={pid: record},
+            approvals={"rows": [row]}, rows=rows, search=ea.SearchInfo(state="ausstehend"), lines=lines,
+        )
+        (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+        return card.bridges[0]
+
+    stored = heading if kind == "b" else named
+    now = shown(lambda sha, page: printed if (sha, page) == (COMMENT, 4) else None)
+    assert now.text == stored.replace("NeugeborenenScreening", "Neugeborenen-Screening")
+    assert "NeugeborenenScreening" not in now.label and (kind != "e" or "«Tarife im Neugeborenen-Screening»" in now.label)
+    assert [s.find for s in now.sources] == ([[named], [heading]] if kind == "e" else [[stored]])  # searched as stored
+    unread = shown(lambda sha, page: None)  # a page that cannot be read gives the stored text, as for the card
+    assert unread.text == stored and unread.sources == now.sources
+
+
 # --- the console's copy of the closed lists -------------------------------------------------
 
 
