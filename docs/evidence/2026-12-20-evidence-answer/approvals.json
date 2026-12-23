@@ -1795,8 +1795,48 @@
     "1368.00"
    ],
    "text_sha256": "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a",
-   "status": "nicht zeigen",
-   "reason": null
+   "status": "approved",
+   "role": "vorgeschichte",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 648,
+     "end": 722,
+     "sha256": "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1368.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/1",
+       "start": 0,
+       "end": 359,
+       "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+      }
+     ]
+    }
+   ]
   },
   {
    "row_id": "Z49",
@@ -2010,8 +2050,48 @@
     "1368.00"
    ],
    "text_sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
-   "status": "nicht zeigen",
-   "reason": null
+   "status": "approved",
+   "role": "grund",
+   "changes": [
+    {
+     "position": "1368.00",
+     "field": "tax_points",
+     "from_edition": "2026-01-01",
+     "to_edition": "2026-07-01"
+    }
+   ],
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 410,
+     "end": 718,
+     "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4"
+    }
+   ],
+   "bridges": [
+    {
+     "kind": "b",
+     "position": "1368.00",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.5",
+       "page": 6,
+       "occurrence": 0,
+       "passage_id": "2026-07-01/p6/s2.5/1",
+       "start": 0,
+       "end": 359,
+       "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+      }
+     ]
+    }
+   ]
   }
  ],
  "rejected": []

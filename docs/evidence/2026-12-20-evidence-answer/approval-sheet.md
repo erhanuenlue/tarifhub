@@ -1071,19 +1071,19 @@ Satz T30: beginnt «Nicht alle geforderten Tariferhöhungen sind nachvollziehbar
 
 Brücke (genau eine pro Position):
 
-- [ ] Z48.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z48.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z48.rolle.grund: Grund der Änderung
 - [ ] Z48.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z48.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z48.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z48.rolle.nicht-zeigen: nicht zeigen
+- [x] Z48.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z48.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z48.satz: Anfang und Ende des Satzes stimmen
+- [x] Z48.satz: Anfang und Ende des Satzes stimmen
 
 #### Z49 · Satz T12 · S. 6
 
@@ -1181,19 +1181,19 @@ Satz T13: beginnt «Nach Anhörung des Ausschusses Analysenliste der Eidgenössi
 
 Brücke (genau eine pro Position):
 
-- [ ] Z53.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z53.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
-- [ ] Z53.rolle.grund: Grund der Änderung
+- [x] Z53.rolle.grund: Grund der Änderung
 - [ ] Z53.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z53.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z53.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z53.rolle.nicht-zeigen: nicht zeigen
+- [ ] Z53.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z53.satz: Anfang und Ende des Satzes stimmen
+- [x] Z53.satz: Anfang und Ende des Satzes stimmen
 
 ### Position 1012.00
 

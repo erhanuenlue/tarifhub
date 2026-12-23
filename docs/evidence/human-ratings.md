@@ -104,7 +104,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |
 | 15 | 20. Dez. | zwölf Antworten des laufenden Produkts | 140 Zeilen, 51 verschiedene Einheiten | 122 von 122 Zeilen mit Quelle belegt, 45 von 45 verschiedenen Einheiten; 10 von 12 Antworten vollständig | Entwicklung |
 | 16 | 18. Dez. | Aussagen, die eine Tarifänderung begründen | 51 Aussagen | 9 belegt, 3 teilweise, 39 nicht belegt | Entwicklung |
-| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt | Produkt |
+| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt | Produkt |
 | 18 | 20. Dez. | Trainingslabels des Änderungsextraktors | 28 von 132 Zeilen | 15 richtig, 13 korrigieren, 0 verwerfen | Training und Entwicklung |
 | 19 | 6., 19. und 20. Dez. | Quellen und Nutzungsrechte | 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme, 1 Einschätzung | Kommentare, Handbuch und Seitenaufnahme zugelassen; Texte als nicht geschützt eingeschätzt | Quellen |
 | 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben | Produkt |
@@ -409,15 +409,17 @@ Erhan.
 
 - **Datei:** [Evidenzseite](2026-12-20-evidence-answer.md), [Bogen](2026-12-20-evidence-answer/approval-sheet.md),
   [Freigaben](2026-12-20-evidence-answer/approvals.json), Fassung `block1-a1acbf5c462f`, und
-  [Begründungen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md). Drei frühere Stände liegen als Kopie: der vom
+  [Begründungen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md). Vier frühere Stände liegen als Kopie: der vom
   21. Dezember, Fassung `block1-78cb5f3cf141`, [beim Suchvergleich](2026-12-21-search-ways/approvals-2026-12-21.json), der vom
   22. Dezember, Fassung `block1-0bc7a7becea7`,
-  [bei den drei Sätzen](2026-12-22-missing-sentences/approvals-2026-12-22.json), und der erste vom 23. Dezember mit 42 Zeilen,
-  Fassung `block1-27a2498b3571`, [bei den sechs Sätzen](2026-12-23-section-sentences/approvals-2026-12-23.json).
+  [bei den drei Sätzen](2026-12-22-missing-sentences/approvals-2026-12-22.json), der erste vom 23. Dezember mit 42 Zeilen,
+  Fassung `block1-27a2498b3571`, [bei den sechs Sätzen](2026-12-23-section-sentences/approvals-2026-12-23.json), und der zweite
+  vom 23. Dezember mit 53 Zeilen, dieselbe Fassung wie der heutige Bogen,
+  [bei Abschnitt 2.5](2026-12-23-section-2-5/approvals-2026-12-23-53-zeilen.json).
 - **Umfang:** 53 Zeilen für vier Positionen und ihre zwei Paare, Paar A (4700.00 und 1368.00) und Paar B (1012.00 und
   1745.00). Am 21. und am 22. Dezember waren es 31 Entscheide zu 19 verschiedenen Sätzen, dazu 5 Zeilen, die der Code gesperrt
   hat. Am 23. Dezember waren es zuerst 37 Entscheide zu 25 verschiedenen Sätzen, dazu 5 Zeilen, dieselben wie vorher, und danach
-  48 Entscheide zu 33 verschiedenen Sätzen, dazu 5 Zeilen, wieder dieselben.
+  48 Entscheide zu 33 verschiedenen Sätzen, dazu 5 Zeilen, wieder dieselben. Der zweite Entscheid zu Z48 und Z53 ändert daran nichts.
 - **Kriterien:** Steht der Satz genau so im Original? Gehört er sichtbar zur Position? Welche Rolle hat er? Passt keine Rolle,
   gilt «nicht zeigen» ([Anleitung](2026-12-20-evidence-answer/approval-guide.md)).
 - **Ergebnis, Stand 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt.** Rollen am 21. Dezember: Vorgeschichte 8,
@@ -435,20 +437,25 @@ Erhan.
   waren. Fünf gab er frei, sechs stehen auf «nicht zeigen». Noch einmal entschieden ist 1 Zeile: Z18. Sie stand seit dem
   20. Dezember auf «nicht zeigen» und gilt jetzt als Vorgeschichte. Die anderen 41 früheren Zeilen und ihre Entscheide sind
   unverändert.
+- **Ergebnis, Stand 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt.** Rollen am
+  23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: Vorgeschichte 16, Grund 9, Inkrafttreten 4, Folge 5, Zusammenhang 3. Noch
+  einmal entschieden sind 2 Zeilen: Z48, Z53. Sie standen auf «nicht zeigen». Z48 gilt jetzt als Vorgeschichte, Z53 als Grund. Die
+  anderen 51 Zeilen und ihre Entscheide sind unverändert.
 - **Ansichten am Original:** Am 20. Dezember prüfte Erhan zudem beide Paaransichten und alle 45 Quellenlinks am
   Original, 28 bei Paar A und 17 bei Paar B. Er fand beide Ansichten im freigegebenen Umfang richtig und vollständig.
 - **Folge:** Nur diese Sätze erscheinen in der Belegantwort. Zuerst waren es 18, dann 19 mit dem
   [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md), 21 seit dem 21. Dezember nach der
   [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md), 24 seit dem 22. Dezember mit der
   [neuen Rolle](2026-12-22-missing-sentences.md), 29 seit dem 23. Dezember mit den
-  [sechs ergänzten Zeilen](2026-12-23-section-sentences.md) und 35 seit dem 23. Dezember mit den
-  [elf Zeilen aus Abschnitt 2.5](2026-12-23-section-2-5.md) und dem neuen Entscheid zu Z18.
+  [sechs ergänzten Zeilen](2026-12-23-section-sentences.md), 35 seit dem 23. Dezember mit den
+  [elf Zeilen aus Abschnitt 2.5](2026-12-23-section-2-5.md) und dem neuen Entscheid zu Z18, und 37 seit dem 23. Dezember mit dem
+  zweiten Entscheid zu Z48 und Z53.
 - **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
   Die Evaluation von 1368.00 stand am 21. Dezember auf «nicht zeigen» und fehlte Erhan in Eintrag 21. Auf den Bogen kommt nur, was
   der gespeicherte Änderungsbericht oder eine Passage mit beiden Nummern eines Paars liefert. Der Satz, den Erhan in Eintrag 22
   vermisst, gehört nicht dazu. Seit dem 23. Dezember kommt auch auf den Bogen, was dafür einzeln angemeldet ist: Der vermisste
   Satz steht als Z37 darauf, mit den fünf anderen Sätzen aus Abschnitt 2.4. Dasselbe gilt für die elf Sätze aus Abschnitt 2.5.
-  Zwei Sätze, die Erhan dort auf «nicht zeigen» setzte (Z48 und Z53), hätten ihm in Eintrag 26 geholfen. Seine Entscheide bleiben.
+  Zwei Sätze, die Erhan dort auf «nicht zeigen» setzte (Z48 und Z53), hätten ihm in Eintrag 26 geholfen. Danach gab er sie frei.
 
 ### 18 · Trainingslabels des Änderungsextraktors (20. Dezember 2026)
 
