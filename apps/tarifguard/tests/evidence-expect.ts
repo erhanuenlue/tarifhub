@@ -3,9 +3,10 @@ import path from "node:path";
 
 /**
  * What a reader must see of a recorded evidence answer (tests/fixtures/evidence), derived from the
- * fixture alone and never from the rendered page: the cards in the server's order (the answer's own
- * notices first, then each position block, the pair block last), the texts each card must carry,
- * and every source button with the original and place it opens. The unit test (tests/unit/
+ * fixture alone and never from the rendered page: the cards in the order of the page (the answer's own
+ * notices, the overview with the values and the statements, the pair block, each position block), the
+ * texts each card must carry, which cards stand in the closed history, and every source button with the
+ * original and place it opens, those in closed parts included. The unit test (tests/unit/
  * evidence-answer.test.tsx) and the browser test (e2e/evidence-answer.spec.ts) compare the view
  * with this, so a card that goes missing or a source that opens another page fails both.
  */
@@ -28,6 +29,7 @@ export interface RecordedAnswer extends Json {
   answer_id: string;
   revision: number;
   notices: Json[];
+  overview: { names: { position: string; text: string; sources: Json[] }[]; statements: Json[] } | null;
   positions: { position: string; current: boolean; elements: Json[]; check: Json | null }[];
   pair: { positions: string[]; elements: Json[]; check: Json | null } | null;
   search: { state: string; runs: { positions: string[]; ranks: { rank: number; passage_id: string }[] }[] };
@@ -55,6 +57,8 @@ export interface ExpectedCard {
   /** what stands under the label of each bridge, exactly: null where the bridge has no text */
   bridges: (string | null)[];
   sources: ExpectedSource[];
+  /** it stands in its block's closed history */
+  history?: true;
 }
 
 function source(s: Json): ExpectedSource {
@@ -129,8 +133,9 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
           ...(String(e.text).includes("•") ? [LIST_LINE] : []),
         ],
         bridges: bridges.map((b) => bridgeText(b.text as string | null, above)),
-        // the bridges stand under the sentence, each with its own sources, then the sentence's
-        sources: [...bridges.flatMap((b) => (b.sources as Json[]).map(source)), ...sources],
+        // the sentence's own sources stand under it, then, closed, the bridges with theirs
+        sources: [...sources, ...bridges.flatMap((b) => (b.sources as Json[]).map(source))],
+        ...(e.role === "vorgeschichte" ? { history: true as const } : {}),
       };
     }
     case "notice":
@@ -198,20 +203,53 @@ function blockCards(block: string, elements: Json[]): ExpectedCard[] {
   );
 }
 
+/** The overview: each asked position's value card with the position's name, under it the statements about
+ * that position's own change, then every other statement. Where two values stand side by side, a statement
+ * about one position says which. The rule is stated here and not imported. */
+function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
+  if (!answer.overview) return [];
+  const { names, statements } = answer.overview;
+  const values = answer.positions.flatMap((b) => b.elements.filter((e) => e.kind === "value"));
+  const ownChange = (s: Json) => ["value_changed", "value_unchanged", "text_changed"].includes(String(s.form));
+  const nameOf = (position: unknown) => names.find((n) => n.position === position);
+  const statement = (s: Json): ExpectedCard => {
+    const [position, ...others] = s.positions as string[];
+    const about = !ownChange(s) && values.length > 1 && !others.length ? `${nameOf(position)?.text} (${position}): ` : "";
+    return {
+      block: "overview",
+      kind: "statement",
+      texts: [about + String(s.text) + (s.label === null ? "" : " " + String(s.label))],
+      bridges: [],
+      sources: (s.sources as Json[]).map(source),
+    };
+  };
+  return [
+    ...values.flatMap((e) => {
+      const shown = card("overview", e);
+      const name = nameOf(e.position);
+      if (name) shown.texts.push(`${name.text} (${name.position})`);
+      if (name) shown.sources.push(...name.sources.map(source));
+      return [shown, ...statements.filter((s) => ownChange(s) && (s.positions as string[])[0] === e.position).map(statement)];
+    }),
+    ...statements.filter((s) => !ownChange(s)).map(statement),
+  ];
+}
+
 /** Every card of an answer, in the order the reader sees them. */
 export function expectedCards(answer: RecordedAnswer): ExpectedCard[] {
   return [
     ...answer.notices.map((n) => card("answer", n)),
-    ...answer.positions.flatMap((b) => [
-      ...blockCards(b.position, b.elements),
-      ...(b.check ? [checkCard(b.position, b.check)] : []),
-    ]),
+    ...overviewCards(answer),
     ...(answer.pair
       ? [
           ...blockCards("pair", answer.pair.elements),
           ...(answer.pair.check ? [checkCard("pair", answer.pair.check)] : []),
         ]
       : []),
+    ...answer.positions.flatMap((b) => [
+      ...blockCards(b.position, b.elements.filter((e) => e.kind !== "value")),
+      ...(b.check ? [checkCard(b.position, b.check)] : []),
+    ]),
   ];
 }
 
@@ -233,6 +271,7 @@ export interface ShownCard {
   text: string;
   bridges: (string | null)[];
   sources: ExpectedSource[];
+  history: boolean;
 }
 
 /** The difference between what is shown and what the fixture says must be shown; [] when none. */
@@ -245,6 +284,9 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     if (got.block !== want.block || got.kind !== want.kind) {
       out.push(`card ${i}: ${got.block}/${got.kind} shown, ${want.block}/${want.kind} expected`);
     }
+    // a statement is read as a whole: no word more than the server's text, its label and its position
+    if (want.kind === "statement" && got.text !== want.texts[0]) out.push(`card ${i}: «${got.text}» shown, «${want.texts[0]}» expected`);
+    if (got.history !== (want.history ?? false)) out.push(`card ${i}: ${got.history ? "" : "not "}in the closed history`);
     for (const text of want.texts) if (!got.text.includes(text)) out.push(`card ${i}: «${text.slice(0, 60)}» missing`);
     for (const line of [LIST_LINE, SCOPE_LINE]) {
       if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
@@ -259,12 +301,18 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
   return out;
 }
 
+/** Opens every closed part of the answer, for a test that goes on to its sources (run in the browser). */
+export function openAll(root: Element): void {
+  for (const part of Array.from(root.querySelectorAll("details"))) part.open = true;
+}
+
 /** Reads the shown cards from a DOM root (in the browser through evaluate, in jsdom directly). */
 export function readCards(root: ParentNode): ShownCard[] {
   return Array.from(root.querySelectorAll<HTMLElement>('[data-testid="card"]')).map((el) => ({
-    block: el.closest('[data-testid="block"]')?.getAttribute("data-block") ?? "answer",
+    block: el.closest('[data-testid="block"], [data-testid="overview"]')?.getAttribute("data-block") ?? "answer",
     kind: el.getAttribute("data-kind") ?? "",
-    text: el.textContent ?? "",
+    text: ((el.querySelector('[data-testid="statement-line"]') ?? el).textContent ?? "").trim(),
+    history: el.closest('details[data-testid="history"]') !== null,
     bridges: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="bridge"]')).map(
       (b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null,
     ),

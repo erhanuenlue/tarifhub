@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-cf2d8aa20ee04085",
+  "answer_id": "ea-f2a89654f5304a46",
   "revision": 1,
-  "created_at": "2026-12-23T15:30:53+00:00",
+  "created_at": "2026-12-23T21:18:44+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -21,6 +21,61 @@
    "index_schema": null,
    "index_revision": null,
    "runs": []
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "4700.00",
+     "text": "Auftragstaxe",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "4700.00",
+       "cells": [
+        "D1007"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_changed",
+     "positions": [
+      "4700.00"
+     ],
+     "text": "Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6.",
+     "label": "berechnet",
+     "approvals": [
+      "TEST-block1-a1acbf5c462f:Z05"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      }
+     ]
+    }
+   ]
   },
   "positions": [
    {
@@ -430,9 +485,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-cf2d8aa20ee04085",
+  "answer_id": "ea-f2a89654f5304a46",
   "revision": 2,
-  "created_at": "2026-12-23T15:30:53+00:00",
+  "created_at": "2026-12-23T21:18:44+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -494,6 +549,61 @@
       {
        "rank": 10,
        "passage_id": "2026-07-01/p8/s4.2/1"
+      }
+     ]
+    }
+   ]
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "4700.00",
+     "text": "Auftragstaxe",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "4700.00",
+       "cells": [
+        "D1007"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_changed",
+     "positions": [
+      "4700.00"
+     ],
+     "text": "Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6.",
+     "label": "berechnet",
+     "approvals": [
+      "TEST-block1-a1acbf5c462f:Z05"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
       }
      ]
     }
