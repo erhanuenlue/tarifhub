@@ -1,0 +1,62 @@
+{
+ "freeze": "tarifhub-z3-v2",
+ "version": 1,
+ "frozen_at": "2026-12-23T10:27:38Z",
+ "frozen_before": "the first training run of the V1/V2 comparison",
+ "files": {
+  "extractor_v2_decision.py": "02c89f966e77f1610820e8c75d3fb4e9b6bf9e8ce9e19cd7948714a1709b7300",
+  "extractor_v2_runs.py": "758ef449a68174919cf624b361305f2c037330abcb7ff03f3ad7b7b1333a58d3",
+  "extractor_dataset_v2.py": "9a71ce7bb046512b82e18634d096c3d8d85270697e58d99b08723e700f41da4d",
+  "extractor_rules_v2.py": "41a1cf36a33e4bc8cfa070b89d80b21e3622df39389fff1106ff9766036f7095",
+  "extractor_v2_marks.json": "619af6384449ffe2d6e49cc31f54c90b9c1e176ef69b5c57a948395f101a5c73",
+  "extractor_v2_rows.json": "32714e677c92c37cc3f7f3710cf21a563abd76617aaf350aafadf6a0f3a28bc6",
+  "extractor_metrics.py": "a16f9e8c8c6283616c852f7094a0e28ad73cd3b951e2465b2da1630204c8d8a5",
+  "results/2026-12-23-z3-dataset-v2/run.sh": "eb4773bae1f905b47b3e349c2afcf3de72d1898ceefff6ab3329bbfa0409b979"
+ },
+ "code_at_run": {
+  "change_extractor.py": "68d477a531c310073dfb91f3e90016d8836e19085682fe59cb3daecc18d4b24d",
+  "extractor_dataset.py": "ad060150dd3dae2738d29b653626277adc95cbf073e74276b6570870c5b2e395",
+  "extractor_dev_report.py": "f6cc6ee1ee8286411a70bc59b7bd8e5af7d690186b3bf56810c4d9ae47c7e17a",
+  "extractor_mlx.py": "9752ba9f4395f31ff8af91a5f178dea9f34c2492472018a42effb893527e15ff",
+  "extractor_test_eval.py": "db1ab2ad218f1bb10ab430e25b1dc94fd74d6a23c1e03fc238ec538820a0513b"
+ },
+ "data": {
+  "v1": {
+   "counts.json": "cb616ca9e1ec70137adea259977445188105b7bbc4ffe9423c0947f0f26c40fc",
+   "dev.jsonl": "ec19f0fdea62766c67dedfcc018737523e7c0904afc7fb01cccc0b943016456c",
+   "train.jsonl": "74d949b3e15a6780f563a83d9bde191856b82f5b34bfe7370df2a2ffe2d689d1"
+  },
+  "v2": {
+   "counts.json": "dc62b3190a518cecc4ad6b18587bee7e2406c6a105374743e2e801b31f648073",
+   "dev.jsonl": "f6e05e83ddb769a2c0667c9cb9b0545588efa530706f115d5ce7a1777c95d263",
+   "train.jsonl": "457b5a37815147a6f72d79eb0a3dd6dc78a751e5b1ce32d700439ba1066e2445"
+  }
+ },
+ "prompt_sha256": "b502511de9f71f03033a8e5be3a64426eefc61cad8102d3172f2101457c2afd7",
+ "template_sha256": "40c21f34cf67d8c760ef72f8ad3ae5afad514299d4b06e91dd9a8d705af7b541",
+ "split_sha256": "01c8f767473fe89994a57cd65c19ab1fe2d69d378b11b4cf52d17f3fc8fa1e7c",
+ "records_sha256": "f7055d0197e08eb13509485bdc8f35d875baa55cde996da927e4f64dadd794df",
+ "base_model": {
+  "id": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+  "revision": "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b",
+  "model.safetensors": "2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f"
+ },
+ "hypothesis": "With Erhan's corrections as the only change of the training data, the adapters find more of the changes and place their evidence better.",
+ "arms": [
+  "base",
+  "v1 seed 0, 1, 2 (control, trained again)",
+  "v2 seed 0, 1, 2",
+  "regex"
+ ],
+ "settings": "extractor_mlx.py unchanged (HP: rank 8, scale 20, dropout 0, 8 layers, Adam 1e-4, batch 1, 3 epochs), seeds 0, 1 and 2, token cap 2374, greedy; only --data differs between the versions. Each arm runs once; no seed is repeated or added and no setting changes because of a result.",
+ "reference": "The primary development sentences (at most three codes) of V2, that is Erhan's spans, for every arm: 11 sentences, 17 gold entries, 4 families.",
+ "measures": "Both from extractor_metrics.py as frozen: (1) found entries = matched gold entries / gold entries; (2) evidence-span F1 over the same gold entries, an unmatched entry counts 0. Difference per seed: V2 seed n minus V1 seed n.",
+ "rule": "besser: in both measures every seed's difference is above 0 and the mean difference is at least 0.05, no V2 seed has fewer contract-valid answers than the V1 seed of the same number, and the additional found entries (found by V2 seed n and not by V1 seed n, the three seeds pooled) come from at least two of the four development families. nicht besser: the mean difference is 0 or below in at least one of the two measures. nicht entscheidbar: everything else.",
+ "span_rule": "Diagnostic 7b alone, never the result: the V2 adapters learned the spans if their mean F1 is at least 0.05 above V1's, every seed's difference is above 0 and the mean is above the whole-sentence control; otherwise they did not. Over the 17 primary gold entries.",
+ "check_of_the_control": "V1 is also scored once on its own old reference with extractor_dev_report.py: if its adapters are reproduced, the published V1 table must come out again.",
+ "diagnostics": {
+  "7a": "Training sentences, never the result: on the 64 training sentences whose text is the same in V1 and V2, per adapter the sentences answered with at least one record and the gold entries of V2 found; beside it each adapter on its own training set and its own targets.",
+  "7b": "Spans without abstention, never the result: per gold entry the model gets the correct answer up to \"beleg\":[ and writes the two numbers; token F1 against Erhan's spans for all seven models, with the whole sentence, the first 100 characters and both rules E as controls. The prefix of a later entry shows the spans of the entries before it, so the first entry of each sentence is also reported alone; the enumerations are reported apart."
+ },
+ "h2": "Rule H2 (extractor_h2_freeze.json) stays as it is and is applied to both versions for illustration only."
+}
