@@ -163,7 +163,10 @@ function checkCard(block: string, check: Json): ExpectedCard {
       String(check.text),
       ...(counts
         ? [
-            ...COUNT_LABELS.filter(([k]) => k === "found" || counts[k] > 0).map(([k, label]) => `${counts[k]} ${label}`),
+            ...COUNT_LABELS.filter(([k]) => k === "found" || counts[k] > 0).map(
+              // one sentence is named in the singular; every other number keeps its label
+              ([k, label]) => (k === "found" && counts[k] === 1 ? "1 Satz im Freigabebogen" : `${counts[k]} ${label}`),
+            ),
             SCOPE_LINE,
           ]
         : []),

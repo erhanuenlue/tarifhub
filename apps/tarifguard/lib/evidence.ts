@@ -65,6 +65,8 @@ export const CHECK_COUNTS = {
   cut: "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
 } as const;
 export type CheckCountKey = keyof typeof CHECK_COUNTS;
+/** The label of the first count where it is 1: a matter of the page alone, the shared list stays as it is. */
+export const CHECK_FOUND_ONE = "Satz im Freigabebogen";
 export const CHECK_HEADING = "Stand des Freigabebogens";
 /** Stands with the counts of a live answer: what they do not say. They count the approval sheet, not the
  * commentary; whether the answer is complete is judged at the original. */

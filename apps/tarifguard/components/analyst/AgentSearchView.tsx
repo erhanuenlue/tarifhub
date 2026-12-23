@@ -102,24 +102,26 @@ export function AgentSearchView({ facts }: { facts: AgentFacts }) {
         <div className="mt-4" data-testid="agent-steps">
           <p className="text-xs font-medium">Modellschritte</p>
           {facts.steps.length ? (
-            <table className="mt-1 w-full text-left text-xs">
-              <thead>
-                <tr>
-                  <th className="pr-3 font-medium">Schritt</th>
-                  <th className="pr-3 font-medium">Modell</th>
-                  <th className="pr-3 font-medium">Eingabe-Tokens</th>
-                  <th className="pr-3 font-medium">Ausgabe-Tokens</th>
-                  <th className="pr-3 font-medium">Cache</th>
-                  <th className="pr-3 font-medium">Dauer</th>
-                  <th className="pr-3 font-medium">Kosten</th>
-                </tr>
-              </thead>
-              <tbody className="font-mono">
-                {facts.steps.map((step) => (
-                  <StepRow key={step.number} step={step} />
-                ))}
-              </tbody>
-            </table>
+            <div className="mt-1 overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead>
+                  <tr>
+                    <th className="pr-3 font-medium">Schritt</th>
+                    <th className="pr-3 font-medium">Modell</th>
+                    <th className="pr-3 font-medium">Eingabe-Tokens</th>
+                    <th className="pr-3 font-medium">Ausgabe-Tokens</th>
+                    <th className="pr-3 font-medium">Cache</th>
+                    <th className="pr-3 font-medium">Dauer</th>
+                    <th className="pr-3 font-medium">Kosten</th>
+                  </tr>
+                </thead>
+                <tbody className="font-mono">
+                  {facts.steps.map((step) => (
+                    <StepRow key={step.number} step={step} />
+                  ))}
+                </tbody>
+              </table>
+            </div>
           ) : (
             <p className="mt-1 text-xs" data-testid="agent-no-steps">Kein Modellaufruf</p>
           )}

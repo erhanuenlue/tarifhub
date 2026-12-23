@@ -196,6 +196,22 @@ describe("the strict schema of the evidence answer", () => {
     }
   });
 
+  it("names one sentence on the sheet in the singular, and every other number as before", () => {
+    const founds = (answer: unknown) =>
+      within(show(answer)).getAllByTestId("check-count").filter((c) => c.getAttribute("data-count") === "found").map((c) => c.textContent);
+    // the pair 1012.00 and 1745.00 has one sentence of its own on the sheet, each position two
+    expect(founds(FIXTURES["test-pair-b"][1])).toEqual(["2 Sätze im Freigabebogen", "2 Sätze im Freigabebogen", "1 Satz im Freigabebogen"]);
+    const none = clone(FIXTURES["test-pair-b"][1]);
+    const counts = Object.fromEntries(Object.keys(none.pair?.check?.counts as object).map((k) => [k, 0]));
+    Object.assign(none.pair?.check as object, {
+      state: "nothing_found",
+      text: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+      counts,
+    });
+    none.pair!.elements = none.pair!.elements.filter((e) => e.kind !== "notice");
+    expect(founds(none).at(-1)).toBe("0 Sätze im Freigabebogen");
+  });
+
   it("refuses a check whose text, state or counts are not the fixed ones", () => {
     type Check = { state: string; text: string; counts: Record<string, number> };
     const spoiled = (change: (check: Check) => void) => {

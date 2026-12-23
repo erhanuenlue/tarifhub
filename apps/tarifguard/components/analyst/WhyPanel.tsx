@@ -29,30 +29,32 @@ export function WhyPanel({ panel = WHY_PANEL }: { panel?: Panel }) {
           eingebauten Fehler. Schwellen: Kappa mindestens {z4.kappa_min.toFixed(1)}, falsche Annahme höchstens{" "}
           {z4.false_acceptance_max.toFixed(1)}.
         </p>
-        <table className="w-full text-left text-xs">
-          <thead className="text-muted">
-            <tr>
-              <th className="py-1 pr-3 font-medium">Prüfmodell</th>
-              <th className="py-1 pr-3 font-medium">Kappa gegen den Autor</th>
-              <th className="py-1 pr-3 font-medium">Kontrolle: falsch als «ja» angenommen</th>
-              <th className="py-1 pr-3 font-medium">mit «teilweise» als Annahme</th>
-              <th className="py-1 font-medium">Schwellen erfüllt</th>
-            </tr>
-          </thead>
-          <tbody className="font-mono">
-            {z4.judges.map((j, i) => (
-              <tr key={i} className="border-t border-line" data-testid="why-judge" data-judge={i + 1}>
-                <td className="py-1 pr-3 font-sans">
-                  {judgeLabel(i)} ({KINDS[j.kind] ?? j.kind})
-                </td>
-                <td className="py-1 pr-3" data-testid="why-kappa">{j.kappa.toFixed(2)}</td>
-                <td className="py-1 pr-3" data-testid="why-control-ja">{fraction(j.control_ja)}</td>
-                <td className="py-1 pr-3" data-testid="why-control-partly">{fraction(j.control_with_partly)}</td>
-                <td className="py-1" data-testid="why-meets">{j.meets ? "ja" : "nein"}</td>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="text-muted">
+              <tr>
+                <th className="py-1 pr-3 font-medium">Prüfmodell</th>
+                <th className="py-1 pr-3 font-medium">Kappa gegen den Autor</th>
+                <th className="py-1 pr-3 font-medium">Kontrolle: falsch als «ja» angenommen</th>
+                <th className="py-1 pr-3 font-medium">mit «teilweise» als Annahme</th>
+                <th className="py-1 font-medium">Schwellen erfüllt</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="font-mono">
+              {z4.judges.map((j, i) => (
+                <tr key={i} className="border-t border-line" data-testid="why-judge" data-judge={i + 1}>
+                  <td className="py-1 pr-3 font-sans">
+                    {judgeLabel(i)} ({KINDS[j.kind] ?? j.kind})
+                  </td>
+                  <td className="py-1 pr-3" data-testid="why-kappa">{j.kappa.toFixed(2)}</td>
+                  <td className="py-1 pr-3" data-testid="why-control-ja">{fraction(j.control_ja)}</td>
+                  <td className="py-1 pr-3" data-testid="why-control-partly">{fraction(j.control_with_partly)}</td>
+                  <td className="py-1" data-testid="why-meets">{j.meets ? "ja" : "nein"}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p className="text-xs text-muted">Die Namen der Prüfmodelle stehen in der Quelldatei des Laufs.</p>
         <p data-testid="why-qualified">
           {qualified.length === 1

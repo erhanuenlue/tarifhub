@@ -48,7 +48,7 @@ export function NavBar() {
             <span className="text-sm font-semibold text-navy">TarifGuard Console</span>
           </span>
         </Link>
-        <ul className="flex items-center gap-1 text-sm">
+        <ul className="flex flex-wrap items-center gap-1 text-sm sm:flex-nowrap">
           {LINKS.map((link) => {
             const active = pathname === link.href || pathname.startsWith(`${link.href}/`);
             return (

@@ -4,6 +4,7 @@ import {
   type Bridge,
   type Check,
   CHECK_COUNTS,
+  CHECK_FOUND_ONE,
   CHECK_HEADING,
   CHECK_SCOPE,
   type CheckCountKey,
@@ -72,7 +73,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
           </span>
         </p>
         <p className="flex flex-wrap gap-2 text-xs">
-          <span className="chip-version" data-testid="answer-search-way">
+          <span className="chip-version max-sm:whitespace-normal" data-testid="answer-search-way">
             {search.way}
           </span>
           <span className="chip-version" data-testid="answer-mode">
@@ -372,7 +373,8 @@ function CheckView({ check }: { check: Check }) {
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" data-testid="check-counts">
             {shown.map((k) => (
               <li key={k} data-testid="check-count" data-count={k}>
-                <span className="font-semibold">{counts[k]}</span> {CHECK_COUNTS[k]}
+                <span className="font-semibold">{counts[k]}</span>{" "}
+                {k === "found" && counts[k] === 1 ? CHECK_FOUND_ONE : CHECK_COUNTS[k]}
               </li>
             ))}
           </ul>

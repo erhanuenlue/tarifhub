@@ -109,31 +109,33 @@ export function ComparisonOverview({
           Quellen: {s.index.coverage.documents.length} Dokumente im Suchindex (Revision {s.index.revision}),{" "}
           {s.index.not_indexed.length} nicht im Suchindex
         </summary>
-        <table className="mt-2 w-full text-left text-xs">
-          <tbody>
-            {s.index.coverage.documents.map((d) => (
-              <tr key={d.document_sha256} className="border-t border-line align-top">
-                <td className="py-1 pr-3 text-body">Kommentar {longDate(d.edition)}</td>
-                <td className="py-1 pr-3 text-success">im Suchindex: {d.passages} Passagen, {d.page_count} Seiten</td>
-                <td className="py-1 text-muted">
-                  {Object.entries(d.pages_without_passages)
-                    .map(([why, pages]) => "S. " + pages.join(", ") + ": " + why)
-                    .join("; ") || "jede Seite mit Text"}
-                  {d.pages_not_machine_readable.length ? "; nicht maschinell lesbar: S. " + d.pages_not_machine_readable.join(", ") : ""}
-                </td>
-              </tr>
-            ))}
-            {s.index.not_indexed.map((d) => (
-              <tr key={d.sha256} className="border-t border-line align-top">
-                <td className="py-1 pr-3 text-body">
-                  {d.label} {d.edition === "supporting" ? "" : longDate(d.edition)}
-                </td>
-                <td className="py-1 pr-3 text-warning">nicht im Suchindex</td>
-                <td className="py-1 text-muted">{d.reason}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="mt-2 overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <tbody>
+              {s.index.coverage.documents.map((d) => (
+                <tr key={d.document_sha256} className="border-t border-line align-top">
+                  <td className="py-1 pr-3 text-body">Kommentar {longDate(d.edition)}</td>
+                  <td className="py-1 pr-3 text-success">im Suchindex: {d.passages} Passagen, {d.page_count} Seiten</td>
+                  <td className="py-1 text-muted">
+                    {Object.entries(d.pages_without_passages)
+                      .map(([why, pages]) => "S. " + pages.join(", ") + ": " + why)
+                      .join("; ") || "jede Seite mit Text"}
+                    {d.pages_not_machine_readable.length ? "; nicht maschinell lesbar: S. " + d.pages_not_machine_readable.join(", ") : ""}
+                  </td>
+                </tr>
+              ))}
+              {s.index.not_indexed.map((d) => (
+                <tr key={d.sha256} className="border-t border-line align-top">
+                  <td className="py-1 pr-3 text-body">
+                    {d.label} {d.edition === "supporting" ? "" : longDate(d.edition)}
+                  </td>
+                  <td className="py-1 pr-3 text-warning">nicht im Suchindex</td>
+                  <td className="py-1 text-muted">{d.reason}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         {s.reading.problems.length ? (
           <ul className="mt-2 list-disc pl-5 text-xs text-warning">
             {s.reading.problems.map((p) => (
@@ -156,10 +158,10 @@ export function ComparisonOverview({
             {code}
           </button>
         ))}
-        <AiContent className="ai-content-compact ml-auto">
+        <AiContent className="ai-content-compact ml-auto max-w-full">
           <label className="block space-y-1">
             <span className="block text-xs">Begründung (KI-Zuordnung)</span>
-            <select value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Filter Begründung" className="rounded-md border border-line bg-card px-2 py-1 text-body">
+            <select value={reason} onChange={(e) => setReason(e.target.value)} aria-label="Filter Begründung" className="max-w-full rounded-md border border-line bg-card px-2 py-1 text-body">
               <option value="all">alle</option>
               {REASON_ORDER.map((k) => (
                 <option key={k} value={k}>
