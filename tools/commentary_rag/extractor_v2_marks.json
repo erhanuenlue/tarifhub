@@ -1,0 +1,1611 @@
+{
+ "format": "tarifhub-z3-marks/2",
+ "blatt_sha256": "48aab702fcfc2f8074190919444d84db05267e2ff809aaaf6a279dfa5dc69e68",
+ "erstes_blatt_datei_sha256": "d74e33286d4703d3161d0433024f1666758c7dd126cb9a332bb0b77558d1d256",
+ "nachtrag_sha256": "a8b431c008ede9890b373e488eb4b51af4ad452b45154e632a8eeed4ed79f00d",
+ "zeilen": 104,
+ "erstellt": "2026-12-23T00:25:07.529Z",
+ "marken": [
+  {
+   "zeile": 1,
+   "satz_id": "2021-07-01/p3/n3",
+   "satz_sha256": "c533e6f4571774ea77486a4ac2ed604c13faf2c579fae61a24f96ba0e10684c4",
+   "position": "6605.64",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    179
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 2,
+   "satz_id": "2021-07-01/p3/n7",
+   "satz_sha256": "15afa2cf3d7a9037f1e382954d5bcc3e94b19e4995f614dca1507aede3241be7",
+   "position": "6605.64",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    199
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 3,
+   "satz_id": "2021-07-01/p4/n15",
+   "satz_sha256": "60083c9dfb04e04614045157c6ef1cfdead0857f0d71a952c752ebc8d3f4ca5a",
+   "position": "1734.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    102
+   ],
+   "grund": [
+    103,
+    212
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 4,
+   "satz_id": "2021-07-01/p4/n15",
+   "satz_sha256": "60083c9dfb04e04614045157c6ef1cfdead0857f0d71a952c752ebc8d3f4ca5a",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    102
+   ],
+   "grund": [
+    103,
+    212
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 5,
+   "satz_id": "2021-07-01/p4/n16",
+   "satz_sha256": "8094a98656de42a0c94cef360832c7ff2c9869a59b5c3b6eeaf7172f87221c0b",
+   "position": "1734.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    218
+   ],
+   "grund": [
+    0,
+    137
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 6,
+   "satz_id": "2021-07-01/p4/n16",
+   "satz_sha256": "8094a98656de42a0c94cef360832c7ff2c9869a59b5c3b6eeaf7172f87221c0b",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    218
+   ],
+   "grund": [
+    0,
+    137
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 7,
+   "satz_id": "2021-07-01/p4/n17",
+   "satz_sha256": "5d19ae831056848a46234871e57634fa9960c2732f7c92fdc52fd257e1682325",
+   "position": "3186.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    225
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 8,
+   "satz_id": "2021-07-01/p4/n19",
+   "satz_sha256": "013d7d8932858bd6d9f86c4bf5bbe95e2f833da92f907c58aa24821d9c6136c4",
+   "position": "3186.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    223
+   ],
+   "grund": [
+    0,
+    68
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 9,
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "position": "3186.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    12,
+    43
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 10,
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    48,
+    118
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 11,
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "position": "3189.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    48,
+    158
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 12,
+   "satz_id": "2022-01-01/p3/n13",
+   "satz_sha256": "6a6165a6d894cbbdf950546196b5eda17839060fdb1ef5ec25ff1c4f9223ee88",
+   "position": "3186.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    142,
+    307
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 13,
+   "satz_id": "2022-01-01/p3/n14",
+   "satz_sha256": "953b34c6f565b3459ad2f8464b0a2a7c1feb917a6bb67a3b226d16c1eff6625c",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    225
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 14,
+   "satz_id": "2022-01-01/p3/n14",
+   "satz_sha256": "953b34c6f565b3459ad2f8464b0a2a7c1feb917a6bb67a3b226d16c1eff6625c",
+   "position": "3189.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    225
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 15,
+   "satz_id": "2022-01-01/p3/n16",
+   "satz_sha256": "ca1028215e00ba4ac1dbbae3eceddef2d330c51ac23c94f2cf3d62ef2eac5209",
+   "position": "1734.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    91,
+    160
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 16,
+   "satz_id": "2022-01-01/p3/n16",
+   "satz_sha256": "ca1028215e00ba4ac1dbbae3eceddef2d330c51ac23c94f2cf3d62ef2eac5209",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    91,
+    160
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 17,
+   "satz_id": "2022-01-01/p3/n18",
+   "satz_sha256": "cf395186e456cd3afd566a258a36fc0a0195c87b5540427f09d487f002b8bf74",
+   "position": "1734.00",
+   "geaendert": true,
+   "urteil": "verwerfen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "Seitenumbruch nach «Wissenschaft und». Die Seitenzahl ersetzt das Satzende, die Aussage zur Anpassung bleibt unvollständig."
+  },
+  {
+   "zeile": 18,
+   "satz_id": "2022-01-01/p3/n18",
+   "satz_sha256": "cf395186e456cd3afd566a258a36fc0a0195c87b5540427f09d487f002b8bf74",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "verwerfen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "Seitenumbruch nach «Wissenschaft und». Die Seitenzahl ersetzt das Satzende, die Aussage zur Anpassung bleibt unvollständig."
+  },
+  {
+   "zeile": 20,
+   "satz_id": "2022-01-01/p4/n21",
+   "satz_sha256": "d278f3fa81898be7bb7812a565e15af40830721291fee21e5f3568174b3d8812",
+   "position": "1734.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    119
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 21,
+   "satz_id": "2022-01-01/p4/n22",
+   "satz_sha256": "69ab94f3cf718b788511f0b0f649b9c4ec31814eccdf83941cdf48a6e1ec453e",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    100
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 22,
+   "satz_id": "2022-01-01/p4/n24",
+   "satz_sha256": "e7763b08b445bafa03359224886e8db7084b2a4971eff74b4fe09a93085250ac",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "verwerfen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "Zwei Abschnitte zusammengezogen. Die Übergangsregelung für 1734.01 endet bei «vorgesehen.». Der gemeinsame Grund betrifft nur 3093.00. Vor Wiederverwendung bei 2.3. trennen."
+  },
+  {
+   "zeile": 23,
+   "satz_id": "2022-01-01/p4/n24",
+   "satz_sha256": "e7763b08b445bafa03359224886e8db7084b2a4971eff74b4fe09a93085250ac",
+   "position": "3093.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    207,
+    509
+   ],
+   "grund": [
+    389,
+    509
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 24,
+   "satz_id": "2022-01-01/p4/n25",
+   "satz_sha256": "f16b53af63da51d2aa9df5fdab714e5d093eafd4f496bdfc09a7bb83694a8727",
+   "position": "3093.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    51
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 25,
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "position": "1674.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    203
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 26,
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "position": "1177.10",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    203
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 27,
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "position": "1762.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    203
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 28,
+   "satz_id": "2022-07-01/p3/n12",
+   "satz_sha256": "64e185e44e5348a377096a6448861e9e97d945e150c528ab0169f9b89812677d",
+   "position": "3186.00",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 30,
+   "satz_id": "2022-07-01/p3/n9",
+   "satz_sha256": "4c4fa26b48324de08a2510791e0cacd94f3d90bce8753a855a573b82f91b63fd",
+   "position": "3186.10",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    71
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 31,
+   "satz_id": "2022-07-01/p4/n23",
+   "satz_sha256": "8dc8f6b7e5ad57e00080e2627847c6b04ad7820f324d16e238f2d2b313d07126",
+   "position": "1562.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    89
+   ],
+   "grund": [
+    76,
+    89
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 32,
+   "satz_id": "2022-07-01/p4/n24",
+   "satz_sha256": "007bb70002ec58e7707cd6bce1e8fba4238aaad5851baeba58366c1d5e572370",
+   "position": "1563.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    150,
+    433
+   ],
+   "grund": [
+    0,
+    149
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 33,
+   "satz_id": "2022-07-01/p4/n24",
+   "satz_sha256": "007bb70002ec58e7707cd6bce1e8fba4238aaad5851baeba58366c1d5e572370",
+   "position": "1564.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    150,
+    433
+   ],
+   "grund": [
+    0,
+    149
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 34,
+   "satz_id": "2022-07-01/p4/n25",
+   "satz_sha256": "6c11780f829529903ceeb83e46833b5f74eb023a06915bc04a73b13b1b3ece4c",
+   "position": "1563.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    229
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 37,
+   "satz_id": "2022-07-01/p4/n30",
+   "satz_sha256": "7981f5e1ffb43fd1bb0c448cadfe35769b4012bbfe0681a20575a4517e9d6174",
+   "position": "6241.56",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 38,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "1530.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    496
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 39,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "1531.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    496
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 40,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "1636.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    271
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 42,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "1326.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    501,
+    678
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 44,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "1422.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    501,
+    678
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 45,
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "position": "6700.90",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    501,
+    678
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 47,
+   "satz_id": "2022-07-01/p5/n35",
+   "satz_sha256": "43da21d7ba30fdac812c7cc1da13cd16f0ad16bc2f0be25ed8a04aa43f61bcde",
+   "position": "1530.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    194
+   ],
+   "grund": [
+    0,
+    114
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 48,
+   "satz_id": "2022-07-01/p5/n35",
+   "satz_sha256": "43da21d7ba30fdac812c7cc1da13cd16f0ad16bc2f0be25ed8a04aa43f61bcde",
+   "position": "1531.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    194
+   ],
+   "grund": [
+    0,
+    114
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 49,
+   "satz_id": "2022-07-01/p5/n36",
+   "satz_sha256": "07588a68767fd21ebed0e851983df207b6cfabddc9400f17b9ecbd7c262c593a",
+   "position": "1636.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    116
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 50,
+   "satz_id": "2022-07-01/p5/n36",
+   "satz_sha256": "07588a68767fd21ebed0e851983df207b6cfabddc9400f17b9ecbd7c262c593a",
+   "position": "1637.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    116
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 51,
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "position": "1326.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    206
+   ],
+   "grund": [
+    0,
+    175
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 52,
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "position": "1369.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    206
+   ],
+   "grund": [
+    0,
+    175
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 53,
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "position": "1422.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    206
+   ],
+   "grund": [
+    0,
+    175
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 54,
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "position": "6700.90",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    206
+   ],
+   "grund": [
+    0,
+    175
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 55,
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "position": "6701.90",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    206
+   ],
+   "grund": [
+    0,
+    175
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 56,
+   "satz_id": "2022-07-01/p5/n38",
+   "satz_sha256": "e0f12361ffbcde288ed054ad5804758a35b1c6a542d39771bf76f7f49f7c0bb1",
+   "position": "1530.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    107
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 58,
+   "satz_id": "2022-07-01/p5/n38",
+   "satz_sha256": "e0f12361ffbcde288ed054ad5804758a35b1c6a542d39771bf76f7f49f7c0bb1",
+   "position": "1637.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    107
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 59,
+   "satz_id": "2022-07-01/p5/n39",
+   "satz_sha256": "6ab46f2a7a943df53ca2a73fbb574faf010958e62a82ce33f648dcdb82368537",
+   "position": "1901.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    55,
+    251
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 60,
+   "satz_id": "2022-07-01/p5/n39",
+   "satz_sha256": "6ab46f2a7a943df53ca2a73fbb574faf010958e62a82ce33f648dcdb82368537",
+   "position": "1901.40",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    55,
+    251
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 62,
+   "satz_id": "2022-07-01/p5/n40",
+   "satz_sha256": "d02d5943e08c2169656030fe333123c071b11d256d61f1513aa4efe46243758b",
+   "position": "1901.40",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    89
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 63,
+   "satz_id": "2022-07-01/p5/n42",
+   "satz_sha256": "97458fca442ee0ee5a2052dd2cc3643b74ab051ee6ea5a631e41a9d8efab14eb",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    61
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 64,
+   "satz_id": "2022-07-01/p5/n43",
+   "satz_sha256": "6162bd287f3c0fd21503d9e1d67796b7f20433b5b2894375b2391c7400bbd514",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    176
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 65,
+   "satz_id": "2022-07-01/p5/n45",
+   "satz_sha256": "2644abd95966e7f9deb5a52d95868eab5b6882b4fa376152a9acff6ed281719d",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    195,
+    277
+   ],
+   "grund": [
+    0,
+    194
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 66,
+   "satz_id": "2022-07-01/p6/n46",
+   "satz_sha256": "e4d151ba2e440d471f1cfef0c41edf7131e592d5ecaaebaaac3742cef5ffcc13",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    573,
+    709
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 67,
+   "satz_id": "2022-07-01/p6/n47",
+   "satz_sha256": "2821e88c81d563d4af6a0d77d051b1b023a2ebe5db0568a4581ab546e3ffaf68",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    92
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 68,
+   "satz_id": "2022-07-01/p6/n48",
+   "satz_sha256": "adcd54424b6612e815d920e5387a8d70afd5ff488650b5ff1892f904bba7e512",
+   "position": "1006.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    127
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 69,
+   "satz_id": "2022-07-01/p6/n51",
+   "satz_sha256": "40d6e0612eecf2deb518b68eef96f88863c51befb7567c1d1cedb518f99d0d46",
+   "position": "3147.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    164
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 72,
+   "satz_id": "2022-07-01/p6/n56",
+   "satz_sha256": "e847f6d9ad1ec0eedd7f21253866da324a05554615c037b65ab2a3ee0f664a53",
+   "position": "3433.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    192
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 73,
+   "satz_id": "2023-01-01/p3/n16",
+   "satz_sha256": "d1b18d6295033308eb6a4f34723f7c2c266dc8ae7e320f91bbf321762ef762c8",
+   "position": "6400.58",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    151
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 75,
+   "satz_id": "2023-01-01/p3/n9",
+   "satz_sha256": "fd2d1bab7c367cea8f99aa4941e7fe1f6f1a0634ead5425f9e862aec36d26c50",
+   "position": "3344.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    92,
+    297
+   ],
+   "grund": [
+    299,
+    495
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 76,
+   "satz_id": "2023-01-01/p3/n9",
+   "satz_sha256": "fd2d1bab7c367cea8f99aa4941e7fe1f6f1a0634ead5425f9e862aec36d26c50",
+   "position": "3330.00",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 78,
+   "satz_id": "2023-01-01/p4/n23",
+   "satz_sha256": "0ac7f469f59ad756ffddf1088ad54ee1de2ad580b03142d7e772aa33f2de9c73",
+   "position": "6400.58",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    150,
+    263
+   ],
+   "grund": [
+    0,
+    148
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 79,
+   "satz_id": "2023-01-01/p4/n23",
+   "satz_sha256": "0ac7f469f59ad756ffddf1088ad54ee1de2ad580b03142d7e772aa33f2de9c73",
+   "position": "6401.58",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    150,
+    263
+   ],
+   "grund": [
+    0,
+    148
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 82,
+   "satz_id": "2023-03-01/p3/n12",
+   "satz_sha256": "4e033bb25257a0d9ef3ac9ae10497276e95063ad6bee072830da2d11e22d092d",
+   "position": "3191.10",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    74
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 83,
+   "satz_id": "2023-07-01/p3/n24",
+   "satz_sha256": "44172cbf3b3ed418bd52a4c98240bd28341520ea4b850bb79555335695b45141",
+   "position": "6605.64",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    212
+   ],
+   "grund": [
+    311,
+    456
+   ],
+   "bemerkung": "Der Grund erklärt die Befristung der Aufnahme von 2021. Für die endgültige Evaluation 2023 nennt der Satz keinen eigenen Grund."
+  },
+  {
+   "zeile": 84,
+   "satz_id": "2023-07-01/p3/n9",
+   "satz_sha256": "7b6ecd22054296b708c6e29cf6df169a224b910ce7648a189571691a17c94a68",
+   "position": "3565.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    81
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 85,
+   "satz_id": "2023-07-01/p3/n9",
+   "satz_sha256": "7b6ecd22054296b708c6e29cf6df169a224b910ce7648a189571691a17c94a68",
+   "position": "3566.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    81
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 86,
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "position": "6605.64",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    250
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 87,
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "position": "1419.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    250
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 88,
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "position": "1420.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    250
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 91,
+   "satz_id": "2023-07-01/p4/n31",
+   "satz_sha256": "a6720b5814529bf144261afe52ec8a315150e576dbd09646b823faed845246f9",
+   "position": "1420.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    153
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 93,
+   "satz_id": "2023-07-01/p4/n33",
+   "satz_sha256": "48207c62dc726d669faa549edfaf5aedde8f62299e17c8e18b901ea1162b5ad5",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    164
+   ],
+   "grund": [
+    169,
+    298
+   ],
+   "bemerkung": "Der Grund erklärt das faktische Inkrafttreten am 01.01.2023. Er bezieht sich auf die frühere Kostenübernahme durch den Bund, nicht auf die Änderung der klinischen Situationen per 01.07.2023."
+  },
+  {
+   "zeile": 94,
+   "satz_id": "2023-07-01/p4/n34",
+   "satz_sha256": "9036175cc037e2a52c8afb6f14c097f0b19a84fcfb5ee1eb23376978c302af66",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    304
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 95,
+   "satz_id": "2023-07-01/p4/n35",
+   "satz_sha256": "4960002fa12c8c0946a8509b94df737ab3c625d78ad682b7860b09b7509cb01f",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    166,
+    420
+   ],
+   "grund": [
+    0,
+    164
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 96,
+   "satz_id": "2023-07-01/p4/n36",
+   "satz_sha256": "23ec8c44feaa2a1fab1c71e19771867b7fd3ad17ec724a29c8aff6d4883f94d2",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    70
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 97,
+   "satz_id": "2023-11-01/p3/n12",
+   "satz_sha256": "d626b8891ab34c2159aacc62190417d5cc69f77eb5b8ddbf4310fe4bbc501098",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    55
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 98,
+   "satz_id": "2023-11-01/p3/n12",
+   "satz_sha256": "d626b8891ab34c2159aacc62190417d5cc69f77eb5b8ddbf4310fe4bbc501098",
+   "position": "1778.01",
+   "geaendert": false,
+   "urteil": "angaben_falsch",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "Die Überschrift nennt die Einführung von 1778.01. Richtig sind «geändert» und Art «neue Position». Dieser Satz enthält keine Taxpunkte. BAG, Ziff. 2.1, S. 3."
+  },
+  {
+   "zeile": 99,
+   "satz_id": "2023-11-01/p3/n18",
+   "satz_sha256": "21edfe370ed1f98590a8554a18e4cf86791974d2112defce1831ac4a132bcaf3",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    154
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 100,
+   "satz_id": "2023-11-01/p3/n20",
+   "satz_sha256": "6440135d33b50f267990d9fa195c1a37db358947a6d2bcd2ef9c21d2ea4fdb03",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    289
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 101,
+   "satz_id": "2023-11-01/p4/n31",
+   "satz_sha256": "3855ec60053fea1ad498f164eabb3895ab86fdac089e5a14670a9f685e9097e1",
+   "position": "1778.01",
+   "geaendert": false,
+   "urteil": "angaben_falsch",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "Der Satz nennt 1778.01 ausdrücklich als neue Position ab 01.11.2023. Richtig sind «geändert», Art «neue Position» und im Satz neu 43.7 Taxpunkte. BAG, Ziff. 2.1, S. 4."
+  },
+  {
+   "zeile": 103,
+   "satz_id": "2024-01-01/p3/n11",
+   "satz_sha256": "437242f723e6bbbe0ec0c40d241ae093f2650f35400fdcb1c7a75809dba8b073",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    107
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 104,
+   "satz_id": "2024-01-01/p3/n12",
+   "satz_sha256": "9c82dd7f6911b3b4db40d8c3eded0bda9b26c33792eee852f7886dd302a96194",
+   "position": "3189.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    178
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 105,
+   "satz_id": "2024-01-01/p3/n9",
+   "satz_sha256": "9456dd0b88f546b385c20addf788890259e059fc4a9ed22e697e117800dc1380",
+   "position": "3188.00",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    175
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 107,
+   "satz_id": "2024-01-01/p4/n31",
+   "satz_sha256": "3d75e0e4a53e96a654d8a29deded07decfa9ea31ec298518a21c57d839e36632",
+   "position": "6002.04",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 108,
+   "satz_id": "2024-01-01/p4/n36",
+   "satz_sha256": "5b2d2df1b5ebde72e5c4aaf1931c877e07b30eed305dc6af5f7feeaded79e088",
+   "position": "1207.00",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 113,
+   "satz_id": "2024-07-01/p4/n44",
+   "satz_sha256": "e2376b012f3d056be1f1695ca4d6e6a7400a6554fbdb5cf84a8729b44884a98a",
+   "position": "6241.56",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    327
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 114,
+   "satz_id": "2024-07-01/p4/n44",
+   "satz_sha256": "e2376b012f3d056be1f1695ca4d6e6a7400a6554fbdb5cf84a8729b44884a98a",
+   "position": "6241.60",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    327
+   ],
+   "grund": "am_20_12_geprueft",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 115,
+   "satz_id": "2024-07-01/p6/n83",
+   "satz_sha256": "9f9c0e61b512ec93fd4b7440c66bfef8ea69a2e5c5a19082d54c6f10c9f26840",
+   "position": "6700.90",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    173
+   ],
+   "grund": [
+    174,
+    293
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 116,
+   "satz_id": "2024-07-01/p6/n83",
+   "satz_sha256": "9f9c0e61b512ec93fd4b7440c66bfef8ea69a2e5c5a19082d54c6f10c9f26840",
+   "position": "6701.90",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    173
+   ],
+   "grund": [
+    174,
+    293
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 117,
+   "satz_id": "2025-01-01/p3/n12",
+   "satz_sha256": "71510550401f2777050868ac5f45c0a6422b4129ebda10cf24111c6d617c19e3",
+   "position": "1734.01",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    4,
+    75
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 120,
+   "satz_id": "2025-01-01/p4/n18",
+   "satz_sha256": "555c0fa82d809c02827c1702fc3ea8c47da7423721e852976ac90048a28408d0",
+   "position": "2346.06",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 121,
+   "satz_id": "2025-01-01/p4/n19",
+   "satz_sha256": "746e96f9ee54e4e1cac71a5074fc87b4747464064909ee1059a1d83ffa54744a",
+   "position": "6402.54",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    276
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 122,
+   "satz_id": "2025-01-01/p4/n20",
+   "satz_sha256": "4d7406e0d09ec7dc4ef174659f7ab2e73c590de3fdc7927d6d1459ea8789d793",
+   "position": "6402.54",
+   "geaendert": true,
+   "urteil": "angaben_stimmen",
+   "beleg": [
+    0,
+    120
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 123,
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "position": "6010.08",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 124,
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "position": "6011.08",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 125,
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "position": "6012.08",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 126,
+   "satz_id": "2025-01-01/p4/n29",
+   "satz_sha256": "792cf8ae7f7cd7cc0fe21d6afde3dea0c3049213c5ee7c20b9b032473886a496",
+   "position": "6003.02",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 127,
+   "satz_id": "2025-01-01/p4/n31",
+   "satz_sha256": "ed2fa4c916f394f2253797e8f088249ab7b8f0d4bc9d2137f8a6798b46ed546e",
+   "position": "6010.08",
+   "geaendert": false,
+   "urteil": "angaben_stimmen",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": ""
+  },
+  {
+   "zeile": 130,
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "position": "3340.00",
+   "geaendert": false,
+   "urteil": "angaben_falsch",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "«Nicht geändert» widerspricht der ausdrücklich genannten Korrektur. Geändert wurde nur der italienische Text zur Kumulierbarkeit («un’altra cultura batteriologica»). Keine Taxpunkte im Satz. BAG, Ziff. 4.1, S. 5."
+  },
+  {
+   "zeile": 131,
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "position": "3341.00",
+   "geaendert": false,
+   "urteil": "angaben_falsch",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "«Nicht geändert» widerspricht der ausdrücklich genannten Korrektur. Geändert wurde nur der italienische Text zur Kumulierbarkeit («un’altra cultura batteriologica»). Keine Taxpunkte im Satz. BAG, Ziff. 4.1, S. 5."
+  },
+  {
+   "zeile": 132,
+   "satz_id": "2025-07-01/p5/n47",
+   "satz_sha256": "491790a2e99bf239306b8acc072114be1d577b0529fdda86372a52d174ce984a",
+   "position": "1690.00",
+   "geaendert": false,
+   "urteil": "angaben_falsch",
+   "beleg": null,
+   "grund": null,
+   "bemerkung": "«Nicht geändert» widerspricht der ausdrücklich genannten Korrektur. Geändert wurde nur der italienische Text der Limitation («una avvelenamento» zu «un avvelenamento»). Keine Taxpunkte im Satz. BAG, Ziff. 4.2, S. 5."
+  }
+ ],
+ "nachtrag": [
+  {
+   "zeile": 98,
+   "satz_id": "2023-11-01/p3/n12",
+   "satz_sha256": "d626b8891ab34c2159aacc62190417d5cc69f77eb5b8ddbf4310fe4bbc501098",
+   "position": "1778.01",
+   "typ": "korrektur",
+   "geaendert": true,
+   "art": [
+    "neu"
+   ],
+   "tp_alt": null,
+   "tp_neu": null,
+   "stimmt": true,
+   "beleg": [
+    60,
+    154
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 101,
+   "satz_id": "2023-11-01/p4/n31",
+   "satz_sha256": "3855ec60053fea1ad498f164eabb3895ab86fdac089e5a14670a9f685e9097e1",
+   "position": "1778.01",
+   "typ": "korrektur",
+   "geaendert": true,
+   "art": [
+    "neu"
+   ],
+   "tp_alt": null,
+   "tp_neu": "43.7",
+   "stimmt": true,
+   "beleg": [
+    0,
+    145
+   ],
+   "grund": "kein",
+   "bemerkung": ""
+  },
+  {
+   "zeile": 130,
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "position": "3340.00",
+   "typ": "korrektur",
+   "geaendert": true,
+   "art": [
+    "text"
+   ],
+   "tp_alt": null,
+   "tp_neu": null,
+   "stimmt": true,
+   "beleg": [
+    4,
+    145
+   ],
+   "grund": [
+    146,
+    287
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 131,
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "position": "3341.00",
+   "typ": "korrektur",
+   "geaendert": true,
+   "art": [
+    "text"
+   ],
+   "tp_alt": null,
+   "tp_neu": null,
+   "stimmt": true,
+   "beleg": [
+    4,
+    145
+   ],
+   "grund": [
+    146,
+    287
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 132,
+   "satz_id": "2025-07-01/p5/n47",
+   "satz_sha256": "491790a2e99bf239306b8acc072114be1d577b0529fdda86372a52d174ce984a",
+   "position": "1690.00",
+   "typ": "korrektur",
+   "geaendert": true,
+   "art": [
+    "text"
+   ],
+   "tp_alt": null,
+   "tp_neu": null,
+   "stimmt": true,
+   "beleg": [
+    4,
+    107
+   ],
+   "grund": [
+    108,
+    220
+   ],
+   "bemerkung": ""
+  },
+  {
+   "zeile": 83,
+   "satz_id": "2023-07-01/p3/n24",
+   "satz_sha256": "44172cbf3b3ed418bd52a4c98240bd28341520ea4b850bb79555335695b45141",
+   "position": "6605.64",
+   "typ": "grund",
+   "grund_gilt_dieser_aenderung": false
+  },
+  {
+   "zeile": 93,
+   "satz_id": "2023-07-01/p4/n33",
+   "satz_sha256": "48207c62dc726d669faa549edfaf5aedde8f62299e17c8e18b901ea1162b5ad5",
+   "position": "3188.00",
+   "typ": "grund",
+   "grund_gilt_dieser_aenderung": false
+  }
+ ]
+}

@@ -1,0 +1,10840 @@
+{
+ "format": "tarifhub-z3-v2-rows/1",
+ "saetze": {
+  "entfernt": [
+   "2022-01-01/p3/n18"
+  ],
+  "geschnitten_ab_zeichen": {
+   "2022-01-01/p4/n24": 116
+  },
+  "gleicher_text_train_primaer": 64,
+  "nicht_beurteilt": [
+   "2021-07-01/p3/n11",
+   "2022-01-01/p4/n27",
+   "2022-01-01/p4/n30",
+   "2022-07-01/p4/n22",
+   "2022-07-01/p4/n27",
+   "2022-07-01/p4/n31",
+   "2023-01-01/p3/n10",
+   "2023-01-01/p4/n21",
+   "2024-01-01/p4/n40",
+   "2024-01-01/p5/n41"
+  ],
+  "unveraendert": 19,
+  "v1": 89,
+  "v2": 88
+ },
+ "umfang": {
+  "v1": {
+   "dev": {
+    "eintraege": 31,
+    "mit_grund": 9,
+    "ohne_aenderung": 1,
+    "saetze": 13
+   },
+   "dev_primaer": {
+    "eintraege": 17,
+    "mit_grund": 4,
+    "ohne_aenderung": 1,
+    "saetze": 11
+   },
+   "train": {
+    "eintraege": 80,
+    "mit_grund": 19,
+    "ohne_aenderung": 11,
+    "saetze": 66
+   },
+   "train_aufzaehlungen": {
+    "eintraege": 89,
+    "mit_grund": 13,
+    "ohne_aenderung": 0,
+    "saetze": 10
+   }
+  },
+  "v2": {
+   "dev": {
+    "eintraege": 31,
+    "mit_grund": 9,
+    "ohne_aenderung": 1,
+    "saetze": 13
+   },
+   "dev_primaer": {
+    "eintraege": 17,
+    "mit_grund": 4,
+    "ohne_aenderung": 1,
+    "saetze": 11
+   },
+   "train": {
+    "eintraege": 82,
+    "mit_grund": 20,
+    "ohne_aenderung": 8,
+    "saetze": 65
+   },
+   "train_aufzaehlungen": {
+    "eintraege": 89,
+    "mit_grund": 13,
+    "ohne_aenderung": 0,
+    "saetze": 10
+   }
+  }
+ },
+ "zeilen": [
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       361
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7384615384615385,
+      "span": [
+       0,
+       361
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7384615384615385,
+      "span": [
+       0,
+       361
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7384615384615385,
+      "span": [
+       0,
+       361
+      ]
+     },
+     "seine": [
+      0,
+      179
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p3/n3",
+   "satz_laenge": 361,
+   "satz_sha256": "c533e6f4571774ea77486a4ac2ed604c13faf2c579fae61a24f96ba0e10684c4",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     361
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     179
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 1
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       199
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6829268292682927,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       199
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       199
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.5555555555555556,
+      "span": [
+       33,
+       106
+      ]
+     },
+     "seine": [
+      0,
+      199
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p3/n7",
+   "satz_laenge": 199,
+   "satz_sha256": "15afa2cf3d7a9037f1e382954d5bcc3e94b19e4995f614dca1507aede3241be7",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     33,
+     106
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     199
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 2
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.13333333333333333,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7777777777777778,
+      "span": [
+       53,
+       212
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7777777777777778,
+      "span": [
+       53,
+       212
+      ]
+     },
+     "seine": [
+      103,
+      212
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.9375,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6274509803921569,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6274509803921569,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6956521739130435,
+      "span": [
+       0,
+       212
+      ]
+     },
+     "seine": [
+      0,
+      102
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n15",
+   "satz_laenge": 262,
+   "satz_sha256": "60083c9dfb04e04614045157c6ef1cfdead0857f0d71a952c752ebc8d3f4ca5a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     53,
+     212
+    ],
+    "beleg": [
+     0,
+     212
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     103,
+     212
+    ],
+    "beleg": [
+     0,
+     102
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 3
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.13333333333333333,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7777777777777778,
+      "span": [
+       53,
+       212
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7777777777777778,
+      "span": [
+       53,
+       212
+      ]
+     },
+     "seine": [
+      103,
+      212
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.9375,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6274509803921569,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6274509803921569,
+      "span": [
+       0,
+       262
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6956521739130435,
+      "span": [
+       0,
+       212
+      ]
+     },
+     "seine": [
+      0,
+      102
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n15",
+   "satz_laenge": 262,
+   "satz_sha256": "60083c9dfb04e04614045157c6ef1cfdead0857f0d71a952c752ebc8d3f4ca5a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     53,
+     212
+    ],
+    "beleg": [
+     0,
+     212
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     103,
+     212
+    ],
+    "beleg": [
+     0,
+     102
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 4
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.7647058823529411,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7407407407407407,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.0,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": 0.0,
+      "span": null
+     },
+     "seine": [
+      0,
+      137
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5416666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.847457627118644,
+      "span": [
+       0,
+       165
+      ]
+     },
+     "seine": [
+      0,
+      218
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n16",
+   "satz_laenge": 218,
+   "satz_sha256": "8094a98656de42a0c94cef360832c7ff2c9869a59b5c3b6eeaf7172f87221c0b",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     165
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     137
+    ],
+    "beleg": [
+     0,
+     218
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 5
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.7647058823529411,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7407407407407407,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.0,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": 0.0,
+      "span": null
+     },
+     "seine": [
+      0,
+      137
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5416666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       218
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.847457627118644,
+      "span": [
+       0,
+       165
+      ]
+     },
+     "seine": [
+      0,
+      218
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n16",
+   "satz_laenge": 218,
+   "satz_sha256": "8094a98656de42a0c94cef360832c7ff2c9869a59b5c3b6eeaf7172f87221c0b",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     165
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     137
+    ],
+    "beleg": [
+     0,
+     218
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 6
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5263157894736842,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "seine": [
+      0,
+      225
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n17",
+   "satz_laenge": 225,
+   "satz_sha256": "5d19ae831056848a46234871e57634fa9960c2732f7c92fdc52fd257e1682325",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 7
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.75,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.45,
+      "span": [
+       0,
+       223
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       68
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       68
+      ]
+     },
+     "seine": [
+      0,
+      68
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6086956521739131,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       223
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       223
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.45,
+      "span": [
+       0,
+       68
+      ]
+     },
+     "seine": [
+      0,
+      223
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2021-07-01/p4/n19",
+   "satz_laenge": 223,
+   "satz_sha256": "013d7d8932858bd6d9f86c4bf5bbe95e2f833da92f907c58aa24821d9c6136c4",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": [
+     0,
+     68
+    ],
+    "beleg": [
+     0,
+     68
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": "0"
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": [
+     0,
+     68
+    ],
+    "beleg": [
+     0,
+     223
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2021-07-01",
+    "tp_alt": null,
+    "tp_neu": "0"
+   },
+   "versatz": 0,
+   "zeile": 8
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.47058823529411764,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.1702127659574468,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.1702127659574468,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.3076923076923077,
+      "span": [
+       12,
+       184
+      ]
+     },
+     "seine": [
+      12,
+      43
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_laenge": 327,
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     12,
+     184
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     12,
+     43
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 9
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6363636363636364,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.34615384615384615,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.34615384615384615,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.5806451612903226,
+      "span": [
+       12,
+       184
+      ]
+     },
+     "seine": [
+      48,
+      118
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_laenge": 327,
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     12,
+     184
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     48,
+     118
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 10
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3189.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5925925925925926,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.49122807017543857,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.49122807017543857,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7777777777777778,
+      "span": [
+       12,
+       184
+      ]
+     },
+     "seine": [
+      48,
+      158
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n11",
+   "satz_laenge": 327,
+   "satz_sha256": "1ccbe918c3c725ea92a1c9a867b1dc8dc763b8351c95346cff2e9522aa07a4c4",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     12,
+     184
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     48,
+     158
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 11
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       309
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.34285714285714286,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       309
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       309
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6451612903225806,
+      "span": [
+       140,
+       228
+      ]
+     },
+     "seine": [
+      142,
+      307
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n13",
+   "satz_laenge": 309,
+   "satz_sha256": "6a6165a6d894cbbdf950546196b5eda17839060fdb1ef5ec25ff1c4f9223ee88",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     140,
+     228
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     142,
+     307
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 12
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6111111111111112,
+      "span": [
+       103,
+       225
+      ]
+     },
+     "seine": [
+      0,
+      225
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n14",
+   "satz_laenge": 225,
+   "satz_sha256": "953b34c6f565b3459ad2f8464b0a2a7c1feb917a6bb67a3b226d16c1eff6625c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     103,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 13
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3189.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       225
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6111111111111112,
+      "span": [
+       103,
+       225
+      ]
+     },
+     "seine": [
+      0,
+      225
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n14",
+   "satz_laenge": 225,
+   "satz_sha256": "953b34c6f565b3459ad2f8464b0a2a7c1feb917a6bb67a3b226d16c1eff6625c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     103,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     225
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 14
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.2608695652173913,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "seine": [
+      91,
+      160
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n16",
+   "satz_laenge": 260,
+   "satz_sha256": "ca1028215e00ba4ac1dbbae3eceddef2d330c51ac23c94f2cf3d62ef2eac5209",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     260
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     91,
+     160
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 15
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.2608695652173913,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.45454545454545453,
+      "span": [
+       0,
+       260
+      ]
+     },
+     "seine": [
+      91,
+      160
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n16",
+   "satz_laenge": 260,
+   "satz_sha256": "ca1028215e00ba4ac1dbbae3eceddef2d330c51ac23c94f2cf3d62ef2eac5209",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     260
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     91,
+     160
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 16
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n18",
+   "satz_laenge": 205,
+   "satz_sha256": "cf395186e456cd3afd566a258a36fc0a0195c87b5540427f09d487f002b8bf74",
+   "tag": "2026-12-22/23",
+   "urteil": "verworfen",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     107
+    ],
+    "beleg": [
+     109,
+     205
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": null,
+   "versatz": 0,
+   "zeile": 17
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-01-01/p3/n18",
+   "satz_laenge": 205,
+   "satz_sha256": "cf395186e456cd3afd566a258a36fc0a0195c87b5540427f09d487f002b8bf74",
+   "tag": "2026-12-22/23",
+   "urteil": "verworfen",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     107
+    ],
+    "beleg": [
+     109,
+     205
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": null,
+   "versatz": 0,
+   "zeile": 18
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n20",
+   "satz_laenge": 127,
+   "satz_sha256": "43617815278bf989d8df76ec8c8502636a777d5d05d77ab508279d71a05c5d0c",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     127
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     127
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 19
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       119
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8484848484848485,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       119
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       119
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       119
+      ]
+     },
+     "seine": [
+      0,
+      119
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n21",
+   "satz_laenge": 119,
+   "satz_sha256": "d278f3fa81898be7bb7812a565e15af40830721291fee21e5f3568174b3d8812",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     119
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     119
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 20
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 1.0,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "seine": [
+      0,
+      100
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n22",
+   "satz_laenge": 100,
+   "satz_sha256": "69ab94f3cf718b788511f0b0f649b9c4ec31814eccdf83941cdf48a6e1ec453e",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     100
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     100
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 21
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n24",
+   "satz_laenge": 509,
+   "satz_sha256": "e7763b08b445bafa03359224886e8db7084b2a4971eff74b4fe09a93085250ac",
+   "tag": "2026-12-22/23",
+   "urteil": "verworfen",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     179,
+     509
+    ],
+    "beleg": [
+     0,
+     64
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": null,
+   "versatz": 116,
+   "zeile": 22
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3093.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.0625,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.41025641025641024,
+      "span": [
+       0,
+       509
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.5818181818181818,
+      "span": [
+       179,
+       509
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.5818181818181818,
+      "span": [
+       179,
+       509
+      ]
+     },
+     "seine": [
+      389,
+      509
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.11538461538461539,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7346938775510204,
+      "span": [
+       0,
+       509
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7346938775510204,
+      "span": [
+       0,
+       509
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.96,
+      "span": [
+       179,
+       509
+      ]
+     },
+     "seine": [
+      207,
+      509
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n24",
+   "satz_laenge": 509,
+   "satz_sha256": "e7763b08b445bafa03359224886e8db7084b2a4971eff74b4fe09a93085250ac",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     179,
+     509
+    ],
+    "beleg": [
+     179,
+     509
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     273,
+     393
+    ],
+    "beleg": [
+     91,
+     393
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 116,
+   "zeile": 23
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3093.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 1.0,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       51
+      ]
+     },
+     "seine": [
+      0,
+      51
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n25",
+   "satz_laenge": 51,
+   "satz_sha256": "f16b53af63da51d2aa9df5fdab714e5d093eafd4f496bdfc09a7bb83694a8727",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     51
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     51
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 24
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1674.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7222222222222222,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.23076923076923078,
+      "span": [
+       0,
+       22
+      ]
+     },
+     "seine": [
+      0,
+      203
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_laenge": 203,
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     22
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     203
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 25
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1177.10",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7222222222222222,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.9302325581395349,
+      "span": [
+       24,
+       203
+      ]
+     },
+     "seine": [
+      0,
+      203
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_laenge": 203,
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     24,
+     203
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     203
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 26
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1762.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7222222222222222,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       203
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.9302325581395349,
+      "span": [
+       24,
+       203
+      ]
+     },
+     "seine": [
+      0,
+      203
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-01-01/p4/n29",
+   "satz_laenge": 203,
+   "satz_sha256": "90da9038034643364cd7958034dec12cac3222bf1dda10d3583a08facd6f8312",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     24,
+     203
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     203
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 27
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-07-01/p3/n12",
+   "satz_laenge": 201,
+   "satz_sha256": "64e185e44e5348a377096a6448861e9e97d945e150c528ab0169f9b89812677d",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 28
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.10",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-07-01/p3/n13",
+   "satz_laenge": 157,
+   "satz_sha256": "c14c5ad9a9f777b4f70ee6a23dcbf4f4ff530943d10a7fc1b614c90f788e0b64",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     25,
+     157
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     25,
+     157
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 29
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3186.10",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       359
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7058823529411765,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.2608695652173913,
+      "span": [
+       0,
+       359
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.3157894736842105,
+      "span": [
+       0,
+       290
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7272727272727273,
+      "span": [
+       0,
+       52
+      ]
+     },
+     "seine": [
+      4,
+      71
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p3/n9",
+   "satz_laenge": 359,
+   "satz_sha256": "4c4fa26b48324de08a2510791e0cacd94f3d90bce8753a855a573b82f91b63fd",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     52
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     71
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 30
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "1562.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "seine": [
+      76,
+      89
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "seine": [
+      0,
+      89
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n23",
+   "satz_laenge": 89,
+   "satz_sha256": "8dc8f6b7e5ad57e00080e2627847c6b04ad7820f324d16e238f2d2b313d07126",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": [
+     0,
+     89
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": [
+     76,
+     89
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 31
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "1563.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.8571428571428571,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5194805194805194,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "seine": [
+      0,
+      149
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.07692307692307693,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7872340425531915,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7872340425531915,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6506024096385542,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "seine": [
+      150,
+      433
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n24",
+   "satz_laenge": 433,
+   "satz_sha256": "007bb70002ec58e7707cd6bce1e8fba4238aaad5851baeba58366c1d5e572370",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     354
+    ],
+    "beleg": [
+     0,
+     354
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     149
+    ],
+    "beleg": [
+     150,
+     433
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 32
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "1564.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.8571428571428571,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5194805194805194,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "seine": [
+      0,
+      149
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.07692307692307693,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7872340425531915,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7872340425531915,
+      "span": [
+       0,
+       433
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6506024096385542,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "seine": [
+      150,
+      433
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n24",
+   "satz_laenge": 433,
+   "satz_sha256": "007bb70002ec58e7707cd6bce1e8fba4238aaad5851baeba58366c1d5e572370",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     354
+    ],
+    "beleg": [
+     0,
+     354
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     149
+    ],
+    "beleg": [
+     150,
+     433
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 33
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "1563.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       229
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6046511627906976,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       229
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       229
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.84,
+      "span": [
+       65,
+       229
+      ]
+     },
+     "seine": [
+      0,
+      229
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n25",
+   "satz_laenge": 229,
+   "satz_sha256": "6c11780f829529903ceeb83e46833b5f74eb023a06915bc04a73b13b1b3ece4c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     65,
+     229
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     229
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 34
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "1563.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n26",
+   "satz_laenge": 224,
+   "satz_sha256": "ca222a27de23810deaddd959db3714f0c72e76a0ca47cc0cbe9dc4dbe9b13594",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     37
+    ],
+    "beleg": [
+     87,
+     184
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": [
+     0,
+     85
+    ],
+    "beleg": [
+     87,
+     224
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 35
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.55",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n30",
+   "satz_laenge": 166,
+   "satz_sha256": "7981f5e1ffb43fd1bb0c448cadfe35769b4012bbfe0681a20575a4517e9d6174",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 36
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.56",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2022-07-01/p4/n30",
+   "satz_laenge": 166,
+   "satz_sha256": "7981f5e1ffb43fd1bb0c448cadfe35769b4012bbfe0681a20575a4517e9d6174",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 37
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1530.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.3333333333333333,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.819047619047619,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       4,
+       496
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.45614035087719296,
+      "span": [
+       0,
+       131
+      ]
+     },
+     "seine": [
+      4,
+      496
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     131
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     496
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 38
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1531.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.3333333333333333,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.819047619047619,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       4,
+       496
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.1702127659574468,
+      "span": [
+       133,
+       185
+      ]
+     },
+     "seine": [
+      4,
+      496
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     133,
+     185
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     496
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 39
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1636.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5294117647058824,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5411764705882353,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       4,
+       271
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.16,
+      "span": [
+       187,
+       219
+      ]
+     },
+     "seine": [
+      4,
+      271
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     187,
+     219
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     271
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 40
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1637.00",
+   "primaer": false,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     446,
+     548
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     496
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 41
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1326.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.21428571428571427,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.43037974683544306,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       501,
+       678
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.4444444444444444,
+      "span": [
+       446,
+       548
+      ]
+     },
+     "seine": [
+      501,
+      678
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     446,
+     548
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     501,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 42
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1369.00",
+   "primaer": false,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     550,
+     570
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     501,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 43
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1422.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.21428571428571427,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.43037974683544306,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       501,
+       678
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7407407407407407,
+      "span": [
+       572,
+       678
+      ]
+     },
+     "seine": [
+      501,
+      678
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     572,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     501,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 44
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "6700.90",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.21428571428571427,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.43037974683544306,
+      "span": [
+       0,
+       678
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       501,
+       678
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7407407407407407,
+      "span": [
+       572,
+       678
+      ]
+     },
+     "seine": [
+      501,
+      678
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     572,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     501,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 45
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "6701.90",
+   "primaer": false,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n34",
+   "satz_laenge": 678,
+   "satz_sha256": "14862fb53dcc814bc0b1eaaefb3681f3279562dfd59a307aefe8110d2d6b399c",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     572,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     501,
+     678
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 46
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1530.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6976744186046512,
+      "span": [
+       0,
+       194
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       114
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       114
+      ]
+     },
+     "seine": [
+      0,
+      114
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6190476190476191,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       194
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6341463414634146,
+      "span": [
+       116,
+       194
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6341463414634146,
+      "span": [
+       116,
+       194
+      ]
+     },
+     "seine": [
+      0,
+      194
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n35",
+   "satz_laenge": 194,
+   "satz_sha256": "43da21d7ba30fdac812c7cc1da13cd16f0ad16bc2f0be25ed8a04aa43f61bcde",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     114
+    ],
+    "beleg": [
+     116,
+     194
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     114
+    ],
+    "beleg": [
+     0,
+     194
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 47
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1531.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6976744186046512,
+      "span": [
+       0,
+       194
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       114
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       114
+      ]
+     },
+     "seine": [
+      0,
+      114
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6190476190476191,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       194
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6341463414634146,
+      "span": [
+       116,
+       194
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6341463414634146,
+      "span": [
+       116,
+       194
+      ]
+     },
+     "seine": [
+      0,
+      194
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n35",
+   "satz_laenge": 194,
+   "satz_sha256": "43da21d7ba30fdac812c7cc1da13cd16f0ad16bc2f0be25ed8a04aa43f61bcde",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     114
+    ],
+    "beleg": [
+     116,
+     194
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     114
+    ],
+    "beleg": [
+     0,
+     194
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 48
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1636.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8461538461538461,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "seine": [
+      0,
+      116
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n36",
+   "satz_laenge": 116,
+   "satz_sha256": "07588a68767fd21ebed0e851983df207b6cfabddc9400f17b9ecbd7c262c593a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     116
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     116
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 49
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1637.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8461538461538461,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       116
+      ]
+     },
+     "seine": [
+      0,
+      116
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n36",
+   "satz_laenge": 116,
+   "satz_sha256": "07588a68767fd21ebed0e851983df207b6cfabddc9400f17b9ecbd7c262c593a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     116
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     116
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 50
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1326.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.43478260869565216,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      175
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.37037037037037035,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      206
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_laenge": 206,
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     39
+    ],
+    "beleg": [
+     0,
+     39
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     175
+    ],
+    "beleg": [
+     0,
+     206
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 51
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1369.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.43478260869565216,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      175
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.16666666666666666,
+      "span": [
+       41,
+       61
+      ]
+     },
+     "seine": [
+      0,
+      206
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_laenge": 206,
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     39
+    ],
+    "beleg": [
+     41,
+     61
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     175
+    ],
+    "beleg": [
+     0,
+     206
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 52
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1422.00",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.43478260869565216,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      175
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6666666666666666,
+      "span": [
+       63,
+       175
+      ]
+     },
+     "seine": [
+      0,
+      206
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_laenge": 206,
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     39
+    ],
+    "beleg": [
+     63,
+     175
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     175
+    ],
+    "beleg": [
+     0,
+     206
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 53
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "6700.90",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.43478260869565216,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      175
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6666666666666666,
+      "span": [
+       63,
+       175
+      ]
+     },
+     "seine": [
+      0,
+      206
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_laenge": 206,
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     39
+    ],
+    "beleg": [
+     63,
+     175
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     175
+    ],
+    "beleg": [
+     0,
+     206
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 54
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "6701.90",
+   "primaer": false,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.43478260869565216,
+      "span": [
+       0,
+       39
+      ]
+     },
+     "seine": [
+      0,
+      175
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       206
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6666666666666666,
+      "span": [
+       63,
+       175
+      ]
+     },
+     "seine": [
+      0,
+      206
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n37",
+   "satz_laenge": 206,
+   "satz_sha256": "30defd4eee0ed072d74985edeaa12ad7e815bd326e2946122ace3f1c123e3445",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     39
+    ],
+    "beleg": [
+     63,
+     175
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     175
+    ],
+    "beleg": [
+     0,
+     206
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 55
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1530.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.9230769230769231,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.631578947368421,
+      "span": [
+       0,
+       50
+      ]
+     },
+     "seine": [
+      0,
+      107
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n38",
+   "satz_laenge": 107,
+   "satz_sha256": "e0f12361ffbcde288ed054ad5804758a35b1c6a542d39771bf76f7f49f7c0bb1",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     50
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 56
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1531.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n38",
+   "satz_laenge": 107,
+   "satz_sha256": "e0f12361ffbcde288ed054ad5804758a35b1c6a542d39771bf76f7f49f7c0bb1",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     52,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 57
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1637.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.9230769230769231,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7,
+      "span": [
+       52,
+       107
+      ]
+     },
+     "seine": [
+      0,
+      107
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n38",
+   "satz_laenge": 107,
+   "satz_sha256": "e0f12361ffbcde288ed054ad5804758a35b1c6a542d39771bf76f7f49f7c0bb1",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     52,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 58
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1901.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.3225806451612903,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "seine": [
+      55,
+      251
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n39",
+   "satz_laenge": 251,
+   "satz_sha256": "6ab46f2a7a943df53ca2a73fbb574faf010958e62a82ce33f648dcdb82368537",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     251
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     55,
+     251
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 59
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1901.40",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.3225806451612903,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       251
+      ]
+     },
+     "seine": [
+      55,
+      251
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n39",
+   "satz_laenge": 251,
+   "satz_sha256": "6ab46f2a7a943df53ca2a73fbb574faf010958e62a82ce33f648dcdb82368537",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     251
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     55,
+     251
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 60
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1901.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n40",
+   "satz_laenge": 176,
+   "satz_sha256": "d02d5943e08c2169656030fe333123c071b11d256d61f1513aa4efe46243758b",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     91,
+     176
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     91,
+     176
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 61
+  },
+  {
+   "familie": "F-f5a014432ede",
+   "position": "1901.40",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.16666666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6451612903225806,
+      "span": [
+       0,
+       176
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       91,
+       176
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       91,
+       176
+      ]
+     },
+     "seine": [
+      91,
+      176
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.88,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6875,
+      "span": [
+       0,
+       176
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       89
+      ]
+     },
+     "seine": [
+      0,
+      89
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p5/n40",
+   "satz_laenge": 176,
+   "satz_sha256": "d02d5943e08c2169656030fe333123c071b11d256d61f1513aa4efe46243758b",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     91,
+     176
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     91,
+     176
+    ],
+    "beleg": [
+     0,
+     89
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 62
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7368421052631579,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.25,
+      "span": [
+       0,
+       354
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7777777777777778,
+      "span": [
+       0,
+       96
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7777777777777778,
+      "span": [
+       0,
+       96
+      ]
+     },
+     "seine": [
+      4,
+      61
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p5/n42",
+   "satz_laenge": 354,
+   "satz_sha256": "97458fca442ee0ee5a2052dd2cc3643b74ab051ee6ea5a631e41a9d8efab14eb",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     96
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     61
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 63
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       176
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8095238095238095,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       176
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       176
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7804878048780488,
+      "span": [
+       0,
+       93
+      ]
+     },
+     "seine": [
+      0,
+      176
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p5/n43",
+   "satz_laenge": 176,
+   "satz_sha256": "6162bd287f3c0fd21503d9e1d67796b7f20433b5b2894375b2391c7400bbd514",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     93
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     176
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 64
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.6470588235294118,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       429
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.42857142857142855,
+      "span": [
+       0,
+       56
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.42857142857142855,
+      "span": [
+       0,
+       56
+      ]
+     },
+     "seine": [
+      0,
+      194
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.08695652173913043,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.3333333333333333,
+      "span": [
+       0,
+       429
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.3333333333333333,
+      "span": [
+       0,
+       429
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.4489795918367347,
+      "span": [
+       58,
+       362
+      ]
+     },
+     "seine": [
+      195,
+      277
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p5/n45",
+   "satz_laenge": 429,
+   "satz_sha256": "2644abd95966e7f9deb5a52d95868eab5b6882b4fa376152a9acff6ed281719d",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     56
+    ],
+    "beleg": [
+     58,
+     362
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     194
+    ],
+    "beleg": [
+     195,
+     277
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 65
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       709
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.06060606060606061,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.3177570093457944,
+      "span": [
+       0,
+       709
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.3177570093457944,
+      "span": [
+       0,
+       709
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6071428571428571,
+      "span": [
+       377,
+       709
+      ]
+     },
+     "seine": [
+      573,
+      709
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p6/n46",
+   "satz_laenge": 709,
+   "satz_sha256": "e4d151ba2e440d471f1cfef0c41edf7131e592d5ecaaebaaac3742cef5ffcc13",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     377,
+     709
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     573,
+     709
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 66
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 1.0,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       92
+      ]
+     },
+     "seine": [
+      0,
+      92
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p6/n47",
+   "satz_laenge": 92,
+   "satz_sha256": "2821e88c81d563d4af6a0d77d051b1b023a2ebe5db0568a4581ab546e3ffaf68",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     92
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     92
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 67
+  },
+  {
+   "familie": "F-1db61bbe017e",
+   "position": "1006.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       127
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8387096774193549,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       127
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       127
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       127
+      ]
+     },
+     "seine": [
+      0,
+      127
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p6/n48",
+   "satz_laenge": 127,
+   "satz_sha256": "adcd54424b6612e815d920e5387a8d70afd5ff488650b5ff1892f904bba7e512",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     127
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     127
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 68
+  },
+  {
+   "familie": "F-ff69e65cdaa4",
+   "position": "3147.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       164
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6829268292682927,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9803921568627451,
+      "span": [
+       0,
+       164
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7317073170731707,
+      "span": [
+       0,
+       110
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7317073170731707,
+      "span": [
+       0,
+       110
+      ]
+     },
+     "seine": [
+      4,
+      164
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2022-07-01/p6/n51",
+   "satz_laenge": 164,
+   "satz_sha256": "40d6e0612eecf2deb518b68eef96f88863c51befb7567c1d1cedb518f99d0d46",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     110
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     164
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 69
+  },
+  {
+   "familie": "F-b30ad653c34f",
+   "position": "3422.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p6/n53",
+   "satz_laenge": 84,
+   "satz_sha256": "02849a8613c9367330a26ea52a1c88a1edd97ad7a6530cbdfbe1797b99490f6a",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     84
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     84
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 70
+  },
+  {
+   "familie": "F-8504b30e3477",
+   "position": "3432.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p6/n56",
+   "satz_laenge": 192,
+   "satz_sha256": "e847f6d9ad1ec0eedd7f21253866da324a05554615c037b65ab2a3ee0f664a53",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     131
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     192
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 71
+  },
+  {
+   "familie": "F-8504b30e3477",
+   "position": "3433.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       192
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5882352941176471,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.9777777777777777,
+      "span": [
+       0,
+       192
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.9777777777777777,
+      "span": [
+       0,
+       192
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7567567567567568,
+      "span": [
+       0,
+       131
+      ]
+     },
+     "seine": [
+      4,
+      192
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2022-07-01/p6/n56",
+   "satz_laenge": 192,
+   "satz_sha256": "e847f6d9ad1ec0eedd7f21253866da324a05554615c037b65ab2a3ee0f664a53",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     131
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     192
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2022-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 72
+  },
+  {
+   "familie": "F-bbc0479e500e",
+   "position": "6400.58",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       151
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.75,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       151
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       151
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7333333333333333,
+      "span": [
+       66,
+       151
+      ]
+     },
+     "seine": [
+      0,
+      151
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-01-01/p3/n16",
+   "satz_laenge": 151,
+   "satz_sha256": "d1b18d6295033308eb6a4f34723f7c2c266dc8ae7e320f91bbf321762ef762c8",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     66,
+     151
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     151
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 73
+  },
+  {
+   "familie": "F-bbc0479e500e",
+   "position": "6401.58",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-01-01/p3/n16",
+   "satz_laenge": 151,
+   "satz_sha256": "d1b18d6295033308eb6a4f34723f7c2c266dc8ae7e320f91bbf321762ef762c8",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     66,
+     151
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     151
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 74
+  },
+  {
+   "familie": "F-fe7194bf26da",
+   "position": "3344.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.10810810810810811,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6352941176470588,
+      "span": [
+       0,
+       495
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       299,
+       495
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       299,
+       495
+      ]
+     },
+     "seine": [
+      299,
+      495
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.36363636363636365,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5679012345679012,
+      "span": [
+       0,
+       495
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.3225806451612903,
+      "span": [
+       0,
+       91
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.8518518518518519,
+      "span": [
+       0,
+       297
+      ]
+     },
+     "seine": [
+      92,
+      297
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-01-01/p3/n9",
+   "satz_laenge": 495,
+   "satz_sha256": "fd2d1bab7c367cea8f99aa4941e7fe1f6f1a0634ead5425f9e862aec36d26c50",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     299,
+     495
+    ],
+    "beleg": [
+     0,
+     297
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     299,
+     495
+    ],
+    "beleg": [
+     92,
+     297
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 75
+  },
+  {
+   "familie": "F-fe7194bf26da",
+   "position": "3330.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-01-01/p3/n9",
+   "satz_laenge": 495,
+   "satz_sha256": "fd2d1bab7c367cea8f99aa4941e7fe1f6f1a0634ead5425f9e862aec36d26c50",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 76
+  },
+  {
+   "familie": "F-fe7194bf26da",
+   "position": "3332.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-01-01/p3/n9",
+   "satz_laenge": 495,
+   "satz_sha256": "fd2d1bab7c367cea8f99aa4941e7fe1f6f1a0634ead5425f9e862aec36d26c50",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 77
+  },
+  {
+   "familie": "F-bbc0479e500e",
+   "position": "6400.58",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.8235294117647058,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       263
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       148
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       148
+      ]
+     },
+     "seine": [
+      0,
+      148
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.1875,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6428571428571429,
+      "span": [
+       0,
+       263
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       150,
+       263
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       150,
+       263
+      ]
+     },
+     "seine": [
+      150,
+      263
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-01-01/p4/n23",
+   "satz_laenge": 263,
+   "satz_sha256": "0ac7f469f59ad756ffddf1088ad54ee1de2ad580b03142d7e772aa33f2de9c73",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     148
+    ],
+    "beleg": [
+     150,
+     263
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     148
+    ],
+    "beleg": [
+     150,
+     263
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 78
+  },
+  {
+   "familie": "F-bbc0479e500e",
+   "position": "6401.58",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.8235294117647058,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       263
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       148
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       148
+      ]
+     },
+     "seine": [
+      0,
+      148
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.1875,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6428571428571429,
+      "span": [
+       0,
+       263
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       150,
+       263
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       150,
+       263
+      ]
+     },
+     "seine": [
+      150,
+      263
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-01-01/p4/n23",
+   "satz_laenge": 263,
+   "satz_sha256": "0ac7f469f59ad756ffddf1088ad54ee1de2ad580b03142d7e772aa33f2de9c73",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     148
+    ],
+    "beleg": [
+     150,
+     263
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     148
+    ],
+    "beleg": [
+     150,
+     263
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 79
+  },
+  {
+   "familie": "F-15c3a0b926d9",
+   "position": "1749.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-01-01/p4/n27",
+   "satz_laenge": 256,
+   "satz_sha256": "615c5cf18afd09bbf932ce0011b4fcb3f18f98405a333546101714bcd55ebfba",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 80
+  },
+  {
+   "familie": "F-edf6f27393b5",
+   "position": "3191.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-03-01/p3/n12",
+   "satz_laenge": 240,
+   "satz_sha256": "4e033bb25257a0d9ef3ac9ae10497276e95063ad6bee072830da2d11e22d092d",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     110
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-03-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     110
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-03-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 81
+  },
+  {
+   "familie": "F-edf6f27393b5",
+   "position": "3191.10",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       240
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7619047619047619,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.4,
+      "span": [
+       0,
+       240
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7272727272727273,
+      "span": [
+       0,
+       110
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7272727272727273,
+      "span": [
+       0,
+       110
+      ]
+     },
+     "seine": [
+      4,
+      74
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-03-01/p3/n12",
+   "satz_laenge": 240,
+   "satz_sha256": "4e033bb25257a0d9ef3ac9ae10497276e95063ad6bee072830da2d11e22d092d",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     110
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-03-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     74
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-03-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 82
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": {
+    "begruendung": null,
+    "beleg": {
+     "erste_100": {
+      "f1": 0.45,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6170212765957447,
+      "span": [
+       0,
+       456
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.7532467532467533,
+      "span": [
+       0,
+       309
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.3333333333333333,
+      "span": [
+       168,
+       309
+      ]
+     },
+     "seine": [
+      4,
+      212
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p3/n24",
+   "satz_laenge": 456,
+   "satz_sha256": "44172cbf3b3ed418bd52a4c98240bd28341520ea4b850bb79555335695b45141",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     311,
+     368
+    ],
+    "beleg": [
+     168,
+     309
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     212
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 83
+  },
+  {
+   "familie": "F-12d939152b32",
+   "position": "3565.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.88,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "seine": [
+      4,
+      81
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p3/n9",
+   "satz_laenge": 288,
+   "satz_sha256": "7b6ecd22054296b708c6e29cf6df169a224b910ce7648a189571691a17c94a68",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     288
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     81
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 84
+  },
+  {
+   "familie": "F-12d939152b32",
+   "position": "3566.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.88,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.4489795918367347,
+      "span": [
+       0,
+       288
+      ]
+     },
+     "seine": [
+      4,
+      81
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p3/n9",
+   "satz_laenge": 288,
+   "satz_sha256": "7b6ecd22054296b708c6e29cf6df169a224b910ce7648a189571691a17c94a68",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     288
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     81
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 85
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "seine": [
+      0,
+      250
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_laenge": 250,
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 86
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1419.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "seine": [
+      0,
+      250
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_laenge": 250,
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 87
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1420.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       250
+      ]
+     },
+     "seine": [
+      0,
+      250
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n29",
+   "satz_laenge": 250,
+   "satz_sha256": "99e866c83f3aeae9e9720443a06bb77e95705cab8344ef2f1fe14f9ac2a5a4e1",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     250
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 88
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n31",
+   "satz_laenge": 374,
+   "satz_sha256": "a6720b5814529bf144261afe52ec8a315150e576dbd09646b823faed845246f9",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 89
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1419.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n31",
+   "satz_laenge": 374,
+   "satz_sha256": "a6720b5814529bf144261afe52ec8a315150e576dbd09646b823faed845246f9",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     46,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 90
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1420.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       374
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8108108108108109,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5675675675675675,
+      "span": [
+       0,
+       374
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       153
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.8,
+      "span": [
+       46,
+       153
+      ]
+     },
+     "seine": [
+      0,
+      153
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n31",
+   "satz_laenge": 374,
+   "satz_sha256": "a6720b5814529bf144261afe52ec8a315150e576dbd09646b823faed845246f9",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     46,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     153
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 91
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "6605.64",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n32",
+   "satz_laenge": 65,
+   "satz_sha256": "bc7206be82a6ae4a359bcd84b1f3ca3b004708f3ed46c614bf86bc7e3b79d032",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     65
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     65
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 92
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": null,
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.42696629213483145,
+      "span": [
+       0,
+       471
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6896551724137931,
+      "span": [
+       0,
+       113
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.34782608695652173,
+      "span": [
+       0,
+       48
+      ]
+     },
+     "seine": [
+      0,
+      164
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n33",
+   "satz_laenge": 471,
+   "satz_sha256": "48207c62dc726d669faa549edfaf5aedde8f62299e17c8e18b901ea1162b5ad5",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     115,
+     298
+    ],
+    "beleg": [
+     0,
+     48
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     164
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 93
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       304
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.4782608695652174,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       304
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       304
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6923076923076923,
+      "span": [
+       0,
+       156
+      ]
+     },
+     "seine": [
+      0,
+      304
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n34",
+   "satz_laenge": 304,
+   "satz_sha256": "9036175cc037e2a52c8afb6f14c097f0b19a84fcfb5ee1eb23376978c302af66",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     156
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     304
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 94
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.8095238095238095,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.38095238095238093,
+      "span": [
+       0,
+       725
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.14285714285714285,
+      "span": [
+       422,
+       725
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.0,
+      "span": [
+       422,
+       563
+      ]
+     },
+     "seine": [
+      0,
+      164
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.08,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.47761194029850745,
+      "span": [
+       0,
+       725
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.6736842105263158,
+      "span": [
+       0,
+       466
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.23255813953488372,
+      "span": [
+       565,
+       630
+      ]
+     },
+     "seine": [
+      166,
+      420
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n35",
+   "satz_laenge": 725,
+   "satz_sha256": "4960002fa12c8c0946a8509b94df737ab3c625d78ad682b7860b09b7509cb01f",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     422,
+     563
+    ],
+    "beleg": [
+     565,
+     630
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     0,
+     164
+    ],
+    "beleg": [
+     166,
+     420
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 95
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 1.0,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       70
+      ]
+     },
+     "seine": [
+      0,
+      70
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-07-01/p4/n36",
+   "satz_laenge": 70,
+   "satz_sha256": "23ec8c44feaa2a1fab1c71e19771867b7fd3ad17ec724a29c8aff6d4883f94d2",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     70
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     70
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 96
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       325
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": [
+       285,
+       325
+      ]
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": [
+       285,
+       325
+      ]
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6956521739130435,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       325
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       4,
+       55
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7142857142857143,
+      "span": [
+       0,
+       45
+      ]
+     },
+     "seine": [
+      4,
+      55
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-11-01/p3/n12",
+   "satz_laenge": 325,
+   "satz_sha256": "d626b8891ab34c2159aacc62190417d5cc69f77eb5b8ddbf4310fe4bbc501098",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": [
+     285,
+     325
+    ],
+    "beleg": [
+     0,
+     45
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     55
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 97
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1778.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-11-01/p3/n12",
+   "satz_laenge": 325,
+   "satz_sha256": "d626b8891ab34c2159aacc62190417d5cc69f77eb5b8ddbf4310fe4bbc501098",
+   "tag": "2026-12-22/23",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     60,
+     154
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 98
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       154
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7894736842105263,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       154
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       154
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.3076923076923077,
+      "span": [
+       0,
+       29
+      ]
+     },
+     "seine": [
+      0,
+      154
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-11-01/p3/n18",
+   "satz_laenge": 154,
+   "satz_sha256": "21edfe370ed1f98590a8554a18e4cf86791974d2112defce1831ac4a132bcaf3",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     29
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     154
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 99
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       289
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5769230769230769,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       289
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       289
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.5306122448979592,
+      "span": [
+       0,
+       81
+      ]
+     },
+     "seine": [
+      0,
+      289
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2023-11-01/p3/n20",
+   "satz_laenge": 289,
+   "satz_sha256": "6440135d33b50f267990d9fa195c1a37db358947a6d2bcd2ef9c21d2ea4fdb03",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     81
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     289
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 100
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1778.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-11-01/p4/n31",
+   "satz_laenge": 145,
+   "satz_sha256": "3855ec60053fea1ad498f164eabb3895ab86fdac089e5a14670a9f685e9097e1",
+   "tag": "2026-12-22/23",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "neu"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     145
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": "43.7"
+   },
+   "versatz": 0,
+   "zeile": 101
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2023-11-01/p4/n32",
+   "satz_laenge": 352,
+   "satz_sha256": "63aa46d0ca78de99f7da7ac755718137e146d17be1367d49dd688ad180a15967",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     154
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": "29.1"
+   },
+   "v2": {
+    "art": [
+     "tarif",
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     352
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2023-11-01",
+    "tp_alt": null,
+    "tp_neu": "29.1"
+   },
+   "versatz": 0,
+   "zeile": 102
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.896551724137931,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.5714285714285714,
+      "span": [
+       0,
+       40
+      ]
+     },
+     "seine": [
+      0,
+      107
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-01-01/p3/n11",
+   "satz_laenge": 107,
+   "satz_sha256": "437242f723e6bbbe0ec0c40d241ae093f2650f35400fdcb1c7a75809dba8b073",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     40
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 103
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3189.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       178
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.7027027027027027,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       178
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       178
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7567567567567568,
+      "span": [
+       0,
+       107
+      ]
+     },
+     "seine": [
+      0,
+      178
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-01-01/p3/n12",
+   "satz_laenge": 178,
+   "satz_sha256": "9c82dd7f6911b3b4db40d8c3eded0bda9b26c33792eee852f7886dd302a96194",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     178
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 104
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3188.00",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       351
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5185185185185185,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.6101694915254238,
+      "span": [
+       0,
+       351
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.972972972972973,
+      "span": [
+       0,
+       175
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.6896551724137931,
+      "span": [
+       130,
+       230
+      ]
+     },
+     "seine": [
+      4,
+      175
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-01-01/p3/n9",
+   "satz_laenge": 351,
+   "satz_sha256": "9456dd0b88f546b385c20addf788890259e059fc4a9ed22e697e117800dc1380",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     130,
+     230
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     175
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 105
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "3189.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-01-01/p3/n9",
+   "satz_laenge": 351,
+   "satz_sha256": "9456dd0b88f546b385c20addf788890259e059fc4a9ed22e697e117800dc1380",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     56,
+     115
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     175
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 106
+  },
+  {
+   "familie": "F-0cef60dc039f",
+   "position": "6002.04",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-01-01/p4/n31",
+   "satz_laenge": 317,
+   "satz_sha256": "3d75e0e4a53e96a654d8a29deded07decfa9ea31ec298518a21c57d839e36632",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 107
+  },
+  {
+   "familie": "F-3ba192793701",
+   "position": "1207.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-01-01/p4/n36",
+   "satz_laenge": 106,
+   "satz_sha256": "5b2d2df1b5ebde72e5c4aaf1931c877e07b30eed305dc6af5f7feeaded79e088",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 108
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.55",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n35",
+   "satz_laenge": 419,
+   "satz_sha256": "37370cf2591193d27bdf0bfc752debd1a4ee3b6523bf9285d65d8f40e493d2e0",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     22
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     144
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 109
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.56",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n35",
+   "satz_laenge": 419,
+   "satz_sha256": "37370cf2591193d27bdf0bfc752debd1a4ee3b6523bf9285d65d8f40e493d2e0",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     24,
+     31
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     144
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 110
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.60",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n35",
+   "satz_laenge": 419,
+   "satz_sha256": "37370cf2591193d27bdf0bfc752debd1a4ee3b6523bf9285d65d8f40e493d2e0",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     33,
+     339
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     33,
+     339
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 111
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.55",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n44",
+   "satz_laenge": 327,
+   "satz_sha256": "e2376b012f3d056be1f1695ca4d6e6a7400a6554fbdb5cf84a8729b44884a98a",
+   "tag": "2026-12-20",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     53
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     327
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 112
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.56",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.4642857142857143,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.9090909090909091,
+      "span": [
+       55,
+       327
+      ]
+     },
+     "seine": [
+      0,
+      327
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n44",
+   "satz_laenge": 327,
+   "satz_sha256": "e2376b012f3d056be1f1695ca4d6e6a7400a6554fbdb5cf84a8729b44884a98a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     55,
+     327
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     327
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 113
+  },
+  {
+   "familie": "F-aae6b0c1a74c",
+   "position": "6241.60",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.4642857142857143,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       327
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.9090909090909091,
+      "span": [
+       55,
+       327
+      ]
+     },
+     "seine": [
+      0,
+      327
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-07-01/p4/n44",
+   "satz_laenge": 327,
+   "satz_sha256": "e2376b012f3d056be1f1695ca4d6e6a7400a6554fbdb5cf84a8729b44884a98a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     55,
+     327
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     327
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 114
+  },
+  {
+   "familie": "F-a1a774028491",
+   "position": "6700.90",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.37037037037037035,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5769230769230769,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.0,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": 0.0,
+      "span": null
+     },
+     "seine": [
+      174,
+      293
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7241379310344828,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.9767441860465116,
+      "span": [
+       0,
+       173
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7241379310344828,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "seine": [
+      4,
+      173
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-07-01/p6/n83",
+   "satz_laenge": 293,
+   "satz_sha256": "9f9c0e61b512ec93fd4b7440c66bfef8ea69a2e5c5a19082d54c6f10c9f26840",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     293
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     174,
+     293
+    ],
+    "beleg": [
+     4,
+     173
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 115
+  },
+  {
+   "familie": "F-a1a774028491",
+   "position": "6701.90",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": 0.37037037037037035,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.5769230769230769,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.0,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": 0.0,
+      "span": null
+     },
+     "seine": [
+      174,
+      293
+     ]
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.6666666666666666,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.7241379310344828,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.9767441860465116,
+      "span": [
+       0,
+       173
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.7241379310344828,
+      "span": [
+       0,
+       293
+      ]
+     },
+     "seine": [
+      4,
+      173
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2024-07-01/p6/n83",
+   "satz_laenge": 293,
+   "satz_sha256": "9f9c0e61b512ec93fd4b7440c66bfef8ea69a2e5c5a19082d54c6f10c9f26840",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     293
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     174,
+     293
+    ],
+    "beleg": [
+     4,
+     173
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2024-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 116
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       508
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 0.23529411764705882,
+      "span": [
+       0,
+       508
+      ]
+     },
+     "regel_neu": {
+      "f1": 0.32786885245901637,
+      "span": [
+       0,
+       336
+      ]
+     },
+     "regel_v1": {
+      "f1": 0.3508771929824561,
+      "span": [
+       0,
+       310
+      ]
+     },
+     "seine": [
+      4,
+      75
+     ]
+    }
+   },
+   "rolle": "train",
+   "satz_id": "2025-01-01/p3/n12",
+   "satz_laenge": 508,
+   "satz_sha256": "71510550401f2777050868ac5f45c0a6422b4129ebda10cf24111c6d617c19e3",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     310
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": null,
+    "beleg": [
+     4,
+     75
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 117
+  },
+  {
+   "familie": "F-0a8b8a068359",
+   "position": "1734.01",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p3/n13",
+   "satz_laenge": 77,
+   "satz_sha256": "0d9477b573cb51dad2314301cba312da4bd02c071e57a2be09d2973fc0831c41",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     77
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "gestrichen"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     77
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 118
+  },
+  {
+   "familie": "F-ef8e42c180d9",
+   "position": "6402.54",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2025-01-01/p3/n15",
+   "satz_laenge": 536,
+   "satz_sha256": "7f46df0c0af0e9a5e0646d5ff5b66e67d368bfab01c09be2bd30d41ccfbfe0ac",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     318
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     318
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 119
+  },
+  {
+   "familie": "F-ef8e42c180d9",
+   "position": "2346.06",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "dev",
+   "satz_id": "2025-01-01/p4/n18",
+   "satz_laenge": 211,
+   "satz_sha256": "555c0fa82d809c02827c1702fc3ea8c47da7423721e852976ac90048a28408d0",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 120
+  },
+  {
+   "familie": "F-ef8e42c180d9",
+   "position": "6402.54",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       276
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.5106382978723404,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       276
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       276
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       276
+      ]
+     },
+     "seine": [
+      0,
+      276
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2025-01-01/p4/n19",
+   "satz_laenge": 276,
+   "satz_sha256": "746e96f9ee54e4e1cac71a5074fc87b4747464064909ee1059a1d83ffa54744a",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     276
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     276
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 121
+  },
+  {
+   "familie": "F-ef8e42c180d9",
+   "position": "6402.54",
+   "primaer": true,
+   "regeln": {
+    "begruendung": {
+     "erste_100": {
+      "f1": null,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": null,
+      "span": [
+       0,
+       120
+      ]
+     },
+     "regel_neu": {
+      "f1": null,
+      "span": null
+     },
+     "regel_v1": {
+      "f1": null,
+      "span": null
+     },
+     "seine": null
+    },
+    "beleg": {
+     "erste_100": {
+      "f1": 0.8387096774193549,
+      "span": [
+       0,
+       100
+      ]
+     },
+     "ganzer_satz": {
+      "f1": 1.0,
+      "span": [
+       0,
+       120
+      ]
+     },
+     "regel_neu": {
+      "f1": 1.0,
+      "span": [
+       0,
+       120
+      ]
+     },
+     "regel_v1": {
+      "f1": 1.0,
+      "span": [
+       0,
+       120
+      ]
+     },
+     "seine": [
+      0,
+      120
+     ]
+    }
+   },
+   "rolle": "dev",
+   "satz_id": "2025-01-01/p4/n20",
+   "satz_laenge": 120,
+   "satz_sha256": "4d7406e0d09ec7dc4ef174659f7ab2e73c590de3fdc7927d6d1459ea8789d793",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     120
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": null,
+    "beleg": [
+     0,
+     120
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-01-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 122
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6010.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_laenge": 602,
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 123
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6011.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_laenge": 602,
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 124
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6012.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n28",
+   "satz_laenge": 602,
+   "satz_sha256": "d0ea250541a4748ba5a1816f95a4cb6003bea607f8259af757033e5c73d4cce6",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 125
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6003.02",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n29",
+   "satz_laenge": 209,
+   "satz_sha256": "792cf8ae7f7cd7cc0fe21d6afde3dea0c3049213c5ee7c20b9b032473886a496",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 126
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6010.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n31",
+   "satz_laenge": 253,
+   "satz_sha256": "ed2fa4c916f394f2253797e8f088249ab7b8f0d4bc9d2137f8a6798b46ed546e",
+   "tag": "2026-12-22/23",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 127
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6011.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n31",
+   "satz_laenge": 253,
+   "satz_sha256": "ed2fa4c916f394f2253797e8f088249ab7b8f0d4bc9d2137f8a6798b46ed546e",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 128
+  },
+  {
+   "familie": "F-26ae0e7e5ac6",
+   "position": "6012.08",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-01-01/p4/n31",
+   "satz_laenge": 253,
+   "satz_sha256": "ed2fa4c916f394f2253797e8f088249ab7b8f0d4bc9d2137f8a6798b46ed546e",
+   "tag": "2026-12-20",
+   "urteil": "bestaetigt",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 129
+  },
+  {
+   "familie": "F-d396e29eccb1",
+   "position": "3340.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_laenge": 287,
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "tag": "2026-12-22/23",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     146,
+     287
+    ],
+    "beleg": [
+     4,
+     145
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 130
+  },
+  {
+   "familie": "F-d396e29eccb1",
+   "position": "3341.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-07-01/p5/n44",
+   "satz_laenge": 287,
+   "satz_sha256": "14f46d223182d4f67189f9ae4f3a781afd47a0279b714f70b0bc5453e1092f43",
+   "tag": "2026-12-22/23",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     146,
+     287
+    ],
+    "beleg": [
+     4,
+     145
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 131
+  },
+  {
+   "familie": "F-51fe6af5bb33",
+   "position": "1690.00",
+   "primaer": true,
+   "regeln": null,
+   "rolle": "train",
+   "satz_id": "2025-07-01/p5/n47",
+   "satz_laenge": 220,
+   "satz_sha256": "491790a2e99bf239306b8acc072114be1d577b0529fdda86372a52d174ce984a",
+   "tag": "2026-12-22/23",
+   "urteil": "korrigiert",
+   "v1": {
+    "art": null,
+    "begruendung": null,
+    "beleg": null,
+    "geaendert": false,
+    "gueltig_ab": null,
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "v2": {
+    "art": [
+     "text"
+    ],
+    "begruendung": [
+     108,
+     220
+    ],
+    "beleg": [
+     4,
+     107
+    ],
+    "geaendert": true,
+    "gueltig_ab": "2025-07-01",
+    "tp_alt": null,
+    "tp_neu": null
+   },
+   "versatz": 0,
+   "zeile": 132
+  }
+ ]
+}
