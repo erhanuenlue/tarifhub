@@ -380,7 +380,8 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 - `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on twenty rows, all declared in `approval_sheet.py` by
   position and text hash: the three of `FOLLOW_UPS` and the seventeen of `SECTION_SENTENCES`. A block's checksum covers its roles,
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
-  Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), [2026-12-23](../evidence/2026-12-23-section-sentences.md).
+  Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
+  [section 2.5](../evidence/2026-12-23-section-2-5.md)).
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,

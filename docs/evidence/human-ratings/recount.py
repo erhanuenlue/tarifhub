@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 25 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 26 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -29,6 +29,7 @@ LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
 SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
 SECTIONS = EVIDENCE / "2026-12-23-section-sentences"
+WHOLE = EVIDENCE / "2026-12-23-section-2-5"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -387,15 +388,20 @@ def entry_21():
     yield OVERLAP, f"{size['carried']} der {units['rows']} Einheiten aus Eintrag 21"
 
 
-def entry_22():
-    stated = text(EVIDENCE / "2026-12-22-missing-sentences/urteil-erhan.md")
-    verdicts = re.findall(r"^\d\. (.+): vollständig (ja|nein), brauchbar (ja|nein)\.$", stated, flags=re.MULTILINE)
-    same("entry 22: answers judged", [v[0] for v in verdicts], ["Paar 4700.00 + 1368.00", "4700.00", "1368.00"])
+def on_one_line(entry: int, folder: Path, questions: list[str]):
+    """The verdicts Erhan wrote on one line each, with or without a number before the question."""
+    stated = text(folder / "urteil-erhan.md")
+    verdicts = re.findall(r"^(?:\d\. )?(.+): vollständig (ja|nein), brauchbar (ja|nein)\.$", stated, flags=re.MULTILINE)
+    same(f"entry {entry}: answers judged", [v[0] for v in verdicts], questions)
     n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
     yield BOTH, f"{n} Antworten"
     yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
     for question, complete, use in verdicts:
         yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+def entry_22():
+    yield from on_one_line(22, SENTENCES, ["Paar 4700.00 + 1368.00", "4700.00", "1368.00"])
 
 
 def entry_23():
@@ -409,6 +415,10 @@ def entry_23():
     yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
     for question, complete, use in verdicts:
         yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+def entry_26():
+    yield from on_one_line(26, WHOLE, ["1368.00", "Paar 4700.00 + 1368.00"])
 
 
 # --- entries 24 and 25: the two sheets that stayed blank until 23 December ----------------------------
@@ -582,7 +592,7 @@ def entry_25():
     yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 26))}
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 27))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

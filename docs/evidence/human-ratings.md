@@ -27,7 +27,9 @@ den Inhalt.
 6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21). Danach gab er drei der vermissten Sätze frei und beurteilte die
 drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Nach fünf
 weiteren Sätzen beurteilte er am 23. Dezember die zwei noch unvollständigen: 2 von 2 Antworten brauchbar, 1 von 2 vollständig
-(Eintrag 23). Beides sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
+(Eintrag 23). Mit sechs weiteren Sätzen im Teil 1368.00 beurteilte er am selben Tag 1368.00 und das Paar noch einmal: 2 von 2
+Antworten brauchbar, 2 von 2 vollständig (Eintrag 26). In beiden vermisst er trotzdem einen Vorbehalt des BAG, den er selbst nicht
+freigegeben hatte. Alle drei sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
@@ -111,6 +113,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 23 | 23. Dez. | die zwei wieder geänderten Antworten, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 1 von 2 vollständig | Entwicklung |
 | 24 | 16. und 23. Dez. | die Aussagen aus Eintrag 12 mit genaueren Quellenorten | 52 Zeilen mit 45 verschiedenen Aussagen | 49 belegt, 3 teilweise, 0 unbelegt | Entwicklung |
 | 25 | 16. und 23. Dez. | alle Aussagen aus sechs Läufen vom 17. Dezember | 32 Aussagen in 30 Zeilen | 29 belegt, 3 teilweise, 0 unbelegt; 0 von 21 freigegebenen Aussagen nicht voll belegt, 8 von 11 zurückgehaltenen Aussagen voll belegt | Entwicklung |
+| 26 | 23. Dez. | 1368.00 und das Paar mit 4700.00, nach den Entscheiden zu Abschnitt 2.5 neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -438,13 +441,14 @@ Erhan.
   [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md), 21 seit dem 21. Dezember nach der
   [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md), 24 seit dem 22. Dezember mit der
   [neuen Rolle](2026-12-22-missing-sentences.md), 29 seit dem 23. Dezember mit den
-  [sechs ergänzten Zeilen](2026-12-23-section-sentences.md) und 35 seit dem 23. Dezember mit den elf Zeilen aus Abschnitt 2.5 und
-  dem neuen Entscheid zu Z18.
+  [sechs ergänzten Zeilen](2026-12-23-section-sentences.md) und 35 seit dem 23. Dezember mit den
+  [elf Zeilen aus Abschnitt 2.5](2026-12-23-section-2-5.md) und dem neuen Entscheid zu Z18.
 - **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
   Die Evaluation von 1368.00 stand am 21. Dezember auf «nicht zeigen» und fehlte Erhan in Eintrag 21. Auf den Bogen kommt nur, was
   der gespeicherte Änderungsbericht oder eine Passage mit beiden Nummern eines Paars liefert. Der Satz, den Erhan in Eintrag 22
   vermisst, gehört nicht dazu. Seit dem 23. Dezember kommt auch auf den Bogen, was dafür einzeln angemeldet ist: Der vermisste
   Satz steht als Z37 darauf, mit den fünf anderen Sätzen aus Abschnitt 2.4. Dasselbe gilt für die elf Sätze aus Abschnitt 2.5.
+  Zwei Sätze, die Erhan dort auf «nicht zeigen» setzte (Z48 und Z53), hätten ihm in Eintrag 26 geholfen. Seine Entscheide bleiben.
 
 ### 18 · Trainingslabels des Änderungsextraktors (20. Dezember 2026)
 
@@ -542,7 +546,9 @@ Erhan.
 - **Folge:** Die Lücke ist festgehalten und in diesem Schritt nicht behoben. Der «Stand der Prüfung» weist sie nicht aus, weil er
   nur Sätze zählt, die der Bogen gefunden hat. Seit dem 23. Dezember steht der Satz auf dem Bogen und in beiden Antworten (Z37),
   und der «Stand der Prüfung» sagt, dass der Bogen nicht den ganzen Kommentar umfasst
-  ([Evidenzseite](2026-12-23-section-sentences.md)).
+  ([Evidenzseite](2026-12-23-section-sentences.md)). Nachtrag vom 23. Dezember, später am Tag: Der Block heisst jetzt «Stand des
+  Freigabebogens» und sagt, dass er nichts über die Vollständigkeit der Antwort sagt
+  ([Evidenzseite](2026-12-23-section-2-5.md#der-neue-wortlaut)). 1368.00 ist in Eintrag 26 neu beurteilt.
 - **Grenzen:** Ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, nicht
   verblindet. Es ist keine unabhängige Messung und ersetzt das Ergebnis aus Eintrag 21 nicht.
 
@@ -553,7 +559,7 @@ Erhan.
 - **Datei:** [Erhans Wortlaut](2026-12-23-section-sentences/urteil-erhan.md) und die
   [Evidenzseite](2026-12-23-section-sentences.md#erhans-neues-urteil).
 - **Umfang:** 2 Antworten, genau die zwei, die in Eintrag 22 unvollständig waren. Dazwischen hatte Erhan fünf weitere Sätze
-  freigegeben (Eintrag 17, Stand 23. Dezember).
+  freigegeben (Eintrag 17, Stand 23. Dezember, 42 Zeilen).
 - **Kriterien:** wie in Eintrag 22, geprüft gegen den BAG-Kommentar.
 - **Ergebnis:** 2 von 2 Antworten brauchbar, 1 von 2 vollständig.
 
@@ -568,7 +574,9 @@ Erhan.
 
 - **Folge:** Die vier Punkte sind als [offene Punkte](2026-12-23-section-sentences.md#offene-punkte) festgehalten und nicht behoben.
   Dazu Erhans wichtigster Befund: Die Konsole meldet für 1368.00 «Vollständig geprüft», obwohl relevante Informationen aus dem
-  Kommentar fehlen. Der Prüfstatus beschreibt den Bogen, nicht die fachliche Vollständigkeit.
+  Kommentar fehlen. Der Prüfstatus beschreibt den Bogen, nicht die fachliche Vollständigkeit. Nachtrag vom 23. Dezember, später am
+  Tag: Drei der vier Punkte zeigen die Antworten jetzt. Die weiteren Tarifanträge lagen Erhan vor, und er zeigt sie nicht. «Vollständig
+  geprüft» steht nicht mehr in der Konsole. Das Paar und 1368.00 sind in Eintrag 26 neu beurteilt.
 - **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person in Kenntnis der Änderung, keine unabhängige Messung. Es
   ersetzt kein früheres. 1368.00 allein ist nicht neu beurteilt, das «vollständig» vom 22. Dezember bleibt mit seinem Datum stehen.
 
@@ -708,6 +716,39 @@ Erhan.
   Repository, an dem dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde
   gebeten, die Zahlen vorher nicht zu lesen.
 
+## Nach den Entscheiden zu Abschnitt 2.5
+
+### 26 · Neues Urteil über 1368.00 und das Paar (23. Dezember 2026)
+
+- **Datei:** [Erhans Wortlaut](2026-12-23-section-2-5/urteil-erhan.md) und die
+  [Evidenzseite](2026-12-23-section-2-5.md#erhans-neues-urteil).
+- **Umfang:** 2 Antworten, genau die zwei, die sich mit den Entscheiden zu Abschnitt 2.5 geändert haben. Dazwischen hatte Erhan sechs
+  weitere Sätze für 1368.00 freigegeben (Eintrag 17, Stand 23. Dezember, 53 Zeilen).
+- **Kriterien:** wie in Eintrag 22, verglichen mit den Abschnitten 2.4 und 2.5 des BAG-Kommentars.
+- **Ergebnis:** 2 von 2 Antworten brauchbar, 2 von 2 vollständig.
+
+| Antwort | vollständig | brauchbar |
+|---|---|---|
+| 1368.00 | ja | ja |
+| Paar 4700.00 + 1368.00 | ja | ja |
+
+  Zwei nicht gezeigte Sätze hätten geholfen: bei beiden Antworten der Vorbehalt «Nicht alle geforderten Tariferhöhungen sind
+  nachvollziehbar und plausibel» (Z48), bei 1368.00 auch der Entscheid des EDI nach Anhörung der EAMGK-AL (Z53). Dazu nennt er einen
+  Schreibfehler, «NeugeborenenScreening», und beim Paar die Länge, einen Satz, der fünfmal steht, und den Zusammenhang erst am Schluss.
+
+  Seine Urteile über diese zwei Antworten seit dem Suchvergleich, nebeneinander:
+
+| Antwort | Eintrag 21, 21. Dez. | Eintrag 22, 22. Dez. | Eintrag 23, 23. Dez. | Eintrag 26, 23. Dez. |
+|---|---|---|---|---|
+| 1368.00 allein | nicht vollständig | vollständig | nicht beurteilt | vollständig |
+| Paar 4700.00 und 1368.00 | nicht vollständig | nicht vollständig | nicht vollständig | vollständig |
+
+- **Folge:** Die Befunde sind als [offene Punkte](2026-12-23-section-2-5.md#offene-punkte) festgehalten und auf Erhans Entscheid
+  nicht behoben. Seine Entscheide zu den sechs Sätzen auf «nicht zeigen» bleiben.
+- **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte,
+  keine unabhängige Messung. Es ersetzt kein früheres. «Vollständig» ist hier sein Urteil über die ganze Antwort und steht neben den
+  zwei Sätzen, die ihm geholfen hätten.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -727,9 +768,10 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
-- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22 und 23 wieder.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22, 23 und 26 wieder.
 - Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
 - Eintrag 23 beurteilt zwei davon ein drittes Mal, mit fünf weiteren Sätzen.
+- Eintrag 26 beurteilt das Paar ein viertes und 1368.00 ein drittes Mal, mit sechs weiteren Sätzen.
 - 46 der 52 Zeilen aus Eintrag 24 und 1 der 30 Zeilen aus Eintrag 25 tragen ein Urteil aus Eintrag 12, zusammen 47 von 82 Zeilen.
   Sie zählen nirgends ein zweites Mal.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
@@ -753,14 +795,14 @@ Fachexperte hat nichts davon beurteilt.
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
-| 22 und 23 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
+| 22, 23 und 26 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 25 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 26 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 25 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 26 und vergleicht das Ergebnis mit dieser Seite. Es braucht
 nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
 zum Beispiel die Annahmen der Prüfmodelle.
 
