@@ -95,7 +95,7 @@ describe("the strict schema of the agent's facts", () => {
   });
 
   it("knows each outcome with its fixed text", () => {
-    expect(Object.keys(OUTCOMES)).toHaveLength(12);
+    expect(Object.keys(OUTCOMES)).toHaveLength(15);
     expect(usd(0.0274)).toBe("USD 0.0274");
     expect(usd(0)).toBe("USD 0.00");
   });
@@ -139,6 +139,29 @@ describe("the view of the agent's facts", () => {
     );
     expect(screen.getByTestId("agent-no-steps").textContent).toBe("Kein Modellaufruf");
     expect(screen.getByTestId("agent-searched-again").textContent).toBe("nein, 0 Nachsuchen ausgeführt");
+  });
+
+  // audit of 22 December 2026, B3: each reason a call is not admitted has its own text
+  it.each([
+    ["claude", "budget", "Kostengrenze erreicht: kein weiterer Modellaufruf"],
+    ["claude", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["claude", "books_unreadable", "Kostenbücher nicht lesbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_unreadable", "Kostenbücher nicht lesbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["claude", "input_too_long", "Anfrage zu lang: kein weiterer Modellaufruf"],
+  ] as const)("on the route %s says why no call was admitted: %s", (route, outcome, text) => {
+    const facts = factsFor(FIXTURES["test-1368.00"][1]);
+    const refused = {
+      ...facts, route, searched_again: false, model_searches: 0, model_requests: 0, searches: [facts.searches[0]], steps: [],
+      outcome, outcome_text: OUTCOMES[outcome], technical: outcome.startsWith("books_"), cost_usd: 0, elapsed_ms: 0,
+    };
+    expect(parseAgentFacts({ ...refused, outcome_text: OUTCOMES.finished })).toBeNull();
+    expect(parseAgentFacts({ ...refused, technical: !refused.technical })).toBeNull();
+    const parsed = parseAgentFacts(refused);
+    if (!parsed) throw new Error("the facts do not parse");
+    render(<AgentSearchView facts={parsed} />);
+    expect(screen.getByTestId("agent-outcome").textContent).toBe(text);
+    expect(screen.getByTestId("agent-no-steps").textContent).toBe("Kein Modellaufruf");
   });
 
   it("says a total cost that leaves out a step it could not measure is incomplete", () => {
