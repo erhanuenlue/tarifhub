@@ -4,6 +4,12 @@
 > `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
 > [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `place_replay.py` now writes into the folder or file
 > given with `--write` and refuses the files of this page; the commands that work are in that page's rerun section.
+>
+> **Note of 23 December 2026: the rows of the new sheet, which the section Limits calls not judged yet, are judged.** 6 of the 52 rows Erhan
+> judged anew, 46 keep his verdict of 16 December: 49 belegt, 3 teilweise, 0 unbelegt. Rows 3.2 and 4.1, «unbelegt» while the sheet printed
+> «keine», are «belegt» against the row of the amendment. The 3 released statements he did not find fully supported (2.4, 3.6, 3.14) are
+> classified in entry 24 of [his ratings](human-ratings.md) (in German). For the gate: what the code released on the amendment holds, and what the
+> gate held back stands on no row, so this is no error rate. The [filled copy](2026-12-16-source-place/blind-sheet-erhan.md) holds every reason.
 
 <!-- end of the note of #204 -->
 
