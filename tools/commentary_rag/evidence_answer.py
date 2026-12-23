@@ -20,9 +20,15 @@ the object holds only
   could not be put before the author, by class (no visible link to the position, the page check
   failed, the cut or the place is not certain). A role notice carries that state as its case.
 
+What the answer says first (``Overview``) is derived from these elements: a name per position and short
+statements in six fixed forms, each with the approved sentences it rests on. A sentence worded in
+another way than a form expects gives no statement and stands below like every other.
+
 The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``; the pair's
 elements last; each block's check after its elements. Within one role the sentences stand in the
-order of the commentary (``_place``), whatever the order of their rows. Which sentences were found,
+order of the commentary (``_place``), whatever the order of their rows. One exception: the reasons of
+a changed value begin with the sentence that names both its values (``_own_step_first``). The console
+draws the overview and the pair's block before the positions. Which sentences were found,
 decided or blocked is shown only as these counts and classes: no text, page or row ID of a sentence that is
 not approved stands anywhere in the answer. The simple search
 (``SEARCH_WAY``) only records whether it found the parts of an approved sentence; it never decides
@@ -110,12 +116,13 @@ NoticeCode = Literal[
 ]
 # the state of the check of one target's commentary sentences (``Check``), a closed list: the
 # block states it once, each role notice of that block carries it as its case. It speaks of the rows
-# of that target («hierzu»), never of the whole sheet
+# of that target («hierzu»), never of the whole sheet, and never says that an answer is complete against
+# the commentary: that is judged at the original (Erhan's finding of 23 December 2026)
 CHECK_STATES = {
     "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
     "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-    "complete": "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
-    "incomplete": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
+    "complete": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+    "incomplete": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden",
 }
 CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
 # the counts of a check, in the order the console shows them, with their fixed labels: the target's
@@ -131,7 +138,7 @@ CHECK_COUNTS = {
     "page_check": "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
     "cut": "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
 }
-CHECK_HEADING = "Stand der Prüfung"
+CHECK_HEADING = "Stand des Freigabebogens"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 # the notice that stands where a role has no approved sentence; "folge" has none: the approval sheet
 # offers it on declared rows only (approval_sheet.FOLLOW_UPS and SECTION_SENTENCES), so its absence
@@ -504,6 +511,68 @@ class PairBlock(_Strict):
     check: Check | None = None  # None where a position of the pair is withheld
 
 
+# the forms of the overview's statements, a closed list: a text is one fixed German sentence whose slots
+# hold only official values, a computed difference or sum, or what an approved sentence states. The
+# console holds the same patterns and refuses any other text (lib/evidence.ts STATEMENT_FORMS)
+_TP = r"\d+(?:\.\d+)?"
+_DAY = r"\d{1,2}\. [A-Za-zä]+ \d{4}"
+STATEMENT_FORMS = {
+    "value_changed": rf"(?:Ab dem {_DAY} (?:steigt|sinkt) der Tarif|Der Tarif (?:steigt|sinkt)) um {_TP} Taxpunkte, von {_TP} auf {_TP}\.",
+    "value_unchanged": rf"Der Tarif bleibt bei {_TP} Taxpunkten\.",
+    "text_changed": rf"(?:Ab dem {_DAY} ändert sich der Text|Der Text ändert sich) in der Spalte «[^»]+»(?:\.|: «[^»]+» wird durch «[^»]+» ersetzt\.)",
+    "offset": rf"Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{{4}}\.\d{{2}}, von {_TP} auf {_TP} Taxpunkte\))?\.",
+    "total": rf"Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF {_TP} pro Analyse: vorher {_TP} \+ {_TP}, neu {_TP} \+ {_TP} Taxpunkte\.",
+    "evaluation": rf"Der Tarif bleibt bis {_DAY} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden\.",
+}
+StatementForm = Literal["value_changed", "value_unchanged", "text_changed", "offset", "total", "evaluation"]
+# the forms that hold what code computed: they always carry the word "berechnet", the others never
+COMPUTED_FORMS = ("value_changed", "text_changed", "total")
+# the approved sentences a form rests on, at least; a date ("Ab dem ...") needs one as well
+FORM_APPROVALS = {"offset": 1, "total": 2, "evaluation": 1}
+
+
+class PositionName(_Strict):
+    """What the position is called: the short name an approved sentence prints beside its number, where the
+    workbook's designation begins with it, else that designation whole."""
+
+    position: str
+    text: str
+    sources: list[SourceRef]
+
+
+class Statement(_Strict):
+    """One statement of the overview, in one of the fixed forms, with the approved sentences it rests on
+    (each one a card of the same answer) and the originals behind it. ``frozen`` holds the records of
+    official values in the text that no value card of the answer shows."""
+
+    form: StatementForm
+    positions: list[str]
+    text: str
+    label: Literal["berechnet"] | None = None
+    approvals: list[str] = []
+    sources: list[SourceRef]
+    frozen: list[FrozenRecord] = []
+
+    @model_validator(mode="after")
+    def _fixed(self) -> Statement:
+        if not re.fullmatch(STATEMENT_FORMS[self.form], self.text):
+            raise ValueError("a statement's text is the fixed form of its kind")
+        if (self.label is not None) != (self.form in COMPUTED_FORMS):
+            raise ValueError("a computed statement, and no other, says that it is computed")
+        if len(set(self.approvals)) < FORM_APPROVALS.get(self.form, int(self.text.startswith("Ab dem "))):
+            raise ValueError("a statement names every approved sentence it rests on")
+        if not self.sources:
+            raise ValueError("a statement has its originals")
+        return self
+
+
+class Overview(_Strict):
+    """What the answer says first: names and statements that code derives from the answer's own cards."""
+
+    names: list[PositionName]
+    statements: list[Statement]
+
+
 class EvidenceAnswer(_Strict):
     schema_: Literal["evidence-answer/1"] = Field(SCHEMA, alias="schema")
     answer_id: str
@@ -513,11 +582,21 @@ class EvidenceAnswer(_Strict):
     model: Literal["ohne Modell"] = MODEL
     question: Question
     search: SearchInfo
+    overview: Overview | None = None  # None where no asked position has a confirmed value
     positions: list[PositionBlock]
     pair: PairBlock | None
     notices: list[Notice]
 
     model_config = ConfigDict(extra="forbid", frozen=True, populate_by_name=True)
+
+    @model_validator(mode="after")
+    def _overview_rests_on_shown_cards(self) -> EvidenceAnswer:
+        if self.overview is not None:
+            blocks = [*self.positions, *([self.pair] if self.pair else [])]
+            shown = {e.approval for b in blocks for e in b.elements if isinstance(e, CommentaryCard)}
+            if any(set(s.approvals) - shown for s in self.overview.statements):
+                raise ValueError("a statement rests only on sentences this answer shows")
+        return self
 
 
 # --------------------------------------------------------------------------- #
@@ -1022,13 +1101,15 @@ def _commentary_source(seg: dict, records: Mapping[str, dict], text: str) -> Sou
     )
 
 
-def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
+def _bridge(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> Bridge:
+    """The bridge as the reader sees it: its heading or its neighbouring sentence stands as the page
+    prints it, like the sentence of the card (_printed); each source finds its place by the stored text."""
     position, kind = bridge["position"], bridge["kind"]
     if kind == "a":
         return Bridge(kind="a", position=position, label=f"Die Nummer {position} steht im Satz")
     if kind == "b":
         segs = bridge["segments"]
-        heading = _text(segs, records)
+        heading = _printed(segs, records, lines)
         return Bridge(
             kind="b",
             position=position,
@@ -1075,7 +1156,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
     how = " mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung"
     if kind == "e":
         title = bridge["heading"]
-        heading = _text(title, records)
+        heading = _printed(title, records, lines)
         section = title[0]["section"]
         return Bridge(
             kind="e",
@@ -1085,7 +1166,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
                 f"nennt keine Position. Ein anderer Satz dieses Abschnitts nennt {position}{how}. "
                 f"{SECTION_BRIDGE_LIMIT}"
             ),
-            text=_text(segs, records),
+            text=_printed(segs, records, lines),
             sources=sentence_sources
             + [
                 _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
@@ -1097,7 +1178,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
         kind="d",
         position=position,
         label=f"Der Satz daneben nennt {position}{how}",
-        text=_text(segs, records),
+        text=_printed(segs, records, lines),
         sources=sentence_sources + workbook,
     )
 
@@ -1113,9 +1194,10 @@ def _found(row: dict, search: SearchInfo) -> str:
 
 
 def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines | None) -> str:
-    """The approved sentence as its pages print it (evidence_cut.printed: a hyphen the stored
-    passages lost at a line break before a capital stands again); the stored text where a page
-    cannot be read. The approval stays bound to the stored text and its hash."""
+    """The approved sentence, or a bridge's heading or neighbouring sentence, as its pages print it
+    (evidence_cut.printed: a hyphen the stored passages lost at a line break before a capital stands
+    again); the stored text where a page cannot be read. The approval stays bound to the stored text
+    and its hash."""
     parts = []
     for s in segs:
         stored = records[s["passage_id"]]["text"][s["start"] : s["end"]]
@@ -1133,7 +1215,7 @@ def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: Pag
         changes=[ChangeId(**c) for c in row.get("changes") or []],
         text=_printed(segs, records, lines),
         segments=[SegmentRef(**{k: s[k] for k in SegmentRef.model_fields}) for s in segs],
-        bridges=[_bridge(b, records) for b in sorted(row["bridges"], key=lambda b: b["position"])],
+        bridges=[_bridge(b, records, lines) for b in sorted(row["bridges"], key=lambda b: b["position"])],
         sources=[
             _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
             for s in segs
@@ -1190,6 +1272,220 @@ def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dic
     return Check(state=state, text=CHECK_STATES[state], counts=counts)
 
 
+# --------------------------------------------------------------------------- #
+# The overview: the result first, derived from the cards of the same answer
+# --------------------------------------------------------------------------- #
+
+# a reader of the current brief of a position that was not asked: None where it is stale or missing
+BriefReader = Callable[[str], dict | None]
+
+# the sentences the overview reads. Each pattern is matched against the whole sentence, so that no
+# "nicht", condition or exception can stand inside it unread; a sentence worded otherwise gives no statement
+_CODE = r"\d{4}\.\d{2}"
+_IN_FORCE = re.compile(
+    rf"Diese Änderung(?:en)?(?:, bei denen es sich um [^,]+ handelt,)? (?:tritt|treten) per (?P<day>{_DAY}) in Kraft\."
+)
+_OFFSET = re.compile(
+    rf"Basierend auf dem per {_DAY} in Kraft getretenen (?:plausibilisierten )?Tarif von (?P<a>{_TP}) TP für die Position "
+    rf"(?P<up>{_CODE}) sowie dem ursprünglichen Tarif von (?P<c>{_TP}) TP für (?P<down>{_CODE}), wird die gesamte Vergütung "
+    r"für das [A-ZÄÖÜ][\w-]*(?: [A-ZÄÖÜ][\w-]*)* beibehalten, indem der Tarif für die Position (?P=up) von (?P=a) TP auf "
+    rf"(?P<b>{_TP}) TP erhöht wird, da die (?P<name>\w+) um (?P<step>{_TP}) TP von (?P=c) TP auf (?P<d>{_TP}) TP reduziert wird\."
+)
+_TOTAL = re.compile(
+    rf"Das (?:[\w-]+ )?Labor kann pro Auftrag je einmal die Position (?P<up>{_CODE}) zu (?P<a>{_TP}) TP sowie die Position "
+    rf"(?P<down>{_CODE}) «(?P<name>[^»]+)» zu (?P<c>{_TP}) TP zulasten der OKP verrechnen, was einer totalen Vergütung von "
+    r"CHF (?P<francs>\d+)\.[-–] pro Analyse entspricht\."
+)
+_EVALUATION = re.compile(
+    rf"Der Tarif der Position (?P<position>{_CODE}) bleibt bis (?P<day>{_DAY}) in Evaluation und muss im Rahmen der "
+    r"Tarifrevision der Analysenliste \(transAL-2\) (?:basierend auf dem neuen Tarifmodell )?neu berechnet werden\."
+)
+_NAMED = re.compile(rf"\bPosition ({_CODE}) «([^»]+)»")
+
+
+def _own_step_first(cards: list[CommentaryCard], value: ValueCard | Notice) -> list[CommentaryCard]:
+    """The reasons of a changed value begin with the sentence that names the position and both its values.
+    The sentences after it follow in the order of the commentary, then those before it, so that none is
+    parted from the one it goes on from. Without such a sentence the order of the commentary stands."""
+    if not isinstance(value, ValueCard) or value.state != "geändert":
+        return cards
+    step = (value.position, f"von {value.from_value} TP auf {value.to_value} TP")
+    at = next((i for i, c in enumerate(cards) if all(part in _norm(c.text) for part in step)), 0)
+    return cards[at:] + cards[:at]
+
+
+def _name(value: ValueCard, payload: dict, cards: Sequence[CommentaryCard], rows: RowReader) -> PositionName | None:
+    """The designation of the later workbook, or the name a shown sentence prints beside the number, where
+    the designation begins with it."""
+    anchor = _anchor(payload, "workbook", value.to_edition)
+    cell = (rows(anchor["document_sha256"], value.position) or {}).get("Bezeichnung") if anchor else None
+    if cell is None or not cell[1]:
+        return None
+    whole = _norm(cell[1])
+    printed = {name for c in cards for code, name in _NAMED.findall(c.text) if code == value.position}
+    short = [name for name in printed if f"{whole} ".startswith(f"{name} ")]
+    return PositionName(
+        position=value.position,
+        text=short[0] if len(short) == 1 else whole,
+        sources=[
+            SourceRef(
+                kind="full_list_xlsx",
+                label=SOURCE_LABELS["full_list_xlsx"],
+                edition=anchor["edition"],
+                document_sha256=anchor["document_sha256"],
+                mode="cells",
+                position=value.position,
+                cells=[cell[0]],
+                bag_url=anchor.get("bag_url"),
+            )
+        ],
+    )
+
+
+def _in_force(cards: Sequence[CommentaryCard], change: ChangeId) -> tuple[str, CommentaryCard] | None:
+    """The one date that the approved sentences bound to this change give it, or none."""
+    found = {}
+    for c in cards:
+        hit = _IN_FORCE.fullmatch(_norm(c.text)) if c.role == "inkrafttreten" else None
+        if hit and change.key in {x.key for x in c.changes}:
+            found.setdefault(hit["day"], c)
+    return next(iter(found.items())) if len(found) == 1 else None
+
+
+def _changed(card: ValueCard | TextCard, cards: Sequence[CommentaryCard]) -> Statement:
+    """How one position's tax points or one of its texts changed, with the date where a sentence gives it."""
+    date = _in_force(cards, card.change)
+    since = f"Ab dem {date[0]}" if date else None
+    if isinstance(card, ValueCard):
+        step = Decimal(card.to_value) - Decimal(card.from_value)
+        verb = "steigt" if step > 0 else "sinkt"
+        start = f"{since} {verb} der Tarif" if since else f"Der Tarif {verb}"
+        text = f"{start} um {abs(step)} Taxpunkte, von {card.from_value} auf {card.to_value}."
+    else:
+        start = f"{since} ändert sich der Text" if since else "Der Text ändert sich"
+        run = card.difference.runs[0] if len(card.difference.runs) == 1 else None
+        # one replaced run of words is named; anything else is only said to have changed, its card shows how
+        named = run and run.before and run.after and not re.search("[«»]", run.before + run.after)
+        text = f"{start} in der Spalte «{card.column}»" + (
+            f": «{run.before}» wird durch «{run.after}» ersetzt." if named else "."
+        )
+    return Statement(
+        form="value_changed" if isinstance(card, ValueCard) else "text_changed",
+        positions=[card.position],
+        text=text,
+        label="berechnet",
+        approvals=[date[1].approval] if date else [],
+        sources=[*(date[1].sources if date else []), *card.sources],
+    )
+
+
+def _kept(
+    cards: Sequence[CommentaryCard], asked: Sequence[str], value_of: Callable[[str], ValueCard | None]
+) -> list[Statement]:
+    """That an asked position's increase offsets another's reduction, and what the laboratory receives in
+    total: only where one approved sentence states both steps and all its numbers are the official ones. Two
+    asked positions have to be these two; beside one asked alone the other's brief is read. The total rests
+    on two sentences, the one that states it before the change and the one that keeps it."""
+    for card in cards:
+        said = _OFFSET.fullmatch(_norm(card.text)) if card.role != "vorgeschichte" else None
+        if said is None or said["up"] not in asked or (len(asked) > 1 and said["down"] not in asked):
+            continue
+        up, down = value_of(said["up"]), value_of(said["down"])
+        if up is None or down is None:
+            continue
+        a, b, c, d = (Decimal(x) for x in (up.from_value, up.to_value, down.from_value, down.to_value))
+        if [Decimal(said[k]) for k in "abcd"] != [a, b, c, d] or b - a != Decimal(said["step"]) or a + c != b + d:
+            continue
+        both = sorted((up.position, down.position))
+        alone = down.position not in asked  # its values stand nowhere else in this answer
+        beside = f" (Position {down.position}, von {down.from_value} auf {down.to_value} Taxpunkte)" if alone else ""
+        offset = Statement(
+            form="offset",
+            positions=both,
+            text=f"Die Erhöhung gleicht die tiefere {said['name']} aus{beside}.",
+            approvals=[card.approval],
+            sources=[*card.sources, *(down.sources if alone else [])],
+            frozen=down.frozen if alone else [],
+        )
+        for other in cards:
+            sums = _TOTAL.fullmatch(_norm(other.text))
+            if (
+                sums is None
+                or any(sums[k] != said[k] for k in ("up", "down", "name"))
+                or [Decimal(sums[k]) for k in ("a", "c", "francs")] != [a, c, a + c]
+            ):
+                continue
+            total = Statement(
+                form="total",
+                positions=both,
+                text=(
+                    f"Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF {sums['francs']} "
+                    f"pro Analyse: vorher {up.from_value} + {down.from_value}, neu {up.to_value} + {down.to_value} Taxpunkte."
+                ),
+                label="berechnet",
+                approvals=[other.approval, card.approval],
+                sources=[*other.sources, *card.sources],
+            )
+            return [offset, total]
+        return [offset]
+    return []
+
+
+def _evaluations(cards: Sequence[CommentaryCard], values: Mapping[str, ValueCard]) -> list[Statement]:
+    """What is still to come for a position with a confirmed value, as an approved sentence says it."""
+    out = []
+    for c in cards:
+        said = _EVALUATION.fullmatch(_norm(c.text)) if c.role == "folge" else None
+        if said and c.positions == [said["position"]] and said["position"] in values:
+            out.append(
+                Statement(
+                    form="evaluation",
+                    positions=c.positions,
+                    text=f"Der Tarif bleibt bis {said['day']} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden.",
+                    approvals=[c.approval],
+                    sources=c.sources,
+                )
+            )
+    return out
+
+
+def _overview(  # noqa: PLR0913 - the blocks and what their names and the companion are read from
+    question: Question,
+    blocks: Sequence[PositionBlock],
+    pair: PairBlock | None,
+    briefs: Mapping[str, dict | None],
+    companion: BriefReader | None,
+    rows: RowReader,
+) -> Overview | None:
+    """The overview of an answer, from its own cards: per position with a confirmed value its name and what
+    changed, then what an approved sentence says of two steps together, then what is still to come."""
+    values = {e.position: e for b in blocks for e in b.elements if isinstance(e, ValueCard)}
+    if not values:
+        return None
+    # the pair's own sentences first: they are approved for both positions
+    cards = [e for b in ([pair] if pair else []) + list(blocks) for e in b.elements if isinstance(e, CommentaryCard)]
+
+    def value_of(position: str) -> ValueCard | None:
+        if position in question.positions:
+            return values.get(position)
+        brief = companion(position) if companion else None
+        card = value_card(brief, question.from_edition, question.to_edition) if brief else None
+        return card if isinstance(card, ValueCard) else None
+
+    changed = []
+    for e in (e for b in blocks if b.position in values for e in b.elements):
+        if isinstance(e, ValueCard) and e.state == "unverändert":
+            text = f"Der Tarif bleibt bei {e.to_value} Taxpunkten."
+            changed.append(Statement(form="value_unchanged", positions=[e.position], text=text, sources=e.sources))
+        elif isinstance(e, ValueCard | TextCard):
+            changed.append(_changed(e, cards))
+    names = (_name(value, briefs[p], cards, rows) for p, value in values.items())
+    return Overview(
+        names=[n for n in names if n],
+        statements=[*changed, *_kept(cards, question.positions, value_of), *_evaluations(cards, values)],
+    )
+
+
 def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     *,
     answer_id: str,
@@ -1204,9 +1500,11 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     rows: RowReader,
     search: SearchInfo,
     lines: PageLines | None = None,
+    companion: BriefReader | None = None,
 ) -> EvidenceAnswer:
     """The answer to ``question``: every eligible element in the fixed order, nothing else.
-    ``lines`` reads the commentary pages, so that a sentence is shown as printed (_printed)."""
+    ``lines`` reads the commentary pages, so that a sentence is shown as printed (_printed);
+    ``companion`` the brief of a position not asked that a shown sentence sets against an asked one."""
     asked = sorted(question.positions)
     start, end = question.from_edition, question.to_edition
     if status.comparison is not None:
@@ -1277,7 +1575,8 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                         )
                 continue
             if good:
-                elements += [_card(r, records, search, lines) for r in good]
+                shown = [_card(r, records, search, lines) for r in good]
+                elements += _own_step_first(shown, elements[0]) if role == "grund" else shown
             elif role in _ROLE_NOTICE:
                 elements.append(notice(_ROLE_NOTICE[role], check.state, position=position))
         if void:
@@ -1314,6 +1613,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         mode=mode,
         question=question,
         search=search,
+        overview=_overview(question, blocks, pair, briefs, companion, rows),
         positions=blocks,
         pair=pair,
         notices=notices,

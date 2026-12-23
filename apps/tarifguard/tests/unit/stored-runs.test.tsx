@@ -181,6 +181,10 @@ describe("a stored product run", () => {
     expect(answer.querySelector('[data-testid="text-difference"]')).toBeNull();
     expect(answer.querySelector('[data-testid="notice-check"]')).toBeNull();
     expect(answer.textContent).not.toContain(CHECK_HEADING);
+    // the line beside it names that block by its heading of today
+    expect(screen.getByTestId("stored-later").textContent).toBe(
+      "«Stand des Freigabebogens» und «Unterschied im Wortlaut» kamen erst nach diesem Lauf dazu; seine Antwort enthält sie nicht.",
+    );
     expect(answer.textContent).not.toContain(DIFFERENCE_HEADING);
   });
 
@@ -195,6 +199,23 @@ describe("a stored product run", () => {
     for (const found of within(answer).getAllByTestId("commentary-found")) {
       expect(found.textContent).toMatch(/^Von der Suche gefunden: (alle Teile|einzelne Teile|kein Teil|nicht ermittelt)$/);
     }
+  });
+
+  it("P04 shows each neighbouring sentence whole, as that day: the line that points above came later", () => {
+    render(<StoredRunView run={product(P04)} />);
+    const { answer } = finalView(product(P04).served);
+    const blocks = [...answer.positions.map((b) => b.elements), answer.pair?.elements ?? []];
+    const bridges = blocks.flatMap((elements) => elements.flatMap((e) => (e.kind === "commentary" ? e.bridges : [])));
+    const shown = screen.getAllByTestId("bridge").map((b) => within(b).queryByTestId("bridge-text")?.textContent ?? null);
+    expect(shown).toEqual(bridges.map((b) => b.text));
+    // two of them are the neighbours of a card whose sentence stands above it in the same block
+    const repeated = blocks.flatMap((elements) =>
+      elements.flatMap((e, i) =>
+        e.kind === "commentary" ? e.bridges.filter((b) => elements.slice(0, i).some((x) => x.kind === "commentary" && x.text === b.text)) : [],
+      ),
+    );
+    expect(repeated).toHaveLength(2);
+    expect(screen.getByTestId("evidence-answer").textContent).not.toContain("steht weiter oben");
   });
 
   it("pair B's text cards stand with both wordings, without the computed difference; no approvals line", () => {

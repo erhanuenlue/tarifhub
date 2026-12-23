@@ -556,6 +556,12 @@ def test_every_listed_document_is_verified_before_any_write(
         manifest = _write_manifest(tmp_path, [january], supporting_documents=[pdf])
     audit_before = _audit_count(conn)
 
+    if (placement, message) == ("supporting", "not found"):
+        # the one document an import goes on without, and says so (test_manifest_absent_handbook.py)
+        report = import_manifest(manifest, conn, db)
+        assert [d.path for d in report.absent] == [pdf["path"]]
+        assert [o.action for o in report.editions] == ["imported"]
+        return
     with pytest.raises(ManifestError, match=message):
         import_manifest(manifest, conn, db)
 

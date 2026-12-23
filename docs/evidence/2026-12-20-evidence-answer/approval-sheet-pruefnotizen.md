@@ -79,3 +79,31 @@ Die Fassung `block1-27a2498b3571` ergänzt sechs Zeilen zu 4700.00 (Z37 bis Z42)
 | 5 · T23 | Z40 · nicht zeigen | Nicht zeigen, weil der allgemeine Rückblick die konkrete Senkung der Auftragstaxe nicht erklärt und die Abschrift zudem mit «Vitamin-DAnalysen» vom PDF-Wortlaut «Vitamin-D-Analysen» abweicht. |
 | 5 · T24 | Z41 · Folge und weiteres Vorgehen | Zeigen als Folge und weiteres Vorgehen mit Brücke 2, weil das angekündigte Monitoring die Einsparungen der beschlossenen Änderungen einschliesslich der Kürzung der Auftragstaxe betrifft. |
 | 5 · T25 | Z42 · Folge und weiteres Vorgehen | Zeigen als Folge und weiteres Vorgehen mit Brücke 2, weil der Satz verdeutlicht, dass neben den vorgezogenen Tarifänderungen die umfassende Neutarifierung im Projekt transAL-2 weiterläuft. |
+
+## Abschnitt 2.5 und Z18, 23. Dezember 2026
+
+Die Fassung `block1-a1acbf5c462f` ergänzt elf Zeilen zu 1368.00 (Z43 bis Z53), die elf ganzen Sätze von Abschnitt 2.5, die für diese Position bisher auf keiner Zeile standen. Erhan entschied sie am 23. Dezember, und am selben Tag entschied er Z18 neu. Seine Begründung vom 20. Dezember zu Z18 bleibt oben stehen, seit dem 23. Dezember gilt die neue. Alle anderen früheren Entscheide sind unverändert. Ein Skript übertrug seine Kreuze aus seiner Datei vom 23. Dezember (SHA-256 `f41c98571b963b6a2799acd3d61f5f8551791368618b1e8463e89bd1b829b6bb`). Die Begründungen sind Erhans Wortlaut.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 6 · T07 | Z18 · Vorgeschichte | Neuer Entscheid, abweichend vom 20. Dezember: Der Satz nennt die Eigenheiten, auf die sich der bereits freigegebene Folgesatz («Diese Eigenheiten …») bezieht. Ohne ihn bleibt unklar, wie der Tarif von 59.4 TP per 1. Juli 2025 berechnet werden konnte. Vorgeschichte und nicht Grund, weil erst die spätere Begründung den Bezug zur aktuellen Erhöhung herstellt. |
+| 6 · T26 | Z43 · nicht zeigen | Allgemeiner Hintergrund zum Neugeborenen-Screening. Der Satz sagt nichts zum Tarif oder zu seiner Änderung. |
+| 6 · T27 | Z44 · nicht zeigen | Beschreibt den medizinischen Nutzen der Früherkennung. Kein Bezug zur Tarifänderung. |
+| 6 · T28 | Z45 · nicht zeigen | Beschreibt den medizinischen Nutzen des Screenings. Der Kommentar nennt ihn nicht als Grund für die Tarifänderung. |
+| 6 · T10 | Z46 · Vorgeschichte | Empfehlung vor dem Entscheid, kein Beschluss: Beschlossen wurde eine Senkung der Auftragstaxe um 5 TP, nicht um CHF 10. Der Nachbarsatz stellt die Verbindung her, weil das Labor mit Bezug auf diese Medienmitteilung die Erhöhung von 1368.00 beantragte. |
+| 6 · T29 | Z47 · nicht zeigen | Einzeln nicht verständlich: Der Satz sagt nicht, wer die weiteren Erhöhungen beantragt hat und welche Tarife sie betreffen. |
+| 6 · T30 | Z48 · nicht zeigen | Einzeln bleibt offen, welche Anträge gemeint sind. Bei 1368.00 könnte der Satz als Zweifel an der bewilligten Erhöhung gelesen werden. |
+| 6 · T12 | Z49 · Vorgeschichte | Gehört zur Beurteilung des Antrags vor dem Entscheid. Der Kommentar hält den Mehraufwand für plausibel, aber nicht quantifizierbar, und nennt ihn nicht als Grund für die Erhöhung um 5 TP. |
+| 6 · T31 | Z50 · Vorgeschichte | Angabe der Antragstellenden zum administrativen Aufwand, ergänzt Z49. Der Kommentar nennt sie nicht als Grund für die Erhöhung um 5 TP. |
+| 6 · T32 | Z51 · Vorgeschichte | Zahlen zum Rückgang der Geburten von 2019 bis 2024. Sie belegen die sinkenden Geburtenzahlen, von denen Z52 spricht, und sind kein Grund für die aktuelle Änderung. |
+| 6 · T33 | Z52 · Vorgeschichte | Beschreibt das Kostenumfeld des Labors vor dem Entscheid. Der Kommentar leitet die Erhöhung um 5 TP nicht daraus ab, sondern aus der Senkung der Auftragstaxe um 5 TP. |
+| 6 · T13 | Z53 · nicht zeigen | Betrifft die Auftragstaxe und zehn andere Positionen, nicht den Wert von 1368.00. Einzeln könnte der Satz hier wie eine Senkung von 1368.00 wirken. |
+
+## Z48 und Z53, 23. Dezember 2026, zweiter Entscheid
+
+Später am 23. Dezember entschied Erhan die zwei Zeilen Z48 und Z53 noch einmal, in derselben Fassung `block1-a1acbf5c462f`. Seine Begründungen für «nicht zeigen» bleiben oben stehen, sie galten bis zu diesem Entscheid. Alle anderen Entscheide sind unverändert, auch Z13, derselbe Satz wie Z53 bei 4700.00. Ein Skript übertrug seine Kreuze aus seiner zweiten Datei vom 23. Dezember (SHA-256 `34128d8b6d76f55470015c61304b855f10f921a354ac519be311dab1f8e34649`). Die Begründungen sind Erhans Wortlaut.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 6 · T30 | Z48 · Vorgeschichte | Der Satz dokumentiert einen allgemeinen Vorbehalt gegenüber den beantragten Tariferhöhungen, enthält aber keinen konkreten Entscheid zum Tarif von 1368.00. |
+| 6 · T13 | Z53 · Grund | Die Senkung der Auftragstaxe um 5 Taxpunkte erklärt im Zusammenhang mit dem Folgesatz die ausgleichende Erhöhung von 1368.00 um 5 Taxpunkte, mit der die gesamte Vergütung beibehalten wird. |

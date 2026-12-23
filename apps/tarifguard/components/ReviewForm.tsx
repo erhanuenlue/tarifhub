@@ -100,7 +100,7 @@ export function ReviewForm() {
     return <p className="blocked rounded-md px-3 py-2 text-sm">{error}</p>;
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[18rem_1fr]">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[18rem_1fr]">
       {/* Queue */}
       <aside className="space-y-2">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted">

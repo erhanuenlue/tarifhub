@@ -853,6 +853,46 @@ def test_a_sentence_is_shown_as_its_page_prints_it_and_stays_bound_to_the_stored
     assert card.segments[0].sha256 == digest  # and the approval stays bound to it
 
 
+@pytest.mark.parametrize("kind", ["b", "d", "e"])
+def test_a_bridge_shows_its_heading_and_its_neighbour_as_printed_and_stays_bound_to_the_stored_text(kind) -> None:
+    title = "Position 4700.00 im NeugeborenenScreening" if kind == "b" else "Tarife im NeugeborenenScreening"
+    heading, named, own = f"2.4 {title}", "Das EDI senkt 4700.00 im NeugeborenenScreening.", "Das gilt ab Juli."
+    pid = "2026-07-01/p4/s2.4/1"
+    record = rec(pid, f"{heading} {named} {own}", "2.4") | {"section_title": title}
+    page = [w.replace("NeugeborenenScreening", "Neugeborenen-\nScreening") for w in record["text"].split()]
+    printed = [line.split() for line in " ".join(page).split("\n")]
+
+    def part(text: str) -> dict:
+        start = record["text"].index(text)
+        return {"document_sha256": COMMENT, "edition": JUL, "section": "2.4", "page": 4, "occurrence": 0, "passage_id": pid,
+                "start": start, "end": start + len(text), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+
+    bridge = {
+        "b": {"segments": [part(heading)]},
+        "d": {"carries": "a", "segments": [part(named)]},
+        "e": {"carries": "a", "segments": [part(named)], "heading": [part(heading)]},
+    }[kind] | {"kind": kind, "position": "4700.00"}
+    row = copy.deepcopy(GRUND_4700) | {"segments": [part(own)], "bridges": [bridge], "text_sha256": part(own)["sha256"]}
+
+    def shown(lines) -> ea.Bridge:
+        built = ea.build(
+            answer_id="ea-test", revision=1, created_at="2026-12-20T00:00:00+00:00", mode="Mock",
+            question=ea.Question(positions=["4700.00"], from_edition=JAN, to_edition=JUL, comparison_key=KEY),
+            status=ea.Currency(), briefs={"4700.00": briefs()["4700.00"]}, records={pid: record},
+            approvals={"rows": [row]}, rows=rows, search=ea.SearchInfo(state="ausstehend"), lines=lines,
+        )
+        (card,) = [e for e in built.positions[0].elements if e.kind == "commentary"]
+        return card.bridges[0]
+
+    stored = heading if kind == "b" else named
+    now = shown(lambda sha, page: printed if (sha, page) == (COMMENT, 4) else None)
+    assert now.text == stored.replace("NeugeborenenScreening", "Neugeborenen-Screening")
+    assert "NeugeborenenScreening" not in now.label and (kind != "e" or "«Tarife im Neugeborenen-Screening»" in now.label)
+    assert [s.find for s in now.sources] == ([[named], [heading]] if kind == "e" else [[stored]])  # searched as stored
+    unread = shown(lambda sha, page: None)  # a page that cannot be read gives the stored text, as for the card
+    assert unread.text == stored and unread.sources == now.sources
+
+
 # --- the console's copy of the closed lists -------------------------------------------------
 
 
@@ -987,17 +1027,30 @@ def test_the_check_counts_the_sheet_and_not_what_a_search_found() -> None:
     # stands for neither in a check with sentences. A block speaks of its own rows («hierzu»): the
     # sheet holds undecided or blocked rows of another target beside a complete one
     assert ea.CHECK_COUNTS["found"] == "Sätze im Freigabebogen"
-    assert ea.CHECK_STATES["complete"] == "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden"
+    assert ea.CHECK_STATES["complete"] == (
+        "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+    )
     assert ea.CHECK_STATES["incomplete"] == (
-        "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
+        "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden"
     )
     assert not [t for t in (*ea.CHECK_COUNTS.values(), ea.CHECK_STATES["complete"], ea.CHECK_STATES["incomplete"]) if "gefunden" in t]
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
     assert 'export const FOUND_LABEL = "Unter den ersten zehn Suchtreffern";' in console and ea.SEARCH_K == 10
 
 
+def test_no_fixed_text_of_the_answer_calls_it_complete_because_its_sheet_is_decided() -> None:
+    # Erhan's finding of 23 December 2026: the state describes the work on the sheet; whether an answer is
+    # complete against the original is judged apart
+    assert ea.CHECK_HEADING == "Stand des Freigabebogens"
+    texts = [ea.CHECK_HEADING, *ea.CHECK_STATES.values(), *ea.CHECK_COUNTS.values(), *ea.NOTICES.values()]
+    assert not [t for t in texts if "ollständig" in t]
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    assert "ollständig geprüft" not in console
+
+
 def test_the_console_knows_the_same_check_states_and_count_labels() -> None:
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    assert f'export const CHECK_HEADING = "{ea.CHECK_HEADING}";' in console
     for name, expected in (("CHECK_STATES", ea.CHECK_STATES), ("CHECK_COUNTS", ea.CHECK_COUNTS)):
         block = re.search(rf"export const {name} = \{{(.*?)\}} as const;", console, re.S)
         assert block is not None, name
@@ -1023,3 +1076,68 @@ def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> 
     assert block is not None
     assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == ea.NOTICES
     assert set(typing.get_args(ea.NoticeCode)) == set(ea.NOTICES)
+
+
+# --- the overview: the parts the recorded answers do not reach --------------------------------------
+
+
+def statements(built) -> list[tuple]:
+    return [(s.form, s.text, s.label) for s in built.overview.statements]
+
+
+def reworded(old: str, new: str) -> ea.TextCard:
+    """The text card of 1012.00 with another pair of wordings."""
+    (card,) = [e for e in answer(["1012.00"]).positions[0].elements if e.kind == "text"]
+    return ea.TextCard(**{**card.model_dump(), "from_text": old, "to_text": new, "difference": ea.word_difference(old, new)})
+
+
+def test_a_position_without_a_confirmed_value_has_no_name_and_no_statement() -> None:
+    data = briefs()
+    data["1012.00"]["records"][1]["tax_points"] = "17.6"  # confirmed nowhere; its text change is
+    both = answer(["1012.00", "1745.00"], brief=data)
+    assert [e.kind for e in both.positions[0].elements][:2] == ["notice", "text"]
+    assert {p for s in both.overview.statements for p in s.positions} == {"1745.00"}
+    assert answer(["1012.00"], brief=data).overview is None
+    stale = answer(["1012.00", "1745.00"], status=ea.Currency(stale=["1012.00"]))
+    assert {p for s in stale.overview.statements for p in s.positions} == {"1745.00"}
+
+
+def test_without_an_approved_date_a_change_is_stated_without_one() -> None:
+    assert statements(answer(["1012.00"]))[1] == (
+        "text_changed", "Der Text ändert sich in der Spalte «Bemerkungen»: «01.02.2022» wird durch «01.02.2026» ersetzt.", "berechnet"
+    )
+    kept, undated = answer(["1012.00"]).overview.statements
+    assert [s.kind for s in kept.sources] == ["full_list_pdf"] * 2  # what no sentence carries shows its card's originals
+    assert [s.kind for s in undated.sources] == ["amendment_pdf", "full_list_xlsx", "full_list_xlsx"]
+    dated = statements(answer(["1012.00"], approvals=[DATE_1012]))
+    assert dated[1][1].startswith("Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»: ")
+    # the sentence proves the date, the amendment and the two cells the change
+    dated_sources = answer(["1012.00"], approvals=[DATE_1012]).overview.statements[1].sources
+    assert [s.kind for s in dated_sources] == ["commentary_pdf", *(s.kind for s in undated.sources)]
+
+
+@pytest.mark.parametrize("old,new", [
+    ("Gemäss Version 1, gültig ab 2022.", "Gemäss Version 2, gültig ab 2026."),  # two places
+    ("Einmal pro Tag.", "Einmal pro Tag und Auftrag."),  # words only put in
+    ("Siehe «alt».", "Siehe neu."),  # a quotation mark in the changed words
+    ("a b c d e f g h", "i j k l m n o p"),  # too long to name
+])
+def test_a_wording_not_changed_at_one_place_is_only_said_to_have_changed(old, new) -> None:
+    said = ea._changed(reworded(old, new), [])
+    assert said.text == "Der Text ändert sich in der Spalte «Bemerkungen»."
+
+
+def test_the_console_knows_the_same_forms_of_the_overview() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    slots = dict(re.findall(r"^const (POINTS|DAY) = String\.raw`(.*?)`;$", console, re.M))
+    block = re.search(r"export const STATEMENT_FORMS = \{(.*?)\} as const;", console, re.S)
+    assert block is not None and set(slots) == {"POINTS", "DAY"}
+    forms = dict(re.findall(r"^\s*(\w+): String\.raw`(.*?)`,$", block.group(1), re.M))
+    for name, pattern in slots.items():
+        forms = {form: text.replace("${" + name + "}", pattern) for form, text in forms.items()}
+    assert forms == ea.STATEMENT_FORMS
+    assert typing.get_args(ea.StatementForm) == tuple(ea.STATEMENT_FORMS)
+    computed = re.search(r"const COMPUTED_FORMS: StatementForm\[\] = \[(.*?)\];", console)
+    assert computed is not None and tuple(re.findall(r'"(\w+)"', computed.group(1))) == ea.COMPUTED_FORMS
+    needed = re.search(r"const FORM_APPROVALS: .*? = \{(.*?)\};", console)
+    assert needed is not None and {k: int(n) for k, n in re.findall(r"(\w+): (\d)", needed.group(1))} == ea.FORM_APPROVALS

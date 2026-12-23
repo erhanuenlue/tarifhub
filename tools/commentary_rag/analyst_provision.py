@@ -9,7 +9,13 @@ and idempotent, so a second run on a provisioned copy downloads nothing:
    manifest's. Only the manifest's documents are fetched: the BAG page is never crawled, so a file
    the manifest does not pin (the sealed 2027 pre-publication among them) never enters the copy.
    The documents of an edition the frozen holdout locks (holdout.py) are neither fetched nor
-   hashed nor opened; the record lists them as locked.
+   hashed nor opened; the record lists them as locked. A download that breaks off is tried again,
+   three attempts in all. An original that cannot be had stops the run there, with its path,
+   address, SHA-256 and the way out: a copy of the file put at that path. One may be missing: a
+   handbook among the manifest's supporting documents, because the product does not read it (the
+   BAG's page lists version 2.1 only, the manifest pins 2.0). The run then goes on, says so on
+   stderr and in its last line, and the record lists the handbook as absent; a file of other bytes
+   at its path still refuses the run (ADR-021, note of 2026-12-23).
 2. **Database.** The permitted editions imported into a SQLite file by the ingestion's own
    manifest import (the deterministic path: the API key is removed, so no AI step can run).
 3. **e5 model.** intfloat/multilingual-e5-large at a pinned revision into HF_HOME, only the files
@@ -38,8 +44,8 @@ editions the frozen holdout permits (holdout.py): those named with ``--edition``
 refuses the run), or every permitted edition of the manifest when none is named. The originals of
 every permitted edition are fetched here, so the API never needs the network.
 
-``--offline`` opens no connection and fails when anything is missing or differs: the check of a later
-run without network.
+``--offline`` opens no connection and fails when anything but the handbook is missing, or anything
+differs: the check of a later run without network.
 
     python tools/commentary_rag/analyst_provision.py [--offline]
     python tools/commentary_rag/analyst_provision.py --import-only --manifest data/manifests/bag-al.json
@@ -49,13 +55,16 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
 import json
 import os
 import re
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.request
+from collections.abc import Iterator
 from datetime import UTC, date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -84,11 +93,17 @@ E5_FILES = [
 ]
 MAX_BYTES = 64 * 1024 * 1024
 ALLOWED_HOST = "bag.admin.ch"
+ATTEMPTS = 3  # per original: only a download that broke off is asked for again
+PAUSE_SECONDS = 2
 EXIT_OK, EXIT_FAILED = 0, 1
 
 
 class ProvisionError(RuntimeError):
     """A step that could not be completed; the installation is not ready."""
+
+
+class _BrokenOff(Exception):
+    """One attempt of a download that broke off, in words: a new attempt may succeed."""
 
 
 def _sha256(path: Path) -> str:
@@ -99,39 +114,95 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _pinned_bytes(url: str, sha256: str) -> Iterator[bytes]:
+    """The bytes ``url`` answers with, in one attempt; its end without an exception means that
+    they are the pinned ones. _BrokenOff when a new attempt may succeed (no connection, a timeout,
+    a reset, HTTP 5xx, fewer bytes than the answer states), ProvisionError when it cannot (any
+    other HTTP error, a redirect, the size limit, other bytes). No OSError of the network leaves
+    it, so what a caller meets while it writes the bytes is its disk's."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "tarifhub-analyst-provision"}
+    )
+    digest, received, stated, chunked = hashlib.sha256(), 0, None, False
+
+    def progress() -> str:
+        return f"{received}{'' if stated is None else f' of {stated}'} bytes received"
+
+    try:
+        with open_no_redirect(request, timeout=120) as response:
+            # http.client's reading of Content-Length: None when chunked or not stated
+            stated, chunked = response.length, response.chunked
+            while chunk := response.read1(1 << 16):
+                received += len(chunk)
+                if received > MAX_BYTES:
+                    raise ProvisionError(f"the file is larger than {MAX_BYTES} bytes")
+                digest.update(chunk)
+                yield chunk
+    except urllib.error.HTTPError as exc:
+        exc.close()
+        failure = _BrokenOff if exc.code >= 500 else ProvisionError
+        raise failure(f"the address answers HTTP {exc.code} {exc.reason}") from exc
+    except urllib.error.URLError as exc:
+        raise _BrokenOff(f"no connection ({_words(exc.reason)})") from exc
+    except http.client.IncompleteRead as exc:
+        raise _BrokenOff(progress()) from exc
+    except OSError as exc:
+        raise _BrokenOff(f"{_words(exc)}, {progress()}") from exc
+    except (http.client.HTTPException, ValueError) as exc:  # a refused redirect is a ValueError
+        raise ProvisionError(f"the address gives no file: {exc}") from exc
+    if stated is not None and received < stated:  # http.client ends such a body without an error
+        raise _BrokenOff(progress())
+    if digest.hexdigest() != sha256:
+        whole = chunked or stated is not None
+        raise ProvisionError(
+            f"the address answers with {'a complete file of other bytes' if whole else 'other bytes'}"
+            f" ({received} bytes, SHA-256 {digest.hexdigest()})"
+        )
+
+
+def _words(error: object) -> str:
+    return getattr(error, "strerror", None) or str(error) or type(error).__name__
+
+
 def download(url: str, target: Path, sha256: str) -> int:
-    """Fetch one original to ``target`` and keep it only when its SHA-256 is the pinned one."""
+    """Fetch one original to ``target``, keep it only when its SHA-256 is the pinned one, and
+    return its size. A download that breaks off is tried again from the start, ATTEMPTS times in
+    all, each time into a new temporary file. ProvisionError says in words why the file cannot be
+    had; ``target`` is then as it was, and nothing partial stays beside it."""
     parts = urlsplit(url)
     host = (parts.hostname or "").lower()
     if parts.scheme != "https" or not (
         host == ALLOWED_HOST or host.endswith("." + ALLOWED_HOST)
     ):
         raise ProvisionError(f"refused to fetch {url!r}: only https on {ALLOWED_HOST}")
-    target.parent.mkdir(parents=True, exist_ok=True)
-    request = urllib.request.Request(
-        url, headers={"User-Agent": "tarifhub-analyst-provision"}
+    broken = ""
+    for attempt in range(ATTEMPTS):
+        if attempt:
+            time.sleep(PAUSE_SECONDS)
+        try:
+            return _fetch_once(url, target, sha256)
+        except _BrokenOff as exc:
+            broken = str(exc)
+        except OSError as exc:
+            raise ProvisionError(f"the file cannot be written: {_words(exc)}") from exc
+    raise ProvisionError(
+        f"the download broke off in each of {ATTEMPTS} attempts, the last time with: {broken}"
     )
-    digest, size = hashlib.sha256(), 0
+
+
+def _fetch_once(url: str, target: Path, sha256: str) -> int:
+    target.parent.mkdir(parents=True, exist_ok=True)
     handle, partial = tempfile.mkstemp(dir=target.parent, prefix=".partial-")
     try:
-        with (
-            os.fdopen(handle, "wb") as out,
-            open_no_redirect(request, timeout=120) as response,
-        ):
-            while chunk := response.read(1 << 16):
-                size += len(chunk)
-                if size > MAX_BYTES:
-                    raise ProvisionError(f"{url}: larger than {MAX_BYTES} bytes")
-                digest.update(chunk)
-                out.write(chunk)
-        if digest.hexdigest() != sha256:
-            raise ProvisionError(
-                f"{target.name}: the download's SHA-256 is {digest.hexdigest()}, the manifest pins {sha256}"
-            )
+        with os.fdopen(handle, "wb") as out:
+            size = sum(out.write(chunk) for chunk in _pinned_bytes(url, sha256))
         os.replace(partial, target)
     finally:
         Path(partial).unlink(missing_ok=True)
     return size
+
+
+SUPPORTING = "supporting"  # the edition the record names for an undated supporting document
 
 
 def originals(manifest: Path | holdout.Approved, *, offline: bool) -> list[dict]:
@@ -141,7 +212,9 @@ def originals(manifest: Path | holdout.Approved, *, offline: bool) -> list[dict]
     and a document it protects by its SHA-256 wherever the manifest lists it, is neither fetched
     nor hashed nor opened, only listed as locked from its manifest entry. The manifest is approved
     once (holdout.approve; ``manifest`` may be such an approval already) and read from that parse
-    alone."""
+    alone. An original that cannot be had stops the step at that file, except a handbook among the
+    supporting documents with nothing at its path (manifest_io.handbook_absent): it is reported on
+    stderr and listed as absent."""
     approved = manifest if isinstance(manifest, holdout.Approved) else holdout.approve(manifest)
     split_lock, parsed, root = approved.lock, approved.manifest, approved.root
     listed = [
@@ -150,47 +223,73 @@ def originals(manifest: Path | holdout.Approved, *, offline: bool) -> list[dict]
         for d in e.documents
     ]
     listed += [  # undated: locked as a protected document only
-        ("supporting", d, "test" if split_lock.protects(d.sha256) else None)
+        (SUPPORTING, d, "test" if split_lock.protects(d.sha256) else None)
         for d in getattr(parsed, "supporting_documents", None) or ()
     ]
     done = []
     for edition, document, locked in listed:
-        if locked is not None:
-            done.append(
-                {
-                    "edition": edition,
-                    "kind": document.kind,
-                    "path": document.path,
-                    "sha256": document.sha256,
-                    "bytes": None,
-                    "action": "locked",
-                }
-            )
-            continue
-        path = root / document.path
-        action = "present"
-        if not (path.is_file() and _sha256(path) == document.sha256):
-            if offline:
-                raise ProvisionError(
-                    f"{document.path}: missing or changed, and --offline forbids a download"
-                )
-            if not document.source_url:
-                raise ProvisionError(
-                    f"{document.path}: the manifest names no source URL"
-                )
-            download(document.source_url, path, document.sha256)
-            action = "downloaded"
+        action, size = "locked", None
+        if locked is None:
+            action, size = _on_disk(root, edition, document, offline=offline)
         done.append(
             {
                 "edition": edition,
                 "kind": document.kind,
                 "path": document.path,
                 "sha256": document.sha256,
-                "bytes": path.stat().st_size,
+                "bytes": size,
                 "action": action,
             }
         )
     return done
+
+
+def _is_pinned(path: Path, sha256: str) -> bool:
+    try:
+        return path.is_file() and _sha256(path) == sha256
+    except OSError as exc:
+        raise ProvisionError(f"the file on disk cannot be read: {_words(exc)}") from exc
+
+
+def _on_disk(
+    root: Path, edition: str, document: manifest_io.ManifestDocument, *, offline: bool
+) -> tuple[str, int | None]:
+    """One original the lock permits, at its path with its pinned SHA-256: ``present`` or
+    ``downloaded``, with its size; ``absent`` for the handbook :func:`originals` goes on without."""
+    path = root / document.path
+    try:
+        if _is_pinned(path, document.sha256):
+            return "present", path.stat().st_size
+        if offline:
+            raise ProvisionError("--offline forbids a download")
+        if not document.source_url:
+            raise ProvisionError("the manifest names no source URL")
+        return "downloaded", download(document.source_url, path, document.sha256)
+    except ProvisionError as exc:
+        about = (
+            f"  path:    {document.path}\n"
+            f"  address: {document.source_url or 'none'}\n"
+            f"  reason:  {exc}\n"
+        )
+        if edition == SUPPORTING and manifest_io.handbook_absent(root, document):
+            print(
+                "notice: the handbook is missing, and provisioning goes on without it\n"
+                f"{about}  The product does not read this file.",
+                file=sys.stderr,
+            )
+            return "absent", None
+        # a supporting handbook gets here only when something lies at its path
+        handbook = edition == SUPPORTING and document.kind == "handbook_pdf"
+        found = "an original is missing and cannot be had"
+        if handbook or os.path.lexists(path):
+            found = "what is on disk is not the pinned file or cannot be read, and was not replaced"
+        way_out = "remove or replace the file" if handbook else "put a copy of the file"
+        raise ProvisionError(
+            f"{found}\n{about}"
+            f"  SHA-256: {document.sha256}\n"
+            f"  way out: {way_out} at this path and run this step again; "
+            "a file with another SHA-256 is refused"
+        ) from exc
 
 
 def _import_editions(manifest: Path | holdout.Approved, named: list[date] | None) -> list[date]:
@@ -267,7 +366,7 @@ def database(manifest: Path | holdout.Approved, editions: list[date] | None = No
     """Step 2: the editions in the SQLite database named by TARIFHUB_DB_URL (only ``editions``
     when given: the documents of the others are not read). An approved manifest
     (holdout.Approved) is imported with its SHA-256: other bytes refuse the import before any
-    document is read."""
+    document is read. An absent handbook the import went on without is reported on stderr."""
     if isinstance(manifest, holdout.Approved):
         path, pinned = manifest.path, manifest.sha256
     else:
@@ -291,6 +390,8 @@ def database(manifest: Path | holdout.Approved, editions: list[date] | None = No
         report = import_manifest(path, conn, db, editions=editions, manifest_sha256=pinned)
     finally:
         conn.close()
+    for notice in report.notices:  # stderr: the last line of stdout is the caller's JSON
+        print(notice, file=sys.stderr)
     return [_edition_summary(outcome) for outcome in report.editions]
 
 
@@ -478,6 +579,7 @@ def main(argv: list[str] | None = None) -> int:
     with open(args.record.with_suffix(".runs.jsonl"), "a", encoding="utf-8") as runs:
         runs.write(text + "\n")  # every run, the first included, one line each
     summary = {k: record[k] for k in ("downloaded", "seconds", "offline")}
+    summary["absent"] = [f["path"] for f in files if f["action"] == "absent"]
     print(json.dumps(summary | {"e5_downloaded": model["downloaded"]}))
     return EXIT_OK
 

@@ -91,13 +91,18 @@ function evidenceFixture(variant, positions) {
   if (PAIR_A_ONLY.includes(variant)) return selection === "pair-a" ? EVIDENCE[variant] : undefined;
   return EVIDENCE[variant + "-" + selection];
 }
-/** Every source of a recorded answer, in its blocks, cards and bridges. */
+/** Every source of a recorded answer, in its overview, blocks, cards and bridges. */
 function evidenceSources(answer) {
   const elements = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? []), ...answer.notices];
-  return elements.flatMap((e) => [
+  const { names = [], statements = [] } = answer.overview ?? {};
+  const overview = [
+    ...names.flatMap((n) => n.sources.map((source) => ({ source, card: { kind: "name", text: n.text } }))),
+    ...statements.flatMap((s) => s.sources.map((source) => ({ source, card: null }))),
+  ];
+  return overview.concat(elements.flatMap((e) => [
     ...(e.sources ?? []).map((source) => ({ source, card: e })),
     ...(e.bridges ?? []).flatMap((b) => b.sources.map((source) => ({ source, card: null }))),
-  ]);
+  ]));
 }
 const EVIDENCE_SOURCES = Object.values(EVIDENCE).flat().flatMap(evidenceSources);
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
@@ -113,21 +118,21 @@ const EVIDENCE_PAGES = new Map(
     },
   ]),
 );
-// The workbook row of a text card's cell, where the captured brief holds no real view of it: the
-// cell of the column with the wording the card took from that edition (the card's own text).
-const EVIDENCE_CELLS = Object.fromEntries(
-  EVIDENCE_SOURCES.filter(({ source, card }) => source.mode === "cells" && card?.kind === "text").map(({ source: s, card }) => {
-    const from = s.edition === card.change.from_edition;
-    const cell = from ? card.from_cell : card.to_cell;
-    return [
-      s.document_sha256 + "/" + s.position,
-      {
-        sha256: s.document_sha256, edition: s.edition, sheet: "Deutsch", position: s.position, row: Number(cell.replace(/^[A-Z]+/, "")),
-        cells: [{ column: card.column, cell, raw: from ? card.from_text : card.to_text, contract_value: null }],
-      },
-    ];
-  }),
-);
+// The workbook row of a text card's cell or of a position's name, where the captured brief holds no real
+// view of it: the cell of the column with the wording the answer took from that edition.
+const EVIDENCE_CELLS = {};
+for (const { source: s, card } of EVIDENCE_SOURCES) {
+  if (s.mode !== "cells" || !["text", "name"].includes(card?.kind)) continue;
+  const from = card.kind === "text" && s.edition === card.change.from_edition;
+  const [column, cell, raw] =
+    card.kind === "name"
+      ? ["Bezeichnung", s.cells[0], card.text]
+      : [card.column, from ? card.from_cell : card.to_cell, from ? card.from_text : card.to_text];
+  const row = (EVIDENCE_CELLS[s.document_sha256 + "/" + s.position] ??= {
+    sha256: s.document_sha256, edition: s.edition, sheet: "Deutsch", position: s.position, row: Number(cell.replace(/^[A-Z]+/, "")), cells: [],
+  });
+  if (!row.cells.some((c) => c.cell === cell)) row.cells.push({ column, cell, raw, contract_value: null });
+}
 const state = {
   imports: 0, polls: 0, made: [], at: 0, agentCase: null,
   // the evidence case the tests set (PUT /api/v1/mock/evidence-case): its variant, a delay of the

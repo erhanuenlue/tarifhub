@@ -44,7 +44,7 @@ export const STORED_NOTICE =
   "Gespeicherter Lauf, nicht jetzt erzeugt: Beim Öffnen wird kein Modell, kein Anbieter und keine Prüfung gefragt. Gezeigt wird, was die Dateien dieses Laufs halten.";
 /** Beside a stored product answer: what the evidence answer gained after this run. */
 export const LATER_LINE =
-  "«Stand der Prüfung» und «Unterschied im Wortlaut» kamen erst nach diesem Lauf dazu; seine Antwort enthält sie nicht.";
+  "«Stand des Freigabebogens» und «Unterschied im Wortlaut» kamen erst nach diesem Lauf dazu; seine Antwort enthält sie nicht.";
 /** Beside a stored product answer built with other approvals than those in effect. */
 export const APPROVALS_LINE =
   "Die Freigaben haben sich seit diesem Lauf geändert: Sätze und Hinweise zeigen den Stand des Laufs, nicht den heutigen.";

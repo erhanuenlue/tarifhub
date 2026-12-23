@@ -169,7 +169,22 @@ describe("the strict schema of the evidence answer", () => {
     expect(within(unchecked as HTMLElement).queryByTestId("check-scope")).toBeNull(); // no counts, no line
   });
 
-  it("says beside every count of the sheet that the sheet is not the whole commentary", () => {
+  it("calls no answer completely checked: the state is the one of the approval sheet", () => {
+    for (const [name, answer] of ALL) {
+      expect(JSON.stringify(answer), name).not.toMatch(/ollständig geprüft|Stand der Prüfung/);
+      const shown = show(answer).textContent ?? "";
+      expect(shown, name).not.toMatch(/ollständig geprüft|Stand der Prüfung/);
+    }
+    const answer = clone(FIXTURES["test-pair-b"][1]);
+    expect(answer.pair?.check?.state).toBe("complete");
+    const check = within(show(answer)).getAllByTestId("card").filter((c) => c.getAttribute("data-kind") === "check")[0];
+    expect(check?.textContent).toContain("Stand des Freigabebogens");
+    expect(within(check as HTMLElement).getByTestId("check-text").textContent).toBe(
+      "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+    );
+  });
+
+  it("says beside every count of the sheet that it does not say whether the answer is complete", () => {
     for (const [name, answer] of ALL) {
       const container = show(answer);
       const checks = Array.from(container.querySelectorAll('[data-kind="check"]'));
@@ -181,6 +196,22 @@ describe("the strict schema of the evidence answer", () => {
     }
   });
 
+  it("names one sentence on the sheet in the singular, and every other number as before", () => {
+    const founds = (answer: unknown) =>
+      within(show(answer)).getAllByTestId("check-count").filter((c) => c.getAttribute("data-count") === "found").map((c) => c.textContent);
+    // the pair 1012.00 and 1745.00 has one sentence of its own on the sheet, each position two
+    expect(founds(FIXTURES["test-pair-b"][1])).toEqual(["1 Satz im Freigabebogen", "2 Sätze im Freigabebogen", "2 Sätze im Freigabebogen"]);
+    const none = clone(FIXTURES["test-pair-b"][1]);
+    const counts = Object.fromEntries(Object.keys(none.pair?.check?.counts as object).map((k) => [k, 0]));
+    Object.assign(none.pair?.check as object, {
+      state: "nothing_found",
+      text: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
+      counts,
+    });
+    none.pair!.elements = none.pair!.elements.filter((e) => e.kind !== "notice");
+    expect(founds(none)[0]).toBe("0 Sätze im Freigabebogen");
+  });
+
   it("refuses a check whose text, state or counts are not the fixed ones", () => {
     type Check = { state: string; text: string; counts: Record<string, number> };
     const spoiled = (change: (check: Check) => void) => {
@@ -189,7 +220,18 @@ describe("the strict schema of the evidence answer", () => {
       return parseEvidenceAnswer(answer);
     };
     expect(spoiled(() => undefined)).not.toBeNull();
-    // the text until 22 December 2026 is no text of today
+    // no text of an earlier day is a text of today: those of 23 December 2026 ...
+    expect(
+      spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden")),
+    ).toBeNull();
+    expect(
+      spoiled((c) => (c.text = "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden")),
+    ).toBeNull();
+    // ... nor the text of the other state
+    expect(
+      spoiled((c) => (c.text = "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor")),
+    ).toBeNull();
+    // ... nor the one until 22 December 2026
     expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"))).toBeNull();
     // nor one that speaks of the whole sheet: the counts are of this block's rows only
     expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"))).toBeNull();
@@ -202,7 +244,7 @@ describe("the strict schema of the evidence answer", () => {
 
   it("says under a quoted list, and only there, that not every item has to concern the position", () => {
     const answer = clone(FIXTURES["test-pair-a"][1]);
-    const cards = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? [])].filter((e) => e.kind === "commentary");
+    const cards = [...(answer.pair?.elements ?? []), ...answer.positions.flatMap((b) => b.elements)].filter((e) => e.kind === "commentary");
     expect(cards.length).toBeGreaterThan(2);
     expect(within(show(answer)).queryAllByTestId("list-note")).toHaveLength(0);
     const list = cards[1] as { text: string };
@@ -232,6 +274,146 @@ describe("the strict schema of the evidence answer", () => {
   });
 });
 
+describe("the overview at the top of the answer", () => {
+  /** The pair's TEST answer with every form of a statement: the TEST approvals give no offset, total or
+   * evaluation, so these three are written here, each resting on sentences the answer shows. */
+  function everyForm() {
+    const answer = clone(FIXTURES["test-pair-a"][1]);
+    const cards = [...answer.pair!.elements, ...answer.positions[0].elements].filter((e) => e.kind === "commentary");
+    const on = (...at: number[]) => ({
+      frozen: [],
+      approvals: at.map((i) => cards[i].approval),
+      sources: at.flatMap((i) => cards[i].sources as SourceRef[]),
+    });
+    answer.overview!.statements.push(
+      { form: "offset", positions: ["1368.00", "4700.00"], label: null, text: "Die Erhöhung gleicht die tiefere Auftragstaxe aus.", ...on(0) },
+      { form: "total", positions: ["1368.00", "4700.00"], label: "berechnet", ...on(1, 0),
+        text: "Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF 81 pro Analyse: vorher 59.4 + 21.6, neu 64.4 + 16.6 Taxpunkte." },
+      { form: "evaluation", positions: ["1368.00"], label: null, ...on(1),
+        text: "Der Tarif bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden." },
+    );
+    return answer;
+  }
+  const lines = (container: HTMLElement) =>
+    Array.from(container.querySelectorAll('[data-testid="statement-line"]')).map((e) => e.textContent?.trim());
+
+  it("draws the values side by side, under each its own change, then what holds for both", () => {
+    const answer = everyForm();
+    const container = show(answer);
+    check(container, answer);
+    const [one, two] = within(container).getAllByTestId("overview-position");
+    expect(lines(one)).toEqual(["Ab dem 1. Juli 2026 steigt der Tarif um 5.0 Taxpunkte, von 59.4 auf 64.4. berechnet"]);
+    expect(lines(two)).toEqual(["Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6. berechnet"]);
+    expect(within(container).getAllByTestId("position-name").map((e) => e.textContent)).toEqual([
+      expect.stringMatching(/^Neugeborenen-Screening.* \(1368\.00\)$/),
+      "Auftragstaxe (4700.00)",
+    ]);
+    const [offset, total, evaluation] = lines(container).slice(2);
+    expect(offset).toBe("Die Erhöhung gleicht die tiefere Auftragstaxe aus.");
+    // the condition and the word "berechnet" belong to the total
+    expect(total).toMatch(/^Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt .*Taxpunkte\. berechnet$/);
+    expect(evaluation).toMatch(/^Neugeborenen-Screening.* \(1368\.00\): Der Tarif bleibt bis 30\. Juni 2028 in Evaluation/);
+  });
+
+  it("shows official values in the certified style, computed ones not, and the records of a position not asked", () => {
+    const answer = everyForm();
+    const certified = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[data-testid="statement-line"]')).map((line) =>
+        Array.from(line.querySelectorAll(".value-certified")).map((e) => e.textContent),
+      );
+    expect(certified(show(answer))).toEqual([["59.4", "64.4"], ["21.6", "16.6"], [], ["59.4", "21.6", "64.4", "16.6"], []]);
+    // 1368.00 asked alone: the values of 4700.00 stand in the offset only, so it carries their records
+    const alone = clone(answer);
+    const value = alone.positions[1].elements[0];
+    Object.assign(alone, { question: { ...(alone.question as object), positions: ["1368.00"] }, positions: [alone.positions[0]], pair: null });
+    const card = alone.positions[0].elements.find((e) => e.kind === "commentary")!;
+    alone.overview!.statements = [
+      { ...answer.overview!.statements[2], approvals: [card.approval], frozen: value.frozen,
+        text: "Die Erhöhung gleicht die tiefere Auftragstaxe aus (Position 4700.00, von 21.6 auf 16.6 Taxpunkte)." },
+    ];
+    const container = show(alone);
+    check(container, alone);
+    expect(certified(container)).toEqual([["21.6", "16.6"]]);
+    const chips = container.querySelectorAll('[data-kind="statement"] [data-testid="frozen-record"]');
+    expect(Array.from(chips).map((e) => (e as HTMLElement).dataset.edition)).toEqual(["2026-01-01", "2026-07-01"]);
+    const without = clone(alone);
+    without.overview!.statements[0].frozen = [];
+    expect(() => check(show(without), alone)).toThrow(/frozen records/);
+  });
+
+  it("refuses a text that is no fixed form and a statement that does not say what it rests on", () => {
+    expect(parseEvidenceAnswer(everyForm())).not.toBeNull();
+    const [step, , offset, total] = [0, 1, 2, 3];
+    const total_text = String(everyForm().overview!.statements[total].text);
+    const cases: [string, number, Record<string, unknown>][] = [
+      ["a free text", step, { text: "Der Tarif steigt stark." }],
+      ["a sentence added", step, { text: "Ab dem 1. Juli 2026 steigt der Tarif um 5.0 Taxpunkte, von 59.4 auf 64.4. Das ist günstig." }],
+      ["another word", step, { text: "Ab dem 1. Juli 2026 steigt der Preis um 5.0 Taxpunkte, von 59.4 auf 64.4." }],
+      ["a total without its condition", total, { text: total_text.replace(/^.* je einmal, bleibt/, "Es bleibt") }],
+      ["a total not marked as computed", total, { label: null }],
+      ["an offset marked as computed", offset, { label: "berechnet" }],
+      ["a date without its sentence", step, { approvals: [] }],
+      ["a total on one sentence", total, { approvals: (everyForm().overview!.statements[total].approvals as string[]).slice(0, 1) }],
+      ["no original", offset, { sources: [] }],
+      ["a sentence not shown", offset, { approvals: ["block1-x:Z99"] }],
+      ["an unknown form", step, { form: "advice" }],
+      ["an unknown field", step, { note: "x" }],
+    ];
+    for (const [name, at, change] of cases) {
+      const spoiled = everyForm();
+      Object.assign(spoiled.overview!.statements[at], change);
+      expect(parseEvidenceAnswer(spoiled), name).toBeNull();
+    }
+    const { overview: _, ...without } = everyForm();
+    expect(parseEvidenceAnswer(without)).toBeNull();
+  });
+
+  it("stands first, the pair before its positions, and only the history, the links and the originals are closed", () => {
+    const container = show(FIXTURES["test-pair-a"][1]);
+    const order = Array.from(container.querySelectorAll("[data-block]")).map((e) => e.getAttribute("data-block"));
+    expect(order).toEqual(["overview", "pair", "1368.00", "4700.00"]);
+    const closed = Array.from(container.querySelectorAll("details"));
+    expect(closed.filter((d) => d.open)).toEqual([]);
+    expect(new Set(closed.map((d) => d.dataset.testid))).toEqual(new Set(["overview-sources", "history", "proof", "answer-details"]));
+    const open = (selector: string) => Array.from(container.querySelectorAll(selector)).filter((e) => !e.closest("details"));
+    // notices, the state of the sheet and the chips of each frozen record stay in sight
+    expect(open('[data-kind="notice"], [data-kind="check"]')).toHaveLength(container.querySelectorAll('[data-kind="notice"], [data-kind="check"]').length);
+    expect(open('[data-testid="frozen-record"]')).toHaveLength(4);
+    // and so do the sentence and its original, of every sentence that is no history
+    const quotes = Array.from(container.querySelectorAll('[data-kind="commentary"]')).filter((e) => e.getAttribute("data-role") !== "vorgeschichte");
+    expect(quotes.length).toBeGreaterThan(2);
+    for (const quote of quotes) {
+      expect(quote.parentElement?.closest("details")).toBeNull();
+      expect(Array.from(quote.querySelectorAll('[data-testid="source"]')).some((e) => !e.closest("details"))).toBe(true);
+    }
+  });
+
+  it("says on the closed line of the history what it is, how many sentences it holds and that a reservation can stand there", () => {
+    const answer = clone(FIXTURES["test-1368.00"][1]);
+    const elements = answer.positions[0].elements;
+    const at = elements.findIndex((e) => e.role === "vorgeschichte");
+    const summary = (a: RecordedAnswer) => within(show(a)).getByTestId("history").querySelector("summary")?.textContent;
+    const says = (count: string) =>
+      `Vorgeschichte laut Kommentar, kein aktueller Entscheid (${count})Eingeklappt. Auch Vorbehalte des BAG können hier stehen.`;
+    expect(summary(answer)).toBe(says("1 Satz"));
+    elements.splice(at, 0, { ...clone(elements[at]), text: "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel." });
+    expect(summary(answer)).toBe(says("2 Sätze"));
+    check(show(answer), answer);
+  });
+
+  it("is absent where no asked position has a confirmed value, and the notices stand in their place", () => {
+    const answer = clone(FIXTURES["test-1012.00"][1]);
+    answer.overview = null;
+    answer.positions[0].elements[0] = {
+      kind: "notice", code: "value_unconfirmed", text: NOTICES.value_unconfirmed, position: "1012.00",
+      column: null, reference: null, check: null, check_text: null,
+    };
+    const container = show(answer);
+    expect(within(container).queryByTestId("overview")).toBeNull();
+    check(container, answer);
+  });
+});
+
 describe("the view of the evidence answer", () => {
   it.each(ALL)("shows every card of %s in the server's order, with the sources the fixture names", (_, answer) => {
     check(show(answer), answer);
@@ -252,6 +434,77 @@ describe("the view of the evidence answer", () => {
     const value = mutated.positions[0].elements.find((e) => e.kind === "value") as { sources: { page: number }[] };
     value.sources[0].page += 1;
     expect(() => check(show(mutated), recorded)).toThrow(/sources/);
+  });
+
+  describe("a neighbouring sentence that its block has already shown in full", () => {
+    type Card = { kind: string; text: string; bridges: { label: string; text: string | null; sources: SourceRef[] }[] };
+    const quotes = (elements: unknown[]) => (elements as Card[]).filter((e) => e.kind === "commentary");
+    const texts = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[data-testid="bridge"]')).map((b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null);
+    const SENTENCE = "Basierend auf dem per 1. Juli 2025 in Kraft getretenen Kostenmodell wird der Tarif erhöht.";
+    const POINTER = "Dieser Satz steht weiter oben als eigener Beleg: «Basierend auf dem per 1. Juli 2025 in …»";
+
+    /** The pair's TEST answer; block 4700.00 has three commentary cards, each with one bridge. */
+    function pair() {
+      const answer = clone(FIXTURES["test-pair-a"][1]);
+      const [first, second, third] = quotes(answer.positions[1].elements);
+      expect(quotes(answer.positions[1].elements)).toHaveLength(3);
+      return { answer, first, second, third };
+    }
+
+    it("is only pointed to where that card stands above it in the same block, its label and sources stay", () => {
+      const { answer, first, second } = pair();
+      first.text = SENTENCE;
+      second.bridges[0].text = SENTENCE;
+      const container = show(answer);
+      const bridge = within(container.querySelectorAll('[data-block="4700.00"] [data-testid="bridge"]')[1] as HTMLElement);
+      expect(bridge.getByTestId("bridge-text").textContent).toBe(POINTER);
+      expect(bridge.getByTestId("bridge-label").textContent).toBe(second.bridges[0].label);
+      expect(second.bridges[0].sources.length).toBeGreaterThan(0);
+      expect(bridge.getAllByTestId("source").map((s) => JSON.parse(s.getAttribute("data-find") ?? "null"))).toEqual(
+        second.bridges[0].sources.map((s) => s.find),
+      );
+      expect((container.textContent ?? "").split(SENTENCE)).toHaveLength(2); // whole once, as its own card
+      check(container, answer);
+    });
+
+    it("stands whole where the card is its own, below it, in another block, or says one word more", () => {
+      const cases: [string, (a: ReturnType<typeof pair>) => string][] = [
+        ["its own card", ({ first }) => (first.bridges[0].text = first.text)],
+        ["below", ({ first, third }) => (first.bridges[0].text = third.text)],
+        ["the block before", ({ answer, first }) => (first.bridges[0].text = quotes(answer.positions[0].elements)[0].text)],
+        ["the pair's block", ({ answer, first }) => (quotes(answer.pair!.elements)[0].bridges[0].text = first.text)],
+        ["one word more", ({ first, third }) => (third.bridges[0].text = first.text + " Heute.")],
+        ["no commentary card", ({ answer, first }) => {
+          answer.positions[1].elements.unshift(clone(answer.positions[0].elements.find((e) => e.kind === "notice")!));
+          return (first.bridges[0].text = String(answer.positions[1].elements[0].text));
+        }],
+      ];
+      for (const [name, change] of cases) {
+        const given = pair();
+        const whole = change(given);
+        const container = show(given.answer);
+        expect(texts(container), name).toContain(whole);
+        expect(container.textContent, name).not.toContain("steht weiter oben");
+        check(container, given.answer);
+      }
+    });
+
+    it("fails the comparison when a line points to a sentence that is not above it, and when a repeated one stands whole", () => {
+      const { answer, first, second } = pair();
+      const below = clone(answer);
+      quotes(below.positions[1].elements)[0].bridges[0].text = second.text;
+      const above = clone(answer);
+      quotes(above.positions[1].elements)[1].bridges[0].text = first.text;
+      const pointed = readCards(show(above));
+      const whole = readCards(show(below));
+      expect(mismatches(pointed, expectedCards(above))).toEqual([]);
+      const at = pointed.findIndex((c) => c.block === "4700.00" && c.kind === "commentary");
+      expect(at).toBeGreaterThan(0);
+      const swap = (cards: typeof pointed, i: number, text: string) => cards.map((c, n) => (n === i ? { ...c, bridges: [text] } : c));
+      expect(mismatches(swap(whole, at, pointed[at + 1].bridges[0]!), expectedCards(below)).join()).toMatch(/bridge texts/);
+      expect(mismatches(swap(pointed, at + 1, first.text), expectedCards(above)).join()).toMatch(/bridge texts/);
+    });
   });
 
   it("shows the question, the search way, the server's mode and «ohne Modell» in its header", () => {

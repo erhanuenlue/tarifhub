@@ -1,9 +1,12 @@
+import type { ReactNode } from "react";
+
 import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
   type Bridge,
   type Check,
   CHECK_COUNTS,
+  CHECK_FOUND_ONE,
   CHECK_HEADING,
   CHECK_SCOPE,
   type CheckCountKey,
@@ -12,10 +15,21 @@ import {
   type Element,
   type EvidenceAnswer,
   FOUND_LABEL,
+  type FrozenRecord,
+  HISTORY_CLOSED,
+  HISTORY_NOTE,
   isList,
   LIST_NOTE,
   type Notice,
+  OVERVIEW_HEADING,
+  OVERVIEW_NOTE,
+  type Overview,
+  type PositionName,
+  PROOF_HEADING,
+  ROLE_HEADINGS,
   type SourceRef,
+  type Statement,
+  statementParts,
   STORED_FOUND_LABEL,
   type TextCard,
   type ValueCard,
@@ -33,23 +47,44 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
 /**
  * The evidence answer (Belegantwort) as the reader sees it, rendered only from an object that
  * lib/evidence.ts parsed: no text of this view comes from anywhere else, and no model wrote any of
- * it. The order is the server's: per position block its elements as given, the pair block last.
+ * it. The result stands first (OverviewView): the values of the asked positions side by side and the
+ * server's short statements, each with its originals. Then come what joins the two positions of a pair
+ * and each position's block, their elements in the server's order. This view computes nothing.
+ * Closed by default, and in the page all the same: a block's history, the originals of the overview,
+ * and per commentary sentence what links it to its position and whether the search found it.
  * Official values stand in navy mono with the version and record hash chips of the frozen records
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
- * links it to the asked position. Every source opens its original at the marked place (onOpen).
+ * links it to the asked position. A neighbouring sentence that its block has already shown in full, as a
+ * card of its own further up, is only pointed to (BridgeView). Every source opens its original at the
+ * marked place (onOpen).
  * Each block ends with the state of its check: how many sentences the approval sheet holds for the
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
  * approved sentence names the same state as its case. The details hold only identifiers and numbers.
- * Two fixed lines say what the reader must not read into it: the approval sheet the counts are of is
- * not the whole commentary, and not every item of a quoted list has to concern the asked position.
+ * Two fixed lines say what the reader must not read into it: a decided approval sheet does not make the
+ * answer complete, because the sheet is not the whole commentary, and not every item of a quoted list has
+ * to concern the asked position.
  * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
- * checks, the differences of the wording and these two lines, which came after it, and with that day's
- * label of the search.
+ * checks, the differences of the wording and these two lines, which came after it, with every
+ * neighbouring sentence whole, that day's label of the search, no overview, nothing closed and the pair
+ * last.
  */
 export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
+  const live = "overview" in answer; // a stored answer has no such field
+  const overview = live ? answer.overview : null; // null where no asked position has a confirmed value
+  const blocks: { position: string; elements: AnyElement[]; check?: Check | null }[] = answer.positions;
+  const values = overview ? blocks.flatMap((b) => b.elements.filter((e) => e.kind === "value")) : [];
+  const pair = answer.pair ? (
+    <section className="space-y-3 rounded-lg border border-line bg-card p-5" data-testid="block" data-block="pair">
+      <h3 className="text-sm font-semibold text-navy">
+        Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
+      </h3>
+      <Elements elements={answer.pair.elements} live={"check" in answer.pair} onOpen={onOpen} />
+      {"check" in answer.pair && answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
+    </section>
+  ) : null;
   return (
     <section
       className="space-y-5"
@@ -71,7 +106,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
           </span>
         </p>
         <p className="flex flex-wrap gap-2 text-xs">
-          <span className="chip-version" data-testid="answer-search-way">
+          <span className="chip-version max-sm:whitespace-normal" data-testid="answer-search-way">
             {search.way}
           </span>
           <span className="chip-version" data-testid="answer-mode">
@@ -91,8 +126,13 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
         </div>
       ) : null}
 
+      {overview ? <OverviewView overview={overview} values={values} onOpen={onOpen} /> : null}
+
+      {/* what joins the two positions stands before the long blocks of each */}
+      {live ? pair : null}
+
       {/* a live answer's block has the state of its check (null where it is withheld), a stored one none */}
-      {answer.positions.map((block) => (
+      {blocks.map((block) => (
         <section
           key={block.position}
           className="space-y-3 rounded-lg border border-line bg-card p-5"
@@ -102,23 +142,114 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
           <h3 className="text-sm font-semibold text-navy">
             Position <span className="font-mono">{block.position}</span>
           </h3>
-          <Elements elements={block.elements} live={"check" in block} onOpen={onOpen} />
-          {"check" in block && block.check ? <CheckView check={block.check} /> : null}
+          <Elements
+            elements={overview ? block.elements.filter((e) => e.kind !== "value") : block.elements}
+            live={live}
+            onOpen={onOpen}
+          />
+          {block.check ? <CheckView check={block.check} /> : null}
         </section>
       ))}
 
-      {answer.pair ? (
-        <section className="space-y-3 rounded-lg border border-line bg-card p-5" data-testid="block" data-block="pair">
-          <h3 className="text-sm font-semibold text-navy">
-            Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
-          </h3>
-          <Elements elements={answer.pair.elements} live={"check" in answer.pair} onOpen={onOpen} />
-          {"check" in answer.pair && answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
-        </section>
-      ) : null}
+      {live ? null : pair}
 
       <Details answer={answer} />
     </section>
+  );
+}
+
+/** The result first: each asked position's official values side by side, under each what changed there, and
+ * below them what the commentary says of both steps together and of what is still to come. */
+function OverviewView({
+  overview,
+  values,
+  onOpen,
+}: {
+  overview: Overview;
+  values: ValueCard[];
+  onOpen: (source: SourceRef) => void;
+}) {
+  const two = values.length > 1;
+  const name = (position: string) => overview.names.find((n) => n.position === position);
+  const ofOne = (s: Statement) => ["value_changed", "value_unchanged", "text_changed"].includes(s.form);
+  // beside another position, a statement about one of the two says which
+  const about = (s: Statement) =>
+    two && s.positions.length === 1 ? `${name(s.positions[0])?.text ?? "Position"} (${s.positions[0]})` : undefined;
+  return (
+    <section className="space-y-4 rounded-lg border border-line bg-card p-5" data-testid="overview" data-block="overview">
+      <h3 className="text-sm font-semibold text-navy">{OVERVIEW_HEADING}</h3>
+      <div className={two ? "grid gap-4 md:grid-cols-2" : undefined}>
+        {values.map((card) => (
+          <div key={card.position} className="space-y-3" data-testid="overview-position" data-position={card.position}>
+            <ValueView card={card} name={name(card.position)} live onOpen={onOpen} />
+            {overview.statements
+              .filter((s) => ofOne(s) && s.positions.includes(card.position))
+              .map((s) => (
+                <StatementView key={s.text} statement={s} onOpen={onOpen} />
+              ))}
+          </div>
+        ))}
+      </div>
+      {overview.statements
+        .filter((s) => !ofOne(s))
+        .map((s) => (
+          <StatementView key={s.text} statement={s} about={about(s)} onOpen={onOpen} />
+        ))}
+      <p className="text-xs text-muted" data-testid="overview-note">
+        {OVERVIEW_NOTE}
+      </p>
+    </section>
+  );
+}
+
+/** One statement, whole and as the server gave it, its official values in the certified style; `about` names its
+ * position where two stand side by side. */
+function StatementView({
+  statement,
+  about,
+  onOpen,
+}: {
+  statement: Statement;
+  about?: string;
+  onOpen: (source: SourceRef) => void;
+}) {
+  return (
+    <div
+      className="space-y-1"
+      data-testid="card"
+      data-kind="statement"
+      data-form={statement.form}
+      data-position={statement.positions.join(" ")}
+    >
+      <p className="text-base text-body" data-testid="statement-line">
+        {about ? <span className="font-medium">{about}: </span> : null}
+        {statementParts(statement.text).map((part, i) =>
+          i % 2 ? (
+            <span key={i} className="value-certified">
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}{" "}
+        {statement.label ? <span className="chip-version whitespace-nowrap">{statement.label}</span> : null}
+      </p>
+      <ClosedSources sources={statement.sources} onOpen={onOpen} />
+      <FrozenRecords records={statement.frozen} />
+    </div>
+  );
+}
+
+/** The originals behind one line of the overview, closed: the cards below show theirs open. */
+function ClosedSources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: SourceRef) => void }) {
+  if (!sources.length) return null;
+  return (
+    <details data-testid="overview-sources">
+      <summary className="cursor-pointer text-xs text-blue">{sources.length === 1 ? "Beleg" : `Belege (${sources.length})`}</summary>
+      <div className="mt-2">
+        <Sources sources={sources} onOpen={onOpen} />
+      </div>
+    </details>
   );
 }
 
@@ -131,25 +262,101 @@ function Elements({
   live: boolean;
   onOpen: (source: SourceRef) => void;
 }) {
+  const draw = (element: Element | AnyElement, i: number) => {
+    switch (element.kind) {
+      case "value":
+        return <ValueView key={i} card={element} live={live} onOpen={onOpen} />;
+      case "text":
+        return <TextView key={i} card={element} onOpen={onOpen} />;
+      case "commentary":
+        return (
+          <CommentaryView
+            key={i}
+            card={element}
+            live={live}
+            above={live ? elements.slice(0, i).flatMap((e) => (e.kind === "commentary" ? [e.text] : [])) : []}
+            onOpen={onOpen}
+          />
+        );
+      case "notice":
+        return <NoticeCard key={i} notice={element} />;
+    }
+  };
+  // the sentences of a live answer's history stand together in one closed part, where the first of them stands
+  const history = live
+    ? elements.flatMap((e, i) => (e.kind === "commentary" && e.role === "vorgeschichte" ? [i] : []))
+    : [];
   return (
     <div className="space-y-3">
-      {elements.map((element, i) => {
-        switch (element.kind) {
-          case "value":
-            return <ValueView key={i} card={element} onOpen={onOpen} />;
-          case "text":
-            return <TextView key={i} card={element} onOpen={onOpen} />;
-          case "commentary":
-            return <CommentaryView key={i} card={element} live={live} onOpen={onOpen} />;
-          case "notice":
-            return <NoticeCard key={i} notice={element} />;
-        }
-      })}
+      {elements.map((element, i) =>
+        i === history[0] ? (
+          <History key={i} count={history.length}>
+            {history.map((n) => draw(elements[n], n))}
+          </History>
+        ) : history.includes(i) ? null : (
+          draw(element, i)
+        ),
+      )}
     </div>
   );
 }
 
-function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceRef) => void }) {
+/** The history of a block, closed: the line that opens it says what it is, how many sentences it holds and
+ * that a reservation of the BAG can be among them. */
+function History({ count, children }: { count: number; children: ReactNode }) {
+  return (
+    <details className="group rounded-md border border-line px-4 py-3" data-testid="history">
+      <summary className="cursor-pointer text-sm font-semibold text-navy">
+        {ROLE_HEADINGS.vorgeschichte} ({count === 1 ? "1 Satz" : count + " Sätze"})
+        <span className="mt-1 block text-xs font-normal text-body" data-testid="history-note">
+          <span className="group-open:hidden">{HISTORY_CLOSED} </span>
+          {HISTORY_NOTE}
+        </span>
+      </summary>
+      <div className="mt-3 space-y-3">{children}</div>
+    </details>
+  );
+}
+
+/** The frozen records official values come from: per edition the version and the record hash, always visible. */
+function FrozenRecords({ records }: { records: FrozenRecord[] }) {
+  if (!records.length) return null;
+  return (
+    <p className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="frozen-records">
+      {records.map((record) => (
+        <span
+          key={record.edition}
+          className="flex flex-wrap items-center gap-1"
+          data-testid="frozen-record"
+          data-edition={record.edition}
+          data-version={record.version}
+          data-hash={record.record_hash}
+        >
+          <span className="whitespace-nowrap">eingefroren {longDate(record.edition)}:</span>{" "}
+          <span className="flex items-center gap-1 whitespace-nowrap">
+            <VersionChip version={record.version} />
+            <HashChip hash={record.record_hash} />
+          </span>
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
+ * chips of the frozen records, always visible, last. */
+function ValueView({
+  card,
+  name,
+  live,
+  onOpen,
+}: {
+  card: ValueCard;
+  name?: PositionName;
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
+  const frozen = <FrozenRecords records={card.frozen} />;
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -157,6 +364,11 @@ function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceR
       data-kind="value"
       data-position={card.position}
     >
+      {name ? (
+        <h4 className="text-sm font-semibold text-navy" data-testid="position-name">
+          {name.text} <span className="font-mono font-normal">({card.position})</span>
+        </h4>
+      ) : null}
       <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
         Taxpunkte <span className="chip-version" data-testid="value-state">{card.state}</span>
       </p>
@@ -168,33 +380,19 @@ function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceR
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.from_edition)} → Fassung {longDate(card.to_edition)}
       </p>
-      {card.frozen.length ? (
-        <p className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="frozen-records">
-          {card.frozen.map((record) => (
-            <span
-              key={record.edition}
-              className="flex flex-wrap items-center gap-1"
-              data-testid="frozen-record"
-              data-edition={record.edition}
-              data-version={record.version}
-              data-hash={record.record_hash}
-            >
-              <span className="whitespace-nowrap">eingefroren {longDate(record.edition)}:</span>{" "}
-              <span className="flex items-center gap-1 whitespace-nowrap">
-                <VersionChip version={record.version} />
-                <HashChip hash={record.record_hash} />
-              </span>
-            </span>
-          ))}
-        </p>
-      ) : null}
+      {live ? null : frozen}
       {card.difference !== null ? (
         <p className="text-sm text-body" data-testid="value-difference">
           Differenz <span className="font-mono text-navy">{card.difference} {card.unit}</span>
           {card.difference_label ? <span className="chip-version ml-2">{card.difference_label}</span> : null}
         </p>
       ) : null}
-      <Sources sources={card.sources} onOpen={onOpen} />
+      {live ? (
+        <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+      ) : (
+        <Sources sources={card.sources} onOpen={onOpen} />
+      )}
+      {live ? frozen : null}
     </article>
   );
 }
@@ -255,15 +453,30 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
   );
 }
 
+/** `above` holds the sentences of the commentary cards before this one in its block, as shown. */
 function CommentaryView({
   card,
   live,
+  above,
   onOpen,
 }: {
   card: CommentaryCard | AnyCommentary;
   live: boolean;
+  above: string[];
   onOpen: (source: SourceRef) => void;
 }) {
+  // why the sentence belongs to the position, and what the search found: closed in a live answer
+  const proof = (
+    <>
+      {card.bridges.map((bridge, i) => (
+        <BridgeView key={i} bridge={bridge} above={above} onOpen={onOpen} />
+      ))}
+      {live ? null : <Sources sources={card.sources} onOpen={onOpen} />}
+      <p className="text-xs text-muted" data-testid="commentary-found">
+        {live ? FOUND_LABEL : STORED_FOUND_LABEL}: {card.found}
+      </p>
+    </>
+  );
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -283,18 +496,26 @@ function CommentaryView({
           {LIST_NOTE}
         </p>
       ) : null}
-      {card.bridges.map((bridge, i) => (
-        <BridgeView key={i} bridge={bridge} onOpen={onOpen} />
-      ))}
-      <Sources sources={card.sources} onOpen={onOpen} />
-      <p className="text-xs text-muted" data-testid="commentary-found">
-        {live ? FOUND_LABEL : STORED_FOUND_LABEL}: {card.found}
-      </p>
+      {live ? <Sources sources={card.sources} onOpen={onOpen} /> : null}
+      {live ? (
+        <details data-testid="proof">
+          <summary className="cursor-pointer text-xs text-muted">{PROOF_HEADING}</summary>
+          <div className="mt-2 space-y-2">{proof}</div>
+        </details>
+      ) : (
+        proof
+      )}
     </article>
   );
 }
 
-function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: SourceRef) => void }) {
+/** The line in place of a neighbouring sentence that stands whole further up: its first eight words. */
+const pointsAbove = (text: string) =>
+  "Dieser Satz steht weiter oben als eigener Beleg: «" + text.split(" ").slice(0, 8).join(" ") + " …»";
+
+/** What links the sentence to its position. Its text stands whole, unless a commentary card above it in the
+ * same block shows exactly this text: then a line points there. Label and sources stay either way. */
+function BridgeView({ bridge, above, onOpen }: { bridge: Bridge; above: string[]; onOpen: (source: SourceRef) => void }) {
   return (
     <div
       className="space-y-1 rounded-md bg-bg px-3 py-2 text-sm"
@@ -307,7 +528,7 @@ function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: Sourc
       </p>
       {bridge.text !== null ? (
         <p className="text-body" data-testid="bridge-text">
-          {bridge.text}
+          {above.includes(bridge.text) ? pointsAbove(bridge.text) : bridge.text}
         </p>
       ) : null}
       {bridge.sources.length ? <Sources sources={bridge.sources} onOpen={onOpen} /> : null}
@@ -347,9 +568,9 @@ function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
   );
 }
 
-/** The state of a block's check: its fixed text, the sentences on the approval sheet and every other
+/** The state of the approval sheet for a block: its fixed text, the sentences on the sheet and every other
  * count that is not zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the
- * server), and with the counts the line that the sheet is not the whole commentary. */
+ * server), and with the counts the line that this does not say whether the answer is complete. */
 function CheckView({ check }: { check: Check }) {
   const counts = check.counts;
   const shown = counts
@@ -371,7 +592,8 @@ function CheckView({ check }: { check: Check }) {
           <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" data-testid="check-counts">
             {shown.map((k) => (
               <li key={k} data-testid="check-count" data-count={k}>
-                <span className="font-semibold">{counts[k]}</span> {CHECK_COUNTS[k]}
+                <span className="font-semibold">{counts[k]}</span>{" "}
+                {k === "found" && counts[k] === 1 ? CHECK_FOUND_ONE : CHECK_COUNTS[k]}
               </li>
             ))}
           </ul>

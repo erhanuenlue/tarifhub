@@ -71,6 +71,12 @@ scripts/analyst start
   Its record goes to `tarifhub-analyst-provision.json` in the system temp directory (`$TMPDIR` on macOS); `--record
   <file>` or `TARIFHUB_ANALYST_PROVISION_RECORD` names another file, and a target that cannot be written stops the run
   before anything is fetched.
+- When step 2 cannot get an original: a download that breaks off is tried three times. The handbook 2.0
+  (`data/raw/bag/al/Anh. 3_Handbuch_LA_V2.0_2026.pdf`) may be missing, because the product does not read it and the BAG's
+  page lists version 2.1 only: step 2 prints a notice, names it under `absent` in its last line and goes on, and so does
+  the import of July. For any of the seven other files step 2 stops and prints its path, address, reason and SHA-256: put
+  a copy of the file at that path and run step 2 again, a file with another SHA-256 is refused. A handbook file with
+  other bytes that cannot be replaced stops step 2 as well: remove or replace it.
 - Step 3 is up in 2 to 6 s. Step 2 also creates the empty store on a fresh installation. If either SQLite file
   is missing at start, check both URLs and repeat step 2. Existing files stay in place.
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
@@ -353,8 +359,40 @@ gate, judge or language model is on this path. The old answer path (`agent-runs`
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's
-«SVMT» stays beside the lists' «SVTM»). The approval stays bound to the stored text and its SHA-256. A text card of the
+«SVMT» stays beside the lists' «SVTM»). The heading and the neighbouring sentence of a bridge (b, d, e) are printed the same way
+as the sentence of the card. Only the shown text is the printed one: the approval, every hash and checksum, the check whether a
+bridge still holds and the search in the original (`find`) stay on the stored text and its SHA-256. A text card of the
 remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
+
+The answer begins with `overview` (`evidence_answer._overview`): per asked position with a confirmed value its name, and
+statements in six fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
+own cards, the console draws them and computes nothing. A stored answer has no `overview` and is drawn as before.
+
+| Form | Says | Comes from |
+| --- | --- | --- |
+| `value_changed`, `value_unchanged` | the tariff rises, falls or stays | the value card |
+| `text_changed` | a column's text changed, one replaced run of words named | the text card |
+| `offset` | the increase offsets the other position's reduction | one approved sentence that states both steps |
+| `total` | what the laboratory receives, before and after | that sentence and the one that states the total before |
+| `evaluation` | until when the tariff stays in evaluation | an approved sentence of the role `folge` |
+
+- `STATEMENT_FORMS` is a closed list with one pattern each, the same in `evidence_answer.py` and `lib/evidence.ts`; both schemas refuse
+  any other text, a computed statement (`COMPUTED_FORMS`) without «berechnet», and one that names too few or no shown approvals.
+- The date of a change comes only from an approved sentence bound to that change. Without it the change stands undated.
+- A pattern matches the whole sentence of the commentary, so a negation, a condition or an exception gives no statement. Never loosen
+  one with `.*`, and never write a statement or a pattern for one position. A sentence worded otherwise stands below as always.
+- `offset` and `total` need every number of the sentence to equal the official values. Two asked positions have to be the pair of the
+  sentence. For one asked position the other's brief is read (`_evidence_companion`, the same check of currency); stale or missing,
+  both stay away.
+- Drawn in this order: overview with the value cards, the pair's block, each position's block. Closed by default: the history of a
+  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. The original of each sentence
+  and the version and `record_hash` chips are never closed. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md).
+
+Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
+«Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
+Label and sources of the bridge stay. A sentence that stands only below, or in another block, is shown in full, and so is every
+sentence of a stored answer. The server's answer always holds the whole text. `tests/evidence-expect.ts` states the rule itself:
+change both together, never import one into the other.
 
 A commentary sentence is shown only with an approval in the approvals file (`TARIFHUB_EVIDENCE_APPROVALS`, in
 `environment.md`). The approval sheet and the file are written from the store, the index revision and the originals:
@@ -371,27 +409,40 @@ python tools/commentary_rag/evidence_queries.py record     # the six questions' 
 All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`; only
 `record` loads e5 (offline, `HF_HUB_OFFLINE=1`), and only for a new index revision. Evidence: [2026-12-20](../evidence/2026-12-20-evidence-answer.md).
 
-- On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box.
+- On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box. Where he decided in a file instead of on the sheet, a
+  script may transfer his ticks: it checks the file's SHA-256 and each entry's position, checksum and text hash, sets exactly the
+  boxes named and writes nothing at a mismatch. Never add, drop or repair a tick.
 - The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
   `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
-- Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows.
-- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on nine rows, all declared in `approval_sheet.py` by
-  position and text hash: the three of `FOLLOW_UPS` and the six of `SECTION_SENTENCES`. A block's checksum covers its roles,
+- Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows. One exception: the
+  reasons of a changed value begin with the sentence that names the position and both its values; those after it follow, then those
+  before it (`_own_step_first`).
+- `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on twenty rows, all declared in `approval_sheet.py` by
+  position and text hash: the three of `FOLLOW_UPS` and the seventeen of `SECTION_SENTENCES`. A block's checksum covers its roles,
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
-  Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), [2026-12-23](../evidence/2026-12-23-section-sentences.md).
+  Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
+  [section 2.5](../evidence/2026-12-23-section-2-5.md), [two of its rows decided again](../evidence/2026-12-23-two-sentences.md)).
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,
-  `block1` and `console`. The build stops where an entry is not exactly one sentence that stands on no row yet, with a
-  bridge the rules find and a certain cut. Footnotes are never cut into sentences. Erhan then ticks the new blocks.
-- «Vollständig geprüft» says that every row of the block's own target was decided. It says nothing about sentences of the
-  commentary that stand on no row, and is no judgement of the answer: the [open points](../evidence/2026-12-23-section-sentences.md#offene-punkte)
-  name four gaps of the pair and this display.
+  `block1` and `console`. The build stops where an entry is not exactly one sentence that is no candidate of the same position,
+  with a bridge the rules find and a certain cut. A sentence that is a candidate of another position only may be declared: it
+  gets a row of its own, the text entry stays one, and the other position's row and decision stay. Footnotes are never cut into
+  sentences. Erhan then ticks the new blocks.
+- No text of the console may call an answer complete because its sheet is decided. «Stand des Freigabebogens» describes the work on
+  the sheet: whether every row of the block's own target has a decision. It says nothing about sentences of the commentary that stand
+  on no row. Whether an answer is complete is judged apart, by Erhan at the original, and the line below the counts says so
+  (`CHECK_SCOPE`). Until 23 December 2026 the block said «Vollständig geprüft», and he named that his main finding
+  ([his words](../evidence/2026-12-23-section-sentences/urteil-erhan.md)).
 - Row and text IDs are only ever appended: a stored run and every approval name a row by its ID. Never put an entry of
   `SECTION_SENTENCES` before another or take one out; `test_stored_runs.py` shows that renumbered rows withhold every product run.
 - Dated states of the approvals file are kept as copies, and counts and tests read them there. Never replace
-  `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21) or
-  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json` (read by `human-ratings/recount.py`).
+  `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21),
+  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json`,
+  `docs/evidence/2026-12-23-section-sentences/approvals-2026-12-23.json` or
+  `docs/evidence/2026-12-23-section-2-5/approvals-2026-12-23-53-zeilen.json` (the last three read by `human-ratings/recount.py`).
+  Before `approvals.json` changes, keep the state it has in the same way, and name the rows decided again in `recount.py`: it refuses
+  every other change of an earlier decision. Two states of one day with equally many rows are told apart by those rows.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 

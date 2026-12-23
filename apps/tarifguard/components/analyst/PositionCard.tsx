@@ -225,23 +225,25 @@ export function PositionCard({
       ) : null}
 
       <Section title="Abdeckung" tag="was der Brief belegen kann">
-        <table className="w-full text-left text-sm" data-testid="coverage">
-          <tbody>
-            {/* a stale brief's reason row is the model's status (overwritten before 2026-12-03): shown
-                above on the AI surface, never here as the brief's own */}
-            {item.coverage
-              .filter((c) => !(stale && c.part === "reason"))
-              .map((c) => (
-              <tr key={c.part} className="border-t border-line align-top">
-                <td className="w-48 py-1.5 pr-3 text-body">{PART_LABELS[c.part] ?? c.part}</td>
-                <td className="w-28 py-1.5 pr-3">
-                  <StateBadge status={c.status} />
-                </td>
-                <td className="py-1.5 text-xs text-muted">{c.detail}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm" data-testid="coverage">
+            <tbody>
+              {/* a stale brief's reason row is the model's status (overwritten before 2026-12-03): shown
+                  above on the AI surface, never here as the brief's own */}
+              {item.coverage
+                .filter((c) => !(stale && c.part === "reason"))
+                .map((c) => (
+                <tr key={c.part} className="border-t border-line align-top">
+                  <td className="w-48 py-1.5 pr-3 text-body">{PART_LABELS[c.part] ?? c.part}</td>
+                  <td className="w-28 py-1.5 pr-3">
+                    <StateBadge status={c.status} />
+                  </td>
+                  <td className="py-1.5 text-xs text-muted">{c.detail}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </Section>
 
       <OpenPoints points={item.open_points} />
