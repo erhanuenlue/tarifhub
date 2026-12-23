@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import extractor_dataset as ds
 import extractor_dataset_v2 as v2
-from test_extractor_dataset import row
+from test_extractor_dataset import TEST_ID, row
 
 A, B, C, D = (
     "2022-07-01/p4/n23",
@@ -209,6 +209,31 @@ def test_marks_that_do_not_fit_v1_are_refused(guard: ds.RoleGuard, change) -> No
     change(given)
     with pytest.raises(v2.MarksMismatch):
         build(guard, given)
+
+
+class Unread(dict):
+    """A record whose sentence nobody may read."""
+
+    def __getitem__(self, key: str) -> object:
+        assert key != "sentence", "a sentence of another role was read"
+        return super().__getitem__(key)
+
+
+def test_no_sentence_of_another_role_is_read(
+    guard: ds.RoleGuard, tmp_path: Path
+) -> None:
+    held = Unread(row(TEST_ID, "Platzhalter 1111.11.", "1111.11", TEXT_LABEL))
+    everything = [*records(), held]
+    own = v2.own_records(everything, guard)
+    assert own == records()
+    _, built, _ = build(guard)
+    with pytest.raises(ds.RoleRefused):
+        v2.write_dataset(built, everything, guard, tmp_path)
+    assert sorted(v2.write_dataset(built, own, guard, tmp_path)) == [
+        "counts.json",
+        "dev.jsonl",
+        "train.jsonl",
+    ]
 
 
 def test_two_reasons_in_one_sentence_are_refused(guard: ds.RoleGuard) -> None:

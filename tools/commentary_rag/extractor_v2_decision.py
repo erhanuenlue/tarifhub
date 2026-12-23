@@ -47,6 +47,18 @@ FROZEN = (
     "extractor_v2_rows.json",
     "extractor_metrics.py",
 )
+DATA_SHA256 = {
+    "v1": {
+        "counts.json": "cb616ca9e1ec70137adea259977445188105b7bbc4ffe9423c0947f0f26c40fc",
+        "dev.jsonl": "ec19f0fdea62766c67dedfcc018737523e7c0904afc7fb01cccc0b943016456c",
+        "train.jsonl": "74d949b3e15a6780f563a83d9bde191856b82f5b34bfe7370df2a2ffe2d689d1",
+    },
+    "v2": {
+        "counts.json": "dc62b3190a518cecc4ad6b18587bee7e2406c6a105374743e2e801b31f648073",
+        "dev.jsonl": "f6e05e83ddb769a2c0667c9cb9b0545588efa530706f115d5ce7a1777c95d263",
+        "train.jsonl": "457b5a37815147a6f72d79eb0a3dd6dc78a751e5b1ce32d700439ba1066e2445",
+    },
+}
 SEEDS = (0, 1, 2)
 VERSIONS = ("v1", "v2")
 MIN_GAIN = Fraction(1, 20)
@@ -101,6 +113,7 @@ def verify_freeze(freeze_file: Path = FREEZE_FILE) -> dict:
         "prompt_sha256": hashlib.sha256(ce.SYSTEM_PROMPT.encode("utf-8")).hexdigest(),
         "template_sha256": ce.template_sha256(),
         "split_sha256": ds.sha256_file(ds.SPLIT_DIR / "split.json"),
+        "data": DATA_SHA256,
     }
     for key, value in current.items():
         if record[key] != value:
@@ -109,14 +122,14 @@ def verify_freeze(freeze_file: Path = FREEZE_FILE) -> dict:
 
 
 def load_data(folder: Path, version: str, role: str) -> list[dict]:
-    """One dataset file, refused unless it is the frozen one; every item passes the role guard."""
+    """The items of one role, refused unless all three files of the dataset are the frozen ones;
+    every item passes the role guard."""
 
-    path = Path(folder) / f"{role}.jsonl"
-    pinned = json.loads(FREEZE_FILE.read_text(encoding="utf-8"))["data"][version]
-    if ds.sha256_file(path) != pinned[path.name]:
-        raise FreezeMismatch(f"{path.name} is not the frozen {version} file")
+    for name, digest in DATA_SHA256[version].items():
+        if ds.sha256_file(Path(folder) / name) != digest:
+            raise FreezeMismatch(f"{name} is not the frozen {version} file")
     guard = ds.RoleGuard(ds.load_split())
-    items = dr.load_answers(path)
+    items = dr.load_answers(Path(folder) / f"{role}.jsonl")
     for item in items:
         guard.require(item["sentence_id"], {role})
     return items

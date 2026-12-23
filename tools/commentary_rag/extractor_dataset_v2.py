@@ -137,6 +137,12 @@ def load_ledger(path: Path = LEDGER_FILE) -> dict:
     return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
+def own_records(records: Sequence[dict], guard: ds.RoleGuard) -> list[dict]:
+    """The records of train and dev sentences; no other sentence is read after this."""
+
+    return [r for r in records if guard.role(r["sentence_id"]) in ds.DATASET_ROLES]
+
+
 def gold_of(item: dict) -> list[ce.ChangeRecord]:
     """An item's gold entries as records."""
 
@@ -315,14 +321,7 @@ def write_dataset(
 ) -> dict[str, str]:
     """Write ``train.jsonl``, ``dev.jsonl`` and ``counts.json`` in V1's format; return the SHA-256."""
 
-    for item in built:
-        guard.require(item["sentence_id"], ds.DATASET_ROLES)
-    files = {
-        f"{role}.jsonl": ds.render_jsonl(i for i in built if i["role"] == role)
-        for role in ds.DATASET_ROLES
-    }
-    counts = ds.counts(built, records, guard)
-    files["counts.json"] = _json(counts)
+    files = _files(built, records, guard)
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     for name, data in files.items():
@@ -340,7 +339,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", type=Path, help="a V2 folder to verify")
     args = parser.parse_args(argv)
     guard = ds.RoleGuard(ds.load_split())
-    records = ds.load_records(args.records)
+    records = own_records(ds.load_records(args.records), guard)
     items = ds.build_items(records, guard, ds.DATASET_ROLES)
     hand_check, marks = read_hand_check(), load_marks()
     judged = judgements(items, hand_check, marks)
@@ -355,10 +354,9 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if _json(rows) != LEDGER_FILE.read_bytes():
         raise MarksMismatch("the committed ledger is not the one of these records")
-    for role in ds.DATASET_ROLES:
-        data = ds.render_jsonl(i for i in built if i["role"] == role)
-        if (args.data / f"{role}.jsonl").read_bytes() != data:
-            raise MarksMismatch(f"{role}.jsonl is not V2")
+    for name, data in _files(built, records, guard).items():
+        if (args.data / name).read_bytes() != data:
+            raise MarksMismatch(f"{name} is not V2")
     print(json.dumps(prove(rows, hand_check, marks), ensure_ascii=False, indent=1))
     return 0
 
@@ -379,6 +377,18 @@ def _judged(head: re.Match, block: str) -> Judged:
         verdict=re.search(r"^Verdict .*: (\w+)$", block, re.M)[1],
         **spans,
     )
+
+
+def _files(
+    built: Sequence[dict], records: Sequence[dict], guard: ds.RoleGuard
+) -> dict[str, bytes]:
+    for sentence in (*built, *records):
+        guard.require(sentence["sentence_id"], ds.DATASET_ROLES)
+    files = {
+        f"{role}.jsonl": ds.render_jsonl(i for i in built if i["role"] == role)
+        for role in ds.DATASET_ROLES
+    }
+    return files | {"counts.json": _json(ds.counts(built, records, guard))}
 
 
 def _row_facts(items: Sequence[dict]) -> list[dict]:

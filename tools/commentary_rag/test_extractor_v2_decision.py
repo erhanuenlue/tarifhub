@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -202,14 +203,35 @@ def test_the_freeze_holds() -> None:
     assert record["frozen_at"].endswith("Z")
 
 
-def test_a_changed_file_or_dataset_is_refused(tmp_path: Path) -> None:
+def test_a_changed_file_is_refused(tmp_path: Path) -> None:
     record = json.loads(dec.FREEZE_FILE.read_text(encoding="utf-8"))
     record["files"]["extractor_v2_marks.json"] = "0" * 64
     changed = tmp_path / "freeze.json"
     changed.write_text(json.dumps(record), encoding="utf-8")
     with pytest.raises(dec.FreezeMismatch, match="marks"):
         dec.verify_freeze(changed)
-    (tmp_path / "v2").mkdir()
-    (tmp_path / "v2" / "dev.jsonl").write_text("{}\n", encoding="utf-8")
-    with pytest.raises(dec.FreezeMismatch, match=r"dev\.jsonl"):
-        dec.load_data(tmp_path / "v2", "v2", "dev")
+
+
+@pytest.mark.parametrize("name", ["counts.json", "dev.jsonl", "train.jsonl"])
+def test_every_pinned_dataset_file_is_checked(
+    name: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    files = {n: b"" for n in ("counts.json", "dev.jsonl", "train.jsonl")}
+    pins = {n: hashlib.sha256(data).hexdigest() for n, data in files.items()}
+    monkeypatch.setitem(dec.DATA_SHA256, "v2", pins)
+    for n, data in files.items():
+        (tmp_path / n).write_bytes(data)
+    assert dec.load_data(tmp_path, "v2", "dev") == []
+    (tmp_path / name).write_bytes(b"\n")
+    with pytest.raises(dec.FreezeMismatch, match=name):
+        dec.load_data(tmp_path, "v2", "dev")
+
+
+@pytest.mark.parametrize("name", ["counts.json", "dev.jsonl", "train.jsonl"])
+def test_a_changed_dataset_pin_is_refused(name: str, tmp_path: Path) -> None:
+    record = json.loads(dec.FREEZE_FILE.read_text(encoding="utf-8"))
+    record["data"]["v2"][name] = "0" * 64
+    changed = tmp_path / "freeze.json"
+    changed.write_text(json.dumps(record), encoding="utf-8")
+    with pytest.raises(dec.FreezeMismatch, match="data"):
+        dec.verify_freeze(changed)
