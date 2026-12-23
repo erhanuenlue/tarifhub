@@ -7,8 +7,8 @@
 The last form counts, from the answers and data files that are not committed, how often each span was
 written (``written-spans.json``) and what the sentences nobody judged hold (``not-judged.json``).
 
-Every form first compares the frozen files and the freeze record with the runs
-(:func:`frozen_changes`).
+Every form first compares the freeze record, and the files it lists under ``files`` and ``code_at_run``,
+with those of the runs (:func:`frozen_changes`). Split, prompt and template are left to ``verify_freeze``.
 
 Sources: the reports, logs and the sheet check in ``results/2026-12-23-z3-dataset-v2/``, the ledger, the
 marks, the hand-check page and the freeze file. A table of the page stands between
