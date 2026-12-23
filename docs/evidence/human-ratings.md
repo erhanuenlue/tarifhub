@@ -18,6 +18,11 @@ geprüften Belegen und aus Sätzen, die Erhan einzeln freigegeben hat (Eintrag 1
 dem das Bundesamt für Gesundheit (BAG) die Änderungen der Analysenliste erklärt. In zwölf Antworten dieses Tages, acht der
 neuen und vier der alten Art, waren 122 von 122 Zeilen mit Quelle belegt (Eintrag 15).
 
+**Die Freigabe des alten Wegs hielt auch belegte Aussagen zurück.** Zu sechs Läufen vom 17. Dezember beurteilte Erhan alle
+Aussagen, auch die nicht gezeigten. Dort waren 0 von 21 freigegebenen Aussagen nicht voll belegt, aber 8 von 11
+zurückgehaltenen Aussagen voll belegt (Eintrag 25). Wer die Antwort las, sah von ihnen nur eine Nummer und einen Grund, nicht
+den Inhalt.
+
 **Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember. Einen Tag später fand Erhan
 6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21). Danach gab er drei der vermissten Sätze frei und beurteilte die
 drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Nach fünf
@@ -47,11 +52,16 @@ Routen des Produkts: Das Modell, das antwortet, läuft über die Claude API oder
 | Eintrag 13, Claude | erste Prüfung, drei Durchgänge | 7 Aussagen | 2 von 5, 2 von 7, 2 von 7; mit V1b 2 von 7 |
 | Eintrag 13, lokal | erste Prüfung, drei Durchgänge | 21 Aussagen | 6 von 17, 7 von 21, 7 von 21; mit V1b 1, 1 und 0 von 21 |
 | Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35, davon 34 durch die Prüfmodelle und 1 durch den Code |
+| Eintrag 25, Claude | erste Prüfung | 1 Aussage | 0 von 1; mit V1b nicht auswertbar |
+| Eintrag 25, lokal | erste Prüfung | 2 Aussagen | 0 von 2; mit V1b nicht auswertbar |
 
 Die Bögen der Einträge 10, 12 und 14 enthalten nur Aussagen, die die Freigabe durchgelassen hatte. Dass dort alle Mängel
 angenommen waren, folgt aus dieser Auswahl und ist keine Fehlerquote. Die Zahlen zu den Einträgen 12 und 13 stehen in der
 [Auswertung der zweiten Prüfung](2026-12-17-judge-v2-evaluation.md#statement-level). Sie umfassen nur Aussagen mit zitierter
 Passage. Im ersten Durchgang sind die Nenner kleiner, weil der Code einige Aussagen schon vorher zurückhielt.
+
+Der Bogen aus Eintrag 25 enthält auch die zurückgehaltenen Aussagen. Die nicht voll belegten hielt dort schon die erste Prüfung
+zurück. V1b wurde zu keiner von ihnen gefragt, der Nenner ist 0. Darum steht dort «nicht auswertbar».
 
 Die drei Aussagen aus Eintrag 10 zeigen das Muster: Die Zahlen stimmten, aber die Aussage ging über die Passage hinaus.
 Eine setzte zwei verschiedene Angaben gleich, eine liess eine Einschränkung weg, und eine machte aus zwei getrennten
@@ -99,6 +109,8 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5) | Entwicklung |
 | 22 | 22. Dez. | die drei geänderten Antworten, neu beurteilt | 3 Antworten | 3 von 3 Antworten brauchbar, 1 von 3 vollständig | Entwicklung |
 | 23 | 23. Dez. | die zwei wieder geänderten Antworten, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 1 von 2 vollständig | Entwicklung |
+| 24 | 16. und 23. Dez. | die Aussagen aus Eintrag 12 mit genaueren Quellenorten | 52 Zeilen mit 45 verschiedenen Aussagen | 49 belegt, 3 teilweise, 0 unbelegt | Entwicklung |
+| 25 | 16. und 23. Dez. | alle Aussagen aus sechs Läufen vom 17. Dezember | 32 Aussagen in 30 Zeilen | 29 belegt, 3 teilweise, 0 unbelegt; 0 von 21 freigegebenen Aussagen nicht voll belegt, 8 von 11 zurückgehaltenen Aussagen voll belegt | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -303,6 +315,7 @@ Erhan.
 | Lokal | 12 | 11 | 0 | 1 |
 
 - **Folge:** Zusammen mit Eintrag 13 entschied der Bogen über die zweite Prüfung.
+- **Später:** Derselbe Bogen mit genaueren Quellenorten steht in Eintrag 24, dort sind auch die 2 unbelegten neu beurteilt.
 - **Grenzen:** Erhan kannte kein Urteil der Prüfmodelle. Er beurteilte zuerst einen Bogen, der Route und Frage zeigt, danach
   diesen gemischten. Sein zweites Urteil stimmt in 44 von 45 Zeilen mit dem ersten überein. Das ist Übereinstimmung mit sich
   selbst. Zu beiden Routen gehören 2 Zeilen.
@@ -550,16 +563,148 @@ Erhan.
 - **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person in Kenntnis der Änderung, keine unabhängige Messung. Es
   ersetzt kein früheres. 1368.00 allein ist nicht neu beurteilt, das «vollständig» vom 22. Dezember bleibt mit seinem Datum stehen.
 
+## Zwei Bögen, die bis zum 23. Dezember leer waren
+
+### 24 · 52 freigegebene Aussagen mit genaueren Quellenorten (16. und 23. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-16-source-place/blind-sheet-erhan.md),
+  [leerer Bogen](2026-12-16-source-place/blind-sheet.md), [Urteile als Datei](human-ratings/open-sheets-erhan.json) und
+  [Evidenzseite](2026-12-16-source-place.md).
+- **Umfang:** 52 Zeilen mit 45 verschiedenen Aussagen, alle freigegeben. Es sind die Aussagen aus Eintrag 12. Der neue Bogen nennt zu
+  jeder den genauen Quellenort, auch die Zeile im amtlichen Änderungsdokument. Bei 46 Zeilen sind Aussage und Orte Wort für Wort
+  die aus Eintrag 12. Dort gelten Urteil und Grund vom 16. Dezember weiter. 6 Zeilen beurteilte er am 23. Dezember neu, das sind
+  4 Urteile, weil zwei Aussagen mit denselben Orten je zweimal dastehen. Bei diesen Zeilen hatte der frühere Bogen das
+  Änderungsdokument nicht als Quelle genannt.
+- **Kriterien:** die strenge Linie aus Eintrag 11, nur gegen die Orte der Zeile. Das Änderungsdokument zählt wie eine Passage des
+  Kommentars. Für die neuen Urteile zeigte ein Formular die Aussage, den Quellenort und die Stelle im Original. Route, Lauf, Modell
+  und Entscheid zeigte es nicht, auch keinen Vorschlag.
+- **Ergebnis:** 49 belegt, 3 teilweise, 0 unbelegt. Nach Route, je belegt / teilweise / unbelegt:
+
+| Route | Zeilen | Urteile |
+|---|---|---|
+| Claude | 36 | 33 / 3 / 0 |
+| Lokal | 16 | 16 / 0 / 0 |
+
+  Die sechs neu beurteilten Zeilen, daneben das Urteil über dieselbe Aussage in Eintrag 12:
+
+| Zeile | Aussage | Orte am 16. Dezember | Urteil am 16. Dezember | Orte am 23. Dezember | Urteil am 23. Dezember |
+|---|---|---|---|---|---|
+| 1.1 | Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP. | Kommentar S. 6 | belegt | Änderungsdokument S. 25 und Kommentar S. 6 | belegt |
+| 2.1 | Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP. | Kommentar S. 6 | belegt | Änderungsdokument S. 11 und Kommentar S. 6 | belegt |
+| 3.1 | Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP. | Kommentar S. 6 | belegt | Änderungsdokument S. 25 und Kommentar S. 6 | belegt |
+| 3.2 | Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP. | keine | unbelegt | Änderungsdokument S. 4 | belegt |
+| 4.1 | Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP. | keine | unbelegt | Änderungsdokument S. 25 | belegt |
+| 5.1 | Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP. | Kommentar S. 6 | belegt | Änderungsdokument S. 11 und Kommentar S. 6 | belegt |
+
+  Bei 3.2 und 4.1 unterscheiden sich die Urteile, weil der frühere Bogen dort «keine» druckte. Beide Urteile bleiben stehen, jedes
+  für seine Orte.
+
+- **Freigegeben und nicht voll belegt:** Nicht voll belegt sind 3 von 52 Zeilen: 2.4, 3.6, 3.14. Es sind die Zeilen 5, 1, 14 aus
+  Eintrag 12, bekannt seit dem 16. Dezember. Erhans Gründe nennen keinen falschen Wert. Jede Aussage sagt mehr als ihre Stelle.
+
+| | Zeile 2.4 | Zeile 3.6 | Zeile 3.14 |
+|---|---|---|---|
+| Aussage | Das Labor beantragte noch weitere Tariferhöhungen. Laut Kommentar sind nicht alle davon nachvollziehbar und plausibel. | Der Zusammenhang zwischen beiden Positionen: Das EDI hörte die EAMGK-AL an und nahm den Vorschlag auf, setzte ihn aber verursachergerechter um. Der Tarif der Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zudem werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart. | Offener Prüfpunkt beim Ausgleich: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen von transAL-2 auf Basis des neuen Tarifmodells neu berechnet werden. |
+| Quellenort | Kommentar S. 6 | Kommentar S. 4 | Kommentar S. 7 |
+| Grund in Erhans Worten | **«nicht alle davon»** beschränkt die Kritik auf die weiteren Anträge. Der Kommentar beurteilt die geforderten Erhöhungen insgesamt, ohne die beanstandeten Anträge einzugrenzen. | «Der Zusammenhang zwischen beiden Positionen» bleibt offen. Die Passage nennt die Auftragstaxe und die zehn umsatzstärksten Analysen als Gruppe. Welche einzelne Analyseposition gemeint ist, geht daraus nicht hervor. | **«beim Ausgleich»** verbindet die Evaluation mit dem Ausgleichsmechanismus. Die zitierte Stelle auf S. 7 nennt nur den betroffenen Tarif, die Frist und die Neuberechnung. |
+| Freigegeben durch | die erste Prüfung, beide Prüfmodelle | die erste Prüfung, beide Prüfmodelle | die erste Prüfung, beide Prüfmodelle |
+| Möglicher falscher Schluss | Der Kommentar bezweifle nur die weiteren Anträge des Labors, nicht die geforderten Erhöhungen insgesamt. | Die Stelle selbst verbinde 4700.00 mit 1006.00, der zweiten Position der Frage. | Die Evaluation bis 30. Juni 2028 sei ein Teil des Ausgleichs. |
+| Zeigt das Produkt den Satz heute? | Vorgabe: nein. Vergleichsarm: die zweite Prüfung hielt ihn in allen drei Durchgängen der Messung zurück. | ebenso | ebenso |
+| Einordnung | bereits erfasst: Issue #184 | bereits erfasst: Issue #184 | bereits erfasst: Issue #184 |
+
+  Das offene Issue #184 hält fest, dass die Prüfmodelle Aussagen bestätigen, die mehr sagen als ihre Passage, und verlangt Fälle mit
+  erweitertem Begriff und mit falscher Verknüpfung. Ein neues Issue braucht es darum nicht. Wer die drei freigab, steht in
+  `docs/evidence/2026-12-16-facts-guard/live/runs.json`, dass die zweite Prüfung sie zurückhielt, in der
+  [Auswertung](2026-12-17-judge-v2-evaluation.md#beyond-the-rules-these-are-no-rules).
+- **Folge:** Die Vorgabe des Produkts ist seit dem 20. Dezember die Belegantwort und zeigt keinen Satz eines Modells. Sätze dieser Art
+  können heute nur noch im Vergleichsarm erscheinen (`/change-analyst/vergleichsarm`), wenn beide Prüfungen sie durchlassen. Dass das
+  vorkommt, zeigt Eintrag 14. Keiner der zwölf gespeicherten Läufe vom 20. Dezember enthält einen der drei Sätze. Für die Freigabe
+  heisst das Ergebnis auch: Was der Code am Änderungsdokument bestätigt hatte, fand Erhan belegt, sobald der Bogen den Ort nannte.
+- **Grenzen:** 46 der 52 Zeilen wiederholen Urteile aus Eintrag 12 und zählen nirgends ein zweites Mal. Der Bogen enthält nur
+  freigegebene Aussagen und zeigt Route, Frage und Lauf. Erhan kannte die Aussagen vom Bogen S2 und kennt das System. Verdeckt war
+  bei den neuen Urteilen nur, was das Formular nicht zeigte. Die Zahlen je Route stehen seit dem Tag in diesem Repository, an dem
+  dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde gebeten, die Zahlen
+  vorher nicht zu lesen.
+
+### 25 · Alle Aussagen aus sechs Läufen vom 17. Dezember (16. und 23. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet-erhan.md),
+  [leerer Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet.md),
+  [Schlüssel](2026-12-17-judge-v2-evaluation/live/blind-sheet-key.json), [Urteile als Datei](human-ratings/open-sheets-erhan.json) und
+  [Evidenzseite](2026-12-17-judge-v2-evaluation.md#live-eight-runs-in-enforced).
+- **Umfang:** 32 Aussagen in 30 Zeilen, freigegeben oder nicht: alles, was die Modelle in sechs echten Läufen zu drei neuen Fragen
+  schrieben (1474.10; 1727.10 mit 1749.00; 6500.50). 29 Zeilen beurteilte er am 23. Dezember neu, 1 behält sein Urteil vom
+  16. Dezember, weil sie Wort für Wort in Eintrag 12 steht. Zu beiden Routen gehören 2 Zeilen, jede zählt als zwei Aussagen.
+- **Kriterien:** wie in Eintrag 24, mit demselben Formular.
+- **Ergebnis:** 29 belegt, 3 teilweise, 0 unbelegt. Damit waren 0 von 21 freigegebenen Aussagen nicht voll belegt und 8 von 11
+  zurückgehaltenen Aussagen voll belegt. Die Tabelle zählt Aussagen, in Klammern stehen die Zeilen. Die Urteile stehen als
+  belegt / teilweise / unbelegt.
+
+| Route | erzeugt | freigegeben | Urteile | zurückgehalten | Urteile |
+|---|---|---|---|---|---|
+| Claude | 20 (20) | 15 (15) | 15 / 0 / 0 | 5 (5) | 4 / 1 / 0 |
+| Lokal | 12 (12) | 6 (6) | 6 / 0 / 0 | 6 (6) | 4 / 2 / 0 |
+| Zusammen | 32 (30) | 21 (19) | 21 / 0 / 0 | 11 (11) | 8 / 3 / 0 |
+
+  Die zwei Fehler, die eine Freigabe machen kann:
+
+| Route | freigegeben, obwohl nicht voll belegt | zurückgehalten, obwohl voll belegt |
+|---|---|---|
+| Claude | 0 von 15 | 4 von 5 |
+| Lokal | 0 von 6 | 4 von 6 |
+| Zusammen | 0 von 21 | 8 von 11 |
+
+  Jede Prüfung für sich, nur an den Aussagen, zu denen sie gefragt wurde. «Angenommen» zählt, was sie von den nicht voll belegten
+  durchliess. Was der Code am Änderungsdokument bestätigt hatte, ist eine eigene Gruppe. «Nicht auswertbar» heisst, dass der Nenner
+  0 ist.
+
+| Route | erste Prüfung gefragt | angenommen | zweite Prüfung gefragt | angenommen | vom Code freigegeben, nicht voll belegt |
+|---|---|---|---|---|---|
+| Claude | 17 | 0 von 1 | 12 | nicht auswertbar | 0 von 3 |
+| Lokal | 10 | 0 von 2 | 5 | nicht auswertbar | 0 von 2 |
+| Zusammen | 27 | 0 von 3 | 17 | nicht auswertbar | 0 von 5 |
+
+- **Nicht voll belegt:** Die 3 teilweise belegten Aussagen, Zeilen 10, 26, 27, hielt die erste Prüfung alle zurück. Bei 2 von
+  ihnen hatte eines ihrer zwei Prüfmodelle zugestimmt. Ein Beispiel ist Zeile 10: Sie schliesst für 1474.10 auch die Kombination mit 1777.00
+  aus. Erhans Grund: «Die Stelle schliesst diese Kombination für 1779.00 aus, nicht für 1474.10.»
+- **Zurückgehalten und voll belegt:** Das ist der grössere Befund. 8 der 29 voll belegten Aussagen erreichten den Leser nicht. Bei 7
+  dieser 8 waren sich die zwei Prüfmodelle der ersten Prüfung uneinig: 6-mal stimmte nur astra zu, 1-mal nur luna. Die achte hielt die
+  zweite Prüfung zurück. In 1 von 6 Läufen erschien keine Aussage, obwohl 2 von 3 voll belegt waren.
+
+| Zeile | Route, Frage | zurückgehalten durch | Aussage, gekürzt | was in den gezeigten Aussagen fehlte |
+|---|---|---|---|---|
+| 9 | Lokal, 1474.10 | erste Prüfung, nur luna stimmte zu | «Die Position 1474.10 [...] wird ab dem 1. Juli 2026 nicht mehr für die Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie [...] verwendet» | alles, diese Antwort zeigte keine Aussage |
+| 12 | Lokal, 6500.50 | erste Prüfung, nur astra stimmte zu | «Bei der Position 6500.50 wurde in der deutschen Fassung der AL das Wort «und» zweimal in der Spalte Limitationen doppelt angegeben, was ein Fehler war.» | die Korrektur von 6500.50; die einzige gezeigte Aussage (Zeile 3) stammt aus Abschnitt 2.3 und nennt die Position nicht |
+| 13 | Lokal, 1474.10 | erste Prüfung, nur astra stimmte zu | «Die Änderungen in der Position 1474.10 treten per 1. Juli 2026 in Kraft.» | alles, dieselbe leere Antwort wie bei Zeile 9 |
+| 18 | Claude, 1474.10 | erste Prüfung, nur astra stimmte zu | «Weil dieses Screening unter anderem den Blutspiegel des Placental Growth Factors (PlGF) umfasst, wird die neue Position 1779.00 [...] in die Analysenliste aufgenommen.» | warum es 1779.00 neu gibt, worauf sie beschränkt ist und die Qualitätskontrollen |
+| 20 | Lokal, 6500.50 | zweite Prüfung, «teilweise» | «Das Handbuch zur Analysenliste wird ab dem 1. Juli 2026 in der Version 2.0 revidiert» | die neue Version des Handbuchs |
+| 23 | Claude, 1474.10 | erste Prüfung, nur astra stimmte zu | «Gültigkeit: Diese Änderungen treten per 1. Juli 2026 in Kraft.» | das Datum |
+| 28 | Claude, 6500.50 | erste Prüfung, nur astra stimmte zu | «Der Fehler wird im PDF-Format und im Excel-Format der Analysenliste behoben.» | in welchen Formaten der Fehler behoben wird |
+| 30 | Claude, 1474.10 | erste Prüfung, nur astra stimmte zu | «Der Kommentar hält fest, dass die Position 1474.10 nicht mehr für PlGF zulasten der OKP verrechnet werden kann.» | der Grund für die neue Limitation der gefragten Position |
+
+  **Was das einen Leser kostet:** Die Konsole führt eine zurückgehaltene Aussage unter «Nicht übernommen» mit Nummer, Zeichen und Grund,
+  nie mit dem Wortlaut. Der Leser weiss, dass etwas fehlt, aber nicht was, und muss es selbst im Kommentar suchen. Etwas Falsches zeigt
+  ihm das nicht, darum braucht es kein Issue.
+- **Folge:** Freigegeben wurde nichts, was Erhan nicht voll belegt fand. Einzuordnen ist darum keine Aussage. Kein Urteil ändert von sich aus den Produktentscheid: Die Vorgabe zeigt seit dem 20. Dezember keinen Satz eines Modells,
+  der alte Weg ist nur noch Vergleich.
+- **Offen für Erhan:** Die zweite Prüfung hielt 1 von 17 Aussagen zurück, und genau diese fand er voll belegt (Zeile 20, lokale
+  Route). Einen Mangel konnte sie nicht abfangen, weil keiner bis zu ihr kam. Ihr Modus auf der lokalen Route ist sein Entscheid unter
+  Unsicherheit. Für die Frage, ob er bleibt, ist das Zusatzblatt #202 vorgesehen, nicht dieser Bogen.
+- **Grenzen:** Drei Fragen zum selben Wechsel vom 1. Januar zum 1. Juli 2026, ein Lauf je Frage und Route. Die zwei Kontrollläufe zu 4700.00 vom selben
+  Tag stehen nicht auf dem Bogen. Nur 3 der Aussagen hatten überhaupt einen Mangel, darum sagt das Ergebnis wenig darüber, wie gut die
+  Freigabe Mängel findet. Eintrag 14 zeigt an anderen Fragen ein viel schlechteres Bild. Der Bogen ist kein neuer Test der fünf
+  festgelegten Regeln, verschiebt keine davon und ersetzt das Zusatzblatt #202 nicht. Verdeckt war nur, was das Formular nicht zeigte.
+  Der Schlüssel ist seit dem 17. Dezember öffentlich, und Erhan baut das System. Die Zahlen je Route stehen seit dem Tag in diesem
+  Repository, an dem dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde
+  gebeten, die Zahlen vorher nicht zu lesen.
+
 ## Was niemand beurteilt hat
 
-- **30 Zeilen frischer Läufe vom 17. Dezember** (32 Aussagen): Der [Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet.md) ist
-  leer.
-- **52 Zeilen vom 16. Dezember:** Dieser [Bogen](2026-12-16-source-place/blind-sheet.md) druckt die Aussagen von S2 mit genaueren
-  Quellenorten neu. Beurteilt hat Erhan die frühere Fassung (Eintrag 12).
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
 - **Die 174 Labels vom 13. Dezember** sind die Lesung der Sitzung, die den Code schrieb. Von Erhan stammt nur die
   Stichprobe in Eintrag 9.
-- **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt.
+- **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt. Zu fünf neuen Fragen vom
+  16. Dezember und zu drei vom 17. Dezember gibt es diese Urteile (Einträge 13 und 25).
 
 Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen Menschen gibt es darum nirgends.
 
@@ -575,6 +720,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22 und 23 wieder.
 - Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
 - Eintrag 23 beurteilt zwei davon ein drittes Mal, mit fünf weiteren Sätzen.
+- 46 der 52 Zeilen aus Eintrag 24 und 1 der 30 Zeilen aus Eintrag 25 tragen ein Urteil aus Eintrag 12, zusammen 47 von 82 Zeilen.
+  Sie zählen nirgends ein zweites Mal.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -594,15 +741,16 @@ Fachexperte hat nichts davon beurteilt.
 | 10 | belegt, teilweise, unbelegt | dem ganzen Kommentar |
 | 11 bis 13 und 16 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
+| 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
 | 22 und 23 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 23 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 25 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 23 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 25 und vergleicht das Ergebnis mit dieser Seite. Es braucht
 nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
 zum Beispiel die Annahmen der Prüfmodelle.
 

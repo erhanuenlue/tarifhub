@@ -4,6 +4,12 @@
 > `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
 > [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `judge_eval.py tables`, `judge_effort.py`, `judge_decision.py` and `second_check_replay.py` now write into the folder or file
 > given with `--write` and refuse the files of this page; the commands that work are in that page's rerun section.
+>
+> **Note of 23 December 2026: Erhan has judged the fresh live statements this page calls unjudged** ([filled copy](2026-12-17-judge-v2-evaluation/live/blind-sheet-erhan.md)).
+> Released although not fully supported: 0 of 21 (Claude 0 of 15, local 0 of 6). Withheld although fully supported: 8 of 11 (Claude 4 of 5, local
+> 4 of 6). So the gate of that day let no flaw through in these six runs, and most of what it held back was supported. The second check withheld
+> 1 of the 17 it was asked about, and that one is fully supported. Tables, both checks apart, examples and limits: entry 25 of [his ratings](human-ratings.md)
+> (in German). No new test of the five rules, no rule moved, no replacement for the sheet of [#202](https://github.com/erhanuenlue/tarifhub/issues/202).
 
 <!-- end of the note of #204 -->
 

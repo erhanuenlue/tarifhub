@@ -4,6 +4,10 @@
 > `brief-confirmation/4` the code confirms no entry into force, so a rerun gives other figures: they stand, with each difference, in
 > [2026-12-17-confirm-strict](2026-12-17-confirm-strict.md). `guard_replay.py` now writes into the folder or file
 > given with `--write` and refuses the files of this page; the commands that work are in that page's rerun section.
+>
+> **Note of 23 December 2026: the [blind sheet](2026-12-16-facts-guard/blind-sheet.md) this page calls not judged yet is judged.** Erhan
+> judged its 52 statements on 16 December, on a mixed copy (S2, entry 12 of [his ratings](human-ratings.md), in German). The same rows with
+> more exact places are entry 24 there. The sheet holds the first run of each question on each route; the other new runs stand on no sheet of his.
 
 <!-- end of the note of #204 -->
 

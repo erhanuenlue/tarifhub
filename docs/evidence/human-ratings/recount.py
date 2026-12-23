@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 23 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 25 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -7,7 +7,9 @@ overview, the entry's own section or the list of overlaps. In each place the phr
 and no phrase of the same words may stand there with another number. So a changed mark and a changed
 number on the page both end with exit 1. A sheet that contradicts its own copy, key or label file
 raises an error, which is exit 1 too. Entry 15 is counted by its own count_sheet.py, entry 21 by the
-counting function of its own recount.
+counting function of its own recount. The filled sheets of entries 24 and 25 are compared row by row
+with the blank ones, with the file of the verdicts and, where a row keeps an earlier verdict, with the
+sheet of entry 12.
 """
 
 from __future__ import annotations
@@ -26,11 +28,16 @@ JUDGE = EVIDENCE / "2026-12-16-judge-v2"
 LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
 SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
+PLACES = EVIDENCE / "2026-12-16-source-place"
+FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
+S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
+VERDICTS = HERE / "open-sheets-erhan.json"
 IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
 
 OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)
 NAMES = {"supported": "belegt", "partly": "teilweise", "false": "unbelegt"}
+ORIGIN = {"new": "neu", "carried": "übernommen vom 16. Dezember"}
 
 
 # --- reading -----------------------------------------------------------------------------------------
@@ -392,7 +399,172 @@ def entry_23():
         yield SECTION, f"| {question} | {complete} | {use} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 24))}
+# --- entries 24 and 25: the two sheets that stayed blank until 23 December ----------------------------
+
+
+def statements(path: Path) -> dict[str, list[str]]:
+    """Row number to the other cells of a sheet; a number that stands twice is an error."""
+    rows = cells(text(path), r"\d+(?:\.\d+)?")
+    same(f"rows and row numbers of {path.name}", len({row[0] for row in rows}), len(rows))
+    return {row[0]: row[1:] for row in rows}
+
+
+def filled_sheet(folder: Path) -> dict[str, dict]:
+    """Row number to the row of a filled copy, once every cell agrees with the blank sheet, with the file of the
+    verdicts and, for a verdict kept from 16 December, with sheet S2. ``from`` is the row of S2, else empty."""
+    blank, copy, s2 = statements(folder / "blind-sheet.md"), statements(folder / "blind-sheet-erhan.md"), statements(S2)
+    name = (folder / "blind-sheet.md").relative_to(EVIDENCE.parents[1]).as_posix()
+    (given,) = [sheet["rows"] for sheet in data(VERDICTS)["sheets"] if sheet["sheet"] == name]
+    same(f"{name}: rows of the blank sheet, the copy and the verdicts", (list(blank), list(copy)), ([g["row"] for g in given],) * 2)
+    rows = {}
+    for g in given:
+        row, cell = g["row"], copy[g["row"]]
+        same(f"{name}: statement and places of row {row}", cell[:2], blank[row][:2])
+        same(f"{name}: verdict, reason and origin of row {row}", cell[2:], [g["verdict"], g["reason"], ORIGIN[g["origin"]]])
+        file, _, line = g.get("from", "").rpartition(" Zeile ")
+        same(f"{name}: origin of row {row}", file, S2.relative_to(EVIDENCE.parents[1]).as_posix() if g["origin"] == "carried" else "")
+        if line:
+            same(f"{name}: row {row} and row {line} of S2", cell[:4], s2[line])
+        rows[row] = {"statement": cell[0], "places": cell[1], "verdict": cell[2], "reason": cell[3], "from": line, "card": g.get("card")}
+    return rows
+
+
+def share(part: int, whole: int) -> str:
+    return f"{part} von {whole}" if whole else "nicht auswertbar"
+
+
+def counted(rows: list[dict]) -> str:
+    c = Counter(r["verdict"] for r in rows)
+    three(c)  # refuses an unknown verdict
+    return f"{c['belegt']} / {c['teilweise']} / {c['unbelegt']}"
+
+
+def flawed(rows: list[dict]) -> list[dict]:
+    return [r for r in rows if r["verdict"] != "belegt"]
+
+
+def short(places: str) -> str:
+    """The places of a cell in the words of the page's table."""
+    amendment = [f"Änderungsdokument S. {n}" for n in re.findall(r"\[Änderungsdokument, Ausgabe 2026-07-01, S\. (\d+),", places)]
+    passages = [f"Kommentar S. {n}" for n in re.findall(r"`2026-07-01/\S+` \(S\. (\d+),", places)]
+    return " und ".join(amendment + passages) or places
+
+
+def entry_24():
+    rows = filled_sheet(PLACES)
+    earlier = statements(EVIDENCE / "2026-12-16-facts-guard/blind-sheet.md")  # the same rows with the places of that day
+    same("entry 24: statements of both sheets", [r["statement"] for r in rows.values()], [cell[0] for cell in earlier.values()])
+    new = {n: r for n, r in rows.items() if not r["from"]}
+    same("entry 24: rows judged anew and rows with other places", list(new), [n for n, r in rows.items() if r["places"] != earlier[n][1]])
+    judged = {(r["card"], r["statement"], r["places"], r["verdict"]) for r in new.values()}
+    same("entry 24: one verdict per statement and places", len(judged), len({(r["statement"], r["places"]) for r in new.values()}))
+    different, kept = {(r["statement"], r["places"]) for r in rows.values()}, len(rows) - len(new)
+    yield BOTH, f"{len(rows)} Zeilen mit {len(different)} verschiedenen Aussagen"
+    yield SECTION, f"{len(rows)} freigegebene Aussagen"
+    yield SECTION, f"Bei {kept} Zeilen"
+    yield SECTION, f"{len(new)} Zeilen beurteilte er am 23. Dezember neu, das sind {len(judged)} Urteile"
+    yield BOTH, three(Counter(r["verdict"] for r in rows.values()))
+    route_of = {}
+    for number, block in blocks(text(PLACES / "blind-sheet-erhan.md"), r"\d").items():
+        route_of[number] = one(r"\A\. .+, Route (Claude|lokal)$", block)
+    for route in ("Claude", "lokal"):
+        mine = [r for n, r in rows.items() if route_of[n.split(".")[0]] == route]
+        yield SECTION, f"| {route.capitalize()} | {len(mine)} | {counted(mine)} |"
+    for n, r in new.items():
+        (before,) = [cell[2] for cell in statements(S2).values() if cell[:2] == earlier[n][:2]]
+        yield SECTION, f"| {n} | {r['statement']} | {short(earlier[n][1])} | {before} | {short(r['places'])} | {r['verdict']} |"
+    bad = {n: r for n, r in rows.items() if r["verdict"] != "belegt"}
+    yield SECTION, f"Nicht voll belegt sind {len(bad)} von {len(rows)} Zeilen: {', '.join(bad)}"
+    yield SECTION, f"die Zeilen {', '.join(r['from'] for r in bad.values())} aus Eintrag 12"
+    yield SECTION, f"| | {' | '.join(f'Zeile {n}' for n in bad)} |"
+    yield SECTION, f"| Aussage | {' | '.join(r['statement'] for r in bad.values())} |"
+    yield SECTION, f"| Quellenort | {' | '.join(short(r['places']) for r in bad.values())} |"
+    yield SECTION, f"| Grund in Erhans Worten | {' | '.join(r['reason'] for r in bad.values())} |"
+    yield (SECTION, OVERLAP), f"{kept} der {len(rows)} Zeilen"
+
+
+def fresh_statements(rows: dict[str, dict]) -> list[dict]:
+    """The generated statements behind the rows of the sheet, once sheet, key and run records agree: the key's
+    entry, Erhan's verdict, the positions asked about, whether the code released it and which judges of the first check
+    supported it."""
+    key = data(FRESH / "blind-sheet-key.json")["rows"]
+    in_key = {str(k["nr"]): [" ".join(k["text"].replace("|", "/").split()), "<br>".join(k["places"])] for k in key}
+    same("entry 25: statements and places of sheet and key", {n: [r["statement"], r["places"]] for n, r in rows.items()}, in_key)
+    runs, made = {run["run_id"]: run for run in data(FRESH / "runs.json")["runs"]}, []
+    for row, m in ((str(k["nr"]), m) for k in key for m in k["members"]):
+        run, by_code = runs[m["run"]], m["released by today's gate"] and not m["second judge asked"]
+        shown = {c["index"]: c["confirmed_by"] for c in run["shown"]}
+        same(f"entry 25: row {row} in key and run record", (m["released"], by_code), (m["index"] in shown, shown.get(m["index"]) == "brief"))
+        support = {judge for judge, v in run["verdicts"][f"claims:{m['index']}"].items() if v["relation"] == "supports"}
+        asked = " und ".join(run["positions"])
+        made.append({**m, "row": row, "verdict": rows[row]["verdict"], "by_code": by_code, "support": support, "question": asked})
+    return made
+
+
+def per_route(made: list[dict]):
+    """The lines of the three tables of entry 25 and of the opening's table."""
+    for label, routes in (("Claude", ("claude",)), ("Lokal", ("local",)), ("Zusammen", ("claude", "local"))):
+        mine = [m for m in made if m["route"] in routes]
+        out, held = [m for m in mine if m["released"]], [m for m in mine if not m["released"]]
+        size, shown, kept = (f"{len(group)} ({len({m['row'] for m in group})})" for group in (mine, out, held))
+        yield SECTION, f"| {label} | {size} | {shown} | {counted(out)} | {kept} | {counted(held)} |"
+        yield SECTION, f"| {label} | {share(len(flawed(out)), len(out))} | {share(len(held) - len(flawed(held)), len(held))} |"
+        # each check over the statements it was asked about; what the code released is a group of its own
+        first, second = [m for m in mine if not m["by_code"]], [m for m in mine if m["second judge asked"]]
+        code = [m for m in mine if m["by_code"]]
+        by_first = share(sum(m["released by today's gate"] for m in flawed(first)), len(flawed(first)))
+        by_second = share(sum(m["released"] for m in flawed(second)), len(flawed(second)))
+        yield SECTION, f"| {label} | {len(first)} | {by_first} | {len(second)} | {by_second} | {share(len(flawed(code)), len(code))} |"
+        if label != "Zusammen":
+            n, name = len(flawed(first)), label if label == "Claude" else label.lower()
+            yield OPENING, f"| Eintrag 25, {name} | erste Prüfung | {n} {'Aussage' if n == 1 else 'Aussagen'} | {by_first}; mit V1b {by_second} |"
+
+
+def entry_25():
+    rows = filled_sheet(FRESH)
+    made = fresh_statements(rows)
+    out, held = [m for m in made if m["released"]], [m for m in made if not m["released"]]
+    lost = [m for m in held if m["verdict"] == "belegt"]
+    kept = sum(bool(r["from"]) for r in rows.values())
+    yield BOTH, f"{len(made)} Aussagen in {len(rows)} Zeilen"
+    yield SECTION, f"{len(rows) - kept} Zeilen beurteilte er am 23. Dezember neu, {kept} behält sein Urteil"
+    yield SECTION, f"Zu beiden Routen gehören {sum(len({m['route'] for m in made if m['row'] == n}) > 1 for n in rows)} Zeilen"
+    yield BOTH, three(Counter(m["verdict"] for m in made))
+    yield from per_route(made)
+    yield (OPENING, *BOTH), f"{len(flawed(out))} von {len(out)} freigegebenen Aussagen nicht voll belegt"
+    yield (OPENING, *BOTH), f"{len(lost)} von {len(held)} zurückgehaltenen Aussagen voll belegt"
+    yield SECTION, f"{len(lost)} der {len(made) - len(flawed(made))} voll belegten Aussagen"
+    # who held them back: one judge of the first check against the other, or the second check
+    split = [m for m in lost if m["cause"] == "judges_disagree"]
+    by_second = [m for m in held if m["second judge asked"]]
+    same("entry 25: every supported statement held back has one of the two causes", len(split) + len(by_second), len(lost))
+    alone = [sum(m["support"] == {judge} for m in split) for judge in ("astra", "luna")]
+    yield SECTION, (
+        f"Bei {len(split)} dieser {len(lost)} waren sich die zwei Prüfmodelle der ersten Prüfung uneinig: "
+        f"{alone[0]}-mal stimmte nur astra zu, {alone[1]}-mal nur luna"
+    )
+    yield SECTION, f"Die zweite Prüfung hielt {len(by_second)} von {sum(m['second judge asked'] for m in made)} Aussagen zurück"
+    for m in lost:
+        by = "zweite Prüfung" if m in by_second else f"erste Prüfung, nur {' und '.join(m['support'])} stimmte zu"
+        yield SECTION, f"| {m['row']} | {'Claude' if m['route'] == 'claude' else 'Lokal'}, {m['question']} | {by}"
+    answers = defaultdict(list)
+    for m in made:
+        answers[m["run"]].append(m)
+    (silent,) = [answer for answer in answers.values() if not any(m["released"] for m in answer)]
+    supported = share(len(silent) - len(flawed(silent)), len(silent))
+    yield SECTION, f"In 1 von {len(answers)} Läufen erschien keine Aussage, obwohl {supported} voll belegt waren"
+    bad = flawed(made)
+    same("entry 25: insufficiently supported statements the first check let through", [m["row"] for m in bad if m["released by today's gate"]], [])
+    yield SECTION, (
+        f"Die {len(bad)} teilweise belegten Aussagen, Zeilen {', '.join(m['row'] for m in bad)}, hielt die erste Prüfung alle zurück. "
+        f"Bei {sum(len(m['support']) == 1 for m in bad)} von ihnen hatte eines ihrer zwei Prüfmodelle zugestimmt"
+    )
+    yield OVERLAP, f"{kept} der {len(rows)} Zeilen"
+    file = [r["origin"] for sheet in data(VERDICTS)["sheets"] for r in sheet["rows"]]
+    yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 26))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------
