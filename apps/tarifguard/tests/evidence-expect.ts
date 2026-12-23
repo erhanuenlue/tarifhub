@@ -112,7 +112,8 @@ function card(block: string, e: Json): ExpectedCard {
           String(e.role_heading),
           String(e.text),
           ...bridges.flatMap((b) => [String(b.label), ...(b.text !== null ? [String(b.text)] : [])]),
-          String(e.found),
+          "Unter den ersten zehn Suchtreffern: " + String(e.found),
+          ...(String(e.text).includes("•") ? [LIST_LINE] : []),
         ],
         // the bridges stand under the sentence, each with its own sources, then the sentence's
         sources: [...bridges.flatMap((b) => (b.sources as Json[]).map(source)), ...sources],
@@ -132,10 +133,14 @@ function card(block: string, e: Json): ExpectedCard {
   }
 }
 
-/* The labels of the check's counts, copied here and not imported: the test must not take them from
- * the module under test (tools/commentary_rag/test_evidence_answer.py compares both lists). */
+/* The fixed lines and the labels of the check's counts, copied here and not imported: the test must
+ * not take them from the module under test (tools/commentary_rag/test_evidence_answer.py compares both
+ * lists of labels). */
+export const LIST_LINE = "Ganze Aufzählung des Kommentars: Nicht jeder Punkt muss die gefragte Position betreffen.";
+export const SCOPE_LINE =
+  "Der Freigabebogen umfasst nicht den ganzen Kommentar: Ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt.";
 const COUNT_LABELS: [string, string][] = [
-  ["found", "gefunden"],
+  ["found", "Sätze im Freigabebogen"],
   ["shown", "gezeigt"],
   ["not_shown", "gelesen und nicht gezeigt"],
   ["void", "freigegeben, passt nicht mehr zu den Quellen"],
@@ -146,7 +151,8 @@ const COUNT_LABELS: [string, string][] = [
 ];
 
 /** The state of a block's check, last in its block: its heading, its fixed text, the number of
- * sentences found and every other count that is not zero, each with its label. */
+ * sentences on the sheet and every other count that is not zero, each with its label, and with the
+ * counts the line that the sheet is not the whole commentary. */
 function checkCard(block: string, check: Json): ExpectedCard {
   const counts = check.counts as Record<string, number> | null;
   return {
@@ -156,7 +162,10 @@ function checkCard(block: string, check: Json): ExpectedCard {
       "Stand der Prüfung",
       String(check.text),
       ...(counts
-        ? COUNT_LABELS.filter(([k]) => k === "found" || counts[k] > 0).map(([k, label]) => `${counts[k]} ${label}`)
+        ? [
+            ...COUNT_LABELS.filter(([k]) => k === "found" || counts[k] > 0).map(([k, label]) => `${counts[k]} ${label}`),
+            SCOPE_LINE,
+          ]
         : []),
     ],
     sources: [],
@@ -210,6 +219,9 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
       out.push(`card ${i}: ${got.block}/${got.kind} shown, ${want.block}/${want.kind} expected`);
     }
     for (const text of want.texts) if (!got.text.includes(text)) out.push(`card ${i}: «${text.slice(0, 60)}» missing`);
+    for (const line of [LIST_LINE, SCOPE_LINE]) {
+      if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
+    }
     if (JSON.stringify(got.sources) !== JSON.stringify(want.sources)) {
       out.push(`card ${i}: sources ${JSON.stringify(got.sources)} shown, ${JSON.stringify(want.sources)} expected`);
     }

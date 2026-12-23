@@ -66,3 +66,16 @@ Die Fassung `block1-0bc7a7becea7` bietet auf drei Zeilen zusätzlich die Rolle �
 | 4 · T03 | Z03 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 4700.00 als «Folge und weiteres Vorgehen» frei, weil die Bezeichnung «Auftragstaxe» die Verbindung zu dieser Position herstellt und der Satz die Senkung der gemeinsamen Obergrenze der Zuschläge von 18 auf 13 TP pro Tag als Folge ihrer Tarifkürzung beschreibt. |
 | 6 · T14 | Z14 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 4700.00 als «Folge und weiteres Vorgehen» frei, weil er die Positionsnummer ausdrücklich nennt und die Erhöhung von 1368.00 von 59.4 auf 64.4 TP als Ausgleich für die Kürzung der Auftragstaxe um 5 TP beschreibt, nicht als Grund für diese Kürzung. |
 | 7 · T17 | Z24 · Folge und weiteres Vorgehen | Ich gebe den Satz bei 1368.00 als «Folge und weiteres Vorgehen» frei, weil er die Positionsnummer ausdrücklich nennt und mit der Evaluation bis 30. Juni 2028 sowie der Neuberechnung im Rahmen von transAL-2 das weitere Vorgehen für diesen Tarif festhält. |
+
+## Ergänzung vom 23. Dezember 2026
+
+Die Fassung `block1-27a2498b3571` ergänzt sechs Zeilen zu 4700.00 (Z37 bis Z42), die sechs ganzen Sätze im Haupttext von Abschnitt 2.4, die bisher auf keiner Zeile standen. Erhan speicherte seine Kreuze am 22. Dezember kurz vor Mitternacht, in die Freigaben übernommen sind sie am 23. Dezember. Die früheren Entscheide sind unverändert. Die Begründungen sind Erhans Wortlaut. «Brücke 1» und «Brücke 2» sind die nummerierten Brücken des jeweiligen Blocks.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 4 · T20 | Z37 · Grund | Zeigen als Grund der Änderung mit Brücke 1, weil der Verzicht auf «fees for service» den Anlass für die Anpassung der Auftragstaxe bildet. |
+| 4 · T21 | Z38 · Grund | Zeigen als Grund der Änderung mit Brücke 1, weil der Satz die Beseitigung möglicher Fehlanreize als Ziel dieses Verzichts erklärt, an den die Tarifanpassung anknüpft. |
+| 4 · T22 | Z39 · Vorgeschichte | Zeigen als Vorgeschichte mit Brücke 1, weil die CHF 85 Millionen zum ursprünglichen Vorschlag einer Kürzung um CHF 10 gehören und nicht zur beschlossenen Senkung der Auftragstaxe um CHF 5 allein. |
+| 5 · T23 | Z40 · nicht zeigen | Nicht zeigen, weil der allgemeine Rückblick die konkrete Senkung der Auftragstaxe nicht erklärt und die Abschrift zudem mit «Vitamin-DAnalysen» vom PDF-Wortlaut «Vitamin-D-Analysen» abweicht. |
+| 5 · T24 | Z41 · Folge und weiteres Vorgehen | Zeigen als Folge und weiteres Vorgehen mit Brücke 2, weil das angekündigte Monitoring die Einsparungen der beschlossenen Änderungen einschliesslich der Kürzung der Auftragstaxe betrifft. |
+| 5 · T25 | Z42 · Folge und weiteres Vorgehen | Zeigen als Folge und weiteres Vorgehen mit Brücke 2, weil der Satz verdeutlicht, dass neben den vorgezogenen Tarifänderungen die umfassende Neutarifierung im Projekt transAL-2 weiterläuft. |

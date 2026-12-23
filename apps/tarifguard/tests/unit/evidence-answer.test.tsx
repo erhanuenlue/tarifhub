@@ -9,9 +9,11 @@ import {
   evidenceFixtures,
   expectedApprovals,
   expectedCards,
+  LIST_LINE,
   mismatches,
   readCards,
   type RecordedAnswer,
+  SCOPE_LINE,
 } from "../evidence-expect";
 
 /**
@@ -157,12 +159,59 @@ describe("the strict schema of the evidence answer", () => {
     const check = view.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
     expect(check?.getAttribute("data-check")).toBe("incomplete");
     const counts = within(check as HTMLElement).getAllByTestId("check-count").map((c) => c.textContent);
-    expect(counts[0]).toBe("16 gefunden");
+    expect(counts[0]).toBe("22 Sätze im Freigabebogen");
+    expect(within(check as HTMLElement).getByTestId("check-scope").textContent).toBe(SCOPE_LINE);
     for (const notice of view.getAllByTestId("notice-check")) expect(notice.getAttribute("data-check")).toBe("incomplete");
     const empty = within(show(FIXTURES["empty-4700.00"][1]));
     const unchecked = empty.getAllByTestId("card").find((c) => c.getAttribute("data-kind") === "check");
     expect(unchecked?.getAttribute("data-check")).toBe("not_checked");
     expect(within(unchecked as HTMLElement).queryAllByTestId("check-count")).toHaveLength(0);
+    expect(within(unchecked as HTMLElement).queryByTestId("check-scope")).toBeNull(); // no counts, no line
+  });
+
+  it("says beside every count of the sheet that the sheet is not the whole commentary", () => {
+    for (const [name, answer] of ALL) {
+      const container = show(answer);
+      const checks = Array.from(container.querySelectorAll('[data-kind="check"]'));
+      const counted = checks.filter((c) => c.querySelector('[data-testid="check-counts"]'));
+      const lines = Array.from(container.querySelectorAll('[data-testid="check-scope"]')).map((l) => l.textContent);
+      expect(lines, name).toEqual(counted.map(() => SCOPE_LINE));
+      for (const c of counted) expect(c.querySelector('[data-testid="check-scope"]'), name).not.toBeNull();
+      expect(container.textContent, name).not.toContain("gefunden"); // the sheet's sentences and the search's hits
+    }
+  });
+
+  it("refuses a check whose text, state or counts are not the fixed ones", () => {
+    type Check = { state: string; text: string; counts: Record<string, number> };
+    const spoiled = (change: (check: Check) => void) => {
+      const answer = clone(FIXTURES["test-4700.00"][1]);
+      change(answer.positions[0].check as unknown as Check);
+      return parseEvidenceAnswer(answer);
+    };
+    expect(spoiled(() => undefined)).not.toBeNull();
+    // the text until 22 December 2026 is no text of today
+    expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden"))).toBeNull();
+    // nor one that speaks of the whole sheet: the counts are of this block's rows only
+    expect(spoiled((c) => (c.text = "Unvollständig geprüft: nicht jeder Satz im Freigabebogen konnte vorgelegt oder entschieden werden"))).toBeNull();
+    expect(spoiled((c) => (c.text = "Alles geprüft"))).toBeNull();
+    expect(spoiled((c) => (c.state = "geprüft"))).toBeNull();
+    expect(spoiled((c) => (c.counts.found += 1))).toBeNull();
+    expect(spoiled((c) => (c.counts.outside = 0))).toBeNull();
+    expect(spoiled((c) => delete c.counts.undecided)).toBeNull();
+  });
+
+  it("says under a quoted list, and only there, that not every item has to concern the position", () => {
+    const answer = clone(FIXTURES["test-pair-a"][1]);
+    const cards = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? [])].filter((e) => e.kind === "commentary");
+    expect(cards.length).toBeGreaterThan(2);
+    expect(within(show(answer)).queryAllByTestId("list-note")).toHaveLength(0);
+    const list = cards[1] as { text: string };
+    list.text = "Die Gründe sind folgende: • Der erste. • Der zweite.";
+    const quoted = within(show(answer)).getAllByTestId("card").filter((c) => c.getAttribute("data-kind") === "commentary");
+    expect(quoted.map((c) => within(c).queryByTestId("list-note")?.textContent ?? null)).toEqual(
+      cards.map((c) => (c === list ? LIST_LINE : null)),
+    );
+    expect(within(quoted[1]).getByTestId("commentary-text").textContent).toBe(list.text); // the quote stays whole and bare
   });
 
   it("refuses an answer that claims a model, another schema or a mode of its own", () => {
