@@ -73,7 +73,7 @@ Rollen (Überschrift, unter der der Satz in der Antwort steht):
 - **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in zwanzig Blöcken angeboten: Z03, Z14, Z24, Z37 bis Z42 und Z43 bis Z53. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
 - **Zusammenhang der beiden Positionen:** Nur bei Paaren: der Satz verbindet die Änderungen beider Positionen; er erscheint nur, wenn genau dieses Paar gefragt wird, und braucht eine Brücke für jede Nummer.
 - **Vorgeschichte laut Kommentar, kein aktueller Entscheid:** Der Satz erzählt, was vorher war (ein Antrag, ein früherer Tarif, eine Empfehlung); er wird nie als Entscheid gezeigt. Die Beispiele in der Klammer sind keine abschliessende Liste. Ein eigenes Kästchen «Antrag» gibt es nicht: einen Antrag ordnen Sie hier ein.
-- **nicht zeigen:** Der Satz erscheint in keiner Antwort.
+- **nicht zeigen:** Der Satz erscheint für dieses Ziel nicht. Steht derselbe Satz auch bei einer anderen Position oder beim Paar, entscheiden Sie ihn dort in einem eigenen Block.
 
 ## 3. Die Quellen pro Block
 
