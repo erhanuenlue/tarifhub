@@ -755,6 +755,108 @@
    "before": "«Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.»",
    "after": null,
    "problems": []
+  },
+  {
+   "text_id": "T20",
+   "text": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    4
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung»",
+   "after": "«Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.»",
+   "problems": []
+  },
+  {
+   "text_id": "T21",
+   "text": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    4
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.»",
+   "after": "«In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»",
+   "problems": []
+  },
+  {
+   "text_id": "T22",
+   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    4
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»",
+   "after": "«Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.»",
+   "problems": []
+  },
+  {
+   "text_id": "T23",
+   "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    5
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Die Gründe für die Tarifsenkungen sind folgende: • Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht. • Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. • Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.»",
+   "after": "«Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.»",
+   "problems": []
+  },
+  {
+   "text_id": "T24",
+   "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    5
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.»",
+   "after": "«Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»",
+   "problems": []
+  },
+  {
+   "text_id": "T25",
+   "text": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.4",
+   "section_title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "pages": [
+    5
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»",
+   "after": null,
+   "problems": []
   }
  ],
  "rows": [
@@ -4298,8 +4400,1060 @@
     }
    ],
    "checksum": "0e57feea77b323ed"
+  },
+  {
+   "row_id": "Z37",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T20",
+   "unit_id": "2026-07-01/p4/s2.4/1@81",
+   "text": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 81,
+     "end": 568,
+     "sha256": "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-1"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-2"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-3"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "527c3dbefea8d7c7"
+  },
+  {
+   "row_id": "Z38",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T21",
+   "unit_id": "2026-07-01/p4/s2.4/1@569",
+   "text": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 569,
+     "end": 685,
+     "sha256": "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "d",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "shown": "Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "d-4700.00-1"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "4730d719297a0444"
+  },
+  {
+   "row_id": "Z39",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T22",
+   "unit_id": "2026-07-01/p4/s2.4/1@998",
+   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 998,
+     "end": 1075,
+     "sha256": "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "d",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "shown": "Der Satz daneben nennt 4700.00 mit der Bezeichnung «Auftragstaxe »: «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.»",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "d-4700.00-1"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "1cc55dee7961e7fa"
+  },
+  {
+   "row_id": "Z40",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T23",
+   "unit_id": "2026-07-01/p5/s2.4/3@0",
+   "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 0,
+     "end": 441,
+     "sha256": "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-1"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-2"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-3"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "733df8ac08fb0ec1"
+  },
+  {
+   "row_id": "Z41",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T24",
+   "unit_id": "2026-07-01/p5/s2.4/3@442",
+   "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 442,
+     "end": 547,
+     "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-1"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-2"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-3"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "cd6dc06fab320f2d"
+  },
+  {
+   "row_id": "Z42",
+   "target": [
+    "4700.00"
+   ],
+   "text_id": "T25",
+   "unit_id": "2026-07-01/p5/s2.4/3@680",
+   "text": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 680,
+     "end": 848,
+     "sha256": "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "4700.00": [
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 686,
+        "end": 997,
+        "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-1"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-2"
+     },
+     {
+      "kind": "e",
+      "position": "4700.00",
+      "carries": "c",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/3",
+        "start": 0,
+        "end": 164,
+        "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+       }
+      ],
+      "heading": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/1",
+        "start": 0,
+        "end": 80,
+        "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"
+       }
+      ],
+      "shown": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt 4700.00 mit der Bezeichnung «Auftragstaxe » (S. 4): «Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+      "cell": {
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "edition": "2026-07-01",
+       "sheet": "Deutsch",
+       "cell": "D1007",
+       "position_cell": "B1007",
+       "text": "Auftragstaxe "
+      },
+      "option": "e-4700.00-3"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 4700.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "4700.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "9f0ee0babebb81e6"
   }
  ],
  "lost": [],
- "sheet": "block1-0bc7a7becea7"
+ "sheet": "block1-27a2498b3571"
 }

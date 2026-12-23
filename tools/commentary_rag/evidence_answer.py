@@ -21,8 +21,9 @@ the object holds only
   failed, the cut or the place is not certain). A role notice carries that state as its case.
 
 The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``; the pair's
-elements last; each block's check after its elements. Which sentences were found, decided or
-blocked is shown only as these counts and classes: no text, page or row ID of a sentence that is
+elements last; each block's check after its elements. Within one role the sentences stand in the
+order of the commentary (``_place``), whatever the order of their rows. Which sentences were found,
+decided or blocked is shown only as these counts and classes: no text, page or row ID of a sentence that is
 not approved stands anywhere in the answer. The simple search
 (``SEARCH_WAY``) only records whether it found the parts of an approved sentence; it never decides
 what is shown.
@@ -108,18 +109,20 @@ NoticeCode = Literal[
     "search_unavailable",
 ]
 # the state of the check of one target's commentary sentences (``Check``), a closed list: the
-# block states it once, each role notice of that block carries it as its case
+# block states it once, each role notice of that block carries it as its case. It speaks of the rows
+# of that target («hierzu»), never of the whole sheet
 CHECK_STATES = {
     "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
     "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-    "complete": "Vollständig geprüft: jeder gefundene Satz wurde gelesen und entschieden",
-    "incomplete": "Unvollständig geprüft: nicht jeder gefundene Satz konnte vorgelegt oder entschieden werden",
+    "complete": "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
+    "incomplete": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
 }
 CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
-# the counts of a check, in the order the console shows them, with their fixed labels: the
-# sentences found, how each was decided, and why a sentence could not be put before the author
+# the counts of a check, in the order the console shows them, with their fixed labels: the target's
+# sentences on the approval sheet (not the commentary's, and not what the search ranked), how each
+# was decided, and why a sentence could not be put before the author
 CHECK_COUNTS = {
-    "found": "gefunden",
+    "found": "Sätze im Freigabebogen",
     "shown": "gezeigt",
     "not_shown": "gelesen und nicht gezeigt",
     "void": "freigegeben, passt nicht mehr zu den Quellen",
@@ -131,7 +134,8 @@ CHECK_COUNTS = {
 CHECK_HEADING = "Stand der Prüfung"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 # the notice that stands where a role has no approved sentence; "folge" has none: the approval sheet
-# offers it on declared rows only (approval_sheet.FOLLOW_UPS), so its absence says nothing
+# offers it on declared rows only (approval_sheet.FOLLOW_UPS and SECTION_SENTENCES), so its absence
+# says nothing
 _ROLE_NOTICE = {
     "grund": "no_reason",
     "inkrafttreten": "no_in_force",
@@ -781,6 +785,14 @@ def _order(passage_id: str) -> tuple:
     return (n.startswith("fn"), numbers, int(re.sub(r"\D", "", n) or 0))
 
 
+def _place(row: dict) -> tuple:
+    """Where an approved sentence begins in the reading order of its commentary: the page, then its
+    passage's place on that page (``_order``, which knows no page), then the start in the passage.
+    The edition comes first, so that sentences of two commentaries never mix."""
+    first = row["segments"][0]
+    return (first["edition"], first["page"], _order(first["passage_id"]), first["start"])
+
+
 def _occurrence(seg: dict, records: Mapping[str, dict]) -> int:
     """Which of the equal texts on its page the segment is, counted from 0 in reading order: the
     page view marks that one (``occurrence``), so a date sentence that stands twice on a page is
@@ -1246,7 +1258,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         check = _target_check([position], approvals, held)
         void = any(not held(r) for r in own)
         for role in ("grund", "inkrafttreten", "folge", "vorgeschichte"):
-            good = [r for r in own if r.get("role") == role and held(r)]
+            good = sorted((r for r in own if r.get("role") == role and held(r)), key=_place)
             if role == "inkrafttreten":
                 for change in changes(payload, start, end):
                     beside = [
@@ -1287,7 +1299,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             elements = []
             void = any(not held(r) for r in mine)
             for role in ("zusammenhang", "vorgeschichte"):
-                good = [r for r in mine if r.get("role") == role and held(r)]
+                good = sorted((r for r in mine if r.get("role") == role and held(r)), key=_place)
                 elements += [_card(r, records, search, lines) for r in good] or [
                     notice(_ROLE_NOTICE[role], check.state)
                 ]

@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 and 22 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 23 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -25,6 +25,8 @@ EVIDENCE = HERE.parent
 JUDGE = EVIDENCE / "2026-12-16-judge-v2"
 LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
+SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
+IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
 
 OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)
@@ -292,25 +294,37 @@ def sheet_rows() -> dict[str, dict]:
 
 
 def entry_17():
-    """Two states: 21 December, kept with the search comparison, and the sheet in effect since 22 December."""
-    states = {"21. Dezember": data(WAYS / "approvals-2026-12-21.json")["rows"], "22. Dezember": list(sheet_rows().values())}
-    then, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
-    same("entry 17: rows of the two states", list(then), list(now))
-    changed = [k for k in now if now[k] != then[k]]
+    """Three states: 21 and 22 December, each read from the copy kept of it, and the sheet in effect."""
+    states = {
+        "21. Dezember": data(WAYS / "approvals-2026-12-21.json")["rows"],
+        "22. Dezember": data(SENTENCES / "approvals-2026-12-22.json")["rows"],
+        IN_EFFECT: list(sheet_rows().values()),
+    }
+    first, second, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
+    same("entry 17: rows of the two dated states", list(first), list(second))
+    changed = [k for k in second if second[k] != first[k]]
     yield SECTION, f"Neu entschieden sind {len(changed)} Zeilen: {', '.join(changed)}"
+    # since 22 December rows were only added, behind the earlier ones, which hold every decision
+    same("entry 17: the rows of 22 December in the sheet in effect", list(now.items())[: len(second)], list(second.items()))
+    added = list(now)[len(second) :]
+    yield SECTION, f"Neu auf dem Bogen sind {len(added)} Zeilen: {', '.join(added)}"
     yield ROW, f"{len(now)} Zeilen"
     yield SECTION, f"{len(now)} Zeilen für vier Positionen"
+    shown = None
     for date, rows in states.items():
         status, c = Counter(r["status"] for r in rows), Counter(r["role"] for r in rows if r["status"] == "approved")
-        approved, hidden, blocked = status["approved"], status["nicht zeigen"], status["blocked"]
-        same("entry 17: every row is counted", approved + hidden + blocked, len(rows))
-        sentences = len({r["text_sha256"] for r in rows if r["status"] != "blocked"})
+        approved, hidden, blocked, undecided = (status[k] for k in ("approved", "nicht zeigen", "blocked", "undecided"))
+        same("entry 17: every row is counted", approved + hidden + blocked + undecided, len(rows))
+        sentences = len({r["text_sha256"] for r in rows if r["status"] in ("approved", "nicht zeigen")})
         yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
-        yield BOTH, f"{date}: {approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt"
+        left = f", {undecided} offen" if undecided else ""
+        yield BOTH, f"{date}: {approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt{left}"
         names = {"vorgeschichte": "Vorgeschichte", "grund": "Grund", "inkrafttreten": "Inkrafttreten", "folge": "Folge", "zusammenhang": "Zusammenhang"}
         same("entry 17: known roles", set(c) - set(names), set())
         yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in names.items() if c[role])
-        yield SECTION, f"{approved} seit dem {date}"
+        if approved != shown:
+            yield SECTION, f"{approved} seit dem {date}"
+        shown = approved
 
 
 def entry_21():
@@ -365,7 +379,20 @@ def entry_22():
         yield SECTION, f"| {question} | {complete} | {use} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21, 22)}
+def entry_23():
+    stated = text(EVIDENCE / "2026-12-23-section-sentences/urteil-erhan.md")
+    marks = [re.findall(rf"^ *{word}: (ja|nein)$", stated, flags=re.MULTILINE) for word in ("vollständig", "brauchbar")]
+    questions = re.findall(r"^\d\. Frage «(.+)»$", stated, flags=re.MULTILINE)
+    same("entry 23: answers judged", questions, ["4700.00", "Paar 4700.00 + 1368.00"])
+    verdicts = list(zip(questions, *marks, strict=True))
+    n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
+    yield BOTH, f"{n} Antworten"
+    yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
+    for question, complete, use in verdicts:
+        yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 24))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

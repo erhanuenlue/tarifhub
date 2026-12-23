@@ -491,6 +491,51 @@ def test_an_approved_follow_up_stands_after_the_entry_into_force_and_before_the_
     assert [(s.kind, s.page, s.find) for s in card.sources] == [("commentary_pdf", 6, [CUT])]
 
 
+# places of one commentary in its reading order: a page before the next, on a page its sections, then
+# its passages by number (10 after 2), the footnotes last, and within a passage the start
+READING_ORDER = [
+    ("p4/s2.9/3", 0), ("p4/s2.10/2", 0), ("p4/s2.10/2", 1), ("p4/s2.10/10", 0), ("p4/s2.1/fn1", 0),
+    ("p5/s2.1/1", 0), ("p10/s2.1/1", 0),
+]
+
+
+def ordered_records() -> tuple[dict, list[str]]:
+    texts = [f"Satz {n} zur Auftragstaxe: 4700.00 und 1368.00." for n in range(len(READING_ORDER))]
+    held: dict[str, dict] = {}
+    for (place, _), text in zip(READING_ORDER, texts, strict=True):
+        pid = f"{JUL}/{place}"
+        section = place.split("/")[1][1:]
+        held.setdefault(pid, rec(pid, "", section))
+        held[pid]["text"] = f"{held[pid]['text']} {text}".strip()
+    return {**RECORDS, **held}, texts
+
+
+@pytest.mark.parametrize("role", ["grund", "inkrafttreten", "folge", "vorgeschichte", "zusammenhang"])
+@pytest.mark.parametrize("shuffled", [[6, 5, 4, 3, 2, 1, 0], [3, 0, 6, 2, 5, 1, 4], [5, 4, 0, 2, 1, 6, 3]], ids=str)
+def test_within_a_role_the_sentences_stand_in_the_order_of_the_commentary_not_of_the_rows(role, shuffled) -> None:
+    records, texts = ordered_records()
+    target = ["1368.00", "4700.00"] if role == "zusammenhang" else ["4700.00"]
+    approvals = []
+    for n in shuffled:  # the approvals file's row order
+        pid = f"{JUL}/{READING_ORDER[n][0]}"
+        start = records[pid]["text"].index(texts[n])
+        sha = hashlib.sha256(texts[n].encode("utf-8")).hexdigest()
+        segment = {
+            "document_sha256": COMMENT, "edition": JUL, "section": records[pid]["section"], "page": records[pid]["page"],
+            "occurrence": 0, "passage_id": pid, "start": start, "end": start + len(texts[n]), "sha256": sha,
+        }
+        approvals.append({
+            "row_id": f"Z{len(approvals) + 1:02d}", "sheet": "test", "status": "approved", "comparison_key": KEY,
+            "target": target, "role": role, "changes": [change(p, "tax_points") for p in target], "segments": [segment],
+            "bridges": [{"kind": "a", "position": p} for p in target], "text_sha256": sha,
+        })
+    built = answer(target, approvals=approvals, records=records)
+    block = built.pair if role == "zusammenhang" else built.positions[0]
+    shown = [e for e in block.elements if e.kind == "commentary"]
+    assert [e.text for e in shown] == texts
+    assert {e.role for e in shown} == {role} and "approval_void" not in built.model_dump_json()
+
+
 def test_without_an_approved_follow_up_the_answer_has_no_card_and_no_notice_for_it() -> None:
     built = answer(["1368.00", "4700.00"], approvals=[GRUND_4700])
     assert "folge" not in built.model_dump_json() and "Folge und weiteres" not in built.model_dump_json()
@@ -935,6 +980,20 @@ def test_the_counts_and_cases_are_structured_and_the_texts_fixed() -> None:
     with pytest.raises(ValueError):  # only a role notice carries a case
         ea.Notice(code="value_unconfirmed", text=ea.NOTICES["value_unconfirmed"], check="complete",
                   check_text=ea.CHECK_STATES["complete"])
+
+
+def test_the_check_counts_the_sheet_and_not_what_a_search_found() -> None:
+    # the sheet is not the whole commentary, and what the search ranked is another thing: «gefunden»
+    # stands for neither in a check with sentences. A block speaks of its own rows («hierzu»): the
+    # sheet holds undecided or blocked rows of another target beside a complete one
+    assert ea.CHECK_COUNTS["found"] == "Sätze im Freigabebogen"
+    assert ea.CHECK_STATES["complete"] == "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden"
+    assert ea.CHECK_STATES["incomplete"] == (
+        "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
+    )
+    assert not [t for t in (*ea.CHECK_COUNTS.values(), ea.CHECK_STATES["complete"], ea.CHECK_STATES["incomplete"]) if "gefunden" in t]
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    assert 'export const FOUND_LABEL = "Unter den ersten zehn Suchtreffern";' in console and ea.SEARCH_K == 10
 
 
 def test_the_console_knows_the_same_check_states_and_count_labels() -> None:
