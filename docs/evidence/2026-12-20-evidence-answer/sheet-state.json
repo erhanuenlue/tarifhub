@@ -857,6 +857,142 @@
    "before": "«Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»",
    "after": null,
    "problems": []
+  },
+  {
+   "text_id": "T26",
+   "text": "Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+   "after": "«Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.»",
+   "problems": []
+  },
+  {
+   "text_id": "T27",
+   "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.»",
+   "after": "«Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.»",
+   "problems": []
+  },
+  {
+   "text_id": "T28",
+   "text": "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.»",
+   "after": "«Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.»",
+   "problems": []
+  },
+  {
+   "text_id": "T29",
+   "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»",
+   "after": "«Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.»",
+   "problems": []
+  },
+  {
+   "text_id": "T30",
+   "text": "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Zusätzlich wurden weitere Tariferhöhungen beantragt.»",
+   "after": "«Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.»",
+   "problems": []
+  },
+  {
+   "text_id": "T31",
+   "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.»",
+   "after": "«Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.»",
+   "problems": []
+  },
+  {
+   "text_id": "T32",
+   "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.»",
+   "after": "«Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.»",
+   "problems": []
+  },
+  {
+   "text_id": "T33",
+   "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+   "kind": "sentence",
+   "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "edition": "2026-07-01",
+   "document_title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026)",
+   "section": "2.5",
+   "section_title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs",
+   "pages": [
+    6
+   ],
+   "url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "before": "«Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.»",
+   "after": "«Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).»",
+   "problems": []
   }
  ],
  "rows": [
@@ -5452,8 +5588,1181 @@
     }
    ],
    "checksum": "9f0ee0babebb81e6"
+  },
+  {
+   "row_id": "Z43",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T26",
+   "unit_id": "2026-07-01/p6/s2.5/1@360",
+   "text": "Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 360,
+     "end": 470,
+     "sha256": "92b38014edbfde3f75411a1f16df1707f43287d0591771dc470c22d45ab22a73"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "72ff6296d7288ab2"
+  },
+  {
+   "row_id": "Z44",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T27",
+   "unit_id": "2026-07-01/p6/s2.5/1@471",
+   "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 471,
+     "end": 558,
+     "sha256": "bfc592080ac4f8b1c0d40f98c328ccf2fa3749e5ddc04dabb5d48f63898c1454"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "a06c6236212b688d"
+  },
+  {
+   "row_id": "Z45",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T28",
+   "unit_id": "2026-07-01/p6/s2.5/1@559",
+   "text": "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 559,
+     "end": 793,
+     "sha256": "b69036afc2906e0b8ddaae2ac8c9cc18999b5f3b267fc8e869c4fbef99683a56"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "ea098ef289b3a008"
+  },
+  {
+   "row_id": "Z46",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T10",
+   "unit_id": "2026-07-01/p6/s2.5/3@0",
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 0,
+     "end": 198,
+     "sha256": "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     },
+     {
+      "kind": "d",
+      "position": "1368.00",
+      "carries": "a",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/3",
+        "start": 199,
+        "end": 594,
+        "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+       }
+      ],
+      "shown": "Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»",
+      "option": "d-1368.00-1"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "7ae431ed9c4004e5"
+  },
+  {
+   "row_id": "Z47",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T29",
+   "unit_id": "2026-07-01/p6/s2.5/3@595",
+   "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 595,
+     "end": 647,
+     "sha256": "6efef2ce6a17b9ce29435481ec67c9718114cf3a88ab462418284accaf247e5c"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     },
+     {
+      "kind": "d",
+      "position": "1368.00",
+      "carries": "a",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/3",
+        "start": 199,
+        "end": 594,
+        "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+       }
+      ],
+      "shown": "Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»",
+      "option": "d-1368.00-1"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "2681f89c9edd1bb8"
+  },
+  {
+   "row_id": "Z48",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T30",
+   "unit_id": "2026-07-01/p6/s2.5/3@648",
+   "text": "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 648,
+     "end": 722,
+     "sha256": "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "1ee1adb14439100a"
+  },
+  {
+   "row_id": "Z49",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T12",
+   "unit_id": "2026-07-01/p6/s2.5/3@723",
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 723,
+     "end": 1009,
+     "sha256": "c09da7268030b666785f3122ae0151770a33bc3974bbd2ddb17520d3d7a292ed"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "bc8c6a0ad666f25d"
+  },
+  {
+   "row_id": "Z50",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T31",
+   "unit_id": "2026-07-01/p6/s2.5/4@0",
+   "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 0,
+     "end": 170,
+     "sha256": "ad670a4bf076e51ad795344fa25e34c7ab01611d3d279183202433326036bb3e"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "68c6abe68e06dc14"
+  },
+  {
+   "row_id": "Z51",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T32",
+   "unit_id": "2026-07-01/p6/s2.5/4@171",
+   "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 171,
+     "end": 311,
+     "sha256": "5f5f95bb0a695a20a239d5e74ec96a62942cd2cf9b6fd20a25c1987c542e71f1"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "6bd642f2e413d542"
+  },
+  {
+   "row_id": "Z52",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T33",
+   "unit_id": "2026-07-01/p6/s2.5/4@312",
+   "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 312,
+     "end": 409,
+     "sha256": "140a9785f7081b41b4b183040c9df9a6c3192b5998e9ec2f211022ad85f0ba6a"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "d3f15b874a270fa0"
+  },
+  {
+   "row_id": "Z53",
+   "target": [
+    "1368.00"
+   ],
+   "text_id": "T13",
+   "unit_id": "2026-07-01/p6/s2.5/4@410",
+   "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+   "segments": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.5",
+     "page": 6,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 410,
+     "end": 718,
+     "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4"
+    }
+   ],
+   "status": "open",
+   "problems": [],
+   "bridges": {
+    "1368.00": [
+     {
+      "kind": "b",
+      "position": "1368.00",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.5",
+        "page": 6,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p6/s2.5/1",
+        "start": 0,
+        "end": 359,
+        "sha256": "f1791a211d2988be6defaf7f8065e13b3c5332589e0ae719790d2eb9abda7db8"
+       }
+      ],
+      "shown": "Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»",
+      "option": "b-1368.00"
+     }
+    ]
+   },
+   "roles": [
+    {
+     "option": "grund",
+     "role": "grund",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Grund der Änderung"
+    },
+    {
+     "option": "inkrafttreten-taxpunkte",
+     "role": "inkrafttreten",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "for": "Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026",
+     "heading": "Inkrafttreten"
+    },
+    {
+     "option": "folge",
+     "role": "folge",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Folge und weiteres Vorgehen laut Kommentar"
+    },
+    {
+     "option": "vorgeschichte",
+     "role": "vorgeschichte",
+     "changes": [
+      {
+       "position": "1368.00",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      }
+     ],
+     "heading": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+    }
+   ],
+   "checksum": "23c78b5ba17e900a"
   }
  ],
  "lost": [],
- "sheet": "block1-27a2498b3571"
+ "sheet": "block1-a1acbf5c462f"
 }

@@ -110,12 +110,13 @@ NoticeCode = Literal[
 ]
 # the state of the check of one target's commentary sentences (``Check``), a closed list: the
 # block states it once, each role notice of that block carries it as its case. It speaks of the rows
-# of that target («hierzu»), never of the whole sheet
+# of that target («hierzu»), never of the whole sheet, and never says that an answer is complete against
+# the commentary: that is judged at the original (Erhan's finding of 23 December 2026)
 CHECK_STATES = {
     "not_checked": "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
     "nothing_found": "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-    "complete": "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
-    "incomplete": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
+    "complete": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+    "incomplete": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden",
 }
 CheckState = Literal["not_checked", "nothing_found", "complete", "incomplete"]
 # the counts of a check, in the order the console shows them, with their fixed labels: the target's
@@ -131,7 +132,7 @@ CHECK_COUNTS = {
     "page_check": "nicht vorlegbar: Seitenprüfung fehlgeschlagen",
     "cut": "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
 }
-CHECK_HEADING = "Stand der Prüfung"
+CHECK_HEADING = "Stand des Freigabebogens"
 _PAIR_ROLES = ("zusammenhang", "vorgeschichte")
 # the notice that stands where a role has no approved sentence; "folge" has none: the approval sheet
 # offers it on declared rows only (approval_sheet.FOLLOW_UPS and SECTION_SENTENCES), so its absence

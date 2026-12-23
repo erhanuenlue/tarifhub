@@ -1,14 +1,16 @@
 # Anleitung zum Freigabebogen Block 1
 
-Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-27a2498b3571` vom 22. Dezember 2026. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
+Diese Anleitung gehört zum Bogen `approval-sheet.md` in diesem Ordner, Fassung `block1-a1acbf5c462f` vom 23. Dezember 2026. Sie ändert keine Entscheidung und kein Kästchen; angekreuzt wird nur im Bogen. Gelesen werden dort nur die Zeilen `- [ ]`, die Sie zu `- [x]` machen. Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 Die Befehle unten laufen im Terminal aus dem Hauptordner des Repositorys (dort, wo `data/` liegt): zuerst `cd` in diesen Ordner. Die Originale liegen unter `data/raw/bag/` (Git ignoriert sie). Die PDF-Befehle öffnen Chrome auf der genannten Seite (`#page=`), die Excel-Befehle öffnen die Arbeitsmappe; die Zelle springen Sie dort mit «Gehe zu» (Ctrl+G) an. Öffnet Chrome nur Seite 1, tippen Sie die Seitenzahl in Chromes PDF-Leiste ein.
 
-**Neu in dieser Fassung: sechs neue Blöcke, Z37 bis Z42, alle zur Position 4700.00, am 23. Dezember 2026 entschieden** ([Nachweis](../2026-12-23-section-sentences.md)). Es sind die sechs ganzen Sätze im Haupttext von Abschnitt 2.4, die bisher auf keiner Zeile standen: drei auf S. 4 (Z37, Z38, Z39) und drei auf S. 5 (Z40, Z41, Z42). Der gespeicherte Änderungsbericht führt sie nicht als Fundstelle, weil sie weder die Nummer noch die Bezeichnung der Position noch das Inkrafttreten der Änderung nennen, und ihre Passagen nennen nicht beide Nummern eines Paars. Nur auf diesen zwei Wegen kam bisher ein Satz auf den Bogen. Im Bogen stehen die Blöcke am Ende der Position 4700.00, nach Z16, und ihre Sätze T20 bis T25 am Ende von Teil 1. Jeder war zu entscheiden wie jeder andere, auch «nicht zeigen» ist eine vollständige Antwort. Die anderen 36 Blöcke (31 entschieden, 5 gesperrt) haben dieselbe Prüfsumme wie in der Fassung `block1-0bc7a7becea7` und bleiben, wie sie sind.
+**Neu in dieser Fassung: elf neue Blöcke, Z43 bis Z53, alle zur Position 1368.00, am 23. Dezember 2026 entschieden.** Es sind die elf der zwanzig ganzen Sätze von Abschnitt 2.5 (S. 6), die für 1368.00 bisher auf keiner Zeile standen. Der gespeicherte Änderungsbericht führt sie für diese Position nicht als Fundstelle, und ihre Passagen nennen nicht beide Nummern eines Paars. Sie sind einzeln angemeldet, weil ihr Abschnitt von 1368.00 handelt. Im Bogen stehen die Blöcke am Ende der Position 1368.00, nach Z25. Acht Sätze sind neu (T26 bis T33, am Ende von Teil 1). Drei standen schon auf dem Bogen, bei 4700.00: T10 (Z10), T12 (Z12) und T13 (Z13). Jene Zeilen und Ihre Entscheide dort bleiben, bei 1368.00 entscheiden Sie den Satz für sich. Alle elf Blöcke bieten auch «Folge und weiteres Vorgehen laut Kommentar» an.
 
-Nicht auf dem Bogen sind von Abschnitt 2.4 der Titel, der nur als Brücke dient, die Teile der Tabelle auf S. 5 und die Fussnoten 2 (S. 4, ein Verweis auf die Website des BAG) und 3 (S. 5, ein Satz zum Basisjahr 2019). Fussnoten schneidet der Code nie in Sätze. Der übrige Kommentar steht nur so weit auf dem Bogen, wie die Zeilen Z01 bis Z36 reichen.
+**Z18 haben Sie am selben Tag neu entschieden.** Der Block hat sich nicht geändert. Er stand seit dem 20. Dezember auf «nicht zeigen» und gilt jetzt als Vorgeschichte. Alle zwölf Entscheide trafen Sie auf einer eigenen Seite, die jeden Satz im Original markiert und jede Rolle mit ihrer Definition zeigte. Ein Skript übertrug Ihre Kreuze unverändert in den Bogen. Die anderen 41 Blöcke (36 entschieden, 5 gesperrt) sind, wie sie waren, und alle 42 früheren Blöcke haben dieselbe Prüfsumme wie in der Fassung `block1-27a2498b3571`.
 
-Frühere Fassungen: `block1-edc1f020a919` und `block1-be20388a7a58` vom 20. Dezember 2026 (die zweite mit Brücke e), `block1-78cb5f3cf141` vom 21. Dezember 2026. In dieser waren Z04 und Z10 nicht mehr gesperrt, und Sie haben beide entschieden ([Nachweis](../2026-12-21-footnote-page-check.md)). `block1-0bc7a7becea7` vom 22. Dezember 2026 öffnete Z03, Z14 und Z24 wieder, weil sie zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» anbieten; Sie haben alle drei am selben Tag entschieden ([Nachweis](../2026-12-22-missing-sentences.md)). Teil 3 beschreibt Z04 und Z10 noch als gesperrt, Teil 4 auch Z05. Es gilt der Bogen.
+Der Bogen ist nicht der ganze Kommentar. Für 1368.00 enthält er jetzt jeden ganzen Satz von Abschnitt 2.5, für 4700.00 jeden ganzen Satz im Haupttext von Abschnitt 2.4. Nicht darauf sind die Titel, die nur als Brücke dienen, die Teile der Tabelle auf S. 5 und die Fussnoten 2 (S. 4, ein Verweis auf die Website des BAG), 3 (S. 5, ein Satz zum Basisjahr 2019) und 4 (S. 6, die Adresse der Medienmitteilung). Fussnoten schneidet der Code nie in Sätze.
+
+Frühere Fassungen: `block1-edc1f020a919` und `block1-be20388a7a58` vom 20. Dezember 2026 (die zweite mit Brücke e), `block1-78cb5f3cf141` vom 21. Dezember 2026. In dieser waren Z04 und Z10 nicht mehr gesperrt, und Sie haben beide entschieden ([Nachweis](../2026-12-21-footnote-page-check.md)). `block1-0bc7a7becea7` vom 22. Dezember 2026 öffnete Z03, Z14 und Z24 wieder, weil sie zusätzlich die Rolle «Folge und weiteres Vorgehen laut Kommentar» anbieten; Sie haben alle drei am selben Tag entschieden ([Nachweis](../2026-12-22-missing-sentences.md)). `block1-27a2498b3571` ergänzte die sechs ganzen Sätze im Haupttext von Abschnitt 2.4, die auf keiner Zeile standen, als Z37 bis Z42 bei 4700.00; Sie haben sie am 23. Dezember 2026 entschieden ([Nachweis](../2026-12-23-section-sentences.md)). Teil 3 beschreibt Z04 und Z10 noch als gesperrt, Teil 4 auch Z05. Es gilt der Bogen.
 
 ## 1. Was Sie pro Block entscheiden
 
@@ -68,10 +70,10 @@ Rollen (Überschrift, unter der der Satz in der Antwort steht):
 
 - **Grund der Änderung:** Der Satz sagt, warum der Wert oder Text dieser Position geändert wurde.
 - **Inkrafttreten:** Der Satz sagt, ab wann genau die im Kästchen genannte Änderung gilt; er steht nur neben dieser einen Änderung.
-- **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in neun Blöcken angeboten: Z03, Z14, Z24 und Z37 bis Z42. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
+- **Folge und weiteres Vorgehen laut Kommentar:** Der Satz sagt, was die Änderung dieser Position nach sich zieht oder was mit ihrem Tarif als Nächstes geschieht. In der Antwort steht er nach dem Inkrafttreten und vor der Vorgeschichte. **Grenze:** Die Rolle nennt weder den Grund noch den Beginn der Änderung. Sie gilt nur für eine einzelne Position, nicht für ein Paar, und wird nur in zwanzig Blöcken angeboten: Z03, Z14, Z24, Z37 bis Z42 und Z43 bis Z53. Ohne freigegebenen Satz zeigt die Antwort dazu keine Karte und keinen Hinweis.
 - **Zusammenhang der beiden Positionen:** Nur bei Paaren: der Satz verbindet die Änderungen beider Positionen; er erscheint nur, wenn genau dieses Paar gefragt wird, und braucht eine Brücke für jede Nummer.
 - **Vorgeschichte laut Kommentar, kein aktueller Entscheid:** Der Satz erzählt, was vorher war (ein Antrag, ein früherer Tarif, eine Empfehlung); er wird nie als Entscheid gezeigt. Die Beispiele in der Klammer sind keine abschliessende Liste. Ein eigenes Kästchen «Antrag» gibt es nicht: einen Antrag ordnen Sie hier ein.
-- **nicht zeigen:** Der Satz erscheint in keiner Antwort.
+- **nicht zeigen:** Der Satz erscheint für dieses Ziel nicht. Steht derselbe Satz auch bei einer anderen Position oder beim Paar, entscheiden Sie ihn dort in einem eigenen Block.
 
 ## 3. Die Quellen pro Block
 
@@ -345,6 +347,8 @@ Gespeicherte Passage `2026-07-01/p6/s2.5/2` (S. 6):
 - Brücke b-1368.00: Abschnittstitel auf S. 6
 
 ### Z18 · Position 1368.00 · Satz T07 · S. 6, Abschnitt 2.5
+
+Am 23. Dezember 2026 neu entschieden: Vorgeschichte statt «nicht zeigen». Der Block selbst ist unverändert.
 
 Satz, wie er gezeigt würde:
 
@@ -735,9 +739,189 @@ Gespeicherte Passage `2026-07-01/p5/s2.4/3` (S. 5):
 - Brücke e-4700.00-3: der Satz von Z03 auf S. 4, Passage `2026-07-01/p4/s2.4/3`
 - Bezeichnung, wie bei c: Analysenliste (Excel-Arbeitsmappe), Fassung vom 1. Juli 2026, Blatt Deutsch, Zellen B1007 und D1007 (gespeichert: «Auftragstaxe »): `open -a "Microsoft Excel" "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx"`
 
+### Z43 · Position 1368.00 · Satz T26 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/1` (S. 6):
+
+> 2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten. Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden. Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z44 · Position 1368.00 · Satz T27 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/1` (S. 6):
+
+> 2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten. Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden. Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z45 · Position 1368.00 · Satz T28 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/1` (S. 6):
+
+> 2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten. Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden. Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z46 · Position 1368.00 · Satz T10 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`. Derselbe Satz steht bei 4700.00 als Z10. Im Original steht im Satz ein hochgestelltes Fussnotenzeichen. Die gespeicherte Passage enthält es nicht, die Seitenprüfung hat es als Fussnote bestätigt.
+
+Satz, wie er im Bogen steht:
+
+> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025).
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/3` (S. 6):
+
+> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+- Brücke d-1368.00-1: der Satz von Z21 auf S. 6, Passage `2026-07-01/p6/s2.5/3`, direkt daneben
+
+### Z47 · Position 1368.00 · Satz T29 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Zusätzlich wurden weitere Tariferhöhungen beantragt.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/3` (S. 6):
+
+> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+- Brücke d-1368.00-1: der Satz von Z21 auf S. 6, Passage `2026-07-01/p6/s2.5/3`, direkt daneben
+
+### Z48 · Position 1368.00 · Satz T30 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/3` (S. 6):
+
+> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z49 · Position 1368.00 · Satz T12 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`. Derselbe Satz steht bei 4700.00 als Z12.
+
+Satz, wie er im Bogen steht:
+
+> Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/3` (S. 6):
+
+> Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025). Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse. Zusätzlich wurden weitere Tariferhöhungen beantragt. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel. Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z50 · Position 1368.00 · Satz T31 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/4` (S. 6):
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z51 · Position 1368.00 · Satz T32 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/4` (S. 6):
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z52 · Position 1368.00 · Satz T33 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`.
+
+Satz, wie er im Bogen steht:
+
+> Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/4` (S. 6):
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
+### Z53 · Position 1368.00 · Satz T13 · S. 6, Abschnitt 2.5
+
+Neu seit der Fassung `block1-a1acbf5c462f`. Derselbe Satz steht bei 4700.00 als Z13.
+
+Satz, wie er im Bogen steht:
+
+> Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).
+
+Gespeicherte Passage `2026-07-01/p6/s2.5/4` (S. 6):
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen. Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor. Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).
+
+- Original: Kommentar des BAG (PDF), Fassung vom 1. Juli 2026, `data/raw/bag/al/2026-07-01/Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf`, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+  - S. 6: `open -a "Google Chrome" "file://$PWD/data/raw/bag/al/2026-07-01/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"`
+- Brücke b-1368.00: Abschnittstitel auf S. 6
+
 ## 4. Die schnellste Reihenfolge
 
-**Nur die sechs neuen Blöcke:** S. 4 für Z37, Z38 und Z39, dann S. 5 für Z40, Z41 und Z42. Ihre Sätze stehen in keinem anderen Block. Die Liste unten gilt für die Blöcke Z01 bis Z36.
+**Nur die elf neuen Blöcke:** alle auf S. 6, Z43 bis Z53 in der Reihenfolge des Kommentars, dazu Z18. Drei Sätze stehen auch bei 4700.00: T10 (Z10, Z46), T12 (Z12, Z49) und T13 (Z13, Z53).
+
+**Die sechs Blöcke davor:** S. 4 für Z37, Z38 und Z39, dann S. 5 für Z40, Z41 und Z42. Ihre Sätze stehen in keinem anderen Block. Die Liste unten gilt für die Blöcke Z01 bis Z36.
 
 Mehrere Blöcke teilen sich einen Satz (eine Position, die andere Position, das Paar). Am schnellsten öffnen Sie jede Seite einmal, lesen jeden Satz einmal und entscheiden dann alle Blöcke dieses Satzes nacheinander. Die gesperrten Blöcke überspringen Sie; dort ist nichts anzukreuzen. Reihenfolge nach Seiten:
 

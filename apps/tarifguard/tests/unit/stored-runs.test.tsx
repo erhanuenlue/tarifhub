@@ -181,6 +181,10 @@ describe("a stored product run", () => {
     expect(answer.querySelector('[data-testid="text-difference"]')).toBeNull();
     expect(answer.querySelector('[data-testid="notice-check"]')).toBeNull();
     expect(answer.textContent).not.toContain(CHECK_HEADING);
+    // the line beside it names that block by its heading of today
+    expect(screen.getByTestId("stored-later").textContent).toBe(
+      "«Stand des Freigabebogens» und «Unterschied im Wortlaut» kamen erst nach diesem Lauf dazu; seine Antwort enthält sie nicht.",
+    );
     expect(answer.textContent).not.toContain(DIFFERENCE_HEADING);
   });
 

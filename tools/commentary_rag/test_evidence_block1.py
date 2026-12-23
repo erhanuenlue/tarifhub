@@ -32,12 +32,14 @@ STORED = {r["row_id"]: r["text"] for r in STATE["rows"]}
 TEXT_OF = {r["row_id"]: r["text_id"] for r in STATE["rows"]}
 IN_FORCE = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
 OF_21_DECEMBER = approval_sheet.OUT.parent / "2026-12-21-search-ways" / "approvals-2026-12-21.json"
+OF_23_DECEMBER = approval_sheet.OUT.parent / "2026-12-23-section-sentences" / "approvals-2026-12-23.json"
 
 # Erhan's decisions per answer, in the answer's fixed order (row IDs of the sheet)
 OUTLINE = {
     ("1368.00", "4700.00"): {
         "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
-                    "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z21"],
+                    "vorgeschichte Z18", "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z46", "vorgeschichte Z21",
+                    "vorgeschichte Z49", "vorgeschichte Z50", "vorgeschichte Z51", "vorgeschichte Z52"],
         "4700.00": ["value", "grund Z37", "grund Z38", "grund Z02", "grund Z04", "inkrafttreten Z05", "folge Z03",
                     "folge Z41", "folge Z42", "folge Z14", "vorgeschichte Z01", "vorgeschichte Z39", "vorgeschichte Z09",
                     "vorgeschichte Z10"],
@@ -174,7 +176,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 29, "nicht zeigen": 8, "blocked": 5})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 35, "nicht zeigen": 13, "blocked": 5})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -330,6 +332,88 @@ def test_the_six_stand_within_each_role_in_the_order_of_the_commentary() -> None
         assert [z for z in order if z not in SIX] == today[role]
 
 
+# the eleven rows of section 2.5 that SECTION_SENTENCES declares for 1368.00, all on p. 6. Z46, Z49 and Z53 have the
+# text of a 4700.00 row
+ELEVEN = [f"Z{n}" for n in range(43, 54)]
+ELEVEN_OPEN = evidence_fixtures.decided(approval_sheet.SHEET.read_text(encoding="utf-8"), dict.fromkeys(ELEVEN, ()))
+OFFERED_1368 = {r["row_id"]: r["bridges"]["1368.00"] for r in STATE["rows"] if r["row_id"] in ELEVEN}
+
+
+def with_the_eleven(ticks: dict[str, tuple[str, str]]) -> dict:
+    """The approvals of the shipped sheet, the eleven rows open but for these (TEST ticks): row to role and bridge."""
+    boxes = {
+        z: (f"bruecke.{bridge}", f"rolle.{ROLE_BOXES[role]}", "satz", *(["brueckensatz"] if bridge.startswith("d-") else []))
+        for z, (role, bridge) in ticks.items()
+    }
+    return approval_sheet.read(evidence_fixtures.decided(ELEVEN_OPEN, boxes), STATE)
+
+
+@pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
+def test_before_the_ticks_none_of_the_eleven_rows_of_section_2_5_brings_a_sentence_into_an_answer(asked) -> None:
+    undecided = with_the_eleven({})
+    assert undecided["rejected"] == []
+    assert {r["status"] for r in undecided["rows"] if r["row_id"] in ELEVEN} == {"undecided"}
+    built = answer(list(asked), undecided)
+    blocks = [*((b.position, b) for b in built.positions), *([("pair", built.pair)] if built.pair else [])]
+    for name, block in blocks:
+        shown = {row_of(e): e.text for e in block.elements if e.kind == "commentary"}
+        assert not set(shown) & set(ELEVEN)
+        # a text of two positions stands only where the other position's own row is approved
+        assert {z for z in ELEVEN if STORED[z] in shown.values()} == ({"Z46"} if name == "4700.00" else set())
+        assert name != "4700.00" or shown["Z10"] == STORED["Z46"]
+    assert "approval_void" not in built.model_dump_json()
+    # nothing else moved: with Z18 as it was, the answer is that of the 42 rows, the sheet's name apart
+    then = json.loads(OF_23_DECEMBER.read_text(encoding="utf-8"))
+    as_it_was = approval_sheet.read(evidence_fixtures.decided(ELEVEN_OPEN, {"Z18": ("rolle.nicht-zeigen",)}), STATE)
+
+    def elements(approvals: dict) -> str:
+        return json.dumps(elements_of(answer(list(asked), approvals)), ensure_ascii=False).replace(approvals["sheet"], "")
+
+    assert elements(as_it_was) == elements(then)
+
+
+@pytest.mark.parametrize("z", ELEVEN)
+def test_an_approved_sentence_of_the_eleven_is_the_only_gain_and_only_under_1368_00(z) -> None:
+    undecided = with_the_eleven({})
+    before = {asked: elements_of(answer(list(asked), undecided)) for asked in OUTLINE}
+    for role in ROLE_BOXES:
+        for bridge in OFFERED_1368[z]:
+            granted = with_the_eleven({z: (role, bridge["option"])})
+            assert granted["rejected"] == []
+            for asked in OUTLINE:
+                for name, elements in elements_of(answer(list(asked), granted)).items():
+                    gained = [e for e in elements if e not in before[asked][name]]
+                    assert [e for e in elements if e not in gained] == before[asked][name]  # nothing lost, nothing moved
+                    assert len(gained) == (name == "1368.00")  # not under 4700.00, not for the pair
+                    for card in gained:
+                        assert (card["role"], card["role_heading"]) == (role, ea.ROLE_HEADINGS[role])
+                        assert (card["positions"], card["text"]) == (["1368.00"], STORED[z])
+                        assert card["approval"] == f"{STATE['sheet']}:{z}"
+                        (shown,) = card["bridges"]
+                        assert (shown["kind"], shown["position"]) == (bridge["kind"], "1368.00")
+                        assert shown["text"] == " ".join(
+                            INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in bridge["segments"]
+                        )
+                        assert [(s["kind"], s["page"], s["find"]) for s in card["sources"]] == [("commentary_pdf", 6, [STORED[z]])]
+
+
+def test_the_eleven_stand_within_each_role_in_the_order_of_the_commentary() -> None:
+    # section 2.5 as the commentary prints it, by the rows of 1368.00
+    reading = ["Z43", "Z44", "Z45", "Z17", "Z18", "Z19", "Z20", "Z46", "Z21", "Z47", "Z48", "Z49", "Z50", "Z51", "Z52", "Z53",
+               "Z22", "Z23", "Z24", "Z25"]
+    text = " ".join(r["text"] for r in sorted(
+        (r for r in INPUTS["records"].values() if r["section"] == "2.5"), key=lambda r: (r["page"], ea._order(r["passage_id"]))
+    ))
+    places = [text.index(STORED[z][:60]) for z in reading]
+    assert places == sorted(places)
+    lines_ = [line.split() for line in OUTLINE[("1368.00",)]["1368.00"][1:]]
+    today = {role: [z for r, z in lines_ if r == role and z not in ELEVEN] for role in ROLE_BOXES}
+    for role in ROLE_BOXES:
+        built = answer(["1368.00"], with_the_eleven({z: (role, OFFERED_1368[z][-1]["option"]) for z in ELEVEN}))
+        shown = {r: [row_of(c) for c in cards(built) if c.role == r] for r in ROLE_BOXES}
+        assert shown == {**today, role: [z for z in reading if z in ELEVEN or z in today[role]]}
+
+
 def test_a_repeated_in_force_sentence_is_bound_to_its_own_section() -> None:
     # the same sentence stands on p. 4 at the end of 2.2 and again in 2.3 (and on p. 3 in 2.1)
     copies = sorted((r["page"], r["section"]) for r in INPUTS["records"].values() if IN_FORCE in r["text"])
@@ -407,7 +491,7 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 29
+    assert len(seen) == 35
 
 
 def test_the_three_sentences_of_22_december_stand_as_erhan_approved_them() -> None:
@@ -456,6 +540,41 @@ def test_the_sentences_of_section_2_4_stand_as_erhan_decided_them_on_23_december
         assert STORED["Z40"] not in text and as_printed("Z40") not in text  # «nicht zeigen»
 
 
+def test_the_sentences_of_section_2_5_stand_as_erhan_decided_them_on_23_december() -> None:
+    title = next(b["segments"][0] for b in OFFERED_1368["Z49"] if b["kind"] == "b")
+    heading = INPUTS["records"][title["passage_id"]]["text"][title["start"] : title["end"]]
+    assert heading.startswith("2.5 Position 1368.00 «")
+    # his ticks, all «Vorgeschichte»: the title of the section shows the link, for Z46 the sentence right after it
+    expected = {
+        "Z18": ("b", heading, "einzig im Neugeborenen-Screening Labor angeboten"),
+        "Z46": ("d", STORED["Z21"], "hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren"),
+        "Z49": ("b", heading, "scheint plausibel, jedoch nicht quantifizierbar"),
+        "Z50": ("b", heading, "einen hohen Anteil an Papierrechnungen"),
+        "Z51": ("b", heading, "2024 bei rund 78'000 Lebendgeburten"),
+        "Z52": ("b", heading, "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse"),
+    }
+    withheld = [z for z in ELEVEN if z not in expected]
+    assert withheld == ["Z43", "Z44", "Z45", "Z47", "Z48", "Z53"]  # «nicht zeigen»
+    for asked, built in ANSWERS.items():
+        blocks = {b.position: b for b in built.positions} | ({"pair": built.pair} if built.pair else {})
+        for name, block in blocks.items():
+            shown = {row_of(e): e for e in block.elements if e.kind == "commentary"}
+            assert {z for z in shown if z in (*expected, *ELEVEN)} == (set(expected) if name == "1368.00" else set())
+            texts = {e.text for e in shown.values()}
+            assert not [z for z in withheld if STORED[z] in texts]
+            if name == "4700.00":  # its rows with two of these texts are «nicht zeigen» since 20 December
+                assert STORED["Z12"] not in texts and STORED["Z13"] not in texts and shown["Z10"].text == STORED["Z46"]
+            if name != "1368.00":
+                continue
+            for z, (kind, bridge, part) in expected.items():
+                card = shown[z]
+                assert (card.role, card.positions, card.text) == ("vorgeschichte", ["1368.00"], STORED[z]) and part in card.text
+                assert card.role_heading == "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+                assert [(b.kind, b.position, b.text) for b in card.bridges] == [(kind, "1368.00", bridge)]
+                assert [(s.kind, s.page, s.find) for s in card.sources] == [("commentary_pdf", 6, [card.text])]
+                assert [(s.kind, s.page) for s in card.bridges[0].sources] == [("commentary_pdf", 6)]
+
+
 def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_section_bridge() -> None:
     # Z05, page 5: the sentence says «Diese Änderungen»; section 2.4's title names no position, and
     # the bridge Erhan confirmed is T02 of the same section (page 4), naming the Auftragstaxe
@@ -484,7 +603,7 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
 # found, shown, read and not shown, blocked by class; every other count is 0
 CHECKS = {
     "4700.00": ("incomplete", {"found": 22, "shown": 13, "not_shown": 6, "no_link": 3}),
-    "1368.00": ("complete", {"found": 9, "shown": 8, "not_shown": 1}),
+    "1368.00": ("complete", {"found": 20, "shown": 14, "not_shown": 6}),
     "1012.00": ("complete", {"found": 2, "shown": 2}),
     "1745.00": ("complete", {"found": 2, "shown": 2}),
     "pair-a": ("incomplete", {"found": 6, "shown": 3, "not_shown": 1, "no_link": 2}),

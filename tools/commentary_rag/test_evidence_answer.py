@@ -987,17 +987,30 @@ def test_the_check_counts_the_sheet_and_not_what_a_search_found() -> None:
     # stands for neither in a check with sentences. A block speaks of its own rows («hierzu»): the
     # sheet holds undecided or blocked rows of another target beside a complete one
     assert ea.CHECK_COUNTS["found"] == "Sätze im Freigabebogen"
-    assert ea.CHECK_STATES["complete"] == "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden"
+    assert ea.CHECK_STATES["complete"] == (
+        "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+    )
     assert ea.CHECK_STATES["incomplete"] == (
-        "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
+        "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden"
     )
     assert not [t for t in (*ea.CHECK_COUNTS.values(), ea.CHECK_STATES["complete"], ea.CHECK_STATES["incomplete"]) if "gefunden" in t]
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
     assert 'export const FOUND_LABEL = "Unter den ersten zehn Suchtreffern";' in console and ea.SEARCH_K == 10
 
 
+def test_no_fixed_text_of_the_answer_calls_it_complete_because_its_sheet_is_decided() -> None:
+    # Erhan's finding of 23 December 2026: the state describes the work on the sheet; whether an answer is
+    # complete against the original is judged apart
+    assert ea.CHECK_HEADING == "Stand des Freigabebogens"
+    texts = [ea.CHECK_HEADING, *ea.CHECK_STATES.values(), *ea.CHECK_COUNTS.values(), *ea.NOTICES.values()]
+    assert not [t for t in texts if "ollständig" in t]
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    assert "ollständig geprüft" not in console
+
+
 def test_the_console_knows_the_same_check_states_and_count_labels() -> None:
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    assert f'export const CHECK_HEADING = "{ea.CHECK_HEADING}";' in console
     for name, expected in (("CHECK_STATES", ea.CHECK_STATES), ("CHECK_COUNTS", ea.CHECK_COUNTS)):
         block = re.search(rf"export const {name} = \{{(.*?)\}} as const;", console, re.S)
         assert block is not None, name

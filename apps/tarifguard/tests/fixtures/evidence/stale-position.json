@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-29a635d944e14404",
+  "answer_id": "ea-922a8fa3232e4ac6",
   "revision": 1,
-  "created_at": "2026-12-22T23:01:39+00:00",
+  "created_at": "2026-12-23T15:30:53+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -197,7 +197,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z13",
+      "approval": "TEST-block1-a1acbf5c462f:Z13",
       "found": "nicht ermittelt"
      },
      {
@@ -302,7 +302,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z05",
+      "approval": "TEST-block1-a1acbf5c462f:Z05",
       "found": "nicht ermittelt"
      },
      {
@@ -377,7 +377,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z03",
+      "approval": "TEST-block1-a1acbf5c462f:Z03",
       "found": "nicht ermittelt"
      },
      {
@@ -388,12 +388,12 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
+      "check_text": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden"
      }
     ],
     "check": {
      "state": "incomplete",
-     "text": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
+     "text": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 22,
       "shown": 3,
@@ -430,9 +430,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-29a635d944e14404",
+  "answer_id": "ea-922a8fa3232e4ac6",
   "revision": 2,
-  "created_at": "2026-12-22T23:01:39+00:00",
+  "created_at": "2026-12-23T15:30:53+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -674,7 +674,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z13",
+      "approval": "TEST-block1-a1acbf5c462f:Z13",
       "found": "kein Teil"
      },
      {
@@ -779,7 +779,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z05",
+      "approval": "TEST-block1-a1acbf5c462f:Z05",
       "found": "kein Teil"
      },
      {
@@ -854,7 +854,7 @@
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
        }
       ],
-      "approval": "TEST-block1-27a2498b3571:Z03",
+      "approval": "TEST-block1-a1acbf5c462f:Z03",
       "found": "kein Teil"
      },
      {
@@ -865,12 +865,12 @@
       "column": null,
       "reference": null,
       "check": "incomplete",
-      "check_text": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden"
+      "check_text": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden"
      }
     ],
     "check": {
      "state": "incomplete",
-     "text": "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
+     "text": "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden",
      "counts": {
       "found": 22,
       "shown": 3,

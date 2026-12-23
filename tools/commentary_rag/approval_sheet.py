@@ -5,8 +5,8 @@ show, decided by Erhan, one tick at a time.
 (January to July 2026), the passages of its index revision, the checked commentary PDF's pages and
 the list workbook's rows. No model is called and no wording rule decides anything: a sentence is a
 candidate because its brief found it (``commentary``, ``content``, ``in_force``) or because its
-passage names both numbers of a demo pair; a sentence that neither way brings is on the sheet only
-where ``SECTION_SENTENCES`` declares it. It is cut by ``evidence_cut``; it is offered only with a
+passage names both numbers of a demo pair; a sentence that neither way brings to a position is a row
+of that position only where ``SECTION_SENTENCES`` declares it. It is cut by ``evidence_cut``; it is offered only with a
 bridge the data shows (a number in it, its section's title, the workbook's designation, the
 sentence right beside it carrying one of those, or, only where none of these exists, another
 sentence of its section carrying one of those while the section's title names no position). A
@@ -92,20 +92,25 @@ FOLLOW_UPS = (
 )
 
 class SectionSentence(NamedTuple):
-    """One sentence on the sheet that no brief hit and no pair passage brings (``candidates``): for a
-    single position, by the SHA-256 of its text, with the reason why it is put before Erhan."""
+    """One sentence for a single position that no brief hit and no pair passage brings to that position
+    (``candidates``), by the SHA-256 of its text, with the reason why it is put before Erhan. Another
+    position may have it as a candidate: the text then stands on the sheet once, with a row for each."""
 
     position: str
     text_sha256: str
     reason: str
 
 
-# The six whole sentences in the main text of section 2.4 that carry neither the number nor the
-# designation of 4700.00 nor its entry into force, so that neither way brought them. On 22 December 2026
-# Erhan missed the first of them, the agreement on «fees for service». Of the section's other units
-# without a row, the title is a bridge and never a row, and the pieces of the table on p. 5 stay out; its
-# footnotes are no units (evidence_cut). The declaration decides nothing: a sentence is shown only as
-# Erhan ticks it.
+# First, for 4700.00, the six whole sentences in the main text of section 2.4 that carry neither the
+# number nor the designation of 4700.00 nor its entry into force, so that neither way brought them. On 22
+# December 2026 Erhan missed the first of them, the agreement on «fees for service». Of the section's
+# other units without a row, the title is a bridge and never a row, and the pieces of the table on p. 5
+# stay out; its footnotes are no units (evidence_cut).
+# Then, for 1368.00, the eleven of the twenty whole sentences of section 2.5 that neither way brought to
+# that position. On 23 December 2026 Erhan missed four points of them in the answer to the pair. Three of
+# the eleven were on the sheet already, for 4700.00 only (Z10, Z12, Z13); those rows stay.
+# They are declared because their section is about the position, not because a search found them. The
+# declaration decides nothing: a sentence is shown only as Erhan ticks it.
 # Append only: the rows get their IDs in this order after every other row, and an approval and a stored
 # run name a row by its ID. An entry put before another or taken out would shift the IDs behind it.
 SECTION_SENTENCES = (
@@ -138,6 +143,61 @@ SECTION_SENTENCES = (
         "4700.00",
         "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec",
         "p. 5, 2.4: the project transAL-2, which sets new tariffs, goes on as planned",
+    ),
+    SectionSentence(
+        "1368.00",
+        "92b38014edbfde3f75411a1f16df1707f43287d0591771dc470c22d45ab22a73",
+        "p. 6, 2.5: how long newborn screening has existed in Switzerland, the section's first sentence",
+    ),
+    SectionSentence(
+        "1368.00",
+        "bfc592080ac4f8b1c0d40f98c328ccf2fa3749e5ddc04dabb5d48f63898c1454",
+        "p. 6, 2.5: what an early diagnosis is good for, between the sentences before and after it",
+    ),
+    SectionSentence(
+        "1368.00",
+        "b69036afc2906e0b8ddaae2ac8c9cc18999b5f3b267fc8e869c4fbef99683a56",
+        "p. 6, 2.5: the eleven diseases the screening finds and what it achieves",
+    ),
+    SectionSentence(
+        "1368.00",
+        "dae49d6984da06f5195aecc50aac8859807e961d47c4a497267dc6cc8b44c6fd",
+        "p. 6, 2.5: the round table's recommendation, to which the laboratory's application for 1368.00 refers",
+    ),
+    SectionSentence(
+        "1368.00",
+        "6efef2ce6a17b9ce29435481ec67c9718114cf3a88ab462418284accaf247e5c",
+        "p. 6, 2.5: further tariff increases applied for, right after the application for 1368.00",
+    ),
+    SectionSentence(
+        "1368.00",
+        "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a",
+        "p. 6, 2.5: the assessment of the increases applied for: not all are comprehensible and plausible",
+    ),
+    SectionSentence(
+        "1368.00",
+        "c09da7268030b666785f3122ae0151770a33bc3974bbd2ddb17520d3d7a292ed",
+        "p. 6, 2.5: the extra effort of the screening on registration, plausible but not quantifiable",
+    ),
+    SectionSentence(
+        "1368.00",
+        "ad670a4bf076e51ad795344fa25e34c7ab01611d3d279183202433326036bb3e",
+        "p. 6, 2.5: the applicants' share of paper invoices, the second part of that extra effort",
+    ),
+    SectionSentence(
+        "1368.00",
+        "5f5f95bb0a695a20a239d5e74ec96a62942cd2cf9b6fd20a25c1987c542e71f1",
+        "p. 6, 2.5: the number of births in 2019 and 2024, which the sentence after it draws on",
+    ),
+    SectionSentence(
+        "1368.00",
+        "140a9785f7081b41b4b183040c9df9a6c3192b5998e9ec2f211022ad85f0ba6a",
+        "p. 6, 2.5: fewer births raise the cost per analysis of the laboratory",
+    ),
+    SectionSentence(
+        "1368.00",
+        "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4",
+        "p. 6, 2.5: the EDI's decision to cut the order fee and ten other tariffs, repeated from section 2.4",
     ),
 )
 
@@ -450,8 +510,8 @@ def state(  # noqa: PLR0913 - the sheet's inputs, each from one place
     """The sheet's generated state: the texts once each, every target row with its card, bridges,
     roles and status (``open`` or ``blocked`` with its reasons), and the sheet's version. The rows of
     the declared section sentences come after all others, in the declared order. Each declared
-    follow-up must be exactly one open row, and each section sentence exactly one sentence that no
-    candidate row holds and one open row, else there is no state (ValueError)."""
+    follow-up must be exactly one open row, and each section sentence exactly one sentence that is no
+    candidate of its position and one open row, else there is no state (ValueError)."""
     declared = [((f.position,), f.text_sha256) for f in follow_ups]
     if len(set(declared)) != len(declared):
         raise ValueError("folge: doppelt angemeldet")
@@ -539,7 +599,8 @@ def _section_units(
 ) -> list[tuple[str, ec.Unit]]:
     """The one unit of the cut each declared section sentence names, in the declared order. An entry
     that names a position the sheet does not have, no sentence or more than one, one that is already
-    a candidate of any target, or an entry given twice raises ValueError."""
+    a candidate of the same position, or an entry given twice raises ValueError. A pair's candidates are
+    candidates of both its positions (``candidates``); one of another position alone is no obstacle."""
     out: list[tuple[str, ec.Unit]] = []
     for entry in declared:
         name = f"Zusatzsatz: {entry.position}, Text {entry.text_sha256[:12]}"
@@ -549,8 +610,8 @@ def _section_units(
         if len(units) != 1:
             raise ValueError(f"{name}: {'mehr als ein' if units else 'kein'} Satz des Kommentars hat diesen Text")
         (unit,) = units
-        if any(u.unit_id == unit.unit_id for candidates_ in found.values() for u in candidates_):
-            raise ValueError(f"{name}: steht schon auf dem Bogen")
+        if any(u.unit_id == unit.unit_id for u in found.get((entry.position,), ())):
+            raise ValueError(f"{name}: steht für diese Position schon auf dem Bogen")
         if any((p, u.unit_id) == (entry.position, unit.unit_id) for p, u in out):
             raise ValueError(f"{name}: doppelt angemeldet")
         out.append((entry.position, unit))

@@ -43,12 +43,13 @@ export const NOTICES = {
 export type NoticeCode = keyof typeof NOTICES;
 
 /** The state of the check of one target's commentary sentences, a closed list: each block states it
- * once, each role notice of the block carries it as its case (evidence_answer.CHECK_STATES). */
+ * once, each role notice of the block carries it as its case (evidence_answer.CHECK_STATES). It is the
+ * state of the approval sheet and never says that the answer is complete against the commentary. */
 export const CHECK_STATES = {
   not_checked: "Nicht geprüft: für diese Frage gibt es keinen Freigabebogen",
   nothing_found: "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage",
-  complete: "Vollständig geprüft: jeder Satz, der hierzu im Freigabebogen steht, wurde gelesen und entschieden",
-  incomplete: "Unvollständig geprüft: nicht jeder Satz, der hierzu im Freigabebogen steht, konnte vorgelegt oder entschieden werden",
+  complete: "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+  incomplete: "Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden",
 } as const;
 export type CheckState = keyof typeof CHECK_STATES;
 
@@ -64,10 +65,13 @@ export const CHECK_COUNTS = {
   cut: "nicht vorlegbar: Satzgrenze oder Stelle nicht sicher",
 } as const;
 export type CheckCountKey = keyof typeof CHECK_COUNTS;
-export const CHECK_HEADING = "Stand der Prüfung";
-/** Stands with the counts of a live answer: they count the approval sheet, not the commentary. */
+/** The label of the first count where it is 1: a matter of the page alone, the shared list stays as it is. */
+export const CHECK_FOUND_ONE = "Satz im Freigabebogen";
+export const CHECK_HEADING = "Stand des Freigabebogens";
+/** Stands with the counts of a live answer: what they do not say. They count the approval sheet, not the
+ * commentary; whether the answer is complete is judged at the original. */
 export const CHECK_SCOPE =
-  "Der Freigabebogen umfasst nicht den ganzen Kommentar: Ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt.";
+  "Das sagt nicht, ob die Antwort inhaltlich vollständig ist. Der Bogen umfasst nicht den ganzen Kommentar, und ein Satz, der nicht im Bogen steht, ist hier nicht mitgezählt. Massgebend ist das Original des BAG.";
 /** The notices that stand where a role has no approved sentence: only they carry a case. The role
  * folge has none, because the approval sheet offers it on single rows only. */
 export const ROLE_NOTICES: NoticeCode[] = ["no_reason", "no_in_force", "no_connection", "no_history"];

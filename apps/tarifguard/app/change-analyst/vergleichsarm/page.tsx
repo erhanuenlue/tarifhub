@@ -223,7 +223,7 @@ export default function ComparisonArmPage() {
               setSelected(null);
             }}
             aria-label="Gespeicherter Vergleich"
-            className="rounded-md border border-line bg-card px-2 py-1.5 text-navy"
+            className="max-w-full rounded-md border border-line bg-card px-2 py-1.5 text-navy"
           >
             {comparisons.map((c) => (
               <option key={c.comparison_key} value={c.comparison_key}>
@@ -448,31 +448,33 @@ function Sources({ result }: { result: BriefResponse }) {
   return (
     <section className="space-y-2 rounded-lg border border-line bg-card p-5" data-testid="sources">
       <h2 className="text-sm font-semibold text-navy">Quellen dieses Briefs</h2>
-      <table className="w-full text-left text-xs">
-        <thead className="uppercase text-muted">
-          <tr>
-            <th className="py-1 pr-3">Rolle</th>
-            <th className="py-1 pr-3">Fassung</th>
-            <th className="py-1">Datei und SHA-256</th>
-          </tr>
-        </thead>
-        <tbody>
-          {result.brief.sources.map((s) => (
-            <tr key={s.sha256} className="border-t border-line align-top">
-              <td className="py-1.5 pr-3 text-body">{ROLE_LABELS[s.role] ?? s.role}</td>
-              <td className="py-1.5 pr-3 text-body">{longDate(s.edition)}</td>
-              <td className="py-1.5">
-                <a href={"/api/analyst/sources/" + s.sha256} className="text-blue underline underline-offset-2 hover:text-navy">
-                  {s.path.split("/").pop()}
-                </a>
-                <span className="block font-mono text-muted" title={s.sha256}>
-                  {s.sha256.slice(0, 16)}…
-                </span>
-              </td>
+      <div className="overflow-x-auto">
+        <table className="w-full text-left text-xs">
+          <thead className="uppercase text-muted">
+            <tr>
+              <th className="py-1 pr-3">Rolle</th>
+              <th className="py-1 pr-3">Fassung</th>
+              <th className="py-1">Datei und SHA-256</th>
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {result.brief.sources.map((s) => (
+              <tr key={s.sha256} className="border-t border-line align-top">
+                <td className="py-1.5 pr-3 text-body">{ROLE_LABELS[s.role] ?? s.role}</td>
+                <td className="py-1.5 pr-3 text-body">{longDate(s.edition)}</td>
+                <td className="py-1.5">
+                  <a href={"/api/analyst/sources/" + s.sha256} className="text-blue underline underline-offset-2 hover:text-navy">
+                    {s.path.split("/").pop()}
+                  </a>
+                  <span className="block font-mono text-muted" title={s.sha256}>
+                    {s.sha256.slice(0, 16)}…
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </section>
   );
 }

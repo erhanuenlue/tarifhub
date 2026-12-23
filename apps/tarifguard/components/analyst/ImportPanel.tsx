@@ -171,14 +171,14 @@ export function ImportPanel({
           </p>
           <ol className="space-y-1 text-sm">
             {job.steps.map((s) => (
-              <li key={s.step} className="grid grid-cols-[1.5rem_14rem_8rem_1fr] items-baseline gap-2" data-testid={"step-" + s.step}>
+              <li key={s.step} className="grid grid-cols-[1.5rem_1fr] items-baseline gap-x-2 sm:grid-cols-[1.5rem_14rem_8rem_1fr] sm:gap-2" data-testid={"step-" + s.step}>
                 <span className="text-xs text-muted">{STEPS_ORDER.indexOf(s.step) + 1}.</span>
                 <span className="text-body">{s.label}</span>
-                <span className={"text-xs font-medium " + (TONE[s.status] ?? "text-muted")}>
+                <span className={"max-sm:col-start-2 text-xs font-medium " + (TONE[s.status] ?? "text-muted")}>
                   {STEP_STATUS_LABELS[s.status] ?? s.status}
                   {s.seconds !== undefined ? " · " + s.seconds + " s" : ""}
                 </span>
-                <span className="text-xs text-muted">
+                <span className="max-sm:col-start-2 text-xs text-muted">
                   {stepSummary(s)}
                   {s.status === "failed" && typeof s.detail === "string" ? " " + s.detail : ""}
                 </span>

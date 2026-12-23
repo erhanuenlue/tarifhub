@@ -102,6 +102,9 @@ vom 22. Dezember. 1368.00 allein hat er am 23. Dezember nicht neu beurteilt
 
 Beides ist auf Erhans Entscheid in PR #250 nicht behoben.
 
+Nachtrag vom 23. Dezember, später am Tag: Was seither mit beiden Punkten geschah, steht unter
+[Die elf fehlenden Sätze von Abschnitt 2.5](2026-12-23-section-2-5.md).
+
 **1. Vier Lücken aus Abschnitt 2.5 (S. 6).** Drei betreffen Sätze, die für 1368.00 auf keiner Zeile stehen, aus demselben Grund wie
 die sechs Sätze oben. Die vierte betrifft einen Satz, der auf «nicht zeigen» steht.
 
@@ -127,7 +130,8 @@ der Befund besteht trotzdem.
   teilen, würde den Text freigegebener Zeilen ändern, und Z23 und Z35 stehen in gespeicherten Läufen. Darum die feste Zeile darunter.
 - **Der Satz zu transAL-2 (Z42) spricht von allen Positionen der Liste ausser den Schnellen Analysen.** Er nennt weder 4700.00 noch
   einen Termin. Die Verbindung zeigt nur die Abschnittsbrücke, und die Antwort sagt das.
-- **Die Zählung kennt keine Einzahl.** Beim Paar 1012.00 und 1745.00 steht «1 Sätze im Freigabebogen».
+- **Die Zählung kennt keine Einzahl.** Beim Paar 1012.00 und 1745.00 steht «1 Sätze im Freigabebogen». Nachtrag vom 23. Dezember,
+  später am Tag: Dort steht jetzt [«1 Satz im Freigabebogen»](2026-12-23-section-2-5.md#was-sich-geandert-hat).
 
 ## Frühere Messungen und gespeicherte Läufe
 
