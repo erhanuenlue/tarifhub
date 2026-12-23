@@ -517,7 +517,8 @@ def test_a_declared_sentence_that_is_not_one_new_open_row_stops_the_build() -> N
         (added("4700.00", f"2.4 {E_TITLE}"), "kein Satz"),  # a heading is no sentence
         (added("4700.00", E_SAVE), "schon"),  # the brief brings it already
         (added("4700.00", LAB), "schon"),  # the pair passage brings it already
-        (added("1368.00", CUT), "schon"),  # a candidate of 4700.00 only: its row and text exist
+        (added("1368.00", LAB), "schon"),  # to both positions of the pair
+        (added("1368.00", ASKED), "schon"),  # its own position's brief brings it
         (added("1368.00", E_TABLE), "nicht offen"),  # section 2.4 shows no link to 1368.00
         (added("4710.00", E_TABLE), "keine Position"),  # not a position of the sheet
     ):
@@ -525,6 +526,30 @@ def test_a_declared_sentence_that_is_not_one_new_open_row_stops_the_build() -> N
             body24(added=(added("4700.00", E_DECIDED), wrong))
     with pytest.raises(ValueError, match="Zusatzsatz: .*doppelt"):
         body24(added=(added("4700.00", E_DECIDED), added("4700.00", E_DECIDED)))
+
+
+def test_a_declared_sentence_may_be_a_candidate_of_another_position_and_keeps_its_one_text() -> None:
+    # CUT is a row of 4700.00 by that position's brief; to 1368.00 no brief and no pair passage brings it
+    plain = body24()
+    theirs = offered(plain, CUT)
+    assert [r["target"] for r in plain["rows"] if r["text"] == CUT] == [["4700.00"]]
+    new = body24(added=(added("1368.00", CUT),))
+    n = len(plain["rows"])
+    assert (new["rows"][:n], new["texts"]) == (plain["rows"], plain["texts"])  # no second text entry
+    (row,) = new["rows"][n:]
+    assert (row["row_id"], row["target"], row["status"]) == (f"Z{n + 1:02d}", ["1368.00"], "open")
+    assert (row["text_id"], row["segments"]) == (theirs["text_id"], theirs["segments"])
+    # its links and its changes are those of its own position, none of the other's
+    assert [b["option"] for b in row["bridges"]["1368.00"]] == ["b-1368.00"] and list(row["bridges"]) == ["1368.00"]
+    assert {c["position"] for r in row["roles"] for c in r["changes"]} == {"1368.00"}
+    # each of the two rows is decided by its own ticks only
+    text = ticked(sheet.render(new), f"{theirs['row_id']}.bruecke.c-4700.00", f"{theirs['row_id']}.rolle.grund", f"{theirs['row_id']}.satz")
+    status = {r["row_id"]: r["status"] for r in sheet.read(text, new)["rows"]}
+    assert (status[theirs["row_id"]], status[row["row_id"]]) == ("approved", "undecided")
+    both = sheet.read(ticked(text, f"{row['row_id']}.rolle.nicht-zeigen"), new)["rows"]
+    assert {r["row_id"]: r["status"] for r in both if r["row_id"] in (theirs["row_id"], row["row_id"])} == {
+        theirs["row_id"]: "approved", row["row_id"]: "nicht zeigen",
+    }
 
 
 def test_a_declared_text_that_stands_twice_or_fails_its_page_stops_the_build() -> None:

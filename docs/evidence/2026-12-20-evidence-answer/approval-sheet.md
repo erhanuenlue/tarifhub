@@ -1,6 +1,6 @@
 # Freigabebogen Block 1: Belegantwort Januar → Juli 2026
 
-Fassung `block1-27a2498b3571`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
+Fassung `block1-a1acbf5c462f`. Erstellt ohne Modell aus dem gespeicherten Vergleich `c0df10eba550` (Passagenindex analyst_index_v3, Revision 1, Briefe Version 5).
 
 ## So kreuzen Sie an
 
@@ -9,7 +9,7 @@ Fassung `block1-27a2498b3571`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - «nicht zeigen» und Blöcke ohne Kreuz geben nichts frei.
 - Ein Block, dessen Prüfsumme nicht mehr stimmt, wird abgelehnt: bitte nur die Kästchen ändern.
 - Die Rolle sagt, wofür der Satz in der Antwort steht. Inkrafttreten gilt nur für die genannte Änderung; Zusammenhang nur für genau dieses Paar.
-- Umfang: 37 Entscheidungen zu 25 verschiedenen Sätzen, 5 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 35 Minuten.
+- Umfang: 48 Entscheidungen zu 33 verschiedenen Sätzen, 5 gesperrte Zeilen ohne Kästchen. Lesezeit ehrlich geschätzt: etwa 45 Minuten.
 - Wenn Sie fertig sind, schreiben Sie in der Sitzung «Freigaben fertig».
 
 ## Teil 1: Die Sätze, jeder einmal
@@ -213,6 +213,70 @@ Fassung `block1-27a2498b3571`. Erstellt ohne Modell aus dem gespeicherten Vergle
 - Davor: «Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.»
 - Danach: nichts im Abschnitt
 - Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 5, Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5), SHA-256 `fe1856df9f7d`
+
+### T26 · S. 6, Abschnitt 2.5
+
+> Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.
+
+- Davor: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- Danach: «Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T27 · S. 6, Abschnitt 2.5
+
+> Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.
+
+- Davor: «Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.»
+- Danach: «Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T28 · S. 6, Abschnitt 2.5
+
+> Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.
+
+- Davor: «Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.»
+- Danach: «Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T29 · S. 6, Abschnitt 2.5
+
+> Zusätzlich wurden weitere Tariferhöhungen beantragt.
+
+- Davor: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
+- Danach: «Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T30 · S. 6, Abschnitt 2.5
+
+> Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.
+
+- Davor: «Zusätzlich wurden weitere Tariferhöhungen beantragt.»
+- Danach: «Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T31 · S. 6, Abschnitt 2.5
+
+> Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.
+
+- Davor: «Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.»
+- Danach: «Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T32 · S. 6, Abschnitt 2.5
+
+> Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.
+
+- Davor: «Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.»
+- Danach: «Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
+
+### T33 · S. 6, Abschnitt 2.5
+
+> Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.
+
+- Davor: «Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.»
+- Danach: «Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).»
+- Quelle: Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 336 vom 24. Juni 2026), Fassung vom 1. Juli 2026, S. 6, Abschnitt 2.5 «Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs», [Original öffnen](https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=6), SHA-256 `fe1856df9f7d`
 
 ## Teil 2: Die Entscheidungen, pro Ziel
 
@@ -884,6 +948,252 @@ Bestätigung:
 
 - [x] Z25.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z25.brueckensatz: Brückensatz stimmt
+
+#### Z43 · Satz T26 · S. 6
+
+Prüfsumme: `72ff6296d7288ab2`
+
+Satz T26: beginnt «Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z43.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z43.rolle.grund: Grund der Änderung
+- [ ] Z43.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z43.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z43.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z43.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z43.satz: Anfang und Ende des Satzes stimmen
+
+#### Z44 · Satz T27 · S. 6
+
+Prüfsumme: `a06c6236212b688d`
+
+Satz T27: beginnt «Je früher die Erkrankungen erkannt werden, desto früher kann gezielt …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z44.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z44.rolle.grund: Grund der Änderung
+- [ ] Z44.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z44.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z44.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z44.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z44.satz: Anfang und Ende des Satzes stimmen
+
+#### Z45 · Satz T28 · S. 6
+
+Prüfsumme: `ea098ef289b3a008`
+
+Satz T28: beginnt «Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z45.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z45.rolle.grund: Grund der Änderung
+- [ ] Z45.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z45.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z45.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z45.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z45.satz: Anfang und Ende des Satzes stimmen
+
+#### Z46 · Satz T10 · S. 6
+
+Prüfsumme: `7ae431ed9c4004e5`
+
+Satz T10: beginnt «Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z46.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [ ] Z46.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
+
+Rolle (genau eine):
+
+- [ ] Z46.rolle.grund: Grund der Änderung
+- [ ] Z46.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z46.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z46.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z46.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z46.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z46.brueckensatz: Brückensatz stimmt
+
+#### Z47 · Satz T29 · S. 6
+
+Prüfsumme: `2681f89c9edd1bb8`
+
+Satz T29: beginnt «Zusätzlich wurden weitere Tariferhöhungen beantragt.»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z47.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [ ] Z47.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
+
+Rolle (genau eine):
+
+- [ ] Z47.rolle.grund: Grund der Änderung
+- [ ] Z47.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z47.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z47.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z47.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z47.satz: Anfang und Ende des Satzes stimmen
+- [ ] Z47.brueckensatz: Brückensatz stimmt
+
+#### Z48 · Satz T30 · S. 6
+
+Prüfsumme: `1ee1adb14439100a`
+
+Satz T30: beginnt «Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z48.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z48.rolle.grund: Grund der Änderung
+- [ ] Z48.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z48.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z48.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z48.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z48.satz: Anfang und Ende des Satzes stimmen
+
+#### Z49 · Satz T12 · S. 6
+
+Prüfsumme: `bc8c6a0ad666f25d`
+
+Satz T12: beginnt «Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z49.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z49.rolle.grund: Grund der Änderung
+- [ ] Z49.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z49.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z49.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z49.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z49.satz: Anfang und Ende des Satzes stimmen
+
+#### Z50 · Satz T31 · S. 6
+
+Prüfsumme: `68c6abe68e06dc14`
+
+Satz T31: beginnt «Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z50.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z50.rolle.grund: Grund der Änderung
+- [ ] Z50.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z50.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z50.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z50.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z50.satz: Anfang und Ende des Satzes stimmen
+
+#### Z51 · Satz T32 · S. 6
+
+Prüfsumme: `6bd642f2e413d542`
+
+Satz T32: beginnt «Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z51.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z51.rolle.grund: Grund der Änderung
+- [ ] Z51.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z51.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z51.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z51.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z51.satz: Anfang und Ende des Satzes stimmen
+
+#### Z52 · Satz T33 · S. 6
+
+Prüfsumme: `d3f15b874a270fa0`
+
+Satz T33: beginnt «Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z52.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z52.rolle.grund: Grund der Änderung
+- [ ] Z52.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z52.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z52.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z52.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z52.satz: Anfang und Ende des Satzes stimmen
+
+#### Z53 · Satz T13 · S. 6
+
+Prüfsumme: `23c78b5ba17e900a`
+
+Satz T13: beginnt «Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, …»
+
+Brücke (genau eine pro Position):
+
+- [ ] Z53.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+
+Rolle (genau eine):
+
+- [ ] Z53.rolle.grund: Grund der Änderung
+- [ ] Z53.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
+- [ ] Z53.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
+- [ ] Z53.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z53.rolle.nicht-zeigen: nicht zeigen
+
+Bestätigung:
+
+- [ ] Z53.satz: Anfang und Ende des Satzes stimmen
 
 ### Position 1012.00
 
