@@ -495,9 +495,10 @@ def fresh_statements(rows: dict[str, dict]) -> list[dict]:
         run, by_code = runs[m["run"]], m["released by today's gate"] and not m["second judge asked"]
         shown = {c["index"]: c["confirmed_by"] for c in run["shown"]}
         same(f"entry 25: row {row} in key and run record", (m["released"], by_code), (m["index"] in shown, shown.get(m["index"]) == "brief"))
-        support = {judge for judge, v in run["verdicts"][f"claims:{m['index']}"].items() if v["relation"] == "supports"}
+        first = run["verdicts"].get(f"claims:{m['index']}", {})  # what the two judges of the first check said, if asked
+        support = {judge for judge, v in first.items() if v["relation"] == "supports"}
         asked = " und ".join(run["positions"])
-        made.append({**m, "row": row, "verdict": rows[row]["verdict"], "by_code": by_code, "support": support, "question": asked})
+        made.append({**m, "row": row, "verdict": rows[row]["verdict"], "by_code": by_code, "first asked": bool(first), "support": support, "question": asked})
     return made
 
 
@@ -509,12 +510,14 @@ def per_route(made: list[dict]):
         size, shown, kept = (f"{len(group)} ({len({m['row'] for m in group})})" for group in (mine, out, held))
         yield SECTION, f"| {label} | {size} | {shown} | {counted(out)} | {kept} | {counted(held)} |"
         yield SECTION, f"| {label} | {share(len(flawed(out)), len(out))} | {share(len(held) - len(flawed(held)), len(held))} |"
-        # each check over the statements it was asked about; what the code released is a group of its own
-        first, second = [m for m in mine if not m["by_code"]], [m for m in mine if m["second judge asked"]]
+        # each check over the statements it was asked about; where the code had confirmed one, the first check did not decide
+        asked = [m for m in mine if m["first asked"]]
+        first, second = [m for m in asked if not m["by_code"]], [m for m in mine if m["second judge asked"]]
         code = [m for m in mine if m["by_code"]]
         by_first = share(sum(m["released by today's gate"] for m in flawed(first)), len(flawed(first)))
         by_second = share(sum(m["released"] for m in flawed(second)), len(flawed(second)))
-        yield SECTION, f"| {label} | {len(first)} | {by_first} | {len(second)} | {by_second} | {share(len(flawed(code)), len(code))} |"
+        by_code = share(len(flawed(code)), len(code))
+        yield SECTION, f"| {label} | {len(asked)} | {len(first)} | {by_first} | {len(second)} | {by_second} | {by_code} |"
         if label != "Zusammen":
             n, name = len(flawed(first)), label if label == "Claude" else label.lower()
             yield OPENING, f"| Eintrag 25, {name} | erste Prüfung | {n} {'Aussage' if n == 1 else 'Aussagen'} | {by_first}; mit V1b {by_second} |"
@@ -528,6 +531,9 @@ def entry_25():
     kept = sum(bool(r["from"]) for r in rows.values())
     yield BOTH, f"{len(made)} Aussagen in {len(rows)} Zeilen"
     yield SECTION, f"{len(rows) - kept} Zeilen beurteilte er am 23. Dezember neu, {kept} behält sein Urteil"
+    answers = {run["run_id"]: run["answer"] for run in data(FRESH / "runs.json")["runs"]}
+    yield SECTION, f"Die {sum(len(answers[run]['missing_evidence']) for run in {m['run'] for m in made})} Einträge derselben Antworten"
+    yield SECTION, f"auch die {sum(m['by_code'] and m['first asked'] for m in made)} Aussagen, die der Code"
     yield SECTION, f"Zu beiden Routen gehören {sum(len({m['route'] for m in made if m['row'] == n}) > 1 for n in rows)} Zeilen"
     yield BOTH, three(Counter(m["verdict"] for m in made))
     yield from per_route(made)
@@ -547,12 +553,12 @@ def entry_25():
     for m in lost:
         by = "zweite Prüfung" if m in by_second else f"erste Prüfung, nur {' und '.join(m['support'])} stimmte zu"
         yield SECTION, f"| {m['row']} | {'Claude' if m['route'] == 'claude' else 'Lokal'}, {m['question']} | {by}"
-    answers = defaultdict(list)
+    by_run = defaultdict(list)
     for m in made:
-        answers[m["run"]].append(m)
-    (silent,) = [answer for answer in answers.values() if not any(m["released"] for m in answer)]
+        by_run[m["run"]].append(m)
+    (silent,) = [mine for mine in by_run.values() if not any(m["released"] for m in mine)]
     supported = share(len(silent) - len(flawed(silent)), len(silent))
-    yield SECTION, f"In 1 von {len(answers)} Läufen erschien keine Aussage, obwohl {supported} voll belegt waren"
+    yield SECTION, f"In 1 von {len(by_run)} Läufen erschien keine Aussage, obwohl {supported} voll belegt waren"
     bad = flawed(made)
     same("entry 25: insufficiently supported statements the first check let through", [m["row"] for m in bad if m["released by today's gate"]], [])
     yield SECTION, (

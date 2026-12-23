@@ -632,8 +632,9 @@ Erhan.
   [leerer Bogen](2026-12-17-judge-v2-evaluation/live/blind-sheet.md),
   [Schlüssel](2026-12-17-judge-v2-evaluation/live/blind-sheet-key.json), [Urteile als Datei](human-ratings/open-sheets-erhan.json) und
   [Evidenzseite](2026-12-17-judge-v2-evaluation.md#live-eight-runs-in-enforced).
-- **Umfang:** 32 Aussagen in 30 Zeilen, freigegeben oder nicht: alles, was die Modelle in sechs echten Läufen zu drei neuen Fragen
-  schrieben (1474.10; 1727.10 mit 1749.00; 6500.50). 29 Zeilen beurteilte er am 23. Dezember neu, 1 behält sein Urteil vom
+- **Umfang:** 32 Aussagen in 30 Zeilen, freigegeben oder nicht: jede Aussage, mit der die Modelle in sechs echten Läufen drei neue
+  Fragen beantworteten (1474.10; 1727.10 mit 1749.00; 6500.50). Die 28 Einträge derselben Antworten, die fehlende Belege melden,
+  stehen nicht auf dem Bogen. 29 Zeilen beurteilte er am 23. Dezember neu, 1 behält sein Urteil vom
   16. Dezember, weil sie Wort für Wort in Eintrag 12 steht. Zu beiden Routen gehören 2 Zeilen, jede zählt als zwei Aussagen.
 - **Kriterien:** wie in Eintrag 24, mit demselben Formular.
 - **Ergebnis:** 29 belegt, 3 teilweise, 0 unbelegt. Damit waren 0 von 21 freigegebenen Aussagen nicht voll belegt und 8 von 11
@@ -655,14 +656,14 @@ Erhan.
 | Zusammen | 0 von 21 | 8 von 11 |
 
   Jede Prüfung für sich, nur an den Aussagen, zu denen sie gefragt wurde. «Angenommen» zählt, was sie von den nicht voll belegten
-  durchliess. Was der Code am Änderungsdokument bestätigt hatte, ist eine eigene Gruppe. «Nicht auswertbar» heisst, dass der Nenner
-  0 ist.
+  durchliess. Zur ersten Prüfung gingen auch die 5 Aussagen, die der Code am Änderungsdokument bestätigt hatte. Dort entschied nicht
+  sie, sondern der Code, darum sind sie eine eigene Gruppe. «Nicht auswertbar» heisst, dass der Nenner 0 ist.
 
-| Route | erste Prüfung gefragt | angenommen | zweite Prüfung gefragt | angenommen | vom Code freigegeben, nicht voll belegt |
-|---|---|---|---|---|---|
-| Claude | 17 | 0 von 1 | 12 | nicht auswertbar | 0 von 3 |
-| Lokal | 10 | 0 von 2 | 5 | nicht auswertbar | 0 von 2 |
-| Zusammen | 27 | 0 von 3 | 17 | nicht auswertbar | 0 von 5 |
+| Route | erste Prüfung gefragt | davon entschied sie | angenommen | zweite Prüfung gefragt | angenommen | vom Code freigegeben, nicht voll belegt |
+|---|---|---|---|---|---|---|
+| Claude | 20 | 17 | 0 von 1 | 12 | nicht auswertbar | 0 von 3 |
+| Lokal | 12 | 10 | 0 von 2 | 5 | nicht auswertbar | 0 von 2 |
+| Zusammen | 32 | 27 | 0 von 3 | 17 | nicht auswertbar | 0 von 5 |
 
 - **Nicht voll belegt:** Die 3 teilweise belegten Aussagen, Zeilen 10, 26, 27, hielt die erste Prüfung alle zurück. Bei 2 von
   ihnen hatte eines ihrer zwei Prüfmodelle zugestimmt. Ein Beispiel ist Zeile 10: Sie schliesst für 1474.10 auch die Kombination mit 1777.00
