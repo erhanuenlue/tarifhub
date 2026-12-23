@@ -9,6 +9,7 @@ import {
   expectedCards,
   type ExpectedSource,
   mismatches,
+  openAll,
   readCards,
   type RecordedAnswer,
 } from "../tests/evidence-expect";
@@ -192,6 +193,7 @@ for (const variant of ["test", "empty"] as const) {
 async function everySource(page: Page, answer: RecordedAnswer) {
   const sources: ExpectedSource[] = expectedCards(answer).flatMap((c) => c.sources);
   const buttons = page.getByTestId("evidence-answer").getByTestId("source");
+  await page.getByTestId("evidence-answer").evaluate(openAll);
   await expect(buttons).toHaveCount(sources.length);
   expect(sources.length).toBeGreaterThan(5);
   const viewer = page.getByTestId("viewer");
@@ -265,7 +267,7 @@ test("a stale position: the other position stays, the pair is withheld", async (
   const stale = page.locator('[data-testid="block"][data-block="1368.00"]').getByTestId("card");
   await expect(stale).toHaveCount(1);
   await expect(stale.first()).toHaveAttribute("data-code", "position_stale");
-  await expect(page.locator('[data-testid="block"][data-block="4700.00"] [data-kind="value"]')).toHaveCount(1);
+  await expect(page.locator('[data-testid="overview"] [data-kind="value"][data-position="4700.00"]')).toHaveCount(1);
   const pair = page.locator('[data-testid="block"][data-block="pair"]').getByTestId("card");
   await expect(pair).toHaveCount(1);
   await expect(pair.first()).toHaveAttribute("data-code", "pair_withheld");
@@ -284,7 +286,7 @@ test("a missing position: the other position stays, the pair names the missing b
   const missing = page.locator('[data-testid="block"][data-block="1368.00"]').getByTestId("card");
   await expect(missing).toHaveCount(1);
   await expect(missing.first()).toHaveAttribute("data-code", "position_missing");
-  await expect(page.locator('[data-testid="block"][data-block="4700.00"] [data-kind="value"]')).toHaveCount(1);
+  await expect(page.locator('[data-testid="overview"] [data-kind="value"][data-position="4700.00"]')).toHaveCount(1);
   const pair = page.locator('[data-testid="block"][data-block="pair"]').getByTestId("card");
   await expect(pair).toHaveCount(1);
   // the same true reason as the position block: missing, never "veraltet"
@@ -338,6 +340,40 @@ for (const on of ["answer", "search"] as const) {
   });
 }
 
+test("the closed parts open by mouse and by keyboard, and the line of the history says what it holds while closed", async ({ page }) => {
+  await evidenceCase({ variant: "test" });
+  await openPage(page);
+  await ask(page, "1368.00", FIXTURES["test-1368.00"]);
+  const view = page.getByTestId("evidence-answer");
+  const history = view.getByTestId("history");
+  const line = history.locator("summary").first();
+  await expect(line).toContainText("Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)");
+  await expect(history.getByTestId("history-note")).toHaveText("Eingeklappt. Auch Vorbehalte des BAG können hier stehen.");
+  await expect(history.getByTestId("history-note")).toBeVisible();
+  // the chips of the frozen records and the original of each reason need no click
+  await expect(view.getByTestId("overview").getByTestId("frozen-record")).toHaveCount(2);
+  await expect(view.getByTestId("overview").getByTestId("frozen-record").first()).toBeVisible();
+  for (const [part, inside] of [
+    [history, history.getByTestId("commentary-text")],
+    [view.getByTestId("proof").first(), view.getByTestId("proof").first().getByTestId("commentary-found")],
+    [view.getByTestId("overview-sources").first(), view.getByTestId("overview-sources").first().getByTestId("source").first()],
+  ] as const) {
+    const opener = part.locator("summary").first();
+    await expect(inside).toBeHidden();
+    await opener.click();
+    await expect(inside).toBeVisible();
+    await opener.click();
+    await expect(inside).toBeHidden();
+    await opener.focus();
+    await page.keyboard.press("Enter");
+    await expect(inside).toBeVisible();
+    await page.keyboard.press("Space");
+    await expect(inside).toBeHidden();
+  }
+  await line.click();
+  await expect(history.getByTestId("history-note").getByText("Eingeklappt.")).toBeHidden(); // open, it no longer says so
+});
+
 test("a new question discards the answer, closes the drawer and drops the late search", async ({ page }) => {
   await evidenceCase({ variant: "test", search_delay_ms: 1500 });
   await openPage(page);
@@ -347,6 +383,7 @@ test("a new question discards the answer, closes the drawer and drops the late s
   const answer = page.getByTestId("evidence-answer");
   await expect(answer).toHaveAttribute("data-revision", "1");
   const first = await answer.getAttribute("data-answer-id");
+  await answer.evaluate(openAll); // the first originals stand closed under the first value
   await answer.getByTestId("source").first().click();
   await expect(page.getByTestId("viewer")).toBeVisible();
   await page.getByTestId("viewer").getByRole("button", { name: "Schliessen" }).click();

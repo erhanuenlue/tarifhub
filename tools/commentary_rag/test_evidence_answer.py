@@ -1076,3 +1076,68 @@ def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> 
     assert block is not None
     assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == ea.NOTICES
     assert set(typing.get_args(ea.NoticeCode)) == set(ea.NOTICES)
+
+
+# --- the overview: the parts the recorded answers do not reach --------------------------------------
+
+
+def statements(built) -> list[tuple]:
+    return [(s.form, s.text, s.label) for s in built.overview.statements]
+
+
+def reworded(old: str, new: str) -> ea.TextCard:
+    """The text card of 1012.00 with another pair of wordings."""
+    (card,) = [e for e in answer(["1012.00"]).positions[0].elements if e.kind == "text"]
+    return ea.TextCard(**{**card.model_dump(), "from_text": old, "to_text": new, "difference": ea.word_difference(old, new)})
+
+
+def test_a_position_without_a_confirmed_value_has_no_name_and_no_statement() -> None:
+    data = briefs()
+    data["1012.00"]["records"][1]["tax_points"] = "17.6"  # confirmed nowhere; its text change is
+    both = answer(["1012.00", "1745.00"], brief=data)
+    assert [e.kind for e in both.positions[0].elements][:2] == ["notice", "text"]
+    assert {p for s in both.overview.statements for p in s.positions} == {"1745.00"}
+    assert answer(["1012.00"], brief=data).overview is None
+    stale = answer(["1012.00", "1745.00"], status=ea.Currency(stale=["1012.00"]))
+    assert {p for s in stale.overview.statements for p in s.positions} == {"1745.00"}
+
+
+def test_without_an_approved_date_a_change_is_stated_without_one() -> None:
+    assert statements(answer(["1012.00"]))[1] == (
+        "text_changed", "Der Text ändert sich in der Spalte «Bemerkungen»: «01.02.2022» wird durch «01.02.2026» ersetzt.", "berechnet"
+    )
+    kept, undated = answer(["1012.00"]).overview.statements
+    assert [s.kind for s in kept.sources] == ["full_list_pdf"] * 2  # what no sentence carries shows its card's originals
+    assert [s.kind for s in undated.sources] == ["amendment_pdf", "full_list_xlsx", "full_list_xlsx"]
+    dated = statements(answer(["1012.00"], approvals=[DATE_1012]))
+    assert dated[1][1].startswith("Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»: ")
+    # the sentence proves the date, the amendment and the two cells the change
+    dated_sources = answer(["1012.00"], approvals=[DATE_1012]).overview.statements[1].sources
+    assert [s.kind for s in dated_sources] == ["commentary_pdf", *(s.kind for s in undated.sources)]
+
+
+@pytest.mark.parametrize("old,new", [
+    ("Gemäss Version 1, gültig ab 2022.", "Gemäss Version 2, gültig ab 2026."),  # two places
+    ("Einmal pro Tag.", "Einmal pro Tag und Auftrag."),  # words only put in
+    ("Siehe «alt».", "Siehe neu."),  # a quotation mark in the changed words
+    ("a b c d e f g h", "i j k l m n o p"),  # too long to name
+])
+def test_a_wording_not_changed_at_one_place_is_only_said_to_have_changed(old, new) -> None:
+    said = ea._changed(reworded(old, new), [])
+    assert said.text == "Der Text ändert sich in der Spalte «Bemerkungen»."
+
+
+def test_the_console_knows_the_same_forms_of_the_overview() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    slots = dict(re.findall(r"^const (POINTS|DAY) = String\.raw`(.*?)`;$", console, re.M))
+    block = re.search(r"export const STATEMENT_FORMS = \{(.*?)\} as const;", console, re.S)
+    assert block is not None and set(slots) == {"POINTS", "DAY"}
+    forms = dict(re.findall(r"^\s*(\w+): String\.raw`(.*?)`,$", block.group(1), re.M))
+    for name, pattern in slots.items():
+        forms = {form: text.replace("${" + name + "}", pattern) for form, text in forms.items()}
+    assert forms == ea.STATEMENT_FORMS
+    assert typing.get_args(ea.StatementForm) == tuple(ea.STATEMENT_FORMS)
+    computed = re.search(r"const COMPUTED_FORMS: StatementForm\[\] = \[(.*?)\];", console)
+    assert computed is not None and tuple(re.findall(r'"(\w+)"', computed.group(1))) == ea.COMPUTED_FORMS
+    needed = re.search(r"const FORM_APPROVALS: .*? = \{(.*?)\};", console)
+    assert needed is not None and {k: int(n) for k, n in re.findall(r"(\w+): (\d)", needed.group(1))} == ea.FORM_APPROVALS

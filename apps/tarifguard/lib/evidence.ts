@@ -269,6 +269,48 @@ export interface PairBlock {
   check: Check | null;
 }
 
+/** The fixed forms of the overview's statements (evidence_answer.STATEMENT_FORMS, the same patterns): a
+ * text that is not exactly one of them is refused, so nothing else can stand at the top of an answer. */
+const POINTS = String.raw`\d+(?:\.\d+)?`;
+const DAY = String.raw`\d{1,2}\. [A-Za-zä]+ \d{4}`;
+export const STATEMENT_FORMS = {
+  value_changed: String.raw`(?:Ab dem ${DAY} (?:steigt|sinkt) der Tarif|Der Tarif (?:steigt|sinkt)) um ${POINTS} Taxpunkte, von ${POINTS} auf ${POINTS}\.`,
+  value_unchanged: String.raw`Der Tarif bleibt bei ${POINTS} Taxpunkten\.`,
+  text_changed: String.raw`(?:Ab dem ${DAY} ändert sich der Text|Der Text ändert sich) in der Spalte «[^»]+»(?:\.|: «[^»]+» wird durch «[^»]+» ersetzt\.)`,
+  offset: String.raw`Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{4}\.\d{2}, von ${POINTS} auf ${POINTS} Taxpunkte\))?\.`,
+  total: String.raw`Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF ${POINTS} pro Analyse: vorher ${POINTS} \+ ${POINTS}, neu ${POINTS} \+ ${POINTS} Taxpunkte\.`,
+  evaluation: String.raw`Der Tarif bleibt bis ${DAY} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden\.`,
+} as const;
+export type StatementForm = keyof typeof STATEMENT_FORMS;
+/** The forms that hold what the server computed: they always say "berechnet", the others never. */
+const COMPUTED_FORMS: StatementForm[] = ["value_changed", "text_changed", "total"];
+/** The approved sentences a form rests on, at least; a date ("Ab dem ...") needs one as well. */
+const FORM_APPROVALS: Partial<Record<StatementForm, number>> = { offset: 1, total: 2, evaluation: 1 };
+
+/** What a position is called: the workbook's designation, or the short name a shown sentence prints. */
+export interface PositionName {
+  position: string;
+  text: string;
+  sources: SourceRef[];
+}
+
+/** One statement of the overview: the server derives it from the cards of the same answer. `frozen` holds the
+ * records of official values in its text that no value card of the answer shows. */
+export interface Statement {
+  form: StatementForm;
+  positions: string[];
+  text: string;
+  label: "berechnet" | null;
+  approvals: string[];
+  sources: SourceRef[];
+  frozen: FrozenRecord[];
+}
+
+export interface Overview {
+  names: PositionName[];
+  statements: Statement[];
+}
+
 export interface EvidenceAnswer {
   schema: typeof EVIDENCE_SCHEMA;
   answer_id: string;
@@ -278,6 +320,7 @@ export interface EvidenceAnswer {
   model: typeof NO_MODEL;
   question: Question;
   search: SearchInfo;
+  overview: Overview | null;
   positions: PositionBlock[];
   pair: PairBlock | null;
   notices: Notice[];
@@ -324,6 +367,8 @@ const SourceRefSchema = z
     message: "a source names its page, or its workbook row and cells",
   });
 
+const FrozenRecordsSchema = z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2);
+
 const ValueCardSchema = z.strictObject({
   kind: z.literal("value"),
   position: code,
@@ -336,7 +381,7 @@ const ValueCardSchema = z.strictObject({
   to_edition: edition,
   difference: z.string().nullable(),
   difference_label: z.literal("berechnet").nullable(),
-  frozen: z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2),
+  frozen: FrozenRecordsSchema,
   sources: z.array(SourceRefSchema),
 });
 
@@ -489,7 +534,32 @@ const SearchInfoSchema = z.strictObject({
   ),
 });
 
-export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
+const StatementSchema = z
+  .strictObject({
+    form: z.enum(Object.keys(STATEMENT_FORMS) as [StatementForm, ...StatementForm[]]),
+    positions: z.array(code).min(1).max(2),
+    text: z.string(),
+    label: z.literal("berechnet").nullable(),
+    approvals: z.array(z.string()),
+    sources: z.array(SourceRefSchema).min(1),
+    frozen: FrozenRecordsSchema,
+  })
+  .refine((s) => new RegExp("^(?:" + STATEMENT_FORMS[s.form] + ")$").test(s.text), {
+    message: "a statement's text is the fixed form of its kind",
+  })
+  .refine((s) => (s.label !== null) === COMPUTED_FORMS.includes(s.form), {
+    message: "a computed statement, and no other, says that it is computed",
+  })
+  .refine((s) => new Set(s.approvals).size >= (FORM_APPROVALS[s.form] ?? Number(s.text.startsWith("Ab dem "))), {
+    message: "a statement names every approved sentence it rests on",
+  });
+
+const OverviewSchema = z.strictObject({
+  names: z.array(z.strictObject({ position: code, text: z.string().min(1), sources: z.array(SourceRefSchema) })).max(2),
+  statements: z.array(StatementSchema),
+});
+
+const AnswerSchema = z.strictObject({
   schema: z.literal(EVIDENCE_SCHEMA),
   answer_id: z.string().regex(ANSWER_ID),
   revision: z.number().int().positive(),
@@ -503,6 +573,7 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
     comparison_key: sha,
   }),
   search: SearchInfoSchema,
+  overview: OverviewSchema.nullable(),
   positions: z.array(
     z.strictObject({
       position: code,
@@ -516,6 +587,23 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = z.strictObject({
     .nullable(),
   notices: z.array(NoticeSchema),
 });
+
+export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = AnswerSchema.refine(
+  (a) => {
+    const shown = new Set(
+      [...a.positions, ...(a.pair ? [a.pair] : [])].flatMap((b) =>
+        b.elements.flatMap((e) => (e.kind === "commentary" ? [e.approval] : [])),
+      ),
+    );
+    return (a.overview?.statements ?? []).every((s) => s.approvals.every((id) => shown.has(id)));
+  },
+  { message: "a statement rests only on sentences this answer shows" },
+);
+
+/** A statement's text in parts, every second one an official value: the numbers its form takes over ("von",
+ * "auf", "bei", "vorher", "neu", "+"). What the server computed ("um 5.0", "CHF 81") stays plain text. */
+const OFFICIAL_VALUE = new RegExp(String.raw`((?<=(?:\b(?:von|auf|bei|vorher|neu)|\+) )${POINTS})`);
+export const statementParts = (text: string) => text.split(OFFICIAL_VALUE);
 
 /** The answer, or null when the response is not an evidence answer of this schema. */
 export function parseEvidenceAnswer(raw: unknown): EvidenceAnswer | null {
@@ -588,6 +676,16 @@ export const UNREADABLE = "Antwort nicht lesbar: sie entspricht nicht dem Format
 export const FOUND_LABEL = "Unter den ersten zehn Suchtreffern";
 /** The same label as the page showed it on 20 December 2026: a stored answer keeps it. */
 export const STORED_FOUND_LABEL = "Von der Suche gefunden";
+
+/** The overview at the top of a live answer: its heading and what its statements are. */
+export const OVERVIEW_HEADING = "Auf einen Blick";
+export const OVERVIEW_NOTE =
+  "Nach festen Regeln zusammengestellt, ohne Modell. Jede Angabe stammt aus den amtlichen Werten oder aus einem Satz des Kommentars, der weiter unten ganz steht.";
+/** The closed parts of a live answer. The history can hold a reservation of the BAG: its line says so while
+ * it is closed. */
+export const HISTORY_CLOSED = "Eingeklappt.";
+export const HISTORY_NOTE = "Auch Vorbehalte des BAG können hier stehen.";
+export const PROOF_HEADING = "Zuordnung und Suche";
 
 /** Under a quoted list of the commentary in a live answer: it is approved and shown whole. */
 export const LIST_NOTE = "Ganze Aufzählung des Kommentars: Nicht jeder Punkt muss die gefragte Position betreffen.";

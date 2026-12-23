@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 27 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 28 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -31,6 +31,7 @@ SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
 SECTIONS = EVIDENCE / "2026-12-23-section-sentences"
 WHOLE = EVIDENCE / "2026-12-23-section-2-5"
 AGAIN = EVIDENCE / "2026-12-23-two-sentences"
+FIRST = EVIDENCE / "2026-12-23-reader-first"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -433,6 +434,10 @@ def entry_27():
     yield from on_one_line(27, AGAIN, ["1368.00", "Paar 4700.00 + 1368.00"])
 
 
+def entry_28():
+    yield from on_one_line(28, FIRST, ["1368.00", "Paar 4700.00 + 1368.00"])
+
+
 # --- entries 24 and 25: the two sheets that stayed blank until 23 December ----------------------------
 
 
@@ -604,7 +609,7 @@ def entry_25():
     yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 28))}
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 29))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

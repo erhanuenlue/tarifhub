@@ -2909,6 +2909,26 @@ def _evidence_inputs(key: str, positions: list[str]) -> dict:
     }
 
 
+def _evidence_companion(key: str, inputs: dict) -> evidence_answer.BriefReader:
+    """The reader of the brief of a position that was not asked, for the overview: held to the same check
+    of currency as an asked one, so a stale or missing brief gives nothing."""
+
+    def brief(position: str) -> dict | None:
+        with _store() as store:
+            payload = store.brief(key, position)
+        state = evidence_answer.currency(
+            inputs["found"],
+            {position: payload},
+            [position],
+            schema=product_index.SCHEMA,
+            brief_version=edition_import.BRIEF_VERSION,
+            revision_held=bool(inputs["records"]),
+        )
+        return payload if state == evidence_answer.Currency() else None
+
+    return brief
+
+
 def _evidence(  # noqa: PLR0913 - the answer's identity, question, inputs and search
     answer_id: str,
     revision: int,
@@ -2947,6 +2967,7 @@ def _evidence_built(  # noqa: PLR0913 - the answer's identity, question, inputs 
         rows=_evidence_rows(inputs["approved"]),
         search=search,
         lines=_evidence_lines(inputs["approved"]),
+        companion=_evidence_companion(key, inputs),
     )
 
 

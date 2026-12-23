@@ -4,7 +4,7 @@ import path from "node:path";
 import { expect, type Page, type Response, test } from "@playwright/test";
 
 import { SELECTIONS } from "../lib/evidence";
-import { expectedCards, type ExpectedSource, mismatches, readCards, type RecordedAnswer } from "../tests/evidence-expect";
+import { expectedCards, type ExpectedSource, mismatches, openAll, readCards, type RecordedAnswer } from "../tests/evidence-expect";
 
 /**
  * The evidence answer (Belegantwort) on a REAL installation: the product page /change-analyst of
@@ -13,7 +13,7 @@ import { expectedCards, type ExpectedSource, mismatches, readCards, type Recorde
  * comparison: the view must show every card of the API's own answer in its order with its sources
  * (tests/evidence-expect.ts, derived from the answer the browser received), carry the API's mode and
  * «ohne Modell», send no request to the agent or a provider, and every source button must open its
- * original with the place marked (a page: a mark and no «nicht gefunden»; a workbook row: the listed
+ * original with the place marked, those in the closed parts included (a page: a mark and no «nicht gefunden»; a workbook row: the listed
  * cells marked). No model runs on this path, so the run costs nothing.
  *
  *   ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=<folder> \
@@ -61,7 +61,7 @@ for (const selection of SELECTIONS) {
     const cards = view.getByTestId("card");
     const base = expectedCards(first);
     await expect(cards).toHaveCount(base.length, { timeout: 60_000 });
-    await expect(cards.nth(base.length - 1)).toBeVisible();
+    await expect(cards.nth(base.length - 1)).toBeVisible(); // never a closed one: the history stands before the check
     const baseMs = Date.now() - started;
 
     let answer = first;
@@ -91,6 +91,7 @@ for (const selection of SELECTIONS) {
 
     const sources: ExpectedSource[] = expectedCards(answer).flatMap((c) => c.sources);
     const buttons = view.getByTestId("source");
+    await view.evaluate(openAll);
     await expect(buttons).toHaveCount(sources.length);
     const viewer = page.getByTestId("viewer");
     for (const [i, source] of sources.entries()) {

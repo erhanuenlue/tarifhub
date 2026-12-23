@@ -20,10 +20,14 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import analyst_api
 import approval_sheet
+import edition_import
 import evidence_answer as ea
 import evidence_cut
 import evidence_fixtures
+import product_index
+from fastapi.testclient import TestClient
 
 INPUTS = json.loads(evidence_fixtures.BLOCK1.read_text(encoding="utf-8"))
 STATE = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
@@ -37,7 +41,7 @@ OF_23_DECEMBER = approval_sheet.OUT.parent / "2026-12-23-section-sentences" / "a
 # Erhan's decisions per answer, in the answer's fixed order (row IDs of the sheet)
 OUTLINE = {
     ("1368.00", "4700.00"): {
-        "1368.00": ["value", "grund Z53", "grund Z22", "grund Z23", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
+        "1368.00": ["value", "grund Z22", "grund Z23", "grund Z53", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
                     "vorgeschichte Z18", "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z46", "vorgeschichte Z21",
                     "vorgeschichte Z48", "vorgeschichte Z49", "vorgeschichte Z50", "vorgeschichte Z51", "vorgeschichte Z52"],
         "4700.00": ["value", "grund Z37", "grund Z38", "grund Z02", "grund Z04", "inkrafttreten Z05", "folge Z03",
@@ -69,7 +73,7 @@ def lines(sha: str, page: int):
     return evidence_cut.marked_lines(INPUTS["lines"][key], INPUTS["markers"][key])
 
 
-def answer(positions, approvals=None) -> ea.EvidenceAnswer:
+def answer(positions, approvals=None, companion=INPUTS["briefs"].get) -> ea.EvidenceAnswer:
     asked = sorted(positions)
     return ea.build(
         answer_id="ea-block1",
@@ -89,6 +93,7 @@ def answer(positions, approvals=None) -> ea.EvidenceAnswer:
         rows=rows,
         search=ea.SearchInfo(state="ausstehend"),
         lines=lines,
+        companion=companion,
     )
 
 
@@ -418,7 +423,11 @@ def test_the_eleven_stand_within_each_role_in_the_order_of_the_commentary() -> N
     for role in ROLE_BOXES:
         built = answer(["1368.00"], with_the_eleven({z: (role, OFFERED_1368[z][-1]["option"]) for z in ELEVEN}))
         shown = {r: [row_of(c) for c in cards(built) if c.role == r] for r in ROLE_BOXES}
-        assert shown == {**today, role: [z for z in reading if z in ELEVEN or z in today[role]]}
+        here = [z for z in reading if z in ELEVEN or z in today[role]]
+        # the reasons begin with the sentence that names the asked position's own step
+        if role == "grund":
+            here = here[here.index("Z22"):] + here[:here.index("Z22")]
+        assert shown == {**today, role: here}
 
 
 def test_a_repeated_in_force_sentence_is_bound_to_its_own_section() -> None:
@@ -478,7 +487,7 @@ def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reas
             assert bridge.kind == "c"
             assert bridge.sources[0].cells == ["B1007", "D1007"]
     grund_1368 = [e for e in by_position["1368.00"].elements if e.kind == "commentary" and e.role == "grund"]
-    assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T13", "T14", "T15"]
+    assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T14", "T15", "T13"]
 
 
 def test_official_spellings_stay_as_each_source_prints_them() -> None:
@@ -748,3 +757,259 @@ def test_the_recorded_inputs_are_the_sheet_s_own() -> None:
             continue
         text = " ".join(INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in row["segments"])
         assert hashlib.sha256(text.encode("utf-8")).hexdigest() == row["text_sha256"], row["row_id"]
+
+
+# what each answer says first, word by word, whether it says "berechnet", and the rows it rests on
+STEP_1368 = "Ab dem 1. Juli 2026 steigt der Tarif um 5.0 Taxpunkte, von 59.4 auf 64.4."
+STEP_4700 = "Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6."
+OFFSET = "Die Erhöhung gleicht die tiefere Auftragstaxe aus."
+OFFSET_ALONE = "Die Erhöhung gleicht die tiefere Auftragstaxe aus (Position 4700.00, von 21.6 auf 16.6 Taxpunkte)."
+TOTAL = (
+    "Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF 81 pro Analyse: "
+    "vorher 59.4 + 21.6, neu 64.4 + 16.6 Taxpunkte."
+)
+EVALUATION = "Der Tarif bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden."
+KEPT_1012, KEPT_1745 = "Der Tarif bleibt bei 15.4 Taxpunkten.", "Der Tarif bleibt bei 6.5 Taxpunkten."
+DOCUMENT = "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»: «01.02.2022» wird durch «01.02.2026» ersetzt."
+YES, NO = "berechnet", None
+FIRST = {
+    ("1368.00", "4700.00"): [(STEP_1368, YES, ["Z25"]), (STEP_4700, YES, ["Z05"]), (OFFSET, NO, ["Z34"]),
+                             (TOTAL, YES, ["Z33", "Z34"]), (EVALUATION, NO, ["Z24"])],
+    ("1012.00", "1745.00"): [(KEPT_1012, NO, []), (DOCUMENT, YES, ["Z27"]), (KEPT_1745, NO, []), (DOCUMENT, YES, ["Z29"])],
+    ("4700.00",): [(STEP_4700, YES, ["Z05"])],
+    ("1368.00",): [(STEP_1368, YES, ["Z25"]), (OFFSET_ALONE, NO, ["Z22"]), (TOTAL, YES, ["Z20", "Z22"]), (EVALUATION, NO, ["Z24"])],
+    ("1012.00",): [(KEPT_1012, NO, []), (DOCUMENT, YES, ["Z27"])],
+    ("1745.00",): [(KEPT_1745, NO, []), (DOCUMENT, YES, ["Z29"])],
+}
+NAMES = {
+    "1368.00": "Neugeborenen-Screening",
+    "4700.00": "Auftragstaxe",
+    "1012.00": "ABO/RH1 (D)-Antigen, Kontrolle",
+    "1745.00": "Verträglichkeitsprobe nach Type and Screen, ABO/ RH1 (D)-Antigenkontrolle des Erythozytenkonzentrats",
+}
+
+
+def first(built: ea.EvidenceAnswer) -> list[tuple[str, str | None, list[str]]]:
+    return [(s.text, s.label, [a.split(":")[1] for a in s.approvals]) for s in built.overview.statements]
+
+
+def said(built: ea.EvidenceAnswer) -> list[str]:
+    return [s.text for s in built.overview.statements]
+
+
+@pytest.mark.parametrize("asked", FIRST, ids="+".join)
+def test_each_answer_says_first_what_changed_with_its_evidence(asked) -> None:
+    built = ANSWERS[asked]
+    assert first(built) == FIRST[asked]
+    assert {n.position: n.text for n in built.overview.names} == {p: NAMES[p] for p in asked}
+    assert [n.sources[0].cells for n in built.overview.names] == [
+        [rows(n.sources[0].document_sha256, n.position)["Bezeichnung"][0]] for n in built.overview.names
+    ]
+    sources = {c.approval: c.sources for c in cards(built)}
+    for s in built.overview.statements:
+        # every sentence it rests on with its place in the commentary, then the originals of the change itself
+        rests = [source for a in s.approvals for source in sources[a]]
+        assert s.sources[: len(rests)] == rests and all(source.mode == "text" for source in rests)
+        kinds = [source.kind for source in s.sources[len(rests):]]
+        lists = ["full_list_pdf", "full_list_pdf"]
+        step, wording = ["amendment_pdf", *lists], ["amendment_pdf", "full_list_xlsx", "full_list_xlsx"]
+        assert kinds == {"value_changed": step, "value_unchanged": lists, "text_changed": wording}.get(
+            s.form, step if s.text == OFFSET_ALONE else []
+        )
+
+
+def test_the_values_of_a_position_not_asked_name_their_frozen_records() -> None:
+    frozen = {s.text: s.frozen for built in ANSWERS.values() for s in built.overview.statements}
+    assert {text for text, records in frozen.items() if records} == {OFFSET_ALONE}
+    assert frozen[OFFSET_ALONE] == ANSWERS[("4700.00",)].positions[0].elements[0].frozen
+    assert [r.edition for r in frozen[OFFSET_ALONE]] == [INPUTS["from_edition"], INPUTS["to_edition"]]
+
+
+@pytest.mark.parametrize("asked", [("1012.00", "1368.00"), ("1012.00", "4700.00")], ids="+".join)
+def test_beside_another_position_no_offset_and_no_total_speaks_of_both(asked) -> None:
+    text = said(answer(asked))
+    assert KEPT_1012 in text and not [t for t in text if "gleicht" in t or "CHF" in t]
+
+
+def test_the_reduced_position_asked_alone_speaks_of_no_offset_and_no_total() -> None:
+    text = json.dumps(ANSWERS[("4700.00",)].model_dump(mode="json")["overview"], ensure_ascii=False)
+    assert "gleicht" not in text and "CHF" not in text and "1368.00" not in text
+
+
+def without(*row_ids: str) -> dict:
+    return {**APPROVALS, "rows": [{**r, "status": "nicht zeigen"} if r["row_id"] in row_ids else r for r in APPROVALS["rows"]]}
+
+
+PAIR_A = ("1368.00", "4700.00")
+UNDATED_1368 = "Der Tarif steigt um 5.0 Taxpunkte, von 59.4 auf 64.4."
+
+
+@pytest.mark.parametrize(
+    "asked,gone,lost,gained",
+    [
+        (("1368.00",), ["Z25"], [STEP_1368], [UNDATED_1368]),  # no approved date: the step stays, without one
+        (("1368.00",), ["Z20"], [TOTAL], []),  # no approved total: no CHF
+        (("1368.00",), ["Z22"], [OFFSET_ALONE, TOTAL], []),  # no approved offset: neither it nor the total
+        (("1368.00",), ["Z24"], [EVALUATION], []),
+        # for the pair the same sentence is approved under each position as well: gone only without any of them
+        (PAIR_A, ["Z25"], [STEP_1368], [UNDATED_1368]),
+        (PAIR_A, ["Z33", "Z20", "Z09"], [TOTAL], []),
+        (PAIR_A, ["Z34", "Z22", "Z14"], [OFFSET, TOTAL], []),
+        (PAIR_A, ["Z24"], [EVALUATION], []),
+        (("1012.00",), ["Z27"], [DOCUMENT], [DOCUMENT.replace("Ab dem 1. Juli 2026 ändert sich der Text", "Der Text ändert sich")]),
+    ],
+    ids=lambda v: "+".join(v) if v and all(len(x) < 8 for x in v) else "",
+)
+def test_a_statement_goes_with_the_sentence_it_rests_on_and_no_other_changes(asked, gone, lost, gained) -> None:
+    before, after = first(ANSWERS[asked]), first(answer(asked, without(*gone)))
+    assert [s[0] for s in before if s not in after] == lost
+    assert [s[0] for s in after if s not in before] == gained
+    assert [s for s in before if s in after] == [s for s in after if s in before]
+
+
+def test_where_the_pair_s_own_sentence_is_gone_the_statement_names_the_one_that_is_shown() -> None:
+    assert first(answer(PAIR_A, without("Z34")))[2:4] == [(OFFSET, NO, ["Z22"]), (TOTAL, YES, ["Z33", "Z22"])]
+
+
+def spoiled(position: str, edition: str, value: str) -> dict:
+    """The recorded brief with another official value of one edition, in its record and every source of it."""
+    brief = copy.deepcopy(INPUTS["briefs"][position])
+    (record,) = [r for r in brief["records"] if r["edition"] == edition]
+    old, record["tax_points"] = record["tax_points"], value
+    for held in (*brief["item"]["checks"], *brief["anchors"]):
+        if held.get("stated"):
+            held["stated"] = held["stated"].replace(old, value)
+    for step in brief["item"]["tax_point_steps"]:
+        step.update({k: value for k in ("from_value", "to_value") if step[k] == old})
+    return brief
+
+
+@pytest.mark.parametrize("asked", [("1368.00",), PAIR_A], ids="+".join)
+@pytest.mark.parametrize("position,edition,value", [
+    ("1368.00", "from_edition", "59.5"), ("1368.00", "to_edition", "64.5"),
+    ("4700.00", "from_edition", "21.7"), ("4700.00", "to_edition", "16.7"),
+])
+def test_neither_offset_nor_total_where_an_official_value_is_not_the_sentence_s(asked, position, edition, value, monkeypatch) -> None:
+    brief = spoiled(position, INPUTS[edition], value)
+    card = ea.value_card(brief, INPUTS["from_edition"], INPUTS["to_edition"])
+    assert card.kind == "value" and value in (card.from_value, card.to_value)  # confirmed, and another value
+    monkeypatch.setitem(INPUTS["briefs"], position, brief)
+    text = said(answer(asked))
+    assert not [t for t in text if "gleicht" in t or "CHF" in t] and EVALUATION in text
+    assert (STEP_1368 in text) == (position != "1368.00")
+
+
+def test_a_value_no_source_confirms_gives_no_statement_and_its_position_keeps_the_notice(monkeypatch) -> None:
+    brief = copy.deepcopy(INPUTS["briefs"]["4700.00"])
+    brief["records"][-1]["tax_points"] = "16.7"  # the lists and the amendment say 16.6
+    monkeypatch.setitem(INPUTS["briefs"], "4700.00", brief)
+    built = answer(PAIR_A)
+    assert first(built) == [(STEP_1368, YES, ["Z25"]), (EVALUATION, NO, ["Z24"])]
+    assert [n.position for n in built.overview.names] == ["1368.00"]
+    assert outline(built.positions[1].elements)[0] == "notice value_unconfirmed"
+
+
+# each sentence the overview reads, as Erhan approved it, with one word that turns or limits what it says
+@pytest.mark.parametrize("row,old,new,lost", [
+    ("Z25", "tritt per", "tritt nicht per", STEP_1368),
+    ("Z25", "Diese Änderung", "Mit Ausnahme von Spitälern: Diese Änderung", STEP_1368),
+    ("Z22", " beibehalten,", " nicht beibehalten,", OFFSET_ALONE),
+    ("Z22", "Basierend auf", "Falls das Labor zustimmt: Basierend auf", OFFSET_ALONE),
+    ("Z22", "um 5 TP von", "um 4 TP von", OFFSET_ALONE),
+    ("Z22", "für 4700.00,", "für 4701.00,", OFFSET_ALONE),
+    ("Z20", "pro Auftrag je einmal", "pro Auftrag", TOTAL),
+    ("Z20", "kann pro Auftrag", "kann im Jahr 2025 pro Auftrag", TOTAL),
+    ("Z20", "CHF 81.-", "CHF 82.-", TOTAL),
+    ("Z20", "Position 4700.00", "Position 4701.00", TOTAL),
+    ("Z24", "neu berechnet werden", "nicht neu berechnet werden", EVALUATION),
+])
+def test_a_sentence_worded_otherwise_gives_no_statement(row, old, new, lost) -> None:
+    built = answer(["1368.00"])
+    (block,) = built.positions
+    assert [c for c in cards(built) if row_of(c) == row and old in c.text]
+    block = block.model_copy(update={"elements": [
+        e.model_copy(update={"text": e.text.replace(old, new)}) if e.kind == "commentary" and row_of(e) == row else e
+        for e in block.elements
+    ]})
+    again = ea._overview(built.question, [block], None, INPUTS["briefs"], INPUTS["briefs"].get, rows)
+    texts = [s.text for s in again.statements]
+    assert lost not in texts
+    kept = {STEP_1368, OFFSET_ALONE, TOTAL, EVALUATION} - {lost} - ({TOTAL} if row == "Z22" else set())
+    assert kept <= set(texts) and len(texts) == len(kept) + (row == "Z25")
+
+
+def test_the_history_carries_no_offset() -> None:
+    """A sentence approved as history is «kein aktueller Entscheid»: it states no change of today."""
+    boxes = {"Z22": ("bruecke.a-1368.00", "rolle.vorgeschichte", "satz")}
+    history = approval_sheet.read(evidence_fixtures.decided(approval_sheet.SHEET.read_text(encoding="utf-8"), boxes), STATE)
+    built = answer(["1368.00"], history)
+    assert "vorgeschichte Z22" in outline(built.positions[0].elements)
+    assert said(built) == [STEP_1368, EVALUATION]
+
+
+@pytest.mark.parametrize("state", ["current", "stale", "missing"])
+def test_the_companion_of_1368_is_read_through_the_api_only_while_it_is_current(state, monkeypatch) -> None:
+    """4700.00 is not asked. Its brief is read for the offset and the total, held to the same check of currency
+    as an asked one: stale or missing, both statements stay away and the rest of the answer stands."""
+    read = []
+
+    class Stored:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *_):
+            return None
+
+        def comparison(self, key):
+            summary = {"index": INPUTS["index"], "derivation": {"brief_version": edition_import.BRIEF_VERSION}}
+            return {"comparison_key": key, "from_edition": INPUTS["from_edition"], "to_edition": INPUTS["to_edition"], "summary": summary}
+
+        def brief(self, key, position):
+            read.append(position)
+            brief = copy.deepcopy(INPUTS["briefs"][position])
+            if position == "4700.00" and state == "stale":
+                brief["reason"]["brief_version"] = edition_import.BRIEF_VERSION - 1
+            return None if position == "4700.00" and state == "missing" else brief
+
+    assert INPUTS["index"]["schema"] == product_index.SCHEMA
+    monkeypatch.setattr(analyst_api, "_store", Stored)
+    monkeypatch.setattr(analyst_api, "_refuse_locked", lambda *_: None)
+    monkeypatch.setattr(analyst_api, "_evidence_records", lambda *_: INPUTS["records"])
+    monkeypatch.setattr(analyst_api, "_evidence_rows", lambda _: rows)
+    monkeypatch.setattr(analyst_api, "_evidence_lines", lambda _: lines)
+    monkeypatch.delenv("TARIFHUB_EVIDENCE_APPROVALS", raising=False)  # the shipped file
+    response = TestClient(analyst_api.app).post(
+        "/api/v1/evidence-answers", json={"comparison": INPUTS["comparison_key"], "positions": ["1368.00"]}
+    )
+    assert response.status_code == 200, response.text
+    built = ea.EvidenceAnswer.model_validate(response.json())
+    assert read == ["1368.00", "4700.00"]
+    whole = FIRST[("1368.00",)]
+    assert first(built) == (whole if state == "current" else [s for s in whole if s[0] not in (OFFSET_ALONE, TOTAL)])
+    assert outline(built.positions[0].elements) == OUTLINE[("1368.00",)]["1368.00"]
+
+
+def test_the_answer_refuses_a_statement_that_is_no_form_or_rests_on_nothing_shown() -> None:
+    data = ANSWERS[("1368.00",)].model_dump(mode="json", by_alias=True)
+    assert ea.EvidenceAnswer.model_validate(data).overview is not None
+    step, offset, total, _ = range(4)
+    for at, change, why in (
+        (step, {"text": "Der Tarif steigt, weil die Kosten steigen."}, "fixed form"),
+        (step, {"text": f"{STEP_1368} Das ist günstig."}, "fixed form"),
+        (total, {"text": TOTAL.replace("Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt", "Es bleibt")}, "fixed form"),
+        (total, {"label": None}, "computed"),
+        (offset, {"label": "berechnet"}, "computed"),
+        (step, {"approvals": []}, "every approved sentence"),  # a date without its sentence
+        (total, {"approvals": data["overview"]["statements"][total]["approvals"][:1]}, "every approved sentence"),
+        (offset, {"sources": []}, "originals"),
+        (offset, {"approvals": ["block1:Z48x"]}, "sentences this answer shows"),
+    ):
+        wrong = copy.deepcopy(data)
+        wrong["overview"]["statements"][at].update(change)
+        with pytest.raises(ValueError, match=why):
+            ea.EvidenceAnswer.model_validate(wrong)
+
+
+def test_the_reservation_of_the_bag_stands_in_the_history_of_1368() -> None:
+    (card,) = [c for c in cards(ANSWERS[("1368.00",)]) if row_of(c) == "Z48"]
+    assert (card.role, card.text) == ("vorgeschichte", "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.")
