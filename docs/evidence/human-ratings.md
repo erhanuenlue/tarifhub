@@ -3,7 +3,7 @@
 Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
 hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
-menschlicher Bewerter. Stand: 22. Dezember 2026.
+menschlicher Bewerter. Stand: 23. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -20,8 +20,9 @@ neuen und vier der alten Art, waren 122 von 122 Zeilen mit Quelle belegt (Eintra
 
 **Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember. Einen Tag später fand Erhan
 6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21). Danach gab er drei der vermissten Sätze frei und beurteilte die
-drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Das ist ein
-späteres Urteil in Kenntnis der Änderung und ersetzt die 3 von 6 nicht.
+drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Nach fünf
+weiteren Sätzen beurteilte er am 23. Dezember die zwei noch unvollständigen: 2 von 2 Antworten brauchbar, 1 von 2 vollständig
+(Eintrag 23). Beides sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
@@ -97,6 +98,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben | Produkt |
 | 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5) | Entwicklung |
 | 22 | 22. Dez. | die drei geänderten Antworten, neu beurteilt | 3 Antworten | 3 von 3 Antworten brauchbar, 1 von 3 vollständig | Entwicklung |
+| 23 | 23. Dez. | die zwei wieder geänderten Antworten, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 1 von 2 vollständig | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -414,7 +416,8 @@ Erhan.
 - **Folge:** Nur diese Sätze erscheinen in der Belegantwort. Zuerst waren es 18, dann 19 mit dem
   [Inkrafttreten von 4700.00](2026-12-20-in-force-bridge.md), 21 seit dem 21. Dezember nach der
   [Prüfung der Fussnotenzeichen](2026-12-21-footnote-page-check.md), 24 seit dem 22. Dezember mit der
-  [neuen Rolle](2026-12-22-missing-sentences.md) und 29 seit dem 23. Dezember mit den sechs ergänzten Zeilen.
+  [neuen Rolle](2026-12-22-missing-sentences.md) und 29 seit dem 23. Dezember mit den
+  [sechs ergänzten Zeilen](2026-12-23-section-sentences.md).
 - **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
   Die Evaluation von 1368.00 stand am 21. Dezember auf «nicht zeigen» und fehlte Erhan in Eintrag 21. Auf den Bogen kommt nur, was
   der gespeicherte Änderungsbericht oder eine Passage mit beiden Nummern eines Paars liefert. Der Satz, den Erhan in Eintrag 22
@@ -515,9 +518,37 @@ Erhan.
   zwei Sätze verweisen aber auf Text, der nicht gezeigt wird.
 
 - **Folge:** Die Lücke ist festgehalten und in diesem Schritt nicht behoben. Der «Stand der Prüfung» weist sie nicht aus, weil er
-  nur Sätze zählt, die der Bogen gefunden hat.
+  nur Sätze zählt, die der Bogen gefunden hat. Seit dem 23. Dezember steht der Satz auf dem Bogen und in beiden Antworten (Z37),
+  und der «Stand der Prüfung» sagt, dass der Bogen nicht den ganzen Kommentar umfasst
+  ([Evidenzseite](2026-12-23-section-sentences.md)).
 - **Grenzen:** Ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, nicht
   verblindet. Es ist keine unabhängige Messung und ersetzt das Ergebnis aus Eintrag 21 nicht.
+
+## Nach den Freigaben vom 23. Dezember
+
+### 23 · Neues Urteil über 4700.00 und das Paar (23. Dezember 2026)
+
+- **Datei:** [Erhans Wortlaut](2026-12-23-section-sentences/urteil-erhan.md) und die
+  [Evidenzseite](2026-12-23-section-sentences.md#erhans-neues-urteil).
+- **Umfang:** 2 Antworten, genau die zwei, die in Eintrag 22 unvollständig waren. Dazwischen hatte Erhan fünf weitere Sätze
+  freigegeben (Eintrag 17, Stand 23. Dezember).
+- **Kriterien:** wie in Eintrag 22, geprüft gegen den BAG-Kommentar.
+- **Ergebnis:** 2 von 2 Antworten brauchbar, 1 von 2 vollständig.
+
+| Antwort | vollständig | brauchbar |
+|---|---|---|
+| 4700.00 | ja | ja |
+| Paar 4700.00 + 1368.00 | nein | ja |
+
+  Bei 4700.00 sind alle positionsrelevanten Informationen da. Die früheren Sparmassnahmen und die Tabelle der zehn anderen
+  Positionen wertet Erhan als allgemeinen Kontext. Beim Paar fehlen vier Punkte aus Abschnitt 2.5 auf S. 6: die weiteren
+  Tarifanträge, der administrative Mehraufwand, die sinkenden Geburtenzahlen und die Grundlage der Tarifkalkulation.
+
+- **Folge:** Die vier Punkte sind als [offene Punkte](2026-12-23-section-sentences.md#offene-punkte) festgehalten und nicht behoben.
+  Dazu Erhans wichtigster Befund: Die Konsole meldet für 1368.00 «Vollständig geprüft», obwohl relevante Informationen aus dem
+  Kommentar fehlen. Der Prüfstatus beschreibt den Bogen, nicht die fachliche Vollständigkeit.
+- **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person in Kenntnis der Änderung, keine unabhängige Messung. Es
+  ersetzt kein früheres. 1368.00 allein ist nicht neu beurteilt, das «vollständig» vom 22. Dezember bleibt mit seinem Datum stehen.
 
 ## Was niemand beurteilt hat
 
@@ -541,8 +572,9 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
-- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21 und 22 wieder.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22 und 23 wieder.
 - Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
+- Eintrag 23 beurteilt zwei davon ein drittes Mal, mit fünf weiteren Sätzen.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -563,14 +595,14 @@ Fachexperte hat nichts davon beurteilt.
 | 11 bis 13 und 16 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
-| 22 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
+| 22 und 23 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 und 22 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 23 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17, 21 und 22 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 23 und vergleicht das Ergebnis mit dieser Seite. Es braucht
 nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
 zum Beispiel die Annahmen der Prüfmodelle.
 

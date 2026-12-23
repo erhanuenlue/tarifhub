@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 and 22 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 23 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -379,7 +379,20 @@ def entry_22():
         yield SECTION, f"| {question} | {complete} | {use} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), 21, 22)}
+def entry_23():
+    stated = text(EVIDENCE / "2026-12-23-section-sentences/urteil-erhan.md")
+    marks = [re.findall(rf"^ *{word}: (ja|nein)$", stated, flags=re.MULTILINE) for word in ("vollständig", "brauchbar")]
+    questions = re.findall(r"^\d\. Frage «(.+)»$", stated, flags=re.MULTILINE)
+    same("entry 23: answers judged", questions, ["4700.00", "Paar 4700.00 + 1368.00"])
+    verdicts = list(zip(questions, *marks, strict=True))
+    n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
+    yield BOTH, f"{n} Antworten"
+    yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
+    for question, complete, use in verdicts:
+        yield SECTION, f"| {question} | {complete} | {use} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 24))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

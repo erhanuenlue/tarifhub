@@ -8,6 +8,8 @@ Erhan hat alle drei im [Freigabebogen](2026-12-20-evidence-answer/approval-sheet
 Nach der Änderung fand er 1368.00 vollständig. 4700.00 und das Paar bleiben für ihn unvollständig, weil ein anderer Satz
 fehlt ([sein Urteil](#erhans-neues-urteil)). Umgesetzt in PR #246, ohne Modellaufruf und ohne Schlüssel.
 
+Nachtrag vom 23. Dezember 2026: Der hier noch fehlende Satz steht seither auf dem Bogen und in den Antworten, siehe [Die sechs fehlenden Sätze von Abschnitt 2.4](2026-12-23-section-sentences.md).
+
 ## Warum die Sätze fehlten
 
 Suche, Satzschnitt und Brücken hatten die drei Sätze gefunden. Der Bogen bot für eine einzelne Position aber nur drei Rollen
