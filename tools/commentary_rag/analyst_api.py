@@ -1356,9 +1356,11 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
-AGENT_BUDGET_S = (
-    600.0  # the agent's deadline for one question (pinned with the product books)
-)
+# The deadline in seconds. On the comparison page the Claude route may ask a question twice
+# (CLAUDE_EFFORTS below): the deadline is that of one attempt, not of the question (pinned with the
+# product books), and so are the two searches, the service's own counted in those of each attempt.
+# On the product page it is that of one run of each model step, the search and the ordering.
+AGENT_BUDGET_S = 600.0
 # The Claude route's efforts, in order (#179). Claude Opus 5.5 takes no thinking budget
 # (``budget_tokens`` is a 400): effort is its only control, and thinking counts toward
 # ``max_tokens``, a limit the model is not told about. At the research settings' uncapped ``max``
@@ -1437,9 +1439,9 @@ class AgentRunResponse(BaseModel):
     # anchors (of a brief-confirmed claim: the amendment's document_sha256, page and find)
     answer: dict | None
     passages: list[Passage]
-    searches: list[
-        dict
-    ]  # per search: the agent's search terms and what it brought, by passage ID
+    # per search of the model, over all attempts in order: the attempt that asked for it (from 1),
+    # its search terms and what it brought, by passage ID
+    searches: list[dict]
     calls: list[dict]  # per generation call: tokens, cost, stop reason
     evidence: dict  # how the initial passages were chosen and the facts stated beside the question
     # released of statements, summary, notice (why only code-confirmed claims are shown),
@@ -1452,7 +1454,8 @@ class AgentRunResponse(BaseModel):
     books: dict
     # a refused answer's failing checks by kind and count (ANSWER_PROBLEM_KINDS); None otherwise
     answer_problems: dict[str, int] | None = None
-    # the Claude route's attempts (#179): effort, outcome, detail and cost of each, in order
+    # the Claude route's attempts (#179): effort, outcome, detail, cost and number of searches of
+    # each, in order
     attempts: list[dict] = []
     # why a run ends without an answer although it was asked again, in German; None otherwise
     notice: str | None = None
@@ -1731,6 +1734,7 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
                 "tarifhub.searches": len(response.searches),
                 "tarifhub.searches.model": response.evidence["searches"]["model"],
                 "tarifhub.searches.service": response.evidence["searches"]["service"],
+                "tarifhub.searches.by_attempt": _searches_by_attempt(response),
                 "tarifhub.calls": len(response.calls),
                 "tarifhub.follow_ups": len(response.evidence["follow_ups"]),
                 "tarifhub.verification": response.verification["status"],
@@ -1743,14 +1747,26 @@ def agent_run(body: AgentRunRequest) -> AgentRunResponse:
     return response
 
 
+def _searches_by_attempt(response: AgentRunResponse) -> list[int]:
+    """How many searches the model asked for in each attempt, in order."""
+    asked = [s["attempt"] for s in response.searches]
+    return [asked.count(n) for n in range(1, response.evidence["searches"]["attempts"] + 1)]
+
+
 def _stop_condition(response: AgentRunResponse) -> str:
     """Why the run ended, in one line for its trace: the outcome, the searches used of those
-    allowed, and how the last generation call was asked and why it stopped."""
+    allowed (per attempt, where there were several), and how the last generation call was asked
+    and why it stopped."""
     last = response.calls[-1] if response.calls else {}
     allowed = response.evidence.get("agent_search_rounds")
     service = response.evidence["searches"]["service"]
+    asked = _searches_by_attempt(response)
+    searched = f"{sum(asked)} von {allowed} Suchen"
+    if len(asked) > 1:
+        each = ", ".join(f"Versuch {n}: {count} von {allowed}" for n, count in enumerate(asked, start=1))
+        searched = f"{sum(asked)} Suche{'' if sum(asked) == 1 else 'n'} in {len(asked)} Versuchen ({each})"
     return (
-        f"{response.outcome}: Modell {len(response.searches)} von {allowed} Suchen, "
+        f"{response.outcome}: Modell {searched}, "
         f"Dienst {service} Nachsuche{'' if service == 1 else 'n'}, "
         f"letzter Aufruf tool_choice={last.get('tool_choice')}, "
         f"stop_reason={last.get('stop_reason')}"
@@ -1971,7 +1987,7 @@ def _agent_run(
             editions=tuple(editions),
             passages=supplied,
         )
-        # the follow-ups used rounds of the loop's own two searches
+        # the follow-ups ran once and use rounds of every attempt's own two searches
         limits = evidence_search.SearchLimits(
             max_rounds=evidence_search.SearchLimits().max_rounds - len(follow_ups)
         )
@@ -1993,7 +2009,7 @@ def _agent_run(
                 attempt = config if effort is None else replace(config, effort=effort)
                 with (
                     _comparison_hold(books, provider["route"], case, attempt) as steps,
-                    trace.searches(evidence_search),
+                    trace.searches(evidence_search, attempt=len(attempts) + 1),
                 ):
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
@@ -2083,19 +2099,24 @@ def _agent_run(
             rank=rank,
         )
 
+    # what the model searched in every attempt, a lost one too; the passages a lost attempt found
+    # were not given to the next, so the answer's passages stay those of the last attempt
     searches = [
         {
+            "attempt": number,
             "record": public,
             "arguments": private.get("arguments")
             if isinstance(private, dict)
             else None,
         }
+        for number, (_, attempt) in enumerate(attempts, start=1)
         for public, private in zip(
-            result.record.get("searches", []),
-            result.local.get("searches", []),
+            attempt.record.get("searches", []),
+            attempt.local.get("searches", []),
             strict=False,
         )
     ]
+    last_asked = sum(s["attempt"] == len(attempts) for s in searches)
     keys = (
         "call",
         "tool_choice",
@@ -2119,6 +2140,7 @@ def _agent_run(
                 sum(c.get("cost_usd") or 0.0 for c in attempt.record.get("calls", [])),
                 6,
             ),
+            "searches": len(attempt.record.get("searches", [])),
         }
         for effort, attempt in attempts
         if effort is not None
@@ -2170,16 +2192,16 @@ def _agent_run(
             # the brief's passages that the five places of the start did not hold
             "displaced": [pid for pid in seeded if pid not in given],
             "follow_ups": [asdict(f) for f in follow_ups],
-            "agent_search_rounds": limits.max_rounds,
-            # who searched: the service's follow-ups and the model's own search requests share
-            # the loop's budget of evidence_search.SearchLimits().max_rounds
+            "agent_search_rounds": limits.max_rounds,  # the model's searches, per attempt
+            # who searched: the service's follow-ups ran once, before the attempts, and are counted
+            # in the budget of each of them; ``model`` counts the model's own search requests over
+            # all attempts, ``left`` is what the last attempt did not use
             "searches": {
-                "budget": evidence_search.SearchLimits().max_rounds,
+                "budget": evidence_search.SearchLimits().max_rounds,  # per attempt
                 "service": len(follow_ups),
                 "model": len(searches),
-                "left": evidence_search.SearchLimits().max_rounds
-                - len(follow_ups)
-                - len(searches),
+                "left": limits.max_rounds - last_asked,
+                "attempts": len(attempts),
             },
             "search": searched,
             "uncovered": [

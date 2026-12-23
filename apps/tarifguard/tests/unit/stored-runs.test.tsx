@@ -6,7 +6,7 @@ import { vi } from "vitest";
 
 import { AgentPanel } from "@/components/analyst/AgentPanel";
 import { StoredRunPage, StoredRunView } from "@/components/analyst/StoredRunView";
-import { CHECK_HEADING, DIFFERENCE_HEADING } from "@/lib/evidence";
+import { CHECK_HEADING, CHECK_SCOPE, DIFFERENCE_HEADING, FOUND_LABEL, LIST_NOTE } from "@/lib/evidence";
 import {
   APPROVALS_LINE,
   finalView,
@@ -184,6 +184,19 @@ describe("a stored product run", () => {
     expect(answer.textContent).not.toContain(DIFFERENCE_HEADING);
   });
 
+  it.each([["P04", P04], ["P05", P05]])("%s shows neither of the fixed lines that came later, and that day's label of the search", (_cell, raw) => {
+    render(<StoredRunView run={product(raw)} />);
+    const answer = screen.getByTestId("evidence-answer");
+    const quotes = within(answer).getAllByTestId("commentary-text").map((q) => q.textContent ?? "");
+    if (raw === P04) expect(quotes.filter((q) => q.includes("•"))).toHaveLength(2); // T15, under 1368.00 and the pair
+    expect(within(answer).queryAllByTestId("list-note")).toHaveLength(0);
+    expect(within(answer).queryAllByTestId("check-scope")).toHaveLength(0);
+    for (const line of [LIST_NOTE, CHECK_SCOPE, FOUND_LABEL]) expect(answer.textContent).not.toContain(line);
+    for (const found of within(answer).getAllByTestId("commentary-found")) {
+      expect(found.textContent).toMatch(/^Von der Suche gefunden: (alle Teile|einzelne Teile|kein Teil|nicht ermittelt)$/);
+    }
+  });
+
   it("pair B's text cards stand with both wordings, without the computed difference; no approvals line", () => {
     render(<StoredRunView run={product(P05)} />);
     const texts = screen.getByTestId("evidence-answer").querySelectorAll('[data-kind="text"]');
@@ -217,6 +230,26 @@ const storedComparison = (cell: string) => {
   const briefs = row.positions.map((code: string) => pinned("briefs/" + code));
   return comparison({ schema: "stored-run/1", ...row, served: { run: { ...pinned("runs/" + cell), replay: true }, briefs } });
 };
+
+describe("the searches of a stored comparison run", () => {
+  // word for word what the page showed on 20 December 2026
+  it.each([
+    ["V01", 0],
+    ["V02", 1],
+    ["V03", 0],
+    ["V04", 0],
+  ])("%s keeps the sentence and the numbers of its day", (cell, asked) => {
+    render(<StoredRunView run={storedComparison(cell)} />);
+    const panel = screen.getByTestId("agent-panel");
+    expect(panel.textContent).toContain("sucht der Dienst nach (höchstens zwei Suchen insgesamt). Werte entscheidet er nie.");
+    expect(panel.textContent).not.toContain("je Versuch");
+    expect(screen.getByTestId("agent-searches").textContent).toBe(`Suchen: Modell ${asked}, Dienst 0 von 2`);
+    expect(panel.textContent).toContain(`Suchen des Modells: ${asked}Gesucht in:`);
+    expect(panel.textContent).toContain("; höchstens 2 Suchen; Ende des Laufs: ");
+    expect(screen.queryByTestId("agent-attempt-searches")).toBeNull();
+  });
+});
+
 const POINTER = " Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».";
 
 describe("the open points beside a stored comparison run (A-07)", () => {

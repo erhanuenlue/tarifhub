@@ -13,11 +13,16 @@ import { ANSWER_ID, type EvidenceAnswer, EvidenceAnswerSchema } from "@/lib/evid
  */
 export const ORDER_SCHEMA = "evidence-order/1";
 
+/** Where the order comes from and why: a closed list, each code with its fixed text, the API's own
+ * (evidence_order.py). */
 export const ORDER_STATUS = {
   ordered: "Reihenfolge vom Modell, nur innerhalb gleicher Position und Rolle",
   nothing_to_order: "Nichts zu ordnen: feste Reihenfolge",
   not_configured: "Modell nicht eingerichtet oder nicht freigegeben: feste Reihenfolge",
   budget: "Kostengrenze erreicht: feste Reihenfolge",
+  books_other_limit: "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge",
+  books_unreadable: "Kostenbücher nicht lesbar: feste Reihenfolge",
+  input_too_long: "Anfrage zu lang: feste Reihenfolge",
   timeout: "Zeitlimit erreicht: feste Reihenfolge",
   late: "Ergebnis nach dem Zeitlimit: feste Reihenfolge",
   provider_error: "Modell nicht erreichbar: feste Reihenfolge",
@@ -28,7 +33,15 @@ export const ORDER_STATUS = {
   protocol_error: "Modellantwort nicht verwertbar: feste Reihenfolge",
 } as const;
 export type OrderStatus = keyof typeof ORDER_STATUS;
-const TECHNICAL: ReadonlySet<OrderStatus> = new Set<OrderStatus>(["not_configured", "timeout", "late", "provider_error", "model_mismatch"]);
+const TECHNICAL: ReadonlySet<OrderStatus> = new Set<OrderStatus>([
+  "not_configured",
+  "timeout",
+  "late",
+  "provider_error",
+  "model_mismatch",
+  "books_other_limit",
+  "books_unreadable",
+]);
 export const ORIGINS = { model: "Reihenfolge vom Modell geordnet", fixed: "Feste Reihenfolge (Code)" } as const;
 
 export interface OrderFacts {

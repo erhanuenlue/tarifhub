@@ -73,6 +73,98 @@ describe("the Claude route's attempts and notice", () => {
   });
 });
 
+/** The searches as the page shows them: the chip, the heading, where and how many, the words. */
+function searchesShown() {
+  const tools = screen.getByTestId("agent-tools");
+  return {
+    chip: screen.getByTestId("agent-searches").textContent,
+    heading: [...tools.querySelectorAll("p.font-medium")].map((p) => p.textContent ?? "").find((t) => t.startsWith("Suchen des Modells")),
+    limit: /höchstens [^;]+/.exec(within(tools).getByTestId("agent-search-source").textContent ?? "")?.[0],
+    attempts: within(tools)
+      .queryAllByTestId("agent-attempt-searches")
+      .map((a) => [within(a).getByTestId("agent-attempt-heading").textContent, [...a.querySelectorAll(".ai-content")].map((s) => /"query":"([^"]+)"/.exec(s.textContent ?? "")?.[1])]),
+  };
+}
+
+type Run = typeof MOCK.both_searched;
+/** The mock run with other searches: how many each attempt asked for, beside the service's own. */
+function searching([first, second]: [number, number], service = 0): Run {
+  const run: Run = structuredClone(MOCK.both_searched);
+  const ask = (attempt: number, n: number) => ({ attempt, record: {}, arguments: { query: `Suche ${attempt}.${n}` } });
+  run.searches = [
+    ...Array.from({ length: first }, (_, i) => ask(1, i + 1)),
+    ...Array.from({ length: second }, (_, i) => ask(2, i + 1)),
+  ];
+  run.attempts[0].searches = first;
+  run.attempts[1].searches = second;
+  run.evidence.agent_search_rounds = 2 - service;
+  run.evidence.searches = { budget: 2, service, model: first + second, left: 2 - service - second, attempts: 2 };
+  return run;
+}
+
+describe("the searches of a run with several attempts", () => {
+  it("shows every attempt's searches, the lost one's too, with the limit per attempt", async () => {
+    await answer(MOCK.both_searched);
+    expect(searchesShown()).toEqual({
+      chip: "Suchen: Modell 3 in 2 Versuchen, Dienst 0, höchstens 2 je Versuch",
+      heading: "Suchen des Modells: 3 in 2 Versuchen",
+      limit: "höchstens 2 Suchen des Modells je Versuch",
+      attempts: [
+        ["Versuch 1 (Effort high): 2 Suchen", ["4700.00 Auftragstaxe Senkung", "Neugeborenen-Screening Vergütung"]],
+        ["Versuch 2 (Effort low): 1 Suche", ["4700.00 Inkrafttreten"]],
+      ],
+    });
+    expect(screen.getByTestId("agent-panel").textContent).toContain("(höchstens zwei Suchen je Versuch)");
+    // what a search found stands under the last attempt: the lost one's passages were not given on
+    const [lost, last] = screen.getAllByTestId("agent-attempt-searches");
+    expect(lost.textContent).not.toContain("gefunden");
+    expect(last.textContent).toContain("gefunden: 2026-07-01/p5/s2.4/3 (S. 5)");
+    expect(screen.getByTestId("agent-tools").textContent).not.toContain("2026-07-01/p9/s4.1/2");
+  });
+
+  it.each([
+    [[1, 0], 0, ["1 Suche", "keine Suche"], "höchstens 2 Suchen des Modells je Versuch"],
+    [[1, 1], 0, ["1 Suche", "1 Suche"], "höchstens 2 Suchen des Modells je Versuch"],
+    [[2, 2], 0, ["2 Suchen", "2 Suchen"], "höchstens 2 Suchen des Modells je Versuch"],
+    [[1, 1], 1, ["1 Suche", "1 Suche"], "höchstens 1 Suche des Modells je Versuch"],
+  ] as [[number, number], number, string[], string][])("counts %j beside %i of the service once, each under its attempt", async (asked, service, counts, limit) => {
+    await answer(searching(asked, service));
+    const shown = searchesShown();
+    const total = asked[0] + asked[1];
+    expect(shown.chip).toBe(`Suchen: Modell ${total} in 2 Versuchen, Dienst ${service}, höchstens 2 je Versuch`);
+    expect(shown.heading).toBe(`Suchen des Modells: ${total} in 2 Versuchen`);
+    expect(shown.limit).toBe(limit);
+    expect(shown.attempts).toEqual([
+      [`Versuch 1 (Effort high): ${counts[0]}`, ["Suche 1.1", "Suche 1.2"].slice(0, asked[0])],
+      [`Versuch 2 (Effort low): ${counts[1]}`, ["Suche 2.1", "Suche 2.2"].slice(0, asked[1])],
+    ]);
+  });
+
+  it("names an attempt that asked for none where no attempt searched", async () => {
+    await answer(MOCK.notice);
+    expect(searchesShown().chip).toBe("Suchen: Modell 0 in 2 Versuchen, Dienst 0, höchstens 2 je Versuch");
+    expect(texts("agent-attempt-heading")).toEqual(["Versuch 1 (Effort high): keine Suche", "Versuch 2 (Effort low): keine Suche"]);
+  });
+
+  it.each([
+    ["counted per attempt", 1],
+    ["recorded before the count", undefined],
+  ])("keeps the texts of a run with one attempt, %s", async (_name, attempts) => {
+    const run: Run = searching([1, 0]);
+    run.attempts = [{ ...run.attempts[1], effort: "high" }];
+    run.evidence.searches = { budget: 2, service: 0, model: 1, left: 1, ...(attempts ? { attempts } : {}) };
+    await answer(run);
+    expect(searchesShown()).toEqual({
+      chip: "Suchen: Modell 1, Dienst 0 von 2",
+      heading: "Suchen des Modells: 1",
+      limit: "höchstens 2 Suchen",
+      attempts: [],
+    });
+    expect(screen.getByTestId("agent-tools").textContent).toContain('{"query":"Suche 1.1"}');
+    expect(screen.getByTestId("agent-tools").textContent).toContain("gefunden: 2026-07-01/p5/s2.4/3 (S. 5)");
+  });
+});
+
 describe("one mark per statement", () => {
   it("marks the released statement on the AI surface and every other one outside it, by name and reason alone", async () => {
     const { run } = await answer(MOCK.marks);

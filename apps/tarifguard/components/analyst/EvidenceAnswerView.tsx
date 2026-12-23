@@ -5,14 +5,18 @@ import {
   type Check,
   CHECK_COUNTS,
   CHECK_HEADING,
+  CHECK_SCOPE,
   type CheckCountKey,
   type CommentaryCard,
   DIFFERENCE_HEADING,
   type Element,
   type EvidenceAnswer,
   FOUND_LABEL,
+  isList,
+  LIST_NOTE,
   type Notice,
   type SourceRef,
+  STORED_FOUND_LABEL,
   type TextCard,
   type ValueCard,
 } from "@/lib/evidence";
@@ -34,12 +38,15 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
  * links it to the asked position. Every source opens its original at the marked place (onOpen).
- * Each block ends with the state of its check: how many sentences the approval sheet found for the
+ * Each block ends with the state of its check: how many sentences the approval sheet holds for the
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
  * approved sentence names the same state as its case. The details hold only identifiers and numbers.
+ * Two fixed lines say what the reader must not read into it: the approval sheet the counts are of is
+ * not the whole commentary, and not every item of a quoted list has to concern the asked position.
  * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
- * checks and the differences of the wording, which came after it.
+ * checks, the differences of the wording and these two lines, which came after it, and with that day's
+ * label of the search.
  */
 export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
@@ -84,6 +91,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
         </div>
       ) : null}
 
+      {/* a live answer's block has the state of its check (null where it is withheld), a stored one none */}
       {answer.positions.map((block) => (
         <section
           key={block.position}
@@ -94,7 +102,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
           <h3 className="text-sm font-semibold text-navy">
             Position <span className="font-mono">{block.position}</span>
           </h3>
-          <Elements elements={block.elements} onOpen={onOpen} />
+          <Elements elements={block.elements} live={"check" in block} onOpen={onOpen} />
           {"check" in block && block.check ? <CheckView check={block.check} /> : null}
         </section>
       ))}
@@ -104,7 +112,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
           <h3 className="text-sm font-semibold text-navy">
             Beide Positionen: <span className="font-mono">{answer.pair.positions.join(" und ")}</span>
           </h3>
-          <Elements elements={answer.pair.elements} onOpen={onOpen} />
+          <Elements elements={answer.pair.elements} live={"check" in answer.pair} onOpen={onOpen} />
           {"check" in answer.pair && answer.pair.check ? <CheckView check={answer.pair.check} /> : null}
         </section>
       ) : null}
@@ -114,7 +122,15 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
   );
 }
 
-function Elements({ elements, onOpen }: { elements: (Element | AnyElement)[]; onOpen: (source: SourceRef) => void }) {
+function Elements({
+  elements,
+  live,
+  onOpen,
+}: {
+  elements: (Element | AnyElement)[];
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
   return (
     <div className="space-y-3">
       {elements.map((element, i) => {
@@ -124,7 +140,7 @@ function Elements({ elements, onOpen }: { elements: (Element | AnyElement)[]; on
           case "text":
             return <TextView key={i} card={element} onOpen={onOpen} />;
           case "commentary":
-            return <CommentaryView key={i} card={element} onOpen={onOpen} />;
+            return <CommentaryView key={i} card={element} live={live} onOpen={onOpen} />;
           case "notice":
             return <NoticeCard key={i} notice={element} />;
         }
@@ -239,7 +255,15 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
   );
 }
 
-function CommentaryView({ card, onOpen }: { card: CommentaryCard | AnyCommentary; onOpen: (source: SourceRef) => void }) {
+function CommentaryView({
+  card,
+  live,
+  onOpen,
+}: {
+  card: CommentaryCard | AnyCommentary;
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -254,12 +278,17 @@ function CommentaryView({ card, onOpen }: { card: CommentaryCard | AnyCommentary
       <blockquote className="rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body" data-testid="commentary-text">
         {card.text}
       </blockquote>
+      {live && isList(card.text) ? (
+        <p className="text-xs text-muted" data-testid="list-note">
+          {LIST_NOTE}
+        </p>
+      ) : null}
       {card.bridges.map((bridge, i) => (
         <BridgeView key={i} bridge={bridge} onOpen={onOpen} />
       ))}
       <Sources sources={card.sources} onOpen={onOpen} />
       <p className="text-xs text-muted" data-testid="commentary-found">
-        {FOUND_LABEL}: {card.found}
+        {live ? FOUND_LABEL : STORED_FOUND_LABEL}: {card.found}
       </p>
     </article>
   );
@@ -318,8 +347,9 @@ function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
   );
 }
 
-/** The state of a block's check: its fixed text, the sentences found and every count that is not
- * zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the server). */
+/** The state of a block's check: its fixed text, the sentences on the approval sheet and every other
+ * count that is not zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the
+ * server), and with the counts the line that the sheet is not the whole commentary. */
 function CheckView({ check }: { check: Check }) {
   const counts = check.counts;
   const shown = counts
@@ -337,13 +367,18 @@ function CheckView({ check }: { check: Check }) {
         {check.text}
       </p>
       {counts ? (
-        <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" data-testid="check-counts">
-          {shown.map((k) => (
-            <li key={k} data-testid="check-count" data-count={k}>
-              <span className="font-semibold">{counts[k]}</span> {CHECK_COUNTS[k]}
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-body" data-testid="check-counts">
+            {shown.map((k) => (
+              <li key={k} data-testid="check-count" data-count={k}>
+                <span className="font-semibold">{counts[k]}</span> {CHECK_COUNTS[k]}
+              </li>
+            ))}
+          </ul>
+          <p className="text-xs text-body" data-testid="check-scope">
+            {CHECK_SCOPE}
+          </p>
+        </>
       ) : null}
     </article>
   );

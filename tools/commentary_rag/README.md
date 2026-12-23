@@ -853,7 +853,9 @@ so the ad-hoc brief and a persisted comparison show the same sentence. `edition_
 step from the frozen records, `tax_point_steps`): a re-import builds the current one, reusing every cached reading whose prompt and
 offered groups are unchanged (for July 2026, only section 2.4 is read again). A retry after a failed
 reading replaces the incomplete comparison; a complete one is never written twice. The agent's run
-record counts the model's and the service's searches apart (`evidence.searches`).
+record counts the model's and the service's searches apart (`evidence.searches`): the model's over all
+attempts of the Claude route, each with the attempt that asked for it (`searches[].attempt`), beside the
+budget of each attempt, in which the service's are counted.
 
 | Route | Answer |
 |---|---|

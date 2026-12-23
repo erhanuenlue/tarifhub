@@ -9,8 +9,10 @@ groups a model could order. The model is a scripted send port: no network, no pr
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
+from typing import get_args
 
 import pytest
 
@@ -204,7 +206,7 @@ def test_the_request_offers_only_ids_and_the_approved_texts_under_a_strict_schem
     assert texts <= shown
 
 
-@pytest.mark.parametrize(("tokens", "status"), [(80_001, "budget"), (None, "provider_error")])
+@pytest.mark.parametrize(("tokens", "status"), [(80_001, "input_too_long"), (None, "provider_error")])
 def test_an_ordering_over_the_input_cap_or_not_countable_is_never_sent(tmp_path, tokens, status):
     model = Model(reverse)
     ordered, facts = order(doubled("pair-a"), model, tmp_path, count=lambda body, timeout: tokens)
@@ -221,6 +223,32 @@ def test_the_ordering_is_counted_first_and_reserved_at_its_count(tmp_path):
     # 1,100 input tokens (the count and its 10 % margin) at USD 8 per million and 32,000 output
     # tokens at USD 20 per million, times 1.1: USD 0.71368
     assert [e["reserved_usd"] for e in events if e["event"] == "reserve"] == [0.71368]
+
+
+CONSOLE = Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib"
+
+
+@pytest.mark.parametrize(
+    ("file", "name", "texts", "technical"),
+    [
+        ("agent-search.ts", "OUTCOMES", agent_search.OUTCOMES, agent_search.TECHNICAL),
+        ("evidence-order.ts", "ORDER_STATUS", evidence_order.STATUS, evidence_order.TECHNICAL),
+    ],
+)
+def test_the_console_holds_the_same_codes_texts_and_technical_flags(file, name, texts, technical):
+    """The console's strict schemas refuse a code, a text or a flag of their own, so the lists of
+    the two languages must be the same, in the same order."""
+    source = (CONSOLE / file).read_text(encoding="utf-8")
+    listed = source.split(f"export const {name} = {{")[1].split("} as const;")[0]
+    assert re.findall(r'^  (\w+): "([^"]+)",$', listed, re.MULTILINE) == [*texts.items()]
+    assert len([line for line in listed.splitlines() if line.strip()]) == len(texts)  # no line unread
+    flagged = source.split("TECHNICAL: ReadonlySet<")[1].split("([")[1].split("])")[0]
+    assert set(re.findall(r'"(\w+)"', flagged)) == technical
+
+
+def test_each_status_is_in_its_module_s_closed_type():
+    assert set(get_args(agent_search.Outcome)) == set(agent_search.OUTCOMES)
+    assert set(get_args(evidence_order.Status)) == set(evidence_order.STATUS)
 
 
 @pytest.mark.parametrize("failure", ["timeout", "connection", "http"])

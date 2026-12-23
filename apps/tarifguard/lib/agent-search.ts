@@ -16,7 +16,7 @@ import { ANSWER_ID, type EvidenceAnswer, EvidenceAnswerSchema } from "@/lib/evid
 export const AGENT_SCHEMA = "agent-search/1";
 export const AGENT_WAY = "Agent: das Modell entscheidet über die Nachsuche";
 
-/** How the run ended: a closed list, each code with its fixed text. */
+/** How the run ended: a closed list, each code with its fixed text, the API's own (agent_search.py). */
 export const OUTCOMES = {
   finished: "Modell hat die Suche beendet",
   searches_used: "Alle erlaubten Suchaufträge gebraucht",
@@ -24,6 +24,9 @@ export const OUTCOMES = {
   search_model_unavailable: "Suchmodell nicht bereit: keine Nachsuche",
   search_unavailable: "Einfache Suche nicht ausgeführt: keine Nachsuche",
   budget: "Kostengrenze erreicht: kein weiterer Modellaufruf",
+  books_other_limit: "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf",
+  books_unreadable: "Kostenbücher nicht lesbar: kein weiterer Modellaufruf",
+  input_too_long: "Anfrage zu lang: kein weiterer Modellaufruf",
   timeout: "Zeitlimit erreicht",
   provider_error: "Modell nicht erreichbar",
   model_mismatch: "Antwort eines anderen Modells: nicht verwendet",
@@ -32,13 +35,16 @@ export const OUTCOMES = {
   protocol_error: "Modellantwort nicht verwertbar",
 } as const;
 export type Outcome = keyof typeof OUTCOMES;
-/** The outcomes that are failures of the infrastructure, never a result of the search decision. */
+/** The outcomes that are failures of the infrastructure or the state of the installation, never a
+ * result of the search decision. */
 export const TECHNICAL: ReadonlySet<Outcome> = new Set<Outcome>([
   "timeout",
   "provider_error",
   "model_mismatch",
   "not_configured",
   "search_model_unavailable",
+  "books_other_limit",
+  "books_unreadable",
 ]);
 
 /** One search's status: a closed list, each code with its fixed text. */
