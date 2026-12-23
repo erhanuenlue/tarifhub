@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -225,6 +226,25 @@ def test_every_pinned_dataset_file_is_checked(
     (tmp_path / name).write_bytes(b"\n")
     with pytest.raises(dec.FreezeMismatch, match=name):
         dec.load_data(tmp_path, "v2", "dev")
+
+
+def test_the_run_checks_both_datasets_before_its_first_step(tmp_path: Path) -> None:
+    for version in dec.VERSIONS:
+        (tmp_path / f"data-{version}").mkdir()
+        (tmp_path / f"data-{version}" / "counts.json").write_text("{}", "utf-8")
+    script = Path(dec.__file__).parent / dec.RUN_SCRIPT
+    done = subprocess.run(
+        ["bash", str(script), str(tmp_path)], capture_output=True, text=True, check=False
+    )
+    assert done.returncode != 0
+    assert "counts.json is not the frozen v1 file" in done.stderr
+    assert sorted(p.name for p in tmp_path.iterdir()) == ["data-v1", "data-v2"]
+
+
+def test_the_frozen_order_of_the_run_starts_with_the_check() -> None:
+    text = (Path(dec.__file__).parent / dec.RUN_SCRIPT).read_text(encoding="utf-8")
+    assert text.index("extractor_v2_decision.py") < text.index("\nstep base-generate")
+    assert dec.RUN_SCRIPT in dec.verify_freeze()["files"]
 
 
 @pytest.mark.parametrize("name", ["counts.json", "dev.jsonl", "train.jsonl"])

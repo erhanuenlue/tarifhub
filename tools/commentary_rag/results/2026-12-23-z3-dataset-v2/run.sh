@@ -12,6 +12,8 @@ CAP=2374
 export HF_HUB_OFFLINE=1
 ENV=(uv run --no-project --python 3.12 --with mlx-lm==0.32.2 --with mlx==0.32.5 --with transformers==5.25.1 --with numpy==2.5.5)
 cd "$1"
+# Before anything is written: the frozen files, the code and all files of both datasets.
+python3 -I "$TOOLS/extractor_v2_decision.py" --v1 data-v1 --v2 data-v2
 mkdir -p logs
 
 versions() {

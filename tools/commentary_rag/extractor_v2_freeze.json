@@ -1,17 +1,17 @@
 {
  "freeze": "tarifhub-z3-v2",
- "version": 2,
- "frozen_at": "2026-12-23T10:44:21Z",
+ "version": 3,
+ "frozen_at": "2026-12-23T10:47:38Z",
  "frozen_before": "the first training run of the V1/V2 comparison",
  "files": {
-  "extractor_v2_decision.py": "403575f5a9e7efec4d18ea2d42065582fa48fec6ccf9dd9c20a44470784946df",
+  "extractor_v2_decision.py": "e69aa983d933e25549eff3a689cc88f6d756ad2cb1896a8d9eec29caf9359df3",
   "extractor_v2_runs.py": "758ef449a68174919cf624b361305f2c037330abcb7ff03f3ad7b7b1333a58d3",
   "extractor_dataset_v2.py": "619ba77eff2d43c25d03c8e9ef90c1f13ebd30059c0ef012b934f44084d5d918",
   "extractor_rules_v2.py": "41a1cf36a33e4bc8cfa070b89d80b21e3622df39389fff1106ff9766036f7095",
   "extractor_v2_marks.json": "619af6384449ffe2d6e49cc31f54c90b9c1e176ef69b5c57a948395f101a5c73",
   "extractor_v2_rows.json": "32714e677c92c37cc3f7f3710cf21a563abd76617aaf350aafadf6a0f3a28bc6",
   "extractor_metrics.py": "a16f9e8c8c6283616c852f7094a0e28ad73cd3b951e2465b2da1630204c8d8a5",
-  "results/2026-12-23-z3-dataset-v2/run.sh": "eb4773bae1f905b47b3e349c2afcf3de72d1898ceefff6ab3329bbfa0409b979"
+  "results/2026-12-23-z3-dataset-v2/run.sh": "0adf1cf0b8826636fe29654c1e1876ff27d730f2e316f8caf14346a54759c8df"
  },
  "code_at_run": {
   "change_extractor.py": "68d477a531c310073dfb91f3e90016d8836e19085682fe59cb3daecc18d4b24d",

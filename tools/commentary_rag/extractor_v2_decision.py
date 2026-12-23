@@ -9,6 +9,7 @@ the development entries of V2 with Erhan's evidence spans.
 metrics and the dataset files by SHA-256; a changed one is refused (:func:`verify_freeze`). The
 report it writes holds counts, scores, sentence IDs and offsets, never a sentence or an answer.
 
+    python3 extractor_v2_decision.py --v1 <V1 dir> --v2 <V2 dir>          # checks the inputs alone
     python3 extractor_v2_decision.py --v1 <V1 dir> --v2 <V2 dir> --runs <runs dir> --out <report.json>
 
 ``<runs>`` holds ``base/`` and ``v1/adapter-seed-<n>/``, ``v2/adapter-seed-<n>/`` for seeds 0, 1 and 2, each
@@ -47,6 +48,7 @@ FROZEN = (
     "extractor_v2_rows.json",
     "extractor_metrics.py",
 )
+RUN_SCRIPT = "results/2026-12-23-z3-dataset-v2/run.sh"
 DATA_SHA256 = {
     "v1": {
         "counts.json": "cb616ca9e1ec70137adea259977445188105b7bbc4ffe9423c0947f0f26c40fc",
@@ -133,6 +135,20 @@ def load_data(folder: Path, version: str, role: str) -> list[dict]:
     for item in items:
         guard.require(item["sentence_id"], {role})
     return items
+
+
+def check_inputs(v1_dir: Path, v2_dir: Path) -> dict:
+    """Everything the runs use, checked before the first of them: the frozen files, the unchanged
+    code of training and generation, and all files of both datasets."""
+
+    record = verify_freeze()
+    for name, digest in record["code_at_run"].items():
+        if ds.sha256_file(HERE / name) != digest:
+            raise FreezeMismatch(f"{name} differs from the freeze record")
+    for version, folder in zip(VERSIONS, (v1_dir, v2_dir), strict=True):
+        for role in ds.DATASET_ROLES:
+            load_data(folder, version, role)
+    return record
 
 
 def decide(
@@ -394,14 +410,20 @@ def build_report(v1_dir: Path, v2_dir: Path, runs: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
-    """CLI: write the comparison and print the verdict."""
+    """CLI: check the inputs, or write the comparison and print the verdict."""
 
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--v1", type=Path, required=True, help="V1 dataset dir")
     parser.add_argument("--v2", type=Path, required=True, help="V2 dataset dir")
-    parser.add_argument("--runs", type=Path, required=True)
-    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--runs", type=Path, help="without it the inputs are checked")
+    parser.add_argument("--out", type=Path)
     args = parser.parse_args(argv)
+    if (args.runs is None) != (args.out is None):
+        parser.error("--runs and --out go together")
+    if args.runs is None:
+        record = check_inputs(args.v1, args.v2)
+        print(f"inputs as frozen at {record['frozen_at']}")
+        return 0
     report = build_report(args.v1, args.v2, args.runs)
     args.out.write_text(
         json.dumps(report, ensure_ascii=False, indent=1, sort_keys=True) + "\n",
