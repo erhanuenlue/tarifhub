@@ -28,11 +28,13 @@ JUDGE = EVIDENCE / "2026-12-16-judge-v2"
 LIVE = EVIDENCE / "2026-12-20-agent-live"
 WAYS = EVIDENCE / "2026-12-21-search-ways"
 SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
+SECTIONS = EVIDENCE / "2026-12-23-section-sentences"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
 VERDICTS = HERE / "open-sheets-erhan.json"
 IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
+DECIDED_AGAIN = ("Z18",)  # the rows Erhan decided a second time after the state with 42 rows
 
 OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)
@@ -301,20 +303,30 @@ def sheet_rows() -> dict[str, dict]:
 
 
 def entry_17():
-    """Three states: 21 and 22 December, each read from the copy kept of it, and the sheet in effect."""
-    states = {
-        "21. Dezember": data(WAYS / "approvals-2026-12-21.json")["rows"],
-        "22. Dezember": data(SENTENCES / "approvals-2026-12-22.json")["rows"],
-        IN_EFFECT: list(sheet_rows().values()),
-    }
-    first, second, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
-    same("entry 17: rows of the two dated states", list(first), list(second))
+    """Four states: 21, 22 and 23 December (42 rows), each read from the copy kept of it, and the sheet in effect."""
+    dated = [
+        ("21. Dezember", data(WAYS / "approvals-2026-12-21.json")["rows"]),
+        ("22. Dezember", data(SENTENCES / "approvals-2026-12-22.json")["rows"]),
+        ("23. Dezember", data(SECTIONS / "approvals-2026-12-23.json")["rows"]),
+        (IN_EFFECT, list(sheet_rows().values())),
+    ]
+    # two states of one day are told apart by their number of rows
+    days = Counter(day for day, _ in dated)
+    states = {f"{day}, {len(rows)} Zeilen" if days[day] > 1 else day: rows for day, rows in dated}
+    same("entry 17: every state has a name of its own", len(states), len(dated))
+    first, second, third, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
+    same("entry 17: rows of 21 and 22 December", list(first), list(second))
     changed = [k for k in second if second[k] != first[k]]
     yield SECTION, f"Neu entschieden sind {len(changed)} Zeilen: {', '.join(changed)}"
-    # since 22 December rows were only added, behind the earlier ones, which hold every decision
-    same("entry 17: the rows of 22 December in the sheet in effect", list(now.items())[: len(second)], list(second.items()))
-    added = list(now)[len(second) :]
-    yield SECTION, f"Neu auf dem Bogen sind {len(added)} Zeilen: {', '.join(added)}"
+    # since 22 December rows were only added, behind the earlier ones, which hold every decision but the ones named
+    same("entry 17: the rows of 22 December in the copy of 23 December", list(third.items())[: len(second)], list(second.items()))
+    same("entry 17: the rows of 23 December in the sheet in effect", list(now)[: len(third)], list(third))
+    again = [k for k in third if now[k] != third[k]]
+    same("entry 17: the rows decided again", again, list(DECIDED_AGAIN))
+    yield SECTION, f"Noch einmal entschieden ist {len(again)} Zeile: {', '.join(again)}"
+    for earlier, later in ((second, third), (third, now)):
+        added = list(later)[len(earlier) :]
+        yield SECTION, f"Neu auf dem Bogen sind {len(added)} Zeilen: {', '.join(added)}"
     yield ROW, f"{len(now)} Zeilen"
     yield SECTION, f"{len(now)} Zeilen für vier Positionen"
     shown = None
@@ -330,7 +342,7 @@ def entry_17():
         same("entry 17: known roles", set(c) - set(names), set())
         yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in names.items() if c[role])
         if approved != shown:
-            yield SECTION, f"{approved} seit dem {date}"
+            yield SECTION, f"{approved} seit dem {date.split(',')[0]}"
         shown = approved
 
 

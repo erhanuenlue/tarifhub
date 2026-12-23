@@ -775,19 +775,19 @@ Satz T07: beginnt «Das Neugeborenen-Screening wird in der Schweiz einzig im Neu
 
 Brücke (genau eine pro Position):
 
-- [ ] Z18.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z18.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 - [ ] Z18.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.»
 
 Rolle (genau eine):
 
 - [ ] Z18.rolle.grund: Grund der Änderung
 - [ ] Z18.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
-- [ ] Z18.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [x] Z18.rolle.nicht-zeigen: nicht zeigen
+- [x] Z18.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [ ] Z18.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z18.satz: Anfang und Ende des Satzes stimmen
+- [x] Z18.satz: Anfang und Ende des Satzes stimmen
 - [ ] Z18.brueckensatz: Brückensatz stimmt
 
 #### Z19 · Satz T08 · S. 6
@@ -965,7 +965,7 @@ Rolle (genau eine):
 - [ ] Z43.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z43.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z43.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z43.rolle.nicht-zeigen: nicht zeigen
+- [x] Z43.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -987,7 +987,7 @@ Rolle (genau eine):
 - [ ] Z44.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z44.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z44.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z44.rolle.nicht-zeigen: nicht zeigen
+- [x] Z44.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -1009,7 +1009,7 @@ Rolle (genau eine):
 - [ ] Z45.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z45.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z45.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z45.rolle.nicht-zeigen: nicht zeigen
+- [x] Z45.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -1024,20 +1024,20 @@ Satz T10: beginnt «Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat 
 Brücke (genau eine pro Position):
 
 - [ ] Z46.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
-- [ ] Z46.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
+- [x] Z46.bruecke.d-1368.00-1: Der Satz daneben nennt 1368.00 mit der Nummer: «Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.»
 
 Rolle (genau eine):
 
 - [ ] Z46.rolle.grund: Grund der Änderung
 - [ ] Z46.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z46.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z46.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z46.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z46.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z46.satz: Anfang und Ende des Satzes stimmen
-- [ ] Z46.brueckensatz: Brückensatz stimmt
+- [x] Z46.satz: Anfang und Ende des Satzes stimmen
+- [x] Z46.brueckensatz: Brückensatz stimmt
 
 #### Z47 · Satz T29 · S. 6
 
@@ -1056,7 +1056,7 @@ Rolle (genau eine):
 - [ ] Z47.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z47.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z47.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z47.rolle.nicht-zeigen: nicht zeigen
+- [x] Z47.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -1079,7 +1079,7 @@ Rolle (genau eine):
 - [ ] Z48.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z48.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z48.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z48.rolle.nicht-zeigen: nicht zeigen
+- [x] Z48.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
@@ -1093,19 +1093,19 @@ Satz T12: beginnt «Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich
 
 Brücke (genau eine pro Position):
 
-- [ ] Z49.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z49.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z49.rolle.grund: Grund der Änderung
 - [ ] Z49.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z49.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z49.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z49.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z49.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z49.satz: Anfang und Ende des Satzes stimmen
+- [x] Z49.satz: Anfang und Ende des Satzes stimmen
 
 #### Z50 · Satz T31 · S. 6
 
@@ -1115,19 +1115,19 @@ Satz T31: beginnt «Ebenso weisen die Antragstellenden einen hohen Anteil an Pap
 
 Brücke (genau eine pro Position):
 
-- [ ] Z50.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z50.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z50.rolle.grund: Grund der Änderung
 - [ ] Z50.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z50.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z50.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z50.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z50.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z50.satz: Anfang und Ende des Satzes stimmen
+- [x] Z50.satz: Anfang und Ende des Satzes stimmen
 
 #### Z51 · Satz T32 · S. 6
 
@@ -1137,19 +1137,19 @@ Satz T32: beginnt «Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im
 
 Brücke (genau eine pro Position):
 
-- [ ] Z51.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z51.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z51.rolle.grund: Grund der Änderung
 - [ ] Z51.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z51.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z51.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z51.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z51.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z51.satz: Anfang und Ende des Satzes stimmen
+- [x] Z51.satz: Anfang und Ende des Satzes stimmen
 
 #### Z52 · Satz T33 · S. 6
 
@@ -1159,19 +1159,19 @@ Satz T33: beginnt «Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse 
 
 Brücke (genau eine pro Position):
 
-- [ ] Z52.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
+- [x] Z52.bruecke.b-1368.00: Der Titel von Abschnitt 2.5 nennt 1368.00: «2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs»
 
 Rolle (genau eine):
 
 - [ ] Z52.rolle.grund: Grund der Änderung
 - [ ] Z52.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z52.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
-- [ ] Z52.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
+- [x] Z52.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
 - [ ] Z52.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 
-- [ ] Z52.satz: Anfang und Ende des Satzes stimmen
+- [x] Z52.satz: Anfang und Ende des Satzes stimmen
 
 #### Z53 · Satz T13 · S. 6
 
@@ -1189,7 +1189,7 @@ Rolle (genau eine):
 - [ ] Z53.rolle.inkrafttreten-taxpunkte: Inkrafttreten (nur für: Taxpunkte 1368.00, 1. Januar 2026 → 1. Juli 2026)
 - [ ] Z53.rolle.folge: Folge und weiteres Vorgehen laut Kommentar
 - [ ] Z53.rolle.vorgeschichte: Vorgeschichte laut Kommentar, kein aktueller Entscheid
-- [ ] Z53.rolle.nicht-zeigen: nicht zeigen
+- [x] Z53.rolle.nicht-zeigen: nicht zeigen
 
 Bestätigung:
 

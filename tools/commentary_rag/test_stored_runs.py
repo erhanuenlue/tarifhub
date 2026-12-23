@@ -420,8 +420,22 @@ def test_the_six_sentences_of_section_2_4_approved_after_the_runs_withhold_none(
     }
 
 
+@pytest.mark.parametrize("role", list(test_evidence_block1.ROLE_BOXES))
+def test_the_eleven_sentences_of_section_2_5_approved_after_the_runs_withhold_none(api, tmp_path, monkeypatch, role):
+    """The same for the eleven rows of 1368.00 and for Z18, which Erhan decided again: no stored run names one of
+    them, so all twelve stay shown whatever their role."""
+    offered = test_evidence_block1.OFFERED_1368
+    granted = test_evidence_block1.with_the_eleven({z: (role, offered[z][0]["option"]) for z in offered})
+    assert {r["row_id"] for r in granted["rows"] if r["status"] == "approved"} >= {*offered, "Z18"}
+    assert not {ref.split(":")[1] for c in PRODUCT for ref in refs(c)} & {*offered, "Z18"}
+    assert states_with(api, tmp_path, monkeypatch, granted) == {
+        **{c: ("shown", True) for c in ("P01", "P02", "P03", "P04")},
+        **{c: ("shown", False) for c in ("P05", "P06", "P07", "P08", *COMPARISON)},
+    }
+
+
 def test_control_the_same_rows_numbered_in_reading_order_withhold_every_product_run(api, tmp_path, monkeypatch):
-    """Why the six rows are appended: a stored run names its rows by ID. Numbered among the others,
+    """Why the declared rows are appended: a stored run names its rows by ID. Numbered among the others,
     with nothing else changed, they move every row behind them and no product run is shown."""
     offered = test_evidence_block1.OFFERED
     granted = test_evidence_block1.with_the_six({z: ("vorgeschichte", offered[z][0]["option"]) for z in offered})
@@ -432,7 +446,8 @@ def test_control_the_same_rows_numbered_in_reading_order_withhold_every_product_
         return granted["targets"].index(row["target"]), first["page"], evidence_answer._order(first["passage_id"]), first["start"]
 
     in_order = sorted(granted["rows"], key=reading_order)
-    assert [r["row_id"] for r in in_order if r["row_id"] not in offered] == [f"Z{n:02d}" for n in range(1, 37)]
+    appended = {*offered, *test_evidence_block1.ELEVEN}
+    assert [r["row_id"] for r in in_order if r["row_id"] not in appended] == [f"Z{n:02d}" for n in range(1, 37)]
     renumbered = {**granted, "rows": [{**r, "row_id": f"Z{n:02d}"} for n, r in enumerate(in_order, start=1)]}
     states = states_with(api, tmp_path, monkeypatch, renumbered)
     assert {c for c, (state, _) in states.items() if state == "withheld"} == set(PRODUCT)
@@ -440,10 +455,10 @@ def test_control_the_same_rows_numbered_in_reading_order_withhold_every_product_
 
 
 def test_the_sheet_id_inside_a_reference_does_not_decide(api):
-    """The stored cards name block1-edc1f020a919, the file in effect block1-27a2498b3571: by row id
+    """The stored cards name block1-edc1f020a919, the file in effect block1-a1acbf5c462f: by row id
     and by what it approves (the sheet apart) every row still holds."""
     assert {ref.split(":")[0] for c in PRODUCT for ref in refs(c)} == {"block1-edc1f020a919"}
-    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-27a2498b3571"
+    assert json.loads(TODAY.read_text(encoding="utf-8"))["sheet"] == "block1-a1acbf5c462f"
     assert {r["state"] for r in api.get("/api/v1/stored-runs").json()["runs"]} == {"shown"}
 
 
