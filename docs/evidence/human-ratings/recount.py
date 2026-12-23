@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 26 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 27 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -30,12 +30,14 @@ WAYS = EVIDENCE / "2026-12-21-search-ways"
 SENTENCES = EVIDENCE / "2026-12-22-missing-sentences"
 SECTIONS = EVIDENCE / "2026-12-23-section-sentences"
 WHOLE = EVIDENCE / "2026-12-23-section-2-5"
+AGAIN = EVIDENCE / "2026-12-23-two-sentences"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
 VERDICTS = HERE / "open-sheets-erhan.json"
 IN_EFFECT = "23. Dezember"  # the day of the approval sheet in effect; a later state needs a copy of this one
 DECIDED_AGAIN = ("Z18",)  # the rows Erhan decided a second time after the state with 42 rows
+DECIDED_SINCE = ("Z48", "Z53")  # the rows he decided a second time after the first state with 53 rows; they name the one in effect
 
 OPENING, ROW, SECTION, OVERLAP = "Was die Bewertungen zeigen", "row", "section", "Überschneidungen"
 BOTH = (ROW, SECTION)
@@ -304,28 +306,34 @@ def sheet_rows() -> dict[str, dict]:
 
 
 def entry_17():
-    """Four states: 21, 22 and 23 December (42 rows), each read from the copy kept of it, and the sheet in effect."""
+    """Five states: 21, 22 and 23 December (42 rows, then 53), each read from the copy kept of it, and the sheet in effect."""
     dated = [
         ("21. Dezember", data(WAYS / "approvals-2026-12-21.json")["rows"]),
         ("22. Dezember", data(SENTENCES / "approvals-2026-12-22.json")["rows"]),
         ("23. Dezember", data(SECTIONS / "approvals-2026-12-23.json")["rows"]),
+        ("23. Dezember", data(WHOLE / "approvals-2026-12-23-53-zeilen.json")["rows"]),
         (IN_EFFECT, list(sheet_rows().values())),
     ]
-    # two states of one day are told apart by their number of rows
+    # states of one day are told apart by their number of rows, the one in effect by the rows decided again for it
     days = Counter(day for day, _ in dated)
-    states = {f"{day}, {len(rows)} Zeilen" if days[day] > 1 else day: rows for day, rows in dated}
+    names = [f"{day}, {len(rows)} Zeilen" if days[day] > 1 else day for day, rows in dated]
+    names[-1] += f", {' und '.join(DECIDED_SINCE)} neu entschieden"
+    states = {name: rows for name, (_, rows) in zip(names, dated, strict=True)}
     same("entry 17: every state has a name of its own", len(states), len(dated))
-    first, second, third, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
+    first, second, third, fourth, now = ({r["row_id"]: {**r, "sheet": None} for r in rows} for rows in states.values())
     same("entry 17: rows of 21 and 22 December", list(first), list(second))
     changed = [k for k in second if second[k] != first[k]]
     yield SECTION, f"Neu entschieden sind {len(changed)} Zeilen: {', '.join(changed)}"
     # since 22 December rows were only added, behind the earlier ones, which hold every decision but the ones named
     same("entry 17: the rows of 22 December in the copy of 23 December", list(third.items())[: len(second)], list(second.items()))
-    same("entry 17: the rows of 23 December in the sheet in effect", list(now)[: len(third)], list(third))
-    again = [k for k in third if now[k] != third[k]]
-    same("entry 17: the rows decided again", again, list(DECIDED_AGAIN))
-    yield SECTION, f"Noch einmal entschieden ist {len(again)} Zeile: {', '.join(again)}"
-    for earlier, later in ((second, third), (third, now)):
+    same("entry 17: the 42 rows of 23 December in the copy with 53", list(fourth)[: len(third)], list(third))
+    same("entry 17: the 53 rows of 23 December in the sheet in effect", list(now), list(fourth))
+    for earlier, later, expected in ((third, fourth, DECIDED_AGAIN), (fourth, now, DECIDED_SINCE)):
+        again = [k for k in earlier if later[k] != earlier[k]]
+        same("entry 17: the rows decided again", again, list(expected))
+        counted_as = f"ist {len(again)} Zeile" if len(again) == 1 else f"sind {len(again)} Zeilen"
+        yield SECTION, f"Noch einmal entschieden {counted_as}: {', '.join(again)}"
+    for earlier, later in ((second, third), (third, fourth)):
         added = list(later)[len(earlier) :]
         yield SECTION, f"Neu auf dem Bogen sind {len(added)} Zeilen: {', '.join(added)}"
     yield ROW, f"{len(now)} Zeilen"
@@ -339,9 +347,9 @@ def entry_17():
         yield SECTION, f"{approved + hidden} Entscheide zu {sentences} verschiedenen Sätzen, dazu {blocked} Zeilen"
         left = f", {undecided} offen" if undecided else ""
         yield BOTH, f"{date}: {approved} freigegeben, {hidden} «nicht zeigen», {blocked} gesperrt{left}"
-        names = {"vorgeschichte": "Vorgeschichte", "grund": "Grund", "inkrafttreten": "Inkrafttreten", "folge": "Folge", "zusammenhang": "Zusammenhang"}
-        same("entry 17: known roles", set(c) - set(names), set())
-        yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in names.items() if c[role])
+        roles = {"vorgeschichte": "Vorgeschichte", "grund": "Grund", "inkrafttreten": "Inkrafttreten", "folge": "Folge", "zusammenhang": "Zusammenhang"}
+        same("entry 17: known roles", set(c) - set(roles), set())
+        yield SECTION, f"{date}: " + ", ".join(f"{name} {c[role]}" for role, name in roles.items() if c[role])
         if approved != shown:
             yield SECTION, f"{approved} seit dem {date.split(',')[0]}"
         shown = approved
@@ -419,6 +427,10 @@ def entry_23():
 
 def entry_26():
     yield from on_one_line(26, WHOLE, ["1368.00", "Paar 4700.00 + 1368.00"])
+
+
+def entry_27():
+    yield from on_one_line(27, AGAIN, ["1368.00", "Paar 4700.00 + 1368.00"])
 
 
 # --- entries 24 and 25: the two sheets that stayed blank until 23 December ----------------------------
@@ -592,7 +604,7 @@ def entry_25():
     yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 27))}
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 28))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

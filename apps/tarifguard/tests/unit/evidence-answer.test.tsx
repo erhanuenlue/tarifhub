@@ -296,6 +296,77 @@ describe("the view of the evidence answer", () => {
     expect(() => check(show(mutated), recorded)).toThrow(/sources/);
   });
 
+  describe("a neighbouring sentence that its block has already shown in full", () => {
+    type Card = { kind: string; text: string; bridges: { label: string; text: string | null; sources: SourceRef[] }[] };
+    const quotes = (elements: unknown[]) => (elements as Card[]).filter((e) => e.kind === "commentary");
+    const texts = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[data-testid="bridge"]')).map((b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null);
+    const SENTENCE = "Basierend auf dem per 1. Juli 2025 in Kraft getretenen Kostenmodell wird der Tarif erhöht.";
+    const POINTER = "Dieser Satz steht weiter oben als eigener Beleg: «Basierend auf dem per 1. Juli 2025 in …»";
+
+    /** The pair's TEST answer; block 4700.00 has three commentary cards, each with one bridge. */
+    function pair() {
+      const answer = clone(FIXTURES["test-pair-a"][1]);
+      const [first, second, third] = quotes(answer.positions[1].elements);
+      expect(quotes(answer.positions[1].elements)).toHaveLength(3);
+      return { answer, first, second, third };
+    }
+
+    it("is only pointed to where that card stands above it in the same block, its label and sources stay", () => {
+      const { answer, first, second } = pair();
+      first.text = SENTENCE;
+      second.bridges[0].text = SENTENCE;
+      const container = show(answer);
+      const bridge = within(container.querySelectorAll('[data-block="4700.00"] [data-testid="bridge"]')[1] as HTMLElement);
+      expect(bridge.getByTestId("bridge-text").textContent).toBe(POINTER);
+      expect(bridge.getByTestId("bridge-label").textContent).toBe(second.bridges[0].label);
+      expect(second.bridges[0].sources.length).toBeGreaterThan(0);
+      expect(bridge.getAllByTestId("source").map((s) => JSON.parse(s.getAttribute("data-find") ?? "null"))).toEqual(
+        second.bridges[0].sources.map((s) => s.find),
+      );
+      expect((container.textContent ?? "").split(SENTENCE)).toHaveLength(2); // whole once, as its own card
+      check(container, answer);
+    });
+
+    it("stands whole where the card is its own, below it, in another block, or says one word more", () => {
+      const cases: [string, (a: ReturnType<typeof pair>) => string][] = [
+        ["its own card", ({ first }) => (first.bridges[0].text = first.text)],
+        ["below", ({ first, third }) => (first.bridges[0].text = third.text)],
+        ["the block before", ({ answer, first }) => (first.bridges[0].text = quotes(answer.positions[0].elements)[0].text)],
+        ["the pair's block", ({ answer, first }) => (quotes(answer.pair!.elements)[0].bridges[0].text = first.text)],
+        ["one word more", ({ first, third }) => (third.bridges[0].text = first.text + " Heute.")],
+        ["no commentary card", ({ answer, first }) => {
+          answer.positions[1].elements.unshift(clone(answer.positions[0].elements.find((e) => e.kind === "notice")!));
+          return (first.bridges[0].text = String(answer.positions[1].elements[0].text));
+        }],
+      ];
+      for (const [name, change] of cases) {
+        const given = pair();
+        const whole = change(given);
+        const container = show(given.answer);
+        expect(texts(container), name).toContain(whole);
+        expect(container.textContent, name).not.toContain("steht weiter oben");
+        check(container, given.answer);
+      }
+    });
+
+    it("fails the comparison when a line points to a sentence that is not above it, and when a repeated one stands whole", () => {
+      const { answer, first, second } = pair();
+      const below = clone(answer);
+      quotes(below.positions[1].elements)[0].bridges[0].text = second.text;
+      const above = clone(answer);
+      quotes(above.positions[1].elements)[1].bridges[0].text = first.text;
+      const pointed = readCards(show(above));
+      const whole = readCards(show(below));
+      expect(mismatches(pointed, expectedCards(above))).toEqual([]);
+      const at = pointed.findIndex((c) => c.block === "4700.00" && c.kind === "commentary");
+      expect(at).toBeGreaterThan(0);
+      const swap = (cards: typeof pointed, i: number, text: string) => cards.map((c, n) => (n === i ? { ...c, bridges: [text] } : c));
+      expect(mismatches(swap(whole, at, pointed[at + 1].bridges[0]!), expectedCards(below)).join()).toMatch(/bridge texts/);
+      expect(mismatches(swap(pointed, at + 1, first.text), expectedCards(above)).join()).toMatch(/bridge texts/);
+    });
+  });
+
   it("shows the question, the search way, the server's mode and «ohne Modell» in its header", () => {
     const answer = { ...FIXTURES["test-pair-a"][0], mode: "Mock" };
     const view = within(show(answer));

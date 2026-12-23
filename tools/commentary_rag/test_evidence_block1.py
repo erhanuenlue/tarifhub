@@ -37,9 +37,9 @@ OF_23_DECEMBER = approval_sheet.OUT.parent / "2026-12-23-section-sentences" / "a
 # Erhan's decisions per answer, in the answer's fixed order (row IDs of the sheet)
 OUTLINE = {
     ("1368.00", "4700.00"): {
-        "1368.00": ["value", "grund Z22", "grund Z23", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
+        "1368.00": ["value", "grund Z53", "grund Z22", "grund Z23", "inkrafttreten Z25", "folge Z24", "vorgeschichte Z17",
                     "vorgeschichte Z18", "vorgeschichte Z19", "vorgeschichte Z20", "vorgeschichte Z46", "vorgeschichte Z21",
-                    "vorgeschichte Z49", "vorgeschichte Z50", "vorgeschichte Z51", "vorgeschichte Z52"],
+                    "vorgeschichte Z48", "vorgeschichte Z49", "vorgeschichte Z50", "vorgeschichte Z51", "vorgeschichte Z52"],
         "4700.00": ["value", "grund Z37", "grund Z38", "grund Z02", "grund Z04", "inkrafttreten Z05", "folge Z03",
                     "folge Z41", "folge Z42", "folge Z14", "vorgeschichte Z01", "vorgeschichte Z39", "vorgeschichte Z09",
                     "vorgeschichte Z10"],
@@ -176,7 +176,7 @@ def test_the_filled_sheet_is_read_without_a_rejected_block() -> None:
     counts = {}
     for r in APPROVALS["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    assert (APPROVALS["rejected"], counts) == ([], {"approved": 35, "nicht zeigen": 13, "blocked": 5})
+    assert (APPROVALS["rejected"], counts) == ([], {"approved": 37, "nicht zeigen": 11, "blocked": 5})
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -260,7 +260,7 @@ ROLE_BOXES = {"grund": "grund", "inkrafttreten": "inkrafttreten-taxpunkte", "fol
 SIX_OPEN = evidence_fixtures.decided(approval_sheet.SHEET.read_text(encoding="utf-8"), dict.fromkeys(SIX, ()))
 OFFERED = {r["row_id"]: r["bridges"]["4700.00"] for r in STATE["rows"] if r["row_id"] in SIX}
 # where a line of the page ends, the stored passage lost the hyphen; the answer prints it
-PRINTED = {"Z40": ("Vitamin-DAnalysen", "Vitamin-D-Analysen")}
+PRINTED = {"Z40": ("Vitamin-DAnalysen", "Vitamin-D-Analysen"), "Z21": ("NeugeborenenScreening", "Neugeborenen-Screening")}
 
 
 def with_the_six(ticks: dict[str, tuple[str, str]]) -> dict:
@@ -275,6 +275,18 @@ def as_printed(z: str) -> str:
     stored, printed = PRINTED.get(z, ("", ""))
     assert stored in STORED[z]
     return STORED[z].replace(stored, printed) if stored else STORED[z]
+
+
+def stored_parts(segments: list[dict]) -> list[str]:
+    return [INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in segments]
+
+
+def beside(bridge: dict) -> str:
+    """The text of an offered bridge b, d or e (its heading or its neighbour) as the page prints it."""
+    text = " ".join(stored_parts(bridge["segments"]))
+    for stored, printed in PRINTED.values():
+        text = text.replace(stored, printed)
+    return text
 
 
 @pytest.mark.parametrize("asked", list(OUTLINE), ids=["+".join(a) for a in OUTLINE])
@@ -306,10 +318,7 @@ def test_an_approved_sentence_of_the_six_is_the_only_gain_under_the_ticked_role_
                         assert (card["positions"], card["text"]) == (["4700.00"], as_printed(z))
                         assert card["approval"] == f"{STATE['sheet']}:{z}"
                         (shown,) = card["bridges"]
-                        assert (shown["kind"], shown["position"]) == (bridge["kind"], "4700.00")
-                        assert shown["text"] == " ".join(
-                            INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in bridge["segments"]
-                        )
+                        assert (shown["kind"], shown["position"], shown["text"]) == (bridge["kind"], "4700.00", beside(bridge))
                         assert [(s["kind"], s["page"], s["find"]) for s in card["sources"]] == [
                             ("commentary_pdf", SIX[z], [STORED[z]])
                         ]
@@ -390,10 +399,8 @@ def test_an_approved_sentence_of_the_eleven_is_the_only_gain_and_only_under_1368
                         assert (card["positions"], card["text"]) == (["1368.00"], STORED[z])
                         assert card["approval"] == f"{STATE['sheet']}:{z}"
                         (shown,) = card["bridges"]
-                        assert (shown["kind"], shown["position"]) == (bridge["kind"], "1368.00")
-                        assert shown["text"] == " ".join(
-                            INPUTS["records"][s["passage_id"]]["text"][s["start"] : s["end"]] for s in bridge["segments"]
-                        )
+                        assert (shown["kind"], shown["position"], shown["text"]) == (bridge["kind"], "1368.00", beside(bridge))
+                        assert shown["sources"][0]["find"] == stored_parts(bridge["segments"])[:1]  # searched as stored
                         assert [(s["kind"], s["page"], s["find"]) for s in card["sources"]] == [("commentary_pdf", 6, [STORED[z]])]
 
 
@@ -457,7 +464,7 @@ def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reas
     for card in cards(built):
         roles.setdefault(TEXT_OF[row_of(card)], set()).add(card.role)
     assert roles["T01"] == roles["T10"] == {"vorgeschichte"}  # the round table's recommendation
-    assert roles["T02"] == {"grund"}  # the EDI's decision
+    assert roles["T02"] == roles["T13"] == {"grund"}  # the EDI's decision, in section 2.4 and in 2.5
     assert roles["T06"] == roles["T11"] == {"vorgeschichte"}  # the laboratory's applications
     # the decided compensation: the reason of 1368.00, for 4700.00 a consequence of its cut
     assert roles["T14"] == {"grund", "zusammenhang", "folge"}
@@ -471,7 +478,7 @@ def test_a_recommendation_or_an_application_is_history_and_the_decision_the_reas
             assert bridge.kind == "c"
             assert bridge.sources[0].cells == ["B1007", "D1007"]
     grund_1368 = [e for e in by_position["1368.00"].elements if e.kind == "commentary" and e.role == "grund"]
-    assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T14", "T15"]
+    assert [TEXT_OF[row_of(c)] for c in grund_1368] == ["T13", "T14", "T15"]
 
 
 def test_official_spellings_stay_as_each_source_prints_them() -> None:
@@ -491,7 +498,29 @@ def test_t11_shows_its_printed_hyphen_and_no_other_sentence_changes() -> None:
     assert "NeugeborenenScreening" in STORED["Z21"]  # the stored passage lost the hyphen
     assert seen["Z21"] == STORED["Z21"].replace("NeugeborenenScreening", "Neugeborenen-Screening")
     assert {row_id: text for row_id, text in seen.items() if text != STORED[row_id]} == {"Z21": seen["Z21"]}
-    assert len(seen) == 35
+    assert len(seen) == 37
+
+
+def test_a_bridge_prints_its_neighbour_and_its_heading_as_the_original_and_searches_the_stored_text() -> None:
+    # Erhan's finding of 23 December 2026: the neighbour of Z46 read «NeugeborenenScreening»
+    approved = {r["row_id"]: r for r in APPROVALS["rows"] if r["status"] == "approved"}
+    other_than_stored = set()
+    for asked, built in ANSWERS.items():
+        for card in cards(built):
+            for shown, bound in zip(card.bridges, sorted(approved[row_of(card)]["bridges"], key=lambda b: b["position"]), strict=True):
+                assert (shown.kind, shown.position) == (bound["kind"], bound["position"])
+                if bound["kind"] not in "bde":
+                    continue
+                assert shown.text == beside(bound), (asked, row_of(card))
+                stored = stored_parts(bound["segments"])
+                if shown.text != " ".join(stored):
+                    other_than_stored.add(row_of(card))
+                # each place is still found by the stored text, the heading's of bridge e included
+                find = [[t] for t in (*stored, *stored_parts(bound.get("heading") or []))]
+                assert [s.find for s in shown.sources if s.kind == "commentary_pdf"] == find
+        text = json.dumps([[c.text, *[(b.label, b.text) for b in c.bridges]] for c in cards(built)], ensure_ascii=False)
+        assert "NeugeborenenScreening" not in text
+    assert other_than_stored == {"Z46"}  # one text over all six answers
 
 
 def test_the_three_sentences_of_22_december_stand_as_erhan_approved_them() -> None:
@@ -544,17 +573,21 @@ def test_the_sentences_of_section_2_5_stand_as_erhan_decided_them_on_23_december
     title = next(b["segments"][0] for b in OFFERED_1368["Z49"] if b["kind"] == "b")
     heading = INPUTS["records"][title["passage_id"]]["text"][title["start"] : title["end"]]
     assert heading.startswith("2.5 Position 1368.00 «")
-    # his ticks, all «Vorgeschichte»: the title of the section shows the link, for Z46 the sentence right after it
+    # his ticks, all «Vorgeschichte» but for Z53: the title of the section shows the link, for Z46 the sentence
+    # right after it. Z48 and Z53 as he decided them again later that day
+    grund = {"Z53"}
     expected = {
         "Z18": ("b", heading, "einzig im Neugeborenen-Screening Labor angeboten"),
-        "Z46": ("d", STORED["Z21"], "hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren"),
+        "Z46": ("d", as_printed("Z21"), "hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren"),
+        "Z48": ("b", heading, "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel."),
         "Z49": ("b", heading, "scheint plausibel, jedoch nicht quantifizierbar"),
         "Z50": ("b", heading, "einen hohen Anteil an Papierrechnungen"),
         "Z51": ("b", heading, "2024 bei rund 78'000 Lebendgeburten"),
         "Z52": ("b", heading, "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse"),
+        "Z53": ("b", heading, "hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP"),
     }
     withheld = [z for z in ELEVEN if z not in expected]
-    assert withheld == ["Z43", "Z44", "Z45", "Z47", "Z48", "Z53"]  # «nicht zeigen»
+    assert withheld == ["Z43", "Z44", "Z45", "Z47"]  # «nicht zeigen»
     for asked, built in ANSWERS.items():
         blocks = {b.position: b for b in built.positions} | ({"pair": built.pair} if built.pair else {})
         for name, block in blocks.items():
@@ -568,8 +601,11 @@ def test_the_sentences_of_section_2_5_stand_as_erhan_decided_them_on_23_december
                 continue
             for z, (kind, bridge, part) in expected.items():
                 card = shown[z]
-                assert (card.role, card.positions, card.text) == ("vorgeschichte", ["1368.00"], STORED[z]) and part in card.text
-                assert card.role_heading == "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+                role = "grund" if z in grund else "vorgeschichte"
+                assert (card.role, card.positions, card.text) == (role, ["1368.00"], STORED[z]) and part in card.text
+                assert card.role_heading == {
+                    "grund": "Grund der Änderung", "vorgeschichte": "Vorgeschichte laut Kommentar, kein aktueller Entscheid"
+                }[role]
                 assert [(b.kind, b.position, b.text) for b in card.bridges] == [(kind, "1368.00", bridge)]
                 assert [(s.kind, s.page, s.find) for s in card.sources] == [("commentary_pdf", 6, [card.text])]
                 assert [(s.kind, s.page) for s in card.bridges[0].sources] == [("commentary_pdf", 6)]
@@ -603,7 +639,7 @@ def test_the_entry_into_force_of_section_2_4_stands_under_4700_00_with_its_secti
 # found, shown, read and not shown, blocked by class; every other count is 0
 CHECKS = {
     "4700.00": ("incomplete", {"found": 22, "shown": 13, "not_shown": 6, "no_link": 3}),
-    "1368.00": ("complete", {"found": 20, "shown": 14, "not_shown": 6}),
+    "1368.00": ("complete", {"found": 20, "shown": 16, "not_shown": 4}),
     "1012.00": ("complete", {"found": 2, "shown": 2}),
     "1745.00": ("complete", {"found": 2, "shown": 2}),
     "pair-a": ("incomplete", {"found": 6, "shown": 3, "not_shown": 1, "no_link": 2}),

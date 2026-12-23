@@ -1023,13 +1023,15 @@ def _commentary_source(seg: dict, records: Mapping[str, dict], text: str) -> Sou
     )
 
 
-def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
+def _bridge(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> Bridge:
+    """The bridge as the reader sees it: its heading or its neighbouring sentence stands as the page
+    prints it, like the sentence of the card (_printed); each source finds its place by the stored text."""
     position, kind = bridge["position"], bridge["kind"]
     if kind == "a":
         return Bridge(kind="a", position=position, label=f"Die Nummer {position} steht im Satz")
     if kind == "b":
         segs = bridge["segments"]
-        heading = _text(segs, records)
+        heading = _printed(segs, records, lines)
         return Bridge(
             kind="b",
             position=position,
@@ -1076,7 +1078,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
     how = " mit der Nummer" if bridge.get("carries") == "a" else " mit der Bezeichnung"
     if kind == "e":
         title = bridge["heading"]
-        heading = _text(title, records)
+        heading = _printed(title, records, lines)
         section = title[0]["section"]
         return Bridge(
             kind="e",
@@ -1086,7 +1088,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
                 f"nennt keine Position. Ein anderer Satz dieses Abschnitts nennt {position}{how}. "
                 f"{SECTION_BRIDGE_LIMIT}"
             ),
-            text=_text(segs, records),
+            text=_printed(segs, records, lines),
             sources=sentence_sources
             + [
                 _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
@@ -1098,7 +1100,7 @@ def _bridge(bridge: dict, records: Mapping[str, dict]) -> Bridge:
         kind="d",
         position=position,
         label=f"Der Satz daneben nennt {position}{how}",
-        text=_text(segs, records),
+        text=_printed(segs, records, lines),
         sources=sentence_sources + workbook,
     )
 
@@ -1114,9 +1116,10 @@ def _found(row: dict, search: SearchInfo) -> str:
 
 
 def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines | None) -> str:
-    """The approved sentence as its pages print it (evidence_cut.printed: a hyphen the stored
-    passages lost at a line break before a capital stands again); the stored text where a page
-    cannot be read. The approval stays bound to the stored text and its hash."""
+    """The approved sentence, or a bridge's heading or neighbouring sentence, as its pages print it
+    (evidence_cut.printed: a hyphen the stored passages lost at a line break before a capital stands
+    again); the stored text where a page cannot be read. The approval stays bound to the stored text
+    and its hash."""
     parts = []
     for s in segs:
         stored = records[s["passage_id"]]["text"][s["start"] : s["end"]]
@@ -1134,7 +1137,7 @@ def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: Pag
         changes=[ChangeId(**c) for c in row.get("changes") or []],
         text=_printed(segs, records, lines),
         segments=[SegmentRef(**{k: s[k] for k in SegmentRef.model_fields}) for s in segs],
-        bridges=[_bridge(b, records) for b in sorted(row["bridges"], key=lambda b: b["position"])],
+        bridges=[_bridge(b, records, lines) for b in sorted(row["bridges"], key=lambda b: b["position"])],
         sources=[
             _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
             for s in segs

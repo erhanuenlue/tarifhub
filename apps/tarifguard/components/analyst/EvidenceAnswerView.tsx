@@ -38,7 +38,9 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * Official values stand in navy mono with the version and record hash chips of the frozen records
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
- * links it to the asked position. Every source opens its original at the marked place (onOpen).
+ * links it to the asked position. A neighbouring sentence that its block has already shown in full, as a
+ * card of its own further up, is only pointed to (BridgeView). Every source opens its original at the
+ * marked place (onOpen).
  * Each block ends with the state of its check: how many sentences the approval sheet holds for the
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
@@ -47,8 +49,8 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * answer complete, because the sheet is not the whole commentary, and not every item of a quoted list has
  * to concern the asked position.
  * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
- * checks, the differences of the wording and these two lines, which came after it, and with that day's
- * label of the search.
+ * checks, the differences of the wording and these two lines, which came after it, with every
+ * neighbouring sentence whole, and with that day's label of the search.
  */
 export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
@@ -142,7 +144,15 @@ function Elements({
           case "text":
             return <TextView key={i} card={element} onOpen={onOpen} />;
           case "commentary":
-            return <CommentaryView key={i} card={element} live={live} onOpen={onOpen} />;
+            return (
+              <CommentaryView
+                key={i}
+                card={element}
+                live={live}
+                above={live ? elements.slice(0, i).flatMap((e) => (e.kind === "commentary" ? [e.text] : [])) : []}
+                onOpen={onOpen}
+              />
+            );
           case "notice":
             return <NoticeCard key={i} notice={element} />;
         }
@@ -257,13 +267,16 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
   );
 }
 
+/** `above` holds the sentences of the commentary cards before this one in its block, as shown. */
 function CommentaryView({
   card,
   live,
+  above,
   onOpen,
 }: {
   card: CommentaryCard | AnyCommentary;
   live: boolean;
+  above: string[];
   onOpen: (source: SourceRef) => void;
 }) {
   return (
@@ -286,7 +299,7 @@ function CommentaryView({
         </p>
       ) : null}
       {card.bridges.map((bridge, i) => (
-        <BridgeView key={i} bridge={bridge} onOpen={onOpen} />
+        <BridgeView key={i} bridge={bridge} above={above} onOpen={onOpen} />
       ))}
       <Sources sources={card.sources} onOpen={onOpen} />
       <p className="text-xs text-muted" data-testid="commentary-found">
@@ -296,7 +309,13 @@ function CommentaryView({
   );
 }
 
-function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: SourceRef) => void }) {
+/** The line in place of a neighbouring sentence that stands whole further up: its first eight words. */
+const pointsAbove = (text: string) =>
+  "Dieser Satz steht weiter oben als eigener Beleg: «" + text.split(" ").slice(0, 8).join(" ") + " …»";
+
+/** What links the sentence to its position. Its text stands whole, unless a commentary card above it in the
+ * same block shows exactly this text: then a line points there. Label and sources stay either way. */
+function BridgeView({ bridge, above, onOpen }: { bridge: Bridge; above: string[]; onOpen: (source: SourceRef) => void }) {
   return (
     <div
       className="space-y-1 rounded-md bg-bg px-3 py-2 text-sm"
@@ -309,7 +328,7 @@ function BridgeView({ bridge, onOpen }: { bridge: Bridge; onOpen: (source: Sourc
       </p>
       {bridge.text !== null ? (
         <p className="text-body" data-testid="bridge-text">
-          {bridge.text}
+          {above.includes(bridge.text) ? pointsAbove(bridge.text) : bridge.text}
         </p>
       ) : null}
       {bridge.sources.length ? <Sources sources={bridge.sources} onOpen={onOpen} /> : null}

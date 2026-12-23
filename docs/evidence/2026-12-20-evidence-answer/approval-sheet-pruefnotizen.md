@@ -98,3 +98,12 @@ Die Fassung `block1-a1acbf5c462f` ergänzt elf Zeilen zu 1368.00 (Z43 bis Z53), 
 | 6 · T32 | Z51 · Vorgeschichte | Zahlen zum Rückgang der Geburten von 2019 bis 2024. Sie belegen die sinkenden Geburtenzahlen, von denen Z52 spricht, und sind kein Grund für die aktuelle Änderung. |
 | 6 · T33 | Z52 · Vorgeschichte | Beschreibt das Kostenumfeld des Labors vor dem Entscheid. Der Kommentar leitet die Erhöhung um 5 TP nicht daraus ab, sondern aus der Senkung der Auftragstaxe um 5 TP. |
 | 6 · T13 | Z53 · nicht zeigen | Betrifft die Auftragstaxe und zehn andere Positionen, nicht den Wert von 1368.00. Einzeln könnte der Satz hier wie eine Senkung von 1368.00 wirken. |
+
+## Z48 und Z53, 23. Dezember 2026, zweiter Entscheid
+
+Später am 23. Dezember entschied Erhan die zwei Zeilen Z48 und Z53 noch einmal, in derselben Fassung `block1-a1acbf5c462f`. Seine Begründungen für «nicht zeigen» bleiben oben stehen, sie galten bis zu diesem Entscheid. Alle anderen Entscheide sind unverändert, auch Z13, derselbe Satz wie Z53 bei 4700.00. Ein Skript übertrug seine Kreuze aus seiner zweiten Datei vom 23. Dezember (SHA-256 `34128d8b6d76f55470015c61304b855f10f921a354ac519be311dab1f8e34649`). Die Begründungen sind Erhans Wortlaut.
+
+| Seite und Satz | Block und Rolle | Begründung |
+| --- | --- | --- |
+| 6 · T30 | Z48 · Vorgeschichte | Der Satz dokumentiert einen allgemeinen Vorbehalt gegenüber den beantragten Tariferhöhungen, enthält aber keinen konkreten Entscheid zum Tarif von 1368.00. |
+| 6 · T13 | Z53 · Grund | Die Senkung der Auftragstaxe um 5 Taxpunkte erklärt im Zusammenhang mit dem Folgesatz die ausgleichende Erhöhung von 1368.00 um 5 Taxpunkte, mit der die gesamte Vergütung beibehalten wird. |

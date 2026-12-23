@@ -353,8 +353,16 @@ gate, judge or language model is on this path. The old answer path (`agent-runs`
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's
-«SVMT» stays beside the lists' «SVTM»). The approval stays bound to the stored text and its SHA-256. A text card of the
+«SVMT» stays beside the lists' «SVTM»). The heading and the neighbouring sentence of a bridge (b, d, e) are printed the same way
+as the sentence of the card. Only the shown text is the printed one: the approval, every hash and checksum, the check whether a
+bridge still holds and the search in the original (`find`) stay on the stored text and its SHA-256. A text card of the
 remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
+
+Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
+«Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
+Label and sources of the bridge stay. A sentence that stands only below, or in another block, is shown in full, and so is every
+sentence of a stored answer. The server's answer always holds the whole text. `tests/evidence-expect.ts` states the rule itself:
+change both together, never import one into the other.
 
 A commentary sentence is shown only with an approval in the approvals file (`TARIFHUB_EVIDENCE_APPROVALS`, in
 `environment.md`). The approval sheet and the file are written from the store, the index revision and the originals:
@@ -381,7 +389,7 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   position and text hash: the three of `FOLLOW_UPS` and the seventeen of `SECTION_SENTENCES`. A block's checksum covers its roles,
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
-  [section 2.5](../evidence/2026-12-23-section-2-5.md)).
+  [section 2.5](../evidence/2026-12-23-section-2-5.md), [two of its rows decided again](../evidence/2026-12-23-two-sentences.md)).
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,
@@ -398,9 +406,11 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   `SECTION_SENTENCES` before another or take one out; `test_stored_runs.py` shows that renumbered rows withhold every product run.
 - Dated states of the approvals file are kept as copies, and counts and tests read them there. Never replace
   `docs/evidence/2026-12-21-search-ways/approvals-2026-12-21.json` (read by the search comparison of 2026-12-21),
-  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json` or
-  `docs/evidence/2026-12-23-section-sentences/approvals-2026-12-23.json` (both read by `human-ratings/recount.py`). Before
-  `approvals.json` changes, keep the state it has in the same way.
+  `docs/evidence/2026-12-22-missing-sentences/approvals-2026-12-22.json`,
+  `docs/evidence/2026-12-23-section-sentences/approvals-2026-12-23.json` or
+  `docs/evidence/2026-12-23-section-2-5/approvals-2026-12-23-53-zeilen.json` (the last three read by `human-ratings/recount.py`).
+  Before `approvals.json` changes, keep the state it has in the same way, and name the rows decided again in `recount.py`: it refuses
+  every other change of an earlier decision. Two states of one day with equally many rows are told apart by those rows.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 

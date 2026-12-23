@@ -52,6 +52,8 @@ export interface ExpectedCard {
   block: string;
   kind: string;
   texts: string[];
+  /** what stands under the label of each bridge, exactly: null where the bridge has no text */
+  bridges: (string | null)[];
   sources: ExpectedSource[];
 }
 
@@ -70,7 +72,16 @@ function source(s: Json): ExpectedSource {
   };
 }
 
-function card(block: string, e: Json): ExpectedCard {
+/** What a bridge shows under its label. Where a commentary card above it in the same block already shows
+ * exactly this text, a line points there with the first eight words; anything else (a sentence that stands
+ * only below, or in another block) is shown whole. The rule is stated here and not imported. */
+function bridgeText(text: string | null, above: string[]): string | null {
+  if (text === null || !above.includes(text)) return text;
+  return `Dieser Satz steht weiter oben als eigener Beleg: «${text.split(" ").slice(0, 8).join(" ")} …»`;
+}
+
+/** One card; `above` are the sentences of the commentary cards before it in its block. */
+function card(block: string, e: Json, above: string[] = []): ExpectedCard {
   const sources = ((e.sources as Json[] | undefined) ?? []).map(source);
   switch (e.kind) {
     case "value":
@@ -86,6 +97,7 @@ function card(block: string, e: Json): ExpectedCard {
           // each frozen record the value comes from: its version chip and its truncated hash chip
           ...(e.frozen as Json[]).flatMap((f) => ["v" + String(f.version), String(f.record_hash).slice(0, 12) + "…"]),
         ],
+        bridges: [],
         sources,
       };
     case "text": {
@@ -100,6 +112,7 @@ function card(block: string, e: Json): ExpectedCard {
           ...(d.text !== null ? [d.text] : []),
           d.label,
         ],
+        bridges: [],
         sources,
       };
     }
@@ -111,10 +124,11 @@ function card(block: string, e: Json): ExpectedCard {
         texts: [
           String(e.role_heading),
           String(e.text),
-          ...bridges.flatMap((b) => [String(b.label), ...(b.text !== null ? [String(b.text)] : [])]),
+          ...bridges.map((b) => String(b.label)),
           "Unter den ersten zehn Suchtreffern: " + String(e.found),
           ...(String(e.text).includes("•") ? [LIST_LINE] : []),
         ],
+        bridges: bridges.map((b) => bridgeText(b.text as string | null, above)),
         // the bridges stand under the sentence, each with its own sources, then the sentence's
         sources: [...bridges.flatMap((b) => (b.sources as Json[]).map(source)), ...sources],
       };
@@ -126,6 +140,7 @@ function card(block: string, e: Json): ExpectedCard {
         texts: [e.text, e.position, e.column, e.reference, e.check_text]
           .filter((t) => t !== null && t !== undefined)
           .map(String),
+        bridges: [],
         sources: [],
       };
     default:
@@ -171,8 +186,16 @@ function checkCard(block: string, check: Json): ExpectedCard {
           ]
         : []),
     ],
+    bridges: [],
     sources: [],
   };
+}
+
+/** The cards of one block, each with the commentary sentences that stand before it there. */
+function blockCards(block: string, elements: Json[]): ExpectedCard[] {
+  return elements.map((e, i) =>
+    card(block, e, elements.slice(0, i).filter((x) => x.kind === "commentary").map((x) => String(x.text))),
+  );
 }
 
 /** Every card of an answer, in the order the reader sees them. */
@@ -180,12 +203,12 @@ export function expectedCards(answer: RecordedAnswer): ExpectedCard[] {
   return [
     ...answer.notices.map((n) => card("answer", n)),
     ...answer.positions.flatMap((b) => [
-      ...b.elements.map((e) => card(b.position, e)),
+      ...blockCards(b.position, b.elements),
       ...(b.check ? [checkCard(b.position, b.check)] : []),
     ]),
     ...(answer.pair
       ? [
-          ...answer.pair.elements.map((e) => card("pair", e)),
+          ...blockCards("pair", answer.pair.elements),
           ...(answer.pair.check ? [checkCard("pair", answer.pair.check)] : []),
         ]
       : []),
@@ -208,6 +231,7 @@ export interface ShownCard {
   block: string;
   kind: string;
   text: string;
+  bridges: (string | null)[];
   sources: ExpectedSource[];
 }
 
@@ -225,6 +249,9 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     for (const line of [LIST_LINE, SCOPE_LINE]) {
       if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
     }
+    if (JSON.stringify(got.bridges) !== JSON.stringify(want.bridges)) {
+      out.push(`card ${i}: bridge texts ${JSON.stringify(got.bridges)} shown, ${JSON.stringify(want.bridges)} expected`);
+    }
     if (JSON.stringify(got.sources) !== JSON.stringify(want.sources)) {
       out.push(`card ${i}: sources ${JSON.stringify(got.sources)} shown, ${JSON.stringify(want.sources)} expected`);
     }
@@ -238,6 +265,9 @@ export function readCards(root: ParentNode): ShownCard[] {
     block: el.closest('[data-testid="block"]')?.getAttribute("data-block") ?? "answer",
     kind: el.getAttribute("data-kind") ?? "",
     text: el.textContent ?? "",
+    bridges: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="bridge"]')).map(
+      (b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null,
+    ),
     sources: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="source"]')).map((b) => {
       const text = b.textContent ?? "";
       const cells = b.getAttribute("data-cells");
