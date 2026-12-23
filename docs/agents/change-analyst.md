@@ -364,6 +364,30 @@ as the sentence of the card. Only the shown text is the printed one: the approva
 bridge still holds and the search in the original (`find`) stay on the stored text and its SHA-256. A text card of the
 remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
 
+The answer begins with `overview` (`evidence_answer._overview`): per asked position with a confirmed value its name, and
+statements in six fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
+own cards, the console draws them and computes nothing. A stored answer has no `overview` and is drawn as before.
+
+| Form | Says | Comes from |
+| --- | --- | --- |
+| `value_changed`, `value_unchanged` | the tariff rises, falls or stays | the value card |
+| `text_changed` | a column's text changed, one replaced run of words named | the text card |
+| `offset` | the increase offsets the other position's reduction | one approved sentence that states both steps |
+| `total` | what the laboratory receives, before and after | that sentence and the one that states the total before |
+| `evaluation` | until when the tariff stays in evaluation | an approved sentence of the role `folge` |
+
+- `STATEMENT_FORMS` is a closed list with one pattern each, the same in `evidence_answer.py` and `lib/evidence.ts`; both schemas refuse
+  any other text, a computed statement (`COMPUTED_FORMS`) without «berechnet», and one that names too few or no shown approvals.
+- The date of a change comes only from an approved sentence bound to that change. Without it the change stands undated.
+- A pattern matches the whole sentence of the commentary, so a negation, a condition or an exception gives no statement. Never loosen
+  one with `.*`, and never write a statement or a pattern for one position. A sentence worded otherwise stands below as always.
+- `offset` and `total` need every number of the sentence to equal the official values. Two asked positions have to be the pair of the
+  sentence. For one asked position the other's brief is read (`_evidence_companion`, the same check of currency); stale or missing,
+  both stay away.
+- Drawn in this order: overview with the value cards, the pair's block, each position's block. Closed by default: the history of a
+  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. The original of each sentence
+  and the version and `record_hash` chips are never closed. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md).
+
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
 «Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
 Label and sources of the bridge stay. A sentence that stands only below, or in another block, is shown in full, and so is every
@@ -390,7 +414,9 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   boxes named and writes nothing at a mismatch. Never add, drop or repair a tick.
 - The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
   `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
-- Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows.
+- Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows. One exception: the
+  reasons of a changed value begin with the sentence that names the position and both its values; those after it follow, then those
+  before it (`_own_step_first`).
 - `folge` («Folge und weiteres Vorgehen laut Kommentar») is offered on twenty rows, all declared in `approval_sheet.py` by
   position and text hash: the three of `FOLLOW_UPS` and the seventeen of `SECTION_SENTENCES`. A block's checksum covers its roles,
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.

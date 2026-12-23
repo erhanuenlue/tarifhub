@@ -112,6 +112,8 @@ selben Tag ([Bewertungen, Einträge 21 bis 23, 26 und 27](human-ratings.md#nach-
 
 Die Punkte stammen aus Erhans Urteil. In PR #259 ist keiner behoben.
 
+*Nachtrag vom 23. Dezember 2026:* Was aus den sechs Punkten wurde, steht auf der Seite [Das Ergebnis zuerst](2026-12-23-reader-first.md).
+
 | Was Erhan nennt | Antwort | Heute |
 | --- | --- | --- |
 | Unter «Grund der Änderung» liest man zuerst von Kürzungen, obwohl der Tarif steigt. Ohne Vorwissen ist das missverständlich. | 1368.00 | Zuoberst steht Z53, dann Z22 und Z23, in der Reihenfolge des Kommentars. |

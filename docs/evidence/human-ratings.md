@@ -33,8 +33,8 @@ freigegeben hatte.
 
 **Vollständig heisst nicht brauchbar.** Noch am 23. Dezember gab Erhan diesen Vorbehalt und einen weiteren Satz frei und beurteilte beide
 Antworten ein weiteres Mal: 0 von 2 Antworten brauchbar, 2 von 2 vollständig (Eintrag 27). Es fehlt ihm nichts, aber ohne Vorwissen findet
-man das Ergebnis nicht auf Anhieb. Die Einträge 22, 23, 26 und 27 sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6
-nicht.
+man das Ergebnis nicht auf Anhieb. Seit die Antwort mit dem Ergebnis beginnt, fand er am selben Tag wieder 2 von 2 Antworten brauchbar, 2 von 2
+vollständig (Eintrag 28). Die Einträge 22, 23 und 26 bis 28 sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
@@ -120,6 +120,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 25 | 16. und 23. Dez. | alle Aussagen aus sechs Läufen vom 17. Dezember | 32 Aussagen in 30 Zeilen | 29 belegt, 3 teilweise, 0 unbelegt; 0 von 21 freigegebenen Aussagen nicht voll belegt, 8 von 11 zurückgehaltenen Aussagen voll belegt | Entwicklung |
 | 26 | 23. Dez. | 1368.00 und das Paar mit 4700.00, nach den Entscheiden zu Abschnitt 2.5 neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
+| 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -796,6 +797,38 @@ Erhan.
 - **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte,
   keine unabhängige Messung. Es ersetzt kein früheres. Eintrag 26 bleibt daneben stehen.
 
+## Nach dem Umbau der Antwort
+
+### 28 · Urteil über 1368.00 und das Paar mit dem Ergebnis zuerst (23. Dezember 2026)
+
+- **Datei:** [Erhans Wortlaut](2026-12-23-reader-first/urteil-erhan.md) und die
+  [Evidenzseite](2026-12-23-reader-first.md#erhans-neues-urteil).
+- **Umfang:** 2 Antworten, dieselben zwei wie in Eintrag 27, mit denselben Sätzen. Neu beginnt jede Antwort mit den amtlichen Werten und kurzen
+  Aussagen, der Teil zum Paar steht vor den Positionen, und die Vorgeschichte ist eingeklappt.
+- **Kriterien:** wie in Eintrag 22: vollständig und brauchbar für die ganze Antwort, dazu in eigenen Worten, was fehlt oder auffällt.
+- **Ergebnis:** 2 von 2 Antworten brauchbar, 2 von 2 vollständig.
+
+| Antwort | vollständig | brauchbar |
+|---|---|---|
+| 1368.00 | ja | ja |
+| Paar 4700.00 + 1368.00 | ja | ja |
+
+  Bei 1368.00 versteht er schon oben, warum der Tarif steigt und unter welcher Bedingung die Vergütung bei CHF 81 pro Analyse bleibt. Beim Paar
+  sieht er sofort, dass sich die beiden Änderungen ausgleichen. Den BAG-Satz, der dreimal steht, würde er nur beim Zusammenhang belassen und
+  die Versionscodes unter «Belege» verschieben.
+
+  Beide Urteile vom selben Tag, nebeneinander:
+
+| Antwort | Eintrag 27, vor dem Umbau | Eintrag 28, danach |
+|---|---|---|
+| 1368.00 allein | vollständig, nicht brauchbar | vollständig, brauchbar |
+| Paar 4700.00 und 1368.00 | vollständig, nicht brauchbar | vollständig, brauchbar |
+
+- **Folge:** Seine zwei Hinweise sind als [offene Punkte](2026-12-23-reader-first.md#offene-punkte) festgehalten und in diesem Schritt nicht
+  umgesetzt. Zwei Punkte der unabhängigen Prüfung ordnete er als dokumentierte Grenze ein.
+- **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, keine
+  unabhängige Messung. Er hatte vorher eine Vorschau gesehen und die umgesetzte Variante selbst gewählt. Eintrag 27 bleibt daneben stehen.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -815,11 +848,12 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
-- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22, 23, 26 und 27 wieder.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22, 23 und 26 bis 28 wieder.
 - Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
 - Eintrag 23 beurteilt zwei davon ein drittes Mal, mit fünf weiteren Sätzen.
 - Eintrag 26 beurteilt das Paar ein viertes und 1368.00 ein drittes Mal, mit sechs weiteren Sätzen.
 - Eintrag 27 beurteilt dieselben zwei Antworten wie Eintrag 26 noch einmal, mit zwei weiteren Sätzen.
+- Eintrag 28 beurteilt sie ein weiteres Mal, mit denselben Sätzen in neuer Anordnung.
 - 46 der 52 Zeilen aus Eintrag 24 und 1 der 30 Zeilen aus Eintrag 25 tragen ein Urteil aus Eintrag 12, zusammen 47 von 82 Zeilen.
   Sie zählen nirgends ein zweites Mal.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
@@ -843,14 +877,14 @@ Fachexperte hat nichts davon beurteilt.
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
-| 22, 23, 26 und 27 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
+| 22, 23 und 26 bis 28 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 27 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 28 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 27 und vergleicht das Ergebnis mit dieser Seite. Es braucht
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28 und vergleicht das Ergebnis mit dieser Seite. Es braucht
 nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in den Bögen steht, zählt es nicht,
 zum Beispiel die Annahmen der Prüfmodelle.
 
