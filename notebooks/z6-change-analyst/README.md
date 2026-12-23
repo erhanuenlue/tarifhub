@@ -21,6 +21,10 @@ The six questions ran three times per route and search way in fixed order. Simpl
 The LIVE agent found all supporting passages for more displayed sentences in 9 of 18 Claude runs and 0 of 18
 local runs. All 36 agent runs preserved the answer. Simple search remains the default. Section 17 lists the limits.
 
+**23 Dec 2026.** Section 9.1 adds the comparison of the LoRA adapters on data set V2, corrected by hand, with those on V1
+([evidence](../../docs/evidence/2026-12-23-z3-dataset-v2.md)): not decidable by the rule fixed before the training. The outputs
+of all other cells are the ones of 21 Dec, except that section 0 now counts 138 data files instead of 137.
+
 - `daten/native-runs/` and `daten/standalone-runs/` hold one record per run as the Change Analyst API writes it
   (`TARIFHUB_ANALYST_RUNS/<run_id>.json`). The 2 Dec 2026 records come from native TarifHub and from
   the standalone installation, removed on 13 Dec 2026 ([ADR-030](../../docs/adr/030-change-analyst-api.md) addendum).
@@ -39,6 +43,9 @@ local runs. All 36 agent runs preserved the answer. Simple search remains the de
   The answer comparison and Erhan's two sets of ratings come from the saved counts. To reproduce those
   from the original answers and sheets, run `python3 docs/evidence/2026-12-21-search-ways/scripts/recount.py`
   from the repository root. The notebook itself needs only `daten/`.
+- `daten/z3-dataset-v2-2026-12-23/report.json`: a byte copy of the report in
+  `tools/commentary_rag/results/2026-12-23-z3-dataset-v2/`, written from the recorded answers of 23 Dec 2026 (counts and scores,
+  sentence IDs and positions, no sentence). Section 9.1 checks its SHA-256 and computes the differences again.
 - `daten/books/`: the product books of the agent runs (local model at USD 0; Claude since the afternoon of
   2026-12-02, on Erhan's budget decision).
 - `daten/books-research/`: copies of the research books committed in `tools/commentary_rag/results/`
@@ -97,6 +104,7 @@ Models whose outputs the notebook shows, by exact ID:
 | Comparison second check (20 Dec 2026) | `gpt-6.3-astra` (provider `openai`, account `second check V1b`) |
 | Z4 judges, protected run and control (9 to 11 Dec 2026) | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
 | Z4 smoke run judges (8 Dec 2026) | `openai/gpt-6.2-sol`, `gemini/gemini-4-neon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` |
+| LoRA experiment on V1 and V2 (23 Dec 2026), section 9.1 | `mlx-community/Qwen3-4B-Instruct-2507-4bit`, alone and with LoRA adapters |
 | Research Phases 3 and 4 (19 to 29 Nov 2026) | `claude-opus-5-5`: not recorded in their books; the committed result files record it next to the response hash of every settled call (26 and 76), read through `daten/books-research/research-models.json` |
 
 Run records hold only public BAG material (the AL editions of 2026 and their commentaries) and the

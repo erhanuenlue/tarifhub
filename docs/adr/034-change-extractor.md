@@ -29,3 +29,11 @@ We keep the extractor in `tools/commentary_rag/`, never on the value path: it co
 - (-) The dev families carry one kind (text) only, so the dev comparison cannot show a majority-kind collapse; under the frozen rule it is not decidable (fewer than 20 gold entries, three kinds without gold).
 - (-) H2 is not decidable on the pre-2026 test families alone (enumerations only); it needs the curated sealed-2027 material under frozen rules.
 - (-) Evidence and reason spans are deterministic silver labels until Erhan checks them by hand (at least 20 percent of the labels and every test gold span, ZB1); character offsets are hard for a small model to produce.
+
+## Addendum of 23 December 2026: data set V2
+
+Erhan has now checked all 132 labels in use, 28 on 20 December and 104 on 22 and 23 December. The corrected data set is a version of its own, V2; V1 keeps its files, hashes and results. In V2 every evidence and reason span of these rows is his; five labels, two reasons and two wrongly joined sentences are corrected as well.
+
+Three adapters were trained on V2 and compared with three V1 adapters, trained again as the control, on the 17 development entries. The rule was frozen before the first training. The result is «nicht entscheidbar»: V2's seeds find 0, 7 and 10 entries, V1's 2, 0 and 1, and the rule asks for a gain in every seed. The adapters do not place the evidence better than the whole sentence would. Rule H2 stays as it is and stays not decidable on this material.
+
+The decision above does not change: the extractor remains an experiment outside the value path. The causes of the wrong labels are corrected by hand in V2 and not in the code ([issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). Evidence: [data set V2](../evidence/2026-12-23-z3-dataset-v2.md).
