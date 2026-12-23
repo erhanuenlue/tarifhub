@@ -5,6 +5,10 @@ effective date, with the downloaded documents, their SHA-256 hashes and BAG down
 URLs. Only an edition's ``full_list_xlsx`` enters the tariff pipeline; the PDFs are
 supporting sources for later explanation work and are never imported.
 
+Every listed document must be on disk with its SHA-256, with one exception (ADR-021, note of
+2026-12-23): a handbook among the undated ``supporting_documents`` may be absent, because nothing
+reads it. The import goes on and its report names it (:func:`handbook_absent`).
+
 Editions import oldest first through the unchanged :func:`run_pipeline`, all of them in
 one transaction: the batch is stored whole or not at all. The manifest supplies
 ``valid_from`` and the deterministic ``source_version`` before freeze, so a record's
@@ -17,6 +21,7 @@ from __future__ import annotations
 import hashlib
 import itertools
 import json
+import os
 import re
 import unicodedata
 from collections import Counter, defaultdict
@@ -53,6 +58,8 @@ DocumentKind = Literal[
     "full_list_xlsx", "full_list_pdf", "amendment_pdf", "commentary_pdf", "handbook_pdf"
 ]
 _TARIFF_LIST: DocumentKind = "full_list_xlsx"
+_HANDBOOK: DocumentKind = "handbook_pdf"
+_NOT_FOUND = "file not found"
 _CHUNK = 64 * 1024
 _MAX_MANIFEST_BYTES = 1024 * 1024  # a manifest is a few KB; refuse anything wildly larger
 _ISO_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -245,9 +252,21 @@ class EditionOutcome:
 
 @dataclass(frozen=True)
 class ManifestImportReport:
-    """Per-edition outcomes, oldest edition first."""
+    """Per-edition outcomes, oldest edition first, and the handbooks that were not on disk
+    (:func:`handbook_absent`), which the import went on without."""
 
     editions: tuple[EditionOutcome, ...]
+    absent: tuple[ManifestDocument, ...] = ()
+
+    @property
+    def notices(self) -> tuple[str, ...]:
+        """What a caller prints on stderr: one line per absent handbook."""
+
+        return tuple(
+            f"notice: the import went on without {d.path}: the file is not on disk, "
+            "and the product does not read it"
+            for d in self.absent
+        )
 
 
 @dataclass(frozen=True)
@@ -295,7 +314,8 @@ def import_manifest(  # noqa: PLR0913 - the manifest and its connection, then ke
 
     ``editions``, when given, imports only those effective dates: the manifest is narrowed
     before anything is read, so the documents of the other editions are neither opened nor
-    hashed (the undated supporting documents are still verified). A selected date the
+    hashed (the undated supporting documents are still verified, an absent handbook is named
+    in the report's ``absent``). A selected date the
     manifest does not list, or an empty selection, refuses the batch before any write.
 
     ``manifest_sha256``, when given, is the SHA-256 the caller approved the manifest by: the
@@ -361,7 +381,11 @@ def _import(  # noqa: PLR0913 - import_manifest's arguments, passed on
     manifest, root = _load(manifest_path, expected_sha256=manifest_sha256)
     if editions is not None:
         manifest = _selected(manifest, editions)
-    prepared = _prepare_all(manifest, root)
+    absent = tuple(d for d in manifest.supporting_documents if handbook_absent(root, d))
+    on_disk = tuple(d for d in manifest.supporting_documents if d not in absent)
+    prepared = _prepare_all(
+        manifest.model_copy(update={"supporting_documents": on_disk}), root
+    )
     plans = _plan(prepared, _eal_history(repo))
 
     outcomes: list[EditionOutcome] = []
@@ -384,7 +408,7 @@ def _import(  # noqa: PLR0913 - import_manifest's arguments, passed on
         f"stored EAL history changed during the import (a concurrent writer?): {problem}"
         for problem in late
     )
-    return ManifestImportReport(editions=tuple(outcomes))
+    return ManifestImportReport(editions=tuple(outcomes), absent=absent)
 
 
 def _refuse_if(problems: Iterable[str]) -> None:
@@ -498,15 +522,32 @@ def _locate(root: Path, relative: str) -> tuple[Path | None, str | None]:
         try:
             matches = [e for e in path.iterdir() if unicodedata.normalize("NFC", e.name) == part]
         except (FileNotFoundError, NotADirectoryError):
-            return None, "file not found"
+            return None, _NOT_FOUND
         except OSError as exc:  # an unreadable folder: a problem, never a crash
             return None, type(exc).__name__
         if len(matches) > 1:
             return None, f"{len(matches)} entries differ only in Unicode normalisation; keep one"
         if not matches:
-            return None, "file not found"
+            return None, _NOT_FOUND
         path = matches[0]
     return path, None
+
+
+def handbook_absent(root: Path, document: ManifestDocument) -> bool:
+    """Whether ``document``, an entry of ``supporting_documents``, is a handbook with nothing at
+    its path: the one listed document a run goes on without, since nothing reads it.
+
+    Only for an entry of that list: a handbook an edition lists is required like its other
+    documents. Whatever lies at the path makes it present, and so checked: other bytes, an
+    unreadable file or folder, an ambiguous name, a folder, any link, or a name that differs in
+    case only on a file system that maps both to one file.
+    """
+
+    return (
+        document.kind == _HANDBOOK
+        and _locate(root, document.path) == (None, _NOT_FOUND)
+        and not os.path.lexists(root / document.path)
+    )
 
 
 def _verify(
@@ -528,7 +569,7 @@ def _verify(
         if not path.is_relative_to(root):
             return None, [f"{document.path}: resolves outside the repository root"]
         if not path.is_file():
-            return None, [f"{document.path}: file not found"]
+            return None, [f"{document.path}: {_NOT_FOUND}"]
     except (OSError, RuntimeError) as exc:  # a symlink loop, an unsearchable folder
         return None, [f"{document.path}: {type(exc).__name__}"]
     digest = hashlib.sha256()
