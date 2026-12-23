@@ -244,15 +244,22 @@ def originals(manifest: Path | holdout.Approved, *, offline: bool) -> list[dict]
     return done
 
 
+def _is_pinned(path: Path, sha256: str) -> bool:
+    try:
+        return path.is_file() and _sha256(path) == sha256
+    except OSError as exc:
+        raise ProvisionError(f"the file on disk cannot be read: {_words(exc)}") from exc
+
+
 def _on_disk(
     root: Path, edition: str, document: manifest_io.ManifestDocument, *, offline: bool
 ) -> tuple[str, int | None]:
     """One original the lock permits, at its path with its pinned SHA-256: ``present`` or
     ``downloaded``, with its size; ``absent`` for the handbook :func:`originals` goes on without."""
     path = root / document.path
-    if path.is_file() and _sha256(path) == document.sha256:
-        return "present", path.stat().st_size
     try:
+        if _is_pinned(path, document.sha256):
+            return "present", path.stat().st_size
         if offline:
             raise ProvisionError("--offline forbids a download")
         if not document.source_url:
@@ -275,7 +282,7 @@ def _on_disk(
         handbook = edition == SUPPORTING and document.kind == "handbook_pdf"
         found = "an original is missing and cannot be had"
         if handbook or os.path.lexists(path):
-            found = "what is on disk is not the file the manifest pins, and it cannot be replaced"
+            found = "what is on disk is not the pinned file or cannot be read, and was not replaced"
         way_out = "remove or replace the file" if handbook else "put a copy of the file"
         raise ProvisionError(
             f"{found}\n{about}"

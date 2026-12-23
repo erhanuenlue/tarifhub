@@ -420,18 +420,51 @@ def test_only_a_supporting_handbook_may_be_absent(  # noqa: PLR0913 - fixtures a
 def test_a_locked_handbook_is_neither_looked_for_nor_fetched(
     bag, installation, monkeypatch, capsys
 ):
+    """The lock comes from a genuine approval: a supporting document it protects locks every
+    edition (holdout.Lock.within), so the step lists all as locked, and no run gets to an import."""
     installation.handbook.unlink()
-    approved = holdout.approve(installation.manifest)
+    unlocked = holdout.lock
     locked = frozenset({entry(installation, HANDBOOK)["sha256"]})
-    lock = dataclasses.replace(approved.lock, protected=approved.lock.protected | locked)
+
+    def lock(*args, **kwargs):
+        read = unlocked(*args, **kwargs)
+        return dataclasses.replace(read, protected=read.protected | locked)
 
     def looked_for(root, listed):
         raise AssertionError(f"{listed.path} was looked for")
 
+    monkeypatch.setattr(holdout, "lock", lock)
     monkeypatch.setattr(analyst_provision.manifest_io, "handbook_absent", looked_for)
-    done = analyst_provision.originals(dataclasses.replace(approved, lock=lock), offline=False)
-    assert [(o["action"], o["bytes"]) for o in done if o["path"] == HANDBOOK] == [("locked", None)]
-    assert bag.hosts == [] and capsys.readouterr().err == ""
+    done = analyst_provision.originals(installation.manifest, offline=False)
+    assert {(o["action"], o["bytes"]) for o in done} == {("locked", None)} and len(done) == 4
+    assert capsys.readouterr().err == ""
+
+    assert provision(installation, monkeypatch) == analyst_provision.EXIT_FAILED
+    argv = ["--import-only", "--manifest", str(installation.manifest)]
+    for selected in ([], ["--edition", JUL]):
+        assert analyst_provision.main([*argv, *selected]) == analyst_provision.EXIT_FAILED
+    assert capsys.readouterr().err.count("lock") >= 3
+    assert bag.hosts == [] and not (installation.tmp / "run.db").exists()
+
+
+@pytest.mark.parametrize("offline", [False, True], ids=["online", "offline"])
+@pytest.mark.parametrize("path", [LIST_PDF, HANDBOOK])
+def test_an_original_that_cannot_be_read_stops_the_run_and_says_what_to_do(  # noqa: PLR0913
+    bag, installation, monkeypatch, capsys, path, offline
+):
+    (installation.root / path).chmod(0)
+    try:
+        code = provision(installation, monkeypatch, "run", *["--offline"] * offline)
+    finally:
+        (installation.root / path).chmod(0o644)
+    printed = capsys.readouterr()
+    assert code == analyst_provision.EXIT_FAILED, printed.out
+    listed = entry(installation, path)
+    way_out = "remove or replace the file" if path == HANDBOOK else "put a copy of the file"
+    for said in (path, listed["source_url"], "cannot be read: Permission denied", listed["sha256"]):
+        assert said in printed.err
+    assert f"{way_out} at this path and run this step again" in printed.err
+    assert bag.hosts == [] and not (installation.tmp / "run.db").exists()
 
 
 @pytest.mark.parametrize("how", ["HTTP 404", "complete other bytes", "short body", "unknown host"])
@@ -475,7 +508,7 @@ def test_another_original_with_other_bytes_says_that_the_file_is_not_the_pinned_
     bag.answers["Liste.pdf"] = [answer(status="404 Not Found")]
     assert provision(installation, monkeypatch) == analyst_provision.EXIT_FAILED
     printed = capsys.readouterr()
-    assert "not the file the manifest pins" in printed.err and LIST_PDF in printed.err
+    assert "is not the pinned file or cannot be read" in printed.err and LIST_PDF in printed.err
     assert (installation.root / LIST_PDF).read_bytes() == b"other bytes"
 
 
