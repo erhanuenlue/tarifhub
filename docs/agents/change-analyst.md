@@ -71,6 +71,12 @@ scripts/analyst start
   Its record goes to `tarifhub-analyst-provision.json` in the system temp directory (`$TMPDIR` on macOS); `--record
   <file>` or `TARIFHUB_ANALYST_PROVISION_RECORD` names another file, and a target that cannot be written stops the run
   before anything is fetched.
+- When step 2 cannot get an original: a download that breaks off is tried three times. The handbook 2.0
+  (`data/raw/bag/al/Anh. 3_Handbuch_LA_V2.0_2026.pdf`) may be missing, because the product does not read it and the BAG's
+  page lists version 2.1 only: step 2 prints a notice, names it under `absent` in its last line and goes on, and so does
+  the import of July. For any of the seven other files step 2 stops and prints its path, address, reason and SHA-256: put
+  a copy of the file at that path and run step 2 again, a file with another SHA-256 is refused. A handbook file with
+  other bytes that cannot be replaced stops step 2 as well: remove or replace it.
 - Step 3 is up in 2 to 6 s. Step 2 also creates the empty store on a fresh installation. If either SQLite file
   is missing at start, check both URLs and repeat step 2. Existing files stay in place.
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s

@@ -732,7 +732,12 @@ of the manifest's bytes, the lock bound to that parse) and every step reads thos
 a selection the full manifest permits as it is (each edition it imports permitted by the full manifest's lock and
 listed there with the same documents, each supporting document listed there), otherwise the run fails before anything
 is fetched, opened or imported; `--manifest-sha256` (with `--import-only`) refuses other manifest bytes than the caller
-approved before any document is read.
+approved before any document is read. Since 2026-12-23 a download that breaks off (fewer bytes than its Content-Length, a
+reset, a timeout, no connection, HTTP 5xx) is tried three times, and an original that cannot be had stops the run with its
+path, address, reason, SHA-256 and the way out (a copy of the file put at that path). One original may be absent: a handbook
+among the manifest's supporting documents, which the product does not read and only `run_index_eval.py --handbook` needs. The
+run and every import go on without it, say so on stderr, and the record lists it with the action `absent`; a file of other
+bytes at its path is refused ([ADR-021](../../docs/adr/021-al-manifest-import.md), note of 2026-12-23).
 
 ## Second judge, measured and in the product (#184)
 

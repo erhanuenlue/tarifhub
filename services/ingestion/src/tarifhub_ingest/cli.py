@@ -140,6 +140,8 @@ def _import_manifest(path: Path, conn, db: Database, settings: Settings) -> int:
             "problems": list(exc.problems),
         }, ensure_ascii=False), file=sys.stderr)
         return 2
+    for notice in result.notices:  # stdout holds the report alone
+        print(notice, file=sys.stderr)
     print(json.dumps({
         "manifest": str(path),
         "editions": [_edition_summary(outcome) for outcome in result.editions],

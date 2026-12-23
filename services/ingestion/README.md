@@ -55,7 +55,8 @@ TARIFHUB_DB_URL=sqlite:////tmp/al-demo.db \
 ```
 
 Before the first write the importer checks the manifest schema, verifies every listed
-document (inside the repository, present, matching its SHA-256), parses each tariff list
+document (inside the repository, present, matching its SHA-256; only a handbook among the
+supporting documents may be absent, which the import names on stderr), parses each tariff list
 from the very bytes it verified, and compares the batch with the stored EAL rows. Editions
 then import oldest first, with `valid_from` and `source_version` (`BAG AL YYYY-MM-DD`) taken
 from the manifest, so a record's identity never depends on the file's name or location.
