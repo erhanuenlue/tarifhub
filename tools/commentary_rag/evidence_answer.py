@@ -542,7 +542,8 @@ class PositionName(_Strict):
 
 class Statement(_Strict):
     """One statement of the overview, in one of the fixed forms, with the approved sentences it rests on
-    (each one a card of the same answer) and the originals behind it."""
+    (each one a card of the same answer) and the originals behind it. ``frozen`` holds the records of
+    official values in the text that no value card of the answer shows."""
 
     form: StatementForm
     positions: list[str]
@@ -550,6 +551,7 @@ class Statement(_Strict):
     label: Literal["berechnet"] | None = None
     approvals: list[str] = []
     sources: list[SourceRef]
+    frozen: list[FrozenRecord] = []
 
     @model_validator(mode="after")
     def _fixed(self) -> Statement:
@@ -1373,7 +1375,7 @@ def _changed(card: ValueCard | TextCard, cards: Sequence[CommentaryCard]) -> Sta
         text=text,
         label="berechnet",
         approvals=[date[1].approval] if date else [],
-        sources=date[1].sources if date else card.sources,
+        sources=[*(date[1].sources if date else []), *card.sources],
     )
 
 
@@ -1381,11 +1383,12 @@ def _kept(
     cards: Sequence[CommentaryCard], asked: Sequence[str], value_of: Callable[[str], ValueCard | None]
 ) -> list[Statement]:
     """That an asked position's increase offsets another's reduction, and what the laboratory receives in
-    total: only where one approved sentence states both steps and all its numbers are the official ones. The
-    total rests on two sentences, the one that states it before the change and the one that keeps it."""
+    total: only where one approved sentence states both steps and all its numbers are the official ones. Two
+    asked positions have to be these two; beside one asked alone the other's brief is read. The total rests
+    on two sentences, the one that states it before the change and the one that keeps it."""
     for card in cards:
         said = _OFFSET.fullmatch(_norm(card.text)) if card.role != "vorgeschichte" else None
-        if said is None or said["up"] not in asked:
+        if said is None or said["up"] not in asked or (len(asked) > 1 and said["down"] not in asked):
             continue
         up, down = value_of(said["up"]), value_of(said["down"])
         if up is None or down is None:
@@ -1402,6 +1405,7 @@ def _kept(
             text=f"Die Erhöhung gleicht die tiefere {said['name']} aus{beside}.",
             approvals=[card.approval],
             sources=[*card.sources, *(down.sources if alone else [])],
+            frozen=down.frozen if alone else [],
         )
         for other in cards:
             sums = _TOTAL.fullmatch(_norm(other.text))

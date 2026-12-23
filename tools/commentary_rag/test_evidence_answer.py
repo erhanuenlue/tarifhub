@@ -1111,6 +1111,9 @@ def test_without_an_approved_date_a_change_is_stated_without_one() -> None:
     assert [s.kind for s in undated.sources] == ["amendment_pdf", "full_list_xlsx", "full_list_xlsx"]
     dated = statements(answer(["1012.00"], approvals=[DATE_1012]))
     assert dated[1][1].startswith("Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»: ")
+    # the sentence proves the date, the amendment and the two cells the change
+    dated_sources = answer(["1012.00"], approvals=[DATE_1012]).overview.statements[1].sources
+    assert [s.kind for s in dated_sources] == ["commentary_pdf", *(s.kind for s in undated.sources)]
 
 
 @pytest.mark.parametrize("old,new", [

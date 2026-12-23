@@ -59,7 +59,11 @@ export interface ExpectedCard {
   sources: ExpectedSource[];
   /** it stands in its block's closed history */
   history?: true;
+  /** the frozen records its official values come from, each a line of chips in sight */
+  frozen?: string[];
 }
+
+const record = (f: Json) => `${f.edition} v${f.version} ${f.record_hash}`;
 
 function source(s: Json): ExpectedSource {
   const cells = s.mode === "cells" ? (s.cells as string[]) : null;
@@ -103,6 +107,7 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
         ],
         bridges: [],
         sources,
+        frozen: (e.frozen as Json[]).map(record),
       };
     case "text": {
       // the computed difference: each changed run as «before» → «after», or its fixed statement
@@ -221,6 +226,7 @@ function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
       texts: [about + String(s.text) + (s.label === null ? "" : " " + String(s.label))],
       bridges: [],
       sources: (s.sources as Json[]).map(source),
+      frozen: (s.frozen as Json[]).map(record),
     };
   };
   return [
@@ -272,6 +278,8 @@ export interface ShownCard {
   bridges: (string | null)[];
   sources: ExpectedSource[];
   history: boolean;
+  /** the frozen records whose chips stand outside every closed part */
+  frozen: string[];
 }
 
 /** The difference between what is shown and what the fixture says must be shown; [] when none. */
@@ -287,6 +295,7 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     // a statement is read as a whole: no word more than the server's text, its label and its position
     if (want.kind === "statement" && got.text !== want.texts[0]) out.push(`card ${i}: «${got.text}» shown, «${want.texts[0]}» expected`);
     if (got.history !== (want.history ?? false)) out.push(`card ${i}: ${got.history ? "" : "not "}in the closed history`);
+    if (got.frozen.join() !== (want.frozen ?? []).join()) out.push(`card ${i}: frozen records ${got.frozen} in sight, ${want.frozen} expected`);
     for (const text of want.texts) if (!got.text.includes(text)) out.push(`card ${i}: «${text.slice(0, 60)}» missing`);
     for (const line of [LIST_LINE, SCOPE_LINE]) {
       if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
@@ -313,6 +322,9 @@ export function readCards(root: ParentNode): ShownCard[] {
     kind: el.getAttribute("data-kind") ?? "",
     text: ((el.querySelector('[data-testid="statement-line"]') ?? el).textContent ?? "").trim(),
     history: el.closest('details[data-testid="history"]') !== null,
+    frozen: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="frozen-record"]'))
+      .filter((r) => !r.closest("details") && r.textContent?.includes(String(r.dataset.hash).slice(0, 12)))
+      .map((r) => `${r.dataset.edition} v${r.dataset.version} ${r.dataset.hash}`),
     bridges: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="bridge"]')).map(
       (b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null,
     ),

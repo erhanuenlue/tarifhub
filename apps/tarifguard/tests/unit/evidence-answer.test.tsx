@@ -281,6 +281,7 @@ describe("the overview at the top of the answer", () => {
     const answer = clone(FIXTURES["test-pair-a"][1]);
     const cards = [...answer.pair!.elements, ...answer.positions[0].elements].filter((e) => e.kind === "commentary");
     const on = (...at: number[]) => ({
+      frozen: [],
       approvals: at.map((i) => cards[i].approval),
       sources: at.flatMap((i) => cards[i].sources as SourceRef[]),
     });
@@ -312,6 +313,32 @@ describe("the overview at the top of the answer", () => {
     // the condition and the word "berechnet" belong to the total
     expect(total).toMatch(/^Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt .*Taxpunkte\. berechnet$/);
     expect(evaluation).toMatch(/^Neugeborenen-Screening.* \(1368\.00\): Der Tarif bleibt bis 30\. Juni 2028 in Evaluation/);
+  });
+
+  it("shows official values in the certified style, computed ones not, and the records of a position not asked", () => {
+    const answer = everyForm();
+    const certified = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[data-testid="statement-line"]')).map((line) =>
+        Array.from(line.querySelectorAll(".value-certified")).map((e) => e.textContent),
+      );
+    expect(certified(show(answer))).toEqual([["59.4", "64.4"], ["21.6", "16.6"], [], ["59.4", "21.6", "64.4", "16.6"], []]);
+    // 1368.00 asked alone: the values of 4700.00 stand in the offset only, so it carries their records
+    const alone = clone(answer);
+    const value = alone.positions[1].elements[0];
+    Object.assign(alone, { question: { ...(alone.question as object), positions: ["1368.00"] }, positions: [alone.positions[0]], pair: null });
+    const card = alone.positions[0].elements.find((e) => e.kind === "commentary")!;
+    alone.overview!.statements = [
+      { ...answer.overview!.statements[2], approvals: [card.approval], frozen: value.frozen,
+        text: "Die Erhöhung gleicht die tiefere Auftragstaxe aus (Position 4700.00, von 21.6 auf 16.6 Taxpunkte)." },
+    ];
+    const container = show(alone);
+    check(container, alone);
+    expect(certified(container)).toEqual([["21.6", "16.6"]]);
+    const chips = container.querySelectorAll('[data-kind="statement"] [data-testid="frozen-record"]');
+    expect(Array.from(chips).map((e) => (e as HTMLElement).dataset.edition)).toEqual(["2026-01-01", "2026-07-01"]);
+    const without = clone(alone);
+    without.overview!.statements[0].frozen = [];
+    expect(() => check(show(without), alone)).toThrow(/frozen records/);
   });
 
   it("refuses a text that is no fixed form and a statement that does not say what it rests on", () => {

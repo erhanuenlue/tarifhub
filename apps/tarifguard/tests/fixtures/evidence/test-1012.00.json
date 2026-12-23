@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-5fc9074330a14ebf",
+  "answer_id": "ea-faa3afcc41e54d09",
   "revision": 1,
-  "created_at": "2026-12-23T21:18:44+00:00",
+  "created_at": "2026-12-23T21:42:50+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -87,7 +87,8 @@
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
       }
-     ]
+     ],
+     "frozen": []
     },
     {
      "form": "text_changed",
@@ -114,8 +115,55 @@
        "position": null,
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 5,
+       "find": [
+        "1012.00",
+        "15.4"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1012.00",
+       "cells": [
+        "J8"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1012.00",
+       "cells": [
+        "J8"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
-     ]
+     ],
+     "frozen": []
     }
    ]
   },
@@ -422,9 +470,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-5fc9074330a14ebf",
+  "answer_id": "ea-faa3afcc41e54d09",
   "revision": 2,
-  "created_at": "2026-12-23T21:18:44+00:00",
+  "created_at": "2026-12-23T21:42:50+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -556,7 +604,8 @@
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=71"
       }
-     ]
+     ],
+     "frozen": []
     },
     {
      "form": "text_changed",
@@ -583,8 +632,55 @@
        "position": null,
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 5,
+       "find": [
+        "1012.00",
+        "15.4"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=5"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1012.00",
+       "cells": [
+        "J8"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1012.00",
+       "cells": [
+        "J8"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
-     ]
+     ],
+     "frozen": []
     }
    ]
   },

@@ -807,13 +807,28 @@ def test_each_answer_says_first_what_changed_with_its_evidence(asked) -> None:
     ]
     sources = {c.approval: c.sources for c in cards(built)}
     for s in built.overview.statements:
-        # every sentence it rests on with its place in the commentary; where the statement holds a value that no
-        # sentence of it or no card of the answer brings along, the originals of that value
+        # every sentence it rests on with its place in the commentary, then the originals of the change itself
         rests = [source for a in s.approvals for source in sources[a]]
         assert s.sources[: len(rests)] == rests and all(source.mode == "text" for source in rests)
         kinds = [source.kind for source in s.sources[len(rests):]]
         lists = ["full_list_pdf", "full_list_pdf"]
-        assert kinds == {OFFSET_ALONE: ["amendment_pdf", *lists], KEPT_1012: lists, KEPT_1745: lists}.get(s.text, [])
+        step, wording = ["amendment_pdf", *lists], ["amendment_pdf", "full_list_xlsx", "full_list_xlsx"]
+        assert kinds == {"value_changed": step, "value_unchanged": lists, "text_changed": wording}.get(
+            s.form, step if s.text == OFFSET_ALONE else []
+        )
+
+
+def test_the_values_of_a_position_not_asked_name_their_frozen_records() -> None:
+    frozen = {s.text: s.frozen for built in ANSWERS.values() for s in built.overview.statements}
+    assert {text for text, records in frozen.items() if records} == {OFFSET_ALONE}
+    assert frozen[OFFSET_ALONE] == ANSWERS[("4700.00",)].positions[0].elements[0].frozen
+    assert [r.edition for r in frozen[OFFSET_ALONE]] == [INPUTS["from_edition"], INPUTS["to_edition"]]
+
+
+@pytest.mark.parametrize("asked", [("1012.00", "1368.00"), ("1012.00", "4700.00")], ids="+".join)
+def test_beside_another_position_no_offset_and_no_total_speaks_of_both(asked) -> None:
+    text = said(answer(asked))
+    assert KEPT_1012 in text and not [t for t in text if "gleicht" in t or "CHF" in t]
 
 
 def test_the_reduced_position_asked_alone_speaks_of_no_offset_and_no_total() -> None:

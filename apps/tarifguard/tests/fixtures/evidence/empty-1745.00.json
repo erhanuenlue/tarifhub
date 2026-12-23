@@ -1,9 +1,9 @@
 [
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-f205c44f7731435d",
+  "answer_id": "ea-43b173a359954e14",
   "revision": 1,
-  "created_at": "2026-12-23T21:18:44+00:00",
+  "created_at": "2026-12-23T21:42:51+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -87,7 +87,8 @@
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
       }
-     ]
+     ],
+     "frozen": []
     },
     {
      "form": "text_changed",
@@ -144,7 +145,8 @@
        ],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
-     ]
+     ],
+     "frozen": []
     }
    ]
   },
@@ -330,9 +332,9 @@
  },
  {
   "schema": "evidence-answer/1",
-  "answer_id": "ea-f205c44f7731435d",
+  "answer_id": "ea-43b173a359954e14",
   "revision": 2,
-  "created_at": "2026-12-23T21:18:44+00:00",
+  "created_at": "2026-12-23T21:42:51+00:00",
   "mode": "LIVE",
   "model": "ohne Modell",
   "question": {
@@ -464,7 +466,8 @@
        "cells": [],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=593"
       }
-     ]
+     ],
+     "frozen": []
     },
     {
      "form": "text_changed",
@@ -521,7 +524,8 @@
        ],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
-     ]
+     ],
+     "frozen": []
     }
    ]
   },

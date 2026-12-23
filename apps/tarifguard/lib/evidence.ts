@@ -294,7 +294,8 @@ export interface PositionName {
   sources: SourceRef[];
 }
 
-/** One statement of the overview: the server derives it from the cards of the same answer. */
+/** One statement of the overview: the server derives it from the cards of the same answer. `frozen` holds the
+ * records of official values in its text that no value card of the answer shows. */
 export interface Statement {
   form: StatementForm;
   positions: string[];
@@ -302,6 +303,7 @@ export interface Statement {
   label: "berechnet" | null;
   approvals: string[];
   sources: SourceRef[];
+  frozen: FrozenRecord[];
 }
 
 export interface Overview {
@@ -365,6 +367,8 @@ const SourceRefSchema = z
     message: "a source names its page, or its workbook row and cells",
   });
 
+const FrozenRecordsSchema = z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2);
+
 const ValueCardSchema = z.strictObject({
   kind: z.literal("value"),
   position: code,
@@ -377,7 +381,7 @@ const ValueCardSchema = z.strictObject({
   to_edition: edition,
   difference: z.string().nullable(),
   difference_label: z.literal("berechnet").nullable(),
-  frozen: z.array(z.strictObject({ edition, version: z.number().int().positive(), record_hash: sha })).max(2),
+  frozen: FrozenRecordsSchema,
   sources: z.array(SourceRefSchema),
 });
 
@@ -538,6 +542,7 @@ const StatementSchema = z
     label: z.literal("berechnet").nullable(),
     approvals: z.array(z.string()),
     sources: z.array(SourceRefSchema).min(1),
+    frozen: FrozenRecordsSchema,
   })
   .refine((s) => new RegExp("^(?:" + STATEMENT_FORMS[s.form] + ")$").test(s.text), {
     message: "a statement's text is the fixed form of its kind",
@@ -594,6 +599,11 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = AnswerSchema.refi
   },
   { message: "a statement rests only on sentences this answer shows" },
 );
+
+/** A statement's text in parts, every second one an official value: the numbers its form takes over ("von",
+ * "auf", "bei", "vorher", "neu", "+"). What the server computed ("um 5.0", "CHF 81") stays plain text. */
+const OFFICIAL_VALUE = new RegExp(String.raw`((?<=(?:\b(?:von|auf|bei|vorher|neu)|\+) )${POINTS})`);
+export const statementParts = (text: string) => text.split(OFFICIAL_VALUE);
 
 /** The answer, or null when the response is not an evidence answer of this schema. */
 export function parseEvidenceAnswer(raw: unknown): EvidenceAnswer | null {

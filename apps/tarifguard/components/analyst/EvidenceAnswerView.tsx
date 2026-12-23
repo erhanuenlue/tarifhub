@@ -15,6 +15,7 @@ import {
   type Element,
   type EvidenceAnswer,
   FOUND_LABEL,
+  type FrozenRecord,
   HISTORY_CLOSED,
   HISTORY_NOTE,
   isList,
@@ -28,6 +29,7 @@ import {
   ROLE_HEADINGS,
   type SourceRef,
   type Statement,
+  statementParts,
   STORED_FOUND_LABEL,
   type TextCard,
   type ValueCard,
@@ -200,7 +202,8 @@ function OverviewView({
   );
 }
 
-/** One statement, whole and as the server gave it; `about` names its position where two stand side by side. */
+/** One statement, whole and as the server gave it, its official values in the certified style; `about` names its
+ * position where two stand side by side. */
 function StatementView({
   statement,
   about,
@@ -220,10 +223,19 @@ function StatementView({
     >
       <p className="text-base text-body" data-testid="statement-line">
         {about ? <span className="font-medium">{about}: </span> : null}
-        {statement.text}{" "}
+        {statementParts(statement.text).map((part, i) =>
+          i % 2 ? (
+            <span key={i} className="value-certified">
+              {part}
+            </span>
+          ) : (
+            part
+          ),
+        )}{" "}
         {statement.label ? <span className="chip-version whitespace-nowrap">{statement.label}</span> : null}
       </p>
       <ClosedSources sources={statement.sources} onOpen={onOpen} />
+      <FrozenRecords records={statement.frozen} />
     </div>
   );
 }
@@ -306,22 +318,12 @@ function History({ count, children }: { count: number; children: ReactNode }) {
   );
 }
 
-/** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
- * chips of the frozen records, always visible, last. */
-function ValueView({
-  card,
-  name,
-  live,
-  onOpen,
-}: {
-  card: ValueCard;
-  name?: PositionName;
-  live: boolean;
-  onOpen: (source: SourceRef) => void;
-}) {
-  const frozen = card.frozen.length ? (
+/** The frozen records official values come from: per edition the version and the record hash, always visible. */
+function FrozenRecords({ records }: { records: FrozenRecord[] }) {
+  if (!records.length) return null;
+  return (
     <p className="flex flex-wrap items-center gap-2 text-xs text-muted" data-testid="frozen-records">
-      {card.frozen.map((record) => (
+      {records.map((record) => (
         <span
           key={record.edition}
           className="flex flex-wrap items-center gap-1"
@@ -338,7 +340,23 @@ function ValueView({
         </span>
       ))}
     </p>
-  ) : null;
+  );
+}
+
+/** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
+ * chips of the frozen records, always visible, last. */
+function ValueView({
+  card,
+  name,
+  live,
+  onOpen,
+}: {
+  card: ValueCard;
+  name?: PositionName;
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
+  const frozen = <FrozenRecords records={card.frozen} />;
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
