@@ -173,14 +173,17 @@ function ValueView({ card, onOpen }: { card: ValueCard; onOpen: (source: SourceR
           {card.frozen.map((record) => (
             <span
               key={record.edition}
-              className="flex items-center gap-1"
+              className="flex flex-wrap items-center gap-1"
               data-testid="frozen-record"
               data-edition={record.edition}
               data-version={record.version}
               data-hash={record.record_hash}
             >
-              eingefroren {longDate(record.edition)}: <VersionChip version={record.version} />
-              <HashChip hash={record.record_hash} />
+              <span className="whitespace-nowrap">eingefroren {longDate(record.edition)}:</span>{" "}
+              <span className="flex items-center gap-1 whitespace-nowrap">
+                <VersionChip version={record.version} />
+                <HashChip hash={record.record_hash} />
+              </span>
             </span>
           ))}
         </p>

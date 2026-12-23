@@ -200,7 +200,7 @@ function Page({
         </span>
       </div>
       {marked && anchor.text ? (
-        <blockquote className="rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body">
+        <blockquote className="break-words rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body">
           {anchor.text}
         </blockquote>
       ) : null}
