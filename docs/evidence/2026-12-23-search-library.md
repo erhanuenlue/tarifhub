@@ -110,7 +110,7 @@ The rule was committed as
 version was locked at 00:17
 ([7f78343b](https://github.com/erhanuenlue/tarifhub/commit/7f78343b2c90b26388a131c8195ff68dd1090752)), and its first
 record was written at 00:18. No run broke. One was made twice on 5.11.0: the product rankings, first to try the script on
-the old index alone, then on both indexes. The six questions gave the same rankings.
+the old index alone, then on both indexes. Only the second is kept and counted here.
 
 | Point | Result | What was seen |
 |---|---|---|

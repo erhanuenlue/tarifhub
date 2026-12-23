@@ -52,7 +52,8 @@ def rule():
         and all(q["same_top10"] for q in combos),
         "4 inherited search": RECORD["inherited"]["after"]["self_check_passed"],
         "5 suites": len(RECORD["suites_after"]) == 3
-        and not any(s["failures"] or s["errors"] for s in RECORD["suites_after"].values()),
+        and not any(s["failures"] or s["errors"] for s in RECORD["suites_after"].values())
+        and RECORD["suites_after"]["commentary"]["skipped"] == 0,
         "5 native start": start["answer_equal"] and start["comparison"][0] == start["comparison"][1],
     }
 
