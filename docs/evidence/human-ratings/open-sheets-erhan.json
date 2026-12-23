@@ -1,0 +1,672 @@
+{
+ "rater": "Erhan Ünlü",
+ "criteria": "strenge Linie vom 16. Dezember 2026",
+ "sheets": [
+  {
+   "sheet": "docs/evidence/2026-12-16-source-place/blind-sheet.md",
+   "rows": [
+    {
+     "row": "1.1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A1",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "1.2",
+     "verdict": "belegt",
+     "reason": "Einordnung gegenüber transAL-2 und Stichtag stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 26",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.3",
+     "verdict": "belegt",
+     "reason": "Beteiligte, Zahlungsrichtung, Stichtag und Zweck der Vereinbarung stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 3",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.4",
+     "verdict": "belegt",
+     "reason": "Beispielcharakter, Datum, Zweck und jährliches Sparziel der Empfehlung bleiben erhalten.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 36",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.5",
+     "verdict": "belegt",
+     "reason": "Anhörung, angepasste Umsetzung, beide Kürzungen und die jeweils zugeordneten Sparbeträge stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 45",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.6",
+     "verdict": "belegt",
+     "reason": "Schätzanteil, Betragsspanne, Beurteilungskriterien und Kürzung stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 2",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.7",
+     "verdict": "belegt",
+     "reason": "Anlass, Zuschlagsnummern, beide Grenzen und Tagesbezug stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 10",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.8",
+     "verdict": "belegt",
+     "reason": "Gegenläufige Tarifänderungen und unveränderte Gesamtvergütung sind ausdrücklich verknüpft.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 15",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.9",
+     "verdict": "belegt",
+     "reason": "Die beiden Stellen verbinden die Erhöhung mit dem Sonderfall und erläutern beide Gründe.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 13",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.10",
+     "verdict": "belegt",
+     "reason": "Plausibilität, fehlende Bezifferbarkeit, Erfassungsaufwand und Vorbehalt zu den Anträgen stehen zusammen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 11",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.11",
+     "verdict": "belegt",
+     "reason": "Evaluationsfrist, Neuberechnung und Inkrafttreten der Änderung stehen in der Passage.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 38",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "1.12",
+     "verdict": "belegt",
+     "reason": "Projektverlauf, Ausnahme und Monitoring stimmen. Der Satz behauptet keinen bereits erfolgten Beginn des Monitorings.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 19",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A2",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "2.2",
+     "verdict": "belegt",
+     "reason": "Der Schlusssatz der zitierten Stelle nennt genau diesen Stichtag.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 43",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.3",
+     "verdict": "belegt",
+     "reason": "S. 6 formuliert die Empfehlung konkret. Antrag und bedingte Folgen für beide Länder sind als Begründung des Labors wiedergegeben.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 16",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.4",
+     "verdict": "teilweise",
+     "reason": "**«nicht alle davon»** beschränkt die Kritik auf die weiteren Anträge. Der Kommentar beurteilt die geforderten Erhöhungen insgesamt, ohne die beanstandeten Anträge einzugrenzen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 5",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.5",
+     "verdict": "belegt",
+     "reason": "Der Kommentar beschreibt die Mehrarbeit mit derselben Unsicherheit und denselben Ursachen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 37",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.6",
+     "verdict": "belegt",
+     "reason": "Die Antragstellenden geben den Rechnungsversand und dessen Grund an.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 17",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.7",
+     "verdict": "belegt",
+     "reason": "Statistikquelle, Vergleichsjahre, gerundete Geburtenzahlen und Kostenfolge stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 30",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.8",
+     "verdict": "belegt",
+     "reason": "Anhörung, Entscheidungsinstanz, Umfang und beide Kürzungssätze stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 32",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.9",
+     "verdict": "belegt",
+     "reason": "Die zwei Stellen tragen die Sonderbegründung samt Zahlungsannahme und Zentralisierungsargument.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 25",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "2.10",
+     "verdict": "belegt",
+     "reason": "Die fortdauernde Evaluation und die erforderliche Neuberechnung stützen den offenen Prüfpunkt.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 24",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A1",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "3.2",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A3",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "3.3",
+     "verdict": "belegt",
+     "reason": "Die Tabellenzeile ordnet Vitamin D, Positionsnummer und Kürzungssatz einander zu.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 28",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.4",
+     "verdict": "belegt",
+     "reason": "Die Vereinbarung und ihr Zweck einschliesslich des Vorbehalts zu möglichen Fehlanreizen stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 31",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.5",
+     "verdict": "belegt",
+     "reason": "Schon die erste Passage trägt Empfehlung, beispielhafte Kürzung, Zweck und jährliches Sparziel.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 8",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.6",
+     "verdict": "teilweise",
+     "reason": "«Der Zusammenhang zwischen beiden Positionen» bleibt offen. Die Passage nennt die Auftragstaxe und die zehn umsatzstärksten Analysen als Gruppe. Welche einzelne Analyseposition gemeint ist, geht daraus nicht hervor.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 1",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.7",
+     "verdict": "belegt",
+     "reason": "Schätzung und Begründung der Kürzung sind korrekt miteinander verknüpft.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 12",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.8",
+     "verdict": "belegt",
+     "reason": "Zeitraum, Zuordnung beider Wachstumsraten und alle drei wirtschaftlichen Gründe stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 44",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.9",
+     "verdict": "belegt",
+     "reason": "Kürzungsgrund, beide Zuschläge und tägliche Obergrenze stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 34",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.10",
+     "verdict": "belegt",
+     "reason": "Die beiden Stellen belegen den Ausgleich sowie die frühere Einzelabrechnung und Gesamtsumme.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 39",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.11",
+     "verdict": "belegt",
+     "reason": "Beide Begründungen für den Sonderfall stimmen. Die Aussage zu Zahlungen bleibt eine Vermutung.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 40",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.12",
+     "verdict": "belegt",
+     "reason": "Vorziehen der Massnahmen und Inkrafttreten sind gemeinsam genannt.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 33",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.13",
+     "verdict": "belegt",
+     "reason": "Verlauf, Reichweite, Ausnahme und künftiges Monitoring stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 41",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "3.14",
+     "verdict": "teilweise",
+     "reason": "**«beim Ausgleich»** verbindet die Evaluation mit dem Ausgleichsmechanismus. Die zitierte Stelle auf S. 7 nennt nur den betroffenen Tarif, die Frist und die Neuberechnung.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 14",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A4",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "4.2",
+     "verdict": "belegt",
+     "reason": "Zeitlicher Vorgriff auf transAL-2 und Inkrafttreten sind ausdrücklich verbunden.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 4",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.3",
+     "verdict": "belegt",
+     "reason": "Die Passage bezeichnet die fehlende Übertragbarkeit der Kürzungsgründe ausdrücklich als Begründung.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 27",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.4",
+     "verdict": "belegt",
+     "reason": "Die Alleinstellung begründet eine Annahme über die Zahlungen. Die Unsicherheit bleibt erhalten.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 6",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.5",
+     "verdict": "belegt",
+     "reason": "Die langjährige Alleinstellung in der Schweiz begründet, weshalb das Zentralisierungsargument entfällt.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 18",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.6",
+     "verdict": "belegt",
+     "reason": "Position, Evaluationsfrist, Revisionsprojekt und Berechnungsgrundlage stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 22",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "4.7",
+     "verdict": "belegt",
+     "reason": "Beide Tarifpaare und ihre Funktion für die Gesamtvergütung stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 35",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "A2",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "5.2",
+     "verdict": "belegt",
+     "reason": "Der Schlusssatz der zitierten Stelle nennt genau diesen Stichtag.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 43",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.3",
+     "verdict": "belegt",
+     "reason": "Antragsteller, Datum, Position und beide vorgebrachten Gründe stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 29",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.4",
+     "verdict": "belegt",
+     "reason": "Die Alleinstellung begründet eine Annahme über die Zahlungen. Die Unsicherheit bleibt erhalten.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 6",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.5",
+     "verdict": "belegt",
+     "reason": "Die langjährige Alleinstellung in der Schweiz begründet, weshalb das Zentralisierungsargument entfällt.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 18",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.6",
+     "verdict": "belegt",
+     "reason": "Position, Evaluationsfrist, Revisionsprojekt und Berechnungsgrundlage stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 22",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.7",
+     "verdict": "belegt",
+     "reason": "Die Passage bezeichnet die fehlende Übertragbarkeit der Kürzungsgründe ausdrücklich als Begründung.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 27",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.8",
+     "verdict": "belegt",
+     "reason": "Einmalige Erfassung, Häufigkeiten der Namensprobleme und Rückfragen stimmen.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 23",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "5.9",
+     "verdict": "belegt",
+     "reason": "Die Passage stellt den Zusammenhang zwischen Geburtenzahl und Stückkosten ausdrücklich her.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 20",
+     "judged_on": "2026-12-16"
+    }
+   ]
+  },
+  {
+   "sheet": "docs/evidence/2026-12-17-judge-v2-evaluation/live/blind-sheet.md",
+   "rows": [
+    {
+     "row": "1",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B1",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "2",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B2",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "3",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B3",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "4",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B4",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "5",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B5",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "6",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B6",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "7",
+     "verdict": "belegt",
+     "reason": "Zeitlicher Vorgriff auf transAL-2 und Inkrafttreten sind ausdrücklich verbunden.",
+     "origin": "carried",
+     "from": "docs/evidence/2026-12-16-judge-v2/erhan/facts-guard-mixed-erhan-final.md Zeile 4",
+     "judged_on": "2026-12-16"
+    },
+    {
+     "row": "8",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B8",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "9",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B9",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "10",
+     "verdict": "teilweise",
+     "reason": "«nicht kumulierbar mit der Position 1777.00» ist falsch zugeordnet. Die Stelle schliesst diese Kombination für 1779.00 aus, nicht für 1474.10. Gestützt ist nur 1474.10 mit 1779.00.",
+     "origin": "new",
+     "card": "B10",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "11",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B11",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "12",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B12",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "13",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B13",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "14",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B14",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "15",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B15",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "16",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B16",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "17",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B17",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "18",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B18",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "19",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B19",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "20",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B20",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "21",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B21",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "22",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B22",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "23",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B23",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "24",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B24",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "25",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B25",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "26",
+     "verdict": "teilweise",
+     "reason": "«wird … überprüft und ggf. angepasst» stellt die Empfehlung als Vorgang dar. Laut Stelle empfiehlt der Runde Tisch, den Tarif zu überprüfen und entsprechend anzupassen. «ggf.» steht dort nicht.",
+     "origin": "new",
+     "card": "B26",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "27",
+     "verdict": "teilweise",
+     "reason": "«Erweiterung der Spalte Kumulierbarkeit bei 1474.10 um 1779.00» steht nicht an der Stelle. Belegt ist nur, dass 1779.00 nicht mit 1474.10 kumulierbar ist.",
+     "origin": "new",
+     "card": "B27",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "28",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B28",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "29",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B29",
+     "judged_on": "2026-12-23"
+    },
+    {
+     "row": "30",
+     "verdict": "belegt",
+     "reason": "",
+     "origin": "new",
+     "card": "B30",
+     "judged_on": "2026-12-23"
+    }
+   ]
+  }
+ ]
+}
