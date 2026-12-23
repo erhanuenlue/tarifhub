@@ -1,0 +1,10 @@
+{
+ "command": "spans",
+ "model": "mlx-community/Qwen3-4B-Instruct-2507-4bit",
+ "adapter": "v1/adapter-seed-2",
+ "version": "v2",
+ "items": 13,
+ "answers": 31,
+ "wall_s": 60.2,
+ "other_tokens_than_trained": 0
+}

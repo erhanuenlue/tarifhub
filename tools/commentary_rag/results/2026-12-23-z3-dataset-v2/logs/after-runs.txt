@@ -1,0 +1,6 @@
+check after the last run, 2026-12-23T11:58:12Z
+inputs as frozen at 2026-12-23T10:47:38Z
+HEAD 4651dcf983b3270239c4005873433c3f78ca40c8
+tracked files since 4651dcf: unchanged
+model revision in the cache 50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b
+model.safetensors 2a73c6c248601ab904e035548abd8e6abb65ea27dcb5f342fb0a8910eb44173f
