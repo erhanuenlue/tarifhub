@@ -383,6 +383,10 @@ describe("the agent run's labels", () => {
     expect(searchesText({ searches: [], evidence: { ...evidence, searches: { budget: 2, service: 1, model: 0, left: 1 } } })).toBe(
       "Suchen: Modell 0, Dienst 1 von 2",
     );
+    // several attempts: the searches of all of them, the limit of each
+    expect(searchesText({ searches: [], evidence: { ...evidence, searches: { budget: 2, service: 1, model: 2, left: 0, attempts: 2 } } })).toBe(
+      "Suchen: Modell 2 in 2 Versuchen, Dienst 1, höchstens 2 je Versuch",
+    );
     // a run recorded before the count: the model's searches and the follow-ups, no budget made up
     expect(searchesText({ searches: [], evidence })).toBe("Suchen: Modell 0, Dienst 1");
     expect(HOW_LABEL.followup).toBe("Nachsuche des Dienstes");

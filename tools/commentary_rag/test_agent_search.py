@@ -213,6 +213,32 @@ def test_a_search_that_fails_is_a_status_and_its_contribution_is_not_determined(
     assert facts.outcome == "finished" and FALSE not in facts.model_dump_json()
 
 
+def test_a_search_that_failed_may_be_asked_for_again_and_used_up_a_request(tmp_path):
+    """Audit of 22 December 2026, B8: a failed search ranked nothing, so the same words again are no
+    repeat; a search that ran is still refused when it is asked for again."""
+    asked: list[str] = []
+
+    def failing(times: int):
+        def rank(query, editions):
+            asked.append(query)
+            if len(asked) <= times:
+                raise RuntimeError("the index is busy")
+            return ["p4"]
+
+        return rank
+
+    def twice(folder: str, times: int):
+        asked.clear()
+        send = Script(message(tool_use("1368.00"), "tool_use"), message(tool_use("1368.00", "toolu_2"), "tool_use"))
+        facts = run(send, tmp_path / folder, rank=failing(times))
+        assert (facts.outcome, facts.model_requests, len(send.bodies)) == ("searches_used", 2, 2)
+        return [s.status for s in facts.searches[1:]], list(asked)
+
+    assert twice("once", 1) == (["tool_error", "ranked"], ["1368.00", "1368.00"])
+    assert twice("both", 2) == (["tool_error", "tool_error"], ["1368.00", "1368.00"])
+    assert twice("none", 0) == (["ranked", "refused_repeat"], ["1368.00"])
+
+
 @pytest.mark.parametrize(
     ("reply", "outcome", "technical"),
     [
@@ -367,7 +393,7 @@ def test_each_paid_call_is_counted_first_and_reserved_at_its_count(tmp_path):
     assert [e["reserved_usd"] for e in events if e["event"] == "reserve"] == [0.71368, 0.71368]
 
 
-@pytest.mark.parametrize(("tokens", "outcome", "technical"), [(80_001, "budget", False), (None, "provider_error", True)])
+@pytest.mark.parametrize(("tokens", "outcome", "technical"), [(80_001, "input_too_long", False), (None, "provider_error", True)])
 def test_a_request_over_the_input_cap_or_not_countable_is_never_sent(tmp_path, tokens, outcome, technical):
     send = Script()
     facts = run(send, tmp_path, count=counted(tokens))
@@ -391,7 +417,7 @@ def test_a_reservation_fits_one_limit_beside_what_the_routes_other_ledgers_commi
         raise ValueError("damaged")
 
     damaged = agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0, elsewhere=unreadable)
-    assert (run(send, tmp_path, books=damaged).outcome, send.bodies) == ("budget", [])
+    assert (run(send, tmp_path, books=damaged).outcome, send.bodies) == ("books_unreadable", [])
 
 
 def test_the_product_ledger_counts_as_its_own_reader_counts_it(tmp_path):

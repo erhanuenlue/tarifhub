@@ -160,11 +160,12 @@ class TracingTransport(httpx.BaseTransport):
 
 
 @contextlib.contextmanager
-def searches(module: Any, initiator: str = "model") -> Iterator[None]:
+def searches(module: Any, initiator: str = "model", attempt: int | None = None) -> Iterator[None]:
     """Put a span around each call of ``module.search_commentary`` while the block runs, named by
     who searched: the model's own tool call is a TOOL span "tool.search_commentary", the service's
     follow-up a RETRIEVER span "service.search_commentary"; both carry
-    ``tarifhub.search.initiator`` (review S6: one span name for both hid who searched)."""
+    ``tarifhub.search.initiator`` (review S6: one span name for both hid who searched), the model's
+    also ``tarifhub.search.attempt``, the attempt of the run that asked (from 1)."""
     if tracer() is None:
         yield
         return
@@ -179,7 +180,11 @@ def searches(module: Any, initiator: str = "model") -> Iterator[None]:
         with span(
             name,
             kind,
-            **{"input.value": arguments, "tarifhub.search.initiator": initiator},
+            **{
+                "input.value": arguments,
+                "tarifhub.search.initiator": initiator,
+                "tarifhub.search.attempt": attempt,
+            },
         ) as current:
             result = original(arguments, state, **options)
             annotate(

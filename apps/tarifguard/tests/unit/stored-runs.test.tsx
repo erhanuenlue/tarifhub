@@ -230,6 +230,26 @@ const storedComparison = (cell: string) => {
   const briefs = row.positions.map((code: string) => pinned("briefs/" + code));
   return comparison({ schema: "stored-run/1", ...row, served: { run: { ...pinned("runs/" + cell), replay: true }, briefs } });
 };
+
+describe("the searches of a stored comparison run", () => {
+  // word for word what the page showed on 20 December 2026
+  it.each([
+    ["V01", 0],
+    ["V02", 1],
+    ["V03", 0],
+    ["V04", 0],
+  ])("%s keeps the sentence and the numbers of its day", (cell, asked) => {
+    render(<StoredRunView run={storedComparison(cell)} />);
+    const panel = screen.getByTestId("agent-panel");
+    expect(panel.textContent).toContain("sucht der Dienst nach (höchstens zwei Suchen insgesamt). Werte entscheidet er nie.");
+    expect(panel.textContent).not.toContain("je Versuch");
+    expect(screen.getByTestId("agent-searches").textContent).toBe(`Suchen: Modell ${asked}, Dienst 0 von 2`);
+    expect(panel.textContent).toContain(`Suchen des Modells: ${asked}Gesucht in:`);
+    expect(panel.textContent).toContain("; höchstens 2 Suchen; Ende des Laufs: ");
+    expect(screen.queryByTestId("agent-attempt-searches")).toBeNull();
+  });
+});
+
 const POINTER = " Wo die amtlichen Belege enden, steht in der Karte der Position unter «Offene Punkte».";
 
 describe("the open points beside a stored comparison run (A-07)", () => {
