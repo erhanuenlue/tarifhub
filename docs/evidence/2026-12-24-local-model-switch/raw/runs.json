@@ -1,0 +1,30 @@
+{
+ "jr-20261224T172228Z-69eb7d13": {
+  "set": "sheet",
+  "variants": [
+   "V1b"
+  ],
+  "passes": [
+   1,
+   2,
+   3
+  ],
+  "workers": {
+   "openai": 8
+  },
+  "google_start_gap_s": 0.0,
+  "stop_after_lost": null,
+  "hold_after_failed_attempt_s": 0.0,
+  "commit": "9eae224b1377236c0c2f24507b25b64f9f9896b4",
+  "freeze_sha256": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "simulated": false,
+  "from": "2026-12-24T17:22:28+00:00",
+  "to": "2026-12-24T17:25:11+00:00",
+  "asked": {
+   "openai": 135
+  },
+  "lost": {},
+  "holds": {},
+  "stopped": {}
+ }
+}
