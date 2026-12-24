@@ -32,3 +32,8 @@ docs/evidence/2026-12-18-pair-b/red/red-s-pytest.txt:generic-api-key:14
 # "passage_key" (document prefix, page, section, number, text hash); the one whose section carries no dot reads
 # to the rule as a token, not a secret.
 tools/commentary_rag/evidence_block1.json:generic-api-key:2443
+# The freeze and the hashes of the measurement of 24 December 2026 list files by name with their SHA-256; three
+# names hold "api" or "key" (recorded_api.py, sheet-key.json, key.json), so the digest beside them reads as a secret.
+docs/evidence/2026-12-24-local-model-switch/freeze.json:generic-api-key:16
+docs/evidence/2026-12-24-local-model-switch/freeze.json:generic-api-key:35
+docs/evidence/2026-12-24-local-model-switch/hashes.json:generic-api-key:8
