@@ -49,6 +49,7 @@ Run it from the repository root with the commentary environment (README, "Change
 
 from __future__ import annotations
 
+import collections
 import contextlib
 import hashlib
 import io
@@ -92,6 +93,7 @@ import evidence_answer
 import evidence_cut
 import evidence_order
 import evidence_queries
+import evidence_questions
 import evidence_search
 import generation
 import holdout
@@ -1161,18 +1163,14 @@ def render_page(data: bytes, sha256: str, page: int) -> Path:
 # Workbook cells: the row of a position on the German sheet
 # --------------------------------------------------------------------------- #
 
-_ROW_COLUMNS = ("Pos.-Nr.", "TP", "Bezeichnung", "Limitationen", "Bemerkungen")
+_ROW_COLUMNS = (
+    "Pos.-Nr.", "TP", "Bezeichnung", "Limitationen", "Bemerkungen", "Kumulierbarkeit", "Gynäkologie und Geburtshilfe",
+)
 
 
-def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsView:
-    """The German sheet's row of the position: number, TP, designation and two text columns.
-
-    The stored text of each cell is read from the sheet XML itself (so 16.600000000000001 is shown
-    as the file holds it); the TP's contract value is the ingestion mapper's own conversion of the
-    value the adapter reads, never a conversion made here.
-    """
-    from openpyxl import load_workbook  # noqa: PLC0415 - only this route needs it
-    from openpyxl.utils import get_column_letter  # noqa: PLC0415
+def _german_rows(data: bytes) -> tuple[str, list[str], dict[str, tuple[int, list]]]:
+    """The title and the header of the workbook's German sheet, and its rows by the stored position code."""
+    from openpyxl import load_workbook  # noqa: PLC0415 - only the workbook's readers need it
 
     workbook = load_workbook(filename=io.BytesIO(data), read_only=True, data_only=True)
     try:
@@ -1207,6 +1205,19 @@ def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsV
         raise _Refusal(
             503, "Arbeitsmappe nicht lesbar", "the German sheet has no header row"
         )
+    return title, header, rows
+
+
+def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsView:
+    """The German sheet's row of the position: number, TP, designation and the text columns read here.
+
+    The stored text of each cell is read from the sheet XML itself (so 16.600000000000001 is shown
+    as the file holds it); the TP's contract value is the ingestion mapper's own conversion of the
+    value the adapter reads, never a conversion made here.
+    """
+    from openpyxl.utils import get_column_letter  # noqa: PLC0415 - only this reader needs it
+
+    title, header, rows = _german_rows(data)
     try:
         (code,) = change_brief.resolve([position], set(rows))
     except change_brief.BriefInputError as exc:
@@ -1245,10 +1256,10 @@ _REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 
 
 def stored_texts(
-    data: bytes, sheet_title: str, refs: list[str]
+    data: bytes, sheet_title: str, refs: list[str], empty: str | None = None
 ) -> dict[str, str | None]:
     """Each cell's value as the sheet XML of the checked workbook bytes stores it (a number's
-    digits, a shared string's text)."""
+    digits, a shared string's text); ``empty`` for a cell that stands there without a value."""
     found: dict[str, str | None] = dict.fromkeys(refs)
     wanted = {r for r in refs if _CELL_REF.fullmatch(r)}
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
@@ -1276,7 +1287,8 @@ def stored_texts(
         with archive.open(member) as handle:
             for _, element in ET.iterparse(handle):
                 if element.tag == f"{_MAIN}c" and element.get("r") in wanted:
-                    found[element.get("r")] = _cell_text(element, shared)
+                    text = _cell_text(element, shared)
+                    found[element.get("r")] = empty if text is None else text
                 elif element.tag == f"{_MAIN}row":
                     element.clear()
     return found
@@ -2766,11 +2778,18 @@ _EVIDENCE_APPROVALS = (
     / "2026-12-20-evidence-answer"
     / "approvals.json"
 )
+# every other changed position, and the two rows of the first file that Erhan read again (evidence_answer.merged)
+_EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-24-all-changed-positions" / "approvals.json"
+# exactly the file that build_approvals.py wrote from his answers and that the tests hold to them: any other grants
+# nothing. After a new decision, run that script and pin the new file here
+_EVIDENCE_APPROVALS_CHANGED_SHA256 = "d98ea6459af43da08af6beb2c2bc789b3f5b1bde292ed056bfe7619652543c1f"
 _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
-_EVIDENCE_ROWS: dict[tuple[str, str], dict[str, tuple[str, str | None]]] = {}
+_EVIDENCE_SHEETS: dict[str, dict[str, dict[str, tuple[str, str | None]]]] = {}
 _EVIDENCE_LINES: dict[tuple[str, int], list[tuple[str, ...]]] = {}
+_EVIDENCE_WORDS: dict[tuple[str, int], list[str]] = {}
+_EVIDENCE_LACKS: dict[tuple[str, str], bool] = {}
 _EVIDENCE_LOCK = threading.Lock()
 _INDEX_ERROR = product_index.pi.PassageIndexError  # a revision or document the index cannot serve
 
@@ -2815,11 +2834,27 @@ def _evidence_records(url: str, revision: int, split_lock: holdout.Lock) -> dict
         index.close()
 
 
+def _sheet_rows(data: bytes) -> dict[str, dict[str, tuple[str, str | None]]]:
+    """Every row of the German sheet by its position, each column as workbook_row reads it: the cell and its
+    stored text, "" where the file holds the cell without a value, None where it does not hold the cell.
+    A row stands under its stored code and, where no other row has the same number, in the BAG notation."""
+    from openpyxl.utils import get_column_letter  # noqa: PLC0415 - only the workbook's readers need it
+
+    title, header, rows = _german_rows(data)
+    columns = [(name, get_column_letter(header.index(name) + 1)) for name in _ROW_COLUMNS if name in header]
+    cells = {code: {name: f"{letter}{number}" for name, letter in columns} for code, (number, _) in rows.items()}
+    stored = stored_texts(data, title, [ref for refs in cells.values() for ref in refs.values()], empty="")
+    read = {code: {name: (ref, stored[ref]) for name, ref in refs.items()} for code, refs in cells.items()}
+    by_number = collections.Counter(change_brief.bag_code(code) for code in read)
+    printed = {change_brief.bag_code(code): row for code, row in read.items() if by_number[change_brief.bag_code(code)] == 1}
+    return {**printed, **read}
+
+
 def _evidence_rows(approved: holdout.Approved) -> evidence_answer.RowReader:
     """The reader of one workbook row for one request: the document must be one the request's
-    manifest serves and its lock lets out, checked on every read; the row itself, read by the
-    cell reader from the hash-checked bytes (workbook_row), is kept by the document's SHA-256 and
-    the position, since those bytes cannot change under their hash. None: not readable."""
+    manifest serves and its lock lets out, checked on every read; the rows themselves, read once from the
+    hash-checked bytes (_sheet_rows), are kept by the document's SHA-256, since those bytes cannot
+    change under their hash. None: not readable."""
     _, _, by_sha = DOCUMENTS.load(approved)
 
     def row(sha256: str, position: str) -> dict[str, tuple[str, str | None]] | None:
@@ -2828,14 +2863,15 @@ def _evidence_rows(approved: holdout.Approved) -> evidence_answer.RowReader:
             return None
         if approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
             return None
-        if (sha256, position) not in _EVIDENCE_ROWS:
+        if sha256 not in _EVIDENCE_SHEETS:
             try:
                 data, document = DOCUMENTS.verified(sha256, approved)
-                view = workbook_row(data, document, position)
+                if document.kind != "full_list_xlsx":
+                    return None
+                _EVIDENCE_SHEETS[sha256] = _sheet_rows(data)
             except _Refusal:
                 return None
-            _EVIDENCE_ROWS[(sha256, position)] = {c.column: (c.cell, c.raw) for c in view.cells}
-        return _EVIDENCE_ROWS[(sha256, position)]
+        return _EVIDENCE_SHEETS[sha256].get(position)
 
     return row
 
@@ -2866,13 +2902,88 @@ def _evidence_lines(approved: holdout.Approved) -> evidence_answer.PageLines:
     return lines
 
 
+class _EvidenceFiles:
+    """The official files for one request (evidence_answer.Originals): each document must be one the
+    request's manifest serves and its lock lets out, checked on every read. What is read of the hash-checked
+    bytes is kept by the document's SHA-256, since those bytes cannot change under their hash."""
+
+    def __init__(self, approved: holdout.Approved) -> None:
+        self._approved = approved
+        _, _, by_sha = DOCUMENTS.load(approved)
+        self._served = {
+            sha: document
+            for sha, (_, document) in by_sha.items()
+            if not approved.lock.why(document.edition) and not approved.lock.why_document(sha)
+        }
+
+    def document(self, kind: str, edition: str) -> tuple[str, str | None] | None:
+        """The SHA-256 and the address of the edition's one file of this kind, or None."""
+        found = [(sha, d.bag_url) for sha, d in self._served.items() if (d.kind, d.edition) == (kind, edition)]
+        return found[0] if len(found) == 1 else None
+
+    def words(self, document_sha256: str, page: int) -> list[str] | None:
+        """The words of one PDF page in reading order, or None when it cannot be read."""
+        if document_sha256 not in self._served:
+            return None
+        if (document_sha256, page) not in _EVIDENCE_WORDS:
+            try:
+                data, _ = DOCUMENTS.verified(document_sha256, self._approved)
+                _, _, words = page_words(data, page)
+            except (_Refusal, OSError, ET.ParseError, subprocess.SubprocessError):
+                return None
+            _EVIDENCE_WORDS[(document_sha256, page)] = [w[0] for w in words]
+        return _EVIDENCE_WORDS[(document_sha256, page)]
+
+    def lacks(self, document_sha256: str, position: str) -> bool:
+        """The whole file was read and holds the position nowhere: every row of a workbook's German sheet,
+        every page of a PDF. False where it could not be read."""
+        document = self._served.get(document_sha256)
+        if document is None:
+            return False
+        if (document_sha256, position) not in _EVIDENCE_LACKS:
+            try:
+                data, _ = DOCUMENTS.verified(document_sha256, self._approved)
+                held = _workbook_codes(data) if document.kind == "full_list_xlsx" else _printed_codes(data)
+            except (_Refusal, OSError, subprocess.SubprocessError):
+                return False
+            _EVIDENCE_LACKS[(document_sha256, position)] = bool(held) and position not in held
+        return _EVIDENCE_LACKS[(document_sha256, position)]
+
+
+def _workbook_codes(data: bytes) -> set[str]:
+    """Every position of the workbook's German sheet in the BAG notation."""
+    return {change_brief.bag_code(code) for code in _german_rows(data)[2]}
+
+
+def _printed_codes(data: bytes) -> set[str]:
+    """Every position number a PDF prints on any page."""
+    result = subprocess.run(["pdftotext", "-", "-"], input=data, capture_output=True, check=False, timeout=120)
+    if result.returncode != 0:
+        return set()
+    return set(evidence_answer.POSITION_NUMBER.findall(result.stdout.decode("utf-8", "replace")))
+
+
 def _evidence_approvals(key: str) -> dict:
-    """The approvals file (TARIFHUB_EVIDENCE_APPROVALS, else the evidence folder's), or none: a
-    file that cannot be read, or that is for another comparison, grants nothing."""
-    path = Path(os.environ.get("TARIFHUB_EVIDENCE_APPROVALS") or _EVIDENCE_APPROVALS)
+    """The approvals in effect: the file TARIFHUB_EVIDENCE_APPROVALS names, alone, else the two of the
+    evidence folder, the second beside the first (evidence_answer.merged: a second file that touches what
+    the first decided, beyond the two rows it may replace, grants nothing). A file that cannot be read, or that
+    is for another comparison, grants nothing."""
+    named = os.environ.get("TARIFHUB_EVIDENCE_APPROVALS")
+    if named:
+        return _approvals_file(Path(named), key)
+    first = _approvals_file(_EVIDENCE_APPROVALS, key)
+    second = _approvals_file(_EVIDENCE_APPROVALS_CHANGED, key, _EVIDENCE_APPROVALS_CHANGED_SHA256)
+    return evidence_answer.merged(first, second if "schema" in second else None)
+
+
+def _approvals_file(path: Path, key: str, sha256: str | None = None) -> dict:
+    """One approvals file for this comparison, and only the pinned one where its SHA-256 is given."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        read = path.read_bytes()
+        data = json.loads(read.decode("utf-8"))
     except (OSError, ValueError):
+        return {"rows": []}
+    if sha256 is not None and hashlib.sha256(read).hexdigest() != sha256:
         return {"rows": []}
     if (
         not isinstance(data, dict)
@@ -2979,7 +3090,31 @@ def _evidence_built(  # noqa: PLR0913 - the answer's identity, question, inputs 
         search=search,
         lines=_evidence_lines(inputs["approved"]),
         companion=_evidence_companion(key, inputs),
+        files=_EvidenceFiles(inputs["approved"]),
     )
+
+
+@app.get(
+    "/api/v1/comparisons/{key}/questions",
+    summary="Every changed position of a stored comparison as a question, grouped by what changed",
+    responses={404: {"model": Problem}, 409: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison_questions(key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")]) -> JSONResponse:
+    """The list the product page offers below its six prepared questions (evidence_questions.listing), read
+    from the stored briefs, and the approved note on a position whose change stands in the PDF alone."""
+    approved = DOCUMENTS.approve()
+    with _store() as store, store.snapshot():
+        found = store.comparison(key)
+        if found is None:
+            raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        _refuse_locked(found, approved)
+        briefs = store.briefs(key)
+    start, end = found["from_edition"], found["to_edition"]
+    approvals = _evidence_approvals(key)
+    noted = evidence_questions.note(
+        approvals, briefs, key, start, end, _evidence_rows(approved), _EvidenceFiles(approved)
+    )
+    return JSONResponse(evidence_questions.listing(briefs, approvals, key, end, noted))
 
 
 @app.post(
@@ -3137,7 +3272,13 @@ def _evidence_order(
     run_id: str, inputs: dict, answer: evidence_answer.EvidenceAnswer
 ) -> tuple[evidence_answer.EvidenceAnswer, evidence_order.Facts]:
     """The model's ordering of the answer, or the fixed order where no model is asked."""
-    if not evidence_order.groups(answer):
+    # sentences approved only together and in their order are not offered to a model
+    ordered = {
+        f"{r.get('sheet')}:{r['row_id']}"
+        for r in _evidence_approvals(answer.question.comparison_key).get("rows") or []
+        if r.get("in_order")
+    }
+    if not evidence_order.groups(answer) or any(approval in ordered for approval, _ in _shown(answer)):
         return answer, evidence_order.unavailable(
             run_id=run_id, answer=answer, status="nothing_to_order"
         )

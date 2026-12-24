@@ -23,3 +23,11 @@ id = "generic-api-key"
   description = "SHA-256 identifiers of the Change Analyst (comparison_key, cache_key), not secrets"
   regexTarget = "line"
   regexes = ['''^\s*"(comparison_key|cache_key)": "[0-9a-f]{64}",?\s*$''']
+
+  # Freeze and evidence files record files under their name with their SHA-256: "<path>": "<64 hex>". The rule
+  # reads "api" or "key" in the file name. The name must end in a file extension from this list, the value must
+  # be exactly 64 lowercase hex characters, and the pair must be the whole line.
+  [[rules.allowlists]]
+  description = "SHA-256 of a file, recorded under its file name"
+  regexTarget = "line"
+  regexes = ['''^\s*"[\w./-]+\.(py|cjs|ts|tsx|json|jsonl|md|html|csv|db|pdf)": "[0-9a-f]{64}",?\s*$''']

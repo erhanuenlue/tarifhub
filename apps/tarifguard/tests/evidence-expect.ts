@@ -36,6 +36,8 @@ export interface RecordedAnswer extends Json {
 }
 
 export interface ExpectedSource {
+  /** the first words of the marked place, where another link beside it would read the same: «Das Labor …» */
+  words: string | null;
   kind: string;
   edition: string;
   mode: string;
@@ -56,6 +58,8 @@ export interface ExpectedCard {
   texts: string[];
   /** what stands under the label of each bridge, exactly: null where the bridge has no text */
   bridges: (string | null)[];
+  /** what stands in place of the quote of a commentary card: the sentence, or the line that points to it */
+  quote?: string;
   sources: ExpectedSource[];
   /** it stands in its block's closed history */
   history?: true;
@@ -65,9 +69,28 @@ export interface ExpectedCard {
 
 const record = (f: Json) => `${f.edition} v${f.version} ${f.record_hash}`;
 
+/** The links that stand side by side. Where two of them read the same (label, edition and place), each also
+ * shows the first words of its own marked place, as many as tell all of them apart. The rule is stated here and
+ * not imported. */
+function side(list: Json[] | undefined): ExpectedSource[] {
+  const all = (list ?? []).map(source);
+  const reads = (s: ExpectedSource) => [s.kind, s.edition, s.place].join("|");
+  return all.map((s) => {
+    const same = all.filter((other) => reads(other) === reads(s));
+    if (same.length === 1) return s;
+    const places = same.map((other) => other.find.join(" ").split(/\s+/));
+    const mine = s.find.join(" ").split(/\s+/);
+    const longest = Math.max(...places.map((words) => words.length));
+    let n = 1;
+    while (n < longest && new Set(places.map((words) => words.slice(0, n).join(" "))).size < places.length) n += 1;
+    return { ...s, words: `«${mine.slice(0, n).join(" ")}${mine.length > n ? " …" : ""}»` };
+  });
+}
+
 function source(s: Json): ExpectedSource {
   const cells = s.mode === "cells" ? (s.cells as string[]) : null;
   return {
+    words: null,
     kind: String(s.kind),
     edition: String(s.edition),
     mode: String(s.mode),
@@ -80,17 +103,36 @@ function source(s: Json): ExpectedSource {
   };
 }
 
-/** What a bridge shows under its label. Where a commentary card above it in the same block already shows
- * exactly this text, a line points there with the first eight words; anything else (a sentence that stands
- * only below, or in another block) is shown whole. The rule is stated here and not imported. */
-function bridgeText(text: string | null, above: string[]): string | null {
-  if (text === null || !above.includes(text)) return text;
-  return `Dieser Satz steht weiter oben als eigener Beleg: «${text.split(" ").slice(0, 8).join(" ")} …»`;
+const eight = (text: string) => `«${text.split(" ").slice(0, 8).join(" ")} …»`;
+
+const parts = (segments: unknown) => JSON.stringify((segments as Json[]).map((s) => [s.passage_id, s.start, s.end]));
+
+/** Where the part «Beide Positionen» shows the sentence, the line that points there; null where it does not. Of a
+ * card the sentence is the same only from the same place of the commentary (`segments`), a bridge holds its text alone. */
+function inPair(text: string, pair: Json[], segments?: unknown): string | null {
+  const there = pair.find(
+    (e) => e.kind === "commentary" && e.text === text && (segments === undefined || parts(e.segments) === parts(segments)),
+  );
+  if (!there) return null;
+  const closed = there.role === "vorgeschichte" ? ", in der eingeklappten Vorgeschichte" : "";
+  return `Dieser Satz steht weiter oben unter «Beide Positionen»${closed}: ${eight(text)}`;
 }
 
-/** One card; `above` are the sentences of the commentary cards before it in its block. */
-function card(block: string, e: Json, above: string[] = []): ExpectedCard {
-  const sources = ((e.sources as Json[] | undefined) ?? []).map(source);
+/** What a bridge shows under its label. A sentence of the part «Beide Positionen» stands there whole, further
+ * up: in the part of a position a line points to it. Where a commentary card above it in the same block already
+ * shows exactly this text, a line points there; both with the first eight words. Anything else (a sentence that
+ * stands only below, or in another position's block) is shown whole. The rule is stated here and not imported. */
+function bridgeText(text: string | null, above: string[], pair: Json[]): string | null {
+  if (text === null) return null;
+  const there = inPair(text, pair);
+  if (there !== null) return there;
+  return above.includes(text) ? `Dieser Satz steht weiter oben als eigener Beleg: ${eight(text)}` : text;
+}
+
+/** One card; `above` are the sentences of the commentary cards before it in its block, `pair` the elements of
+ * the part «Beide Positionen» above the block of a position. */
+function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): ExpectedCard {
+  const sources = side(e.sources as Json[] | undefined);
   switch (e.kind) {
     case "value":
       return {
@@ -109,6 +151,20 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
         sources,
         frozen: (e.frozen as Json[]).map(record),
       };
+    case "new":
+      // new in the later edition: its tax points there, and no earlier value
+      return {
+        block,
+        kind: "new",
+        texts: [
+          `${e.value} ${e.unit}`,
+          String(e.state),
+          ...(e.frozen as Json[]).flatMap((f) => ["v" + String(f.version), String(f.record_hash).slice(0, 12) + "…"]),
+        ],
+        bridges: [],
+        sources,
+        frozen: (e.frozen as Json[]).map(record),
+      };
     case "text": {
       // the computed difference: each changed run as «before» → «after», or its fixed statement
       const d = e.difference as { runs: { before: string; after: string }[]; text: string | null; label: string };
@@ -116,8 +172,9 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
         block,
         kind: "text",
         texts: [
-          ...[e.column, e.from_cell, e.to_cell, e.from_text, e.to_text, e.label].map(String),
-          ...d.runs.map((r) => `«${r.before}» → «${r.after}»`),
+          // an empty cell is shown as such, never as nothing
+          ...[e.column, e.from_cell, e.to_cell, e.from_text || "(leer)", e.to_text || "(leer)", e.label].map(String),
+          ...d.runs.map((r) => (r.before && r.after ? `«${r.before}» → «${r.after}»` : r.before ? `gestrichen: «${r.before}»` : `eingefügt: «${r.after}»`)),
           ...(d.text !== null ? [d.text] : []),
           d.label,
         ],
@@ -127,19 +184,24 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
     }
     case "commentary": {
       const bridges = e.bridges as Json[];
+      // the sentence, or in its place the line that points to the part of both positions
+      const quote = inPair(String(e.text), pair, e.segments) ?? String(e.text);
       return {
         block,
         kind: "commentary",
+        quote,
         texts: [
           String(e.role_heading),
-          String(e.text),
+          quote,
+          // which of the position's changes it belongs to, where there is more than one
+          ...(e.about === undefined ? [] : [String(e.about)]),
           ...bridges.map((b) => String(b.label)),
           "Unter den ersten zehn Suchtreffern: " + String(e.found),
-          ...(String(e.text).includes("•") ? [LIST_LINE] : []),
+          ...(quote.includes("•") ? [LIST_LINE] : []), // of a list that stands here whole
         ],
-        bridges: bridges.map((b) => bridgeText(b.text as string | null, above)),
+        bridges: bridges.map((b) => bridgeText(b.text as string | null, above, pair)),
         // the sentence's own sources stand under it, then, closed, the bridges with theirs
-        sources: [...sources, ...bridges.flatMap((b) => (b.sources as Json[]).map(source))],
+        sources: [...sources, ...bridges.flatMap((b) => side(b.sources as Json[]))],
         ...(e.role === "vorgeschichte" ? { history: true as const } : {}),
       };
     }
@@ -147,11 +209,11 @@ function card(block: string, e: Json, above: string[] = []): ExpectedCard {
       return {
         block,
         kind: "notice",
-        texts: [e.text, e.position, e.column, e.reference, e.check_text]
+        texts: [e.heading, e.text, e.position, e.column, e.reference, e.check_text]
           .filter((t) => t !== null && t !== undefined)
           .map(String),
         bridges: [],
-        sources: [],
+        sources, // of a fixed notice; the others have none
       };
     default:
       throw new Error("an element of no known kind: " + String(e.kind));
@@ -202,11 +264,14 @@ function checkCard(block: string, check: Json): ExpectedCard {
 }
 
 /** The cards of one block, each with the commentary sentences that stand before it there. */
-function blockCards(block: string, elements: Json[]): ExpectedCard[] {
+function blockCards(block: string, elements: Json[], pair: Json[] = []): ExpectedCard[] {
   return elements.map((e, i) =>
-    card(block, e, elements.slice(0, i).filter((x) => x.kind === "commentary").map((x) => String(x.text))),
+    card(block, e, elements.slice(0, i).filter((x) => x.kind === "commentary").map((x) => String(x.text)), pair),
   );
 }
+
+/** The cards of the tax points, which stand in the overview: compared, or of a position new in the list. */
+const TARIFF = ["value", "new"];
 
 /** The overview: each asked position's value card with the position's name, under it the statements about
  * that position's own change, then every other statement. Where two values stand side by side, a statement
@@ -214,8 +279,8 @@ function blockCards(block: string, elements: Json[]): ExpectedCard[] {
 function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
   if (!answer.overview) return [];
   const { names, statements } = answer.overview;
-  const values = answer.positions.flatMap((b) => b.elements.filter((e) => e.kind === "value"));
-  const ownChange = (s: Json) => ["value_changed", "value_unchanged", "text_changed"].includes(String(s.form));
+  const values = answer.positions.flatMap((b) => b.elements.filter((e) => TARIFF.includes(String(e.kind))));
+  const ownChange = (s: Json) => ["value_changed", "value_unchanged", "value_new", "text_changed"].includes(String(s.form));
   const nameOf = (position: unknown) => names.find((n) => n.position === position);
   const statement = (s: Json): ExpectedCard => {
     const [position, ...others] = s.positions as string[];
@@ -225,16 +290,18 @@ function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
       kind: "statement",
       texts: [about + String(s.text) + (s.label === null ? "" : " " + String(s.label))],
       bridges: [],
-      sources: (s.sources as Json[]).map(source),
+      sources: side(s.sources as Json[]),
       frozen: (s.frozen as Json[]).map(record),
     };
   };
   return [
     ...values.flatMap((e) => {
-      const shown = card("overview", e);
       const name = nameOf(e.position);
-      if (name) shown.texts.push(`${name.text} (${name.position})`);
-      if (name) shown.sources.push(...name.sources.map(source));
+      // the name's original stands in the same line as those of the values
+      const shown = card("overview", name ? { ...e, sources: [...(e.sources as Json[]), ...name.sources] } : e);
+      // a designation of more than 200 characters only begins the heading and stands whole, closed, below it
+      if (name && name.text.length <= 200) shown.texts.push(`${name.text} (${name.position})`);
+      if (name && name.text.length > 200) shown.texts.push(` … (${name.position})`, "Ganze Bezeichnung" + name.text);
       return [shown, ...statements.filter((s) => ownChange(s) && (s.positions as string[])[0] === e.position).map(statement)];
     }),
     ...statements.filter((s) => !ownChange(s)).map(statement),
@@ -253,7 +320,7 @@ export function expectedCards(answer: RecordedAnswer): ExpectedCard[] {
         ]
       : []),
     ...answer.positions.flatMap((b) => [
-      ...blockCards(b.position, b.elements.filter((e) => e.kind !== "value")),
+      ...blockCards(b.position, b.elements.filter((e) => !TARIFF.includes(String(e.kind))), answer.pair?.elements),
       ...(b.check ? [checkCard(b.position, b.check)] : []),
     ]),
   ];
@@ -276,6 +343,7 @@ export interface ShownCard {
   kind: string;
   text: string;
   bridges: (string | null)[];
+  quote: string | null;
   sources: ExpectedSource[];
   history: boolean;
   /** the frozen records whose chips stand outside every closed part */
@@ -300,6 +368,7 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     for (const line of [LIST_LINE, SCOPE_LINE]) {
       if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
     }
+    if (want.quote !== undefined && got.quote !== want.quote) out.push(`card ${i}: «${got.quote}» quoted, «${want.quote}» expected`);
     if (JSON.stringify(got.bridges) !== JSON.stringify(want.bridges)) {
       out.push(`card ${i}: bridge texts ${JSON.stringify(got.bridges)} shown, ${JSON.stringify(want.bridges)} expected`);
     }
@@ -328,19 +397,22 @@ export function readCards(root: ParentNode): ShownCard[] {
     bridges: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="bridge"]')).map(
       (b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null,
     ),
+    quote: el.querySelector('[data-testid="commentary-text"], [data-testid="commentary-line"]')?.textContent ?? null,
     sources: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="source"]')).map((b) => {
       const text = b.textContent ?? "";
       const cells = b.getAttribute("data-cells");
       const page = b.getAttribute("data-page");
+      const [, place, words] = text.match(/(Zellen? .+?|S\. \d+)(?:: («.*»))?$/s) ?? [];
       return {
+        words: words ?? null,
         kind: b.getAttribute("data-kind") ?? "",
         edition: b.getAttribute("data-edition") ?? "",
         mode: b.getAttribute("data-mode") ?? "",
         sha: b.getAttribute("data-sha") ?? "",
         page,
         cells,
-        // the place the button names, as its text says it
-        place: cells ? (text.match(/Zellen? (.+)$/)?.[1] ?? "") : (text.match(/(S\. \d+)$/)?.[1] ?? ""),
+        // the place the button names, as its text says it, and behind it the words that tell it apart
+        place: (place ?? "").replace(/^Zellen? /, ""),
         find: JSON.parse(b.getAttribute("data-find") ?? "null") as string[],
         occurrence: b.getAttribute("data-occurrence") === null ? null : Number(b.getAttribute("data-occurrence")),
       };

@@ -1,0 +1,2060 @@
+[
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-12bd113a9c2941d7",
+  "revision": 1,
+  "created_at": "2026-12-24T21:35:18+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "6206.56"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausstehend",
+   "index_schema": null,
+   "index_revision": null,
+   "runs": []
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "6206.56",
+     "text": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "D1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_unchanged",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Der Tarif bleibt bei 193.5 Taxpunkten.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 671,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 672,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=672"
+      }
+     ],
+     "frozen": []
+    },
+    {
+     "form": "text_changed",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt.",
+     "label": "berechnet",
+     "approvals": [
+      "nachtrag-98f72ff3d420:N3-datum-6206.56"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 8,
+       "find": [
+        "Die Änderungen treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 35,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "I1050"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "I1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": []
+    },
+    {
+     "form": "text_changed",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen».",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F20-6206.56"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 4,
+       "find": [
+        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 35,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "J1050"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "J1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": []
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "6206.56",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "6206.56",
+      "change": null,
+      "unit": "TP",
+      "state": "unverändert",
+      "from_value": "193.5",
+      "to_value": "193.5",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": null,
+      "difference_label": null,
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "1613c08850213a2c0810405d4ee23e2651863f7133763b2ea63b5ce5004ff71a"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "c1b58081817cdcdf034a25703a8dd94a7df04eca133c60f10dc04f7cfb185bee"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 671,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 672,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=672"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "position": "6206.56",
+      "change": {
+       "position": "6206.56",
+       "field": "text:Limitationen",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "column": "Limitationen",
+      "from_cell": "I1050",
+      "to_cell": "I1051",
+      "from_text": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+      "to_text": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+      "label": "Aus den beiden Listenfassungen übernommen",
+      "difference": {
+       "state": "runs",
+       "runs": [
+        {
+         "before": "11.11",
+         "after": "811.11"
+        }
+       ],
+       "text": null,
+       "label": "berechnet"
+      },
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 35,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1051"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "position": "6206.56",
+      "change": {
+       "position": "6206.56",
+       "field": "text:Bemerkungen",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "column": "Bemerkungen",
+      "from_cell": "J1050",
+      "to_cell": "J1051",
+      "from_text": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: \na. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+      "to_text": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: \na. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+      "label": "Aus den beiden Listenfassungen übernommen",
+      "difference": {
+       "state": "several",
+       "runs": [],
+       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+       "label": "berechnet"
+      },
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 35,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "J1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "J1051"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 314,
+        "end": 444,
+        "sha256": "4fb98027aab43f70d96deb201887173327682ef85d368cec72631fe0d68d6746"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F06-6206.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "4.1",
+        "page": 8,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p8/s4.1/1",
+        "start": 122,
+        "end": 326,
+        "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "g",
+        "position": "6206.56",
+        "label": "Der Satz nennt die fehlende Ziffer 8 und SR 811.11, und genau das ist die Änderung in der Spalte «Limitationen» von 6206.56: «11.11» wurde zu «811.11».",
+        "text": null,
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-01-01",
+          "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1050"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1051"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 8,
+        "find": [
+         "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+       }
+      ],
+      "approval": "nachtrag-98f72ff3d420:N3-grund-6206.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Limitationen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 193,
+        "end": 270,
+        "sha256": "f0088e92367e3b92762d6ccdafb1044df338f8214c3d60bbb9adb548a23a388f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F07-6206.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "notice",
+      "code": "workbook_only",
+      "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
+      "position": "6206.56",
+      "column": "Limitationen",
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Hinweis zu den Dateien des BAG",
+      "sources": [
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "text",
+        "page": 671,
+        "find": [
+         "MedBG, SR 811.11"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 1,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 271,
+        "end": 321,
+        "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 1,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F20-6206.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "4.1",
+        "page": 8,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p8/s4.1/1",
+        "start": 720,
+        "end": 768,
+        "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "6206.56",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 4.1 «Diverse Änderungen» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt die Korrektur, die bei 6206.56 in der Spalte «Limitationen» steht: «11.11» wurde zu «811.11». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 8,
+          "find": [
+           "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 8,
+          "find": [
+           "4.1 Diverse Änderungen"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-01-01",
+          "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1050"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1051"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 8,
+        "find": [
+         "Die Änderungen treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+       }
+      ],
+      "approval": "nachtrag-98f72ff3d420:N3-datum-6206.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Limitationen»."
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "6206.56",
+      "column": null,
+      "reference": null,
+      "check": "complete",
+      "check_text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+     }
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+     "counts": {
+      "found": 5,
+      "shown": 5,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-12bd113a9c2941d7",
+  "revision": 2,
+  "created_at": "2026-12-24T21:35:18+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "6206.56"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "6206.56"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p7/s2.5/1"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p5/s2.4/3"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p8/s4.2/1"
+      }
+     ]
+    }
+   ]
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "6206.56",
+     "text": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "D1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_unchanged",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Der Tarif bleibt bei 193.5 Taxpunkten.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 671,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 672,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=672"
+      }
+     ],
+     "frozen": []
+    },
+    {
+     "form": "text_changed",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt.",
+     "label": "berechnet",
+     "approvals": [
+      "nachtrag-98f72ff3d420:N3-datum-6206.56"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 8,
+       "find": [
+        "Die Änderungen treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 35,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "I1050"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "I1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": []
+    },
+    {
+     "form": "text_changed",
+     "positions": [
+      "6206.56"
+     ],
+     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen».",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F20-6206.56"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 4,
+       "find": [
+        "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 35,
+       "find": [
+        "6206.56",
+        "193.5"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-01-01",
+       "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "J1050"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "6206.56",
+       "cells": [
+        "J1051"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": []
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "6206.56",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "6206.56",
+      "change": null,
+      "unit": "TP",
+      "state": "unverändert",
+      "from_value": "193.5",
+      "to_value": "193.5",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": null,
+      "difference_label": null,
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "1613c08850213a2c0810405d4ee23e2651863f7133763b2ea63b5ce5004ff71a"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "c1b58081817cdcdf034a25703a8dd94a7df04eca133c60f10dc04f7cfb185bee"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 671,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 672,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=672"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "position": "6206.56",
+      "change": {
+       "position": "6206.56",
+       "field": "text:Limitationen",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "column": "Limitationen",
+      "from_cell": "I1050",
+      "to_cell": "I1051",
+      "from_text": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+      "to_text": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+      "label": "Aus den beiden Listenfassungen übernommen",
+      "difference": {
+       "state": "runs",
+       "runs": [
+        {
+         "before": "11.11",
+         "after": "811.11"
+        }
+       ],
+       "text": null,
+       "label": "berechnet"
+      },
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 35,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1051"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      ]
+     },
+     {
+      "kind": "text",
+      "position": "6206.56",
+      "change": {
+       "position": "6206.56",
+       "field": "text:Bemerkungen",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "column": "Bemerkungen",
+      "from_cell": "J1050",
+      "to_cell": "J1051",
+      "from_text": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: \na. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+      "to_text": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: \na. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+      "label": "Aus den beiden Listenfassungen übernommen",
+      "difference": {
+       "state": "several",
+       "runs": [],
+       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+       "label": "berechnet"
+      },
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 35,
+        "find": [
+         "6206.56",
+         "193.5"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=35"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "J1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "J1051"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 314,
+        "end": 444,
+        "sha256": "4fb98027aab43f70d96deb201887173327682ef85d368cec72631fe0d68d6746"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F06-6206.56",
+      "found": "kein Teil",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "4.1",
+        "page": 8,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p8/s4.1/1",
+        "start": 122,
+        "end": 326,
+        "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "g",
+        "position": "6206.56",
+        "label": "Der Satz nennt die fehlende Ziffer 8 und SR 811.11, und genau das ist die Änderung in der Spalte «Limitationen» von 6206.56: «11.11» wurde zu «811.11».",
+        "text": null,
+        "sources": [
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-01-01",
+          "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1050"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1051"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 8,
+        "find": [
+         "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+       }
+      ],
+      "approval": "nachtrag-98f72ff3d420:N3-grund-6206.56",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Limitationen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 193,
+        "end": 270,
+        "sha256": "f0088e92367e3b92762d6ccdafb1044df338f8214c3d60bbb9adb548a23a388f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F07-6206.56",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "notice",
+      "code": "workbook_only",
+      "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
+      "position": "6206.56",
+      "column": "Limitationen",
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Hinweis zu den Dateien des BAG",
+      "sources": [
+       {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-01-01",
+        "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "6206.56",
+        "cells": [
+         "I1050"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "text",
+        "page": 671,
+        "find": [
+         "MedBG, SR 811.11"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=671"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 1,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 271,
+        "end": 321,
+        "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6206.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6206.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6206.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 1,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F20-6206.56",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "6206.56"
+      ],
+      "changes": [
+       {
+        "position": "6206.56",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "4.1",
+        "page": 8,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p8/s4.1/1",
+        "start": 720,
+        "end": 768,
+        "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "6206.56",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 4.1 «Diverse Änderungen» nennt keine Position. Ein anderer Satz dieses Abschnitts nennt die Korrektur, die bei 6206.56 in der Spalte «Limitationen» steht: «11.11» wurde zu «811.11». Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 8,
+          "find": [
+           "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 8,
+          "find": [
+           "4.1 Diverse Änderungen"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-01-01",
+          "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1050"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+         },
+         {
+          "kind": "full_list_xlsx",
+          "label": "Analysenliste (Arbeitsmappe)",
+          "edition": "2026-07-01",
+          "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+          "mode": "cells",
+          "page": null,
+          "find": [],
+          "occurrence": null,
+          "position": "6206.56",
+          "cells": [
+           "I1051"
+          ],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 8,
+        "find": [
+         "Die Änderungen treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=8"
+       }
+      ],
+      "approval": "nachtrag-98f72ff3d420:N3-datum-6206.56",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Limitationen»."
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "6206.56",
+      "column": null,
+      "reference": null,
+      "check": "complete",
+      "check_text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+     }
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+     "counts": {
+      "found": 5,
+      "shown": 5,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ }
+]

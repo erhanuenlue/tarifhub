@@ -8,17 +8,22 @@ import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { AGENT_UNREADABLE, type AgentFacts, parseAgentFacts, SEARCH_WAYS, type SearchWay } from "@/lib/agent-search";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
 import { OrderView } from "@/components/analyst/OrderView";
+import { QuestionPicker } from "@/components/analyst/QuestionPicker";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
 import { ORDER_UNREADABLE, ORDER_WAYS, type OrderFacts, type OrderWay, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 import {
   answersQuestion,
   type EvidenceAnswer,
+  NOT_MEASURED,
   parseEvidenceAnswer,
+  parseQuestionList,
   problemTitle,
+  type QuestionList,
   replaces,
   SELECTIONS,
   type SourceRef,
   UNREADABLE,
+  UNREADABLE_LIST,
 } from "@/lib/evidence";
 
 /**
@@ -27,8 +32,8 @@ import {
  * answer (Belegantwort) that the Analyst API builds by code from stored, checked evidence. No model
  * writes any text of this page.
  *
- * The journey: the reader picks the prepared comparison and one of six questions and clicks
- * "Fragen". The page asks for revision 1 (the base cards: values, texts, approved sentences) and
+ * The journey: the reader picks the prepared comparison and one of six questions, or below them any changed
+ * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". The page asks for revision 1 (the base cards: values, texts, approved sentences) and
  * shows it at once, then asks for the simple search and shows revision 2 in its place, only if it
  * is the same answer with a higher revision. A new question discards the answer on screen, closes
  * the source drawer and drops every late response of an earlier one. A response that is not an
@@ -77,6 +82,10 @@ export default function ChangeAnalystPage() {
   const [listFailure, setListFailure] = useState<string | null>(null);
   const [key, setKey] = useState("");
   const [choice, setChoice] = useState(SELECTIONS[0].id);
+  // a position picked from the list of all changed ones; null while one of the six questions is chosen
+  const [picked, setPicked] = useState<string | null>(null);
+  const [list, setList] = useState<QuestionList | null>(null);
+  const [listTitle, setListTitle] = useState<string | null>(null);
   const [answer, setAnswer] = useState<EvidenceAnswer | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [searchFailure, setSearchFailure] = useState<string | null>(null);
@@ -110,8 +119,32 @@ export default function ChangeAnalystPage() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!key) return;
+    let live = true;
+    setList(null);
+    setListTitle(null);
+    setPicked(null);
+    call("/api/analyst/comparisons/" + key + "/questions").then((outcome) => {
+      if (!live) return;
+      const found = outcome.kind === "body" ? parseQuestionList(outcome.body) : null;
+      if (found && found.comparison_key === key) setList(found);
+      else setListTitle(outcome.kind === "problem" ? problemTitle(outcome.status) : UNREADABLE_LIST);
+    });
+    return () => {
+      live = false;
+    };
+  }, [key]);
+
+  /** A listed position that is one of the six questions is that question. */
+  function pick(position: string) {
+    const prepared = SELECTIONS.find((s) => s.positions.length === 1 && s.positions[0] === position);
+    if (prepared) setChoice(prepared.id);
+    setPicked(prepared ? null : position);
+  }
+
   async function ask() {
-    const selection = SELECTIONS.find((s) => s.id === choice);
+    const selection = picked ? { positions: [picked] } : SELECTIONS.find((s) => s.id === choice);
     if (!selection || !key) return;
     const mine = ++ticket.current;
     const comparison = key;
@@ -240,11 +273,16 @@ export default function ChangeAnalystPage() {
         <label className="space-y-1 text-sm">
           <span className="block text-xs font-medium text-muted">Frage</span>
           <select
-            value={choice}
-            onChange={(e) => setChoice(e.target.value)}
+            value={picked ?? choice}
+            onChange={(e) => {
+              if (e.target.value === picked) return;
+              setPicked(null);
+              setChoice(e.target.value);
+            }}
             aria-label="Frage"
             className="rounded-md border border-line bg-card px-2 py-1.5 font-mono text-navy"
           >
+            {picked ? <option value={picked}>{picked} (aus der Liste)</option> : null}
             {SELECTIONS.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.label}
@@ -252,6 +290,19 @@ export default function ChangeAnalystPage() {
             ))}
           </select>
         </label>
+        <div className="min-w-0 sm:col-span-3">
+          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} /> : null}
+          {key && !list && !listTitle ? (
+            <p className="text-sm text-muted" role="status" data-testid="picker-loading">
+              Die Liste der geänderten Positionen wird geladen…
+            </p>
+          ) : null}
+          {listTitle ? (
+            <p className="text-sm text-body" data-testid="picker-failure" role="alert">
+              Liste der geänderten Positionen: {listTitle}
+            </p>
+          ) : null}
+        </div>
         <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="search-way">
           <legend className="block text-xs font-medium text-muted">Suchweg</legend>
           <div className="flex flex-wrap gap-4">
@@ -295,6 +346,11 @@ export default function ChangeAnalystPage() {
             Modell ordnet: ein Sprachmodell darf nur die Reihenfolge der Kommentarsätze gleicher Position und Rolle ändern;
             jeder Inhalt bleibt Byte für Byte gleich.
           </p>
+          {picked ? (
+            <p className="text-xs text-body" data-testid="not-measured">
+              {NOT_MEASURED}
+            </p>
+          ) : null}
         </fieldset>
         <button
           type="submit"

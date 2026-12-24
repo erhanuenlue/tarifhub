@@ -10,7 +10,7 @@ Die Seiten beziehen sich auf den [BAG-Kommentar zur Änderung von Anhang 3 KLV p
 
 | Seite und Satz | Block und Rolle | Begründung |
 | --- | --- | --- |
-| 3 · T18 | Z26, Z28 · Grund | Die neue Fassung des Referenzdokuments erklärt, weshalb sich das Versionsdatum in der Spalte Bemerkungen beider Positionen ändert. Die Taxpunkte bleiben gleich. |
+| 3 · T18 | Z26, Z28 · Grund ([Nachtrag vom 24. Dezember](#z26-und-z28-24-dezember-2026)) | Die neue Fassung des Referenzdokuments erklärt, weshalb sich das Versionsdatum in der Spalte Bemerkungen beider Positionen ändert. Die Taxpunkte bleiben gleich. |
 | 3 · T18 | Z36 · Zusammenhang | Der Satz nennt 1012.00 und 1745.00 ausdrücklich und ordnet beiden dieselbe Aktualisierung zu. |
 | 4 · T19 | Z27, Z29 · Inkrafttreten | Der erste Satz auf Seite 4 schliesst Abschnitt 2.2 ab. Der 1. Juli 2026 gilt für die Listenänderung. Der 1. Februar 2026 aus T18 bezeichnet die Version des Referenzdokuments. Derselbe Satz erscheint nochmals in Abschnitt 2.3. |
 | 4 · T01 | Z01 · Vorgeschichte | Der Runde Tisch empfahl eine Kürzung um CHF 10. Das EDI entschied anschliessend über einen anderen Betrag. |
@@ -107,3 +107,11 @@ Später am 23. Dezember entschied Erhan die zwei Zeilen Z48 und Z53 noch einmal,
 | --- | --- | --- |
 | 6 · T30 | Z48 · Vorgeschichte | Der Satz dokumentiert einen allgemeinen Vorbehalt gegenüber den beantragten Tariferhöhungen, enthält aber keinen konkreten Entscheid zum Tarif von 1368.00. |
 | 6 · T13 | Z53 · Grund | Die Senkung der Auftragstaxe um 5 Taxpunkte erklärt im Zusammenhang mit dem Folgesatz die ausgleichende Erhöhung von 1368.00 um 5 Taxpunkte, mit der die gesamte Vergütung beibehalten wird. |
+
+## Z26 und Z28, 24. Dezember 2026
+
+Die Begründung von Z26 und Z28 oben ist Erhans Urteil vom 20. Dezember und bleibt so stehen. Am 24. Dezember las er denselben Satz auf seinem
+zweiten Bogen noch einmal und nennt ihn eine Beschreibung: «Der Kommentar beschreibt aber nur den Wechsel der Referenzfassung. Weshalb sie
+aktualisiert wurde, bleibt offen.» Seither steht der Satz bei 1012.00 und 1745.00 unter «So beschreibt der Kommentar die Änderung», und
+unter «Grund der Änderung» steht, dass der Kommentar keinen Grund nennt. Der Bogen und `approvals.json` dieses Ordners sind unverändert, die zwei
+neuen Zeilen stehen in der [Freigabedatei vom 24. Dezember](../2026-12-24-all-changed-positions.md).

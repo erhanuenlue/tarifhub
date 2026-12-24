@@ -44,6 +44,10 @@ Brücke zu 4700.00, 2 deren Seitenwörter den Text nicht genau ergeben). Der Aut
 stehen in [approval-sheet-pruefnotizen.md](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md), der Leitfaden in
 [approval-guide.md](2026-12-20-evidence-answer/approval-guide.md).
 
+*Nachtrag vom 24. Dezember 2026:* Unter den 18 Freigaben sind Z26 und Z28, der Satz zum Referenzdokument als Grund bei 1012.00 und 1745.00. Erhan
+hat ihn am 24. Dezember noch einmal gelesen und nennt ihn eine Beschreibung. Sein Urteil vom 20. Dezember bleibt hier stehen, die Antwort zeigt den
+Satz seither unter «So beschreibt der Kommentar die Änderung» ([2026-12-24](2026-12-24-all-changed-positions.md)).
+
 Aus der Durchsicht des Autors kamen vier Befunde. Alle sind behoben und mit Tests auf aufgezeichneten Eingaben gesichert
 (`tools/commentary_rag/test_evidence_block1.py`, `evidence_block1.json`):
 

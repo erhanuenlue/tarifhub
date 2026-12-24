@@ -11,14 +11,22 @@ evidence answer's path. A question the file does not hold, or an index revision 
 recorded one, gives no search ("nicht ermittelt"), never a fallback to the model.
 
     python tools/commentary_rag/evidence_queries.py record   # once, with the store and the e5 cache
+    python tools/commentary_rag/evidence_queries.py record-changed   # the other changed positions' questions
 
-Recording runs the local e5 model (run_question._e5, offline, nothing downloaded) for these few
+The questions of the other 170 changed positions stand in a second file (``CHANGED``), each vector as the
+base64 of its little-endian float32 numbers: e5 gives float32, so nothing is lost, and the file stays near one
+megabyte. The first file is pinned by a notebook and stays as it is. ``load`` reads the second beside it only
+where both name the same index revision, settings and model.
+
+Recording runs the local e5 model (run_question._e5, offline, nothing downloaded) for these
 questions; it is a build step like the index's, not part of an answer.
 """
 
 from __future__ import annotations
 
+import base64
 import json
+import struct
 import sys
 from collections.abc import Iterable, Sequence
 from datetime import date
@@ -27,6 +35,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SCHEMA = "evidence-queries/1"
 PATH = HERE / "evidence_queries.json"
+CHANGED = HERE / "evidence_queries_changed.json"
+CHANGED_SCHEMA = "evidence-queries-base64/1"
+_BOUND = ("index_schema", "index_revision", "settings_sha256", "model")  # what both files must share
 
 
 class NotRecorded(Exception):
@@ -72,13 +83,40 @@ class Recorded:
         return found
 
 
+def packed(vector: Sequence[float]) -> str:
+    """A vector of float32 numbers as base64, refused where a number is none."""
+    data = struct.pack(f"<{len(vector)}f", *vector)
+    if list(struct.unpack(f"<{len(vector)}f", data)) != list(vector):
+        raise ValueError("the vector is not one of float32 numbers")
+    return base64.b64encode(data).decode("ascii")
+
+
+def unpacked(text: str) -> list[float]:
+    """The numbers ``packed`` wrote."""
+    data = base64.b64decode(text, validate=True)
+    return list(struct.unpack(f"<{len(data) // 4}f", data))
+
+
+def _changed(body: dict) -> list[dict]:
+    """The second file's questions, or none: another schema, or another index, settings or model than ``body``."""
+    try:
+        second = json.loads(CHANGED.read_text(encoding="utf-8"))
+        if second.get("schema") != CHANGED_SCHEMA or any(second[k] != body[k] for k in _BOUND):
+            return []
+        return [{**{k: v for k, v in q.items() if k != "float32"}, "vector": unpacked(q["float32"])} for q in second["queries"]]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, struct.error):
+        return []
+
+
 def load(path: Path | None = None) -> Recorded | None:
-    """The recorded file, or None when it cannot be read or is not of this schema."""
+    """The recorded questions, those of the second file beside the first's, or None when the first
+    cannot be read or is not of this schema."""
     try:
         body = json.loads((path or PATH).read_text(encoding="utf-8"))
         if body.get("schema") != SCHEMA:
             return None
-        return Recorded(body)
+        held = {q["question"] for q in body["queries"]}
+        return Recorded({**body, "queries": [*body["queries"], *(q for q in _changed(body) if q["question"] not in held)]})
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
 
@@ -129,7 +167,8 @@ def dump(body: dict) -> str:
 
 
 def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with the e5 cache
-    if next(iter(argv), "") != "record":
+    command = next(iter(argv), "")
+    if command not in ("record", "record-changed"):
         print(__doc__)
         return 2
     import analyst_api  # noqa: PLC0415 - the shell only
@@ -146,6 +185,7 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with th
     approved = analyst_api.DOCUMENTS.approve()
     with analyst_store.Store(url) as store:
         comparison = store.comparison(approval_sheet.COMPARISON)
+        codes = [r["code"] for r in store.positions(approval_sheet.COMPARISON)]
     if comparison is None:
         raise SystemExit("the prepared comparison is not in the store")
     try:
@@ -160,6 +200,8 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with th
     finally:
         index.close()
     selections = [[p] for p in approval_sheet.SINGLES] + [list(p) for p in approval_sheet.PAIRS]
+    if command == "record-changed":
+        selections = [[code] for code in codes if code not in approval_sheet.SINGLES]
     body = record(
         e5,
         index_schema=index_info["schema"],
@@ -167,7 +209,11 @@ def main(argv: Iterable[str]) -> int:  # pragma: no cover - run by hand, with th
         settings_sha256=revision.settings_sha256,
         asked=questions(selections, date.fromisoformat(comparison["to_edition"])),
     )
-    PATH.write_text(dump(body), encoding="utf-8")
+    if command == "record-changed":
+        rows = [{**{k: v for k, v in q.items() if k != "vector"}, "float32": packed(q["vector"])} for q in body["queries"]]
+        CHANGED.write_text(dump({**body, "schema": CHANGED_SCHEMA, "queries": rows}), encoding="utf-8")
+    else:
+        PATH.write_text(dump(body), encoding="utf-8")
     print(json.dumps({"questions": len(body["queries"]), "dimensions": len(body["queries"][0]["vector"])}))
     return 0
 

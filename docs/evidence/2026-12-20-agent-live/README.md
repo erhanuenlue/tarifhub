@@ -24,6 +24,11 @@ nicht evaluiert»).
 
 Einordnung: project work, gebaut auf der inherited base (commit 530f850, 3. Juli 2026).
 
+*Nachtrag vom 24. Dezember 2026:* In den Läufen zu Paar B steht der Satz zum Referenzdokument als «Grund der Änderung», so war er am
+20. Dezember freigegeben, und so beurteilte Erhan ihn auf dem [Bogen](sheet-erhan.md). Am 24. Dezember las er ihn noch einmal und nennt ihn eine
+Beschreibung. Die Läufe, der Bogen und sein Urteil von damals bleiben unverändert, die laufende Antwort zeigt seither die neue Überschrift
+([2026-12-24](../2026-12-24-all-changed-positions.md)).
+
 ## Was das Modell zur Laufzeit tut
 
 | Weg | Was das Modell bekommt | Was es zurückgeben darf | Was Code daraus macht | Was die Seite zeigt |

@@ -1,0 +1,410 @@
+{
+ "sheet": "nachtrag-98f72ff3d420",
+ "supplements": "freigabe-436e7686a851",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "questions": [
+  {
+   "id": "N1",
+   "positionen": [
+    "6107.35",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.59"
+   ],
+   "aenderung": "Spalte Limitationen",
+   "satz": [
+    "4.1/S2",
+    "4.1/S7"
+   ],
+   "rolle": [
+    "grund",
+    "inkrafttreten"
+   ],
+   "karten": [
+    {
+     "titel": "Grund der Änderung",
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "quelle": "BAG-Kommentar"
+    },
+    {
+     "titel": "Inkrafttreten",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Dürfen diese zwei Sätze so bei den 20 Positionen erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 122,
+     "end": 326,
+     "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 720,
+     "end": 768,
+     "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+    "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   ]
+  },
+  {
+   "id": "N2",
+   "positionen": [
+    "6299.61",
+    "6299.62"
+   ],
+   "aenderung": "Spalte Limitationen",
+   "satz": [
+    "4.1/S2",
+    "4.1/S7"
+   ],
+   "rolle": [
+    "grund",
+    "inkrafttreten"
+   ],
+   "karten": [
+    {
+     "titel": "Grund der Änderung",
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "quelle": "BAG-Kommentar"
+    },
+    {
+     "titel": "Hinweis zu den Dateien des BAG",
+     "text": "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei.",
+     "quelle": "fester Hinweis"
+    },
+    {
+     "titel": "Inkrafttreten",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Dürfen die zwei Sätze mit diesem Hinweis bei den 2 Positionen erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 122,
+     "end": 326,
+     "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 720,
+     "end": 768,
+     "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+    "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   ]
+  },
+  {
+   "id": "N3",
+   "positionen": [
+    "6206.55",
+    "6206.56",
+    "6299.56"
+   ],
+   "aenderung": "Spalte Limitationen",
+   "satz": [
+    "4.1/S2",
+    "4.1/S7"
+   ],
+   "rolle": [
+    "grund",
+    "inkrafttreten"
+   ],
+   "karten": [
+    {
+     "titel": "Grund der Änderung",
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+     "quelle": "BAG-Kommentar"
+    },
+    {
+     "titel": "Hinweis zu den Dateien des BAG",
+     "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
+     "quelle": "fester Hinweis"
+    },
+    {
+     "titel": "Inkrafttreten",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Dürfen die zwei Sätze mit diesem Hinweis bei den 3 Positionen erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 122,
+     "end": 326,
+     "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 720,
+     "end": 768,
+     "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+    "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   ]
+  },
+  {
+   "id": "N4",
+   "positionen": [
+    "6299.50"
+   ],
+   "aenderung": "steht bei der Auswahl der Positionen, nicht in einer Antwort",
+   "satz": [],
+   "rolle": [
+    "fester_text"
+   ],
+   "karten": [
+    {
+     "titel": "Hinweis bei der Auswahl der Positionen",
+     "text": "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11.",
+     "quelle": "fester Hinweis"
+    }
+   ],
+   "frage": "Darf dieser Hinweis so erscheinen?",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "N5",
+   "positionen": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "aenderung": "Spalte Limitationen",
+   "satz": [
+    "4.1/S7"
+   ],
+   "rolle": [
+    "inkrafttreten"
+   ],
+   "karten": [
+    {
+     "titel": "Inkrafttreten",
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Darf dieser Satz so bei den 4 Positionen erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 720,
+     "end": 768,
+     "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   ]
+  },
+  {
+   "id": "N6",
+   "positionen": [
+    "1474.10"
+   ],
+   "aenderung": "Spalte Kumulierbarkeit",
+   "satz": [
+    "2.1/S10",
+    "2.1/S11"
+   ],
+   "rolle": [
+    "beschreibung"
+   ],
+   "karten": [
+    {
+     "titel": "So beschreibt der Kommentar die Änderung",
+     "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Dürfen diese zwei Sätze so zusammen bei 1474.10 erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 506,
+     "end": 813,
+     "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 814,
+     "end": 924,
+     "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15",
+    "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+   ]
+  },
+  {
+   "id": "N7",
+   "positionen": [
+    "1013.00",
+    "1281.10",
+    "1288.00",
+    "1653.00",
+    "1744.00"
+   ],
+   "aenderung": "Spalte Bemerkungen",
+   "satz": [
+    "2.2/S2"
+   ],
+   "rolle": [
+    "beschreibung",
+    "fester_text"
+   ],
+   "karten": [
+    {
+     "titel": "Grund der Änderung",
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+     "quelle": "fester Hinweis"
+    },
+    {
+     "titel": "So beschreibt der Kommentar die Änderung",
+     "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Darf es so bei den 5 Positionen erscheinen?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "start": 144,
+     "end": 578,
+     "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+   ]
+  },
+  {
+   "id": "N8",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "aenderung": "Spalte Bemerkungen, einzeln und im Paar",
+   "satz": [
+    "2.2/S2"
+   ],
+   "rolle": [
+    "beschreibung",
+    "fester_text"
+   ],
+   "karten": [
+    {
+     "titel": "Grund der Änderung",
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+     "quelle": "fester Hinweis"
+    },
+    {
+     "titel": "So beschreibt der Kommentar die Änderung",
+     "text": "Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+     "quelle": "BAG-Kommentar"
+    }
+   ],
+   "frage": "Sollen 1012.00 und 1745.00 gleich beschriftet werden?",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.2",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.2/1",
+     "start": 144,
+     "end": 578,
+     "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+   ]
+  }
+ ]
+}

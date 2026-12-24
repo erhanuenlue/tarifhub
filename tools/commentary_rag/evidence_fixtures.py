@@ -3,7 +3,9 @@
 ``console``: the mocked console journey (apps/tarifguard/e2e) shows answers the real API built
 from the prepared comparison of January to July 2026: once with TEST approvals (ticks this script
 sets on the blank sheet, never Erhan's: ``TEST_TICKS``), once with none, the two stale cases and
-the pair whose 1368.00 has no brief.
+the pair whose 1368.00 has no brief. With the approvals in effect (both files, Erhan's) it shows the two
+pairs (``real-*``), one position of each kind of the other 170 (``changed-*``) and the list of questions.
+A recorded file is written again only where more than its answer IDs and times changed.
 The answers are recorded through the route itself (TestClient), with every model port refused.
 
 ``block1``: the inputs the answer is built from, for the offline regression tests of the approved
@@ -11,8 +13,13 @@ block 1 (test_evidence_block1.py): the four positions' stored briefs, the July c
 passages, the page lines and the exact footnote calls on those pages, and the four positions' workbook
 rows. All of it is the public BAG material of the development comparison.
 
+``changed``: the inputs of all changed positions' answers, for the offline tests of the second approvals
+file (test_all_changed_positions.py): per position what the answer reads of its brief and of both workbook
+rows, the July commentary's passages, the page lines its approvals name, and the words of every page of the
+official files that a note speaks of. A text that stands in more than one place is stored once.
+
     TARIFHUB_ANALYST_STORE_URL=sqlite:///... TARIFHUB_DB_URL=sqlite:///... \\
-        python tools/commentary_rag/evidence_fixtures.py console|block1
+        python tools/commentary_rag/evidence_fixtures.py console|block1|changed
 """
 
 from __future__ import annotations
@@ -33,6 +40,8 @@ import evidence_answer  # noqa: E402
 
 OUT = HERE.parent.parent / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
 BLOCK1 = HERE / "evidence_block1.json"
+CHANGED = HERE / "evidence_changed.json"
+CHANGED_APPROVALS = HERE.parent.parent / "docs" / "evidence" / "2026-12-24-all-changed-positions" / "approvals.json"
 _TICKED = re.compile(r"^- \[[xX]\] ", re.MULTILINE)
 SELECTIONS = {
     "pair-a": ["1368.00", "4700.00"],
@@ -70,8 +79,15 @@ def decided(sheet: str, ticks: Mapping[str, Iterable[str]]) -> str:
     return sheet
 
 
+# the pairs with the approvals in effect, and one position of each kind of the other changed ones
+REAL = {name: SELECTIONS[name] for name in ("pair-a", "pair-b")}
+KINDS = ("1779.00", "1777.00", "1474.10", "6203.56", "6206.56", "6299.61", "1718.10", "4707.10", "6107.35", "6500.50", "1013.00", "1762.00")
+QUESTION_LIST = OUT.parent / "evidence-questions.json"
+
+
 def test_approvals() -> dict:
-    """The approvals the TEST ticks give, read back through the sheet's own reader."""
+    """The approvals the TEST ticks give, read back through the sheet's own reader. Z26 stands as Erhan decided
+    on his second sheet (N8, 24 December 2026): as a description, with the notice under the reason."""
     state = json.loads(approval_sheet.STATE.read_text(encoding="utf-8"))
     sheet = _TICKED.sub("- [ ] ", approval_sheet.SHEET.read_text(encoding="utf-8"))  # blank first
     for row_id, (bridges, role) in TEST_TICKS.items():
@@ -83,7 +99,16 @@ def test_approvals() -> dict:
     if sorted(approved) != sorted(TEST_TICKS):
         raise SystemExit(f"not every TEST tick approved its row: {approved}")
     label = f"TEST-{approvals['sheet']}"
-    return {**approvals, "sheet": label, "rows": [{**r, "sheet": label} for r in approvals["rows"]]}
+    second = json.loads(CHANGED_APPROVALS.read_text(encoding="utf-8"))
+    (instead,) = [r for r in second["rows"] if r.get("replaces") == "Z26"]
+    rows = [{**(instead if r["row_id"] == "Z26" else r), "sheet": label} for r in approvals["rows"]]
+    return {**approvals, "sheet": label, "rows": rows, "notices": [n for n in second["notices"] if n["target"] == instead["target"]]}
+
+
+def _same(old: list[dict], new: list[dict]) -> bool:
+    """Two recordings of one question that differ in nothing but the answer's ID and time."""
+    plain = [[{**a, "answer_id": "", "created_at": ""} for a in answers] for answers in (old, new)]
+    return json.dumps(plain[0]) == json.dumps(plain[1])
 
 
 def _record(client, positions: list[str], key: str) -> list[dict]:
@@ -171,6 +196,129 @@ def block1() -> int:
     return 0
 
 
+_BRIEF_ITEM = ("bag_code", "status", "changes", "tax_point_steps", "text_changes", "checks", "designation")
+_BRIEF_CHECK = ("source", "edition", "status", "stated", "page")
+_BRIEF_ANCHOR = ("claim", "edition", "document_sha256", "kind", "page", "stated", "bag_url")
+_BRIEF_CLAIMS = ("official_amendment", "list_pdf_from", "list_pdf_to", "workbook")
+_PASSAGE = ("passage_id", "document_sha256", "edition", "page", "section", "section_title", "source_url", "text")
+
+
+class _Texts:
+    """Each longer text once: a value of the fixture names it by its place, ``{"text": 12}``."""
+
+    def __init__(self) -> None:
+        self.held: list[str] = []
+        self._at: dict[str, int] = {}
+
+    def put(self, value: object) -> object:
+        """The value with every longer text replaced by its place."""
+        if isinstance(value, dict):
+            return {k: self.put(v) for k, v in value.items()}
+        if isinstance(value, list | tuple):
+            return [self.put(v) for v in value]
+        if not isinstance(value, str) or len(value) < 40:
+            return value
+        if value not in self._at:
+            self._at[value] = len(self.held)
+            self.held.append(value)
+        return {"text": self._at[value]}
+
+
+def restored(body: dict) -> dict:
+    """The recorded inputs with every text back in its places."""
+    texts = body["texts"]
+
+    def back(value: object) -> object:
+        if isinstance(value, dict):
+            return texts[value["text"]] if set(value) == {"text"} and isinstance(value["text"], int) else {k: back(v) for k, v in value.items()}
+        return [back(v) for v in value] if isinstance(value, list) else value
+
+    return {k: back(v) for k, v in body.items() if k != "texts"}
+
+
+def changed() -> int:
+    """Record the inputs of every changed position's answer into ``CHANGED``."""
+    import analyst_api  # noqa: PLC0415 - the recording only
+    import analyst_store  # noqa: PLC0415
+    import evidence_cut  # noqa: PLC0415
+
+    key = approval_sheet.COMPARISON
+    granted = json.loads(CHANGED_APPROVALS.read_text(encoding="utf-8"))
+    inputs = analyst_api._evidence_inputs(key, ["1012.00"])
+    approved = inputs["approved"]
+    files, row = analyst_api._EvidenceFiles(approved), analyst_api._evidence_rows(approved)
+    with analyst_store.Store(analyst_store.url_from_environment()) as store:
+        briefs = store.briefs(key)
+    entries = [*granted["rows"], *granted["notices"]]
+    spans = [s for e in entries for s in [*(e.get("segments") or []), *(
+        s for b in e.get("bridges") or [] for s in [*(b.get("segments") or []), *(b.get("heading") or [])])]]
+    (commentary,) = {s["document_sha256"] for s in spans}
+    layout = evidence_cut.PdfLayout({commentary: analyst_api.DOCUMENTS.verified(commentary, approved)[0]})
+    lines, markers = {}, {}
+    for page in sorted({s["page"] for s in spans}):
+        read = [list(line.words) for line in layout.lines(commentary, page)]
+        lines[f"{commentary}/{page}"] = [[str(w) for w in line] for line in read]
+        words = [w for line in read for w in line]
+        markers[f"{commentary}/{page}"] = [
+            (i, str(w)) for i, w in enumerate(words) if isinstance(w, evidence_cut.FootnoteMark | evidence_cut.RaisedSuffix)
+        ]
+    documents = {
+        f"{kind}/{edition}": files.document(kind, edition)
+        for kind in ("amendment_pdf", "full_list_pdf", "full_list_xlsx")
+        for edition in (inputs["start"], inputs["end"])
+    }
+    named = [f for e in [*granted["notices"], granted["picker_note"]] for f in e.get("files") or []]
+    pages = {f"{f['document_sha256']}/{f['page']}": files.words(f["document_sha256"], f["page"]) for f in named if "page" in f}
+    workbooks = [documents[f"full_list_xlsx/{e}"][0] for e in (inputs["start"], inputs["end"])]
+    new = [p for p, b in briefs.items() if b["item"]["status"] == "added"]
+    earlier = [documents[f"{kind}/{inputs['start']}"][0] for kind in ("full_list_xlsx", "full_list_pdf")]
+    texts = _Texts()
+    body = {
+        "comparison_key": key,
+        "from_edition": inputs["start"],
+        "to_edition": inputs["end"],
+        "briefs": texts.put({
+            p: {
+                "item": {k: b["item"][k] for k in _BRIEF_ITEM} | {"checks": [{k: c[k] for k in _BRIEF_CHECK} for c in b["item"]["checks"]]},
+                "anchors": [{k: a.get(k) for k in _BRIEF_ANCHOR} for a in b["anchors"] if a["claim"] in _BRIEF_CLAIMS],
+                "records": b["records"],
+            }
+            for p, b in briefs.items()
+        }),
+        "rows": texts.put({
+            f"{sha}/{p}": row(sha, p) for p in [*briefs, granted["picker_note"]["target"][0]] for sha in workbooks
+        }),
+        "records": texts.put({
+            pid: {k: r[k] for k in _PASSAGE} for pid, r in inputs["records"].items() if r["document_sha256"] == commentary
+        }),
+        "lines": lines,
+        "markers": markers,
+        "documents": documents,
+        "pages": pages,
+        "lacks": {f"{sha}/{p}": files.lacks(sha, p) for p in new for sha in earlier},
+        "texts": texts.held,
+    }
+    CHANGED.write_text(_by_entry(body), encoding="utf-8")
+    print(json.dumps({"briefs": len(briefs), "rows": len(body["rows"]), "pages": len(pages), "texts": len(texts.held), "bytes": CHANGED.stat().st_size}))
+    return 0
+
+
+def _by_entry(body: dict) -> str:
+    """The file's text with one line per entry, so that a diff shows which one changed."""
+    def one(value: object) -> str:
+        return json.dumps(value, ensure_ascii=False)
+
+    parts = []
+    for name, value in body.items():
+        if isinstance(value, dict):
+            parts.append(f' "{name}": {{\n' + ",\n".join(f"  {one(k)}: {one(v)}" for k, v in value.items()) + "\n }")
+        elif isinstance(value, list):
+            parts.append(f' "{name}": [\n' + ",\n".join(f"  {one(v)}" for v in value) + "\n ]")
+        else:
+            parts.append(f' "{name}": {one(value)}')
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
 def console() -> int:
     """Record every console fixture into ``OUT``."""
     from fastapi.testclient import TestClient  # noqa: PLC0415 - the recording only
@@ -220,16 +368,31 @@ def console() -> int:
         analyst_store.Store.brief = no_brief
         recorded["missing-position"] = _record(client, SELECTIONS["pair-a"], key)
         analyst_store.Store.brief = original_brief
+    del os.environ["TARIFHUB_EVIDENCE_APPROVALS"]  # from here on the approvals in effect
+    for name, positions in REAL.items():
+        recorded[f"real-{name}"] = _record(client, positions, key)
+    for position in KINDS:
+        recorded[f"changed-{position}"] = _record(client, [position], key)
+    written = []
     for name, answers in recorded.items():
-        (OUT / f"{name}.json").write_text(
-            json.dumps(answers, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-        )
-    print(json.dumps({name: [a["revision"] for a in answers] for name, answers in recorded.items()}))
+        path = OUT / f"{name}.json"
+        if path.is_file():
+            old = json.loads(path.read_text(encoding="utf-8"))
+            if _same(old, answers):
+                continue
+            if len(old) == len(answers):  # the diff shows what changed, not a new ID and time
+                answers = [{**a, "answer_id": o["answer_id"], "created_at": o["created_at"]} for a, o in zip(answers, old, strict=True)]
+        path.write_text(json.dumps(answers, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        written.append(name)
+    listed = client.get(f"/api/v1/comparisons/{key}/questions")
+    listed.raise_for_status()
+    QUESTION_LIST.write_text(json.dumps(listed.json(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(json.dumps({"recorded": {name: [a["revision"] for a in answers] for name, answers in recorded.items()}, "written": written}))
     return 0
 
 
 if __name__ == "__main__":
-    COMMANDS = {"console": console, "block1": block1}
+    COMMANDS = {"console": console, "block1": block1, "changed": changed}
     if len(sys.argv) != 2 or sys.argv[1] not in COMMANDS:
         print(__doc__)
         raise SystemExit(2)

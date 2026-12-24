@@ -1,0 +1,819 @@
+{
+ "schema": "evidence-questions/1",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "count": 174,
+ "groups": [
+  {
+   "label": "Neu in der Liste",
+   "positions": [
+    {
+     "code": "1779.00",
+     "designation": "Placental Growth Factor (PlGF)"
+    }
+   ]
+  },
+  {
+   "label": "Tarif erhöht",
+   "positions": [
+    {
+     "code": "1368.00",
+     "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien"
+    }
+   ]
+  },
+  {
+   "label": "Tarif gesenkt",
+   "positions": [
+    {
+     "code": "4700.00",
+     "designation": "Auftragstaxe"
+    }
+   ]
+  },
+  {
+   "label": "Tarif gesenkt, umsatzstärkste Analysen",
+   "positions": [
+    {
+     "code": "1006.00",
+     "designation": "Vitamin D"
+    },
+    {
+     "code": "1245.00",
+     "designation": "C-reaktives Protein (CRP)"
+    },
+    {
+     "code": "1314.00",
+     "designation": "Ferritin"
+    },
+    {
+     "code": "1374.00",
+     "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten"
+    },
+    {
+     "code": "1446.10",
+     "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG"
+    },
+    {
+     "code": "1718.10",
+     "designation": "Thyreotropin (TSH)"
+    },
+    {
+     "code": "1727.10",
+     "designation": "Holotranscobalamin (Holo TC)"
+    },
+    {
+     "code": "1749.00",
+     "designation": "Vitamin B12 bzw. Cobalamin"
+    },
+    {
+     "code": "3333.00",
+     "designation": "Urin, nativ oder konserviert inkl. Keimzählung"
+    },
+    {
+     "code": "3396.00",
+     "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalte «Bemerkungen»",
+   "positions": [
+    {
+     "code": "1012.00",
+     "designation": "ABO/RH1 (D)-Antigen, Kontrolle"
+    },
+    {
+     "code": "1013.00",
+     "designation": "ABO-Blutgruppen und RH1 (D) - Antigen Bestimmung inkl. Ausschluss schwaches RH1 (D) - Antigen wenn RH1 (D) negativ"
+    },
+    {
+     "code": "1281.10",
+     "designation": "Erythrozyten, direkter Anti-Humanglobulintest"
+    },
+    {
+     "code": "1288.00",
+     "designation": "Erythrozyten-Alloantikörper, Suchtest"
+    },
+    {
+     "code": "1653.00",
+     "designation": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene"
+    },
+    {
+     "code": "1744.00",
+     "designation": "Verträglichkeitsprobe mittels Kreuzprobe"
+    },
+    {
+     "code": "1745.00",
+     "designation": "Verträglichkeitsprobe nach Type and Screen, ABO/ RH1 (D)-Antigenkontrolle des Erythozytenkonzentrats"
+    },
+    {
+     "code": "6203.56",
+     "designation": "Hämoglobinopathien"
+    },
+    {
+     "code": "6203.60",
+     "designation": "Hämoglobinopathien"
+    },
+    {
+     "code": "6204.56",
+     "designation": "Hämophilien"
+    },
+    {
+     "code": "6204.60",
+     "designation": "Hämophilien"
+    },
+    {
+     "code": "6205.56",
+     "designation": "SCID"
+    },
+    {
+     "code": "6205.61",
+     "designation": "SCID"
+    },
+    {
+     "code": "6206.60",
+     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6207.61",
+     "designation": "Mendelsche Krankheit von Blut, Gerinnung oder Immunsystem bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6207.62",
+     "designation": "Mendelsche Krankheit von Blut, Gerinnung oder Immunsystem bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6210.61",
+     "designation": "Marfan-Syndrom und andere Thorakale Aortenkrankheiten"
+    },
+    {
+     "code": "6211.56",
+     "designation": "Marfan-Syndrom"
+    },
+    {
+     "code": "6212.56",
+     "designation": "Ehlers Danlos"
+    },
+    {
+     "code": "6212.61",
+     "designation": "Ehlers Danlos"
+    },
+    {
+     "code": "6213.56",
+     "designation": "Osteogenesis imperfecta"
+    },
+    {
+     "code": "6213.61",
+     "designation": "Osteogenesis imperfecta"
+    },
+    {
+     "code": "6214.56",
+     "designation": "Neurofibromatose"
+    },
+    {
+     "code": "6214.60",
+     "designation": "Neurofibromatose"
+    },
+    {
+     "code": "6215.56",
+     "designation": "FGFR-assoziierte Skelett-Dysplasien: Achondroplasie, Hypochondroplasie, thanatophorer Zwergwuchs, Pfeiffer-Syndrom, Jackson-Weiss-Syndrom, Apert-Syndrom, Crouzon-Syndrom"
+    },
+    {
+     "code": "6215.60",
+     "designation": "FGFR-assoziierte Skelett-Dysplasien: Achondroplasie, Hypochondroplasie, thanatophorer Zwergwuchs, Pfeiffer-Syndrom, Jackson-Weiss-Syndrom, Apert-Syndrom, Crouzon-Syndrom"
+    },
+    {
+     "code": "6216.56",
+     "designation": "Ichthyosis"
+    },
+    {
+     "code": "6216.61",
+     "designation": "Ichthyosis"
+    },
+    {
+     "code": "6217.60",
+     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6218.61",
+     "designation": "Mendelsche Krankheit von Haut, Bindegewebe oder Knochen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6218.62",
+     "designation": "Mendelsche Krankheit von Haut, Bindegewebe oder Knochen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6221.56",
+     "designation": "Cystische Fibrose (CF)"
+    },
+    {
+     "code": "6221.60",
+     "designation": "Cystische Fibrose (CF)"
+    },
+    {
+     "code": "6222.56",
+     "designation": "Alpha-1-Antitrypsin-Mangel"
+    },
+    {
+     "code": "6223.56",
+     "designation": "Morbus Wilson"
+    },
+    {
+     "code": "6223.60",
+     "designation": "Morbus Wilson"
+    },
+    {
+     "code": "6224.61",
+     "designation": "Mucopolysaccharidosen"
+    },
+    {
+     "code": "6225.60",
+     "designation": "Alpha-Galaktosidase-Mangel (M. Fabry), Beta-Glucosidase-Mangel (M. Gaucher)"
+    },
+    {
+     "code": "6226.56",
+     "designation": "Alpha-Galaktosidase-Mangel (M. Fabry), Beta-Glucosidase-Mangel (M. Gaucher), Mucopolysaccharidosen"
+    },
+    {
+     "code": "6227.61",
+     "designation": "Glykogenosen"
+    },
+    {
+     "code": "6228.60",
+     "designation": "Galaktosämie, Fructoseintoleranz"
+    },
+    {
+     "code": "6229.56",
+     "designation": "Galactosämie, Fructoseintoleranz, Glykogenosen"
+    },
+    {
+     "code": "6230.56",
+     "designation": "Porphyrien"
+    },
+    {
+     "code": "6230.60",
+     "designation": "Porphyrien"
+    },
+    {
+     "code": "6231.60",
+     "designation": "Acyl-CoA Dehydrogenase-Mangel, Harnstoffzyklusstörungen"
+    },
+    {
+     "code": "6232.56",
+     "designation": "Acyl-CoA Dehydrogenase-Mangel, Harnstoffzyklusstörungen"
+    },
+    {
+     "code": "6233.56",
+     "designation": "Diabetes insipidus"
+    },
+    {
+     "code": "6233.60",
+     "designation": "Diabetes insipidus"
+    },
+    {
+     "code": "6234.56",
+     "designation": "Adrenogenitales Syndrom"
+    },
+    {
+     "code": "6234.60",
+     "designation": "Adrenogenitales Syndrom"
+    },
+    {
+     "code": "6235.56",
+     "designation": "Kallmann-Syndrom"
+    },
+    {
+     "code": "6235.61",
+     "designation": "Kallmann-Syndrom"
+    },
+    {
+     "code": "6236.56",
+     "designation": "Störungen der Geschlechtsdifferenzierung"
+    },
+    {
+     "code": "6236.60",
+     "designation": "Störungen der Geschlechtsdifferenzierung"
+    },
+    {
+     "code": "6237.60",
+     "designation": "Seltene metabolische und endokrine Krankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6238.61",
+     "designation": "Mendelsche metabolische und endokrine Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6238.62",
+     "designation": "Mendelsche metabolische und endokrine Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6241.56",
+     "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2"
+    },
+    {
+     "code": "6241.60",
+     "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2"
+    },
+    {
+     "code": "6242.56",
+     "designation": "Lynch-Syndrom, Gene MLH1, MSH2, MSH6, PMS2"
+    },
+    {
+     "code": "6242.60",
+     "designation": "Lynch-Syndrom, Gene MLH1, MSH2, MSH6, PMS2"
+    },
+    {
+     "code": "6243.56",
+     "designation": "Li-Fraumeni-Syndrom"
+    },
+    {
+     "code": "6243.60",
+     "designation": "Li-Fraumeni-Syndrom"
+    },
+    {
+     "code": "6244.56",
+     "designation": "Multiple endokrine Neoplasien"
+    },
+    {
+     "code": "6244.60",
+     "designation": "Multiple endokrine Neoplasien"
+    },
+    {
+     "code": "6245.56",
+     "designation": "Polyposis coli oder attenuierte Form der Polyposis coli, Gen APC"
+    },
+    {
+     "code": "6245.60",
+     "designation": "Polyposis coli oder attenuierte Form der Polyposis coli, Gen APC"
+    },
+    {
+     "code": "6246.56",
+     "designation": "Retinoblastom, Gen RB1"
+    },
+    {
+     "code": "6246.60",
+     "designation": "Retinoblastom, Gen RB1"
+    },
+    {
+     "code": "6247.60",
+     "designation": "Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6248.61",
+     "designation": "Mendelsche erbliche Tumorkrankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6248.62",
+     "designation": "Mendelsche erbliche Tumorkrankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6252.56",
+     "designation": "Dystrophinopathien Duchenne und Becker, sowie Muskeldystrophien aufgrund von Dystrophin-assoziierten Proteinstörungen"
+    },
+    {
+     "code": "6252.60",
+     "designation": "Dystrophinopathien Duchenne und Becker, sowie Muskeldystrophien aufgrund von Dystrophin-assoziierten Proteinstörungen"
+    },
+    {
+     "code": "6253.56",
+     "designation": "Hereditäre sensomotorische Neuropathien: Charcot-Marie-Tooth-Syndrome, hereditäre Neuropathie mit Neigung zu Druckparesen (HNPP), amyloidotische Polyneuropathie"
+    },
+    {
+     "code": "6253.61",
+     "designation": "Hereditäre sensomotorische Neuropathien: Charcot-Marie-Tooth-Syndrome, hereditäre Neuropathie mit Neigung zu Druckparesen (HNPP), amyloidotische Polyneuropathie"
+    },
+    {
+     "code": "6255.56",
+     "designation": "Friedreich-Ataxie"
+    },
+    {
+     "code": "6255.60",
+     "designation": "Friedreich-Ataxie"
+    },
+    {
+     "code": "6256.56",
+     "designation": "Ataxia telangiectasia"
+    },
+    {
+     "code": "6256.60",
+     "designation": "Ataxia telangiectasia"
+    },
+    {
+     "code": "6258.56",
+     "designation": "Myotubuläre Myopathien"
+    },
+    {
+     "code": "6258.60",
+     "designation": "Myotubuläre Myopathien"
+    },
+    {
+     "code": "6259.56",
+     "designation": "Spinale Muskelatrophien"
+    },
+    {
+     "code": "6259.60",
+     "designation": "Spinale Muskelatrophien"
+    },
+    {
+     "code": "6260.56",
+     "designation": "Mitochondriale Zytopathien"
+    },
+    {
+     "code": "6260.61",
+     "designation": "Mitochondriale Zytopathien"
+    },
+    {
+     "code": "6261.62",
+     "designation": "Mendelsche mitochondriale Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6262.56",
+     "designation": "Fragile X-Syndrome (FRAXA, FRAXE)"
+    },
+    {
+     "code": "6262.60",
+     "designation": "Fragile X-Syndrome (FRAXA, FRAXE)"
+    },
+    {
+     "code": "6263.56",
+     "designation": "Angelman-Syndrom"
+    },
+    {
+     "code": "6263.60",
+     "designation": "Angelman-Syndrom"
+    },
+    {
+     "code": "6264.60",
+     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6265.61",
+     "designation": "Mendelsche neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6265.62",
+     "designation": "Mendelsche neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6268.56",
+     "designation": "Prader-Willi-Syndrom"
+    },
+    {
+     "code": "6268.60",
+     "designation": "Prader-Willi-Syndrom"
+    },
+    {
+     "code": "6269.56",
+     "designation": "22q11 Syndrom: DiGeorge-, velocardiofaciales Syndrom"
+    },
+    {
+     "code": "6269.60",
+     "designation": "22q11 Syndrom: DiGeorge-, velocardiofaciales Syndrom"
+    },
+    {
+     "code": "6270.56",
+     "designation": "Williams-Beuren-Syndrom"
+    },
+    {
+     "code": "6270.60",
+     "designation": "Williams-Beuren-Syndrom"
+    },
+    {
+     "code": "6271.56",
+     "designation": "Syndrome mit Störung des Wachstums: Sotos-, Beckwith-Wiedemann-, Silver-Russel-Syndrom u.a"
+    },
+    {
+     "code": "6271.60",
+     "designation": "Syndrome mit Störung des Wachstums: Sotos-, Beckwith-Wiedemann-, Silver-Russel-Syndrom u.a"
+    },
+    {
+     "code": "6272.60",
+     "designation": "Seltene Syndrome welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6273.61",
+     "designation": "Mendelsche Syndrome mit Störung des Wachstums bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6273.62",
+     "designation": "Mendelsche Syndrome mit Störung des Wachstums bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6277.56",
+     "designation": "Congenitale Aplasie des Vas Deferens (CAVD)"
+    },
+    {
+     "code": "6277.60",
+     "designation": "Congenitale Aplasie des Vas Deferens (CAVD)"
+    },
+    {
+     "code": "6278.56",
+     "designation": "Polyzystische Nierenkrankheiten"
+    },
+    {
+     "code": "6278.60",
+     "designation": "Polyzystische Nierenkrankheiten"
+    },
+    {
+     "code": "6279.60",
+     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6280.61",
+     "designation": "Mendelsche Krankheiten betreffend Urogenitalsystem, Fertilität / Sterilität bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6280.62",
+     "designation": "Mendelsche Krankheiten betreffend Urogenitalsystem, Fertilität / Sterilität bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6283.56",
+     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen"
+    },
+    {
+     "code": "6283.61",
+     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen"
+    },
+    {
+     "code": "6283.62",
+     "designation": "Retinadystrophien: Retinitis pigmentosa, Makuladegenerationen"
+    },
+    {
+     "code": "6284.56",
+     "designation": "Corneadystrophien"
+    },
+    {
+     "code": "6284.60",
+     "designation": "Corneadystrophien"
+    },
+    {
+     "code": "6285.56",
+     "designation": "Leber'sche Optikusatrophie"
+    },
+    {
+     "code": "6285.60",
+     "designation": "Leber'sche Optikusatrophie"
+    },
+    {
+     "code": "6286.56",
+     "designation": "Vitreoretinopathien"
+    },
+    {
+     "code": "6286.60",
+     "designation": "Vitreoretinopathien"
+    },
+    {
+     "code": "6287.60",
+     "designation": "Seltene Krankheiten der Sinnesorgane welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6288.61",
+     "designation": "Mendelsche ophthalmologische Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für 11 bis 100 Gene"
+    },
+    {
+     "code": "6288.62",
+     "designation": "Mendelsche ophthalmologische Krankheiten bei Patienten und Patientinnen mit Symptomen, für welche verschiedene Krankheiten aus dieser Gruppe in Frage kommen und entsprechend gesucht werden (Differentialdiagnostik); mit bioinformatischer Auswertung inkl. Resultaterstellung für über 100 Gene"
+    },
+    {
+     "code": "6299.60",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6501.56",
+     "designation": "Hyperthermie, familiäre maligne"
+    },
+    {
+     "code": "6501.60",
+     "designation": "Hyperthermie, familiäre maligne"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalte «Gynäkologie und Geburtshilfe»",
+   "positions": [
+    {
+     "code": "1762.00",
+     "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalte «Kumulierbarkeit»",
+   "positions": [
+    {
+     "code": "1777.00",
+     "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)"
+    },
+    {
+     "code": "4707.10",
+     "designation": "Zuschlag für jede Analyse, die das Suffix C aufweist"
+    },
+    {
+     "code": "4707.20",
+     "designation": "Zuschlag für jede Analyse, die kein Suffix C aufweist"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalte «Limitationen»",
+   "positions": [
+    {
+     "code": "6107.35",
+     "designation": "Chromosomale Microarray-Analyse, konstitutioneller Karyotyp"
+    },
+    {
+     "code": "6206.55",
+     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6217.55",
+     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6237.55",
+     "designation": "Seltene metabolische und endokrine Krankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6247.55",
+     "designation": "Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6264.55",
+     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6272.50",
+     "designation": "Seltene Syndrome welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6272.55",
+     "designation": "Seltene Syndrome welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6279.55",
+     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6287.55",
+     "designation": "Seltene Krankheiten der Sinnesorgane welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.51",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.54",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.55",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.59",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6500.50",
+     "designation": "Pharmakogenetische Analyse"
+    },
+    {
+     "code": "6500.51",
+     "designation": "Pharmakogenetische Analyse"
+    },
+    {
+     "code": "6500.53",
+     "designation": "Pharmakogenetische Analyse"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalten «Limitationen» und «Bemerkungen»",
+   "positions": [
+    {
+     "code": "6206.56",
+     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6217.56",
+     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6237.56",
+     "designation": "Seltene metabolische und endokrine Krankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6247.56",
+     "designation": "Seltene erbliche Tumorkrankheiten welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV. f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6264.56",
+     "designation": "Seltene neurologische Krankheiten, motorische und / oder kognitive Entwicklungsstörungen welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6272.56",
+     "designation": "Seltene Syndrome welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6279.56",
+     "designation": "Seltene Krankheiten Urogenitalsystem, Fertilitätsstörungen, Sterilität welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6287.56",
+     "designation": "Seltene Krankheiten der Sinnesorgane welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.56",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.61",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6299.62",
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener b. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    },
+    {
+     "code": "6500.56",
+     "designation": "Pharmakogenetische Analyse"
+    }
+   ]
+  },
+  {
+   "label": "Text geändert: Spalten «Limitationen» und «Kumulierbarkeit»",
+   "positions": [
+    {
+     "code": "1474.10",
+     "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren"
+    }
+   ]
+  }
+ ],
+ "note": {
+  "position": "6299.50",
+  "text": "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11.",
+  "sources": [
+   {
+    "kind": "full_list_pdf",
+    "label": "Analysenliste (PDF)",
+    "edition": "2026-01-01",
+    "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+    "mode": "text",
+    "page": 874,
+    "find": [
+     "MedBG, SR 11.11"
+    ],
+    "occurrence": 0,
+    "position": null,
+    "cells": [],
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=874"
+   },
+   {
+    "kind": "full_list_pdf",
+    "label": "Analysenliste (PDF)",
+    "edition": "2026-07-01",
+    "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+    "mode": "text",
+    "page": 881,
+    "find": [
+     "MedBG, SR 811.11"
+    ],
+    "occurrence": 0,
+    "position": null,
+    "cells": [],
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=881"
+   },
+   {
+    "kind": "full_list_xlsx",
+    "label": "Analysenliste (Arbeitsmappe)",
+    "edition": "2026-01-01",
+    "document_sha256": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+    "mode": "cells",
+    "page": null,
+    "find": [],
+    "occurrence": null,
+    "position": "6299.50",
+    "cells": [
+     "I1227"
+    ],
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/7vzBmkMNe4TR/Analysenliste%20per%201.%20Januar%202026_Excel-Format.xlsx"
+   },
+   {
+    "kind": "full_list_xlsx",
+    "label": "Analysenliste (Arbeitsmappe)",
+    "edition": "2026-07-01",
+    "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+    "mode": "cells",
+    "page": null,
+    "find": [],
+    "occurrence": null,
+    "position": "6299.50",
+    "cells": [
+     "I1228"
+    ],
+    "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+   }
+  ]
+ }
+}

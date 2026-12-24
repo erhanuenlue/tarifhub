@@ -405,11 +405,11 @@ def test_the_brief_s_copy_of_a_text_is_never_shown() -> None:
 def test_a_column_the_cell_reader_does_not_offer_is_reported_open() -> None:
     other = briefs()
     other["4700.00"]["item"]["text_changes"] = [
-        {"column": "Kumulierbarkeit", "from_cell": "K1", "to_cell": "K1", "from_text": "18", "to_text": "13"}
+        {"column": "Resultat", "from_cell": "F1", "to_cell": "F1", "from_text": "18", "to_text": "13"}
     ]
     (block,) = answer(["4700.00"], brief=other).positions
     assert ("notice", "column_not_offered") in shape(block)
-    assert block.elements[1].column == "Kumulierbarkeit"
+    assert block.elements[1].column == "Resultat"
 
 
 # --- the fixed order and the notices, with no approval -------------------------------------
@@ -1076,6 +1076,20 @@ def test_the_console_knows_the_same_notice_codes_with_the_same_fixed_texts() -> 
     assert block is not None
     assert dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == ea.NOTICES
     assert set(typing.get_args(ea.NoticeCode)) == set(ea.NOTICES)
+
+
+@pytest.mark.parametrize("name,held", [("FIXED_NOTICES", ea.FIXED), ("DIFFERENCE_TEXTS", ea.DIFFERENCE_TEXTS)])
+def test_the_console_knows_the_same_headings_of_the_fixed_notices_and_the_same_differences(name, held) -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    block = re.search(rf"export const {name}\b.*?= \{{(.*?)\n\}}", console, re.S)
+    assert block is not None and dict(re.findall(r'^\s*(\w+): "([^"]*)",$', block.group(1), re.M)) == held
+
+
+def test_the_console_knows_the_same_kinds_of_a_link() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    block = re.search(r"const BridgeSchema = z\.strictObject\(\{\s*kind: z\.enum\(\[(.*?)\]\)", console, re.S)
+    assert block is not None
+    assert tuple(re.findall(r'"(\w)"', block.group(1))) == typing.get_args(ea.Bridge.model_fields["kind"].annotation)
 
 
 # --- the overview: the parts the recorded answers do not reach --------------------------------------

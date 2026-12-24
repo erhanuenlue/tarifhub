@@ -115,6 +115,10 @@ freigegeben hat, und keine unabhängige Messung.** Es ersetzt kein früheres. Al
 
 Die Punkte stammen aus Erhans neuem Urteil. In PR #261 ist keiner umgesetzt.
 
+*Nachtrag vom 24. Dezember 2026:* Der erste Punkt ist umgesetzt. Was der Teil «Beide Positionen» zitiert, steht darunter nicht noch einmal ganz, an
+seiner Stelle steht eine Zeile, die dorthin verweist ([2026-12-24](2026-12-24-all-changed-positions.md)). Erhans Urteile auf dieser Seite galten der früheren
+Anzeige und bleiben unverändert.
+
 | Was Erhan nennt | Antwort | Heute |
 | --- | --- | --- |
 | Der BAG-Satz, der dreimal steht, soll nur beim Zusammenhang bleiben. | Paar | «Basierend auf dem per 1. Juli 2025 …» steht im Teil zum Paar (Z34), als Grund bei 1368.00 (Z22) und als Folge bei 4700.00 (Z14). |

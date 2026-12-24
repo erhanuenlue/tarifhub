@@ -20,12 +20,18 @@ the object holds only
   could not be put before the author, by class (no visible link to the position, the page check
   failed, the cut or the place is not certain). A role notice carries that state as its case.
 
+Since 24 December 2026 every one of the changed positions has its approvals, in a second file beside the
+one of the four prepared positions (``merged``). Its rows bind more: the change's values or text hashes,
+sentences that stand together or not at all, and a note about the files of the BAG that a sentence needs
+beside it. Its fixed notices (``FIXED``) say what the commentary does not, or what the files print
+differently, each only from an approved entry whose proof is read again for the answer.
+
 What the answer says first (``Overview``) is derived from these elements: a name per position and short
-statements in six fixed forms, each with the approved sentences it rests on. A sentence worded in
+statements in seven fixed forms, each with the approved sentences it rests on. A sentence worded in
 another way than a form expects gives no statement and stands below like every other.
 
-The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``; the pair's
-elements last; each block's check after its elements. Within one role the sentences stand in the
+The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``, a note about the
+files before the entry into force; the pair's elements last; each block's check after its elements. Within one role the sentences stand in the
 order of the commentary (``_place``), whatever the order of their rows. One exception: the reasons of
 a changed value begin with the sentence that names both its values (``_own_step_first``). The console
 draws the overview and the pair's block before the positions. Which sentences were found,
@@ -42,9 +48,9 @@ import hashlib
 import re
 from collections.abc import Callable, Mapping, Sequence
 from decimal import Decimal, InvalidOperation
-from typing import Annotated, Literal
+from typing import Annotated, Any, ClassVar, Literal, NamedTuple, Protocol
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 import evidence_cut
 
@@ -55,10 +61,11 @@ SEARCH_K = 10
 MODEL = "ohne Modell"
 # the columns the workbook cell reader offers (analyst_api._ROW_COLUMNS): a text change of another
 # column has no original to open here, so it is reported as open
-READABLE_COLUMNS = ("Bezeichnung", "Limitationen", "Bemerkungen")
-ROLES = ("grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte")
+READABLE_COLUMNS = ("Bezeichnung", "Limitationen", "Bemerkungen", "Kumulierbarkeit", "Gynäkologie und Geburtshilfe")
+ROLES = ("grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte")
 ROLE_HEADINGS = {
     "grund": "Grund der Änderung",
+    "beschreibung": "So beschreibt der Kommentar die Änderung",
     "inkrafttreten": "Inkrafttreten",
     "folge": "Folge und weiteres Vorgehen laut Kommentar",
     "zusammenhang": "Zusammenhang der beiden Positionen",
@@ -96,6 +103,10 @@ NOTICES = {
     "pair_withheld": "Zusammenhang zurückgehalten: eine Position ist veraltet",
     "pair_missing": "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich",
     "search_unavailable": "Suche nicht ausgeführt",
+    "described_only": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+    "not_named": "Der Kommentar des BAG zum 1. Juli 2026 nennt diese Position nicht und erklärt diese Änderung nicht.",
+    "amendment_prints_old": "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei.",
+    "workbook_only": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
 }
 NoticeCode = Literal[
     "comparison_stale",
@@ -113,7 +124,31 @@ NoticeCode = Literal[
     "pair_withheld",
     "pair_missing",
     "search_unavailable",
+    "described_only",
+    "not_named",
+    "amendment_prints_old",
+    "workbook_only",
 ]
+# the fixed notices Erhan approved word for word on his two sheets of 24 December 2026, with the heading each
+# stands under. They stand in an answer only from an approved entry of the approvals (``_fixed_holds``)
+FIXED = {
+    "described_only": "Grund der Änderung",
+    "not_named": "Grund der Änderung",
+    "amendment_prints_old": "Hinweis zu den Dateien des BAG",
+    "workbook_only": "Hinweis zu den Dateien des BAG",
+}
+# what the files must print for a note about them, the reference to the act on medical professions (MedBG): the
+# old one without its first digit, or the corrected one. The note at the list of positions (PICKER_NOTE) is one
+OLD_ACT, NEW_ACT = "11.11", "811.11"
+PICKER_NOTE = "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11."
+FILE_PROOFS = {
+    "amendment_prints_old": (("amendment_pdf", "to", OLD_ACT), ("full_list_pdf", "to", NEW_ACT), ("full_list_xlsx", "to", NEW_ACT)),
+    "workbook_only": (("full_list_xlsx", "from", OLD_ACT), ("full_list_pdf", "from", NEW_ACT)),
+    "pdf_only": (
+        ("full_list_pdf", "from", OLD_ACT), ("full_list_pdf", "to", NEW_ACT),
+        ("full_list_xlsx", "from", NEW_ACT), ("full_list_xlsx", "to", NEW_ACT),
+    ),
+}
 # the state of the check of one target's commentary sentences (``Check``), a closed list: the
 # block states it once, each role notice of that block carries it as its case. It speaks of the rows
 # of that target («hierzu»), never of the whole sheet, and never says that an answer is complete against
@@ -164,6 +199,9 @@ SECTION_BRIDGE_LIMIT = (
     "Satz allein von dieser Position spricht."
 )
 _SHA = re.compile(r"[0-9a-f]{64}")
+_REFERENCE = re.compile(r"MedBG[,;] SR (\d+\.\d+)\)")  # as the list, the amendment and the workbook print it
+# bridge g: the sentence that names the missing digit and the corrected reference, and the change it must be
+_CORRECTION = ("Ziffer 8", f"SR {NEW_ACT}")
 
 
 class NoModel:
@@ -193,9 +231,21 @@ class _Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+class _Later(_Strict):
+    """An element with fields added after answers had been recorded: such a field is in the answer only where
+    it holds something, never as null, so an answer without it stays byte for byte what it was."""
+
+    LATER: ClassVar[tuple[str, ...]] = ()
+
+    @model_serializer(mode="wrap")
+    def _only_what_is_there(self, handler: Any) -> dict:
+        out = handler(self)
+        return {k: v for k, v in out.items() if k not in self.LATER or v}
+
+
 class ChangeId(_Strict):
-    """One change of one position between two editions: the field, ``tax_points`` or
-    ``text:<column>``."""
+    """One change of one position between two editions: the field, ``tax_points``, ``text:<column>`` or
+    ``added`` (new in the later edition)."""
 
     position: str
     field: str
@@ -255,6 +305,27 @@ class ValueCard(_Strict):
     sources: list[SourceRef]
 
 
+class NewCard(_Strict):
+    """A position the later edition lists for the first time: its tax points there, never a step from nothing."""
+
+    kind: Literal["new"] = "new"
+    position: str
+    change: ChangeId
+    unit: Literal["TP"] = "TP"
+    state: Literal["neu in der Liste"] = "neu in der Liste"
+    value: str
+    from_edition: str
+    to_edition: str
+    frozen: list[FrozenRecord]
+    sources: list[SourceRef]
+
+    @model_validator(mode="after")
+    def _added(self) -> NewCard:
+        if self.change.field != "added" or self.change.position != self.position:
+            raise ValueError("a new position's change is its admission")
+        return self
+
+
 # a word of a text cell: letters and digits, joined by a stop, hyphen, slash or comma inside
 # (01.02.2026, B-CH, 42,5, www.bag.admin.ch/ref), or one sign of punctuation
 _WORD = re.compile(r"[^\W_]+(?:[.\-/,][^\W_]+)*|[^\w\s]|_")
@@ -264,6 +335,8 @@ MAX_RUNS, MAX_RUN_WORDS = 3, 6
 DIFFERENCE_TEXTS = {
     "several": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
     "same_words": "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+    "filled": "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
+    "emptied": "In der späteren Fassung ist die Zelle leer: der ganze Text ist weggefallen",
 }
 
 
@@ -287,7 +360,7 @@ class TextDifference(_Strict):
     """What changed between a text card's two wordings, computed word by word from the two cells
     (``word_difference``): the changed runs where they are few and short, else a fixed statement."""
 
-    state: Literal["runs", "several", "same_words"]
+    state: Literal["runs", "several", "same_words", "filled", "emptied"]
     runs: list[WordRun] = []
     text: str | None = None
     label: Literal["berechnet"] = "berechnet"
@@ -305,7 +378,10 @@ class TextDifference(_Strict):
 def word_difference(before: str, after: str) -> TextDifference:
     """The difference of two wordings by words: a line break or other spacing is none. A run is
     shown as its own cell spells it, its words from the first to the last changed one, spacing
-    made single."""
+    made single. Where one of the two cells is empty, that is the difference."""
+    if bool(before.strip()) != bool(after.strip()):
+        state = "emptied" if before.strip() else "filled"
+        return TextDifference(state=state, text=DIFFERENCE_TEXTS[state])
     a, b = list(_WORD.finditer(before)), list(_WORD.finditer(after))
     matcher = difflib.SequenceMatcher(None, [m.group() for m in a], [m.group() for m in b], autojunk=False)
 
@@ -363,16 +439,26 @@ class SegmentRef(_Strict):
 class Bridge(_Strict):
     """What makes the sentence's link to a position visible to the reader."""
 
-    kind: Literal["a", "b", "c", "d", "e"]
+    kind: Literal["a", "b", "c", "d", "e", "f", "g", "h"]
     position: str
     label: str
     text: str | None = None
     sources: list[SourceRef] = []
 
 
-class CommentaryCard(_Strict):
+def about_of(changes: Sequence[ChangeId]) -> str:
+    """Which of a position's changes a sentence belongs to, for a position that has more than one."""
+    named = [
+        f"die Spalte «{c.field.removeprefix('text:')}»" if c.field.startswith("text:") else "die Taxpunkte" for c in changes
+    ]
+    return f"Betrifft {' und '.join(named)}."
+
+
+class CommentaryCard(_Later):
+    LATER = ("about",)
+
     kind: Literal["commentary"] = "commentary"
-    role: Literal["grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]
+    role: Literal["grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]
     role_heading: str
     positions: list[str]
     changes: list[ChangeId]
@@ -382,15 +468,20 @@ class CommentaryCard(_Strict):
     sources: list[SourceRef]
     approval: str
     found: Literal["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]
+    about: str | None = None  # which change it belongs to, where its position has more than one
 
     @model_validator(mode="after")
     def _heading(self) -> CommentaryCard:
         if self.role_heading != ROLE_HEADINGS[self.role]:
             raise ValueError("a role's heading is fixed")
+        if self.about is not None and self.about != about_of(self.changes):
+            raise ValueError("what a sentence is about is the changes it is approved for")
         return self
 
 
-class Notice(_Strict):
+class Notice(_Later):
+    LATER = ("heading", "sources")
+
     kind: Literal["notice"] = "notice"
     code: NoticeCode
     text: str
@@ -399,11 +490,17 @@ class Notice(_Strict):
     reference: str | None = None  # "Fassung vom 1. Juli 2026": a reference date as what it is
     check: CheckState | None = None  # a role notice's case: the state of its block's check
     check_text: str | None = None
+    heading: str | None = None  # of a notice of FIXED: what it stands under
+    sources: list[SourceRef] = []  # and where to check it; one that says something is absent has none
 
     @model_validator(mode="after")
     def _fixed(self) -> Notice:
         if self.text != NOTICES[self.code]:
             raise ValueError("a notice's text is the fixed one of its code")
+        if self.heading != FIXED.get(self.code):
+            raise ValueError("a fixed notice stands under its own heading, no other has one")
+        if bool(self.sources) != (self.code in FIXED and self.code != "not_named"):
+            raise ValueError("a fixed notice names its places, one that says something is absent has none")
         if self.check is not None and self.code not in _ROLE_NOTICE.values():
             raise ValueError("only a role notice carries the case of its check")
         if self.check_text != (CHECK_STATES[self.check] if self.check is not None else None):
@@ -415,7 +512,7 @@ class Notice(_Strict):
         return self
 
 
-def notice(code: str, check: str | None = None, **where: str | None) -> Notice:
+def notice(code: str, check: str | None = None, **where: Any) -> Notice:
     return Notice(
         code=code, text=NOTICES[code], check=check, check_text=CHECK_STATES[check] if check else None, **where
     )
@@ -468,7 +565,7 @@ def _check_state(counts: CheckCounts) -> str:
     return "incomplete" if open_ else "complete"
 
 
-Element = Annotated[ValueCard | TextCard | CommentaryCard | Notice, Field(discriminator="kind")]
+Element = Annotated[ValueCard | NewCard | TextCard | CommentaryCard | Notice, Field(discriminator="kind")]
 
 
 class Question(_Strict):
@@ -519,12 +616,13 @@ _DAY = r"\d{1,2}\. [A-Za-zä]+ \d{4}"
 STATEMENT_FORMS = {
     "value_changed": rf"(?:Ab dem {_DAY} (?:steigt|sinkt) der Tarif|Der Tarif (?:steigt|sinkt)) um {_TP} Taxpunkte, von {_TP} auf {_TP}\.",
     "value_unchanged": rf"Der Tarif bleibt bei {_TP} Taxpunkten\.",
+    "value_new": rf"(?:Ab dem {_DAY} steht die Position neu in der Analysenliste|Die Position steht neu in der Analysenliste), mit {_TP} Taxpunkten\.",
     "text_changed": rf"(?:Ab dem {_DAY} ändert sich der Text|Der Text ändert sich) in der Spalte «[^»]+»(?:\.|: «[^»]+» wird durch «[^»]+» ersetzt\.)",
     "offset": rf"Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{{4}}\.\d{{2}}, von {_TP} auf {_TP} Taxpunkte\))?\.",
     "total": rf"Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF {_TP} pro Analyse: vorher {_TP} \+ {_TP}, neu {_TP} \+ {_TP} Taxpunkte\.",
     "evaluation": rf"Der Tarif bleibt bis {_DAY} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden\.",
 }
-StatementForm = Literal["value_changed", "value_unchanged", "text_changed", "offset", "total", "evaluation"]
+StatementForm = Literal["value_changed", "value_unchanged", "value_new", "text_changed", "offset", "total", "evaluation"]
 # the forms that hold what code computed: they always carry the word "berechnet", the others never
 COMPUTED_FORMS = ("value_changed", "text_changed", "total")
 # the approved sentences a form rests on, at least; a date ("Ab dem ...") needs one as well
@@ -733,11 +831,82 @@ def value_card(payload: dict, start: str, end: str) -> ValueCard | Notice:
     )
 
 
-# a reader of one workbook row: (document SHA-256, position) -> {column: (cell, text)} or None
+class Originals(Protocol):
+    """The official files of one request, each only while its bytes hold the SHA-256 the manifest names."""
+
+    def document(self, kind: str, edition: str) -> tuple[str, str | None] | None:
+        """The SHA-256 and the address of the edition's one file of this kind, or None."""
+
+    def words(self, document_sha256: str, page: int) -> Sequence[str] | None:
+        """The words of one PDF page in reading order, or None when it cannot be read."""
+
+    def lacks(self, document_sha256: str, position: str) -> bool:
+        """The whole file was read and holds the position nowhere; False where it could not be read."""
+
+
+def new_card(payload: dict, start: str, end: str, files: Originals | None) -> NewCard | Notice:
+    """The card of a position that is new in the later edition, or the fixed notice.
+
+    Its tax points are those of its one frozen record; the amendment and the later list each confirm them,
+    and the number stands neither in the earlier workbook nor in the earlier list, both read whole."""
+    item = payload["item"]
+    position = item["bag_code"]
+    records = [r for r in payload.get("records", []) if r.get("edition") in (start, end)]
+    value = _dec(records[0].get("tax_points")) if len(records) == 1 and records[0]["edition"] == end else None
+    steps = [c for c in item.get("changes", []) if c.get("field") == "tax_points"]
+    refused = notice("value_unconfirmed", position=position)
+    if value is None or files is None or [(c.get("from_value"), _dec(c.get("to_value"))) for c in steps] != [(None, value)]:
+        return refused
+    sources = []
+    for source in ("official_amendment", "list_pdf_to"):
+        check, anchor = _check(payload, source, end), _anchor(payload, source, end)
+        if check is None or anchor is None or check.get("status") != "confirmed":
+            return refused
+        if _dec(check.get("stated")) != value or _dec(anchor.get("stated")) != value:
+            return refused
+        sources.append(_row_source(anchor, position))
+    for kind in ("full_list_xlsx", "full_list_pdf"):
+        earlier = files.document(kind, start)
+        if earlier is None or not files.lacks(earlier[0], position):
+            return refused
+    return NewCard(
+        position=position,
+        change=ChangeId(position=position, field="added", from_edition=start, to_edition=end),
+        value=records[0]["tax_points"],
+        from_edition=start,
+        to_edition=end,
+        frozen=_frozen(payload, start, end),
+        sources=sources,
+    )
+
+
+# a reader of one workbook row: (document SHA-256, position) -> {column: (cell, text)} or None. An empty text
+# is a cell the file holds without a value; None a cell it does not hold: that one confirms nothing
 RowReader = Callable[[str, str], Mapping[str, tuple[str, str | None]] | None]
 # a reader of one PDF page's lines of words (pdftotext on the checked bytes): (document SHA-256,
 # page) -> the lines in reading order, or None when the page cannot be read
 PageLines = Callable[[str, int], Sequence[Sequence[str]] | None]
+
+
+def _sides(payload: dict, change: dict, start: str, end: str, rows: RowReader) -> list[tuple[dict, str, str]]:
+    """The two cells of a text change as the workbooks hold them, each with its anchor, or [] where one is
+    not confirmed. A cell is empty only where the workbook holds it without a value and the brief says so too."""
+    column, sides = change.get("column") or "", []
+    if not {"from_text", "to_text"} <= set(change):
+        return []  # a brief that does not say what stood there says nothing of an empty cell
+    for edition, cell, said in (
+        (start, change.get("from_cell"), change.get("from_text")),
+        (end, change.get("to_cell"), change.get("to_text")),
+    ):
+        anchor = _anchor(payload, "workbook", edition)
+        row = rows(anchor["document_sha256"], payload["item"]["bag_code"]) if anchor else None
+        held = (row or {}).get(column)
+        if anchor is None or held is None or held[0] != cell or held[1] is None:
+            return []
+        if bool(held[1].strip()) != bool((said or "").strip()):
+            return []
+        sides.append((anchor, cell, held[1]))
+    return sides
 
 
 def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[TextCard | Notice]:
@@ -753,15 +922,7 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
         if column not in READABLE_COLUMNS:
             out.append(notice("column_not_offered", position=position, column=column))
             continue
-        sides = []
-        for edition, cell in ((start, change.get("from_cell")), (end, change.get("to_cell"))):
-            anchor = _anchor(payload, "workbook", edition)
-            row = rows(anchor["document_sha256"], position) if anchor else None
-            held = (row or {}).get(column)
-            if anchor is None or held is None or held[0] != cell or held[1] is None:
-                sides = []
-                break
-            sides.append((anchor, cell, held[1]))
+        sides = _sides(payload, change, start, end, rows)
         if len(sides) != 2 or _norm(sides[0][2]) == _norm(sides[1][2]):
             out.append(notice("text_unconfirmed", position=position, column=column))
             continue
@@ -777,25 +938,23 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
                 from_text=sides[0][2],
                 to_text=sides[1][2],
                 difference=word_difference(sides[0][2], sides[1][2]),
-                sources=[
-                    *printed,
-                    *(
-                        SourceRef(
-                            kind="full_list_xlsx",
-                            label=SOURCE_LABELS["full_list_xlsx"],
-                            edition=a["edition"],
-                            document_sha256=a["document_sha256"],
-                            mode="cells",
-                            position=position,
-                            cells=[c],
-                            bag_url=a.get("bag_url"),
-                        )
-                        for a, c, _ in sides
-                    ),
-                ],
+                sources=[*printed, *(_cell_source(a, position, c) for a, c, _ in sides)],
             )
         )
     return out
+
+
+def _cell_source(anchor: dict, position: str, cell: str) -> SourceRef:
+    return SourceRef(
+        kind="full_list_xlsx",
+        label=SOURCE_LABELS["full_list_xlsx"],
+        edition=anchor["edition"],
+        document_sha256=anchor["document_sha256"],
+        mode="cells",
+        position=position,
+        cells=[cell],
+        bag_url=anchor.get("bag_url"),
+    )
 
 
 def _amendment_row(payload: dict, end: str) -> list[SourceRef]:
@@ -815,9 +974,12 @@ def _norm(text: str) -> str:
 
 
 def changes(payload: dict, start: str, end: str) -> list[ChangeId]:
-    """The changes an approval can be bound to: the tax points the brief steps, each text change."""
+    """The changes an approval can be bound to: its admission for a position new in the later edition, else
+    the tax points the brief steps, each text change."""
     item = payload["item"]
     position = item["bag_code"]
+    if item.get("status") == "added":
+        return [ChangeId(position=position, field="added", from_edition=start, to_edition=end)]
     out = []
     if any(s.get("edition") == end for s in item.get("tax_point_steps", [])):
         out.append(ChangeId(position=position, field="tax_points", from_edition=start, to_edition=end))
@@ -834,8 +996,169 @@ def changes(payload: dict, start: str, end: str) -> list[ChangeId]:
 
 
 # --------------------------------------------------------------------------- #
+# Two approvals files: the prepared positions' and the one of every other changed position
+# --------------------------------------------------------------------------- #
+
+# the one thing the second file may change in the first (Erhan's answer N8 of 24 December 2026): these two rows
+# stand as a description, not as a reason
+REPLACEABLE = frozenset({"Z26", "Z28"})
+_SAME = ("comparison_key", "target", "text_sha256", "segments", "changes", "bridges")
+# all that such a row holds: a field beside these could keep the sentence away, which is more than its role
+_REPLACING = frozenset({*_SAME, "row_id", "sheet", "question", "status", "role", "bound", "replaces"})
+
+
+def second_problem(first: Mapping, second: object) -> str | None:
+    """Why the second file grants nothing, or None. It may name no position of the first file in a row, a
+    fixed notice or a target, except for the two rows that replace Z26 and Z28: both or none, each equal to
+    the row it replaces in everything but the role. And each of its rows and notices is bound to the content of
+    exactly the changes it names."""
+    if not isinstance(second, dict) or second.get("schema") != APPROVALS_SCHEMA:
+        return "not an approvals file"
+    if second.get("comparison_key") != first.get("comparison_key"):
+        return "another comparison than the first file's"
+    entries = [second.get("rows"), second.get("notices") or [], second.get("targets") or []]
+    if not all(isinstance(e, list) for e in entries) or not all(isinstance(r, dict) for e in entries[:2] for r in e):
+        return "rows, notices and targets are lists"
+    rows, notices, targets = entries
+    old = {r["row_id"]: r for r in first.get("rows") or []}
+    prepared = {p for t in [*(first.get("targets") or []), *(r.get("target") or [] for r in old.values())] for p in t}
+    ids = [r.get("row_id") for r in [*rows, *notices]]
+    if not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids) or set(ids) & set(old):
+        return "every row has an ID of its own"
+    if any(set(t) & prepared for t in [*targets, (second.get("picker_note") or {}).get("target") or []]):
+        return "a target names a position of the first file"
+    for r in [*rows, *notices]:
+        fields = [c.get("field") for c in r.get("changes") or []]
+        if not fields or fields != [b.get("field") for b in r.get("bound") or []]:
+            return f"{r['row_id']} is not bound to the change it names"
+
+    def positions(r: dict) -> set:
+        return {*(r.get("target") or []), *(x.get("position") for x in [*(r.get("changes") or []), *(r.get("bridges") or [])])}
+
+    replaced = {}
+    for r in rows:
+        if "replaces" not in r:
+            if positions(r) & prepared:
+                return f"{r['row_id']} names a position of the first file"
+            continue
+        was = old.get(r["replaces"])
+        if r["replaces"] not in REPLACEABLE or was is None or r["replaces"] in replaced:
+            return f"{r['row_id']} replaces a row that may not be replaced"
+        if (was.get("status"), was.get("role"), r.get("status"), r.get("role")) != ("approved", "grund", "approved", "beschreibung"):
+            return f"{r['row_id']} changes more than a reason into a description"
+        if set(r) != _REPLACING or any(r.get(k) != was.get(k) for k in _SAME):
+            return f"{r['row_id']} differs from the row it replaces in more than its role"
+        replaced[r["replaces"]] = r["row_id"]
+    if replaced and set(replaced) != REPLACEABLE:
+        return "one of the two replaced rows is missing"
+    beside = {tuple(old[z]["target"]): i for z, i in replaced.items()}
+    for n in notices:
+        row_id = beside.get(tuple(n.get("target") or []))
+        own = positions(n) == set(n.get("target") or []) and n.get("code") == "described_only" and n.get("needs") == [row_id]
+        if positions(n) & prepared and (row_id is None or not own):
+            return f"{n['row_id']} names a position of the first file"
+    return None
+
+
+def merged(first: Mapping, second: object) -> Mapping:
+    """The approvals of both files: the first's rows, the two the second replaces in their place, then the
+    second's own. A second file with a problem (``second_problem``) grants nothing at all."""
+    if second is None or second_problem(first, second) is not None:
+        return first
+    instead = {r["replaces"]: r for r in second["rows"] if "replaces" in r}
+    return {
+        **first,
+        "targets": [*(first.get("targets") or []), *(second.get("targets") or [])],
+        "rows": [*(instead.get(r["row_id"], r) for r in first["rows"]), *(r for r in second["rows"] if "replaces" not in r)],
+        "notices": list(second.get("notices") or []),
+        "picker_note": second.get("picker_note"),
+        "top_group": second.get("top_group"),
+    }
+
+
+# --------------------------------------------------------------------------- #
 # Approvals: read from the approvals file, valid only while every bound value still holds
 # --------------------------------------------------------------------------- #
+
+
+class Evidence(NamedTuple):
+    """What the rows of the second file are checked against besides the passages: the printed pages, the
+    official files, and per change of the asked positions its two sides as both sources hold them."""
+
+    lines: PageLines | None = None
+    files: Originals | None = None
+    states: Mapping[str, tuple[str | None, str | None]] = {}
+    cells: Mapping[str, tuple[SourceRef, ...]] = {}
+
+
+def evidence_of(  # noqa: PLR0913 - the briefs and the readers of one answer
+    payloads: Sequence[dict], start: str, end: str, rows: RowReader, lines: PageLines | None, files: Originals | None
+) -> Evidence:
+    """The current state of every change of these positions: the confirmed values, or the two texts where the
+    brief and the workbooks hold the same ones (None for an empty cell). A change that is not confirmed has
+    no state, so nothing bound to it holds."""
+    states: dict[str, tuple[str | None, str | None]] = {}
+    cells: dict[str, tuple[SourceRef, ...]] = {}
+    for payload in payloads:
+        position = payload["item"]["bag_code"]
+        texts = {f"text:{t.get('column')}": t for t in payload["item"].get("text_changes", [])}
+        for change in changes(payload, start, end):
+            if change.field == "added":
+                card = new_card(payload, start, end, files)
+                if isinstance(card, NewCard):
+                    states[change.key] = (None, card.value)
+            elif change.field == "tax_points":
+                card = value_card(payload, start, end)
+                if isinstance(card, ValueCard):
+                    states[change.key] = (card.from_value, card.to_value)
+            else:
+                said = texts[change.field]
+                sides = _sides(payload, said, start, end, rows)
+                if sides and [t or None for *_, t in sides] == [said.get("from_text") or None, said.get("to_text") or None]:
+                    states[change.key] = (sides[0][2] or None, sides[1][2] or None)
+                    cells[change.key] = tuple(_cell_source(a, position, c) for a, c, _ in sides)
+    return Evidence(lines, files, states, cells)
+
+
+def _digest(text: str | None) -> str | None:
+    return None if text is None else hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _bound_holds(entry: dict, evidence: Evidence) -> bool:
+    """Every change the entry names is still the one it was approved for: the same values, or texts of the
+    same SHA-256."""
+    bound = {b.get("field"): b for b in entry.get("bound") or []}
+    named = [ChangeId(**c) for c in entry.get("changes") or []]
+    if not named or len(named) != len(bound) or {c.field for c in named} != set(bound):
+        return False
+    for change in named:
+        state, was = evidence.states.get(change.key), bound[change.field]
+        if state is None:
+            return False
+        if change.field.startswith("text:"):
+            if set(was) != {"field", "before_sha256", "after_sha256"}:
+                return False
+            if [_digest(t) for t in state] != [was["before_sha256"], was["after_sha256"]]:
+                return False
+        elif set(was) != {"field", "before", "after"} or [_dec(v) for v in state] != [_dec(was["before"]), _dec(was["after"])]:
+            return False
+    return True
+
+
+def _link_on_page(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
+    """The pages still spell what the link of a second-file row rests on: the section's title and the other
+    sentence. (The number a footnote lists is looked up by its own rule, _footnote_bridge_holds.)"""
+    parts = [*(bridge.get("heading") or []), *((bridge.get("segments") or []) if bridge.get("kind") != "f" else [])]
+    return all(_segment_holds(s, records) and _on_page(s, records, lines) for s in parts)
+
+
+def _on_page(seg: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
+    """The page still spells the part, at the occurrence the approval names."""
+    page = lines(seg["document_sha256"], seg["page"]) if lines else None
+    if page is None:
+        return False
+    text = records[seg["passage_id"]]["text"][seg["start"] : seg["end"]]
+    return len(evidence_cut.spelled([w for line in page for w in line], text)) > seg["occurrence"]
 
 
 def _segment_holds(seg: dict, records: Mapping[str, dict]) -> bool:
@@ -909,12 +1232,45 @@ def _text(segments: Sequence[dict], records: Mapping[str, dict]) -> str:
     return " ".join(records[s["passage_id"]]["text"][s["start"] : s["end"]] for s in segments)
 
 
-def _carries(bridge: dict, text: str, rows: RowReader) -> bool:
-    """The other sentence of a bridge d or e still carries the position: its number (a), or the
-    designation the workbook row holds now in the bound cell (c)."""
+def _left_out(segments: Sequence[dict], records: Mapping[str, dict]) -> list[bool] | None:
+    """Of parts that stand on lines of their own (a table's introduction, header and row): before each but the
+    first, whether text between it and the one before is left out. None where they are not of one passage in
+    its order."""
+    out = []
+    for left, right in zip(segments, segments[1:], strict=False):
+        if left["passage_id"] != right["passage_id"] or left["end"] > right["start"]:
+            return None
+        out.append(bool(records[left["passage_id"]]["text"][left["end"] : right["start"]].strip()))
+    return out
+
+
+def _corrects(sentence: str, change: ChangeId | None, evidence: Evidence) -> bool:
+    """Bridge g: the sentence names the missing digit and the corrected reference, and the position's own text
+    change is exactly that correction, one run of words, read from the two workbooks."""
+    before, after = evidence.states.get(change.key, (None, None)) if change else (None, None)
+    if before is None or after is None or not all(part in sentence for part in _CORRECTION):
+        return False
+    return word_difference(before, after).runs == [WordRun(before=OLD_ACT, after=NEW_ACT)]
+
+
+def _text_change(row: dict) -> ChangeId | None:
+    """The one text change a row is approved for, or None."""
+    named = [ChangeId(**c) for c in row.get("changes") or []]
+    return named[0] if len(named) == 1 and named[0].field.startswith("text:") else None
+
+
+def _carries(
+    bridge: dict, text: str, rows: RowReader, row: dict | None = None, evidence: Evidence = Evidence()
+) -> bool:
+    """The other sentence of a bridge d or e still carries the position: its number (a), the
+    designation the workbook row holds now in the bound cell (c), or the correction that is the
+    position's own change (g, of a section bridge only)."""
     position = bridge.get("position")
     if bridge.get("carries") == "a":
         return position in text
+    if bridge.get("carries") == "g" and bridge.get("kind") == "e":
+        change = _text_change(row or {})
+        return change is not None and change.position == position and _corrects(text, change, evidence)
     if bridge.get("carries") == "c":
         cell = bridge.get("cell") or {}
         held = rows(cell.get("document_sha256") or "", position)
@@ -928,12 +1284,49 @@ def _carries(bridge: dict, text: str, rows: RowReader) -> bool:
     return False
 
 
-def _section_bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
-    """Bridge e still holds: the bridge sentence and the section's title hold (span and hash), both
+def _chapter_before(title: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
+    """Before the section's title its passage holds the title of the chapter and nothing else: on the page,
+    whole lines right above the line that begins with the section's number spell exactly that text, which
+    begins with the chapter's number."""
+    before = records[title["passage_id"]]["text"][: title["start"]].split()
+    section = title["section"]
+    page = lines(title["document_sha256"], title["page"]) if lines else None
+    if not page or len(before) < 2 or before[0] != f"{section.split('.')[0]}.":
+        return False
+    for at in (i for i, line in enumerate(page) if line and line[0] == section):
+        above: list[str] = []
+        for line in reversed(page[:at]):
+            above = [*line, *above]
+            if len(above) >= len(before):
+                break
+        if above == before:
+            return True
+    return False
+
+
+def _heading_of(
+    title: Sequence[dict], beside: Sequence[dict], section: str, records: Mapping[str, dict], lines: PageLines | None
+) -> str | None:
+    """The section's title, where the segments are exactly the one its passages record, at the start of a
+    passage or right behind the chapter's title; else None."""
+    heading = _text(title, records)
+    named = {_norm(f"{section} {records[s['passage_id']].get('section_title') or ''}") for s in (*title, *beside)}
+    if named != {_norm(heading)}:
+        return None
+    if title[0]["start"] != 0 and not (len(title) == 1 and _chapter_before(title[0], records, lines)):
+        return None
+    return heading
+
+
+def _section_bridge_holds(
+    bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader, evidence: Evidence = Evidence()
+) -> bool:
+    """Bridge e or h still holds: the bridge sentence and the section's title hold (span and hash), both
     lie in the approved sentence's own document and section, the title is that section's title as
-    its passages record it and still names no position, the bridge sentence is another sentence
-    than the approved one, and it still carries the number or the designation the workbook row
-    holds now."""
+    its passages record it, the bridge sentence is another sentence than the approved one, and it
+    still carries the position. Of e the title names no position, and the number, the designation the
+    workbook row holds now or the position's own correction carries it; of h the title names another
+    position, never this one, and the number carries it."""
     segs, title = bridge.get("segments") or [], bridge.get("heading") or []
     if not segs or not title or not all(_segment_holds(s, records) for s in (*segs, *title)):
         return False
@@ -947,26 +1340,62 @@ def _section_bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], 
     ):
         return False  # the approved sentence is no bridge to itself
     (section,) = {s for _, s in own}
-    heading = _text(title, records)
-    named = {
-        _norm(f"{section} {records[s['passage_id']].get('section_title') or ''}")
-        for s in (*title, *segs, *row["segments"])
-    }
-    if title[0]["start"] != 0 or named != {_norm(heading)} or POSITION_NUMBER.search(heading):
+    heading = _heading_of(title, [*segs, *row["segments"]], section, records, evidence.lines)
+    if heading is None or (bridge.get("lines") and _left_out(segs, records) is None):
         return False
-    return _carries(bridge, _text(segs, records), rows)
+    others = POSITION_NUMBER.findall(heading)
+    if bridge.get("kind") == "h":
+        return bool(others) and bridge.get("position") not in others and bridge.get("carries") == "a" and (
+            _carries(bridge, _text(segs, records), rows)
+        )
+    return not others and _carries(bridge, _text(segs, records), rows, row, evidence)
 
 
-def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader) -> bool:
+def _footnote_bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], evidence: Evidence) -> bool:
+    """Bridge f still holds: the title of the sentence's own section carries, on its page, the verified call of
+    a footnote, and that footnote, printed on the same page and stored with the section, lists the position."""
+    title, listed = bridge.get("heading") or [], bridge.get("segments") or []
+    if len(title) != 1 or len(listed) != 1 or not all(_segment_holds(s, records) for s in (*title, *listed)):
+        return False
+    own = {(s.get("document_sha256"), s.get("section")) for s in row["segments"]}
+    if own != {(title[0]["document_sha256"], title[0]["section"])} or own != {(listed[0]["document_sha256"], listed[0]["section"])}:
+        return False
+    if _heading_of(title, row["segments"], title[0]["section"], records, evidence.lines) is None:
+        return False
+    page = evidence.lines(title[0]["document_sha256"], title[0]["page"]) if evidence.lines else None
+    words = [w for line in page or [] for w in line]
+    calls = evidence_cut.calls_in(words, _text(title, records))
+    if str(bridge.get("call")) not in calls or listed[0]["page"] != title[0]["page"]:
+        return False
+    if listed[0]["passage_id"].rsplit("/", 1)[-1] != f"fn{bridge['call']}":
+        return False
+    position = bridge.get("position")
+    return (
+        _text(listed, records) == position
+        and position in POSITION_NUMBER.findall(records[listed[0]["passage_id"]]["text"])
+        and _on_page(listed[0], records, lambda sha, at: [[w.rstrip(".,") for w in words]])
+    )
+
+
+def _bridge_holds(
+    bridge: dict, row: dict, records: Mapping[str, dict], rows: RowReader, evidence: Evidence = Evidence()
+) -> bool:
     """A bridge still shows its link: the number in the sentence (a), a heading that names the
     position (b), the workbook row's designation in the sentence (c), the adjacent sentence that
-    carries a or c (d), or another sentence of a section whose title names no position that
-    carries a or c (e)."""
+    carries a or c (d), another sentence of a section whose title names no position that
+    carries the position (e), a footnote of the section's title that lists it (f), the correction the
+    sentence names and the position's text shows (g), or another sentence that names it in a section
+    whose title names another position (h, only where the approval says so: no rule offers it)."""
     position = bridge.get("position")
     sentence = _text(row["segments"], records)
     kind = bridge.get("kind")
-    if kind == "e":
-        return _section_bridge_holds(bridge, row, records, rows)
+    if kind in ("e", "h"):
+        return _section_bridge_holds(bridge, row, records, rows, evidence)
+    if kind == "f":
+        return _footnote_bridge_holds(bridge, row, records, evidence)
+    if kind == "g":
+        change = _text_change(row)
+        return change is not None and change.position == position and _corrects(sentence, change, evidence)
     if kind == "a":
         return position in sentence
     if kind == "b":  # the title of the sentence's own section
@@ -999,14 +1428,27 @@ def _bridge_holds(bridge: dict, row: dict, records: Mapping[str, dict], rows: Ro
     return False
 
 
-def valid(  # noqa: PLR0913 - the row and what it is bound to
+def _later_rule(row: dict) -> bool:
+    """The row needs a rule that came with the second file (a description, a link of f, g or h, a section
+    title behind its chapter's): such a row must be bound to the content of its change."""
+    bridges = row.get("bridges") or []
+    return (
+        row.get("role") == "beschreibung"
+        or "lines" in row
+        or any(b.get("kind") in ("f", "g", "h") or b.get("carries") == "g" or "lines" in b for b in bridges)
+        or any(s.get("start") != 0 for b in bridges for s in (b.get("heading") or [])[:1])
+    )
+
+
+def valid(  # noqa: PLR0913 - the row and what it is bound to, one refusal per rule
     row: dict, *, key: str, records: Mapping[str, dict], rows: RowReader, asked: list[str],
-          current_changes: Mapping[str, ChangeId]) -> bool:
+          current_changes: Mapping[str, ChangeId], evidence: Evidence = Evidence()) -> bool:
     """Whether an approved row may stand in this answer: its comparison, its target (the asked
     single position or exactly the asked pair), its role (``Zusammenhang`` only for a pair, a pair
     only ``Zusammenhang`` or ``Vorgeschichte``), every bound change still a change of the brief,
     every segment's span and hash, the hash of the whole sentence they make, and one holding
-    bridge per position."""
+    bridge per position. A row of the second file is bound to more: the values or texts of its changes,
+    and the page that spells it."""
     if row.get("status") != "approved" or row.get("comparison_key") != key:
         return False
     target = sorted(row.get("target") or [])
@@ -1029,10 +1471,103 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to
         return False
     if hashlib.sha256(_text(segments, records).encode("utf-8")).hexdigest() != row.get("text_sha256"):
         return False  # the approved sentence whole: no part of it left out, none swapped in
+    if "bound" in row or _later_rule(row):
+        if not _bound_holds(row, evidence) or not all(_on_page(s, records, evidence.lines) for s in segments):
+            return False
+        if "lines" in row and _left_out(segments, records) is None:
+            return False
+        if not all(_link_on_page(b, records, evidence.lines) for b in row.get("bridges") or []):
+            return False
     bridges = row.get("bridges") or []
     if sorted(b.get("position") for b in bridges) != target:
         return False  # one bridge per position of the target
-    return all(_bridge_holds(b, row, records, rows) for b in bridges)
+    return all(_bridge_holds(b, row, records, rows, evidence) for b in bridges)
+
+
+def printed_act(words: Sequence[str], position: str) -> str | None:
+    """The reference to the act on medical professions that the sheet of a position prints on this page, or
+    None: the page's first position number is this position's, and it prints one reference, once."""
+    first = next((w for w in words if POSITION_NUMBER.fullmatch(w)), None)
+    found = _REFERENCE.findall(" ".join(words))
+    return found[0] if first == position and len(found) == 1 else None
+
+
+def file_sources(
+    entry: dict, start: str, end: str, rows: RowReader, files: Originals | None
+) -> list[SourceRef]:
+    """The places of a note about the files of the BAG, or [] where one of them no longer says it: the note
+    names exactly the files of its code, each is the one the manifest serves, and each prints the reference
+    the note claims, read again on its page or in its cell."""
+    proof, named = FILE_PROOFS.get(entry.get("code") or "", ()), entry.get("files") or []
+    if files is None or not proof or len(named) != len(proof):
+        return []
+    (position,) = entry["target"]
+    out = []
+    for (kind, side, act), one in zip(proof, named, strict=True):
+        edition = start if side == "from" else end
+        served = files.document(kind, edition)
+        if (one.get("kind"), one.get("edition"), one.get("prints")) != (kind, edition, act):
+            return []
+        if served is None or served[0] != one.get("document_sha256"):
+            return []
+        sha, url = served
+        if kind == "full_list_xlsx":
+            held = (rows(sha, position) or {}).get("Limitationen")
+            if held is None or held[0] != one.get("cell") or _REFERENCE.findall(_norm(held[1] or "")) != [act]:
+                return []
+            out.append(_cell_source({"edition": edition, "document_sha256": sha, "bag_url": url}, position, held[0]))
+            continue
+        page = one.get("page")
+        words = files.words(sha, page) if isinstance(page, int) else None
+        if words is None or printed_act(words, position) != act:
+            return []
+        out.append(
+            SourceRef(
+                kind=kind,
+                label=SOURCE_LABELS[kind],
+                edition=edition,
+                document_sha256=sha,
+                mode="text",
+                page=page,
+                find=[f"MedBG, SR {act}"],
+                occurrence=0,
+                bag_url=f"{url}#page={page}" if url else None,
+            )
+        )
+    return out
+
+
+def _fixed_holds(  # noqa: PLR0913 - the notice and what it is bound to, one refusal per rule
+    entry: dict, *, question: Question, records: Mapping[str, dict], rows: RowReader,
+    current_changes: Mapping[str, ChangeId], evidence: Evidence,
+) -> list[SourceRef] | None:
+    """The places of a fixed notice where its approval still holds, or None. What it says is proven again: a
+    commentary that only describes has the section that treats the position, one that does not name it holds
+    its number in no passage, and a note about the files has each file printing what it claims."""
+    code, target = entry.get("code"), entry.get("target") or []
+    if entry.get("status") != "approved" or entry.get("comparison_key") != question.comparison_key:
+        return None
+    if code not in FIXED or len(target) != 1 or entry.get("text_sha256") != _digest(NOTICES[code]):
+        return None
+    named = [ChangeId(**c) for c in entry.get("changes") or []]
+    if any(c.key not in current_changes or c.position != target[0] for c in named) or not _bound_holds(entry, evidence):
+        return None
+    if code == "not_named":
+        absent = entry.get("absent_from") or {}
+        there = [r for r in records.values() if r.get("document_sha256") == absent.get("document_sha256")]
+        if not there or absent.get("edition") != question.to_edition or {r["edition"] for r in there} != {question.to_edition}:
+            return None
+        return None if any(target[0] in r["text"] for r in there) else []
+    if code == "described_only":
+        place, bridges = entry.get("segments") or [], entry.get("bridges") or []
+        if not place or not all(_segment_holds(s, records) and _on_page(s, records, evidence.lines) for s in place):
+            return None
+        if [b.get("position") for b in bridges] != target or not all(
+            _bridge_holds(b, entry, records, rows, evidence) and _link_on_page(b, records, evidence.lines) for b in bridges
+        ):
+            return None
+        return [_commentary_source(s, records, _text([s], records)) for s in place]
+    return file_sources(entry, question.from_edition, question.to_edition, rows, evidence.files) or None
 
 
 # --------------------------------------------------------------------------- #
@@ -1101,10 +1636,52 @@ def _commentary_source(seg: dict, records: Mapping[str, dict], text: str) -> Sou
     )
 
 
-def _bridge(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> Bridge:
+def _places(segments: Sequence[dict], records: Mapping[str, dict]) -> list[SourceRef]:
+    return [_commentary_source(s, records, _text([s], records)) for s in segments]
+
+
+def _bridge(
+    bridge: dict, records: Mapping[str, dict], lines: PageLines | None, row: dict | None = None, evidence: Evidence = Evidence()
+) -> Bridge:
     """The bridge as the reader sees it: its heading or its neighbouring sentence stands as the page
     prints it, like the sentence of the card (_printed); each source finds its place by the stored text."""
     position, kind = bridge["position"], bridge["kind"]
+    if kind == "f":
+        title, listed = bridge["heading"], bridge["segments"]
+        return Bridge(
+            kind="f",
+            position=position,
+            label=(
+                f"Der Satz steht in Abschnitt {title[0]['section']} des Kommentars, und die Fussnote {bridge['call']} im Titel "
+                f"dieses Abschnitts zählt unten auf Seite {listed[0]['page']} Positionen auf, darunter {position}."
+            ),
+            text=_printed(title, records, lines),
+            sources=_places([*title, *listed], records),
+        )
+    if kind == "g":
+        change = _text_change(row or {})
+        return Bridge(
+            kind="g",
+            position=position,
+            label=(
+                f"Der Satz nennt die fehlende {_CORRECTION[0]} und {_CORRECTION[1]}, und genau das ist die Änderung in der "
+                f"Spalte «{change.field.removeprefix('text:')}» von {position}: «{OLD_ACT}» wurde zu «{NEW_ACT}»."
+            ),
+            sources=list(evidence.cells[change.key]),
+        )
+    if kind == "h":
+        title, segs = bridge["heading"], bridge["segments"]
+        others = " und ".join(dict.fromkeys(POSITION_NUMBER.findall(_text(title, records))))
+        return Bridge(
+            kind="h",
+            position=position,
+            label=(
+                f"Der Titel von Abschnitt {title[0]['section']} nennt eine andere Position, {others}, aber ein anderer Satz "
+                f"dieses Abschnitts nennt {position} mit der Nummer."
+            ),
+            text=_printed(segs, records, lines),
+            sources=_places([*segs, *title], records),
+        )
     if kind == "a":
         return Bridge(kind="a", position=position, label=f"Die Nummer {position} steht im Satz")
     if kind == "b":
@@ -1158,15 +1735,23 @@ def _bridge(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) 
         title = bridge["heading"]
         heading = _printed(title, records, lines)
         section = title[0]["section"]
+        carried = f"{'Eine Tabelle' if bridge.get('lines') else 'Ein anderer Satz'} dieses Abschnitts nennt {position}{how}."
+        if bridge.get("carries") == "g":
+            change = _text_change(row or {})
+            workbook = list(evidence.cells[change.key])
+            carried = (
+                f"Ein anderer Satz dieses Abschnitts nennt die Korrektur, die bei {position} in der Spalte "
+                f"«{change.field.removeprefix('text:')}» steht: «{OLD_ACT}» wurde zu «{NEW_ACT}»."
+            )
         return Bridge(
             kind="e",
             position=position,
             label=(
                 f"Abschnittsbrücke: Der Titel von Abschnitt {section} «{heading[len(section) + 1 :]}» "
-                f"nennt keine Position. Ein anderer Satz dieses Abschnitts nennt {position}{how}. "
+                f"nennt keine Position. {carried} "
                 f"{SECTION_BRIDGE_LIMIT}"
             ),
-            text=_printed(segs, records, lines),
+            text=_printed(segs, records, lines, "lines" in bridge),
             sources=sentence_sources
             + [
                 _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
@@ -1193,35 +1778,44 @@ def _found(row: dict, search: SearchInfo) -> str:
     return "alle Teile" if hit == parts else ("einzelne Teile" if hit else "kein Teil")
 
 
-def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines | None) -> str:
+def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines | None, on_lines: bool = False) -> str:
     """The approved sentence, or a bridge's heading or neighbouring sentence, as its pages print it
     (evidence_cut.printed: a hyphen the stored passages lost at a line break before a capital stands
     again); the stored text where a page cannot be read. The approval stays bound to the stored text
-    and its hash."""
+    and its hash. ``on_lines``: the parts of a table each on a line of its own, with «…» between two where
+    rows are left out."""
     parts = []
     for s in segs:
         stored = records[s["passage_id"]]["text"][s["start"] : s["end"]]
         page = lines(s["document_sha256"], s["page"]) if lines else None
         parts.append(evidence_cut.printed(page, stored, s.get("occurrence") or 0) if page else stored)
+    if on_lines:
+        cut = _left_out(segs, records) or []
+        return parts[0] + "".join(f"\n…\n{part}" if gap else f"\n{part}" for gap, part in zip(cut, parts[1:], strict=True))
     return " ".join(parts)
 
 
-def _card(row: dict, records: Mapping[str, dict], search: SearchInfo, lines: PageLines | None) -> CommentaryCard:
-    segs = row["segments"]
+def _card(
+    row: dict, records: Mapping[str, dict], search: SearchInfo, evidence: Evidence, several: bool = False
+) -> CommentaryCard:
+    """``several``: the position has more than one change, so the card says which one it belongs to."""
+    segs, lines = row["segments"], evidence.lines
+    named = [ChangeId(**c) for c in row.get("changes") or []]
     return CommentaryCard(
         role=row["role"],
         role_heading=ROLE_HEADINGS[row["role"]],
         positions=sorted(row["target"]),
-        changes=[ChangeId(**c) for c in row.get("changes") or []],
-        text=_printed(segs, records, lines),
+        changes=named,
+        text=_printed(segs, records, lines, "lines" in row),
         segments=[SegmentRef(**{k: s[k] for k in SegmentRef.model_fields}) for s in segs],
-        bridges=[_bridge(b, records, lines) for b in sorted(row["bridges"], key=lambda b: b["position"])],
+        bridges=[_bridge(b, records, lines, row, evidence) for b in sorted(row["bridges"], key=lambda b: b["position"])],
         sources=[
             _commentary_source(s, records, records[s["passage_id"]]["text"][s["start"] : s["end"]])
             for s in segs
         ],
         approval=f"{row.get('sheet')}:{row['row_id']}",
         found=_found(row, search),
+        about=about_of(named) if several and named else None,
     )
 
 
@@ -1245,9 +1839,12 @@ def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dic
     """The state of the check of one target, from the rows the approvals file keeps for it. The
     sheet searched a target that its file names (``targets``) or that has a row there (a file
     written before ``targets`` names none); any other target is not checked, never "nothing
-    found"."""
+    found". The counts are of sentences: a row that a later question put again (``superseded_by``)
+    is counted with that question's row, not beside it."""
     wanted = sorted(target)
     mine = [r for r in approvals.get("rows") or [] if sorted(r.get("target") or []) == wanted]
+    asked_again = {r.get("question") for r in mine}
+    mine = [r for r in mine if not asked_again & set(r.get("superseded_by") or [])]
     covered = [
         sorted(t)
         for t in approvals.get("targets") or []
@@ -1284,8 +1881,8 @@ BriefReader = Callable[[str], dict | None]
 # The one insertion the date's sentence may hold is BAG's own, word for word, as in brief_confirmation.AFFIRMED_ENTRY
 _CODE = r"\d{4}\.\d{2}"
 _IN_FORCE = re.compile(
-    r"Diese Änderung(?:en)?(?:, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt,)? "
-    rf"(?:tritt|treten) per (?P<day>{_DAY}) in Kraft\."
+    r"(?:Diese Änderung(?:en)?(?:, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt,)? "
+    rf"(?:tritt|treten)|Die Änderungen treten) per (?P<day>{_DAY}) in Kraft\."
 )
 _OFFSET = re.compile(
     rf"Basierend auf dem per {_DAY} in Kraft getretenen (?:plausibilisierten )?Tarif von (?P<a>{_TP}) TP für die Position "
@@ -1305,7 +1902,7 @@ _EVALUATION = re.compile(
 _NAMED = re.compile(rf"\bPosition ({_CODE}) «([^»]+)»")
 
 
-def _own_step_first(cards: list[CommentaryCard], value: ValueCard | Notice) -> list[CommentaryCard]:
+def _own_step_first(cards: list[CommentaryCard], value: ValueCard | NewCard | Notice) -> list[CommentaryCard]:
     """The reasons of a changed value begin with the sentence that names the position and both its values.
     The sentences after it follow in the order of the commentary, then those before it, so that none is
     parted from the one it goes on from. Without such a sentence the order of the commentary stands."""
@@ -1316,7 +1913,7 @@ def _own_step_first(cards: list[CommentaryCard], value: ValueCard | Notice) -> l
     return cards[at:] + cards[:at]
 
 
-def _name(value: ValueCard, payload: dict, cards: Sequence[CommentaryCard], rows: RowReader) -> PositionName | None:
+def _name(value: ValueCard | NewCard, payload: dict, cards: Sequence[CommentaryCard], rows: RowReader) -> PositionName | None:
     """The designation of the later workbook, or the name a shown sentence prints beside the number, where
     the designation begins with it."""
     anchor = _anchor(payload, "workbook", value.to_edition)
@@ -1354,10 +1951,19 @@ def _in_force(cards: Sequence[CommentaryCard], change: ChangeId) -> tuple[str, C
     return next(iter(found.items())) if len(found) == 1 else None
 
 
-def _changed(card: ValueCard | TextCard, cards: Sequence[CommentaryCard]) -> Statement:
-    """How one position's tax points or one of its texts changed, with the date where a sentence gives it."""
+def _changed(card: ValueCard | NewCard | TextCard, cards: Sequence[CommentaryCard]) -> Statement:
+    """How one position's tax points or one of its texts changed, or that it is new in the list, with the date
+    where a sentence gives it."""
     date = _in_force(cards, card.change)
     since = f"Ab dem {date[0]}" if date else None
+    if isinstance(card, NewCard):
+        return Statement(
+            form="value_new",
+            positions=[card.position],
+            text=f"{f'{since} steht die Position' if since else 'Die Position steht'} neu in der Analysenliste, mit {card.value} Taxpunkten.",
+            approvals=[date[1].approval] if date else [],
+            sources=[*(date[1].sources if date else []), *card.sources],
+        )
     if isinstance(card, ValueCard):
         step = Decimal(card.to_value) - Decimal(card.from_value)
         verb = "steigt" if step > 0 else "sinkt"
@@ -1433,7 +2039,7 @@ def _kept(
     return []
 
 
-def _evaluations(cards: Sequence[CommentaryCard], values: Mapping[str, ValueCard]) -> list[Statement]:
+def _evaluations(cards: Sequence[CommentaryCard], values: Mapping[str, ValueCard | NewCard]) -> list[Statement]:
     """What is still to come for a position with a confirmed value, as an approved sentence says it."""
     out = []
     for c in cards:
@@ -1461,7 +2067,7 @@ def _overview(  # noqa: PLR0913 - the blocks and what their names and the compan
 ) -> Overview | None:
     """The overview of an answer, from its own cards: per position with a confirmed value its name and what
     changed, then what an approved sentence says of two steps together, then what is still to come."""
-    values = {e.position: e for b in blocks for e in b.elements if isinstance(e, ValueCard)}
+    values = {e.position: e for b in blocks for e in b.elements if isinstance(e, ValueCard | NewCard)}
     if not values:
         return None
     # the pair's own sentences first: they are approved for both positions
@@ -1469,7 +2075,8 @@ def _overview(  # noqa: PLR0913 - the blocks and what their names and the compan
 
     def value_of(position: str) -> ValueCard | None:
         if position in question.positions:
-            return values.get(position)
+            own = values.get(position)
+            return own if isinstance(own, ValueCard) else None
         brief = companion(position) if companion else None
         card = value_card(brief, question.from_edition, question.to_edition) if brief else None
         return card if isinstance(card, ValueCard) else None
@@ -1479,13 +2086,24 @@ def _overview(  # noqa: PLR0913 - the blocks and what their names and the compan
         if isinstance(e, ValueCard) and e.state == "unverändert":
             text = f"Der Tarif bleibt bei {e.to_value} Taxpunkten."
             changed.append(Statement(form="value_unchanged", positions=[e.position], text=text, sources=e.sources))
-        elif isinstance(e, ValueCard | TextCard):
+        elif isinstance(e, ValueCard | NewCard | TextCard):
             changed.append(_changed(e, cards))
     names = (_name(value, briefs[p], cards, rows) for p, value in values.items())
     return Overview(
         names=[n for n in names if n],
         statements=[*changed, *_kept(cards, question.positions, value_of), *_evaluations(cards, values)],
     )
+
+
+def _names(entry: dict, change: ChangeId) -> bool:
+    """The row or notice is approved for this change."""
+    return change.key in {ChangeId(**c).key for c in entry.get("changes") or []}
+
+
+def _notice(entry: dict, sources: list[SourceRef] | None, column: str | None) -> Notice:
+    """An approved fixed notice as it stands in the answer, under its heading and with its places."""
+    code = entry["code"]
+    return notice(code, position=entry["target"][0], column=column, heading=FIXED[code], sources=sources or [])
 
 
 def build(  # noqa: PLR0913 - the answer's inputs, each from one place
@@ -1503,10 +2121,12 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     search: SearchInfo,
     lines: PageLines | None = None,
     companion: BriefReader | None = None,
+    files: Originals | None = None,
 ) -> EvidenceAnswer:
     """The answer to ``question``: every eligible element in the fixed order, nothing else.
     ``lines`` reads the commentary pages, so that a sentence is shown as printed (_printed);
-    ``companion`` the brief of a position not asked that a shown sentence sets against an asked one."""
+    ``companion`` the brief of a position not asked that a shown sentence sets against an asked one;
+    ``files`` the official files, for what a position new in the list and a note about the files rest on."""
     asked = sorted(question.positions)
     start, end = question.from_edition, question.to_edition
     if status.comparison is not None:
@@ -1522,15 +2142,31 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             notices=[notice(status.comparison)],
         )
     withheld = set(status.stale) | set(status.missing)
-    current_changes = {
-        c.key: c
-        for p in asked
-        if p not in withheld and briefs.get(p) is not None
-        for c in changes(briefs[p], start, end)
-    }
+    current = [briefs[p] for p in asked if p not in withheld and briefs.get(p) is not None]
+    current_changes = {c.key: c for payload in current for c in changes(payload, start, end)}
     approved = [r for r in (approvals.get("rows") or []) if r.get("status") == "approved"]
+    fixed = [n for n in (approvals.get("notices") or []) if n.get("status") == "approved"]
+    evidence = Evidence(lines)
+    if any("bound" in r and set(r.get("target") or []) & set(asked) for r in [*approved, *fixed]):
+        evidence = evidence_of(current, start, end, rows, lines, files)
+    by_id = {e.get("row_id"): e for e in [*approved, *fixed]}
 
-    def held(row: dict) -> bool:
+    def quotes_approved(row: dict) -> bool:
+        """A link that shows another sentence shows only one that stands approved at the same position itself, by a
+        link that needs no other sentence: what he refused, or what no longer holds, is quoted nowhere."""
+        others = [b.get("segments") for b in row.get("bridges") or [] if b.get("kind") in ("d", "e", "h")]
+        return "bound" not in row or all(
+            any(r.get("segments") == segs and r.get("target") == row.get("target")
+                and all(b.get("kind") in ("a", "b", "f", "g") for b in r.get("bridges") or []) and itself(r) for r in approved)
+            for segs in others
+        )
+
+    def alone(row: dict) -> bool:
+        return itself(row) and quotes_approved(row)
+
+    def itself(row: dict) -> bool:
+        if "code" in row:
+            return places(row) is not None
         return valid(
             row,
             key=question.comparison_key,
@@ -1538,7 +2174,17 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             rows=rows,
             asked=asked,
             current_changes=current_changes,
+            evidence=evidence,
         )
+
+    def places(entry: dict) -> list[SourceRef] | None:
+        return _fixed_holds(
+            entry, question=question, records=records, rows=rows, current_changes=current_changes, evidence=evidence
+        )
+
+    def held(row: dict) -> bool:
+        """The row or notice holds, and so does everything it may not stand without (``needs``)."""
+        return alone(row) and all(n in by_id and alone(by_id[n]) for n in row.get("needs") or [])
 
     # the search's details of a withheld position are withheld with it
     search = search.model_copy(
@@ -1553,32 +2199,45 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             blocks.append(PositionBlock(position=position, current=False, elements=[notice("position_stale", position=position)]))
             continue
         payload = briefs[position]
-        elements: list = [value_card(payload, start, end), *text_cards(payload, start, end, rows)]
+        added = payload["item"].get("status") == "added"
+        first = new_card(payload, start, end, files) if added else value_card(payload, start, end)
+        elements: list = [first, *text_cards(payload, start, end, rows)]
         own = [r for r in approved if sorted(r.get("target") or []) == [position]]
+        notes = [n for n in fixed if n.get("target") == [position]]
         check = _target_check([position], approvals, held)
-        void = any(not held(r) for r in own)
-        for role in ("grund", "inkrafttreten", "folge", "vorgeschichte"):
+        void = any(not held(r) for r in [*own, *notes])
+        its = changes(payload, start, end)
+        several = len(its) > 1  # then every sentence and notice says which change it belongs to
+        for role in ("grund", "beschreibung", "inkrafttreten", "folge", "vorgeschichte"):
             good = sorted((r for r in own if r.get("role") == role and held(r)), key=_place)
-            if role == "inkrafttreten":
-                for change in changes(payload, start, end):
-                    beside = [
-                        r for r in good if change.key in {ChangeId(**c).key for c in r.get("changes") or []}
-                    ]
-                    if beside:
-                        elements += [_card(r, records, search, lines) for r in beside]
-                    else:
-                        elements.append(
-                            notice(
-                                "no_in_force",
-                                check.state,
-                                position=position,
-                                reference=f"Fassung vom {long_date(end)}",
-                            )
-                        )
-                continue
-            if good:
-                shown = [_card(r, records, search, lines) for r in good]
-                elements += _own_step_first(shown, elements[0]) if role == "grund" else shown
+            shown = [_card(r, records, search, evidence, several) for r in good]
+            if role == "grund":
+                elements += _own_step_first(shown, elements[0])
+                for change in its or [None]:
+                    if good if not several else any(_names(r, change) for r in good):
+                        continue
+                    column = change.field.removeprefix("text:") if several else None
+                    instead = [_notice(n, places(n), column) for n in notes if FIXED[n["code"]] == ROLE_HEADINGS["grund"]
+                               and change is not None and _names(n, change) and held(n)]
+                    elements += instead or [notice("no_reason", check.state, position=position, column=column)]
+            elif role == "inkrafttreten":
+                # a note about the files stands between the reasons and the date
+                elements += [_notice(n, places(n), change.field.removeprefix("text:") if several else None)
+                             for change in its for n in notes if n["code"] in FILE_PROOFS and _names(n, change) and held(n)]
+                elements += [c for r, c in zip(good, shown, strict=True) if any(_names(r, x) for x in its)]
+                elements += [
+                    notice(
+                        "no_in_force",
+                        check.state,
+                        position=position,
+                        column=change.field.removeprefix("text:") if several else None,
+                        reference=f"Fassung vom {long_date(end)}",
+                    )
+                    for change in its
+                    if not any(_names(r, change) for r in good)
+                ]
+            elif shown:
+                elements += shown
             elif role in _ROLE_NOTICE:
                 elements.append(notice(_ROLE_NOTICE[role], check.state, position=position))
         if void:
@@ -1601,7 +2260,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
             void = any(not held(r) for r in mine)
             for role in ("zusammenhang", "vorgeschichte"):
                 good = sorted((r for r in mine if r.get("role") == role and held(r)), key=_place)
-                elements += [_card(r, records, search, lines) for r in good] or [
+                elements += [_card(r, records, search, evidence) for r in good] or [
                     notice(_ROLE_NOTICE[role], check.state)
                 ]
             if void:
