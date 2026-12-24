@@ -1,5 +1,6 @@
 """A local provider for the bounded agent: Ollama behind the Anthropic Messages contract the
-agent loop speaks (ADR-030; the model choice of the feasibility study, Qwen3-4B).
+agent loop speaks (ADR-030). The agent's default model is ``AGENT_DEFAULT_MODEL`` (ADR-033); the
+section reader of an import asks ``DEFAULT_MODEL``, whose name is part of a comparison's key.
 
 The agent loop (``evidence_agent.run_case``) talks to an ``anthropic.Anthropic``
 client and reads the raw JSON of two calls: ``/v1/messages/count_tokens`` and ``/v1/messages``.
@@ -41,7 +42,9 @@ The translation, exactly:
   not sent. Ollama's own ``think`` (a switch or a level of a thinking model) is a setting of the
   transport and is sent only when it is given: without it the request has no such key and the
   model's own default holds. Temperature, seed and ``max_output`` are settings too; their defaults
-  are the values above.
+  are the values above. ``defaults`` names what a tag is asked with when no setting says otherwise:
+  the agent's default model needs ``think`` false (it thinks for minutes otherwise) and more output;
+  every other tag is asked with the values above and without ``think``.
 * **Timing.** Every /api/chat request of a call (its count, each pass) leaves one entry in
   ``local_timing`` beside the message: the durations and token counts as Ollama reports them
   (nanoseconds) and the number of characters the model thought. ``eval_count`` holds thinking and
@@ -62,6 +65,9 @@ from typing import Any
 
 import httpx
 
+# the section reader's model (analyst_api._reader). Its name is part of every stored comparison's key
+# (edition_import.comparison_key), and the approvals of the product page hold under that key alone:
+# another model here means another key and a page without its approved sentences (ADR-035)
 DEFAULT_MODEL = "qwen3:4b-instruct-2507-q4_K_M"
 NUM_CTX = (
     16_384  # Qwen3-4B fits far more; 16k keeps the KV cache near 2.4 GB on a laptop
@@ -70,7 +76,9 @@ MAX_OUTPUT = (
     2_048  # an answer of D1 took 551 tokens; prompt and output must fit num_ctx
 )
 SEED = 0
-AGENT_DEFAULT_MODEL = DEFAULT_MODEL  # the agent's model; the import's section reader keeps DEFAULT_MODEL
+# the model of the agent, the model order and the comparison path (ADR-033, 2026-12-24)
+AGENT_DEFAULT_MODEL = "qwen3.5:9b-q4_K_M"
+_OWN_DEFAULTS = {AGENT_DEFAULT_MODEL: {"think": False, "max_output": 8_192}}  # of this tag alone
 TIMING_KEYS = (  # of an /api/chat response, as Ollama reports them (durations in nanoseconds)
     "total_duration",
     "load_duration",
@@ -79,6 +87,12 @@ TIMING_KEYS = (  # of an /api/chat response, as Ollama reports them (durations i
     "eval_count",
     "eval_duration",
 )
+
+
+def defaults(model: str) -> dict:
+    """What a tag is asked with when no setting says otherwise: ``think`` (None: the key is not
+    sent) and the longest output."""
+    return {"think": None, "max_output": MAX_OUTPUT} | _OWN_DEFAULTS.get(model, {})
 
 
 def _error(status: int, kind: str, message: str) -> httpx.Response:

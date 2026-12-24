@@ -122,6 +122,43 @@ def test_the_reader_and_the_comparison_key_do_not_follow_the_agent_s_model(api, 
     assert [c["comparison_key"] for c in api.get("/api/v1/comparisons").json()] == [key]
 
 
+def test_the_section_reader_keeps_its_model_because_the_approvals_hang_on_its_name():
+    """The reader's name is part of the comparison key (edition_import.comparison_key), and an
+    approval of the product page holds under its own key alone (evidence_answer.valid). Another
+    reader gives the next import another key, and the page loses every approved sentence: a change
+    of this pin needs a new round of approvals, not only a new model."""
+    assert local_provider.DEFAULT_MODEL == "qwen3:4b-instruct-2507-q4_K_M"
+    asked: list[dict] = []
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        asked.append(json.loads(request.content))
+        return httpx.Response(200, json={"message": {"content": "{}"}, "prompt_eval_count": 9})
+
+    reader = REAL_READER()
+    reader._client = httpx.Client(transport=httpx.MockTransport(ollama))
+    reader("Abschnitt")
+    (request,) = asked
+    assert request["model"] == local_provider.DEFAULT_MODEL and "think" not in request
+    assert request["options"] == {"temperature": 0, "seed": 0, "num_ctx": 16384}
+
+
+def test_a_fresh_import_s_key_is_the_one_of_before_the_agent_s_switch(api, monkeypatch):
+    """The default agent model of 2026-12-24 reaches no part of the key: the same import under the
+    default of before (the reader's model) stores the same comparison."""
+    for name in ("TARIFHUB_ANALYST_AGENT_MODEL", "TARIFHUB_ANALYST_LOCAL_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(analyst_api, "_reader", NamedReader)
+    keys = []
+    for default in (local_provider.AGENT_DEFAULT_MODEL, local_provider.DEFAULT_MODEL):
+        monkeypatch.setattr(local_provider, "AGENT_DEFAULT_MODEL", default)
+        assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+        job = wait_for_job(api)
+        assert job["status"] == "done", job
+        keys.append(job["report"]["comparison_key"])
+    assert local_provider.AGENT_DEFAULT_MODEL == local_provider.DEFAULT_MODEL  # the state of before
+    assert keys[0] == keys[1]
+
+
 def test_only_a_listed_later_edition_can_be_imported(api):
     for edition in (JAN, "2026-04-01"):
         refused = api.post("/api/v1/imports", json={"edition": edition})

@@ -363,3 +363,50 @@ def test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_o
         assert not any(word in said for word in ("USD", "limit_usd", str(tmp_path), "ledger", "budget_changed", "ValueError"))
     assert sent == []
     assert {p.name: p.read_bytes() for p in books.iterdir()} == before
+
+
+# --------------------------------------------------------------------------- #
+# The local route's default model (2026-12-24, ADR-033): with no setting both model steps of the
+# product page ask it with its own settings; the comparison path's request is in test_analyst_api
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("tag", [None, "qwen3:4b-instruct-2507-q4_K_M"])
+def test_the_agent_and_the_model_order_ask_the_local_default_with_its_settings(
+    api, asked, monkeypatch, tmp_path, tag  # noqa: F811 - the fixture imported above
+):
+    import local_provider  # noqa: PLC0415 - only this test needs the adapter itself
+    import test_evidence_order  # noqa: PLC0415 - its answers with two sentences of each role
+
+    for name in ("AGENT_MODEL", "LOCAL_MODEL", "THINK", "MAX_OUTPUT", "TEMPERATURE", "SEED", "NUM_CTX"):
+        monkeypatch.delenv(f"TARIFHUB_ANALYST_{name}", raising=False)
+    if tag:
+        monkeypatch.setenv("TARIFHUB_ANALYST_AGENT_MODEL", tag)
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", "local")
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
+    sent: list[dict] = []
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        sent.append(json.loads(request.content))
+        return httpx.Response(200, json={
+            "message": {"role": "assistant", "content": "FERTIG"}, "done": True, "done_reason": "stop",
+            "prompt_eval_count": 900, "eval_count": 2})
+
+    original = local_provider.client
+    monkeypatch.setattr(local_provider, "client", lambda url, **options: original(
+        url, upstream=httpx.MockTransport(ollama), **options))
+    first = asked(["4700.00", "1368.00"])
+    searched = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()
+    assert searched["outcome"] == "finished", searched
+    by_agent = len(sent)
+    doubled = test_evidence_order.doubled("pair-a").model_copy(update={"answer_id": first["answer_id"], "revision": 3})
+    monkeypatch.setattr(analyst_api, "_evidence_built", lambda *args: doubled)
+    ordered = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/order").json()
+    assert (searched["technical"], ordered["technical"]) == (False, False)
+    assert 0 < by_agent < len(sent)  # both steps asked
+    new = "qwen3.5:9b-q4_K_M"
+    assert {r["model"] for r in sent} == {searched["model"], ordered["model"]} == {tag or new}
+    assert [r.get("think", "not sent") for r in sent] == (["not sent"] if tag else [False]) * len(sent)
+    limits = {r["options"]["num_predict"] for r in sent} - {1}  # 1: the count
+    assert limits == {2048 if tag else 8192}
+    assert {(r["options"]["num_ctx"], r["options"]["temperature"], r["options"]["seed"]) for r in sent} == {(16384, 0, 0)}
