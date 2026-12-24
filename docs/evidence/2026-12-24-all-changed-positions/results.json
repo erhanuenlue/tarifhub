@@ -201,10 +201,10 @@
   "control": "a before-text that differs",
   "position": "6107.35",
   "gone": [
+   "N1-datum-6107.35",
    "N1-grund-6107.35"
   ],
   "still_shown": [
-   "N1-datum-6107.35",
    "text"
   ],
   "fails_closed": true
@@ -417,6 +417,30 @@
    "new"
   ],
   "still_shown": [],
+  "fails_closed": true
+ },
+ {
+  "control": "a «nein» turned into a «ja» by hand",
+  "position": "1474.10",
+  "gone": [
+   "F19-1474.10",
+   "N6-1474.10"
+  ],
+  "still_shown": [
+   "text"
+  ],
+  "fails_closed": true
+ },
+ {
+  "control": "a sentence beside a link without its approval",
+  "position": "1777.00",
+  "gone": [
+   "F03-1777.00",
+   "F19-1777.00"
+  ],
+  "still_shown": [
+   "text"
+  ],
   "fails_closed": true
  },
  {

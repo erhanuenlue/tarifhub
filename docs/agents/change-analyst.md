@@ -490,7 +490,8 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 
 `docs/evidence/2026-12-24-all-changed-positions/approvals.json` stands beside the first file. `_evidence_approvals` reads both and
 `evidence_answer.merged` joins them; `TARIFHUB_EVIDENCE_APPROVALS` replaces both. Never edit it by hand: `scripts/build_approvals.py` of that
-folder writes it from Erhan's two sheets and his answers, and stops where a row does not hold in the sources.
+folder writes it from Erhan's two sheets and his answers, and stops where a row does not hold in the sources. The API reads only the file whose
+SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decision, pin the one the script prints.
 
 - The second file may name no position of the first in a row, a notice or a target. The one exception: two rows replace Z26 and Z28, equal in
   everything but the role (`REPLACEABLE`). Anything else voids the whole file (`second_problem`), and a test fails while the committed one is void.
@@ -500,6 +501,7 @@ folder writes it from Erhan's two sheets and his answers, and stops where a row 
 - Links beyond a to e: f (a footnote the section's title calls, its call verified on the page, lists the number), g (the sentence names «Ziffer 8»
   and «SR 811.11», and the position's one change is «11.11» to «811.11»), h (another sentence names the position in a section titled with another one;
   no rule offers it, the row says so itself). They fit this commentary. Before you use one for another, ask Erhan.
+- A link that quotes another sentence (d, e, h) quotes only one that stands approved at the same position itself.
 - The fixed notices (`FIXED`) have the wording of his sheets and stand only from an approved entry whose proof is read again: the section that
   describes the change, or each file of the BAG a note names at the place that prints the reference (`file_sources`). One that says something is
   absent has no place.

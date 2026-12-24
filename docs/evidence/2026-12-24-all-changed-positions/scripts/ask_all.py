@@ -52,18 +52,21 @@ def ask(positions: list[str]) -> dict:
 
 
 @contextmanager
-def approvals(change):
+def approvals(change, repin: bool = True):
     """The API with the second approvals file changed."""
     body = json.loads(analyst_api._EVIDENCE_APPROVALS_CHANGED.read_text(encoding="utf-8"))
-    kept = analyst_api._EVIDENCE_APPROVALS_CHANGED
+    kept = analyst_api._EVIDENCE_APPROVALS_CHANGED, analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256
+    text = json.dumps(change(body) or body, ensure_ascii=False)
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "approvals.json"
-        path.write_text(json.dumps(change(body) or body, ensure_ascii=False), encoding="utf-8")
-        analyst_api._EVIDENCE_APPROVALS_CHANGED = path
+        path.write_text(text, encoding="utf-8")
+        # pinned as well, so that the row's own check is what fails, not the pin of the file
+        pin = hashlib.sha256(text.encode("utf-8")).hexdigest() if repin else kept[1]
+        analyst_api._EVIDENCE_APPROVALS_CHANGED, analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256 = path, pin
         try:
             yield
         finally:
-            analyst_api._EVIDENCE_APPROVALS_CHANGED = kept
+            analyst_api._EVIDENCE_APPROVALS_CHANGED, analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256 = kept
 
 
 @contextmanager
@@ -98,7 +101,7 @@ def controls() -> list[dict]:
 
     control("a changed text hash", "6203.56", ["F06-6203.56"], edit(
         "F06-6203.56", lambda r: r["bound"][0].update(after_sha256=off_by_one(r["bound"][0]["after_sha256"]))))
-    control("a before-text that differs", "6107.35", ["N1-grund-6107.35"], edit(
+    control("a before-text that differs", "6107.35", ["N1-grund-6107.35", "N1-datum-6107.35"], edit(
         "N1-grund-6107.35", lambda r: r["bound"][0].update(before_sha256=hashlib.sha256(b"another text").hexdigest())))
     control("a before-value that differs", "1718.10", ["F08-1718.10"], edit("F08-1718.10", lambda r: r["bound"][0].update(before="8.2")))
     control("a sentence hash off by one character", "1779.00", ["F02-1779.00"], edit(
@@ -174,6 +177,10 @@ def controls() -> list[dict]:
 
     control("the new position's number found in the January files", "1779.00", ["F01-1779.00", "F02-1779.00", "F19-1779.00", "new"],
             replaced("_EvidenceFiles", not_absent))
+    control("a «nein» turned into a «ja» by hand", "1474.10", ["N6-1474.10", "F19-1474.10"], approvals(
+        lambda body: row(body, "F05-1474.10").update(status="approved"), repin=False))
+    control("a sentence beside a link without its approval", "1777.00", ["F03-1777.00", "F19-1777.00"],
+            edit("F03-1777.00", lambda r: r.update(status="nicht zeigen")))
     control("the second file names a prepared position", "6203.56", ["F06-6203.56", "F07-6203.56", "F20-6203.56"],
             approvals(lambda body: body["targets"].append(["4700.00"])))
     return out

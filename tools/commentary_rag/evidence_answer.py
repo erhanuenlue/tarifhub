@@ -892,6 +892,8 @@ def _sides(payload: dict, change: dict, start: str, end: str, rows: RowReader) -
     """The two cells of a text change as the workbooks hold them, each with its anchor, or [] where one is
     not confirmed. A cell is empty only where the workbook holds it without a value and the brief says so too."""
     column, sides = change.get("column") or "", []
+    if not {"from_text", "to_text"} <= set(change):
+        return []  # a brief that does not say what stood there says nothing of an empty cell
     for edition, cell, said in (
         (start, change.get("from_cell"), change.get("from_text")),
         (end, change.get("to_cell"), change.get("to_text")),
@@ -1001,12 +1003,15 @@ def changes(payload: dict, start: str, end: str) -> list[ChangeId]:
 # stand as a description, not as a reason
 REPLACEABLE = frozenset({"Z26", "Z28"})
 _SAME = ("comparison_key", "target", "text_sha256", "segments", "changes", "bridges")
+# all that such a row holds: a field beside these could keep the sentence away, which is more than its role
+_REPLACING = frozenset({*_SAME, "row_id", "sheet", "question", "status", "role", "bound", "replaces"})
 
 
 def second_problem(first: Mapping, second: object) -> str | None:
     """Why the second file grants nothing, or None. It may name no position of the first file in a row, a
     fixed notice or a target, except for the two rows that replace Z26 and Z28: both or none, each equal to
-    the row it replaces in everything but the role."""
+    the row it replaces in everything but the role. And each of its rows and notices is bound to the content of
+    exactly the changes it names."""
     if not isinstance(second, dict) or second.get("schema") != APPROVALS_SCHEMA:
         return "not an approvals file"
     if second.get("comparison_key") != first.get("comparison_key"):
@@ -1022,12 +1027,18 @@ def second_problem(first: Mapping, second: object) -> str | None:
         return "every row has an ID of its own"
     if any(set(t) & prepared for t in [*targets, (second.get("picker_note") or {}).get("target") or []]):
         return "a target names a position of the first file"
+    for r in [*rows, *notices]:
+        fields = [c.get("field") for c in r.get("changes") or []]
+        if not fields or fields != [b.get("field") for b in r.get("bound") or []]:
+            return f"{r['row_id']} is not bound to the change it names"
+
+    def positions(r: dict) -> set:
+        return {*(r.get("target") or []), *(x.get("position") for x in [*(r.get("changes") or []), *(r.get("bridges") or [])])}
+
     replaced = {}
     for r in rows:
-        named = {*(r.get("target") or []), *(c.get("position") for c in r.get("changes") or []),
-                 *(b.get("position") for b in r.get("bridges") or [])}
         if "replaces" not in r:
-            if named & prepared:
+            if positions(r) & prepared:
                 return f"{r['row_id']} names a position of the first file"
             continue
         was = old.get(r["replaces"])
@@ -1035,16 +1046,16 @@ def second_problem(first: Mapping, second: object) -> str | None:
             return f"{r['row_id']} replaces a row that may not be replaced"
         if (was.get("status"), was.get("role"), r.get("status"), r.get("role")) != ("approved", "grund", "approved", "beschreibung"):
             return f"{r['row_id']} changes more than a reason into a description"
-        if any(r.get(k) != was.get(k) for k in _SAME):
+        if set(r) != _REPLACING or any(r.get(k) != was.get(k) for k in _SAME):
             return f"{r['row_id']} differs from the row it replaces in more than its role"
         replaced[r["replaces"]] = r["row_id"]
     if replaced and set(replaced) != REPLACEABLE:
         return "one of the two replaced rows is missing"
     beside = {tuple(old[z]["target"]): i for z, i in replaced.items()}
     for n in notices:
-        named = {*(n.get("target") or []), *(c.get("position") for c in n.get("changes") or [])}
         row_id = beside.get(tuple(n.get("target") or []))
-        if named & prepared and (row_id is None or n.get("code") != "described_only" or n.get("needs") != [row_id]):
+        own = positions(n) == set(n.get("target") or []) and n.get("code") == "described_only" and n.get("needs") == [row_id]
+        if positions(n) & prepared and (row_id is None or not own):
             return f"{n['row_id']} names a position of the first file"
     return None
 
@@ -1132,6 +1143,13 @@ def _bound_holds(entry: dict, evidence: Evidence) -> bool:
         elif set(was) != {"field", "before", "after"} or [_dec(v) for v in state] != [_dec(was["before"]), _dec(was["after"])]:
             return False
     return True
+
+
+def _link_on_page(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
+    """The pages still spell what the link of a second-file row rests on: the section's title and the other
+    sentence. (The number a footnote lists is looked up by its own rule, _footnote_bridge_holds.)"""
+    parts = [*(bridge.get("heading") or []), *((bridge.get("segments") or []) if bridge.get("kind") != "f" else [])]
+    return all(_segment_holds(s, records) and _on_page(s, records, lines) for s in parts)
 
 
 def _on_page(seg: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
@@ -1458,6 +1476,8 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to, one refusal per r
             return False
         if "lines" in row and _left_out(segments, records) is None:
             return False
+        if not all(_link_on_page(b, records, evidence.lines) for b in row.get("bridges") or []):
+            return False
     bridges = row.get("bridges") or []
     if sorted(b.get("position") for b in bridges) != target:
         return False  # one bridge per position of the target
@@ -1543,7 +1563,7 @@ def _fixed_holds(  # noqa: PLR0913 - the notice and what it is bound to, one ref
         if not place or not all(_segment_holds(s, records) and _on_page(s, records, evidence.lines) for s in place):
             return None
         if [b.get("position") for b in bridges] != target or not all(
-            _bridge_holds(b, entry, records, rows, evidence) for b in bridges
+            _bridge_holds(b, entry, records, rows, evidence) and _link_on_page(b, records, evidence.lines) for b in bridges
         ):
             return None
         return [_commentary_source(s, records, _text([s], records)) for s in place]
@@ -2131,7 +2151,20 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         evidence = evidence_of(current, start, end, rows, lines, files)
     by_id = {e.get("row_id"): e for e in [*approved, *fixed]}
 
+    def quotes_approved(row: dict) -> bool:
+        """A link that shows another sentence shows only one that stands approved at the same position itself, by a
+        link that needs no other sentence: what he refused, or what no longer holds, is quoted nowhere."""
+        others = [b.get("segments") for b in row.get("bridges") or [] if b.get("kind") in ("d", "e", "h")]
+        return "bound" not in row or all(
+            any(r.get("segments") == segs and r.get("target") == row.get("target")
+                and all(b.get("kind") in ("a", "b", "f", "g") for b in r.get("bridges") or []) and itself(r) for r in approved)
+            for segs in others
+        )
+
     def alone(row: dict) -> bool:
+        return itself(row) and quotes_approved(row)
+
+    def itself(row: dict) -> bool:
         if "code" in row:
             return places(row) is not None
         return valid(

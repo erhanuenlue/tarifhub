@@ -7,7 +7,8 @@ It decides nothing. Per position and sentence of positions.json one row takes th
 is approved, «nein» is «nicht zeigen», «unsicher» stays undecided. The spans, their hashes and the state of the
 change before and after come from the sheets' files; the script adds the places that prove each link, in the kind
 positions.json names, and stops where one of them does not hold in the sources (evidence_answer.valid). The
-fixed notices stand apart from the rows, so no count of sentences holds them.
+fixed notices stand apart from the rows, so no count of sentences holds them. The API reads only the file whose
+SHA-256 it pins (analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256): after a new decision, pin the one printed here.
 
 It needs the stored comparison and the checked originals (docs/agents/change-analyst.md); run it from the
 repository root with the commentary venv, TARIFHUB_ANALYST_STORE_URL and TARIFHUB_DB_URL set.
@@ -287,7 +288,7 @@ def main(argv: list[str]) -> int:
     counts: dict[str, int] = {}
     for r in body["rows"]:
         counts[r["status"]] = counts.get(r["status"], 0) + 1
-    print(json.dumps(builder.proven(body) | {"rows": counts, "notices": len(body["notices"]), "bytes": len(text.encode())}))
+    print(json.dumps(builder.proven(body) | {"rows": counts, "notices": len(body["notices"]), "sha256 to pin": sha(text)}))
     if "--check" in argv:
         return 0 if OUT.read_text(encoding="utf-8") == text else 1
     OUT.write_text(text, encoding="utf-8")

@@ -2780,6 +2780,9 @@ _EVIDENCE_APPROVALS = (
 )
 # every other changed position, and the two rows of the first file that Erhan read again (evidence_answer.merged)
 _EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-24-all-changed-positions" / "approvals.json"
+# exactly the file that build_approvals.py wrote from his answers and that the tests hold to them: any other grants
+# nothing. After a new decision, run that script and pin the new file here
+_EVIDENCE_APPROVALS_CHANGED_SHA256 = "d98ea6459af43da08af6beb2c2bc789b3f5b1bde292ed056bfe7619652543c1f"
 _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
@@ -2969,14 +2972,18 @@ def _evidence_approvals(key: str) -> dict:
     if named:
         return _approvals_file(Path(named), key)
     first = _approvals_file(_EVIDENCE_APPROVALS, key)
-    second = _approvals_file(_EVIDENCE_APPROVALS_CHANGED, key)
+    second = _approvals_file(_EVIDENCE_APPROVALS_CHANGED, key, _EVIDENCE_APPROVALS_CHANGED_SHA256)
     return evidence_answer.merged(first, second if "schema" in second else None)
 
 
-def _approvals_file(path: Path, key: str) -> dict:
+def _approvals_file(path: Path, key: str, sha256: str | None = None) -> dict:
+    """One approvals file for this comparison, and only the pinned one where its SHA-256 is given."""
     try:
-        data = json.loads(path.read_text(encoding="utf-8"))
+        read = path.read_bytes()
+        data = json.loads(read.decode("utf-8"))
     except (OSError, ValueError):
+        return {"rows": []}
+    if sha256 is not None and hashlib.sha256(read).hexdigest() != sha256:
         return {"rows": []}
     if (
         not isinstance(data, dict)

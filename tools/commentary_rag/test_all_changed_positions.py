@@ -206,6 +206,14 @@ VOIDS = {
     "an ID twice": lambda s: row(s, "F06-6203.56").update(row_id="F07-6203.56"),
     "an ID of the first file": lambda s: row(s, "F06-6203.56").update(row_id="Z05"),
     "another schema": lambda s: s.update(schema="approvals/2"),
+    # the review of PR #264
+    "a notice that names one in its bridge": lambda s: row(s, "N7-hinweis-1013.00")["bridges"][0].update(position="4700.00"),
+    "a notice of the two that names another one": lambda s: row(s, "N8-hinweis-1012.00")["bridges"][0].update(position="4700.00"),
+    "a replacing row that needs another": lambda s: row(s, ONE_1012).update(needs=["N8-satz-1745.00"]),
+    "a replacing row with a field of its own": lambda s: row(s, ONE_1012).update(lines=True),
+    "a row bound to no change": lambda s: row(s, "F02-1779.00").pop("bound"),
+    "a row bound to another change than its own": lambda s: row(s, "F02-1779.00")["bound"][0].update(field="tax_points"),
+    "a notice bound to no change": lambda s: row(s, "F23-1777.00").update(bound=[]),
 }
 
 
@@ -479,6 +487,51 @@ def test_the_links_g_and_h_and_the_wider_e_hold_only_what_the_source_names() -> 
     assert not holds("6203.56", "F06-6203.56", lambda r: r.pop("bound"))
 
 
+CARRIED = {  # the rows whose link quotes another sentence, and the row that must hold for it
+    "F19-1777.00": "F03-1777.00", "F19-1474.10": "N6-1474.10", "N1-datum-6107.35": "N1-grund-6107.35",
+    "F21-4707.10": "F13-4707.10", "F16-6500.50": "F15-6500.50", "N5-6500.50": "F15-6500.50", "F08-1718.10": "F12-1718.10",
+}
+
+
+@pytest.mark.parametrize("row_id", CARRIED)
+def test_a_link_quotes_only_a_sentence_that_stands_approved_at_the_same_position(row_id) -> None:
+    """The review's P1: the sentence beside a link is shown as well, so it needs his «ja» like any other."""
+    position = row_id.rsplit("-", 1)[1]
+    carrier = next(r for r in SECOND["rows"] if r["row_id"] == CARRIED[row_id])
+    assert row(SECOND, row_id)["bridges"][0]["segments"] == carrier["segments"]
+    said = ea._text(carrier["segments"], INPUTS["records"])
+    for change in ({"status": "nicht zeigen"}, {"text_sha256": "0" * 64}, {"target": ["6203.56"]}):
+        shown = block(position, approvals=without(CARRIED[row_id], **change))
+        assert row_id not in ids(shown)
+        assert said not in json.dumps([s for c in cards(shown) for b in c.bridges for s in [b.text]], ensure_ascii=False)
+
+
+def test_no_link_and_no_notice_can_quote_the_sentence_he_refused() -> None:
+    refused = row(SECOND, "F05-1474.10")["segments"]
+    text = ea._text(refused, INPUTS["records"])
+    for row_id in ("F19-1474.10", "F23-1474.10-Limitationen"):
+        second = copy.deepcopy(SECOND)
+        row(second, row_id)["bridges"][0]["segments"] = refused
+        shown = block("1474.10", approvals=grants(second))
+        assert text not in shown.model_dump_json() and row_id not in ids(shown)
+    # and no answer at all holds it, or its first words
+    assert not [p for p in INPUTS["briefs"] if text in block(p).model_dump_json()]
+
+
+def test_every_place_a_link_names_is_read_on_its_page_again() -> None:
+    def blank(page: str, *words: str):
+        def change(inputs):
+            key = next(k for k in inputs["lines"] if k.endswith(f"/{page}"))
+            inputs["lines"][key] = [[w for w in line if w not in words] for line in inputs["lines"][key]]
+        return changed_inputs(change)
+
+    assert "F19-1777.00" not in ids(block("1777.00", inputs=blank("3", "1777.00")))
+    assert "F21-4707.10" not in ids(block("4707.10", inputs=blank("4", "4707.10")))  # page 5 prints the sentence itself
+    assert "F21-4707.10" not in ids(block("4707.10", inputs=blank("4", "2.4")))  # the section's title
+    gone = changed_inputs(lambda i: i["lines"].pop(next(k for k in i["lines"] if k.endswith("/4"))))
+    assert "F21-4707.10" not in ids(block("4707.10", inputs=gone))
+
+
 def test_a_section_title_may_stand_behind_its_chapters_title_and_behind_nothing_else() -> None:
     title = row(SECOND, "N5-6500.50")["bridges"][0]["heading"][0]
     before = INPUTS["records"][title["passage_id"]]["text"][: title["start"]]
@@ -583,6 +636,7 @@ def test_an_empty_cell_is_shown_only_where_the_workbook_and_the_brief_say_so() -
         "a cell with a text the brief calls empty": cell(["K553", "Nicht kumulierbar mit 1778.00"]),
         "no such column": lambda i: i["rows"][key].pop("Kumulierbarkeit"),
         "no such row": lambda i: i["rows"].pop(key),
+        "a brief that does not say what stood there": lambda i: i["briefs"]["1777.00"]["item"]["text_changes"][0].pop("from_text"),
         "a brief with a text for the empty cell": lambda i: i["briefs"]["1777.00"]["item"]["text_changes"][0].update(from_text="alt"),
     }.items():
         shown = block("1777.00", inputs=changed_inputs(change))
@@ -827,6 +881,21 @@ def test_the_api_answers_each_kind_of_position_from_both_files_with_no_model(api
     ordered = api.post(f"/api/v1/evidence-answers/{ask(api, '1006.00')['answer_id']}/order").json()
     assert (ordered["status"], ordered["origin"], ordered["steps"]) == ("nothing_to_order", "fixed", [])
     assert len(evidence_order.groups(ea.EvidenceAnswer.model_validate(ordered["answer"]))) == 1
+
+
+def test_only_the_second_file_that_was_checked_against_his_answers_is_read(api, monkeypatch, tmp_path) -> None:
+    """A row moved to another change, or a «nein» turned by hand, grants nothing: the file is pinned by its SHA-256,
+    and the test above holds exactly this file to the two sheets."""
+    assert sha(evidence_fixtures.CHANGED_APPROVALS.read_text(encoding="utf-8")) == analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256
+    other = row(SECOND, "N3-grund-6206.56")
+    for spoil in (
+        lambda s: row(s, "F06-6206.56").update(changes=other["changes"], bound=other["bound"]),
+        lambda s: row(s, "F05-1474.10").update(status="approved"),
+    ):
+        path = tmp_path / "approvals.json"
+        path.write_text(json.dumps(spoiled(spoil), ensure_ascii=False), encoding="utf-8")
+        monkeypatch.setattr(analyst_api, "_EVIDENCE_APPROVALS_CHANGED", path)
+        assert not [e for p in ("6206.56", "1474.10") for e in ask(api, p)["positions"][0]["elements"] if e["kind"] == "commentary"]
 
 
 def test_a_file_named_in_the_environment_replaces_both(api, monkeypatch, tmp_path) -> None:

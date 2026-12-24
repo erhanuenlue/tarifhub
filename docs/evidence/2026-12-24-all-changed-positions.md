@@ -9,7 +9,7 @@ commentary that Erhan approved. No model writes or chooses anything in it.
 - Of the six answers that existed, 4700.00, 1368.00 and their pair did not change by one byte. In 1012.00, 1745.00 and their pair one sentence
   moved from «Grund der Änderung» to «So beschreibt der Kommentar die Änderung», with a fixed notice in its old place. Nothing else changed.
 - Every statement names the page or cell where it can be checked, 1519 of them, except the notices that say something is absent, 177.
-- 18 of 18 negative controls took the sentence or value away.
+- 20 of 20 negative controls took the sentence or value away.
 
 The files are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-24-all-changed-positions).
 
@@ -141,7 +141,7 @@ Each was run through the API with one thing changed in memory:
 
 | Changed | Gone |
 |---|---|
-| the hash of the text after, of the text before, or a value before | the sentence bound to it |
+| the hash of the text after, of the text before, or a value before | the sentence bound to it, and one whose link quotes it |
 | one character of a sentence's hash; a «nein» in his answers | that sentence |
 | 6203.56 taken out of footnote 1 | all three sentences of 6203.56 |
 | 6500.50 added to the 25 | it never appears |
@@ -149,7 +149,8 @@ Each was run through the API with one thing changed in memory:
 | another file behind a note, five times | the note and both its sentences |
 | the empty cell missing from the workbook | the text card and both sentences |
 | 1779.00 found in the January files | the card and all three sentences |
-| 4700.00 named in the second file | everything the second file grants |
+| the approval of the sentence that a link quotes | that sentence and the one linked by it |
+| 4700.00 named in the second file; a «nein» turned into «ja» by hand | everything the second file grants |
 
 ## What the simple search finds
 
@@ -168,6 +169,24 @@ a threshold and without tuning:
 
 No sentence was found in part. For the 132 genetic positions the search finds the passage with the description and the date, not the one with the reason. An answer built from the
 hits alone would have missed 200 of 572 approved sentences.
+
+## Independent review
+
+Codex reviewed the diff `b936361b..d9e5d4e2` of PR #264 once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0). It confirmed that the committed approvals are the 541 he
+gave, that no pair hides a sentence, that the oracle uses no product code, and that no note stands against one of its files. It found no wrong answer in the committed state. It
+found seven places where the code relied on the approvals file being right, one of them P1:
+
+| Finding | Correction |
+|---|---|
+| P1: a link could quote a sentence he refused, or one whose own approval had ended | a link of the second file quotes only a sentence that stands approved at the same position itself |
+| a row moved to another change, or a «nein» turned by hand, was accepted | the API reads only the file whose SHA-256 it pins, and a test holds that file to his answers |
+| a row without its bound change fell back to the older rules | every row and notice of the second file is bound, or the file is void |
+| a replacing row could hold a field that keeps the sentence away | it may hold exactly the fields of the row it replaces and its binding |
+| a notice could name a prepared position in its link | the link is checked as well |
+| a link's title and other sentence were checked in the stored passages only | they are read on their printed pages again |
+| a brief without a text field looked like one that says «empty» | the field has to be there |
+
+Each has a test that failed before. The recorded answers are the same before and after the correction. Codex did not run the whole test suite and did not open the originals.
 
 ## Limits
 
