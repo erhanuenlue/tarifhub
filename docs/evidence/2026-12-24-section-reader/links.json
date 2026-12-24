@@ -1,0 +1,492 @@
+{
+ "schema": "section-reader-links/1",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "sections": {
+  "1": {
+   "offered": [
+    "G18"
+   ],
+   "links": [],
+   "problems": []
+  },
+  "2.1": {
+   "offered": [
+    "G13",
+    "G16",
+    "G20",
+    "G21",
+    "G24",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G13",
+     "change": [
+      "S6"
+     ],
+     "reason": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5"
+     ]
+    },
+    {
+     "gid": "G20",
+     "change": [
+      "S10"
+     ],
+     "reason": [
+      "S10"
+     ]
+    },
+    {
+     "gid": "G21",
+     "change": [
+      "S11"
+     ],
+     "reason": [
+      "S11"
+     ]
+    },
+    {
+     "gid": "G24",
+     "change": [
+      "S12",
+      "S13"
+     ],
+     "reason": [
+      "S12",
+      "S13"
+     ]
+    },
+    {
+     "gid": "G18",
+     "change": [
+      "S9"
+     ],
+     "reason": [
+      "S9"
+     ]
+    }
+   ],
+   "problems": []
+  },
+  "2.2": {
+   "offered": [
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G15",
+     "change": [
+      "S2",
+      "S3"
+     ],
+     "reason": [
+      "S2",
+      "S3"
+     ]
+    }
+   ],
+   "problems": []
+  },
+  "2.3": {
+   "offered": [
+    "G14",
+    "G16",
+    "G17",
+    "G22",
+    "G23",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G14",
+     "change": [
+      "S1",
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+     ]
+    },
+    {
+     "gid": "G16",
+     "change": [
+      "S1",
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+     ]
+    },
+    {
+     "gid": "G17",
+     "change": [
+      "S1",
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+     ]
+    },
+    {
+     "gid": "G22",
+     "change": [
+      "S1",
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+     ]
+    },
+    {
+     "gid": "G23",
+     "change": [
+      "S1",
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7"
+     ]
+    }
+   ],
+   "problems": []
+  },
+  "2.4": {
+   "offered": [
+    "G1",
+    "G2",
+    "G3",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11",
+    "G12",
+    "G19",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G1",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G2",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G3",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G5",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G6",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G7",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G8",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G9",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G10",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G11",
+     "change": [
+      "S6",
+      "S7"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11",
+      "S12"
+     ]
+    },
+    {
+     "gid": "G19",
+     "change": [
+      "S6"
+     ],
+     "reason": [
+      "S3",
+      "S9",
+      "S11"
+     ]
+    }
+   ],
+   "problems": []
+  },
+  "2.5": {
+   "offered": [
+    "G4",
+    "G12",
+    "G14",
+    "G16",
+    "G17",
+    "G24",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G4",
+     "change": [
+      "S17"
+     ],
+     "reason": [
+      "S4",
+      "S8",
+      "S9",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16"
+     ]
+    },
+    {
+     "gid": "G12",
+     "change": [
+      "S17"
+     ],
+     "reason": [
+      "S4",
+      "S8",
+      "S9",
+      "S12",
+      "S13",
+      "S14",
+      "S15",
+      "S16"
+     ]
+    },
+    {
+     "gid": "G17",
+     "change": [
+      "S17"
+     ],
+     "reason": [
+      "S20"
+     ]
+    },
+    {
+     "gid": "G18",
+     "change": [
+      "S18"
+     ],
+     "reason": [
+      "S19"
+     ]
+    }
+   ],
+   "problems": [
+    "unbekannte Sätze ['S24'] verworfen",
+    "unbekannte Sätze ['S25'] verworfen"
+   ]
+  },
+  "2.6": {
+   "offered": [
+    "G14",
+    "G16",
+    "G17",
+    "G18"
+   ],
+   "links": [],
+   "problems": []
+  },
+  "3.1": {
+   "offered": [
+    "G14",
+    "G16",
+    "G17",
+    "G18"
+   ],
+   "links": [],
+   "problems": []
+  },
+  "4.1": {
+   "offered": [
+    "G14",
+    "G15",
+    "G16",
+    "G22",
+    "G23",
+    "G18"
+   ],
+   "links": [
+    {
+     "gid": "G22",
+     "change": [
+      "S2"
+     ],
+     "reason": [
+      "S2"
+     ]
+    },
+    {
+     "gid": "G23",
+     "change": [
+      "S5"
+     ],
+     "reason": [
+      "S5"
+     ]
+    },
+    {
+     "gid": "G14",
+     "change": [
+      "S1"
+     ],
+     "reason": [
+      "S1"
+     ]
+    },
+    {
+     "gid": "G15",
+     "change": [
+      "S1",
+      "S3"
+     ],
+     "reason": [
+      "S1",
+      "S3"
+     ]
+    }
+   ],
+   "problems": []
+  },
+  "4.2": {
+   "offered": [
+    "G14",
+    "G16",
+    "G17",
+    "G18"
+   ],
+   "links": [],
+   "problems": []
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 29 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 30 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -10,7 +10,8 @@ raises an error, which is exit 1 too. Entry 15 is counted by its own count_sheet
 counting function of its own recount. The filled sheets of entries 24 and 25 are compared row by row
 with the blank ones, with the file of the verdicts and, where a row keeps an earlier verdict, with the
 sheet of entry 12. Entry 29 is counted from the file of Erhan's marks, which has to agree with the list
-of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there.
+of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there. Entry 30 is counted
+from Erhan's answers beside the committed copy of what the section reader shows.
 """
 
 from __future__ import annotations
@@ -33,6 +34,7 @@ SECTIONS = EVIDENCE / "2026-12-23-section-sentences"
 WHOLE = EVIDENCE / "2026-12-23-section-2-5"
 AGAIN = EVIDENCE / "2026-12-23-two-sentences"
 FIRST = EVIDENCE / "2026-12-23-reader-first"
+READER = EVIDENCE / "2026-12-24-section-reader"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -632,7 +634,33 @@ def entry_25():
     yield OVERLAP, f"zusammen {file.count('carried')} von {len(file)} Zeilen"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 30))}
+def entry_30():
+    answers, reading = data(READER / "44-urteil-erhan.json")["tasks"], data(READER / "reading.json")
+    tasks = {t["task"]: t for t in reading["tasks"]}
+    same("entry 30: answers and the changes on the sheet", list(answers), list(tasks))
+    same("entry 30: changes read in full and decided", {(a["gelesen"], a["nicht_entscheidbar"]) for a in answers.values()}, {(True, False)})
+
+    def shown(role: str) -> set:
+        return {(n, sid) for n, t in tasks.items() for g in t["groups"]
+                for section, sid in reading["groups"][g]["roles"][role] if section == t["section"]}
+
+    ticked = {tick: {(n, sid) for n, a in answers.items() for sid in a[tick]} for tick in ("grund", "aenderung")}
+    reasons, descriptions, shows, describes = ticked["grund"], ticked["aenderung"], shown("reasons"), shown("statements")
+    pairs = sum(len(t["sids"]) for t in tasks.values())
+    sentences = {(t["section"], sid) for t in tasks.values() for sid in t["sids"]}
+    yield BOTH, f"{len(tasks)} Änderungen, {pairs} Paare aus Satz und Änderung"
+    yield SECTION, f"{len(sentences)} verschiedene Sätze"
+    yield BOTH, f"{len(reasons)} Gründe, {len(descriptions)} Beschreibungen"
+    yield SECTION, f"{len(reasons & descriptions)} Sätze tragen beides"
+    yield SECTION, f"Zu {len({n for n, _ in reasons})} von {len(tasks)} Änderungen fand er mindestens einen Grund"
+    yield BOTH, f"{len(reasons & shows)} von {len(shows)} gezeigten Gründen"
+    yield BOTH, f"{len(reasons & shows)} von {len(reasons)} Gründen"
+    yield SECTION, f"{len(descriptions & describes)} von {len(describes)} gezeigten und {len(descriptions & describes)} von {len(descriptions)}"
+    yield OPENING, f"{len(reasons & shows)} von {len(shows)} als Grund gezeigten Sätzen"
+    yield OPENING, f"{len(reasons & shows)} von {len(reasons)} (Eintrag 30)"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 31))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

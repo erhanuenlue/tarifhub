@@ -135,6 +135,7 @@ remains a known limitation.
 
 - The reading takes about 22 minutes on the CPU of the Docker VM (15 to 25 prompt tokens and 1.5 to 3 output
   tokens per second). A demonstration starts the import ahead of the talk or shows a finished one.
+- *2026-12-24: measured since, for ten changes and a later import: [section reader](2026-12-24-section-reader.md).*
 - Precision and recall of the reading are not measured against human judgements; the examples above show one
   over-inclusive reason list (4700.00) and one correct link the grounding dropped (1474.10). Follow-ups: offer
   a group to a section that names its designation (4700.00 «Auftragstaxe» in section 2.4), accept a sentence
