@@ -95,6 +95,7 @@ import evidence_queries
 import evidence_search
 import generation
 import holdout
+import judged_reading
 import local_provider
 import passage_links
 import product_evidence
@@ -2470,6 +2471,9 @@ class ComparisonView(BaseModel):
 
     comparison: ComparisonInfo
     positions: list[PositionRow]
+    # True only for the reading Erhan judged on 24 December 2026, by its content (judged_reading):
+    # beside any other the console shows no count of confirmed reasons
+    reading_judged: bool
 
 
 class PositionView(BaseModel):
@@ -2488,6 +2492,7 @@ class PositionView(BaseModel):
     # False for a brief stored by an earlier derivation: its coverage then carries the model's
     # reason status (overwritten before 2026-12-03); a re-import builds the current one
     current: bool = True
+    reading_judged: bool  # of the whole comparison, as in ComparisonView
 
 
 def _run_import(job_id: str, edition: date) -> None:
@@ -2706,9 +2711,11 @@ def comparison(
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found)
-        rows = store.positions(key)
+        rows, briefs = store.positions(key), store.briefs(key)
     return ComparisonView(
-        comparison=_info(found), positions=[PositionRow(**r) for r in rows]
+        comparison=_info(found),
+        positions=[PositionRow(**r) for r in rows],
+        reading_judged=judged_reading.is_judged(found["summary"], briefs),
     )
 
 
@@ -2724,9 +2731,11 @@ def comparison_position(
 ) -> PositionView:
     """The brief the import stored for one position (BAG notation)."""
     with _store() as store:
-        _refuse_locked(store.comparison(key))
-        payload = store.brief(key, code)
-    if payload is None:
+        found = store.comparison(key)
+        _refuse_locked(found)
+        briefs = store.briefs(key)  # one read: the shown brief and what is said of the whole reading
+    payload = briefs.get(code)
+    if found is None or payload is None:
         raise _Refusal(404, "Position unbekannt", f"{code} is not in comparison {key}")
     return PositionView(
         comparison_key=key,
@@ -2739,6 +2748,7 @@ def comparison_position(
         from_edition=payload["from"],
         to_edition=payload["to"],
         current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,
+        reading_judged=judged_reading.is_judged(found["summary"], briefs),
     )
 
 

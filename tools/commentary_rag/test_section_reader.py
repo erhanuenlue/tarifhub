@@ -252,6 +252,29 @@ def test_positions_with_the_same_edit_form_one_group_and_a_tax_point_change_its_
     assert "SR 11.11)." in groups[2].before and "SR 811.11)." in groups[2].after
 
 
+def test_a_change_s_label_leaves_out_a_designation_that_holds_a_colon() -> None:
+    # 1374.00: cut at the line's first ": ", the console showed «Erythrozyten, ...»: Taxpunkte 13.1 → 11.8
+    name = "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit"
+    before, after = "Kapitel 4: „Bonnes Pratiques“ 2014", "Kapitel 4: „Bonnes Pratiques“ 2026"
+    groups = [
+        sr.ChangeGroup("G1", "tax_points", "tax_points", "13.1", "11.8", ("1374.00",), name),
+        sr.ChangeGroup("G2", "added", None, None, None, ("1779.00",), name),
+        sr.ChangeGroup("G3", "removed", None, None, None, ("1780.00",), name),
+        sr.ChangeGroup("G4", "field", "unit", "a: b", "c", ("1781.00",), name),
+        sr.ChangeGroup("G5", "text", "Bemerkungen", before, after, ("1782.00",), name, "2014", "2026"),
+    ]
+    found = sr.reasons(groups, [], [])
+    assert {code: item.label for code, (item,) in found.items()} == {
+        "1374.00": "Taxpunkte 13.1 → 11.8",
+        "1779.00": "neu in die Analysenliste aufgenommen",
+        "1780.00": "aus der Analysenliste gestrichen",
+        "1781.00": "unit: «a: b» → «c»",
+        "1782.00": f"Spalte Bemerkungen: entfernt «2014», eingefügt «2026» (vorher «{before}» nachher «{after}»)",
+    }
+    # the line the model reads keeps the designation and every byte
+    assert groups[0].line() == f"G1 Position 1374.00 «{name}»: Taxpunkte 13.1 → 11.8"
+
+
 def _section() -> sr.Section:
     return sr.Section(
         edition="2026-07-01",

@@ -371,6 +371,14 @@ class Store:
         )
         return json.loads(rows[0]["payload"]) if rows else None
 
+    def briefs(self, key: str) -> dict[str, dict]:
+        """Every persisted position brief of a comparison by its position, read at once."""
+        rows = self._db.rows(
+            "SELECT code, payload FROM {p}position_brief WHERE comparison_key = %s ORDER BY code",
+            (key,),
+        )
+        return {row["code"]: json.loads(row["payload"]) for row in rows}
+
     def counts(self) -> dict[str, int]:
         """Rows per table (a rerun's proof that nothing was written twice)."""
         return {

@@ -1280,10 +1280,12 @@ def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dic
 BriefReader = Callable[[str], dict | None]
 
 # the sentences the overview reads. Each pattern is matched against the whole sentence, so that no
-# "nicht", condition or exception can stand inside it unread; a sentence worded otherwise gives no statement
+# "nicht", condition or exception can stand inside it unread; a sentence worded otherwise gives no statement.
+# The one insertion the date's sentence may hold is BAG's own, word for word, as in brief_confirmation.AFFIRMED_ENTRY
 _CODE = r"\d{4}\.\d{2}"
 _IN_FORCE = re.compile(
-    rf"Diese Änderung(?:en)?(?:, bei denen es sich um [^,]+ handelt,)? (?:tritt|treten) per (?P<day>{_DAY}) in Kraft\."
+    r"Diese Änderung(?:en)?(?:, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt,)? "
+    rf"(?:tritt|treten) per (?P<day>{_DAY}) in Kraft\."
 )
 _OFFSET = re.compile(
     rf"Basierend auf dem per {_DAY} in Kraft getretenen (?:plausibilisierten )?Tarif von (?P<a>{_TP}) TP für die Position "
