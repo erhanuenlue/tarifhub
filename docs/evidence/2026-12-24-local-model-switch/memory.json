@@ -1,0 +1,7856 @@
+{
+ "samples": [
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "before",
+   "at": "2026-12-24T13:01:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 12644,
+   "available_mb": 19464,
+   "models": {}
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:01:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 8351,
+   "available_mb": 15923,
+   "models": {}
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 7729,
+   "available_mb": 15605,
+   "models": {}
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4048,
+   "available_mb": 15220,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 3681,
+   "available_mb": 14857,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 3687,
+   "available_mb": 14864,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 3398,
+   "available_mb": 14577,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:02:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 3165,
+   "available_mb": 14343,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:03:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2797,
+   "available_mb": 13869,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:03:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 126,
+   "available_mb": 12885,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:03:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 67,
+   "available_mb": 11314,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:03:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 67,
+   "available_mb": 11217,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "during",
+   "at": "2026-12-24T13:03:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 67,
+   "available_mb": 7982,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "r4",
+   "part": "20261224T130144Z",
+   "when": "after",
+   "at": "2026-12-24T13:03:50+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 94,
+   "available_mb": 8178,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "before",
+   "at": "2026-12-24T13:03:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4842,
+   "available_mb": 11830,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 106,
+   "available_mb": 8356,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1298,
+   "available_mb": 7681,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:21+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1260,
+   "available_mb": 7834,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:31+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1259,
+   "available_mb": 8082,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:41+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1253,
+   "available_mb": 8242,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:04:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1144,
+   "available_mb": 7584,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1115,
+   "available_mb": 7858,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1108,
+   "available_mb": 8033,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:21+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1113,
+   "available_mb": 8231,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:31+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 896,
+   "available_mb": 7443,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:41+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 876,
+   "available_mb": 7643,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:05:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 578,
+   "available_mb": 7914,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 582,
+   "available_mb": 8399,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 453,
+   "available_mb": 8696,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:21+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 196,
+   "available_mb": 6916,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:31+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 245,
+   "available_mb": 7331,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:41+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 241,
+   "available_mb": 7787,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:06:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 178,
+   "available_mb": 8519,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 160,
+   "available_mb": 7070,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 209,
+   "available_mb": 7502,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:21+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 198,
+   "available_mb": 7879,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:31+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 178,
+   "available_mb": 8479,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:41+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 99,
+   "available_mb": 7180,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:07:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 150,
+   "available_mb": 7648,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 139,
+   "available_mb": 8024,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 133,
+   "available_mb": 8474,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:21+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 125,
+   "available_mb": 7248,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:31+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 117,
+   "available_mb": 7628,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:41+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 102,
+   "available_mb": 7328,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:08:51+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 113,
+   "available_mb": 7740,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:01+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 63,
+   "available_mb": 8309,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 8541,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 70,
+   "available_mb": 8559,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 221,
+   "available_mb": 8635,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 218,
+   "available_mb": 8726,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:09:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 122,
+   "available_mb": 7382,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 113,
+   "available_mb": 7788,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 100,
+   "available_mb": 8207,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 110,
+   "available_mb": 8492,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 7018,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 123,
+   "available_mb": 7418,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:10:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 68,
+   "available_mb": 7071,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 103,
+   "available_mb": 7601,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 101,
+   "available_mb": 7953,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 99,
+   "available_mb": 8306,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 66,
+   "available_mb": 6935,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 128,
+   "available_mb": 7363,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:11:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 7004,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 198,
+   "available_mb": 8477,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 472,
+   "available_mb": 8582,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 464,
+   "available_mb": 8594,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 479,
+   "available_mb": 8587,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 486,
+   "available_mb": 8587,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:12:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 180,
+   "available_mb": 6975,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 229,
+   "available_mb": 7546,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 237,
+   "available_mb": 7895,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 121,
+   "available_mb": 7359,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 92,
+   "available_mb": 8215,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 107,
+   "available_mb": 8607,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:13:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 98,
+   "available_mb": 8602,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 92,
+   "available_mb": 8566,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 132,
+   "available_mb": 7210,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 122,
+   "available_mb": 7603,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 64,
+   "available_mb": 6899,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 117,
+   "available_mb": 7196,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:14:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 108,
+   "available_mb": 7593,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 125,
+   "available_mb": 8519,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 145,
+   "available_mb": 8566,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 190,
+   "available_mb": 8579,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 340,
+   "available_mb": 8647,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 350,
+   "available_mb": 8656,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:15:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 76,
+   "available_mb": 6886,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 119,
+   "available_mb": 7436,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 121,
+   "available_mb": 7700,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 128,
+   "available_mb": 8202,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 130,
+   "available_mb": 8633,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 132,
+   "available_mb": 7153,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:16:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 130,
+   "available_mb": 7566,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 104,
+   "available_mb": 8168,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 77,
+   "available_mb": 8509,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 79,
+   "available_mb": 8597,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 110,
+   "available_mb": 7206,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 113,
+   "available_mb": 7559,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:17:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 114,
+   "available_mb": 7937,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 122,
+   "available_mb": 8499,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 147,
+   "available_mb": 8511,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 297,
+   "available_mb": 8599,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 78,
+   "available_mb": 6938,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 213,
+   "available_mb": 7495,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:18:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 70,
+   "available_mb": 6881,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 118,
+   "available_mb": 7280,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 75,
+   "available_mb": 6885,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 66,
+   "available_mb": 7947,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 77,
+   "available_mb": 8478,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 105,
+   "available_mb": 8493,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:19:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 102,
+   "available_mb": 8487,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:03+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 109,
+   "available_mb": 8491,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:13+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 272,
+   "available_mb": 8582,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 286,
+   "available_mb": 8583,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 185,
+   "available_mb": 8539,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 78,
+   "available_mb": 6773,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:20:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 131,
+   "available_mb": 7266,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 137,
+   "available_mb": 7613,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 62,
+   "available_mb": 7108,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 81,
+   "available_mb": 7593,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 87,
+   "available_mb": 7962,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 185,
+   "available_mb": 8329,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:21:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 88,
+   "available_mb": 6990,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 131,
+   "available_mb": 7674,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 6634,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 278,
+   "available_mb": 7578,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 281,
+   "available_mb": 7727,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 332,
+   "available_mb": 7685,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:22:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 216,
+   "available_mb": 7415,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 194,
+   "available_mb": 7095,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 150,
+   "available_mb": 5823,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 485,
+   "available_mb": 7292,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 245,
+   "available_mb": 6983,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 190,
+   "available_mb": 7328,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:23:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 210,
+   "available_mb": 5517,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 342,
+   "available_mb": 7152,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 374,
+   "available_mb": 7021,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 228,
+   "available_mb": 6984,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 188,
+   "available_mb": 6969,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 188,
+   "available_mb": 6925,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:24:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 214,
+   "available_mb": 7052,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 164,
+   "available_mb": 6988,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 160,
+   "available_mb": 6958,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 188,
+   "available_mb": 6861,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 174,
+   "available_mb": 6973,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 190,
+   "available_mb": 6939,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:25:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 195,
+   "available_mb": 6882,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 160,
+   "available_mb": 6570,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:14+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 188,
+   "available_mb": 5211,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:24+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 182,
+   "available_mb": 6824,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:34+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 171,
+   "available_mb": 6782,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:44+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 157,
+   "available_mb": 6735,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:26:54+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 171,
+   "available_mb": 6884,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:04+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 201,
+   "available_mb": 6593,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 155,
+   "available_mb": 6428,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 170,
+   "available_mb": 6359,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 151,
+   "available_mb": 6272,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 140,
+   "available_mb": 6216,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:27:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 148,
+   "available_mb": 6183,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 201,
+   "available_mb": 6009,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 263,
+   "available_mb": 5839,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 130,
+   "available_mb": 5835,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 243,
+   "available_mb": 5548,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 171,
+   "available_mb": 5501,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:28:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 146,
+   "available_mb": 4461,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 146,
+   "available_mb": 5967,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 165,
+   "available_mb": 4253,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 181,
+   "available_mb": 5935,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 150,
+   "available_mb": 5849,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 62,
+   "available_mb": 5520,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:29:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 5349,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 129,
+   "available_mb": 4206,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 128,
+   "available_mb": 5791,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 63,
+   "available_mb": 5099,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 5724,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 57,
+   "available_mb": 5556,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:30:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1795,
+   "available_mb": 6341,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1761,
+   "available_mb": 6292,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1193,
+   "available_mb": 4578,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1203,
+   "available_mb": 5167,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1038,
+   "available_mb": 4518,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 999,
+   "available_mb": 5221,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:31:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 888,
+   "available_mb": 5950,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 764,
+   "available_mb": 6089,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 749,
+   "available_mb": 6087,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 443,
+   "available_mb": 4478,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 484,
+   "available_mb": 4859,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 328,
+   "available_mb": 4312,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:32:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 371,
+   "available_mb": 4752,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 360,
+   "available_mb": 5190,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    },
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2988,
+   "available_mb": 7989,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 3390,
+   "available_mb": 8392,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4635,
+   "available_mb": 8637,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4694,
+   "available_mb": 9006,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:33:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4638,
+   "available_mb": 8629,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:34:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4640,
+   "available_mb": 9059,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:34:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4654,
+   "available_mb": 9426,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:34:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4647,
+   "available_mb": 9480,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "during",
+   "at": "2026-12-24T13:34:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4636,
+   "available_mb": 9467,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r1",
+   "part": "20261224T130351Z",
+   "when": "after",
+   "at": "2026-12-24T13:34:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 8348,
+   "available_mb": 12579,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "before",
+   "at": "2026-12-24T13:34:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 8305,
+   "available_mb": 12543,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:34:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5017,
+   "available_mb": 10212,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1774,
+   "available_mb": 7941,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1738,
+   "available_mb": 8503,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1660,
+   "available_mb": 7718,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1725,
+   "available_mb": 8143,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1727,
+   "available_mb": 8510,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:35:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1716,
+   "available_mb": 8862,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:05+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1563,
+   "available_mb": 9301,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:15+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1437,
+   "available_mb": 7877,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:25+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1492,
+   "available_mb": 8329,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:35+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1489,
+   "available_mb": 8747,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:45+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1498,
+   "available_mb": 9086,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:36:55+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1496,
+   "available_mb": 9085,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1649,
+   "available_mb": 9164,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5338,
+   "available_mb": 11597,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1978,
+   "available_mb": 8054,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2011,
+   "available_mb": 8633,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:46+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2006,
+   "available_mb": 9224,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:37:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2002,
+   "available_mb": 9439,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2001,
+   "available_mb": 9411,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2157,
+   "available_mb": 9591,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2151,
+   "available_mb": 9569,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2157,
+   "available_mb": 9572,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:46+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5891,
+   "available_mb": 11528,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:38:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2106,
+   "available_mb": 7837,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2090,
+   "available_mb": 8447,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2090,
+   "available_mb": 8855,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2083,
+   "available_mb": 9235,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2090,
+   "available_mb": 9369,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:46+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5908,
+   "available_mb": 11414,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:39:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2017,
+   "available_mb": 8017,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1997,
+   "available_mb": 9040,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1989,
+   "available_mb": 9392,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1790,
+   "available_mb": 9281,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1793,
+   "available_mb": 9290,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:46+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1918,
+   "available_mb": 9401,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:40:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1915,
+   "available_mb": 9548,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2195,
+   "available_mb": 8136,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2008,
+   "available_mb": 8256,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2002,
+   "available_mb": 8647,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1937,
+   "available_mb": 9094,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:46+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1927,
+   "available_mb": 9307,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:41:56+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5760,
+   "available_mb": 11399,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:42:06+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1450,
+   "available_mb": 8559,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:42:16+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1819,
+   "available_mb": 9197,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "during",
+   "at": "2026-12-24T13:42:26+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1818,
+   "available_mb": 9195,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r2",
+   "part": "20261224T133445Z",
+   "when": "after",
+   "at": "2026-12-24T13:42:36+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 6025,
+   "available_mb": 11488,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "before",
+   "at": "2026-12-24T13:42:38+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 6087,
+   "available_mb": 11503,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:42:48+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 4717,
+   "available_mb": 10762,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:42:58+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2190,
+   "available_mb": 8149,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:08+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2191,
+   "available_mb": 8631,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:18+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1453,
+   "available_mb": 8952,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:28+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1482,
+   "available_mb": 8966,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:38+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1485,
+   "available_mb": 8957,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:48+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1181,
+   "available_mb": 8957,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:43:58+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1074,
+   "available_mb": 7815,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:08+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1079,
+   "available_mb": 8925,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:18+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1085,
+   "available_mb": 8931,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:28+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1032,
+   "available_mb": 7624,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:38+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 1068,
+   "available_mb": 8017,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:48+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 950,
+   "available_mb": 8856,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:44:58+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 715,
+   "available_mb": 8740,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:08+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 679,
+   "available_mb": 8710,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:18+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 633,
+   "available_mb": 8798,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:28+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 667,
+   "available_mb": 8790,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:38+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 646,
+   "available_mb": 7820,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:48+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 484,
+   "available_mb": 8846,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:45:58+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 501,
+   "available_mb": 8386,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:08+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 506,
+   "available_mb": 8766,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:18+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 433,
+   "available_mb": 8011,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:28+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 489,
+   "available_mb": 8849,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:38+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 495,
+   "available_mb": 8265,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:49+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 363,
+   "available_mb": 7891,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:46:59+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 479,
+   "available_mb": 8906,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:09+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 444,
+   "available_mb": 7933,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:19+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 423,
+   "available_mb": 8816,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:29+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 450,
+   "available_mb": 8364,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:39+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 434,
+   "available_mb": 8721,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:49+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 485,
+   "available_mb": 7898,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:47:59+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 518,
+   "available_mb": 8895,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:09+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 416,
+   "available_mb": 8675,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:19+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 599,
+   "available_mb": 8946,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:29+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 637,
+   "available_mb": 8117,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:39+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 610,
+   "available_mb": 7903,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:49+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 620,
+   "available_mb": 8762,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:48:59+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 658,
+   "available_mb": 8783,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "during",
+   "at": "2026-12-24T13:49:09+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 652,
+   "available_mb": 8786,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "new-r3",
+   "part": "20261224T134238Z",
+   "when": "after",
+   "at": "2026-12-24T13:49:11+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 867,
+   "available_mb": 8985,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "before",
+   "at": "2026-12-24T13:49:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 5360,
+   "available_mb": 11692,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:49:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 2250,
+   "available_mb": 7744,
+   "models": {
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:49:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 83,
+   "available_mb": 5453,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:49:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 76,
+   "available_mb": 5453,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:49:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 67,
+   "available_mb": 5468,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 67,
+   "available_mb": 5493,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 98,
+   "available_mb": 5517,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 80,
+   "available_mb": 4191,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 115,
+   "available_mb": 5023,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 110,
+   "available_mb": 5423,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:50:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 101,
+   "available_mb": 5734,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 87,
+   "available_mb": 5795,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 93,
+   "available_mb": 5990,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 125,
+   "available_mb": 4478,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 117,
+   "available_mb": 4950,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 64,
+   "available_mb": 4174,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:51:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 105,
+   "available_mb": 4713,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 99,
+   "available_mb": 5270,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 372,
+   "available_mb": 5982,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:22+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 358,
+   "available_mb": 5966,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:32+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 146,
+   "available_mb": 5720,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:42+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 223,
+   "available_mb": 5755,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:52:52+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 215,
+   "available_mb": 5740,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:02+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 207,
+   "available_mb": 5884,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:12+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 102,
+   "available_mb": 5071,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:23+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 76,
+   "available_mb": 5063,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:33+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 79,
+   "available_mb": 5068,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:43+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 81,
+   "available_mb": 5070,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:53:53+00:00",
+   "swap_mb": 0.0,
+   "free_mb": 65,
+   "available_mb": 5216,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 512,
+   "available_mb": 4294,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    },
+    "qwen3.5:9b-q4_K_M": {
+     "mb": 4843,
+     "gpu_mb": 4843
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 13085,
+   "available_mb": 16867,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 13211,
+   "available_mb": 17020,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 13209,
+   "available_mb": 17020,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12822,
+   "available_mb": 15663,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:54:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12711,
+   "available_mb": 16299,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12362,
+   "available_mb": 16571,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12323,
+   "available_mb": 16538,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12030,
+   "available_mb": 15365,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12036,
+   "available_mb": 15829,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 12063,
+   "available_mb": 16350,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:55:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11682,
+   "available_mb": 15048,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11705,
+   "available_mb": 15473,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11752,
+   "available_mb": 16155,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11751,
+   "available_mb": 16147,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11379,
+   "available_mb": 14575,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11396,
+   "available_mb": 15138,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:56:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11461,
+   "available_mb": 15777,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11467,
+   "available_mb": 16020,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10968,
+   "available_mb": 14222,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11015,
+   "available_mb": 14667,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11018,
+   "available_mb": 15061,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 11010,
+   "available_mb": 15596,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:57:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10570,
+   "available_mb": 14046,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10625,
+   "available_mb": 14514,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10608,
+   "available_mb": 15005,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10607,
+   "available_mb": 15369,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10217,
+   "available_mb": 13841,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 10221,
+   "available_mb": 15384,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:58:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 9568,
+   "available_mb": 14811,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 9287,
+   "available_mb": 14766,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:13+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8794,
+   "available_mb": 13685,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:23+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8751,
+   "available_mb": 14281,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:33+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 9090,
+   "available_mb": 14432,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:43+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 9081,
+   "available_mb": 14434,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T13:59:53+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8564,
+   "available_mb": 12543,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:03+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8649,
+   "available_mb": 13926,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:14+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8447,
+   "available_mb": 14075,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:24+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8477,
+   "available_mb": 14078,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:34+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8479,
+   "available_mb": 14072,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:44+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8141,
+   "available_mb": 12329,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:00:54+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8202,
+   "available_mb": 12902,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:04+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 8200,
+   "available_mb": 13374,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:14+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 7847,
+   "available_mb": 12076,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:24+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 7904,
+   "available_mb": 12545,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:34+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 7861,
+   "available_mb": 12835,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:44+00:00",
+   "swap_mb": 481.0,
+   "free_mb": 7848,
+   "available_mb": 13276,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:01:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7810,
+   "available_mb": 13714,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7415,
+   "available_mb": 12097,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7483,
+   "available_mb": 13362,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:24+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7491,
+   "available_mb": 13562,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:34+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7179,
+   "available_mb": 12087,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:44+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7173,
+   "available_mb": 12496,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:02:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 7179,
+   "available_mb": 12996,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6807,
+   "available_mb": 11537,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6858,
+   "available_mb": 11969,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:24+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6868,
+   "available_mb": 12319,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:34+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6844,
+   "available_mb": 12740,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:44+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6527,
+   "available_mb": 11581,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:03:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6576,
+   "available_mb": 12054,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6569,
+   "available_mb": 12565,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6581,
+   "available_mb": 13035,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:24+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6190,
+   "available_mb": 11465,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:34+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6182,
+   "available_mb": 11905,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:44+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6179,
+   "available_mb": 12284,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:04:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5872,
+   "available_mb": 11374,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5870,
+   "available_mb": 11892,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5872,
+   "available_mb": 12263,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:24+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5877,
+   "available_mb": 12620,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:34+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5524,
+   "available_mb": 11328,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:44+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5521,
+   "available_mb": 11727,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:05:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5521,
+   "available_mb": 12164,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5182,
+   "available_mb": 11698,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5214,
+   "available_mb": 12126,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:24+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5218,
+   "available_mb": 12382,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:34+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5214,
+   "available_mb": 12378,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:44+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5183,
+   "available_mb": 12479,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:06:54+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5186,
+   "available_mb": 11096,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:04+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5178,
+   "available_mb": 11573,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:14+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5173,
+   "available_mb": 10820,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:25+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5216,
+   "available_mb": 11273,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:35+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5232,
+   "available_mb": 11885,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:45+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5207,
+   "available_mb": 11041,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:07:55+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5249,
+   "available_mb": 11526,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:05+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5243,
+   "available_mb": 11955,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:15+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5252,
+   "available_mb": 11122,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:25+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5298,
+   "available_mb": 11564,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:35+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5292,
+   "available_mb": 11874,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:45+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5268,
+   "available_mb": 11274,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:08:55+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5301,
+   "available_mb": 11779,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:09:05+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5248,
+   "available_mb": 11300,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:09:15+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5303,
+   "available_mb": 11800,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "during",
+   "at": "2026-12-24T14:09:25+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5299,
+   "available_mb": 12191,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r1",
+   "part": "20261224T134912Z",
+   "when": "after",
+   "at": "2026-12-24T14:09:29+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 9096,
+   "available_mb": 15228,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "before",
+   "at": "2026-12-24T14:09:30+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 9170,
+   "available_mb": 15291,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:09:40+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 3223,
+   "available_mb": 11663,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:09:50+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2276,
+   "available_mb": 12096,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:00+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2284,
+   "available_mb": 12448,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:10+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2210,
+   "available_mb": 11715,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:20+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2278,
+   "available_mb": 12172,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:30+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2285,
+   "available_mb": 12553,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:40+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2214,
+   "available_mb": 11791,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:10:50+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2181,
+   "available_mb": 12535,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:00+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6346,
+   "available_mb": 15535,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:10+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2042,
+   "available_mb": 11921,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:20+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2098,
+   "available_mb": 12485,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:30+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2106,
+   "available_mb": 12874,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:40+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2098,
+   "available_mb": 13230,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:11:50+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5472,
+   "available_mb": 15368,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:00+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2122,
+   "available_mb": 12266,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:10+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1950,
+   "available_mb": 13209,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:20+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2111,
+   "available_mb": 13507,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:30+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5323,
+   "available_mb": 15078,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:40+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2102,
+   "available_mb": 12242,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:12:50+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2101,
+   "available_mb": 12732,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:00+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 5980,
+   "available_mb": 15622,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:10+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2054,
+   "available_mb": 12112,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:20+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2115,
+   "available_mb": 12596,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:30+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2111,
+   "available_mb": 12907,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:40+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6115,
+   "available_mb": 15687,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "during",
+   "at": "2026-12-24T14:13:50+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2050,
+   "available_mb": 11933,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r2",
+   "part": "20261224T140930Z",
+   "when": "after",
+   "at": "2026-12-24T14:13:59+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6358,
+   "available_mb": 15828,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "before",
+   "at": "2026-12-24T14:14:01+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 6430,
+   "available_mb": 15846,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:14:11+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 4778,
+   "available_mb": 14869,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:14:21+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2211,
+   "available_mb": 12697,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:14:31+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 2038,
+   "available_mb": 12246,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:14:41+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1618,
+   "available_mb": 12422,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:14:51+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1712,
+   "available_mb": 12735,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:01+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1191,
+   "available_mb": 13108,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:11+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 953,
+   "available_mb": 11959,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:21+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 799,
+   "available_mb": 12862,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:31+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 767,
+   "available_mb": 12347,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:41+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 236,
+   "available_mb": 12552,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:15:51+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 245,
+   "available_mb": 12035,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:01+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 515,
+   "available_mb": 12577,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:11+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 538,
+   "available_mb": 12393,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:21+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 647,
+   "available_mb": 12284,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:31+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 890,
+   "available_mb": 13170,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:41+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 623,
+   "available_mb": 12530,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:16:51+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 726,
+   "available_mb": 12637,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:01+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 602,
+   "available_mb": 12484,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:11+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 361,
+   "available_mb": 12467,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:21+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1065,
+   "available_mb": 13035,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:31+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 1091,
+   "available_mb": 13039,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:41+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 507,
+   "available_mb": 12512,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:17:51+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 522,
+   "available_mb": 12540,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:18:01+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 495,
+   "available_mb": 12720,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:18:11+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 506,
+   "available_mb": 12730,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:18:21+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 535,
+   "available_mb": 12701,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "during",
+   "at": "2026-12-24T14:18:31+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 563,
+   "available_mb": 12663,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  },
+  {
+   "stage": "old-r3",
+   "part": "20261224T141401Z",
+   "when": "after",
+   "at": "2026-12-24T14:18:41+00:00",
+   "swap_mb": 473.0,
+   "free_mb": 688,
+   "available_mb": 12908,
+   "models": {
+    "qwen3:4b-instruct-2507-q4_K_M": {
+     "mb": 3786,
+     "gpu_mb": 3786
+    }
+   }
+  }
+ ]
+}
