@@ -16,6 +16,7 @@ import {
   roleQuotes,
   ROLE_TITLES,
 } from "@/lib/analyst";
+import { judgedText } from "@/lib/section-reader";
 
 import { ReasonBadge } from "./ComparisonOverview";
 
@@ -31,14 +32,18 @@ import { ReasonBadge } from "./ComparisonOverview";
  * (taken from the numbered sentences in code, never written by the model), each with its page and
  * a button that opens it in the hash-checked original. How a change is linked (the section names
  * the position or its designation, the change's content, or the sentence before) is shown.
+ * `judged` is the API's answer for the whole stored comparison: only beside the reading Erhan judged
+ * does the header say how many of its reasons he confirmed.
  */
 export function ReasonPanel({
   position,
   reason,
+  judged,
   onOpen,
 }: {
   position: string;
   reason: PositionReason;
+  judged?: boolean;
   onOpen: (anchor: Anchor) => void;
 }) {
   return (
@@ -52,6 +57,9 @@ export function ReasonPanel({
           </p>
           <p className="text-xs">
             KI-Zuordnung (lokales Modell), im Code geprüft · die Sätze sind wörtlich aus dem Kommentar · keine Tarifquelle
+          </p>
+          <p className="text-xs" data-testid="reading-judged">
+            {judgedText(judged)}
           </p>
         </div>
         {reason.changes.length === 0 ? <p className="text-sm">Für diese Position ist keine Änderung gruppiert worden.</p> : null}

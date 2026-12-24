@@ -98,11 +98,34 @@ describe("ReasonPanel", () => {
     };
     render(<ReasonPanel position="6107.35" reason={old} onOpen={none} />);
     expect(screen.getByTestId("reason-counts").textContent).toBe("1 Änderung: 1 Grund genannt");
-    expect(screen.getByTestId("role-reasons").textContent).toContain("Grund (direkt)");
+    expect(screen.getByTestId("role-reasons").textContent).toContain("Grund laut Modell");
+    expect(screen.getByTestId("reason-panel").textContent).not.toContain("Grund (direkt)");
     expect(screen.queryByTestId("role-background")).toBeNull();
     expect(screen.getByTestId("linked-by").textContent).toBe(
       "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung",
     );
+  });
+});
+
+describe("the count of the reasons Erhan confirmed", () => {
+  const COUNT = "Geprüft am 24. Dezember 2026: Bei 10 Änderungen dieses Vergleichs hat der Autor 3 der 8 als Grund gezeigten Sätze bestätigt.";
+  const NONE = "Für diesen Vergleich nicht geprüft.";
+
+  // the API says for the whole stored comparison whether it holds the judged reading; an answer
+  // without the field (an API of before 24 December 2026) counts as not judged
+  it.each([
+    [true, COUNT],
+    [false, NONE],
+    [undefined, NONE],
+  ])("stands in both panels only beside the judged reading (%s)", (judged, text) => {
+    const { unmount } = render(<ComparisonOverview view={{ ...VIEW, reading_judged: judged }} selected={null} onSelect={none} />);
+    const totals = screen.getByTestId("reason-totals");
+    expect(within(totals).getByTestId("reading-judged").textContent).toBe(text);
+    expect(within(totals).getByTestId("reading-judged").closest(".ai-content")).not.toBeNull();
+    unmount();
+    const p = position("4700.00");
+    render(<ReasonPanel position={p.code} reason={p.reason} judged={judged} onOpen={none} />);
+    expect(within(screen.getByTestId("reason-header")).getByTestId("reading-judged").textContent).toBe(text);
   });
 });
 

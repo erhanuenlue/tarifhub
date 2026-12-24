@@ -133,6 +133,13 @@ Kostenbücher gelten noch für die alte», and the comparison page answers 409 w
 the local model of route A (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the pinned
 model and the network.
 
+Set the limit with the comparison page in mind. Before one attempt there is sent, its worst case must fit the limit: three calls
+of USD 1.4784 each, USD 4.4352 together (`CONDITIONS["agent"].calls` times `_ceiling` at `MAX_INPUT_TOKENS`, `evidence_agent.py`),
+beside everything the route's books hold already. With less, the attempt ends as `refused` with `admission_budget` and nothing is
+sent. A question whose answer is lost to thinking is asked a second time, and that attempt needs the same room again. 25 is a
+workable value. The product page needs far less: a model step reserves one call at a time, at the input counted for it, so at most
+USD 1.4784. To set another limit, name a new folder in `TARIFHUB_ANALYST_BOOKS` as well, because the limit is pinned with the books.
+
 ### What "bestätigt" means, and the release gate (both routes)
 
 A statement of the model is shown only when it is confirmed (`answer_gate.py`, #182): every judge of the source check

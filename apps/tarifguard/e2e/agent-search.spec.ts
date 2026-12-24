@@ -246,6 +246,7 @@ function sourceNumbers() {
   const e1 = z4.match(/\| Human reference E1 \| (\d+) answers.*?(\d+) `ja`, (\d+) `teilweise`, (\d+) `nein`/);
   return {
     released: count(/^## Z\d+$/gm),
+    selections: new Set([...sheet.matchAll(/^Positionen: (.+)$/gm)].map((m) => m[1])).size,
     belegt: count(/\[x\] belegt/g),
     teilweise: count(/\[x\] teilweise/g),
     nichtBelegt: count(/\[x\] nicht belegt/g),
@@ -264,10 +265,18 @@ test("the product page links the marked comparison page, and its panel gives the
   await expect(page.getByTestId("comparison-notice")).toContainText("KI-Text, gekennzeichnet");
 
   const source = sourceNumbers();
-  expect(source.released).toBe(71); // the sheet holds the 71 released statements of pair B
+  // the sheet of the pair B ticket: 71 released statements of six selections, pair B is one of them
+  expect([source.released, source.selections]).toEqual([71, 6]);
   expect(Object.keys(source.kappa)).toEqual(["astra", "carbon", "jev", "luna"]);
   const panel = page.getByTestId("why-panel");
   await expect(panel.getByRole("heading", { level: 2 })).toHaveText("Warum die Belegantwort");
+  await expect(panel.getByTestId("why-pair-b").getByRole("heading")).toHaveText(
+    "Modell schreibt: das Urteil des Autors über die freigegebenen Aussagen",
+  );
+  await expect(panel.getByTestId("why-pair-b-scope")).toHaveText(
+    `${source.released} Aussagen aus sechs Auswahlen von Positionen, beurteilt am 19. Dezember 2026.`,
+  );
+  await expect(panel).not.toContainText("Paar B");
   await expect(panel.getByTestId("why-pair-b-line")).toHaveText(
     `Von ${source.released} freigegebenen Aussagen waren ${source.teilweise + source.nichtBelegt} nicht voll belegt ` +
       `(${source.teilweise} teilweise, ${source.nichtBelegt} nicht belegt; ${source.belegt} belegt).`,

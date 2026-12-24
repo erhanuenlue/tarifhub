@@ -234,7 +234,7 @@ export function AgentPanel({
           ) : null}
           {run.attempts?.length ? (
             <div className="text-xs text-body" data-testid="agent-attempts">
-              <p className="font-medium">Versuche auf der Claude-Route (jeder ist verbucht):</p>
+              <p className="font-medium">Versuche auf der Claude-Route (verbucht ist jeder gesendete):</p>
               <ol className="pl-1">
                 {run.attempts.map((a, i) => (
                   <li key={i} className="font-mono" data-testid="agent-attempt">

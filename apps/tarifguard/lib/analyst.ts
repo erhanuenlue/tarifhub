@@ -310,6 +310,9 @@ export interface PositionRow {
 export interface ComparisonView {
   comparison: ComparisonInfo;
   positions: PositionRow[];
+  /** true only when the stored comparison holds, by its content, the reading Erhan judged on
+   * 24 December 2026 (judged_reading.py); absent in an API of before that day. */
+  reading_judged?: boolean;
 }
 
 /** A commentary sentence the section reading linked to a change: verbatim, with its page. */
@@ -376,6 +379,8 @@ export interface PositionView {
   to_edition: string;
   /** false: stored by an earlier derivation, whose coverage carries the model's reason status. */
   current?: boolean;
+  /** Of the whole stored comparison, as in ComparisonView. */
+  reading_judged?: boolean;
 }
 
 /* ----------------------------------------------------------------------------------------------
@@ -489,8 +494,10 @@ export function linkLabel(linkedBy: string | null | undefined, matched: string[]
 export const REASON_ROLES = ["reasons", "statements", "background", "validity"] as const;
 export type ReasonRole = (typeof REASON_ROLES)[number];
 
+/** "Grund laut Modell" since 24 December 2026: Erhan did not confirm every sentence shown as a reason,
+ * and the rule fixed before his answers gives this title for that case (ADR-035, amendment). */
 export const ROLE_TITLES: Record<ReasonRole, string> = {
-  reasons: "Grund (direkt)",
+  reasons: "Grund laut Modell",
   statements: "Beschreibt die Änderung",
   background: "Hintergrund",
   validity: "Gültigkeit",

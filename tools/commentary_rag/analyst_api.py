@@ -3013,8 +3013,10 @@ def evidence_answer_search(
     """One hybrid ranking of the asked question (evidence_answer.SEARCH_WAY: top 10, no
     follow-up search, the question's recorded vector, no model) over the comparison's index
     revision; the ranks are recorded as the retriever returned them. The search only reports
-    whether it found an approved sentence: what is shown is decided before it, and stays the
-    same."""
+    whether it found an approved sentence and decides nothing that is shown. The cards are built
+    again for this revision, from the stored comparison and the approvals file as they are now: they
+    are those of revision 1 as long as neither changed in between. An approval withdrawn between
+    the two requests takes its sentence away."""
     with _EVIDENCE_LOCK:
         asked = _EVIDENCE_ANSWERS.get(answer_id)
     if asked is None:

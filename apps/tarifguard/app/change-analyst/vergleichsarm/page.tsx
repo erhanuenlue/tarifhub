@@ -258,7 +258,7 @@ export default function ComparisonArmPage() {
             onOpen={setOpen}
             stale={position.current === false}
           />
-          <ReasonPanel position={position.code} reason={position.reason} onOpen={setOpen} />
+          <ReasonPanel position={position.code} reason={position.reason} judged={position.reading_judged} onOpen={setOpen} />
           <AskWith
             codes={view ? view.positions.map((p) => p.code).filter((code) => code !== position.code) : []}
             value={withCode}

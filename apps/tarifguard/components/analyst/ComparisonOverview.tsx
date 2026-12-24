@@ -16,6 +16,7 @@ import {
   reasonTotals,
   STATUS_LABELS,
 } from "@/lib/analyst";
+import { judgedText } from "@/lib/section-reader";
 
 /** The three positions the presentation walks through; the rest of the edition is one click away. */
 export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
@@ -30,7 +31,8 @@ export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
  *
  * The reason statuses are the local model's assignments, checked in code: every place that shows
  * one (each row, the totals, the filter) sits on the labelled AI surface, apart from the
- * deterministic values (Erhan's decision of 2026-12-03).
+ * deterministic values (Erhan's decision of 2026-12-03). Under the totals one sentence says how many
+ * of the sentences shown as a reason Erhan confirmed, only where the API finds the judged reading.
  */
 export function ComparisonOverview({
   view,
@@ -96,6 +98,7 @@ export function ComparisonOverview({
                 </li>
               ))}
             </ul>
+            <p data-testid="reading-judged">{judgedText(view.reading_judged)}</p>
           </AiContent>
         </div>
         <Card title="Kommentar gelesen" value={read.length - failed.length + " von " + s.reading.sections.length + " Abschnitten"}>

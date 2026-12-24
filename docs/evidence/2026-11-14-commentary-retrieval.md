@@ -235,4 +235,5 @@ uv run --project services/ingestion --no-sync python tools/commentary_rag/run_ev
 - Table detection fits the commentaries' position tables only; the split-table context is
   covered by tests but not used by this corpus.
 - Reproducibility is shown on one machine and device (`mps:0`), and for the baseline only.
+  *(2026-12-24: also for the corrected run, which was repeated once with identical results, see [Reproducibility](#reproducibility).)*
 - No generation: answer quality, citation correctness and abstention remain unmeasured.
