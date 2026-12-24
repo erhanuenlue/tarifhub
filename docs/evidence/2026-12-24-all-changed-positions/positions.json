@@ -1,0 +1,8661 @@
+{
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "sheet": "freigabe-436e7686a851",
+ "supplement": "nachtrag-98f72ff3d420",
+ "picker_note": {
+  "question": "N4",
+  "position": "6299.50",
+  "text": "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11."
+ },
+ "heading_change": {
+  "question": "N8",
+  "rows": {
+   "1012.00": "Z26",
+   "1745.00": "Z28"
+  },
+  "from_role": "grund",
+  "to_role": "beschreibung",
+  "fixed_text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+  "text_sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+ },
+ "positions": {
+  "1006.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "38.2"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 119,
+       "end": 139,
+       "sha256": "61168b77c85f23e8330d56f677fe36c25e4bb765d3a96ad1ae75beebfefa5b47",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "6a5bffb25cf941f335e5a4c06eb036c55f08fa338381b3c8d4461c9c7d27e470"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1013.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "13ab6c5e9ba726d6a589113eb855921c32df2141c7c3255a1ff9c568abad1bcf",
+     "after_sha256": "95d424db9f616eb1b7aa395ef5f3cd4494e46b51f6f051e9010383b1531c4124"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F17",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N7"
+     ]
+    },
+    {
+     "question": "F18",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "N7",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 144,
+       "end": 578,
+       "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+     ]
+    },
+    {
+     "question": "N7",
+     "role": "fester_text",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
+    }
+   ]
+  },
+  "1245.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "9",
+     "after": "8.1"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 218,
+       "end": 254,
+       "sha256": "b0866185162d095219d6bd09230e52476fee84d32b6684698f2e77ac09c2e989",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "163fa5b7a1ac827eaba987d57dfc0c4dee9c76881779fbf72d47a0bfccf6fe52"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1281.10": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "39ef2c624fe3de46e838348bd4484d3251654ef086f8a6ef749043f10b5d09d1",
+     "after_sha256": "e57c5199792a2145931e336ede8805187021d5ce2352bf314dba0d67d2a93055"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F17",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N7"
+     ]
+    },
+    {
+     "question": "F18",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "N7",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 144,
+       "end": 578,
+       "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+     ]
+    },
+    {
+     "question": "N7",
+     "role": "fester_text",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
+    }
+   ]
+  },
+  "1288.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "d9fcae2f9904ee0a0c0e34c3da89b9663be5fe05ad4fe9170fad0046027b48ca",
+     "after_sha256": "c3f0d458511a70daa972afc4bcb3ac1331c47e52f377345a334c50bbd898bc35"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F17",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N7"
+     ]
+    },
+    {
+     "question": "F18",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "N7",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 144,
+       "end": 578,
+       "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+     ]
+    },
+    {
+     "question": "N7",
+     "role": "fester_text",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
+    }
+   ]
+  },
+  "1314.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "7.1",
+     "after": "6.4"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 255,
+       "end": 274,
+       "sha256": "9e7a0bb14def0e32b9608390d5d6342248a9f05c14dd5575d64e5ec51244b3a4",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "481ae3172d0e9ed49770c4cf55a3da62663891afceea14dd8b9bb53be683d5cb"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1374.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "13.1",
+     "after": "11.8"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 275,
+       "end": 468,
+       "sha256": "aee5518a9bea15c03ccb1e7aff75bee1047641890cd81fdc99a4d3610d1c8bd7",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "2a2adc09dbb57545d92b2ef37ebadfe6404cb7f55202121516770c43f045ab8d"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1446.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "32.4",
+     "after": "29.2"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 469,
+       "end": 597,
+       "sha256": "f63ee1a7a2db42b2152b6f1bcde8241ee1cf224bdc73594e6dbaa9afb39f6de3",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "c4c73bb713e2a68dfbbeb1568c07e6e02f2dc4fdf70868466d0eeef008d4b57b"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1474.10": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": null,
+     "after_sha256": "716304324c30a8bce56d476bc96e0c83bb5a9e97ba1931ff85cd2af5de4301f3"
+    },
+    {
+     "field": "text:Kumulierbarkeit",
+     "before_sha256": "6c1160d85be81f37e06411b5ecb72379d4a98ed7949a3d1017e76e62144b3a4e",
+     "after_sha256": "9b770d3bdaafb6f0327c97f38e89216d6bd81a60e9ca8cf3d706f1ab3e569155"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F04",
+     "role": "beschreibung",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N6"
+     ]
+    },
+    {
+     "question": "F05",
+     "role": "beschreibung",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "a",
+     "superseded_by": []
+    },
+    {
+     "question": "F19",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen",
+      "text:Kumulierbarkeit"
+     ],
+     "link": "h"
+    },
+    {
+     "question": "F23",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen",
+      "text:Kumulierbarkeit"
+     ]
+    },
+    {
+     "question": "N6",
+     "role": "beschreibung",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.1",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.1/2",
+       "start": 506,
+       "end": 813,
+       "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.1",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.1/2",
+       "start": 814,
+       "end": 924,
+       "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15",
+      "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+     ]
+    }
+   ]
+  },
+  "1653.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "39ef2c624fe3de46e838348bd4484d3251654ef086f8a6ef749043f10b5d09d1",
+     "after_sha256": "e57c5199792a2145931e336ede8805187021d5ce2352bf314dba0d67d2a93055"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F17",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N7"
+     ]
+    },
+    {
+     "question": "F18",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "N7",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 144,
+       "end": 578,
+       "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+     ]
+    },
+    {
+     "question": "N7",
+     "role": "fester_text",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
+    }
+   ]
+  },
+  "1718.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "8.1",
+     "after": "7.3"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 598,
+       "end": 627,
+       "sha256": "6d60ed18077f7767d5ccf955ab635b3db904871ce23466d9fd9d01d8dd4ad00f",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "bdc240dd39f88649c188b0313eb65167710cba713549700d5a51723add899ba9"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1727.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "54.9",
+     "after": "43.9"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 140,
+       "end": 179,
+       "sha256": "a39b3dd8672401baced48d10510f5c45dd6b48b97c9e31a009a8015dd282114e",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "6dcb2617df99c4d8c143de2bd800ae6159e99ecaef2f9baac3182ff0ba4cb4f5"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1744.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "13ab6c5e9ba726d6a589113eb855921c32df2141c7c3255a1ff9c568abad1bcf",
+     "after_sha256": "95d424db9f616eb1b7aa395ef5f3cd4494e46b51f6f051e9010383b1531c4124"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F17",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "superseded_by": [
+      "N7"
+     ]
+    },
+    {
+     "question": "F18",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "N7",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.2",
+       "page": 3,
+       "passage_id": "2026-07-01/p3/s2.2/1",
+       "start": 144,
+       "end": 578,
+       "sha256": "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "6033193f9ec6770bd7b081ebd13bb49cf6df2fa691c91850a5e2d1fb8285428b"
+     ]
+    },
+    {
+     "question": "N7",
+     "role": "fester_text",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
+    }
+   ]
+  },
+  "1749.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "22.5",
+     "after": "18"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 180,
+       "end": 217,
+       "sha256": "cfb96de500d842646912a4165a2883341b80451cc0a1ae763e35d36628dad79c",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "fbec5e439f98e4743b2eebbea469277043a3e792a5111ddf772e2231da079a85"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "1762.00": {
+   "changes": [
+    {
+     "field": "text:Gynäkologie und Geburtshilfe",
+     "before_sha256": "0a90407639c4155a2fa08ac4c97bfd08fa4856b31f167978918ffe0f1fa8defa",
+     "after_sha256": "cde9e58a9a4e1f369839d800aebbe5e4c19e2efa9f5791ecda15e9e87eb652e3"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F24",
+     "role": "fester_text",
+     "changes": [
+      "text:Gynäkologie und Geburtshilfe"
+     ]
+    }
+   ]
+  },
+  "1777.00": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "before_sha256": null,
+     "after_sha256": "f44490fe5fb22a277f5710a2a6ac053c4c05d566673ac56d6a4c8bfc0a7f4121"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F03",
+     "role": "beschreibung",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F19",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "h"
+    },
+    {
+     "question": "F23",
+     "role": "fester_text",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ]
+    }
+   ]
+  },
+  "1779.00": {
+   "changes": [
+    {
+     "field": "added",
+     "before": null,
+     "after": "73.3"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F01",
+     "role": "grund",
+     "changes": [
+      "added"
+     ],
+     "link": "b"
+    },
+    {
+     "question": "F02",
+     "role": "grund",
+     "changes": [
+      "added"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F19",
+     "role": "inkrafttreten",
+     "changes": [
+      "added"
+     ],
+     "link": "b"
+    }
+   ]
+  },
+  "3333.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "99",
+     "after": "89.1"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 628,
+       "end": 685,
+       "sha256": "7eb7be2e1f89b1bb0c0c3d18663c35a0e17a0e2e9d29ab6cb7b5a183d09e0daa",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "1703b49e56ac98204ce4b88c3ab7f357920ca02d4c6068a73e790bedb16c2421"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "3396.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "42.9"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F08",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    },
+    {
+     "question": "F09",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F10",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F11",
+     "role": "grund",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e",
+     "together": [
+      "F09",
+      "F10",
+      "F11"
+     ]
+    },
+    {
+     "question": "F12",
+     "role": "beschreibung",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "a",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 0,
+       "end": 79,
+       "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 80,
+       "end": 118,
+       "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99",
+       "occurrence": 0
+      },
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "2.4",
+       "page": 5,
+       "passage_id": "2026-07-01/p5/s2.4/1",
+       "start": 686,
+       "end": 739,
+       "sha256": "782a8649c44263a1ea1709f024355468d31e3d4ba0d51bf0f8ea37d0e9e8fb95",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": "2e7aecdde7dd2707757e7e92987058ddc5eaf0b10762c6df70382efefbbbd68a"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "tax_points"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "4707.10": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "before_sha256": "71264146bf7267f3d0c0df2499e50b9bb2c593c92f8c59113692976a99cbceb2",
+     "after_sha256": "e3330ac147d7a937dfb9fb3cdd7b0a8a8ea4c675ffde7cfbee9f8c199cd090f5"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F13",
+     "role": "grund",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "4707.20": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "before_sha256": "7d54aa993fd8f27e2581b71ee1db853c8680c1fcdddbe26e6b365be9b6648b9b",
+     "after_sha256": "f11eb611119fca7e7788de35212059c07a2080fa9a5565833c6379257d3478f6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F13",
+     "role": "grund",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F21",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Kumulierbarkeit"
+     ],
+     "link": "e"
+    }
+   ]
+  },
+  "6107.35": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "54ef9c12cd7bcbae8fe251e8e65394a50386f6b3e7ae35db6f6342f0c1b628f2",
+     "after_sha256": "7a73aa6cc6e229ad83f7fd9dafd7189f331fc793c8f67427e62d03a5a8a7809f"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6203.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "438714a9375319a28f1ca6ab88717f80b93013d66c6ab113539f9b1397e32ade",
+     "after_sha256": "82485db503047d7e9d9188f38897c841bd631ae5818f049a9861a8daa08a6488"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6203.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "700f903f76d1da4c9451916a909e3fdb02c37614b790b5430e1570a7ab732b0e",
+     "after_sha256": "68e8086009426b91abbae40d286b96ec76ba3dba51e3bfc627987df6670892a2"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6204.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6204.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "4e7802a97693ba7cf6cf63ca099cfe66316e6aa9d66182c5e3952c7648732c6c",
+     "after_sha256": "533e6d145f271968eaee845afcfb98ec79241c568aed8fb33a615e6458ca4e03"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6205.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6205.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6206.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11."
+    }
+   ]
+  },
+  "6206.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "58ea513ec2548f0b6833df3a73ca841b59a682b10d9d3c9234393454fed5aa4d",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11."
+    }
+   ]
+  },
+  "6206.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "d570c254597a244bcf117867e57447d171b673c3baf0aaed9f5b57df2db7a5c1",
+     "after_sha256": "dfdbbf708c11a6ca69a26be4d09d2222283c9c10804dd28582061d5ca51fff65"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6207.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6207.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "08cded7f44c97fe0147bbe36fc58c89489c60eb7396a81788bc706f2b82d4dd3",
+     "after_sha256": "582ca86aba19ad603fca85e8106c1b30c569d077c5dcfc4acaf53413bbcaac45"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6210.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b831297bdf6af5d2a3f04fdb26512b073faaf13ced32c13afa468ccb9a87e08e",
+     "after_sha256": "56ecd63a51d0f5053073541e14830344fc61d559c9f6215251810182874768b5"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6211.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6212.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6212.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6213.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6213.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6214.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6214.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6215.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6215.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6216.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6216.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6217.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "6019f85b4f53c67bf98bca47ff233a100fd225decf25050a4c6c58084ae55655",
+     "after_sha256": "d3f23075561a73cff0d2e9f4d2f8e9e57b58ec45bf47aa06e934ef0fdc1ab905"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6217.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "cd46e2aebf933c412284c02c0aadf82a21f686596fd17e21a1134c63a01b2ff1",
+     "after_sha256": "9e7f9a91566313a0af2c18ee4b00761d1262bec36ca1ddc31da5882f3a7aa2ed"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "58ea513ec2548f0b6833df3a73ca841b59a682b10d9d3c9234393454fed5aa4d",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6217.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "4efc5c355f57f162dbdfcd39b0791ea8263f0722e004138193204ad14b095094",
+     "after_sha256": "8192a46d30810f56f778b17ae19df8eccce19414cee40b2448ef0825bf630d60"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6218.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e46b1d7ecfc7f33392fed73456f5746fcb78506db1a150dfe5667eddf5542cdb",
+     "after_sha256": "d75a97843fb2e7dc651cadc6e254bdf95e11403c3ff0b0f6ce655aaba28fc966"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6218.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "7767cde3085fdd723d82e26fff715fe86a492abcc495d4c3e2ce467c60612404",
+     "after_sha256": "781914a9078372578101cba9b34a67b0787639ee67b00bbba5e4d814eb1e4b8e"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6221.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6221.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6222.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6223.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6223.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6224.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6225.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6226.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6227.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b831297bdf6af5d2a3f04fdb26512b073faaf13ced32c13afa468ccb9a87e08e",
+     "after_sha256": "56ecd63a51d0f5053073541e14830344fc61d559c9f6215251810182874768b5"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6228.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6229.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6230.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "4f8faf94b66ac5917d1516e3cfc090ef18424ad1197d72a8603f796a278c5b0c",
+     "after_sha256": "4ef2ad1653e000298105eb13fd274f1d35e21d84711630c8e4268c435d2c7a1a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6230.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "f2b731e74eae81cc73f244bd05f735b19a926c75f75d2021be492dbf1af6e86a",
+     "after_sha256": "20397ddf456b926c822272dc5e0b78d5ae57097843720208b2e2cf63a0cb14bc"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6231.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6232.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6233.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6233.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "0116754bd86b44311267e186391bbf2961a34aee66f9bb87bf0f4f053c9f77ae",
+     "after_sha256": "e6569b1d1c5fd64d305c582991e8e7bece0792b74cf4cce560882a05c7af3e37"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6234.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6234.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6235.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6235.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6236.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6236.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6237.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "0d40247980fe9413e72bb7ae984d4aa64ff4714d5f1b4ee48cf62cd5afbdf812",
+     "after_sha256": "dc3beb6482a5d423bc78ba6088c41844769e79298d6b1015f697e901b615e289"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6237.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "cd46e2aebf933c412284c02c0aadf82a21f686596fd17e21a1134c63a01b2ff1",
+     "after_sha256": "9e7f9a91566313a0af2c18ee4b00761d1262bec36ca1ddc31da5882f3a7aa2ed"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6237.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "07c1c8d1314e95a8c6da7697fb42a5801610a95d138a6b8ed5878e4a792f67ca",
+     "after_sha256": "bbc526faf07dac2d48383adcd80c23996ddcf8579de17f34a113117e26827323"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6238.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6238.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "08cded7f44c97fe0147bbe36fc58c89489c60eb7396a81788bc706f2b82d4dd3",
+     "after_sha256": "582ca86aba19ad603fca85e8106c1b30c569d077c5dcfc4acaf53413bbcaac45"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6241.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6241.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6242.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6242.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6243.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6243.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6244.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6244.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "6e36c90bbc118ddc335992d9aa94aa0297d56461d3ef4ed35cdf7117df8c13ad",
+     "after_sha256": "076f6bb87195762a1d24c0d7bc4cc6696034440d73ab2e0298deb34847082ac8"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6245.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6245.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6246.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6246.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ff3faaabc6a9faccb6e789301e0413c5e5b739c72036a9c88099d04ea5e57642",
+     "after_sha256": "43c563922f33d865c559a693d98a31edc786f9526b146ac9c11b1bdd8051d724"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6247.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6247.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6247.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "45bf8a2fc1b34cf866a1ce9318ee8a25fe2822e1c71c2762dbc2578d88ef9345",
+     "after_sha256": "2e853bf722bffac77497376ef5cee98d0fd88bd6400d2e3b3510d360986fd608"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6248.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6248.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1f8afdd986c52141ca0fb788bffc7e8ee54496693f8ba1b2ee254338734fba39",
+     "after_sha256": "3639d5d5a825aab58e2b939158c06e71104c0687cdafb7fdae8206cb6e801002"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6252.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6252.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6253.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6253.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6255.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6255.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6256.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6256.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6258.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6258.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6259.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6259.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6260.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6260.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6261.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6262.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6262.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6263.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6263.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6264.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "b0d7ed46d4f6dbc1a229e01c0c5c6941ea033f6b1df37ffd1f2030bf84bc8a65",
+     "after_sha256": "e84bf703578893ed6f4b01012432a50136d35eb67d1ce4354da907c2842afa76"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6264.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6264.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4b757a86bba8e01ffe4dbf8b530ee950a36c68abab001baad80801c5f6f5a20",
+     "after_sha256": "449b04cb147c315d987afb421841c38efccbdbe9292d1e2a8e2ca2eabb5b5ba7"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6265.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6265.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6268.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6268.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6269.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6269.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6270.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6270.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6271.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6271.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6272.50": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "b15bd606a7096deb4691139b9000f6ca7bebe5cee579d8332875e30d1cff0f0d",
+     "after_sha256": "254aada6f0f3909b889760eaacd0b16af1f171e485863629755fa43f45e81b75"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6272.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6272.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "566d9a297c55b713971128b0c10b8f316092a98041e33160d0bffff4adbf9638",
+     "after_sha256": "fd27fbf929dc2e12fc8f4d7c72fed296e01bbaaabc80f454a5b46b11e4a13397"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6272.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e944b54ddd366eea410a68016804c8da9cd4cc871a28a8e1e4d52ae26af2abe9",
+     "after_sha256": "5f580ec71b97712a8dead8811ff1f731fc2a4488c7054164e49d85a6a832d12c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6273.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6273.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5dbd2414cb14fd65899a8ff400b3aef48f3ba67fedeb99153b9d1a1761ae587c",
+     "after_sha256": "b1433104638b5a8a50aa9132bdb2852e3b48cf07039ed71e506f11de45b9bf15"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6277.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6277.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6278.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6278.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6279.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6279.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "566d9a297c55b713971128b0c10b8f316092a98041e33160d0bffff4adbf9638",
+     "after_sha256": "fd27fbf929dc2e12fc8f4d7c72fed296e01bbaaabc80f454a5b46b11e4a13397"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6279.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e944b54ddd366eea410a68016804c8da9cd4cc871a28a8e1e4d52ae26af2abe9",
+     "after_sha256": "5f580ec71b97712a8dead8811ff1f731fc2a4488c7054164e49d85a6a832d12c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6280.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6280.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6283.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6283.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6283.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6284.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6284.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6285.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6285.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6286.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6286.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6287.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6287.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6287.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "a3b10c2336c89cc750b33378f16479c575167c1d575443ee706f1a960e63aa26",
+     "after_sha256": "38ab0796986b85b5568daaaeea284f17cd4b2306c1bc67b5d4fdd5179aae4a83"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6288.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6288.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1f8afdd986c52141ca0fb788bffc7e8ee54496693f8ba1b2ee254338734fba39",
+     "after_sha256": "3639d5d5a825aab58e2b939158c06e71104c0687cdafb7fdae8206cb6e801002"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6299.51": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6299.54": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6299.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6299.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    },
+    {
+     "question": "N3",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "text": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11."
+    }
+   ]
+  },
+  "6299.59": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N1",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6299.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "bb1b90a1a406a3fd361d6c5c638975ca268c14e797a367fc33bf1e583470000e",
+     "after_sha256": "a1b8a4f55713d92efd3966bea23d78bdf5f45c50abef7f62b92b9e64fc6d8ad9"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6299.61": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "85f92338323555f0de3b1ea391ccbb765f83666227ad0f6cffcdfa3d213229d1",
+     "after_sha256": "1d83c4904ca28faed927726217dc35963cbb5f97ff54a925f2d72fddb56b5d46"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "e159599e1094054db69e4f0e2d286b9a037af12a96af65480bd4e076f5c79cc2",
+     "after_sha256": "f643b4d1eac65f484087aef9e874c7bd3e01208df7604e6fb804e01adb1035be"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "text": "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei."
+    }
+   ]
+  },
+  "6299.62": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "23fe5d0986dabcb637a80c694421396e26e28badffba8f96925b3d32b7aebe8a",
+     "after_sha256": "2b782ae778d0577224b5011886873ed2f7e6966a8515413a785d5faaf0de43a6"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "0dd81ad734b6071ec5cee85789bc5ab220e4f226839c9a78160fe2aa3939fe76",
+     "after_sha256": "6b12af3f8724bd06fbb393eda2023927dde04833f98eca87741ed7d1f17cc343"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F14",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3"
+     ]
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 122,
+       "end": 326,
+       "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e+g",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    },
+    {
+     "question": "N2",
+     "role": "fester_text",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "text": "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei."
+    }
+   ]
+  },
+  "6500.50": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "b0a99aed4d6484673ed01841666f535f84024422682bd77f23a64f7cf475b195",
+     "after_sha256": "7d0e97723ffc18eabe6192ff6f05889a55d7a0e634c44f50bad97af006b9ae83"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F15",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F16",
+     "role": "beschreibung",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "d"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N5",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6500.51": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "edd92a1731b4b1090fdfec353b8d5e5ebf423382c4a9a05e4f3520874d5b0f45",
+     "after_sha256": "9ad9db549f3d6c24afb8266c6cd1729bc74ad804d6f1ad4fbfca23d88f7410c8"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F15",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F16",
+     "role": "beschreibung",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "d"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N5",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6500.53": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "d83d4e2f3685726c670efb3845e67dfa9518f5712472ab1fc7832eebc248e8b8",
+     "after_sha256": "f7f609e91b273c154f44bf0d82bbdd7eb968e34dbce3c4b8bda2184a4fb2816e"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F15",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F16",
+     "role": "beschreibung",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "d"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N5",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6500.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "before_sha256": "b0a99aed4d6484673ed01841666f535f84024422682bd77f23a64f7cf475b195",
+     "after_sha256": "7d0e97723ffc18eabe6192ff6f05889a55d7a0e634c44f50bad97af006b9ae83"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F15",
+     "role": "grund",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "a"
+    },
+    {
+     "question": "F16",
+     "role": "beschreibung",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "d"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F22",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "superseded_by": [
+      "N1",
+      "N2",
+      "N3",
+      "N5"
+     ]
+    },
+    {
+     "question": "N5",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Limitationen"
+     ],
+     "link": "e",
+     "segments": [
+      {
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "edition": "2026-07-01",
+       "section": "4.1",
+       "page": 8,
+       "passage_id": "2026-07-01/p8/s4.1/1",
+       "start": 720,
+       "end": 768,
+       "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255",
+       "occurrence": 0
+      }
+     ],
+     "text_sha256": [
+      "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+     ]
+    }
+   ]
+  },
+  "6501.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  },
+  "6501.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b"
+    }
+   ],
+   "sentences": [
+    {
+     "question": "F06",
+     "role": "grund",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F07",
+     "role": "beschreibung",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    },
+    {
+     "question": "F20",
+     "role": "inkrafttreten",
+     "changes": [
+      "text:Bemerkungen"
+     ],
+     "link": "f"
+    }
+   ]
+  }
+ }
+}

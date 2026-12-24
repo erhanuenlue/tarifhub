@@ -1,0 +1,130 @@
+{
+ "schema": "tarifhub-release-judgement/1",
+ "sheet": "freigabe-436e7686a851",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "judge": "Erhan",
+ "finished": "2026-12-24T18:18:14+00:00",
+ "answers": {
+  "F01": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:08:30+00:00"
+  },
+  "F02": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:08:51+00:00"
+  },
+  "F03": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:09:01+00:00"
+  },
+  "F04": {
+   "wahl": "nein",
+   "bemerkung": "«Sie» meint 1779.00. Auf der Seite von 1474.10 fehlt im Einzelzitat dieser Bezug. Ich würde den Satz nur mit dem Vordersatz oder einer sichtbaren Angabe zu 1779.00 zeigen.",
+   "zeit": "2026-12-24T18:09:20+00:00"
+  },
+  "F05": {
+   "wahl": "nein",
+   "bemerkung": "Der Kommentar nennt 1474.10 korrekt, formuliert aber pauschal für PlGF. Die gezeigte AL-Limitation betrifft das Präeklampsie-Screening im ersten Trimester bei asymptomatischen Schwangeren. Ich würde die präzisere Limitation stehen lassen.",
+   "zeit": "2026-12-24T18:09:37+00:00"
+  },
+  "F06": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:10:10+00:00"
+  },
+  "F07": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:10:11+00:00"
+  },
+  "F08": {
+   "wahl": "ja",
+   "bemerkung": "Der Entscheid erklärt die Aufteilung der Einsparungen. Die CHF 5 betreffen die Auftragstaxe. Für die zehn Analysen würde ich wie im BAG-Kommentar «umsatzstärkste» statt «häufige» schreiben.",
+   "zeit": "2026-12-24T18:10:42+00:00"
+  },
+  "F09": {
+   "wahl": "ja",
+   "bemerkung": "Ich würde die Fragen 9 bis 11 in dieser Reihenfolge zusammen zeigen. Die 22,0 % und 28,5 % betreffen die Laboranalysen der beiden Laborgruppen insgesamt. Erst der Folgesatz erklärt die Senkung über die Skaleneffekte.",
+   "zeit": "2026-12-24T18:10:50+00:00"
+  },
+  "F10": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:10:55+00:00"
+  },
+  "F11": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:10:56+00:00"
+  },
+  "F12": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:10:57+00:00"
+  },
+  "F13": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:11:02+00:00"
+  },
+  "F14": {
+   "wahl": "unsicher",
+   "bemerkung": "Im BAG-Änderungsdokument sehe ich die rote 8 bei 20 von 25. Für 6206.55 fehlt ein eigener Eintrag. Bei 6206.56 und 6299.56 steht bereits SR 811.11, bei 6299.61 und 6299.62 noch SR 11.11. 6299.50 ist auf S. 187 korrigiert, fehlt aber hier. Ich würde die Gruppen trennen und PDF und Excel je Position abgleichen.",
+   "zeit": "2026-12-24T18:14:20+00:00"
+  },
+  "F15": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:25+00:00"
+  },
+  "F16": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:26+00:00"
+  },
+  "F17": {
+   "wahl": "nein",
+   "bemerkung": "Alle fünf Nummern stimmen. Der Satz beschreibt die Aktualisierung auf die seit 01.02.2026 gültige Fassung, nennt aber keinen Grund dafür. Ich würde ihn als Beschreibung zeigen und die Überschrift auch bei 1012.00 und 1745.00 prüfen.",
+   "zeit": "2026-12-24T18:14:34+00:00"
+  },
+  "F18": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:35+00:00"
+  },
+  "F19": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:51+00:00"
+  },
+  "F20": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:52+00:00"
+  },
+  "F21": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:14:53+00:00"
+  },
+  "F22": {
+   "wahl": "unsicher",
+   "bemerkung": "Der 1. Juli 2026 ist in Abschnitt 4.1 belegt. Offen ist die Zuordnung zu allen 29 Positionen wegen der fünf Fälle aus Frage 14. Ich würde die vier «und»-Korrekturen und die 20 belegten MedBG-Korrekturen separat freigeben.",
+   "zeit": "2026-12-24T18:14:55+00:00"
+  },
+  "F23": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:15:06+00:00"
+  },
+  "F24": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:15:07+00:00"
+  }
+ }
+}

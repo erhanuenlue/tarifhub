@@ -126,7 +126,7 @@ describe("the strict schema of the evidence answer", () => {
     const view = within(show(answer));
     const bridge = view.getAllByTestId("bridge").find((b) => b.getAttribute("data-bridge-kind") === "e");
     expect(bridge?.textContent).toContain("nicht, dass der Satz allein von dieser Position spricht");
-    card.bridges[0].kind = "f";
+    card.bridges[0].kind = "i";
     expect(parseEvidenceAnswer(answer)).toBeNull();
   });
 
@@ -192,7 +192,9 @@ describe("the strict schema of the evidence answer", () => {
       const lines = Array.from(container.querySelectorAll('[data-testid="check-scope"]')).map((l) => l.textContent);
       expect(lines, name).toEqual(counted.map(() => SCOPE_LINE));
       for (const c of counted) expect(c.querySelector('[data-testid="check-scope"]'), name).not.toBeNull();
-      expect(container.textContent, name).not.toContain("gefunden"); // the sheet's sentences and the search's hits
+      // the sheet's sentences and the search's hits; only the fixed text of an empty sheet says the word
+      const empty = "Nichts gefunden: der Freigabebogen fand keinen Satz des Kommentars zu dieser Frage";
+      expect((container.textContent ?? "").split(empty).join(""), name).not.toContain("gefunden");
     }
   });
 
@@ -504,6 +506,194 @@ describe("the view of the evidence answer", () => {
       const swap = (cards: typeof pointed, i: number, text: string) => cards.map((c, n) => (n === i ? { ...c, bridges: [text] } : c));
       expect(mismatches(swap(whole, at, pointed[at + 1].bridges[0]!), expectedCards(below)).join()).toMatch(/bridge texts/);
       expect(mismatches(swap(pointed, at + 1, first.text), expectedCards(above)).join()).toMatch(/bridge texts/);
+    });
+  });
+
+  describe("a pair with the approvals in effect", () => {
+    type Card = { kind: string; role: string; text: string; segments: unknown[]; approval: string };
+    const quotes = (elements: unknown[]) => (elements as Card[]).filter((e) => e.kind === "commentary");
+    const count = (text: string, part: string) => text.split(part).length - 1;
+
+    it.each([["real-pair-a", 5], ["real-pair-b", 2]])("%s repeats no sentence of «Beide Positionen» and loses none", (name, lines) => {
+      for (const answer of FIXTURES[name]) {
+        const container = show(answer);
+        check(container, answer);
+        const joint = quotes(answer.pair!.elements);
+        const own = answer.positions.flatMap((b) => quotes(b.elements));
+        const whole = Array.from(container.querySelectorAll('[data-testid="commentary-text"]')).map((q) => q.textContent);
+        // every approved sentence stands in full at least once ...
+        for (const card of [...joint, ...own]) expect(whole, card.approval).toContain(card.text);
+        // ... and none of the joint part again below it, neither on a card nor beside one
+        const below = Array.from(container.querySelectorAll('[data-testid="block"]:not([data-block="pair"])'))
+          .map((b) => b.textContent)
+          .join("");
+        for (const card of joint) expect(count(below, card.text), card.approval).toBe(0);
+        // the card stays where the line stands: its heading, its own link and its proof
+        const pointed = Array.from(container.querySelectorAll<HTMLElement>('[data-testid="commentary-line"]'));
+        expect(pointed).toHaveLength(lines);
+        for (const line of pointed) {
+          const card = within(line.closest('[data-testid="card"]') as HTMLElement);
+          expect(card.getByTestId("commentary-heading").textContent).toBeTruthy();
+          expect(card.getAllByTestId("source").length).toBeGreaterThan(0);
+          expect(card.getByTestId("proof")).toBeTruthy();
+          // and it points to a sentence that stands in the joint part, in its closed history where it says so
+          const [, closed, words] = line.textContent!.match(
+            /^Dieser Satz steht weiter oben unter «Beide Positionen»(, in der eingeklappten Vorgeschichte)?: «(.+) …»$/,
+          )!;
+          const there = joint.find((j) => j.text.startsWith(words));
+          expect(there?.role === "vorgeschichte").toBe(Boolean(closed));
+          expect(words.split(" ")).toHaveLength(8);
+        }
+      }
+    });
+
+    it("says of the shared sentence of 1012.00 and 1745.00 where it stands", () => {
+      const lines = within(show(FIXTURES["real-pair-b"][1])).getAllByTestId("commentary-line").map((l) => l.textContent);
+      expect(lines).toEqual(
+        Array(2).fill(
+          "Dieser Satz steht weiter oben unter «Beide Positionen»: «Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der …»",
+        ),
+      );
+    });
+
+    it("quotes a sentence whole that the joint part does not hold, or holds from another place", () => {
+      const answer = clone(FIXTURES["real-pair-b"][1]);
+      const shared = quotes(answer.positions[0].elements)[0];
+      (shared.segments[0] as { start: number }).start += 1; // the same words from another place
+      const container = show(answer);
+      expect(within(container).getAllByTestId("commentary-line")).toHaveLength(1);
+      check(container, answer);
+      // a line that points to a sentence that is not there fails the comparison
+      const cards = readCards(show(FIXTURES["real-pair-b"][1]));
+      expect(mismatches(cards, expectedCards(answer)).join()).toMatch(/quoted/);
+    });
+  });
+
+  it("has no two links side by side that read the same, and adds words to no other link", () => {
+    const read = (container: HTMLElement) =>
+      Array.from(container.querySelectorAll('[data-testid="sources"]')).map((p) => Array.from(p.children).map((b) => b.textContent ?? ""));
+    let added = 0;
+    for (const [name, answer] of ALL) {
+      for (const links of read(show(answer))) {
+        expect(new Set(links).size, name + ": " + links.join(" | ")).toBe(links.length);
+        const bare = links.map((l) => l.replace(/: «.*»$/s, ""));
+        links.forEach((l, i) => expect(l !== bare[i], l).toBe(bare.filter((b) => b === bare[i]).length > 1));
+        added += links.filter((l, i) => l !== bare[i]).length;
+      }
+    }
+    expect(added).toBeGreaterThan(20);
+    // the two links to page 6 behind the total of the pair, by the first words of the two sentences
+    const total = within(show(FIXTURES["real-pair-a"][1]).querySelector('[data-form="total"]') as HTMLElement);
+    expect(total.getAllByTestId("source").map((b) => b.textContent)).toEqual([
+      "Kommentar des BAG (PDF), 1. Juli 2026, S. 6: «Das …»",
+      "Kommentar des BAG (PDF), 1. Juli 2026, S. 6: «Basierend …»",
+    ]);
+  });
+
+  it("shows as many words as it takes: links that begin alike go on until they differ", () => {
+    const answer = clone(FIXTURES["changed-1718.10"][1]);
+    const card = answer.positions[0].elements.find((e) => e.kind === "commentary" && e.role === "beschreibung") as { sources: SourceRef[] };
+    card.sources[1].find = [card.sources[0].find[0].split(" ").slice(0, 3).join(" ") + " Werte"];
+    const container = show(answer);
+    check(container, answer);
+    const shown = within(container.querySelector('[data-role="beschreibung"]') as HTMLElement);
+    expect(shown.getAllByTestId("source").slice(0, 3).map((b) => b.textContent?.split(": ")[1])).toEqual([
+      "«Die folgenden umsatzstärksten Analysepositionen …»", "«Die folgenden umsatzstärksten Werte»", "«Thyreotropin (TSH) 1718.10 10»",
+    ]);
+  });
+
+  describe("the cards of the other changed positions", () => {
+    const element = (name: string, wanted: Record<string, unknown>) => {
+      const answer = clone(FIXTURES[name][1]);
+      const found = answer.positions[0].elements.find((e) => Object.entries(wanted).every(([k, v]) => e[k] === v))!;
+      return { answer, found };
+    };
+
+    it("shows a new position with its tax points and no earlier value", () => {
+      const container = show(FIXTURES["changed-1779.00"][1]);
+      const card = within(container.querySelector('[data-kind="new"]') as HTMLElement);
+      expect(card.getByTestId("value-state").textContent).toBe("neu in der Liste");
+      expect(card.getByTestId("value-values").textContent).toBe("73.3 TP");
+      expect(card.getByTestId("value-values").querySelector(".value-certified")).not.toBeNull();
+      expect(card.getAllByTestId("frozen-record")).toHaveLength(1);
+      expect(container.textContent).not.toMatch(/von 0|→ 73\.3/);
+      const line = within(container).getByTestId("statement-line");
+      expect(line.textContent?.trim()).toBe("Ab dem 1. Juli 2026 steht die Position neu in der Analysenliste, mit 73.3 Taxpunkten.");
+      expect(line.querySelector(".value-certified")?.textContent).toBe("73.3");
+      for (const change of [{ from_value: "0" }, { state: "geändert" }, { change: { ...(element("changed-1779.00", { kind: "new" }).found.change as object), field: "tax_points" } }]) {
+        const { answer, found } = element("changed-1779.00", { kind: "new" });
+        Object.assign(found, change);
+        expect(parseEvidenceAnswer(answer)).toBeNull();
+      }
+    });
+
+    it("shows an empty cell as such and refuses a difference that does not say so", () => {
+      const view = within(show(FIXTURES["changed-1777.00"][1]));
+      expect(view.getByTestId("text-from").textContent).toBe("(leer)");
+      expect(view.getByTestId("text-to").textContent).toBe("Nicht kumulierbar mit 1779.00");
+      expect(view.getByTestId("text-difference-statement").textContent).toBe("In der früheren Fassung ist die Zelle leer: der ganze Text ist neu");
+      const { answer, found } = element("changed-1777.00", { kind: "text" });
+      found.from_text = "alt";
+      expect(parseEvidenceAnswer(answer)).toBeNull();
+    });
+
+    it("says of words only put in or only taken out that they were, and never points to nothing", () => {
+      const runs = (name: string) => within(show(FIXTURES[name][1])).getAllByTestId("text-run").map((r) => r.textContent);
+      expect(runs("changed-1474.10")).toEqual(["eingefügt: «, 1526.00»", "«1526.00» → «1779.00»"]);
+      expect(runs("changed-6500.50")).toEqual(["gestrichen: «und»"]);
+      for (const [name, answer] of ALL) expect(show(answer).textContent, name).not.toContain("«»");
+    });
+
+    it("begins the heading of a designation that is a list of criteria and keeps it whole, closed", () => {
+      const view = within(show(FIXTURES["changed-6299.61"][1]));
+      expect(view.getByTestId("position-name").textContent).toBe(
+        "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. … (6299.61)",
+      );
+      const whole = FIXTURES["changed-6299.61"][1].overview!.names[0].text;
+      expect(view.getByTestId("whole-name")).not.toHaveAttribute("open");
+      expect(view.getByTestId("whole-name").textContent).toBe("Ganze Bezeichnung" + whole);
+      // a heading of two lines stays as it is
+      expect(within(show(FIXTURES["real-pair-b"][1])).queryByTestId("whole-name")).toBeNull();
+    });
+
+    it("keeps a description, a fixed notice and the reason apart, each under its heading", () => {
+      const view = within(show(FIXTURES["changed-1013.00"][1]));
+      expect(view.getByTestId("notice-heading").textContent).toBe("Grund der Änderung");
+      expect(view.getAllByTestId("commentary-heading").map((h) => h.textContent)).toEqual(["So beschreibt der Kommentar die Änderung", "Inkrafttreten"]);
+      const file = within(show(FIXTURES["changed-6299.61"][1]));
+      const note = file.getByText("Hinweis zu den Dateien des BAG").closest('[data-testid="card"]') as HTMLElement;
+      expect(within(note).getAllByTestId("source").map((s) => s.textContent)).toEqual([
+        "Amtliche Änderung (PDF), 1. Juli 2026, S. 201", "Analysenliste (PDF), 1. Juli 2026, S. 895", "Analysenliste (Arbeitsmappe), 1. Juli 2026, Zelle I1235",
+      ]);
+      expect(file.getAllByTestId("commentary-about").map((a) => a.textContent)).toEqual([
+        "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».", "Betrifft die Spalte «Bemerkungen».",
+        "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».",
+      ]);
+    });
+
+    it("refuses a fixed notice without its heading or places, and one that carries what it has not", () => {
+      const spoil = (name: string, code: string, change: (n: Record<string, unknown>) => void) => {
+        const { answer, found } = element(name, { code });
+        change(found);
+        return parseEvidenceAnswer(answer);
+      };
+      expect(spoil("changed-1013.00", "described_only", () => undefined)).not.toBeNull();
+      expect(spoil("changed-1013.00", "described_only", (n) => delete n.sources)).toBeNull();
+      expect(spoil("changed-1013.00", "described_only", (n) => delete n.heading)).toBeNull();
+      expect(spoil("changed-1013.00", "described_only", (n) => (n.heading = "Hinweis zu den Dateien des BAG"))).toBeNull();
+      expect(spoil("changed-1762.00", "not_named", (n) => (n.sources = [{}]))).toBeNull();
+      expect(spoil("changed-1762.00", "no_history", (n) => (n.heading = "Grund der Änderung"))).toBeNull();
+      const { answer, found } = element("changed-6299.61", { role: "inkrafttreten" });
+      found.about = "Betrifft die Spalte «Kumulierbarkeit».";
+      expect(parseEvidenceAnswer(answer)).toBeNull();
+    });
+
+    it("sets the row of the commentary's table on a line of its own", () => {
+      const quote = show(FIXTURES["changed-1718.10"][1]).querySelector('[data-role="beschreibung"] [data-testid="commentary-text"]');
+      expect(quote?.textContent?.split("\n")).toEqual([
+        "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:", "Bezeichnung Pos.-Nr. Kürzung um (in %)", "…", "Thyreotropin (TSH) 1718.10 10",
+      ]);
+      expect(quote?.className).toContain("whitespace-pre-line");
     });
   });
 

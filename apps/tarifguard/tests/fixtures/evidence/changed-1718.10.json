@@ -1,0 +1,1946 @@
+[
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-8e8f1c100d5f497d",
+  "revision": 1,
+  "created_at": "2026-12-24T21:35:18+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "1718.10"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausstehend",
+   "index_schema": null,
+   "index_revision": null,
+   "runs": []
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "1718.10",
+     "text": "Thyreotropin (TSH)",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1718.10",
+       "cells": [
+        "D501"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_changed",
+     "positions": [
+      "1718.10"
+     ],
+     "text": "Ab dem 1. Juli 2026 sinkt der Tarif um 0.8 Taxpunkte, von 8.1 auf 7.3.",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F21-1718.10"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 16,
+       "find": [
+        "1718.10",
+        "8.1",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "8.1"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+      }
+     ],
+     "frozen": []
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "1718.10",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "1718.10",
+      "change": {
+       "position": "1718.10",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "8.1",
+      "to_value": "7.3",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "-0.8",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2982720278f8e11f55d80a36b69b66b634f7f654e6eeaa35c22a49ba71672d54"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "fcb2a5fe97f070d2e74ca286c220484bf2a5c654c26db5ff6697318fcdff951e"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 16,
+        "find": [
+         "1718.10",
+         "8.1",
+         "7.3"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 568,
+        "find": [
+         "1718.10",
+         "8.1"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 568,
+        "find": [
+         "1718.10",
+         "7.3"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F08-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 361,
+        "end": 485,
+        "sha256": "9b20c4351c50a5770bcd56d314e5ae3c31a35afedfd88b82ff520f59f28fe551"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F09-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 486,
+        "end": 673,
+        "sha256": "72610d01545c24a1c5dbb4e546a8d4e16a354830057cbfde94492dd047c4035b"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F10-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 676,
+        "end": 838,
+        "sha256": "16e441007a7c65e257f48b8b3fd67984fc50376201393dd35939d2e14d8abca0"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F11-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 0,
+        "end": 79,
+        "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 80,
+        "end": 118,
+        "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 598,
+        "end": 627,
+        "sha256": "6d60ed18077f7767d5ccf955ab635b3db904871ce23466d9fd9d01d8dd4ad00f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1718.10",
+        "label": "Die Nummer 1718.10 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Thyreotropin (TSH) 1718.10 10"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F12-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 548,
+        "end": 679,
+        "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F21-1718.10",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "1718.10",
+      "column": null,
+      "reference": null,
+      "check": "complete",
+      "check_text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+     }
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+     "counts": {
+      "found": 6,
+      "shown": 6,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ },
+ {
+  "schema": "evidence-answer/1",
+  "answer_id": "ea-8e8f1c100d5f497d",
+  "revision": 2,
+  "created_at": "2026-12-24T21:35:19+00:00",
+  "mode": "LIVE",
+  "model": "ohne Modell",
+  "question": {
+   "positions": [
+    "1718.10"
+   ],
+   "from_edition": "2026-01-01",
+   "to_edition": "2026-07-01",
+   "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6"
+  },
+  "search": {
+   "way": "Einfache Suche, 10 Passagen, keine Nachsuche",
+   "state": "ausgeführt",
+   "index_schema": "analyst_index_v3",
+   "index_revision": 1,
+   "runs": [
+    {
+     "positions": [
+      "1718.10"
+     ],
+     "ranks": [
+      {
+       "rank": 1,
+       "passage_id": "2026-07-01/p4/s2.4/1"
+      },
+      {
+       "rank": 2,
+       "passage_id": "2026-07-01/p7/s2.6/1"
+      },
+      {
+       "rank": 3,
+       "passage_id": "2026-07-01/p4/s2.3/2"
+      },
+      {
+       "rank": 4,
+       "passage_id": "2026-07-01/p3/s2.1/3"
+      },
+      {
+       "rank": 5,
+       "passage_id": "2026-07-01/p8/s4.1/1"
+      },
+      {
+       "rank": 6,
+       "passage_id": "2026-07-01/p4/s2.2/1"
+      },
+      {
+       "rank": 7,
+       "passage_id": "2026-07-01/p7/s2.5/1"
+      },
+      {
+       "rank": 8,
+       "passage_id": "2026-07-01/p5/s2.4/3"
+      },
+      {
+       "rank": 9,
+       "passage_id": "2026-07-01/p3/s2.1/2"
+      },
+      {
+       "rank": 10,
+       "passage_id": "2026-07-01/p6/s2.5/2"
+      }
+     ]
+    }
+   ]
+  },
+  "overview": {
+   "names": [
+    {
+     "position": "1718.10",
+     "text": "Thyreotropin (TSH)",
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1718.10",
+       "cells": [
+        "D501"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ]
+    }
+   ],
+   "statements": [
+    {
+     "form": "value_changed",
+     "positions": [
+      "1718.10"
+     ],
+     "text": "Ab dem 1. Juli 2026 sinkt der Tarif um 0.8 Taxpunkte, von 8.1 auf 7.3.",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F21-1718.10"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 16,
+       "find": [
+        "1718.10",
+        "8.1",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "8.1"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+      }
+     ],
+     "frozen": []
+    }
+   ]
+  },
+  "positions": [
+   {
+    "position": "1718.10",
+    "current": true,
+    "elements": [
+     {
+      "kind": "value",
+      "position": "1718.10",
+      "change": {
+       "position": "1718.10",
+       "field": "tax_points",
+       "from_edition": "2026-01-01",
+       "to_edition": "2026-07-01"
+      },
+      "unit": "TP",
+      "state": "geändert",
+      "from_value": "8.1",
+      "to_value": "7.3",
+      "from_edition": "2026-01-01",
+      "to_edition": "2026-07-01",
+      "difference": "-0.8",
+      "difference_label": "berechnet",
+      "frozen": [
+       {
+        "edition": "2026-01-01",
+        "version": 1,
+        "record_hash": "2982720278f8e11f55d80a36b69b66b634f7f654e6eeaa35c22a49ba71672d54"
+       },
+       {
+        "edition": "2026-07-01",
+        "version": 2,
+        "record_hash": "fcb2a5fe97f070d2e74ca286c220484bf2a5c654c26db5ff6697318fcdff951e"
+       }
+      ],
+      "sources": [
+       {
+        "kind": "amendment_pdf",
+        "label": "Amtliche Änderung (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+        "mode": "row",
+        "page": 16,
+        "find": [
+         "1718.10",
+         "8.1",
+         "7.3"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-01-01",
+        "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+        "mode": "row",
+        "page": 568,
+        "find": [
+         "1718.10",
+         "8.1"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+       },
+       {
+        "kind": "full_list_pdf",
+        "label": "Analysenliste (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+        "mode": "row",
+        "page": 568,
+        "find": [
+         "1718.10",
+         "7.3"
+        ],
+        "occurrence": null,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+       }
+      ]
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.4/2",
+        "start": 0,
+        "end": 433,
+        "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F08-1718.10",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 361,
+        "end": 485,
+        "sha256": "9b20c4351c50a5770bcd56d314e5ae3c31a35afedfd88b82ff520f59f28fe551"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F09-1718.10",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 486,
+        "end": 673,
+        "sha256": "72610d01545c24a1c5dbb4e546a8d4e16a354830057cbfde94492dd047c4035b"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F10-1718.10",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "grund",
+      "role_heading": "Grund der Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/2",
+        "start": 676,
+        "end": 838,
+        "sha256": "16e441007a7c65e257f48b8b3fd67984fc50376201393dd35939d2e14d8abca0"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F11-1718.10",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 0,
+        "end": 79,
+        "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 80,
+        "end": 118,
+        "sha256": "b0cda32f21f4a5746a57fc3b881bb0bbfde4233ced1489a84d1840801e9b2c99"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/1",
+        "start": 598,
+        "end": 627,
+        "sha256": "6d60ed18077f7767d5ccf955ab635b3db904871ce23466d9fd9d01d8dd4ad00f"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1718.10",
+        "label": "Die Nummer 1718.10 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Thyreotropin (TSH) 1718.10 10"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F12-1718.10",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "inkrafttreten",
+      "role_heading": "Inkrafttreten",
+      "positions": [
+       "1718.10"
+      ],
+      "changes": [
+       {
+        "position": "1718.10",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 548,
+        "end": 679,
+        "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1718.10",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nThyreotropin (TSH) 1718.10 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Thyreotropin (TSH) 1718.10 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "freigabe-436e7686a851:F21-1718.10",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "notice",
+      "code": "no_history",
+      "text": "Keine freigegebene Vorgeschichte vorhanden",
+      "position": "1718.10",
+      "column": null,
+      "reference": null,
+      "check": "complete",
+      "check_text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor"
+     }
+    ],
+    "check": {
+     "state": "complete",
+     "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
+     "counts": {
+      "found": 6,
+      "shown": 6,
+      "not_shown": 0,
+      "void": 0,
+      "undecided": 0,
+      "no_link": 0,
+      "page_check": 0,
+      "cut": 0
+     }
+    }
+   }
+  ],
+  "pair": null,
+  "notices": []
+ }
+]

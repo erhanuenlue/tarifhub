@@ -1,0 +1,1661 @@
+{
+ "before_sha256": "82135a0dd83aaacef29ec8eda82073b0ea012010a37db1349a1cb4e5f741b626",
+ "after_sha256": "7f6a68a601bda78e541e9f5ab184c4b21074fdfb2ecd6581a7598f097b59e9da",
+ "shapes": 8,
+ "equal": {
+  "4700.00+1368.00": true,
+  "1012.00+1745.00": false,
+  "4700.00": true,
+  "1368.00": true,
+  "1012.00": false,
+  "1745.00": false
+ },
+ "differences": {
+  "revision 1": {
+   "1012.00+1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "revision 2": {
+   "1012.00+1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "agent, no model": {
+   "1012.00+1745.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "searches[0].added[2].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "after[2].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "order, no model": {
+   "1012.00+1745.00": [
+    {
+     "at": "content_sha256",
+     "before": "41f6d6df53806b07200508b52639b466c0b2beb2544c0eed6a421db1c8cc9db1",
+     "after": "baca290df080bb6565fa06df282738f2e9038f7959b69a8c76facf1d8f12a947"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "content_sha256",
+     "before": "b6fc459b8388b5c7034c0f43b320c28b425d869f6bb49c853ccc9279ca13c24c",
+     "after": "eeb7ea4854d092facb27bb1db9030d3cbfd06e827a9cbae1f9ad3e70386d873f"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "content_sha256",
+     "before": "bfc3af720ef328c6a6e3774597aa4846ca0e8c216638dec6ef9742bf3f5eebd6",
+     "after": "0d4cbd2620dad5726fe1c5eef8494c428b5713099cc03a0fb3c8451d1410a689"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "agent, scripted": {
+   "1012.00+1745.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "searches[0].added[2].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "after[2].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "searches[0].added[0].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "after[0].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "order, scripted": {
+   "1012.00+1745.00": [
+    {
+     "at": "content_sha256",
+     "before": "41f6d6df53806b07200508b52639b466c0b2beb2544c0eed6a421db1c8cc9db1",
+     "after": "baca290df080bb6565fa06df282738f2e9038f7959b69a8c76facf1d8f12a947"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "content_sha256",
+     "before": "b6fc459b8388b5c7034c0f43b320c28b425d869f6bb49c853ccc9279ca13c24c",
+     "after": "eeb7ea4854d092facb27bb1db9030d3cbfd06e827a9cbae1f9ad3e70386d873f"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "content_sha256",
+     "before": "bfc3af720ef328c6a6e3774597aa4846ca0e8c216638dec6ef9742bf3f5eebd6",
+     "after": "0d4cbd2620dad5726fe1c5eef8494c428b5713099cc03a0fb3c8451d1410a689"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "answer.positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "answer.positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "test inputs, revision 1": {
+   "1012.00+1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "test inputs, revision 2": {
+   "1012.00+1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[1].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[1].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1012.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z26",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1012.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1012.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ],
+   "1745.00": [
+    {
+     "at": "positions[0].elements[2 -> 3].role",
+     "before": "grund",
+     "after": "beschreibung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].role_heading",
+     "before": "Grund der Änderung",
+     "after": "So beschreibt der Kommentar die Änderung"
+    },
+    {
+     "at": "positions[0].elements[2 -> 3].approval",
+     "before": "block1-a1acbf5c462f:Z28",
+     "after": "nachtrag-98f72ff3d420:N8-satz-1745.00"
+    },
+    {
+     "at": "positions[0].elements[2]",
+     "after": {
+      "kind": "notice",
+      "code": "described_only",
+      "text": "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+      "position": "1745.00",
+      "column": null,
+      "reference": null,
+      "check": null,
+      "check_text": null,
+      "heading": "Grund der Änderung",
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes"
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

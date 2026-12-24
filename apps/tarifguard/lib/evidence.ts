@@ -18,7 +18,11 @@ export const DIFFERENCE_HEADING = "Unterschied im Wortlaut";
 export const DIFFERENCE_TEXTS = {
   several: "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
   same_words: "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
+  filled: "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
+  emptied: "In der späteren Fassung ist die Zelle leer: der ganze Text ist weggefallen",
 } as const;
+/** What stands in place of the text of a cell that is empty in the workbook, confirmed by the server. */
+export const EMPTY_CELL = "(leer)";
 /** The bound of a named difference (evidence_answer.MAX_RUNS): beyond it, the fixed statement. */
 export const MAX_RUNS = 3;
 
@@ -39,8 +43,20 @@ export const NOTICES = {
   pair_withheld: "Zusammenhang zurückgehalten: eine Position ist veraltet",
   pair_missing: "Zusammenhang zurückgehalten: eine Position fehlt im Vergleich",
   search_unavailable: "Suche nicht ausgeführt",
+  described_only: "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür.",
+  not_named: "Der Kommentar des BAG zum 1. Juli 2026 nennt diese Position nicht und erklärt diese Änderung nicht.",
+  amendment_prints_old: "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei.",
+  workbook_only: "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
 } as const;
 export type NoticeCode = keyof typeof NOTICES;
+/** The fixed notices Erhan approved word for word, each under its heading (evidence_answer.FIXED). Each names the
+ * places that prove it, but for the one that says something is absent. */
+export const FIXED_NOTICES: Partial<Record<NoticeCode, string>> = {
+  described_only: "Grund der Änderung",
+  not_named: "Grund der Änderung",
+  amendment_prints_old: "Hinweis zu den Dateien des BAG",
+  workbook_only: "Hinweis zu den Dateien des BAG",
+};
 
 /** The state of the check of one target's commentary sentences, a closed list: each block states it
  * once, each role notice of the block carries it as its case (evidence_answer.CHECK_STATES). It is the
@@ -86,6 +102,7 @@ export type SourceKind = keyof typeof SOURCE_LABELS;
 
 export const ROLE_HEADINGS = {
   grund: "Grund der Änderung",
+  beschreibung: "So beschreibt der Kommentar die Änderung",
   inkrafttreten: "Inkrafttreten",
   folge: "Folge und weiteres Vorgehen laut Kommentar",
   zusammenhang: "Zusammenhang der beiden Positionen",
@@ -141,6 +158,20 @@ export interface ValueCard {
   sources: SourceRef[];
 }
 
+/** A position the later edition lists for the first time: its tax points there, never a step from nothing. */
+export interface NewCard {
+  kind: "new";
+  position: string;
+  change: ChangeId;
+  unit: "TP";
+  state: "neu in der Liste";
+  value: string;
+  from_edition: string;
+  to_edition: string;
+  frozen: FrozenRecord[];
+  sources: SourceRef[];
+}
+
 /** One changed run of words: as the earlier cell spells it, and as the later one ("" where words
  * were only put in or only taken out). */
 export interface WordRun {
@@ -151,7 +182,7 @@ export interface WordRun {
 /** What changed between the two wordings, computed word by word by the server from the two cells:
  * the runs where they are few and short, else a fixed statement; always marked "berechnet". */
 export interface TextDifference {
-  state: "runs" | "several" | "same_words";
+  state: "runs" | "several" | "same_words" | "filled" | "emptied";
   runs: WordRun[];
   text: string | null;
   label: "berechnet";
@@ -185,9 +216,11 @@ export interface SegmentRef {
 
 /** a: the number in the sentence; b: the section's title names it; c: the workbook's designation in
  * the sentence; d: the sentence beside it carries a or c; e: another sentence of a section whose title
- * names no position carries a or c (the section treats the position among others, its label says so). */
+ * names no position carries it (the section treats the position among others, its label says so); f: a footnote
+ * of the section's title lists it; g: the correction the sentence names is the position's own change; h: another
+ * sentence names it in a section whose title names another position. */
 export interface Bridge {
-  kind: "a" | "b" | "c" | "d" | "e";
+  kind: "a" | "b" | "c" | "d" | "e" | "f" | "g" | "h";
   position: string;
   label: string;
   text: string | null;
@@ -206,6 +239,8 @@ export interface CommentaryCard {
   sources: SourceRef[];
   approval: string;
   found: Found;
+  /** which of its position's changes the sentence belongs to; only where the position has more than one */
+  about?: string;
 }
 
 export interface Notice {
@@ -217,6 +252,9 @@ export interface Notice {
   reference: string | null;
   check: CheckState | null;
   check_text: string | null;
+  /** of a fixed notice alone (FIXED_NOTICES): what it stands under and where it can be checked */
+  heading?: string;
+  sources?: SourceRef[];
 }
 
 /** Counts only, never a sentence, page or row: every row found is in exactly one other count. */
@@ -228,7 +266,7 @@ export interface Check {
   counts: CheckCounts | null;
 }
 
-export type Element = ValueCard | TextCard | CommentaryCard | Notice;
+export type Element = ValueCard | NewCard | TextCard | CommentaryCard | Notice;
 
 export interface Question {
   positions: string[];
@@ -276,6 +314,7 @@ const DAY = String.raw`\d{1,2}\. [A-Za-zä]+ \d{4}`;
 export const STATEMENT_FORMS = {
   value_changed: String.raw`(?:Ab dem ${DAY} (?:steigt|sinkt) der Tarif|Der Tarif (?:steigt|sinkt)) um ${POINTS} Taxpunkte, von ${POINTS} auf ${POINTS}\.`,
   value_unchanged: String.raw`Der Tarif bleibt bei ${POINTS} Taxpunkten\.`,
+  value_new: String.raw`(?:Ab dem ${DAY} steht die Position neu in der Analysenliste|Die Position steht neu in der Analysenliste), mit ${POINTS} Taxpunkten\.`,
   text_changed: String.raw`(?:Ab dem ${DAY} ändert sich der Text|Der Text ändert sich) in der Spalte «[^»]+»(?:\.|: «[^»]+» wird durch «[^»]+» ersetzt\.)`,
   offset: String.raw`Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{4}\.\d{2}, von ${POINTS} auf ${POINTS} Taxpunkte\))?\.`,
   total: String.raw`Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF ${POINTS} pro Analyse: vorher ${POINTS} \+ ${POINTS}, neu ${POINTS} \+ ${POINTS} Taxpunkte\.`,
@@ -385,9 +424,26 @@ const ValueCardSchema = z.strictObject({
   sources: z.array(SourceRefSchema),
 });
 
+const NewCardSchema = z
+  .strictObject({
+    kind: z.literal("new"),
+    position: code,
+    change: ChangeIdSchema,
+    unit: z.literal("TP"),
+    state: z.literal("neu in der Liste"),
+    value: z.string(),
+    from_edition: edition,
+    to_edition: edition,
+    frozen: FrozenRecordsSchema,
+    sources: z.array(SourceRefSchema).min(1),
+  })
+  .refine((c) => c.change.field === "added" && c.change.position === c.position, {
+    message: "a new position's change is its admission",
+  });
+
 const TextDifferenceSchema = z
   .strictObject({
-    state: z.enum(["runs", "several", "same_words"]),
+    state: z.enum(["runs", "several", "same_words", "filled", "emptied"]),
     runs: z.array(z.strictObject({ before: z.string(), after: z.string() })).max(MAX_RUNS),
     text: z.string().nullable(),
     label: z.literal("berechnet"),
@@ -429,6 +485,13 @@ const TextCardSchema = z
   .refine(
     (c) => c.difference.runs.every((r) => holds(c.from_text, r.before) && holds(c.to_text, r.after)),
     { message: "a run shows only whole words its own cell holds, in their order" },
+  )
+  .refine(
+    (c) => {
+      const [before, after] = [c.from_text.trim() !== "", c.to_text.trim() !== ""];
+      return (before || after) && (c.difference.state === "filled") === !before && (c.difference.state === "emptied") === !after;
+    },
+    { message: "an empty cell is the difference, and only that one" },
   );
 
 const SegmentRefSchema = z.strictObject({
@@ -444,17 +507,23 @@ const SegmentRefSchema = z.strictObject({
 });
 
 const BridgeSchema = z.strictObject({
-  kind: z.enum(["a", "b", "c", "d", "e"]),
+  kind: z.enum(["a", "b", "c", "d", "e", "f", "g", "h"]),
   position: code,
   label: z.string(),
   text: z.string().nullable(),
   sources: z.array(SourceRefSchema),
 });
 
+/** Which changes a sentence belongs to, as the server says it (evidence_answer.about_of). */
+function aboutOf(changes: ChangeId[]): string {
+  const named = changes.map((c) => (c.field.startsWith("text:") ? `die Spalte «${c.field.slice(5)}»` : "die Taxpunkte"));
+  return `Betrifft ${named.join(" und ")}.`;
+}
+
 const CommentaryCardSchema = z
   .strictObject({
     kind: z.literal("commentary"),
-    role: z.enum(["grund", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]),
+    role: z.enum(["grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]),
     role_heading: z.string(),
     positions: z.array(code),
     changes: z.array(ChangeIdSchema),
@@ -464,8 +533,12 @@ const CommentaryCardSchema = z
     sources: z.array(SourceRefSchema),
     approval: z.string(),
     found: z.enum(["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]),
+    about: z.string().optional(),
   })
-  .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" });
+  .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" })
+  .refine((c) => c.about === undefined || c.about === aboutOf(c.changes), {
+    message: "what a sentence is about is the changes it is approved for",
+  });
 
 const checkState = z.enum(Object.keys(CHECK_STATES) as [CheckState, ...CheckState[]]);
 
@@ -479,8 +552,14 @@ const NoticeSchema = z
     reference: z.string().regex(REFERENCE).nullable(),
     check: checkState.nullable(),
     check_text: z.string().nullable(),
+    heading: z.string().optional(),
+    sources: z.array(SourceRefSchema).min(1).optional(),
   })
   .refine((n) => n.text === NOTICES[n.code], { message: "a notice's text is the fixed one of its code" })
+  .refine((n) => n.heading === FIXED_NOTICES[n.code], { message: "a fixed notice stands under its own heading" })
+  .refine((n) => (n.sources !== undefined) === (n.code in FIXED_NOTICES && n.code !== "not_named"), {
+    message: "a fixed notice names its places, one that says something is absent has none",
+  })
   .refine((n) => n.check === null || ROLE_NOTICES.includes(n.code), { message: "only a role notice carries a case" })
   .refine((n) => n.check_text === (n.check === null ? null : CHECK_STATES[n.check]), {
     message: "a case's text is the fixed one of its state",
@@ -516,6 +595,7 @@ const CheckSchema = z
 
 const ElementSchema = z.discriminatedUnion("kind", [
   ValueCardSchema,
+  NewCardSchema,
   TextCardSchema,
   CommentaryCardSchema,
   NoticeSchema,
@@ -601,8 +681,8 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = AnswerSchema.refi
 );
 
 /** A statement's text in parts, every second one an official value: the numbers its form takes over ("von",
- * "auf", "bei", "vorher", "neu", "+"). What the server computed ("um 5.0", "CHF 81") stays plain text. */
-const OFFICIAL_VALUE = new RegExp(String.raw`((?<=(?:\b(?:von|auf|bei|vorher|neu)|\+) )${POINTS})`);
+ * "auf", "bei", "mit", "vorher", "neu", "+"). What the server computed ("um 5.0", "CHF 81") stays plain text. */
+const OFFICIAL_VALUE = new RegExp(String.raw`((?<=(?:\b(?:von|auf|bei|mit|vorher|neu)|\+) )${POINTS})`);
 export const statementParts = (text: string) => text.split(OFFICIAL_VALUE);
 
 /** The answer, or null when the response is not an evidence answer of this schema. */
@@ -638,6 +718,61 @@ export interface Selection {
   positions: string[];
 }
 
+/** Every changed position of a comparison as a question (evidence_questions.py): the groups by what changed, and
+ * the note on the one position whose correction the comparison does not hold. */
+export const QUESTIONS_SCHEMA = "evidence-questions/1";
+export interface QuestionList {
+  schema: typeof QUESTIONS_SCHEMA;
+  comparison_key: string;
+  count: number;
+  groups: { label: string; positions: { code: string; designation: string }[] }[];
+  note: { position: string; text: string; sources: SourceRef[] } | null;
+}
+
+const QuestionListSchema: z.ZodType<QuestionList> = z
+  .strictObject({
+    schema: z.literal(QUESTIONS_SCHEMA),
+    comparison_key: sha,
+    count,
+    groups: z.array(
+      z.strictObject({
+        label: z.string().min(1),
+        positions: z.array(z.strictObject({ code, designation: z.string() })).min(1),
+      }),
+    ),
+    note: z.strictObject({ position: code, text: z.string().min(1), sources: z.array(SourceRefSchema).min(1) }).nullable(),
+  })
+  .refine((l) => l.groups.reduce((n, g) => n + g.positions.length, 0) === l.count, { message: "every position is in one group" });
+
+export function parseQuestionList(raw: unknown): QuestionList | null {
+  const parsed = QuestionListSchema.safeParse(raw);
+  return parsed.success ? parsed.data : null;
+}
+
+/** The groups with the positions whose number or designation holds every word of the search, in any case. */
+export function searchQuestions(list: QuestionList, search: string): QuestionList["groups"] {
+  const wanted = search.toLocaleLowerCase("de-CH").split(/\s+/).filter(Boolean);
+  const hit = (p: { code: string; designation: string }) => {
+    const text = `${p.code} ${p.designation}`.toLocaleLowerCase("de-CH");
+    return wanted.every((w) => text.includes(w));
+  };
+  return list.groups.map((g) => ({ ...g, positions: g.positions.filter(hit) })).filter((g) => g.positions.length > 0);
+}
+
+const ONE_LINE = 90;
+/** A designation short enough for one line: the workbook's own words, cut at a word. */
+export function shortDesignation(designation: string): string {
+  if (designation.length <= ONE_LINE) return designation;
+  return designation.slice(0, designation.lastIndexOf(" ", ONE_LINE)) + " …";
+}
+/** Beyond this length a designation is a list of criteria, no heading: it begins the card, whole in a closed part. */
+export const LONG_NAME = 200;
+export const WHOLE_NAME = "Ganze Bezeichnung";
+
+/** Beside a question outside the six: what of the two model steps has been measured, and on what. */
+export const NOT_MEASURED =
+  "Suchentscheid und Reihenfolge des Modells sind an sechs Fragen gemessen, diese gehört nicht dazu.";
+
 /** The six prepared questions of the product page. */
 export const SELECTIONS: Selection[] = [
   { id: "pair-a", label: "Paar 4700.00 + 1368.00", positions: ["4700.00", "1368.00"] },
@@ -670,6 +805,9 @@ export function problemTitle(status: number): string {
 /** Shown in place of a response that is not an evidence answer of this schema, or not one to
  * the question asked. */
 export const UNREADABLE = "Antwort nicht lesbar: sie entspricht nicht dem Format evidence-answer/1 und wird nicht gezeigt";
+
+/** Shown in place of a list of questions that is not one of its schema. */
+export const UNREADABLE_LIST = "nicht lesbar, sie wird nicht gezeigt";
 
 /** Before a sentence's place in the simple search (evidence_answer.SEARCH_K passages): the values
  * after it are the answer's own (Found). */

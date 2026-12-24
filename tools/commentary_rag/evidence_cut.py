@@ -365,6 +365,27 @@ class FootnoteMark(str):
     """A page token identified by section_reader, retained at its original word index."""
 
 
+class RaisedSuffix(str):
+    """The raised Latin suffix of a letter reference ("b" + "quater"), retained at its word index."""
+
+
+# the suffixes a letter reference of a Swiss act carries, and how the page sets one: right behind its one
+# letter, smaller and higher than it. The passages hold both as one word ("bquater")
+RAISED_SUFFIXES = frozenset({"bis", "ter", "quater", "quinquies"})
+_RAISED_GAP, _RAISED_HEIGHT = 1.0, 0.8  # points between the two boxes; the suffix's height against the letter's
+
+
+def _raised(letter: section_reader.Word, word: section_reader.Word) -> bool:
+    """The word is such a suffix, printed raised behind a single lower-case letter; nothing wider."""
+    return (
+        word[0] in RAISED_SUFFIXES
+        and re.fullmatch(r"[a-z]", letter[0]) is not None
+        and abs(word[1] - letter[3]) <= _RAISED_GAP
+        and word[4] - word[2] <= _RAISED_HEIGHT * (letter[4] - letter[2])
+        and word[4] < letter[4] - 1
+    )
+
+
 def marker_boxes(data: bytes) -> dict[int, set[section_reader.Word]]:
     """Locate the reader's calls without changing the layout code hashed by the passage index.
 
@@ -396,25 +417,48 @@ def page_tokens(
 ) -> list[str]:
     """Match the exact PDF word box across poppler's bbox and bbox-layout reading orders."""
     calls = marks.get(page, set())
-    return [FootnoteMark(w[0]) if w in calls else w[0] for w in words]
+    return [
+        FootnoteMark(w[0]) if w in calls else RaisedSuffix(w[0]) if i and _raised(words[i - 1], w) else w[0]
+        for i, w in enumerate(words)
+    ]
 
 
 def marked_lines(lines: Sequence[Sequence[str]], markers: Sequence[tuple[int, str]]) -> list[list[str]]:
-    """Restore the verified calls recorded with a fixture page, checking each token again."""
+    """Restore the verified calls and raised suffixes recorded with a fixture page, checking each token again."""
     calls = {i: digit for i, digit in markers if digit.isdigit()}
+    raised = {i: word for i, word in markers if word in RAISED_SUFFIXES}
     result = []
     offset = 0
     for line in lines:
-        result.append([FootnoteMark(w) if calls.get(offset + i) == w else w for i, w in enumerate(line)])
+        result.append(
+            [
+                FootnoteMark(w) if calls.get(offset + i) == w else RaisedSuffix(w) if raised.get(offset + i) == w else w
+                for i, w in enumerate(line)
+            ]
+        )
         offset += len(line)
     return result
+
+
+def calls_in(page_words: Sequence[str], text: str) -> list[str]:
+    """The footnote calls that stand inside the text where the page spells it, in order; none where the page
+    spells it nowhere or more than once."""
+    words, wanted = list(page_words), text.split()
+    starts = spelled(words, text)
+    if len(starts) != 1:
+        return []
+    for end in range(starts[0] + 1, len(words) + 1):
+        if _path(words[starts[0] : end], 0, wanted, 0, set()) is not None:
+            return [str(w) for w in words[starts[0] : end] if isinstance(w, FootnoteMark)]
+    return []
 
 
 def spelled(page_words: list[str], text: str) -> list[int]:
     """The indices of the page's words from which they spell the text word by word, exactly and
     with only verified footnote calls omitted. A word ending in a hyphen may join the next word
     without it ("Emp-" + "fehlungen" is "Empfehlungen", "Neugeborenen-" + "Screening" also
-    "NeugeborenenScreening") or with it ("Neugeborenen-Screening")."""
+    "NeugeborenenScreening") or with it ("Neugeborenen-Screening"). A single letter joins the raised
+    suffix of its reference ("b" + "quater" is "bquater"), and no other raised text."""
     wanted = text.split()
     if not wanted:
         return []
@@ -473,6 +517,10 @@ def _path(page: list[str], i: int, wanted: list[str], j: int, ends: set[int]) ->
                 out.append(wanted[j])
                 i, j = i + 3, j + 1
                 continue
+        if i + 1 < len(page) and isinstance(page[i + 1], RaisedSuffix) and word + page[i + 1] == wanted[j]:
+            out.append(wanted[j])
+            i, j = i + 2, j + 1
+            continue
         if (
             word.endswith("-") and len(word) > 1 and i + 1 < len(page)
             and not isinstance(page[i + 1], FootnoteMark)
@@ -499,7 +547,7 @@ def checked(cut: Iterable[Unit], pages: Mapping[tuple[str, int], list[str]]) -> 
     cut = list(cut)
     # Keep the digit as a plain string to replay the strict check at the same indices.
     strict_pages = {
-        key: [str(w) for w in words]
+        key: [str(w) if isinstance(w, FootnoteMark) else w for w in words]
         for key, words in pages.items()
         if any(isinstance(w, FootnoteMark) for w in words)
     }

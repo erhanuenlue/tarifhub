@@ -1,0 +1,50 @@
+{
+ "schema": "tarifhub-release-judgement/1",
+ "sheet": "nachtrag-98f72ff3d420",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "judge": "Erhan",
+ "finished": "2026-12-24T18:50:05+00:00",
+ "answers": {
+  "N1": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:31:52+00:00"
+  },
+  "N2": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:32:05+00:00"
+  },
+  "N3": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:32:10+00:00"
+  },
+  "N4": {
+   "wahl": "ja",
+   "bemerkung": "Ich behalte die 174 Positionen als Ergebnis des Excel-Vergleichs bei. Der separate Hinweis erklärt, weshalb die reine PDF-Korrektur bei 6299.50 in der Auswahl fehlt.",
+   "zeit": "2026-12-24T18:32:23+00:00"
+  },
+  "N5": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:32:29+00:00"
+  },
+  "N6": {
+   "wahl": "ja",
+   "bemerkung": "Mit dem Vordersatz ist der Bezug von «Sie» auf 1779.00 klar. Ich gebe die beiden Sätze als zusammenhängendes Zitat für die Kumulierbarkeit frei. Für die PlGF-Limitation bleibt der präzisere Wortlaut der Analysenliste.",
+   "zeit": "2026-12-24T18:32:37+00:00"
+  },
+  "N7": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T18:32:46+00:00"
+  },
+  "N8": {
+   "wahl": "ja",
+   "bemerkung": "Ich gleiche alle sieben Positionen an. Am 20. Dezember habe ich den Anlass für das geänderte Versionsdatum als Grund gewertet. Der Kommentar beschreibt aber nur den Wechsel der Referenzfassung. Weshalb sie aktualisiert wurde, bleibt offen. Nach Session 46 beurteile ich 1012.00, 1745.00 und die Paarantwort neu.",
+   "zeit": "2026-12-24T18:32:48+00:00"
+  }
+ }
+}

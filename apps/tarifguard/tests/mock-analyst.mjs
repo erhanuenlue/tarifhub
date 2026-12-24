@@ -63,6 +63,8 @@ const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.
 // only [revision 1]). "test-*" were recorded with TEST approvals, "empty-*" with none,
 // "stale-comparison" is an answer whose comparison is stale (one notice), "stale-position" the pair
 // 1368.00 + 4700.00 with 1368.00 stale, "missing-position" the same pair with no brief of 1368.00.
+// "real-*" are the two pairs with the approvals in effect, "changed-*" one position of each kind of the other
+// 170 changed ones: a single position outside the six is answered from there in every variant.
 // The mock serves them under a fresh answer ID per question,
 // as the API mints one, with mode "Mock" (the console shows the server's mode, never its own) and
 // the comparison asked for; nothing else of a recorded answer is changed.
@@ -81,7 +83,9 @@ const STORED = Object.fromEntries(
     .filter((name) => name.endsWith(".json"))
     .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, STORED_DIR), "utf8"))]),
 );
-const EVIDENCE_VARIANTS = ["test", "empty", "stale-comparison", "stale-position", "missing-position"];
+/** The list of every changed position as a question (GET .../comparisons/{key}/questions), recorded. */
+const QUESTION_LIST = JSON.parse(readFileSync(new URL("./fixtures/evidence-questions.json", import.meta.url), "utf8"));
+const EVIDENCE_VARIANTS = ["test", "empty", "real", "stale-comparison", "stale-position", "missing-position"];
 const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
 /** The recorded answer of a question in a variant ("test" when the tests set none). */
@@ -89,7 +93,7 @@ function evidenceFixture(variant, positions) {
   const asked = [...positions].sort().join("+");
   const selection = PAIRS[asked] ?? asked;
   if (PAIR_A_ONLY.includes(variant)) return selection === "pair-a" ? EVIDENCE[variant] : undefined;
-  return EVIDENCE[variant + "-" + selection];
+  return EVIDENCE[variant + "-" + selection] ?? EVIDENCE["changed-" + selection];
 }
 /** Every source of a recorded answer, in its overview, blocks, cards and bridges. */
 function evidenceSources(answer) {
@@ -104,7 +108,10 @@ function evidenceSources(answer) {
     ...(e.bridges ?? []).flatMap((b) => b.sources.map((source) => ({ source, card: null }))),
   ]));
 }
-const EVIDENCE_SOURCES = Object.values(EVIDENCE).flat().flatMap(evidenceSources);
+const EVIDENCE_SOURCES = [
+  ...Object.values(EVIDENCE).flat().flatMap(evidenceSources),
+  ...(QUESTION_LIST.note?.sources ?? []).map((source) => ({ source, card: null })),
+];
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
 // A page view for every page place the recorded answers name: the asked mode, found, one box. A
 // stand-in, as the page image is: the real API's view of the place is its own (e2e-live/).
@@ -127,7 +134,7 @@ for (const { source: s, card } of EVIDENCE_SOURCES) {
   const [column, cell, raw] =
     card.kind === "name"
       ? ["Bezeichnung", s.cells[0], card.text]
-      : [card.column, from ? card.from_cell : card.to_cell, from ? card.from_text : card.to_text];
+      : [card.column, from ? card.from_cell : card.to_cell, (from ? card.from_text : card.to_text) || null];
   const row = (EVIDENCE_CELLS[s.document_sha256 + "/" + s.position] ??= {
     sha256: s.document_sha256, edition: s.edition, sheet: "Deutsch", position: s.position, row: Number(cell.replace(/^[A-Z]+/, "")), cells: [],
   });
@@ -543,6 +550,9 @@ createServer((req, res) => {
     if (parts.length === 2) {
       if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW(), reading_judged });
       return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST(), reading_judged });
+    }
+    if (parts.length === 3 && parts[2] === "questions") {
+      return send(res, 200, { ...QUESTION_LIST, comparison_key: parts[1] });
     }
     const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {

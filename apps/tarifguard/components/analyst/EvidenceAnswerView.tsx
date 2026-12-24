@@ -12,6 +12,7 @@ import {
   type CheckCountKey,
   type CommentaryCard,
   DIFFERENCE_HEADING,
+  EMPTY_CELL,
   type Element,
   type EvidenceAnswer,
   FOUND_LABEL,
@@ -20,6 +21,8 @@ import {
   HISTORY_NOTE,
   isList,
   LIST_NOTE,
+  LONG_NAME,
+  type NewCard,
   type Notice,
   OVERVIEW_HEADING,
   OVERVIEW_NOTE,
@@ -27,12 +30,14 @@ import {
   type PositionName,
   PROOF_HEADING,
   ROLE_HEADINGS,
+  shortDesignation,
   type SourceRef,
   type Statement,
   statementParts,
   STORED_FOUND_LABEL,
   type TextCard,
   type ValueCard,
+  WHOLE_NAME,
 } from "@/lib/evidence";
 import type { StoredAnswer } from "@/lib/stored-shape";
 
@@ -55,9 +60,11 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * Official values stand in navy mono with the version and record hash chips of the frozen records
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
- * links it to the asked position. A neighbouring sentence that its block has already shown in full, as a
- * card of its own further up, is only pointed to (BridgeView). Every source opens its original at the
- * marked place (onOpen).
+ * links it to the asked position. Each stands in full once: a sentence that the part of both positions
+ * shows is only pointed to in the part of a position (its card stays, with heading, sources and proof), and so
+ * is a neighbouring sentence that its block has already shown in full, as a card of its own further up
+ * (CommentaryView, BridgeView). Every source opens its original at the marked place (onOpen); links side by
+ * side that would read the same also show the first words of their place (Sources).
  * Each block ends with the state of its check: how many sentences the approval sheet holds for the
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
@@ -67,15 +74,17 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * to concern the asked position.
  * A stored answer of 20 December 2026 is drawn in the shape of its day: without the states of the
  * checks, the differences of the wording and these two lines, which came after it, with every
- * neighbouring sentence whole, that day's label of the search, no overview, nothing closed and the pair
- * last.
+ * sentence whole wherever it stands, that day's links and label of the search, no overview, nothing closed and
+ * the pair last.
  */
 export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOpen: (source: SourceRef) => void }) {
   const { question, search } = answer;
   const live = "overview" in answer; // a stored answer has no such field
   const overview = live ? answer.overview : null; // null where no asked position has a confirmed value
   const blocks: { position: string; elements: AnyElement[]; check?: Check | null }[] = answer.positions;
-  const values = overview ? blocks.flatMap((b) => b.elements.filter((e) => e.kind === "value")) : [];
+  const values = overview ? blocks.flatMap((b) => b.elements.filter(isValue)) : [];
+  // what the part of both positions quotes, above the parts of each
+  const joint = live ? (answer.pair?.elements ?? []).filter((e): e is CommentaryCard => e.kind === "commentary") : [];
   const pair = answer.pair ? (
     <section className="space-y-3 rounded-lg border border-line bg-card p-5" data-testid="block" data-block="pair">
       <h3 className="text-sm font-semibold text-navy">
@@ -121,7 +130,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
       {answer.notices.length ? (
         <div className="space-y-2" data-testid="answer-notices">
           {answer.notices.map((notice, i) => (
-            <NoticeCard key={i} notice={notice} />
+            <NoticeCard key={i} notice={notice} onOpen={onOpen} />
           ))}
         </div>
       ) : null}
@@ -143,8 +152,9 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
             Position <span className="font-mono">{block.position}</span>
           </h3>
           <Elements
-            elements={overview ? block.elements.filter((e) => e.kind !== "value") : block.elements}
+            elements={overview ? block.elements.filter((e) => !isValue(e)) : block.elements}
             live={live}
+            joint={joint}
             onOpen={onOpen}
           />
           {block.check ? <CheckView check={block.check} /> : null}
@@ -158,6 +168,11 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
   );
 }
 
+/** The card of a position's tax points: compared between both editions, or new in the later one. */
+function isValue(element: AnyElement): element is ValueCard | NewCard {
+  return element.kind === "value" || element.kind === "new";
+}
+
 /** The result first: each asked position's official values side by side, under each what changed there, and
  * below them what the commentary says of both steps together and of what is still to come. */
 function OverviewView({
@@ -166,12 +181,12 @@ function OverviewView({
   onOpen,
 }: {
   overview: Overview;
-  values: ValueCard[];
+  values: (ValueCard | NewCard)[];
   onOpen: (source: SourceRef) => void;
 }) {
   const two = values.length > 1;
   const name = (position: string) => overview.names.find((n) => n.position === position);
-  const ofOne = (s: Statement) => ["value_changed", "value_unchanged", "text_changed"].includes(s.form);
+  const ofOne = (s: Statement) => ["value_changed", "value_unchanged", "value_new", "text_changed"].includes(s.form);
   // beside another position, a statement about one of the two says which
   const about = (s: Statement) =>
     two && s.positions.length === 1 ? `${name(s.positions[0])?.text ?? "Position"} (${s.positions[0]})` : undefined;
@@ -181,7 +196,11 @@ function OverviewView({
       <div className={two ? "grid gap-4 md:grid-cols-2" : undefined}>
         {values.map((card) => (
           <div key={card.position} className="space-y-3" data-testid="overview-position" data-position={card.position}>
-            <ValueView card={card} name={name(card.position)} live onOpen={onOpen} />
+            {card.kind === "new" ? (
+              <NewView card={card} name={name(card.position)} onOpen={onOpen} />
+            ) : (
+              <ValueView card={card} name={name(card.position)} live onOpen={onOpen} />
+            )}
             {overview.statements
               .filter((s) => ofOne(s) && s.positions.includes(card.position))
               .map((s) => (
@@ -247,27 +266,32 @@ function ClosedSources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (sou
     <details data-testid="overview-sources">
       <summary className="cursor-pointer text-xs text-blue">{sources.length === 1 ? "Beleg" : `Belege (${sources.length})`}</summary>
       <div className="mt-2">
-        <Sources sources={sources} onOpen={onOpen} />
+        <Sources sources={sources} live onOpen={onOpen} />
       </div>
     </details>
   );
 }
 
+/** `joint` holds the commentary cards of the part of both positions, which stands above this block. */
 function Elements({
   elements,
   live,
+  joint = [],
   onOpen,
 }: {
   elements: (Element | AnyElement)[];
   live: boolean;
+  joint?: CommentaryCard[];
   onOpen: (source: SourceRef) => void;
 }) {
   const draw = (element: Element | AnyElement, i: number) => {
     switch (element.kind) {
       case "value":
         return <ValueView key={i} card={element} live={live} onOpen={onOpen} />;
+      case "new":
+        return <NewView key={i} card={element} onOpen={onOpen} />;
       case "text":
-        return <TextView key={i} card={element} onOpen={onOpen} />;
+        return <TextView key={i} card={element} live={live} onOpen={onOpen} />;
       case "commentary":
         return (
           <CommentaryView
@@ -275,11 +299,12 @@ function Elements({
             card={element}
             live={live}
             above={live ? elements.slice(0, i).flatMap((e) => (e.kind === "commentary" ? [e.text] : [])) : []}
+            joint={joint}
             onOpen={onOpen}
           />
         );
       case "notice":
-        return <NoticeCard key={i} notice={element} />;
+        return <NoticeCard key={i} notice={element} onOpen={onOpen} />;
     }
   };
   // the sentences of a live answer's history stand together in one closed part, where the first of them stands
@@ -343,6 +368,25 @@ function FrozenRecords({ records }: { records: FrozenRecord[] }) {
   );
 }
 
+/** What the position is called. A designation that is a whole list of criteria only begins the heading; all of
+ * it stands closed under it. */
+function NameView({ name }: { name: PositionName }) {
+  const long = name.text.length > LONG_NAME;
+  return (
+    <>
+      <h4 className="text-sm font-semibold text-navy" data-testid="position-name">
+        {long ? shortDesignation(name.text) : name.text} <span className="font-mono font-normal">({name.position})</span>
+      </h4>
+      {long ? (
+        <details data-testid="whole-name">
+          <summary className="cursor-pointer text-xs text-blue">{WHOLE_NAME}</summary>
+          <p className="mt-2 text-sm text-body">{name.text}</p>
+        </details>
+      ) : null}
+    </>
+  );
+}
+
 /** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
  * chips of the frozen records, always visible, last. */
 function ValueView({
@@ -364,11 +408,7 @@ function ValueView({
       data-kind="value"
       data-position={card.position}
     >
-      {name ? (
-        <h4 className="text-sm font-semibold text-navy" data-testid="position-name">
-          {name.text} <span className="font-mono font-normal">({card.position})</span>
-        </h4>
-      ) : null}
+      {name ? <NameView name={name} /> : null}
       <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
         Taxpunkte <span className="chip-version" data-testid="value-state">{card.state}</span>
       </p>
@@ -390,14 +430,46 @@ function ValueView({
       {live ? (
         <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
       ) : (
-        <Sources sources={card.sources} onOpen={onOpen} />
+        <Sources sources={card.sources} live={false} onOpen={onOpen} />
       )}
       {live ? frozen : null}
     </article>
   );
 }
 
-function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source: SourceRef) => void }) {
+/** A position new in the later edition: its tax points there, with no earlier value beside them. */
+function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; onOpen: (source: SourceRef) => void }) {
+  return (
+    <article
+      className="space-y-2 rounded-md border border-line px-4 py-3"
+      data-testid="card"
+      data-kind="new"
+      data-position={card.position}
+    >
+      {name ? <NameView name={name} /> : null}
+      <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+        Taxpunkte <span className="chip-version" data-testid="value-state">{card.state}</span>
+      </p>
+      <p className="text-base" data-testid="value-values">
+        <span className="value-certified">{card.value} {card.unit}</span>
+      </p>
+      <p className="text-xs text-body" data-testid="value-editions">
+        Fassung {longDate(card.to_edition)}
+      </p>
+      <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+      <FrozenRecords records={card.frozen} />
+    </article>
+  );
+}
+
+/** A changed run of words: replaced, or only put in, or only taken out. */
+const runText = ({ before, after }: { before: string; after: string }) =>
+  before === "" ? `eingefügt: «${after}»` : after === "" ? `gestrichen: «${before}»` : `«${before}» → «${after}»`;
+
+/** A cell's text as the workbook holds it, or the fixed sign for one that is empty there. */
+const cellText = (text: string) => (text === "" ? EMPTY_CELL : text);
+
+function TextView({ card, live, onOpen }: { card: TextCard | AnyText; live: boolean; onOpen: (source: SourceRef) => void }) {
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -415,7 +487,7 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
             Fassung {longDate(card.change.from_edition)}, Zelle <span className="font-mono text-navy">{card.from_cell}</span>
           </p>
           <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-from">
-            {card.from_text}
+            {cellText(card.from_text)}
           </p>
         </div>
         <div className="space-y-1">
@@ -423,7 +495,7 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
             Fassung {longDate(card.change.to_edition)}, Zelle <span className="font-mono text-navy">{card.to_cell}</span>
           </p>
           <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-to">
-            {card.to_text}
+            {cellText(card.to_text)}
           </p>
         </div>
       </div>
@@ -439,7 +511,7 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
             <ul className="space-y-0.5">
               {card.difference.runs.map((run, i) => (
                 <li key={i} data-testid="text-run">
-                  «{run.before}» → «{run.after}»
+                  {runText(run)}
                 </li>
               ))}
             </ul>
@@ -448,30 +520,50 @@ function TextView({ card, onOpen }: { card: TextCard | AnyText; onOpen: (source:
           )}
         </div>
       ) : null}
-      <Sources sources={card.sources} onOpen={onOpen} />
+      <Sources sources={card.sources} live={live} onOpen={onOpen} />
     </article>
   );
 }
 
-/** `above` holds the sentences of the commentary cards before this one in its block, as shown. */
+/** The first words of a sentence that stands whole further up. */
+const begins = (text: string) => "«" + text.split(" ").slice(0, 8).join(" ") + " …»";
+const pointsAbove = (text: string) => "Dieser Satz steht weiter oben als eigener Beleg: " + begins(text);
+/** The line that points to the part of both positions, and says so where its sentence stands in the closed history. */
+const pointsToJoint = (card: CommentaryCard) =>
+  "Dieser Satz steht weiter oben unter «Beide Positionen»" +
+  (card.role === "vorgeschichte" ? ", in der eingeklappten Vorgeschichte" : "") +
+  ": " +
+  begins(card.text);
+/** Two cards quote one sentence: the same words from the same place of the commentary. */
+const sameSentence = (a: CommentaryCard | AnyCommentary, b: CommentaryCard) =>
+  a.text === b.text &&
+  a.segments.length === b.segments.length &&
+  a.segments.every((s, i) => s.passage_id === b.segments[i].passage_id && s.start === b.segments[i].start && s.end === b.segments[i].end);
+
+/** `above` holds the sentences of the commentary cards before this one in its block, as the server gave them,
+ * `joint` the cards of the part of both positions. */
 function CommentaryView({
   card,
   live,
   above,
+  joint,
   onOpen,
 }: {
   card: CommentaryCard | AnyCommentary;
   live: boolean;
   above: string[];
+  joint: CommentaryCard[];
   onOpen: (source: SourceRef) => void;
 }) {
+  const shown = joint.find((j) => sameSentence(card, j));
+  const about = "about" in card ? card.about : undefined;
   // why the sentence belongs to the position, and what the search found: closed in a live answer
   const proof = (
     <>
       {card.bridges.map((bridge, i) => (
-        <BridgeView key={i} bridge={bridge} above={above} onOpen={onOpen} />
+        <BridgeView key={i} bridge={bridge} above={above} joint={joint} live={live} onOpen={onOpen} />
       ))}
-      {live ? null : <Sources sources={card.sources} onOpen={onOpen} />}
+      {live ? null : <Sources sources={card.sources} live={false} onOpen={onOpen} />}
       <p className="text-xs text-muted" data-testid="commentary-found">
         {live ? FOUND_LABEL : STORED_FOUND_LABEL}: {card.found}
       </p>
@@ -488,15 +580,29 @@ function CommentaryView({
       <h4 className="text-sm font-semibold text-navy" data-testid="commentary-heading">
         {card.role_heading}
       </h4>
-      <blockquote className="rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body" data-testid="commentary-text">
-        {card.text}
-      </blockquote>
-      {live && isList(card.text) ? (
+      {about ? (
+        <p className="text-xs text-body" data-testid="commentary-about">
+          {about}
+        </p>
+      ) : null}
+      {shown ? (
+        <p className="text-sm text-body" data-testid="commentary-line">
+          {pointsToJoint(shown)}
+        </p>
+      ) : (
+        <blockquote
+          className="whitespace-pre-line rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body"
+          data-testid="commentary-text"
+        >
+          {card.text}
+        </blockquote>
+      )}
+      {live && !shown && isList(card.text) ? (
         <p className="text-xs text-muted" data-testid="list-note">
           {LIST_NOTE}
         </p>
       ) : null}
-      {live ? <Sources sources={card.sources} onOpen={onOpen} /> : null}
+      {live ? <Sources sources={card.sources} live onOpen={onOpen} /> : null}
       {live ? (
         <details data-testid="proof">
           <summary className="cursor-pointer text-xs text-muted">{PROOF_HEADING}</summary>
@@ -509,13 +615,24 @@ function CommentaryView({
   );
 }
 
-/** The line in place of a neighbouring sentence that stands whole further up: its first eight words. */
-const pointsAbove = (text: string) =>
-  "Dieser Satz steht weiter oben als eigener Beleg: «" + text.split(" ").slice(0, 8).join(" ") + " …»";
-
-/** What links the sentence to its position. Its text stands whole, unless a commentary card above it in the
- * same block shows exactly this text: then a line points there. Label and sources stay either way. */
-function BridgeView({ bridge, above, onOpen }: { bridge: Bridge; above: string[]; onOpen: (source: SourceRef) => void }) {
+/** What links the sentence to its position. Its text stands whole, unless the part of both positions shows
+ * exactly this text, or a commentary card above it in the same block does: then a line points there. The first
+ * goes before the second, because such a card above holds only a line itself. Label and sources stay. */
+function BridgeView({
+  bridge,
+  above,
+  joint,
+  live,
+  onOpen,
+}: {
+  bridge: Bridge;
+  above: string[];
+  joint: CommentaryCard[];
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
+  const { text } = bridge;
+  const shown = joint.find((j) => j.text === text);
   return (
     <div
       className="space-y-1 rounded-md bg-bg px-3 py-2 text-sm"
@@ -526,17 +643,19 @@ function BridgeView({ bridge, above, onOpen }: { bridge: Bridge; above: string[]
       <p className="font-medium text-navy" data-testid="bridge-label">
         {bridge.label}
       </p>
-      {bridge.text !== null ? (
-        <p className="text-body" data-testid="bridge-text">
-          {above.includes(bridge.text) ? pointsAbove(bridge.text) : bridge.text}
+      {text !== null ? (
+        <p className="whitespace-pre-line text-body" data-testid="bridge-text">
+          {shown ? pointsToJoint(shown) : above.includes(text) ? pointsAbove(text) : text}
         </p>
       ) : null}
-      {bridge.sources.length ? <Sources sources={bridge.sources} onOpen={onOpen} /> : null}
+      {bridge.sources.length ? <Sources sources={bridge.sources} live={live} onOpen={onOpen} /> : null}
     </div>
   );
 }
 
-function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
+function NoticeCard({ notice, onOpen }: { notice: Notice | AnyNotice; onOpen: (source: SourceRef) => void }) {
+  const heading = "heading" in notice ? notice.heading : undefined;
+  const sources = "sources" in notice ? notice.sources : undefined;
   return (
     <article
       className="space-y-1 rounded-md bg-warning/10 px-4 py-3 text-sm"
@@ -545,7 +664,12 @@ function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
       data-code={notice.code}
       data-position={notice.position ?? undefined}
     >
-      <p className="font-medium text-body" data-testid="notice-text">
+      {heading ? (
+        <h4 className="text-sm font-semibold text-navy" data-testid="notice-heading">
+          {heading}
+        </h4>
+      ) : null}
+      <p className={heading ? "text-body" : "font-medium text-body"} data-testid="notice-text">
         {notice.text}
       </p>
       {"check_text" in notice && notice.check_text !== null ? (
@@ -564,6 +688,7 @@ function NoticeCard({ notice }: { notice: Notice | AnyNotice }) {
           {notice.reference !== null ? <span data-testid="notice-reference">{notice.reference}</span> : null}
         </p>
       ) : null}
+      {sources ? <Sources sources={sources} live onOpen={onOpen} /> : null}
     </article>
   );
 }
@@ -612,8 +737,36 @@ export function sourcePlace(source: SourceRef): string {
   return "S. " + source.page;
 }
 
-function Sources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: SourceRef) => void }) {
+/** What a link says of its original: the document, its edition and the place. */
+const sourceText = (source: SourceRef) => `${source.label}, ${longDate(source.edition)}, ${sourcePlace(source)}`;
+
+/** The first words of each link's marked place, verbatim, where two links side by side say the same: as many
+ * as tell all of these apart. Null where a link stands alone with its text. */
+export function tellingWords(sources: SourceRef[]): (string | null)[] {
+  const place = (source: SourceRef) => source.find.join(" ").split(/\s+/);
+  return sources.map((source) => {
+    const same = sources.filter((other) => sourceText(other) === sourceText(source)).map(place);
+    if (same.length === 1) return null;
+    const longest = Math.max(...same.map((words) => words.length));
+    let n = 1;
+    while (n < longest && new Set(same.map((words) => words.slice(0, n).join(" "))).size < same.length) n += 1;
+    const own = place(source);
+    return "«" + own.slice(0, n).join(" ") + (own.length > n ? " …" : "") + "»";
+  });
+}
+
+/** The links to the originals, side by side; `live` is false in a stored answer, which keeps that day's links. */
+export function Sources({
+  sources,
+  live,
+  onOpen,
+}: {
+  sources: SourceRef[];
+  live: boolean;
+  onOpen: (source: SourceRef) => void;
+}) {
   if (!sources.length) return null;
+  const words = live ? tellingWords(sources) : [];
   return (
     <p className="flex flex-wrap gap-2" data-testid="sources">
       {sources.map((source, i) => (
@@ -632,7 +785,8 @@ function Sources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: S
           data-occurrence={source.occurrence ?? undefined}
           className="rounded border border-line px-2 py-1 text-xs text-blue hover:border-sky hover:text-navy"
         >
-          {source.label}, {longDate(source.edition)}, {sourcePlace(source)}
+          {sourceText(source)}
+          {words[i] ? ": " + words[i] : null}
         </button>
       ))}
     </p>
