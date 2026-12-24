@@ -1,0 +1,2110 @@
+{
+ "schema": "section-reader-roles/1",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "store_sha256": "20b661777bae75a69baeaa305da4851f39c89704c7f8780db9133782323c75bb",
+ "prompt": "section-reader-4",
+ "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "groups": {
+  "G1": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 47.7 → 38.2",
+   "positions": [
+    "1006.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G2": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 9 → 8.1",
+   "positions": [
+    "1245.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G3": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 7.1 → 6.4",
+   "positions": [
+    "1314.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G4": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 59.4 → 64.4",
+   "positions": [
+    "1368.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.5",
+      "S4"
+     ],
+     [
+      "2.5",
+      "S8"
+     ],
+     [
+      "2.5",
+      "S9"
+     ],
+     [
+      "2.5",
+      "S13"
+     ],
+     [
+      "2.5",
+      "S16"
+     ]
+    ],
+    "statements": [
+     [
+      "2.5",
+      "S17"
+     ]
+    ],
+    "background": [
+     [
+      "2.5",
+      "S12"
+     ],
+     [
+      "2.5",
+      "S14"
+     ],
+     [
+      "2.5",
+      "S15"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G5": {
+   "kind": "tax_points",
+   "label": "Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten»: Taxpunkte 13.1 → 11.8",
+   "positions": [
+    "1374.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G6": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 32.4 → 29.2",
+   "positions": [
+    "1446.10"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G7": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 8.1 → 7.3",
+   "positions": [
+    "1718.10"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G8": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 54.9 → 43.9",
+   "positions": [
+    "1727.10"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G9": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 22.5 → 18",
+   "positions": [
+    "1749.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G10": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 99 → 89.1",
+   "positions": [
+    "3333.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G11": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 47.7 → 42.9",
+   "positions": [
+    "3396.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S7"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ],
+     [
+      "2.4",
+      "S12"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G12": {
+   "kind": "tax_points",
+   "label": "Taxpunkte 21.6 → 16.6",
+   "positions": [
+    "4700.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.5",
+      "S8"
+     ],
+     [
+      "2.5",
+      "S16"
+     ]
+    ],
+    "statements": [
+     [
+      "2.5",
+      "S17"
+     ]
+    ],
+    "background": [
+     [
+      "2.5",
+      "S12"
+     ],
+     [
+      "2.5",
+      "S13"
+     ],
+     [
+      "2.5",
+      "S14"
+     ],
+     [
+      "2.5",
+      "S15"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G13": {
+   "kind": "added",
+   "label": "neu in die Analysenliste aufgenommen",
+   "positions": [
+    "1779.00"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.1",
+      "S3"
+     ],
+     [
+      "2.1",
+      "S5"
+     ]
+    ],
+    "statements": [
+     [
+      "2.1",
+      "S6"
+     ]
+    ],
+    "background": [
+     [
+      "2.1",
+      "S1"
+     ],
+     [
+      "2.1",
+      "S2"
+     ],
+     [
+      "2.1",
+      "S4"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G14": {
+   "kind": "text",
+   "label": "Spalte Bemerkungen: entfernt «„Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)», eingefügt «Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026» (vorher «…mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…» nachher «…mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…»)",
+   "positions": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.3",
+      "S2"
+     ]
+    ],
+    "statements": [
+     [
+      "2.3",
+      "S1"
+     ]
+    ],
+    "background": [
+     [
+      "2.3",
+      "S8"
+     ],
+     [
+      "2.3",
+      "S3"
+     ],
+     [
+      "2.3",
+      "S4"
+     ],
+     [
+      "2.3",
+      "S5"
+     ],
+     [
+      "2.3",
+      "S7"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G15": {
+   "kind": "text",
+   "label": "Spalte Bemerkungen: entfernt «01.02.2022», eingefügt «01.02.2026» (vorher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.» nachher «…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.»)",
+   "positions": [
+    "1012.00",
+    "1013.00",
+    "1281.10",
+    "1288.00",
+    "1653.00",
+    "1744.00",
+    "1745.00"
+   ],
+   "status": "described",
+   "roles": {
+    "reasons": [],
+    "statements": [
+     [
+      "2.2",
+      "S2"
+     ]
+    ],
+    "background": [],
+    "validity": [
+     [
+      "2.2",
+      "S3"
+     ]
+    ]
+   }
+  },
+  "G16": {
+   "kind": "text",
+   "label": "Spalte Bemerkungen: entfernt «Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)», eingefügt «Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026» (vorher «1. Bei Durchführung der Analysen mittels Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…» nachher «1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…»)",
+   "positions": [
+    "6237.56",
+    "6247.56",
+    "6264.56",
+    "6272.56",
+    "6279.56",
+    "6287.56",
+    "6299.56"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.3",
+      "S2"
+     ]
+    ],
+    "statements": [
+     [
+      "2.3",
+      "S1"
+     ]
+    ],
+    "background": [
+     [
+      "2.3",
+      "S8"
+     ],
+     [
+      "2.3",
+      "S3"
+     ],
+     [
+      "2.3",
+      "S4"
+     ],
+     [
+      "2.3",
+      "S5"
+     ],
+     [
+      "2.3",
+      "S7"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G17": {
+   "kind": "text",
+   "label": "Spalte Bemerkungen: entfernt «„Bonnes Pratiques“ von Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)», eingefügt «Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026» (vorher «…Hochdurchsatz-Sequenzierung müssen die Analysen gemäss den „Bonnes Pratiques“ von Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…» nachher «…Hochdurchsatz-Sequenzierung müssen die Analysen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…»)",
+   "positions": [
+    "6230.56"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.3",
+      "S2"
+     ]
+    ],
+    "statements": [
+     [
+      "2.3",
+      "S1"
+     ]
+    ],
+    "background": [
+     [
+      "2.3",
+      "S8"
+     ],
+     [
+      "2.3",
+      "S3"
+     ],
+     [
+      "2.3",
+      "S4"
+     ],
+     [
+      "2.3",
+      "S5"
+     ],
+     [
+      "2.3",
+      "S7"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G18": {
+   "kind": "text",
+   "label": "Spalte Gynäkologie und Geburtshilfe: entfernt «Oui», eingefügt «Ja» (vorher «Oui» nachher «Ja»)",
+   "positions": [
+    "1762.00"
+   ],
+   "status": "not_found",
+   "roles": {
+    "reasons": [],
+    "statements": [],
+    "background": [],
+    "validity": []
+   }
+  },
+  "G19": {
+   "kind": "text",
+   "label": "Spalte Kumulierbarkeit: entfernt «18», eingefügt «13» (vorher «Kumulierbar mit 4707.20 bis maximal 18 Taxpunkte pro Tag» nachher «Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag»)",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "2.4",
+      "S3"
+     ],
+     [
+      "2.4",
+      "S9"
+     ]
+    ],
+    "statements": [
+     [
+      "2.4",
+      "S6"
+     ]
+    ],
+    "background": [
+     [
+      "2.4",
+      "S11"
+     ]
+    ],
+    "validity": []
+   }
+  },
+  "G20": {
+   "kind": "text",
+   "label": "Spalte Kumulierbarkeit: entfernt «», eingefügt «Nicht kumulierbar mit 1779.00» (vorher «» nachher «Nicht kumulierbar mit 1779.00»)",
+   "positions": [
+    "1777.00"
+   ],
+   "status": "described",
+   "roles": {
+    "reasons": [],
+    "statements": [
+     [
+      "2.1",
+      "S10"
+     ]
+    ],
+    "background": [],
+    "validity": []
+   }
+  },
+  "G21": {
+   "kind": "text",
+   "label": "Spalte Kumulierbarkeit: entfernt «1525.00 und 1526.00», eingefügt «1525.00 1526.00 und 1779.00» (vorher «Nicht kumulierbar mit 1525.00 und 1526.00» nachher «Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00»)",
+   "positions": [
+    "1474.10"
+   ],
+   "status": "described",
+   "roles": {
+    "reasons": [],
+    "statements": [
+     [
+      "2.1",
+      "S11"
+     ]
+    ],
+    "background": [],
+    "validity": []
+   }
+  },
+  "G22": {
+   "kind": "text",
+   "label": "Spalte Limitationen: entfernt «11.11)», eingefügt «811.11)» (vorher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).» nachher «…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).»)",
+   "positions": [
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62"
+   ],
+   "status": "documented",
+   "roles": {
+    "reasons": [
+     [
+      "4.1",
+      "S2"
+     ]
+    ],
+    "statements": [
+     [
+      "4.1",
+      "S2"
+     ]
+    ],
+    "background": [],
+    "validity": []
+   }
+  },
+  "G23": {
+   "kind": "text",
+   "label": "Spalte Limitationen: entfernt «und», eingefügt «» (vorher «…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni…» nachher «…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni…»)",
+   "positions": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "status": "described",
+   "roles": {
+    "reasons": [],
+    "statements": [
+     [
+      "4.1",
+      "S5"
+     ]
+    ],
+    "background": [],
+    "validity": []
+   }
+  },
+  "G24": {
+   "kind": "text",
+   "label": "Spalte Limitationen: entfernt «», eingefügt «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren» (vorher «» nachher «Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.»)",
+   "positions": [
+    "1474.10"
+   ],
+   "status": "described",
+   "roles": {
+    "reasons": [],
+    "statements": [
+     [
+      "2.1",
+      "S12"
+     ]
+    ],
+    "background": [
+     [
+      "2.1",
+      "S13"
+     ]
+    ],
+    "validity": []
+   }
+  }
+ },
+ "sentences": {
+  "1": [
+   {
+    "sid": "S1",
+    "page": 3,
+    "text": "In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet.",
+    "sha256": "db70ffb0e11dd44846721e6b3e7f1a0f77b76da55844dcef37f5a9d6a6b824f2"
+   },
+   {
+    "sid": "S2",
+    "page": 3,
+    "text": "Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen.",
+    "sha256": "9058ad598c659372cf13620c603d669779734194e14142cb25ccf2fdcd7a5955"
+   },
+   {
+    "sid": "S3",
+    "page": 3,
+    "text": "Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen.",
+    "sha256": "d531e4d7f8e1ec45fb4872823c41671bf01c66150d709b300dbdbd683173274f"
+   },
+   {
+    "sid": "S4",
+    "page": 3,
+    "text": "Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK).",
+    "sha256": "0603f7b88453d3d2037c5144f6abb7f22318b9fe0eb0d51d252289dc4fe5b75e"
+   },
+   {
+    "sid": "S5",
+    "page": 3,
+    "text": "Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen.",
+    "sha256": "46a0bb6f6347a834655a0a56243239a4088b51f5e93003e60d2d9a640566f9d3"
+   }
+  ],
+  "2.1": [
+   {
+    "sid": "S1",
+    "page": 3,
+    "text": "Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+    "sha256": "fa0260f0866abb8d3305c2695c12159196b4b273e9f58b6c80e548d93370f244"
+   },
+   {
+    "sid": "S2",
+    "page": 3,
+    "text": "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden.",
+    "sha256": "9575fd5fd96f4a9685d1df16eac794f99f0deb82208a5ccce3c132d6ff45deb9"
+   },
+   {
+    "sid": "S3",
+    "page": 3,
+    "text": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden.",
+    "sha256": "b63fa6d95e0b968063d696caf0504d44fbdbdd5806ecb66d8f5b33eb2d61d20a"
+   },
+   {
+    "sid": "S4",
+    "page": 3,
+    "text": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+    "sha256": "e350413093976445ba1664c37e4892a8c82b046a9b279234ced55c5981bad093"
+   },
+   {
+    "sid": "S5",
+    "page": 3,
+    "text": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist.",
+    "sha256": "87a6effc33b73f55320ab5d0b739d8051855a47ea47da642ec102e669af4dca0"
+   },
+   {
+    "sid": "S6",
+    "page": 3,
+    "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen.",
+    "sha256": "bf34cb0c029d51870a2fa42a375898529743f417c0dcd66342d08be9a7b1aa67"
+   },
+   {
+    "sid": "S7",
+    "page": 3,
+    "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+    "sha256": "b9a47a95bfacab8f78ad6d66d7acb3e345961a2732c8fc1ad3f05c22a1c068cd"
+   },
+   {
+    "sid": "S8",
+    "page": 3,
+    "text": "Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+    "sha256": "d8cb46a5bc4ae2325528e372246298157c530668508d36d367cc2e4e72544867"
+   },
+   {
+    "sid": "S9",
+    "page": 3,
+    "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+    "sha256": "ca748e92ef392780d5810c22a6a11d1b8eb2b00c7b79f89e66297aa1873e8e83"
+   },
+   {
+    "sid": "S10",
+    "page": 3,
+    "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+    "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15"
+   },
+   {
+    "sid": "S11",
+    "page": 3,
+    "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+    "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+   },
+   {
+    "sid": "S12",
+    "page": 3,
+    "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+    "sha256": "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050"
+   },
+   {
+    "sid": "S13",
+    "page": 3,
+    "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+    "sha256": "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0"
+   },
+   {
+    "sid": "S14",
+    "page": 3,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+   }
+  ],
+  "2.2": [
+   {
+    "sid": "S1",
+    "page": 3,
+    "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben.",
+    "sha256": "cfe27ee2f72b95b29528536abec45dc54ef9d0c99aa6541dec2d070e37b036f9"
+   },
+   {
+    "sid": "S2",
+    "page": 3,
+    "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert.",
+    "sha256": "a33ddbce72153e974a3b1a026e99f2dccab2b519759900c6585a7edeb19afe0d"
+   },
+   {
+    "sid": "S3",
+    "page": 4,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+   }
+  ],
+  "2.3": [
+   {
+    "sid": "S1",
+    "page": 4,
+    "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+    "sha256": "1cf0558b6e323d2ef78495987fefd6223fd33b084559a6bfe7370479d452c7a5"
+   },
+   {
+    "sid": "S2",
+    "page": 4,
+    "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+    "sha256": "4fb98027aab43f70d96deb201887173327682ef85d368cec72631fe0d68d6746"
+   },
+   {
+    "sid": "S3",
+    "page": 4,
+    "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+    "sha256": "9008a6d78916df9c53cae976ff9885a51937d24ace0c24dbec3167c983e83147"
+   },
+   {
+    "sid": "S4",
+    "page": 4,
+    "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+    "sha256": "0f0f0ac46b75928acc97495ae881350057c36d900d2ec9dece27c7f4c73c5383"
+   },
+   {
+    "sid": "S5",
+    "page": 4,
+    "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+    "sha256": "671f6ae2fb31bc33804795b2f7c475f6191ffca0d37c2e86a24891bf9dab4368"
+   },
+   {
+    "sid": "S6",
+    "page": 4,
+    "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+    "sha256": "b5e21bf0464ea35b222c43d0c9e440826d0e200de97e2bb2a853826d413580b5"
+   },
+   {
+    "sid": "S7",
+    "page": 4,
+    "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+    "sha256": "196a136063e9e394b9a3953c42b20a6d30224b53806d6ef8950b3120d822b761"
+   },
+   {
+    "sid": "S8",
+    "page": 4,
+    "text": "In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst.",
+    "sha256": "6b8d5e3a22d14fd6639f4a6c741e960199d0cf200fb58e37596e1bf6a7b1fb2f"
+   },
+   {
+    "sid": "S9",
+    "page": 4,
+    "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+    "sha256": "4fed621c00b719799270958edd57f2992eb9c2b1d79df964cb13fcee1776804b"
+   },
+   {
+    "sid": "F1",
+    "page": 4,
+    "text": "6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60, 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56, 6268.60, 6269.56, 6269.60, 6270.56, 6270.60, 6271.56, 6271.60, 6272.56, 6272.60, 6273.61, 6273.62, 6277.56, 6277.60, 6278.56, 6278.60, 6279.56, 6279.60, 6280.61, 6280.62, 6283.56, 6283.61, 6283.62, 6284.56, 6284.60, 6285.56, 6285.60, 6286.56, 6286.60, 6287.56, 6287.60, 6288.61, 6288.62, 6299.56, 6299.60, 6299.61, 6299.62, 6500.56, 6501.56, 6501.60",
+    "sha256": "0337f1e6efba3038f7354496e86bb50eb6221741b8b77941256b40ea866cca64"
+   }
+  ],
+  "2.4": [
+   {
+    "sid": "S1",
+    "page": 4,
+    "text": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+    "sha256": "bb92f863c61cfe5cf43532de21872cfdcc48d2c3ca518a7a8bf67f9ed627d8f1"
+   },
+   {
+    "sid": "S2",
+    "page": 4,
+    "text": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.",
+    "sha256": "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772"
+   },
+   {
+    "sid": "S3",
+    "page": 4,
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+    "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+   },
+   {
+    "sid": "S4",
+    "page": 4,
+    "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+    "sha256": "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9"
+   },
+   {
+    "sid": "S5",
+    "page": 4,
+    "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt.",
+    "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+   },
+   {
+    "sid": "S6",
+    "page": 4,
+    "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+    "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+   },
+   {
+    "sid": "S7",
+    "page": 5,
+    "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende:",
+    "sha256": "b647721f4252bdcb4d734c049692ae7e0c464bc00f69900f16f743661d329321"
+   },
+   {
+    "sid": "S8",
+    "page": 5,
+    "text": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+    "sha256": "c26f3d92f7b1fc9d94c56db27a2a048333e38bd000fb45562f9fad5cc95cb580"
+   },
+   {
+    "sid": "S9",
+    "page": 5,
+    "text": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+    "sha256": "3d8924b8fcb35a88e108ef3879ef3aa61a33c1e4f9b879cc1ed3517724e8ab72"
+   },
+   {
+    "sid": "S10",
+    "page": 5,
+    "text": "Von 2019 3 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+    "sha256": "c54d3559340d3ae28d8c00e776e0f253883032ca081089c3eb363135f11309fb"
+   },
+   {
+    "sid": "S11",
+    "page": 5,
+    "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+    "sha256": "72610d01545c24a1c5dbb4e546a8d4e16a354830057cbfde94492dd047c4035b"
+   },
+   {
+    "sid": "S12",
+    "page": 5,
+    "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+    "sha256": "16e441007a7c65e257f48b8b3fd67984fc50376201393dd35939d2e14d8abca0"
+   },
+   {
+    "sid": "S13",
+    "page": 5,
+    "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.",
+    "sha256": "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598"
+   },
+   {
+    "sid": "S14",
+    "page": 5,
+    "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+    "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+   },
+   {
+    "sid": "S15",
+    "page": 5,
+    "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    "sha256": "a14ea9a71bb42c20b8496e093150be1e172ae2cc8dc5af997c9a115962a2ed02"
+   },
+   {
+    "sid": "S16",
+    "page": 5,
+    "text": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+    "sha256": "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec"
+   },
+   {
+    "sid": "F2",
+    "page": 4,
+    "text": "www.bag.admin.ch > Versicherungen > Krankenversicherung > Kostendämpfung > Runder Tisch Kostendämpfung",
+    "sha256": "80e3627c81c4319593b75ff386434445dbb2df1bea2acdb4a0bc90296104cfac"
+   },
+   {
+    "sid": "F3",
+    "page": 5,
+    "text": "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente.",
+    "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
+   }
+  ],
+  "2.5": [
+   {
+    "sid": "S1",
+    "page": 6,
+    "text": "Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.",
+    "sha256": "acc2702a58263525d09b9a85542d3770a9e40ce51f2cf319c7dadc12933f6c7f"
+   },
+   {
+    "sid": "S2",
+    "page": 6,
+    "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+    "sha256": "bfc592080ac4f8b1c0d40f98c328ccf2fa3749e5ddc04dabb5d48f63898c1454"
+   },
+   {
+    "sid": "S3",
+    "page": 6,
+    "text": "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+    "sha256": "b69036afc2906e0b8ddaae2ac8c9cc18999b5f3b267fc8e869c4fbef99683a56"
+   },
+   {
+    "sid": "S4",
+    "page": 6,
+    "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+    "sha256": "30f2492ecae8e52b62e2540c904c000a6bd327b560e574f59f8b7cc095b8f85f"
+   },
+   {
+    "sid": "S5",
+    "page": 6,
+    "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt.",
+    "sha256": "06b3f43ac89cc7d511b4e7b76cf8bceff6f855817ba94f5e47f595ff78fafc2f"
+   },
+   {
+    "sid": "S6",
+    "page": 6,
+    "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+    "sha256": "9ee5a48855ba93d3706813abeb159e713dbefb03efbc1ab61f47a1843e6d040e"
+   },
+   {
+    "sid": "S7",
+    "page": 6,
+    "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+    "sha256": "0cdfdfdffbcf916841d2df0211f12d070114f723f80f9c975e7ee5c0fdd45211"
+   },
+   {
+    "sid": "S8",
+    "page": 6,
+    "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4).",
+    "sha256": "2979ef1a9c7e53382c3615022bda958e307375b77d4fc620a50ebb78c65556ed"
+   },
+   {
+    "sid": "S9",
+    "page": 6,
+    "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+    "sha256": "de525833a0ebcf7395c6bbbd9168b1dfbe24c6d12ae3b82c5a012f214b9c3d08"
+   },
+   {
+    "sid": "S10",
+    "page": 6,
+    "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt.",
+    "sha256": "6efef2ce6a17b9ce29435481ec67c9718114cf3a88ab462418284accaf247e5c"
+   },
+   {
+    "sid": "S11",
+    "page": 6,
+    "text": "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+    "sha256": "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a"
+   },
+   {
+    "sid": "S12",
+    "page": 6,
+    "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+    "sha256": "c09da7268030b666785f3122ae0151770a33bc3974bbd2ddb17520d3d7a292ed"
+   },
+   {
+    "sid": "S13",
+    "page": 6,
+    "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+    "sha256": "ad670a4bf076e51ad795344fa25e34c7ab01611d3d279183202433326036bb3e"
+   },
+   {
+    "sid": "S14",
+    "page": 6,
+    "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten.",
+    "sha256": "5f5f95bb0a695a20a239d5e74ec96a62942cd2cf9b6fd20a25c1987c542e71f1"
+   },
+   {
+    "sid": "S15",
+    "page": 6,
+    "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+    "sha256": "140a9785f7081b41b4b183040c9df9a6c3192b5998e9ec2f211022ad85f0ba6a"
+   },
+   {
+    "sid": "S16",
+    "page": 6,
+    "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments).",
+    "sha256": "52d7029878b0d471bf8828703363ee251100b6d8cf14ef1c877930242b6f02f4"
+   },
+   {
+    "sid": "S17",
+    "page": 6,
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "sha256": "a731e0cb6aacb0e016b819bd001559650b1d4a8878f6969ff25853b0bb3da570"
+   },
+   {
+    "sid": "S18",
+    "page": 6,
+    "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:",
+    "sha256": "028c19958c091eb70745fbcb2c986a0e7897c7ae140156b9869c26bfe29cd0c4"
+   },
+   {
+    "sid": "S19",
+    "page": 7,
+    "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet.",
+    "sha256": "8b21c6b07c0ec42fd0e2c986b24eb7d4f46b5f9e6deb233b5fb201510a898576"
+   },
+   {
+    "sid": "S20",
+    "page": 7,
+    "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+    "sha256": "45b61e0f4095e2bd0084a907ed47edcfdd33521bf4a261a3a9b82b143557edd8"
+   },
+   {
+    "sid": "S21",
+    "page": 7,
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.",
+    "sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a"
+   },
+   {
+    "sid": "S22",
+    "page": 7,
+    "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+   },
+   {
+    "sid": "F4",
+    "page": 6,
+    "text": "Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B",
+    "sha256": "e2be2765bc73fc2e8d20f40ebe9e117ce0e838e203149bac8e3d52159e6eb009"
+   }
+  ],
+  "2.6": [
+   {
+    "sid": "S1",
+    "page": 7,
+    "text": "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021.",
+    "sha256": "ed2e199660a0a0113e50a36441601d0bb5912111e508277ed13bd6159250e642"
+   },
+   {
+    "sid": "S2",
+    "page": 7,
+    "text": "Es muss regelmässig aktualisiert werden.",
+    "sha256": "b88b3d35d1a5e1f55ad9059bef30ce09a43a19ae162ecb0dcc5f4d3383679831"
+   },
+   {
+    "sid": "S3",
+    "page": 7,
+    "text": "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+    "sha256": "1bcd91f62c829c0bee6357490b41a5067d4837a2916d1c234c0852e6eee23395"
+   },
+   {
+    "sid": "S4",
+    "page": 7,
+    "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   }
+  ],
+  "3.1": [
+   {
+    "sid": "S1",
+    "page": 7,
+    "text": "Das hepatozelluläre Karzinom (hepatocellular carcinoma, HCC) entsteht aus entarteten Leberzellen und ist ein bösartiger Tumor.",
+    "sha256": "cf3f37e71d7f4631aaf46da6615ec2f3d62d5477983de0d6b15d9ea4a5670ba8"
+   },
+   {
+    "sid": "S2",
+    "page": 7,
+    "text": "Meist entstehen HCC in Patientinnen und Patienten mit Leberzirrhose.",
+    "sha256": "f599fbf7d59f16b7d337200db46a0010dcec2bdf8b6e2abd738981071b7740fe"
+   },
+   {
+    "sid": "S3",
+    "page": 7,
+    "text": "Eine Neuerkrankung mit HCC wird in der Schweiz jährlich bei knapp 900 Personen festgestellt.",
+    "sha256": "2c4ce7670dbdf68d439c843e982986eff8159cf28e9243971f31a49e4a43c8de"
+   },
+   {
+    "sid": "S4",
+    "page": 7,
+    "text": "Im Jahr 2021 schätzte das Bundesamt für Statistik die Anzahl an HCC erkrankten Personen auf rund 2'200 Personen.",
+    "sha256": "fe763e6ec9a0c54a327b500f27430d94a43ce5dad20cc2dd8454b2e4d5010d73"
+   },
+   {
+    "sid": "S5",
+    "page": 7,
+    "text": "HCC führt jährlich bei über 700 Personen zum Tod, obschon diverse Therapien zur Verfügung stehen.",
+    "sha256": "7338692d91a7480a151df17b9f0993556fbaa69bc846c185907422a3520d3a55"
+   },
+   {
+    "sid": "S6",
+    "page": 7,
+    "text": "Der medizinische Bedarf nach verbesserter Früherkennung von HCC ist unbestritten: die Diagnose von HCC in einem Frühstadium verlängert die Überlebenszeit der betroffenen Personen.",
+    "sha256": "51b3122933b25defbaf6b4b62d4decbaf81afbf1095cd3d88adfaf6c05cf4da9"
+   },
+   {
+    "sid": "S7",
+    "page": 7,
+    "text": "Kurative Therapien existieren und können eine komplette Remission ermöglichen.",
+    "sha256": "49e6ff8e01b1ed4a7ac93b80d5e23840be0d80b616881aeb4cc16868db1a06c6"
+   },
+   {
+    "sid": "S8",
+    "page": 7,
+    "text": "Die Früherkennung des HCC wird in der Schweiz gemäss Guideline aktuell mittels Ultraschalls +/- der Analyse Alpha-Fetoprotein (AFP, Position 1034.00) bei Menschen mit Leberzirrhose oder -fibrose verschiedener Ursachen gemacht.",
+    "sha256": "e702ca47a9eee179df87e0531d11b362a5c4107645b4f4ebc48a82de8df7f72c"
+   },
+   {
+    "sid": "S9",
+    "page": 7,
+    "text": "Die deutsche Guideline bezeichnet die Früherkennung mittels Ultraschalls als unbefriedigend und gemäss der europäischen sowie amerikanischen Guideline werden vielversprechende Biomarker-basierte Früherkennungs-Strategien aktuell erforscht.",
+    "sha256": "35d5daa36cf7ddab67fb56e26db897cc323bc0867e686b42d5229e4978ce6c68"
+   },
+   {
+    "sid": "S10",
+    "page": 7,
+    "text": "Das zur Aufnahme in die AL beantragte GAAD zur Früherkennung des HCC, nimmt eine Risikobewertung vor.",
+    "sha256": "caf25b371411c10290ba387c9404ee009ab6396c1c969d7a7350130ce727e571"
+   },
+   {
+    "sid": "S11",
+    "page": 7,
+    "text": "Die Berechnung erfolgt basierend auf dem biologischen Geschlecht, dem Alter, sowie den Biomarkern AFP und DCP (Des-Gamma-Carboxy-Prothrombin).",
+    "sha256": "19b76ab40152bc7535d367026f26cd965f1420e9fe8082a0df8ed64a86be0804"
+   },
+   {
+    "sid": "S12",
+    "page": 7,
+    "text": "Neben Risikobewertungsalgorithmen, welche auf denselben Parametern basieren, wird auch an weiteren Algorithmen geforscht, welche eine Risikobewertung mittels zusätzlicher oder gänzlich unterschiedlicher Parameter vornehmen.",
+    "sha256": "4a5ec9b7d968c9de38ba17ee1d03e9fa7f49e1321cdc8c466e51091a267533c2"
+   },
+   {
+    "sid": "S13",
+    "page": 7,
+    "text": "Das Kriterium der Wirksamkeit ist nicht erfüllt, da die Evidenz für die klinische Validität, den klinischen Nutzen, die Sicherheit, sowie die Wirksamkeit von GAAD unter Alltagsbedingungen im direkten Vergleich mit dem üblichen Verfahren fehlen.",
+    "sha256": "0b7ce24a11d65509a0cc92c8de5301507a68af6a42a94b511c0700208a382950"
+   },
+   {
+    "sid": "S14",
+    "page": 7,
+    "text": "Das Kriterium der Zweckmässigkeit ist nicht erfüllt, da GAAD nicht in der klinischen Routine in der Schweiz angekommen ist.",
+    "sha256": "20a5d0739223e5fc2bea3a5296eba8e07ef0d2c1cd8f98df1801a57aa50c0ded"
+   },
+   {
+    "sid": "S15",
+    "page": 7,
+    "text": "GAAD wird in einem einzigen Laboratorium angeboten und eine Testphase, welche in eine Studie überführt werden soll, läuft an einem Spital.",
+    "sha256": "da49d64ef5002e160bdb8a9860f8cfcae230fd3fe926c9d06947b6869d9ac6f9"
+   },
+   {
+    "sid": "S16",
+    "page": 7,
+    "text": "Es liegen keine Statements von betroffenen Fachgesellschaften zu GAAD vor.",
+    "sha256": "5feef5549ed7fb032510fa546e642edc8e79d53e097e102a7227507660da53e8"
+   },
+   {
+    "sid": "S17",
+    "page": 7,
+    "text": "Obschon vielversprechende erste Resultate zu Biomarkerbasierten Modellen wie GAAD vorliegen, geben Guidelines aufgrund fehlender abschliessender Evidenz keine Empfehlung zu deren Einbettung in der Früherkennung von HCC ab.",
+    "sha256": "3a08291ddf778ce145e832caa66b89b5052812cec83db3333c7a7174383b5804"
+   },
+   {
+    "sid": "S18",
+    "page": 7,
+    "text": "Ausserdem basiert GAAD unter anderem auf DCP, welches nicht auf der AL gelistet ist.",
+    "sha256": "2362fe7b05c5aa1c71a84515b95cccf349d5c2eaa91579035549df289f085b20"
+   },
+   {
+    "sid": "S19",
+    "page": 7,
+    "text": "Darüber hinaus entspräche die Aufnahme",
+    "sha256": "28791129c8c11706abf8f1df4f13dfb2399e15c3f286b2131e24c487a30ea518"
+   },
+   {
+    "sid": "S20",
+    "page": 8,
+    "text": "von GAAD in die AL nicht den üblichen generischen Positionen der AL, da GAAD nur durch den Hersteller berechnet werden kann und für die dafür benötigten Biomarker nur die Reagenzien des Herstellers benutzt werden dürfen.",
+    "sha256": "39000639db25d5148c0cff6da6d1b58229619c6130ed1ee5f3b7d0d21a490bc1"
+   },
+   {
+    "sid": "S21",
+    "page": 8,
+    "text": "Das Kriterium der Wirtschaftlichkeit ist nicht erfüllt, da die Einbettung von GAAD in Programme zur Früherkennung von HCC aufgrund fehlender Guideline-Empfehlungen, Expertenmeinungen oder Aussagen von Fachgesellschaften unklar ist.",
+    "sha256": "e7e33a7d3044acdde93c97082c2076617552f15a7cb1f6edb612d6498c970907"
+   },
+   {
+    "sid": "S22",
+    "page": 8,
+    "text": "Angaben zur Beurteilung der Wirtschaftlichkeit fehlen.",
+    "sha256": "1c1ba3ea249f4764b2c418750611ba94ac848624c2ff919135e38f73af49c249"
+   },
+   {
+    "sid": "S23",
+    "page": 8,
+    "text": "Da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind, wird der Antrag auf Neuaufnahme von GAAD zur Früherkennung des HCC inklusive Risikobewertung zulasten der OKP abgelehnt.",
+    "sha256": "fb8af84e6f3374e91481ab32115ae884e311428c4c5999d34e1233bff884d861"
+   }
+  ],
+  "4.1": [
+   {
+    "sid": "S1",
+    "page": 8,
+    "text": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:",
+    "sha256": "46d5f6437422907126656f8fce5b7d718adce6783c879e701734e9306a22c8eb"
+   },
+   {
+    "sid": "S2",
+    "page": 8,
+    "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+    "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+   },
+   {
+    "sid": "S3",
+    "page": 8,
+    "text": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab.",
+    "sha256": "cad32614cd0ddf27e1c60d967c17d13f965378d0d969c8b7e68578e55f7d3a26"
+   },
+   {
+    "sid": "S4",
+    "page": 8,
+    "text": "Sie wurde vereinheitlicht.",
+    "sha256": "9664d5360199b82df1afe9c4e2073ec6bb93ffc4919211e817863cddcfd808e0"
+   },
+   {
+    "sid": "S5",
+    "page": 8,
+    "text": "In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal.",
+    "sha256": "3c748923ccff8aaed862aca8710b51906a1a1825e373d198c64114864e05c6e6"
+   },
+   {
+    "sid": "S6",
+    "page": 8,
+    "text": "Der Fehler wird im PDF- und im ExcelFormat der AL behoben.",
+    "sha256": "0442a8ddecd9efa3a7c80c3b2c5275c420d74bf244542ac63288e9a73e31bb4a"
+   },
+   {
+    "sid": "S7",
+    "page": 8,
+    "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+    "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+   }
+  ],
+  "4.2": [
+   {
+    "sid": "S1",
+    "page": 8,
+    "text": "Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft.",
+    "sha256": "11c0d65669c79effe9c3b2d00cc071e661d8aa9b26494b30426a842605d1ad4b"
+   },
+   {
+    "sid": "S2",
+    "page": 8,
+    "text": "In diesem Rahmen wurde Artikel 48 KVG aufgehoben.",
+    "sha256": "83d404b4b15c320e047ced5532b2a4b7177d888671071b5214a7bb1028e9aa51"
+   },
+   {
+    "sid": "S3",
+    "page": 8,
+    "text": "Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden.",
+    "sha256": "53fd24ae8132dc9defedcf4d158e75f8915164af75977829e2e82158e4c8cd91"
+   },
+   {
+    "sid": "S4",
+    "page": 8,
+    "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+    "sha256": "13260f8f242d15857c0323ef803d5fcc08154922ae07aa5b9c2cf0c89c44cbdd"
+   }
+  ]
+ },
+ "tasks": [
+  {
+   "task": "A01",
+   "groups": [
+    "G13"
+   ],
+   "positions": [
+    "1779.00"
+   ],
+   "section": "2.1",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "task": "A02",
+   "groups": [
+    "G20"
+   ],
+   "positions": [
+    "1777.00"
+   ],
+   "section": "2.1",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "task": "A03",
+   "groups": [
+    "G21"
+   ],
+   "positions": [
+    "1474.10"
+   ],
+   "section": "2.1",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "task": "A04",
+   "groups": [
+    "G24"
+   ],
+   "positions": [
+    "1474.10"
+   ],
+   "section": "2.1",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14"
+   ]
+  },
+  {
+   "task": "A05",
+   "groups": [
+    "G14",
+    "G16",
+    "G17"
+   ],
+   "positions": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "section": "2.3",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9"
+   ]
+  },
+  {
+   "task": "A06",
+   "groups": [
+    "G1",
+    "G2",
+    "G3",
+    "G5",
+    "G6",
+    "G7",
+    "G8",
+    "G9",
+    "G10",
+    "G11"
+   ],
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "section": "2.4",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+   ]
+  },
+  {
+   "task": "A07",
+   "groups": [
+    "G19"
+   ],
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "section": "2.4",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S10",
+    "S11",
+    "S12",
+    "S13",
+    "S14",
+    "S15",
+    "S16"
+   ]
+  },
+  {
+   "task": "A08",
+   "groups": [
+    "G18"
+   ],
+   "positions": [
+    "1762.00"
+   ],
+   "section": "4.1",
+   "named": false,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ]
+  },
+  {
+   "task": "A09",
+   "groups": [
+    "G22"
+   ],
+   "positions": [
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62"
+   ],
+   "section": "4.1",
+   "named": false,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ]
+  },
+  {
+   "task": "A10",
+   "groups": [
+    "G23"
+   ],
+   "positions": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "section": "4.1",
+   "named": true,
+   "sids": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7"
+   ]
+  }
+ ]
+}
