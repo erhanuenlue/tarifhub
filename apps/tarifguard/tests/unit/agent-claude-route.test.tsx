@@ -32,6 +32,8 @@ describe("the Claude route's attempts and notice", () => {
       "Versuch 1: Effort high · Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort · USD 0.6764",
       "Versuch 2: Effort low · Antwort erhalten · USD 0.0955",
     ]);
+    // an attempt refused before it is sent is listed too, and no book holds it
+    expect(texts("agent-attempts")[0]).toContain("Versuche auf der Claude-Route (verbucht ist jeder gesendete):");
     expect(texts("agent-claim")[0]).toContain("Die Senkung der Position 4700.00 tritt per 1. Juli 2026 in Kraft.");
     expect(screen.queryByTestId("agent-notice")).toBeNull();
   });

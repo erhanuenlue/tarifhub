@@ -1,0 +1,561 @@
+{
+ "part_a": {
+  "reasons": {
+   "confirmed": 3,
+   "shown_not_confirmed": 5,
+   "judged_not_shown": 7,
+   "shown": 8,
+   "judged": 10
+  },
+  "statements": {
+   "confirmed": 7,
+   "shown_not_confirmed": 2,
+   "judged_not_shown": 3,
+   "shown": 9,
+   "judged": 10
+  },
+  "word_rule": {
+   "confirmed": 6,
+   "shown_not_confirmed": 36,
+   "judged_not_shown": 4,
+   "shown": 42,
+   "judged": 10
+  },
+  "status": {
+   "reader: documented; Erhan: reason": {
+    "changes": 5,
+    "positions": 170
+   },
+   "reader: no reason given; Erhan: no reason": {
+    "changes": 4,
+    "positions": 4
+   },
+   "reader: no reason given; Erhan: reason": {
+    "changes": 1,
+    "positions": 4
+   }
+  },
+  "left_out": [],
+  "reason_elsewhere": [],
+  "tasks": [
+   {
+    "task": "A01",
+    "positions": 1,
+    "sentences": 14,
+    "status_reader": [
+     "documented"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [
+      "S5",
+      "S6"
+     ],
+     "shown_not_confirmed": [
+      "S3"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [
+      "S5"
+     ],
+     "shown_not_confirmed": [
+      "S3"
+     ],
+     "judged_not_shown": [
+      "S6"
+     ]
+    },
+    "statements": {
+     "confirmed": [
+      "S6"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {
+     "S6": "statements"
+    }
+   },
+   {
+    "task": "A02",
+    "positions": 1,
+    "sentences": 14,
+    "status_reader": [
+     "described"
+    ],
+    "reason_judged": false,
+    "word_rule": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S3",
+      "S5",
+      "S6"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [
+      "S10"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A03",
+    "positions": 1,
+    "sentences": 14,
+    "status_reader": [
+     "described"
+    ],
+    "reason_judged": false,
+    "word_rule": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S3",
+      "S5",
+      "S6"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [
+      "S11"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A04",
+    "positions": 1,
+    "sentences": 14,
+    "status_reader": [
+     "described"
+    ],
+    "reason_judged": false,
+    "word_rule": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S3",
+      "S5",
+      "S6"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [
+      "S12"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A05",
+    "positions": 132,
+    "sentences": 9,
+    "status_reader": [
+     "documented"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [
+      "S2"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [
+      "S2"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S1"
+     ],
+     "judged_not_shown": [
+      "S8"
+     ]
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A06",
+    "positions": 10,
+    "sentences": 16,
+    "status_reader": [
+     "documented"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [
+      "S5"
+     ],
+     "shown_not_confirmed": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S6",
+      "S7",
+      "S9",
+      "S13",
+      "S14"
+     ],
+     "judged_not_shown": [
+      "S10",
+      "S11",
+      "S12"
+     ]
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S3",
+      "S9"
+     ],
+     "judged_not_shown": [
+      "S5",
+      "S10",
+      "S11",
+      "S12"
+     ]
+    },
+    "statements": {
+     "confirmed": [
+      "S7"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": [
+      "S5"
+     ]
+    },
+    "missed_reasons_stand_as": {
+     "S5": "not shown",
+     "S10": "not shown",
+     "S11": "background",
+     "S12": "background"
+    }
+   },
+   {
+    "task": "A07",
+    "positions": 2,
+    "sentences": 16,
+    "status_reader": [
+     "documented"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [
+      "S6"
+     ],
+     "shown_not_confirmed": [
+      "S1",
+      "S2",
+      "S3",
+      "S4",
+      "S5",
+      "S7",
+      "S9",
+      "S13",
+      "S14"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S3",
+      "S9"
+     ],
+     "judged_not_shown": [
+      "S6"
+     ]
+    },
+    "statements": {
+     "confirmed": [
+      "S6"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {
+     "S6": "statements"
+    }
+   },
+   {
+    "task": "A08",
+    "positions": 1,
+    "sentences": 7,
+    "status_reader": [
+     "not_found"
+    ],
+    "reason_judged": false,
+    "word_rule": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S2",
+      "S3",
+      "S6"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A09",
+    "positions": 25,
+    "sentences": 7,
+    "status_reader": [
+     "documented"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [
+      "S2"
+     ],
+     "shown_not_confirmed": [
+      "S3",
+      "S6"
+     ],
+     "judged_not_shown": []
+    },
+    "reasons": {
+     "confirmed": [
+      "S2"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "statements": {
+     "confirmed": [
+      "S2"
+     ],
+     "shown_not_confirmed": [],
+     "judged_not_shown": []
+    },
+    "missed_reasons_stand_as": {}
+   },
+   {
+    "task": "A10",
+    "positions": 4,
+    "sentences": 7,
+    "status_reader": [
+     "described"
+    ],
+    "reason_judged": true,
+    "word_rule": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S2",
+      "S3",
+      "S6"
+     ],
+     "judged_not_shown": [
+      "S5"
+     ]
+    },
+    "reasons": {
+     "confirmed": [],
+     "shown_not_confirmed": [],
+     "judged_not_shown": [
+      "S5"
+     ]
+    },
+    "statements": {
+     "confirmed": [],
+     "shown_not_confirmed": [
+      "S5"
+     ],
+     "judged_not_shown": [
+      "S6"
+     ]
+    },
+    "missed_reasons_stand_as": {
+     "S5": "statements"
+    }
+   }
+  ]
+ },
+ "part_b": {
+  "4700.00": {
+   "status_reader": "documented",
+   "shown_reasons": [
+    {
+     "sentence": "2.5/S8",
+     "row": "Z10",
+     "filed_as": "vorgeschichte"
+    },
+    {
+     "sentence": "2.5/S16",
+     "row": "Z13",
+     "filed_as": "nicht zeigen"
+    }
+   ],
+   "filed_reasons": [
+    {
+     "sentence": "2.4/S1",
+     "row": "Z37",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S10",
+     "row": "Z04",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S11",
+     "row": "Z04",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S12",
+     "row": "Z04",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S2",
+     "row": "Z38",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S5",
+     "row": "Z02",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S8",
+     "row": "Z04",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.4/S9",
+     "row": "Z04",
+     "shown_as_reason": false
+    }
+   ],
+   "rows_without_a_sentence_of_the_reader": []
+  },
+  "1368.00": {
+   "status_reader": "documented",
+   "shown_reasons": [
+    {
+     "sentence": "2.5/S4",
+     "row": "Z17",
+     "filed_as": "vorgeschichte"
+    },
+    {
+     "sentence": "2.5/S8",
+     "row": "Z46",
+     "filed_as": "vorgeschichte"
+    },
+    {
+     "sentence": "2.5/S9",
+     "row": "Z21",
+     "filed_as": "vorgeschichte"
+    },
+    {
+     "sentence": "2.5/S13",
+     "row": "Z50",
+     "filed_as": "vorgeschichte"
+    },
+    {
+     "sentence": "2.5/S16",
+     "row": "Z53",
+     "filed_as": "grund"
+    }
+   ],
+   "filed_reasons": [
+    {
+     "sentence": "2.5/S16",
+     "row": "Z53",
+     "shown_as_reason": true
+    },
+    {
+     "sentence": "2.5/S17",
+     "row": "Z22",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.5/S18",
+     "row": "Z23",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.5/S19",
+     "row": "Z23",
+     "shown_as_reason": false
+    },
+    {
+     "sentence": "2.5/S20",
+     "row": "Z23",
+     "shown_as_reason": false
+    }
+   ],
+   "rows_without_a_sentence_of_the_reader": []
+  },
+  "1012.00": {
+   "status_reader": "described",
+   "shown_reasons": [],
+   "filed_reasons": [
+    {
+     "sentence": "2.2/S2",
+     "row": "Z26",
+     "shown_as_reason": false
+    }
+   ],
+   "rows_without_a_sentence_of_the_reader": []
+  },
+  "1745.00": {
+   "status_reader": "described",
+   "shown_reasons": [],
+   "filed_reasons": [
+    {
+     "sentence": "2.2/S2",
+     "row": "Z28",
+     "shown_as_reason": false
+    }
+   ],
+   "rows_without_a_sentence_of_the_reader": []
+  }
+ },
+ "labels": {
+  "role": "Grund laut Modell",
+  "status": "Grund genannt"
+ }
+}

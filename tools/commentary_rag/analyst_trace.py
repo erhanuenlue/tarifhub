@@ -4,8 +4,14 @@ A brief and an agent answer each get a root span carrying ``tarifhub.run_id``, t
 console shows and the run record and the notebook use; under it the phases of the run (the brief's
 build, anchors and frozen records; the agent's initial ranking, every token count, generation call
 and search). Spans follow the OpenInference kinds Phoenix displays (CHAIN, AGENT, RETRIEVER, LLM,
-TOOL). Token counts are recorded as ``tarifhub.tokens.*``, never as a cost: the books are the
-spending record, joined to a trace by the run ID.
+TOOL). The answering model's token counts are recorded as ``tarifhub.tokens.*``. The books stay the
+spending record of its calls, joined to a trace by the run ID.
+
+Spans also hold text and costs, set by their callers in ``analyst_api.py``. On the comparison path:
+the question, the words of every search, the model's raw answer before the release gate, and the cost
+of the source check and of the second check. On the product page: what the agent's search and the
+model's ordering cost, but no word of the question or of the model. An ad-hoc brief: its selection
+and the message of a refusal.
 
 Tracing is off unless ``OTEL_EXPORTER_OTLP_ENDPOINT`` is set and the ingestion ``trace`` extra is
 installed; then spans go over OTLP/HTTP to that endpoint (a local Phoenix in this project). Off, every
@@ -75,7 +81,7 @@ def span(name: str, kind: str, **attributes: Any) -> Iterator[Any]:
 
     An error that leaves the span marks it failed and leaves its kind as ``tarifhub.error``.
     Its message and traceback are not recorded, as OpenTelemetry would by default: they can
-    quote a question or a passage, and a span holds no text.
+    quote a question or a passage. The text a span does hold is what its caller names.
     """
     active = tracer()
     if active is None:

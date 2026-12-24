@@ -1,0 +1,20 @@
+{
+  "sources": [
+    {
+      "path": "docs/evidence/2026-12-24-section-reader/result.json",
+      "sha256": "330e01397066fab064cb78d3eeff69b8cafa1bee89f0fb6b26b5b35120a1c94c"
+    },
+    {
+      "path": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json",
+      "sha256": "4d22d55c5a5291a970302e372d24826292b990c3fce87f43d9a52941a2ce8e94"
+    }
+  ],
+  "judged_on": "2026-12-24",
+  "changes": 10,
+  "shown": 8,
+  "confirmed": 3,
+  "labels": {
+    "role": "Grund laut Modell",
+    "status": "Grund genannt"
+  }
+}

@@ -85,7 +85,7 @@ test("ADR-035: July 2026 is imported (by one click when it is not yet), the comp
       await expect(designation.getByTestId("evidence-match")).toHaveText("nennt die Bezeichnung");
       const taxPoints = reason.getByTestId("reason-change").filter({ hasText: "Taxpunkte 21.6 → 16.6" });
       const direct = taxPoints.getByTestId("role-reasons");
-      await expect(direct).toContainText("Grund (direkt)");
+      await expect(direct).toContainText("Grund laut Modell");
       await expect(direct).toContainText("Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen");
       await expect(taxPoints.getByTestId("role-background")).toContainText("Hintergrund");
       await expect(taxPoints.getByTestId("role-background")).toContainText("Mit sinkenden Geburtenzahlen steigen die Kosten");

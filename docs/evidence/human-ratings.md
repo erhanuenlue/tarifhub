@@ -39,6 +39,10 @@ vollständig (Eintrag 28). Die Einträge 22, 23 und 26 bis 28 sind spätere Urte
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
 
+**Bei zehn geprüften Änderungen ordnete das lokale Modell mehr falsche als richtige Gründe zu.** Es verbindet beim Import Sätze des
+Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Grund gezeigten Sätzen, und von seinen Gründen zeigt der Leser
+3 von 10 (Eintrag 30). Das betrifft die Vergleichsseite, nicht die Antworten der Produktseite.
+
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
 (Eintrag 9).
@@ -122,6 +126,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 29 | 22. und 23. Dez. | die übrigen Trainingslabels des Änderungsextraktors | 104 von 132 Zeilen | 96 bestätigt, 5 korrigiert, 3 verworfen | Training und Entwicklung |
+| 30 | 24. Dez. | Gründe und Beschreibungen im Kommentar, als Massstab für den Abschnittsleser | 10 Änderungen, 118 Paare aus Satz und Änderung | 10 Gründe, 10 Beschreibungen; der Leser zeigt 3 von 10 Gründen, und 3 von 8 gezeigten Gründen sind bestätigt | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -850,6 +855,25 @@ Erhan.
 - **Grenzen:** Ein Bewerter, der auch der Autor ist. Die Testfamilien sind nicht geprüft. Die 5 Korrekturen lassen sich nicht mit den
   13 aus Eintrag 18 vergleichen: Dort zählte auch eine falsch geschnittene Belegstelle als Korrektur, hier setzte er die Stelle selbst.
 
+## Der Abschnittsleser
+
+### 30 · Gründe zu zehn Änderungen (24. Dezember 2026)
+
+- **Datei:** [Erhans Antworten](2026-12-24-section-reader/44-urteil-erhan.json), seine
+  [Begründungen im Wortlaut](2026-12-24-section-reader/begruendung-erhan.md) und die [Evidenzseite](2026-12-24-section-reader.md).
+- **Umfang:** 10 Änderungen, 118 Paare aus Satz und Änderung, 46 verschiedene Sätze. Zu jeder Änderung sah er alle Sätze eines Abschnitts
+  des BAG-Kommentars vom 1. Juli 2026.
+- **Kriterien:** Nennt der Satz den Grund, beschreibt er die Änderung, beides oder keines? Ein Grund erklärt, warum genau diese Änderung
+  kam. Ein Satz, der die Änderung nur wiederholt, ist kein Grund.
+- **Ergebnis:** 10 Gründe, 10 Beschreibungen, 4 Sätze tragen beides. Zu 6 von 10 Änderungen fand er mindestens einen Grund. Daran
+  gemessen stimmen 3 von 8 gezeigten Gründen, und der Leser zeigt 3 von 10 Gründen. Bei den Beschreibungen sind es 7 von 9
+  gezeigten und 7 von 10.
+- **Folge:** Die Konsole nennt die Rolle jetzt «Grund laut Modell» und sagt auf der Vergleichsseite, wie viele Gründe er bestätigte. Die
+  Regel dazu stand vor seinen Antworten fest. Am Leser ändert sich nichts.
+- **Grenzen:** Ein Urteil, nicht verblindet: Vor dem Bogen hatte er erfahren, dass der Leser bei anderen Positionen Gründe übersieht.
+  Er gibt an, den Bogen ohne Blick auf die Ergebnisse des Modells ausgefüllt zu haben. Beides steht mit Zeiten auf der
+  [Evidenzseite](2026-12-24-section-reader.md#limits).
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -881,6 +905,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
   Sie zählen nirgends ein zweites Mal.
 - Die Einträge 18 und 29 haben keine Zeile gemeinsam, aber Sätze: Bei 16 der 104 Zeilen aus Eintrag 29 gilt für die Begründung sein
   Urteil aus Eintrag 18 weiter.
+- Eintrag 30 betrifft andere Änderungen als der Freigabebogen aus Eintrag 17. Ein Abschnitt kommt in beiden vor: 2.4, dort für 4700.00,
+  hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -905,14 +931,15 @@ Fachexperte hat nichts davon beurteilt.
 | 22, 23 und 26 bis 28 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 | 18 | richtig, korrigieren, verwerfen | dem Satz; auch die Stellen der Regeln mussten stimmen |
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
+| 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17 und 21 bis 28 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28 und die Markendatei zu Eintrag 29 und vergleicht das
-Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29 und die Antworten zu Eintrag 30
+und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle.
 
 ```bash

@@ -884,6 +884,37 @@ def spoiled(position: str, edition: str, value: str) -> dict:
     return brief
 
 
+INSERTION = "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+
+
+def dated(text: str) -> list[str]:
+    """What 4700.00 alone says first when its approved sentence on the date (Z05) reads ``text``."""
+    built = answer(["4700.00"])
+    (block,) = built.positions
+    assert [c for c in cards(built) if row_of(c) == "Z05" and c.text == INSERTION]
+    block = block.model_copy(update={"elements": [
+        e.model_copy(update={"text": text}) if e.kind == "commentary" and row_of(e) == "Z05" else e for e in block.elements
+    ]})
+    again = ea._overview(built.question, [block], None, INPUTS["briefs"], INPUTS["briefs"].get, rows)
+    return [s.text for s in again.statements]
+
+
+@pytest.mark.parametrize("text", [
+    "Diese Änderungen, bei denen es sich um nicht vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+    INSERTION.replace("vorgezogene", "nicht vorgezogene"),
+    INSERTION.replace("im Verhältnis zu transAL-2 vorgezogene Massnahmen", "Massnahmen unter Vorbehalt einer Einigung"),
+])
+def test_only_the_insertion_bag_prints_leaves_the_sentence_a_date(text) -> None:
+    assert dated(text) == ["Der Tarif sinkt um 5.0 Taxpunkte, von 21.6 auf 16.6."]
+
+
+def test_the_three_approved_wordings_each_give_their_date() -> None:
+    approved = {STORED[r["row_id"]] for r in APPROVALS["rows"] if r.get("role") == "inkrafttreten"}
+    assert approved == {INSERTION, IN_FORCE, "Diese Änderung tritt per 1. Juli 2026 in Kraft."}
+    for text in approved:
+        assert dated(text) == ["Ab dem 1. Juli 2026 sinkt der Tarif um 5.0 Taxpunkte, von 21.6 auf 16.6."]
+
+
 @pytest.mark.parametrize("asked", [("1368.00",), PAIR_A], ids="+".join)
 @pytest.mark.parametrize("position,edition,value", [
     ("1368.00", "from_edition", "59.5"), ("1368.00", "to_edition", "64.5"),

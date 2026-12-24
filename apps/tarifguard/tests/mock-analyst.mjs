@@ -537,15 +537,18 @@ createServer((req, res) => {
     const isNew = rebuilt() && parts[1] === NEW_KEY;
     // no import, no comparison: what the list does not hold is not known by its key either
     if (!state.imports || (parts[1] !== KEY && !isNew)) return problem(res, 404, "Vergleich unbekannt", parts[1]);
+    // the fixture holds a reading of 2 December 2026, not the one judged on 24 December (other
+    // sentences at 4700.00 and 1368.00): the real API answers false for both of its comparisons
+    const reading_judged = false;
     if (parts.length === 2) {
-      if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW() });
-      return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST() });
+      if (isNew) return send(res, 200, { ...NEW_VIEW, comparison: NEW(), reading_judged });
+      return send(res, 200, { ...IMPORT.view, comparison: rebuilt() ? { ...FIRST(), current: false } : FIRST(), reading_judged });
     }
     const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {
       return problem(res, 404, "Position unbekannt", parts[3] + " is not in the comparison");
     }
-    return send(res, 200, isNew ? { ...found, comparison_key: NEW_KEY } : { ...found, current: !rebuilt() });
+    return send(res, 200, { ...found, reading_judged, ...(isNew ? { comparison_key: NEW_KEY } : { current: !rebuilt() }) });
   }
   if (parts[0] === "brief") {
     const wanted = url.searchParams.getAll("position");

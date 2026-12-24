@@ -95,6 +95,7 @@ import evidence_queries
 import evidence_search
 import generation
 import holdout
+import judged_reading
 import local_provider
 import passage_links
 import product_evidence
@@ -2470,6 +2471,9 @@ class ComparisonView(BaseModel):
 
     comparison: ComparisonInfo
     positions: list[PositionRow]
+    # True only for the reading Erhan judged on 24 December 2026, by its content (judged_reading):
+    # beside any other the console shows no count of confirmed reasons
+    reading_judged: bool
 
 
 class PositionView(BaseModel):
@@ -2488,6 +2492,7 @@ class PositionView(BaseModel):
     # False for a brief stored by an earlier derivation: its coverage then carries the model's
     # reason status (overwritten before 2026-12-03); a re-import builds the current one
     current: bool = True
+    reading_judged: bool  # of the whole comparison, as in ComparisonView
 
 
 def _run_import(job_id: str, edition: date) -> None:
@@ -2701,14 +2706,16 @@ def comparison(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
 ) -> ComparisonView:
     """The comparison's summary and its positions with their reason status."""
-    with _store() as store:
+    with _store() as store, store.snapshot():
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found)
-        rows = store.positions(key)
+        rows, briefs = store.positions(key), store.briefs(key)
     return ComparisonView(
-        comparison=_info(found), positions=[PositionRow(**r) for r in rows]
+        comparison=_info(found),
+        positions=[PositionRow(**r) for r in rows],
+        reading_judged=judged_reading.is_judged(found["summary"], briefs),
     )
 
 
@@ -2723,10 +2730,12 @@ def comparison_position(
     code: Annotated[str, PathParam(pattern=r"^\d{4}\.\d{2}$")],
 ) -> PositionView:
     """The brief the import stored for one position (BAG notation)."""
-    with _store() as store:
-        _refuse_locked(store.comparison(key))
-        payload = store.brief(key, code)
-    if payload is None:
+    with _store() as store, store.snapshot():
+        found = store.comparison(key)
+        _refuse_locked(found)
+        briefs = store.briefs(key)
+    payload = briefs.get(code)
+    if found is None or payload is None:
         raise _Refusal(404, "Position unbekannt", f"{code} is not in comparison {key}")
     return PositionView(
         comparison_key=key,
@@ -2739,6 +2748,7 @@ def comparison_position(
         from_edition=payload["from"],
         to_edition=payload["to"],
         current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,
+        reading_judged=judged_reading.is_judged(found["summary"], briefs),
     )
 
 
@@ -3003,8 +3013,10 @@ def evidence_answer_search(
     """One hybrid ranking of the asked question (evidence_answer.SEARCH_WAY: top 10, no
     follow-up search, the question's recorded vector, no model) over the comparison's index
     revision; the ranks are recorded as the retriever returned them. The search only reports
-    whether it found an approved sentence: what is shown is decided before it, and stays the
-    same."""
+    whether it found an approved sentence and decides nothing that is shown. The cards are built
+    again for this revision, from the stored comparison and the approvals file as they are now: they
+    are those of revision 1 as long as neither changed in between. An approval withdrawn between
+    the two requests takes its sentence away."""
     with _EVIDENCE_LOCK:
         asked = _EVIDENCE_ANSWERS.get(answer_id)
     if asked is None:

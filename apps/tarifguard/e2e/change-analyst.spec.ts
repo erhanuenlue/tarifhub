@@ -163,7 +163,7 @@ test("change analyst (mocked API): import, the reasons on the AI surface, 4700.0
   const change = reason.getByTestId("reason-change");
   await expect(change).toHaveCount(1);
   const direct = change.getByTestId("role-reasons");
-  await expect(direct).toContainText("Grund (direkt)");
+  await expect(direct).toContainText("Grund laut Modell");
   await expect(direct.locator("blockquote")).toHaveText([
     /^Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen/,
     /^Nach Anhörung des Ausschusses Analysenliste/,
@@ -222,7 +222,7 @@ test("6107.35: the official text change, the sentence that carries it by content
   await expect(change.getByTestId("linked-by")).toHaveText(
     "der Abschnitt nennt die Position nicht; verknüpft über den Inhalt der Änderung («811.11»)",
   );
-  await expect(change.getByTestId("role-reasons")).toContainText("Grund (direkt)");
+  await expect(change.getByTestId("role-reasons")).toContainText("Grund laut Modell");
   await expect(change.getByTestId("role-statements")).toContainText("Beschreibt die Änderung");
   for (const role of ["role-reasons", "role-statements"]) {
     await expect(change.getByTestId(role).locator("blockquote")).toHaveText([
@@ -306,7 +306,7 @@ test("1474.10: two changes described without a reason, one linked by the sentenc
     "der Satz nennt die Position; die geänderte Nummer «1779.00» steht im Satz davor",
   );
   await expect(cumulation.getByTestId("role-reasons")).toHaveCount(0);
-  await expect(cumulation).not.toContainText("Grund (direkt)");
+  await expect(cumulation).not.toContainText("Grund laut Modell");
 });
 
 test("the ad-hoc brief: a payload of before 2026-12-03 still renders, an unknown position is refused", async ({ page }) => {

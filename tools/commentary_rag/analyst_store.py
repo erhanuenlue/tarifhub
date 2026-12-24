@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from typing import Any
 
@@ -262,6 +264,13 @@ class Store:
 
     # --- comparisons and briefs ------------------------------------------------------------
 
+    @contextmanager
+    def snapshot(self) -> Iterator[None]:
+        """Reads that belong together, all from one state of the store: a retry that replaces an
+        incomplete comparison waits until they are done. Nothing is written."""
+        with self._db.transaction():
+            yield
+
     def has_comparison(self, key: str) -> bool:
         """Whether the comparison ``key`` is stored."""
         return bool(
@@ -370,6 +379,14 @@ class Store:
             (key, code),
         )
         return json.loads(rows[0]["payload"]) if rows else None
+
+    def briefs(self, key: str) -> dict[str, dict]:
+        """Every persisted position brief of a comparison by its position, read at once."""
+        rows = self._db.rows(
+            "SELECT code, payload FROM {p}position_brief WHERE comparison_key = %s ORDER BY code",
+            (key,),
+        )
+        return {row["code"]: json.loads(row["payload"]) for row in rows}
 
     def counts(self) -> dict[str, int]:
         """Rows per table (a rerun's proof that nothing was written twice)."""

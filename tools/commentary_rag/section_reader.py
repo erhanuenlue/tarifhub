@@ -497,6 +497,22 @@ class ChangeGroup:
         ]
         return hashlib.sha256(json.dumps(body, ensure_ascii=False).encode()).hexdigest()
 
+    def what(self) -> str:
+        """The official change in words, without the group's ID, positions and designation: the
+        end of the line the model reads, and the label the console shows."""
+        if self.kind == "tax_points":
+            return f"Taxpunkte {self.before} → {self.after}"
+        if self.kind == "added":
+            return "neu in die Analysenliste aufgenommen"
+        if self.kind == "removed":
+            return "aus der Analysenliste gestrichen"
+        if self.kind == "field":
+            return f"{self.field}: «{self.before}» → «{self.after}»"
+        return (
+            f"Spalte {self.field}: entfernt «{self.removed}», eingefügt «{self.inserted}» "
+            f"(vorher «{self.before}» nachher «{self.after}»)"
+        )
+
     def line(self, section: Section | None = None) -> str:
         """The group as the model reads it."""
         shown = ", ".join(self.positions[:_LISTED])
@@ -509,25 +525,12 @@ class ChangeGroup:
         )
         if self.designation:
             who += f" «{self.designation}»"
-        if self.kind == "tax_points":
-            what = f"Taxpunkte {self.before} → {self.after}"
-        elif self.kind == "added":
-            what = "neu in die Analysenliste aufgenommen"
-        elif self.kind == "removed":
-            what = "aus der Analysenliste gestrichen"
-        elif self.kind == "field":
-            what = f"{self.field}: «{self.before}» → «{self.after}»"
-        else:
-            what = (
-                f"Spalte {self.field}: entfernt «{self.removed}», eingefügt «{self.inserted}» "
-                f"(vorher «{self.before}» nachher «{self.after}»)"
-            )
         named = ""
         if section is not None:
             count = sum(1 for p in self.positions if section.names(p))
             if count:
                 named = f" [im Abschnitt mit Nummer genannt: {count} von {len(self.positions)}]"
-        return f"{self.gid} {who}: {what}{named}"
+        return f"{self.gid} {who}: {self.what()}{named}"
 
 
 def _edit(before: str | None, after: str | None) -> tuple[str, str, str, str]:
@@ -1252,7 +1255,7 @@ def reasons(
                 dropped.append(basis)
         for bag in group.positions:
             item = ChangeReason(
-                group.gid, group.kind, group.line().split(": ", 1)[1], "not_found"
+                group.gid, group.kind, group.what(), "not_found"
             )
             item.dropped = [f"Zuordnung verworfen: {why}" for why in dropped]
             ways: list[tuple[str, list[str]]] = []

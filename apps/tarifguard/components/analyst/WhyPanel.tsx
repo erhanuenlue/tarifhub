@@ -3,8 +3,9 @@ import { type Fraction, WHY_PANEL, type WhyPanel as Panel } from "@/lib/why-pane
 /**
  * "Warum die Belegantwort": the fixed panel beside the comparison path where a model writes the
  * answer. Every number is read from committed evidence (lib/why-panel.json, kept equal to its two
- * source files by a unit test); the words around them are fixed here. No pass-through rate is
- * given for demo pair B: the statements the gate did not release were not judged.
+ * source files by a unit test); the words around them are fixed here. The author's 71 judgements
+ * cover six selections of positions; the key pair_b names the ticket that made the sheet. No
+ * pass-through rate is given for them: the statements the gate did not release were not judged.
  */
 export function WhyPanel({ panel = WHY_PANEL }: { panel?: Panel }) {
   const { z4, pair_b: b } = panel;
@@ -64,7 +65,10 @@ export function WhyPanel({ panel = WHY_PANEL }: { panel?: Panel }) {
       </div>
 
       <div className="space-y-1" data-testid="why-pair-b">
-        <h3 className="text-sm font-semibold text-navy">Paar B: das Urteil des Autors über die freigegebenen Aussagen</h3>
+        <h3 className="text-sm font-semibold text-navy">Modell schreibt: das Urteil des Autors über die freigegebenen Aussagen</h3>
+        <p data-testid="why-pair-b-scope">
+          {b.released} Aussagen aus sechs Auswahlen von Positionen, beurteilt am 19. Dezember 2026.
+        </p>
         <p data-testid="why-pair-b-line">
           Von {b.released} freigegebenen Aussagen waren {notFull} nicht voll belegt ({b.teilweise} teilweise,{" "}
           {b.nicht_belegt} nicht belegt; {b.belegt} belegt).
