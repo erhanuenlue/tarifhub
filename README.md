@@ -77,12 +77,12 @@ Mock mode shows the console with stored data and calls no model. The local route
 | Route or role | Model ID | What it does | Read from |
 |---|---|---|---|
 | Product page, evidence answer (default on every route) | none | code builds the answer from the frozen records, the official texts and the approved commentary sentences | `tools/commentary_rag/evidence_answer.py:55` |
-| Local route (the default): agent, model order and comparison arm | `qwen3:4b-instruct-2507-q4_K_M` (Qwen3-4B-Instruct-2507 through Ollama) | decides on further searches («Agent»), orders the approved sentences («Modell ordnet»), writes the comparison arm's answer | `tools/commentary_rag/local_provider.py:65` and `:73` |
+| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026 ([evidence](docs/evidence/2026-12-24-local-model-switch.md), ADR-033) | decides on further searches («Agent»), orders the approved sentences («Modell ordnet»), writes the comparison arm's answer | `tools/commentary_rag/local_provider.py:80` to `:81`, `tools/commentary_rag/analyst_api.py:1590` to `:1593` |
 | Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles | `tools/commentary_rag/generation.py:37` |
-| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section during an import (ADR-035) | `tools/commentary_rag/analyst_api.py:2292` to `:2302`, `tools/commentary_rag/local_provider.py:65` |
+| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` | reads the commentary section by section during an import (ADR-035) | `tools/commentary_rag/analyst_api.py:2316` to `:2326`, `tools/commentary_rag/local_provider.py:71` |
 | Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3` | ranks passages together with BM25; the questions of the evidence answer are embedded once, offline | `tools/commentary_rag/analyst_provision.py:72` to `:73`, `tools/commentary_rag/evidence_queries.json:7` |
 | Source check of the comparison arm, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request | reads each statement of a model-written answer against its passages | `tools/commentary_rag/claim_verifier.json:7`, `:13`, `:25`, `:37` |
-| Second check of the comparison arm, both routes | `gpt-6.3-astra`, effort `high` (variant V1b) | can only withhold a statement that the source check released | `tools/commentary_rag/second_check.json:3` to `:4`, `tools/commentary_rag/judge_v2.json:8` to `:9` |
+| Second check of the comparison arm, both routes | `gpt-6.3-astra`, effort `high` (variant V1b) | can only withhold a statement that the source check released; on the local route it fails one of its five rules: it released 2, 1 and 2 of the 7 statements that the source check had let through and Erhan found only partly supported, in three passes, a quarter is allowed, and withheld 0 of 33 supported ones ([evidence](docs/evidence/2026-12-24-local-model-switch.md)) | `tools/commentary_rag/second_check.json:3` to `:4`, `tools/commentary_rag/judge_v2.json:8` to `:9` |
 | Pre-freeze field proposals (inherited base) | `claude-opus-4-8` | proposes non-billing fields before the freeze; without a key a deterministic mapping runs | `services/ingestion/src/tarifhub_ingest/config.py:27` |
 | Semantic search over the tariff records (inherited base) | `intfloat/multilingual-e5-large` | ranks records; the tests use a deterministic stub | `services/ingestion/src/tarifhub_ingest/embeddings/embedder.py:127` |
 | Evaluation only: the Z4 answers | `claude-opus-5-5`, effort `high` | answered the frozen questions under the variants A, B and C | `tools/commentary_rag/z4/z4_live.py:198` (`generation.MODEL`, `tools/commentary_rag/generation.py:37`) |
@@ -113,7 +113,9 @@ Open <http://localhost:3000/change-analyst>. The script starts two mock APIs and
 Both routes need:
 
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, Node.js 22 with npm 10, and poppler (`brew install poppler`) for `pdftotext`, `pdfinfo` and `pdftoppm`.
-- Ollama (`brew install ollama`, or the app from ollama.com) with the pinned model, pulled once (about 2.5 GB, no key, no cost): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. The Claude API route needs it too: the section reading of every import always asks the local model (`_reader()` in `tools/commentary_rag/analyst_api.py`), whichever route the agent uses.
+- Ollama (`brew install ollama`, or the app from ollama.com) with two models, each pulled once (no key, no cost):
+    - `ollama pull qwen3:4b-instruct-2507-q4_K_M`, about 2.5 GB, reads the commentary sections of every import (`_reader()` in `tools/commentary_rag/analyst_api.py`). Both routes need it, whichever model the agent uses.
+    - `ollama pull qwen3.5:9b-q4_K_M`, about 6.6 GB, is the local route's model for the agent, the model order and the comparison arm. The Claude API route does not need it.
 - About 2.1 GB for the pinned e5 revision and 24 MB for the BAG originals, which the provisioning step downloads once.
 
 For this setup the API, the console and the local model run as native processes. From the repository root in one terminal,

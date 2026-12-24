@@ -43,6 +43,7 @@ Each ADR's status stands in its first lines.
 | Answer check | the console mock labelled as such; uncited and wrong statements withheld; follow-up searches that keep the seeded passages; the local agent answer for 4700.00; the three-position control | | #141 `8f84c6b`, #144 `4fed665`, #150 `b7dec53`, #167 `554be9c`, #171 `5068b45` (2026-12-12 to 2026-12-13) |
 | Native start | the native start from a fresh clone; Docker, Compose and Helm removed from the repository on 13 December 2026 | ADR-009, ADR-030 | #166 `26cdf1d`, #173 `cd4e94b` |
 | Local models | larger local models measured against Qwen3-4B (native, Ollama); a one-token count request | ADR-033 | #174 `1cb264d`, #181 `6488f1f` (2026-12-15) |
+| Local route's model | the agent, the model order and the comparison path ask `qwen3.5:9b-q4_K_M` since 2026-12-24; the section reader stays on Qwen3-4B; the second check read on 45 blind verdicts | ADR-033 | #263 (2026-12-24) |
 | Release gate | a source check of each statement against its passages; only confirmed statements shown; passages that match the original; facts the code confirms; a checked source place per statement; the edition date on the official line; no entry into force confirmed by code; explanations only beside their position; true reasons for a withheld statement; the decision regression; the demo core | | #177 `0f1c84d`, #183 `32b36b6`, #187 `3f9a835`, #190 `a6d4878`, #195 `19a7038`, #203 `4fa8eb1`, #206 `1b3e31a`, #210 `5f8424f`, #215 `352d7ce`, #217 `7bbc23b`, #218 `5e1f13b` (2026-12-14 to 2026-12-19) |
 | Second check | a second judge measured with two models and two forms, then one variant enforced on both routes | | #193 `eba9c3c`, #196 `3b0806e` (2026-12-16, 2026-12-17) |
 | Z3, LoRA experiment | the training input rebuilt from public BAG documents; the repeat run of 12 December; the author's hand check of the labels; data set V2, with the 129 labels kept after the check of all 132, compared with V1 | ADR-034 | #149 `d91006c`, #164 `8eed75c`, #222 `b211f6b`, #223 `92f1838`, #256 (2026-12-24) |
@@ -111,7 +112,8 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
   [4700.00 on a real installation](../evidence/2026-12-06-change-analyst-4700-real.md),
   [the local agent answer for 4700.00](../evidence/2026-12-12-local-agent-answer-4700.md),
   [Claude Opus 5.5 on the demo question](../evidence/2026-12-13-demo-claude-runs.md),
-  [larger local models](../evidence/2026-12-13-local-model-comparison.md).
+  [larger local models](../evidence/2026-12-13-local-model-comparison.md),
+  [the local route's change of model](../evidence/2026-12-24-local-model-switch.md).
 - Z3, LoRA experiment: [the change extractor on data set V1](../evidence/2026-12-03-z3-change-extractor.md),
   [the hand check of its first 28 labels](../evidence/2026-12-20-z3-label-hand-check.md) and
   [data set V2](../evidence/2026-12-23-z3-dataset-v2.md), with the 129 labels kept after the hand check of

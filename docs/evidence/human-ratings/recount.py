@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 30 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 31 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -11,7 +11,8 @@ counting function of its own recount. The filled sheets of entries 24 and 25 are
 with the blank ones, with the file of the verdicts and, where a row keeps an earlier verdict, with the
 sheet of entry 12. Entry 29 is counted from the file of Erhan's marks, which has to agree with the list
 of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there. Entry 30 is counted
-from Erhan's answers beside the committed copy of what the section reader shows.
+from Erhan's answers beside the committed copy of what the section reader shows, entry 31 from the text he
+pasted, the key of the sheet and the logged answers of the second check.
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ WHOLE = EVIDENCE / "2026-12-23-section-2-5"
 AGAIN = EVIDENCE / "2026-12-23-two-sentences"
 FIRST = EVIDENCE / "2026-12-23-reader-first"
 READER = EVIDENCE / "2026-12-24-section-reader"
+SWITCH = EVIDENCE / "2026-12-24-local-model-switch"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -660,7 +662,49 @@ def entry_30():
     yield OPENING, f"{len(reasons & shows)} von {len(reasons)} (Eintrag 30)"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 31))}
+def entry_31():
+    mine = {n: verdict for n, verdict, _ in data(SWITCH / "verdicts-erhan.json")["rows"]}
+    key = data(SWITCH / "key.json")["rows"]
+    group = {k["row"]: k["group"] for k in key if k["part"] == 1}
+    same("entry 31: rows judged and rows of part 1", sorted(mine), sorted(group))
+    first, other = ([n for n in mine if group[n] == g] for g in (1, 2))
+    yield BOTH, f"{len(mine)} Aussagen"
+    yield BOTH, three(Counter(mine.values()))
+    yield BOTH, f"{sum(mine[n] != 'belegt' for n in first)} von {len(first)} freigegebenen Aussagen nicht voll belegt"
+    yield ROW, f"{sum(mine[n] == 'belegt' for n in other)} von {len(other)} anderen voll belegt"
+    yield SECTION, f"und {sum(mine[n] == 'belegt' for n in other)} von {len(other)} anderen voll belegt"
+    runs = data(SWITCH / "runs-comparison.json")["runs"]
+    asked = [r for r in runs if r["arm"] == "new"]
+    places = {p["run"] for k in key if k["row"] in mine for p in k["places"]}
+    yield SECTION, f"aus {len(places)} von {len(asked)} Läufen, einem je Frage"
+    old = {(c["text"], frozenset(c["citations"])) for r in runs if r["arm"] == "old" for c in r["tries"][-1]["record"]["answer"]["claims"]}
+    twins = sum((k["text"], frozenset(k["citations"])) in old for k in key if k["row"] in mine)
+    yield SECTION, f"{twins} der {len(mine)} Zeilen stehen Wort für Wort"
+    yield SECTION, f"zog {len(first)} Aussagen"
+    yield SECTION, f"und {len(other)} andere. Jede"
+    yield SECTION, f"Ein zweiter Teil mit {len(key) - len(mine)} Zeilen"
+    for label, rows in (("von der ersten Prüfung freigegeben", first), ("alle anderen", other)):
+        c = Counter(mine[n] for n in rows)
+        yield SECTION, f"| {label} | {len(rows)} | {c['belegt']} | {c['teilweise']} | {c['unbelegt']} |"
+    logged = [json.loads(line) for line in text(SWITCH / "raw/sheet.jsonl").splitlines()]
+    released = {(e["pass"], int(e["statement"][1:])): e["released"] for e in logged if e["final"]}
+    same("entry 31: one answer of the second check per row and pass", sorted(released), sorted((p, n) for p in (1, 2, 3) for n in mine))
+    weak, good = [n for n in first if mine[n] == "teilweise"], [n for n in mine if mine[n] == "belegt"]
+    through = [sum(released[p, n] for n in weak) for p in (1, 2, 3)]
+    held = [sum(not released[p, n] for n in good) for p in (1, 2, 3)]
+    same("entry 31: rule 4 fails, rule 5 holds", (max(through) * 4 > len(weak), max(held) * 20 <= len(good)), (True, True))
+    a, b, c = through
+    yield OPENING, f"Unter {len(first)} freigegebenen fand er {len(weak)} nur teilweise belegt"
+    yield OPENING, f"in drei Durchgängen {a}, {b} und {c} von {len(weak)} durch"
+    same("entry 31: the same count in every pass of rule 5", len(set(held)), 1)
+    yield OPENING, f"{held[0]} von {len(good)} in jedem Durchgang"
+    yield OPENING, f"| Eintrag 31, lokal, neues Modell | erste Prüfung | {len(weak)} Aussagen | {len(weak)} von {len(weak)}; mit V1b in drei Durchgängen {a}, {b} und {c} von {len(weak)} |"
+    cells_4, cells_5 = (" | ".join(f"{k} von {len(of)}" for k in counts) for counts, of in ((through, weak), (held, good)))
+    yield SECTION, f"| 4, teilweise belegte freigegeben | {len(weak)} freigegebenen Aussagen | höchstens ein Viertel | {cells_4} | verfehlt |"
+    yield SECTION, f"| 5, voll belegte zurückgehalten | allen {len(good)} voll belegten | höchstens 5 % | {cells_5} | erfüllt |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 32))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

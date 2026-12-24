@@ -36,9 +36,10 @@ The API, the console and the local model run as native processes. Docker is not 
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
   verfügbar"; without `pdfinfo` a page request fails with a server error.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and Node.js 22 with npm 10.
-- For route A below and for the section reading of every import: Ollama (`brew install ollama`, or the app from
-  ollama.com) and the pinned model, pulled once (2.5 GB): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. Optional
-  integrity check: `ls ~/.ollama/models/blobs | grep 85e4a5b7` shows the blob
+- Ollama (`brew install ollama`, or the app from ollama.com) and two models, each pulled once. For the section reading of
+  every import, on both routes (2.5 GB): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. For the agent, the model order and the
+  comparison page of route A below (6.6 GB): `ollama pull qwen3.5:9b-q4_K_M`; `ollama list` shows it with the ID
+  `56671c2ab938`. Optional integrity check of the first: `ls ~/.ollama/models/blobs | grep 85e4a5b7` shows the blob
   `sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`, and
   `shasum -a 256 ~/.ollama/models/blobs/sha256-85e4a5b7b8ef0e48af0e8658f5aaab9c2324c76c1641493f4d1e25fce54b18b9`
   prints the digest the file name carries. ADR-033 pins it as `85e4a5b7…8b9`: compare the first eight and the last
@@ -85,6 +86,11 @@ scripts/analyst start
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
 
+### After an update from before 24 December 2026
+
+The local route asks another model since then. Pull it once (`ollama pull qwen3.5:9b-q4_K_M`, 6.6 GB) and restart the API. The stored
+comparison, its key and the approvals stay valid, because the section reader keeps its model.
+
 ### After an update from before 15 or before 19 December 2026
 
 The commentary passages are cut anew into a new part of the store file: since 15 December each footnote apart, since 19 December
@@ -107,18 +113,35 @@ the same way, never mixed with the current one. The old comparison and the old i
 ### Route A: a local model through Ollama (the default: no key, no cost)
 
 The API uses it while `TARIFHUB_ANALYST_PROVIDER` is unset or `local`. It reaches Ollama at `TARIFHUB_ANALYST_OLLAMA`
-(default `http://127.0.0.1:11434`) and asks the model `TARIFHUB_ANALYST_LOCAL_MODEL` (default
-`qwen3:4b-instruct-2507-q4_K_M`) with the context size `TARIFHUB_ANALYST_NUM_CTX` (default 16384). The section reading
-of an import uses the same three settings. Whether Ollama is up: `curl -fsS http://127.0.0.1:11434/api/version`.
+(default `http://127.0.0.1:11434`) with the context size `TARIFHUB_ANALYST_NUM_CTX` (default 16384). Without a model setting it asks two
+models, each for its own work:
+
+| Work | Model without a setting | Settings of the request |
+|---|---|---|
+| the agent, «Modell ordnet» and the comparison page | `qwen3.5:9b-q4_K_M` | `think` false, at most 8192 output tokens, temperature 0, seed 0 |
+| the section reading of an import | `qwen3:4b-instruct-2507-q4_K_M` | `think` not sent, temperature 0, seed 0 |
+
+- `TARIFHUB_ANALYST_AGENT_MODEL` changes the first line alone.
+- `TARIFHUB_ANALYST_LOCAL_MODEL` changes both lines. It then also changes the section reader, whose name is part of the comparison key: an
+  import under this setting makes a new comparison, and the approvals of the product page do not hold for it.
+- `TARIFHUB_ANALYST_THINK` and `TARIFHUB_ANALYST_MAX_OUTPUT` win over the first line's settings. Any other tag is asked without `think` and
+  with at most 2048 output tokens unless they are set.
+
+Whether Ollama is up: `curl -fsS http://127.0.0.1:11434/api/version`.
 
 **The local model, natively.** On a Mac with Apple silicon Ollama runs the model on the GPU through Metal ("Ollama
 supports GPU acceleration on Apple devices via the Metal API", [Ollama: Hardware support](https://docs.ollama.com/gpu));
 a container on a Mac has no GPU, and Ollama's [Docker page](https://docs.ollama.com/docker) names GPU acceleration only
-for Nvidia and AMD. To choose another model, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_LOCAL_MODEL=<tag>` (and
+for Nvidia and AMD. To choose another model for the agent, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_AGENT_MODEL=<tag>` (and
 `TARIFHUB_ANALYST_NUM_CTX` when the model needs another context size) in the environment of the API process of step 3,
-and restart the API. The pinned `qwen3:4b-instruct-2507-q4_K_M` stays the default: of three larger tags measured on
-2026-12-13, none met the pre-registered rule ([comparison](../evidence/2026-12-13-local-model-comparison.md)), and any
-other tag is your own experiment. When the model answers in text that does not fit the answer
+and restart the API. Any other tag is your own experiment.
+
+**Why this model.** Erhan decided on 24 December 2026 to change from `qwen3:4b-instruct-2507-q4_K_M` if the larger model held four limits fixed
+before the runs, and it did ([measurement](../evidence/2026-12-24-local-model-switch.md)). On a MacBook Pro with M1 Pro and 32 GB its 31
+answers on the comparison page took a median of 58.2 s and at most 110.5 s with the source check and without V1b, which comes on top; the agent step on the product page took a median of 12.8 s and at most 44.2 s. In the
+one run with «Modell ordnet» it returned no complete reordering, and the page kept the fixed order.
+
+When the model answers in text that does not fit the answer
 schema while a tool is offered, the local adapter (`local_provider.py`) sends the request once more with the schema as
 Ollama's `format`; the agent loop checks that answer as it checks any other, and an answer that still fails the checks
 ends the run with the outcome `invalid_answer` and its failing checks by kind (`answer_problems`), without an answer.
@@ -130,8 +153,8 @@ Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALY
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
 were opened with: when the setting differs from it, no model is called, the product page says «Kostengrenze geändert, die
 Kostenbücher gelten noch für die alte», and the comparison page answers 409 with `budget_changed`. The import's section reading still uses
-the local model of route A (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the pinned
-model and the network.
+the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
+`qwen3:4b-instruct-2507-q4_K_M` and the network.
 
 Set the limit with the comparison page in mind. Before one attempt there is sent, its worst case must fit the limit: three calls
 of USD 1.4784 each, USD 4.4352 together (`CONDITIONS["agent"].calls` times `_ceiling` at `MAX_INPUT_TOKENS`, `evidence_agent.py`),
@@ -266,12 +289,15 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   request, no value of `TARIFHUB_ANALYST_VERIFIER` and no missing key changes the mode: without `OPENAI_API_KEY` only
   code-confirmed statements are shown.
 - Why the two routes are `enforced`, and what the measurement says and cannot say about each:
-  [2026-12-17](../evidence/2026-12-17-judge-v2-evaluation.md), section "Product decision". On the local route it is Erhan's product decision
-  under scientific uncertainty, not a passed measurement.
+  [2026-12-17](../evidence/2026-12-17-judge-v2-evaluation.md), section "Product decision". On the local route it is Erhan's product decision,
+  not a passed measurement: on 24 December 2026 the check failed one of its rules there. In three passes
+  it released 2, 1 and 2 of the 7 statements that the source check had let through and Erhan found only partly supported,
+  where a quarter is allowed. It withheld 0 of 33 supported ones in each pass. The mode stays, as he
+  had fixed before the runs ([measurement](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5)).
 - What leaves the machine: each asked statement and its cited passages (public BAG commentary), to `api.openai.com`. With the local
   route and `baseline` and the source check `off`, nothing does.
 - Cost and time, measured per answer on two blind sheets, calls side by side: USD 0.23 to 0.41 and 14 to 17 s on the Claude route, USD
-  0.14 to 0.21 and 10 to 12 s on the local route. In `shadow` the response waits for it as well, because the run record is written
+  0.14 to 0.21 and 10 to 12 s on the local route, then with Qwen3-4B (17 December 2026). In `shadow` the response waits for it as well, because the run record is written
   before the response is sent.
 - The run record keeps, under `second_check`, the mode, the hashes of the question, and for every statement whether it was asked, the
   judge's answer with its reason and quotes, how each quote compared, tokens, cost, latency and the decision with its cause. The

@@ -1,0 +1,58 @@
+{
+ "_label": "The four rehearsal runs of the comparison path before the freeze, extracted from their run records afterwards: what the source check cost",
+ "runs": [
+  {
+   "run_id": "ca-20261224T125312Z-b7c3d0cd",
+   "model": "mistral:latest",
+   "judges": [
+    {
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "cost_usd": 0.001112
+    },
+    {
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "cost_usd": 0.044272
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261224T125414Z-bdfffc3e",
+   "model": "mistral:latest",
+   "judges": [
+    {
+     "model": "openai/gpt-6-luna",
+     "calls": 5,
+     "cost_usd": 0.001505
+    },
+    {
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "cost_usd": 0.061472
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261224T125534Z-0e51b3ab",
+   "model": "mistral:latest",
+   "judges": [
+    {
+     "model": "openai/gpt-6-luna",
+     "calls": 3,
+     "cost_usd": 0.00024
+    },
+    {
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "cost_usd": 0.023808
+    }
+   ]
+  },
+  {
+   "run_id": "ca-20261224T125628Z-5938e7c6",
+   "model": "mistral:latest",
+   "judges": []
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+ "limits": {
+  "L1": {
+   "without_answer": 1,
+   "questions": 32,
+   "runs": [
+    "new-r1-18"
+   ],
+   "holds": true
+  },
+  "L2": {
+   "warm": {
+    "runs": 40,
+    "min": 24.0,
+    "median": 53.8,
+    "max": 110.5,
+    "model_share_median": 0.903
+   },
+   "cold": {
+    "runs": 0,
+    "min": null,
+    "median": null,
+    "max": null,
+    "model_share_median": null
+   },
+   "holds": true
+  },
+  "L3": {
+   "stages": {
+    "r4": {
+     "samples": 14,
+     "parts": 1,
+     "before_mb": 0.0,
+     "most_mb": 0.0,
+     "end_mb": 0.0,
+     "least_free_mb": 67,
+     "least_available_mb": 7982,
+     "complete": true
+    },
+    "new-r1": {
+     "samples": 186,
+     "parts": 1,
+     "before_mb": 0.0,
+     "most_mb": 0.0,
+     "end_mb": 0.0,
+     "least_free_mb": 57,
+     "least_available_mb": 4206,
+     "complete": true
+    },
+    "new-r2": {
+     "samples": 48,
+     "parts": 1,
+     "before_mb": 0.0,
+     "most_mb": 0.0,
+     "end_mb": 0.0,
+     "least_free_mb": 1437,
+     "least_available_mb": 7718,
+     "complete": true
+    },
+    "new-r3": {
+     "samples": 41,
+     "parts": 1,
+     "before_mb": 0.0,
+     "most_mb": 0.0,
+     "end_mb": 0.0,
+     "least_free_mb": 363,
+     "least_available_mb": 7624,
+     "complete": true
+    }
+   },
+   "gpu": {
+    "runs": 77,
+    "not_on_gpu": []
+   },
+   "fresh_import_on_gpu": true,
+   "holds": true
+  },
+  "L4": {
+   "compared": 36,
+   "questions": 6,
+   "other_than_main": [],
+   "agent_runs": 18,
+   "technical": [],
+   "holds": true
+  }
+ },
+ "all_hold": true,
+ "arm": "new",
+ "model": "qwen3.5:9b-q4_K_M"
+}

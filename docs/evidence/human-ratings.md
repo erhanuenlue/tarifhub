@@ -43,6 +43,12 @@ eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (
 Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Grund gezeigten Sätzen, und von seinen Gründen zeigt der Leser
 3 von 10 (Eintrag 30). Das betrifft die Vergleichsseite, nicht die Antworten der Produktseite.
 
+**Auf der lokalen Route verfehlt die zweite Prüfung eine ihrer Regeln.** Am 24. Dezember beurteilte Erhan 45 Aussagen des neuen lokalen
+Modells, ohne zu sehen, welches Modell sie schrieb und was die Prüfungen sagten. Unter 36 freigegebenen fand er 7 nur teilweise belegt.
+Davon liess die zweite Prüfung in drei Durchgängen 2, 1 und 2 von 7 durch, erlaubt ist höchstens ein Viertel. Voll belegte hielt sie keine
+zurück, 0 von 33 in jedem Durchgang (Eintrag 31). Sie bleibt eingeschaltet, das hatte er vor den Läufen festgelegt. Auch das betrifft die
+Vergleichsseite, nicht die Antworten der Produktseite.
+
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
 (Eintrag 9).
@@ -65,9 +71,10 @@ Routen des Produkts: Das Modell, das antwortet, läuft über die Claude API oder
 | Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35, davon 34 durch die Prüfmodelle und 1 durch den Code |
 | Eintrag 25, Claude | erste Prüfung | 1 Aussage | 0 von 1; mit V1b nicht auswertbar |
 | Eintrag 25, lokal | erste Prüfung | 2 Aussagen | 0 von 2; mit V1b nicht auswertbar |
+| Eintrag 31, lokal, neues Modell | erste Prüfung | 7 Aussagen | 7 von 7; mit V1b in drei Durchgängen 2, 1 und 2 von 7 |
 
-Die Bögen der Einträge 10, 12 und 14 enthalten nur Aussagen, die die Freigabe durchgelassen hatte. Dass dort alle Mängel
-angenommen waren, folgt aus dieser Auswahl und ist keine Fehlerquote. Die Zahlen zu den Einträgen 12 und 13 stehen in der
+Die Bögen der Einträge 10, 12 und 14 enthalten nur Aussagen, die die Freigabe durchgelassen hatte. Aus Eintrag 31 stehen hier nur die
+36 Zeilen, die die erste Prüfung freigab. Dass dort alle Mängel angenommen waren, folgt aus dieser Auswahl und ist keine Fehlerquote. Die Zahlen zu den Einträgen 12 und 13 stehen in der
 [Auswertung der zweiten Prüfung](2026-12-17-judge-v2-evaluation.md#statement-level). Sie umfassen nur Aussagen mit zitierter
 Passage. Im ersten Durchgang sind die Nenner kleiner, weil der Code einige Aussagen schon vorher zurückhielt.
 
@@ -127,6 +134,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig | Entwicklung |
 | 29 | 22. und 23. Dez. | die übrigen Trainingslabels des Änderungsextraktors | 104 von 132 Zeilen | 96 bestätigt, 5 korrigiert, 3 verworfen | Training und Entwicklung |
 | 30 | 24. Dez. | Gründe und Beschreibungen im Kommentar, als Massstab für den Abschnittsleser | 10 Änderungen, 118 Paare aus Satz und Änderung | 10 Gründe, 10 Beschreibungen; der Leser zeigt 3 von 10 Gründen, und 3 von 8 gezeigten Gründen sind bestätigt | Entwicklung |
+| 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -737,6 +745,8 @@ Erhan.
   Der Schlüssel ist seit dem 17. Dezember öffentlich, und Erhan baut das System. Die Zahlen je Route stehen seit dem Tag in diesem
   Repository, an dem dieser Eintrag auf `main` kam. Den Blindbogen zu #201 und #202 hatte Erhan da noch nicht beurteilt. Er wurde
   gebeten, die Zahlen vorher nicht zu lesen.
+- **Nachtrag vom 24. Dezember 2026:** Der Bogen zu #202 ist beurteilt, an Aussagen des neuen Modells der lokalen Route: [Eintrag 31](#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026)
+  und [Evidenzseite](2026-12-24-local-model-switch.md). #201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).
 
 ## Nach den Entscheiden zu Abschnitt 2.5
 
@@ -874,13 +884,49 @@ Erhan.
   Er gibt an, den Bogen ohne Blick auf die Ergebnisse des Modells ausgefüllt zu haben. Beides steht mit Zeiten auf der
   [Evidenzseite](2026-12-24-section-reader.md#limits).
 
+## Das Modell der lokalen Route
+
+### 31 · 45 Aussagen des neuen lokalen Modells, Blatt 45 (24. Dezember 2026)
+
+- **Datei:** [ausgefüllter Bogen](2026-12-24-local-model-switch/blind-sheet-erhan.md),
+  [leerer Bogen](2026-12-24-local-model-switch/blind-sheet.md), [Urteile, wie er sie abgab](2026-12-24-local-model-switch/verdicts-erhan.json),
+  [Schlüssel](2026-12-24-local-model-switch/key.json) und [Evidenzseite](2026-12-24-local-model-switch.md).
+- **Umfang:** 45 Aussagen, die `qwen3.5:9b-q4_K_M` auf der Vergleichsseite schrieb, aus 21 von 32 Läufen, einem je Frage. Ein fester Zufallsstart zog 36 Aussagen, die die
+  erste Prüfung freigab, und 9 andere. Jede Aussage stand mit dem vollen Text ihrer zitierten Passagen auf dem Bogen. Ein zweiter Teil mit 15
+  Zeilen war nur für den Fall vorgesehen, dass im ersten weniger als 20 belegt wären. Er blieb unbeurteilt.
+- **Kriterien:** seine strenge Linie vom 16. Dezember, sie steht oben auf dem Bogen. Gemessen wird nur an den Passagen der eigenen Zeile.
+- **Ergebnis:** 33 belegt, 11 teilweise, 1 unbelegt. Damit sind 7 von 36 freigegebenen Aussagen nicht voll belegt und 4 von 9 anderen voll belegt.
+
+| Aussagen | Zeilen | belegt | teilweise | unbelegt |
+|---|---|---|---|---|
+| von der ersten Prüfung freigegeben | 36 | 29 | 7 | 0 |
+| alle anderen | 9 | 4 | 4 | 1 |
+
+- **Die zweite Prüfung V1b danach:** Sie las alle 45 Aussagen in drei Durchgängen, erst nachdem die Urteile eingecheckt waren.
+
+| Regel | gelesen an | erlaubt | Durchgang 1 | Durchgang 2 | Durchgang 3 | Ergebnis |
+|---|---|---|---|---|---|---|
+| 4, teilweise belegte freigegeben | 7 freigegebenen Aussagen | höchstens ein Viertel | 2 von 7 | 1 von 7 | 2 von 7 | verfehlt |
+| 5, voll belegte zurückgehalten | allen 33 voll belegten | höchstens 5 % | 0 von 33 | 0 von 33 | 0 von 33 | erfüllt |
+
+- **Folge:** Die zweite Prüfung bleibt auf der lokalen Route eingeschaltet, mit gleichem Wortlaut, gleicher Schwelle und gleichem Modell. Das hatte Erhan
+  vor den Läufen festgelegt. Die Untergrenze für das neue Modell hält: mindestens 40 % belegt und höchstens 10 % unbelegt unter den freigegebenen. Es
+  bleibt die Vorgabe der lokalen Route.
+- **Was verdeckt war und was nicht:** Der Bogen verbarg Frage, Modell, Prüfergebnis und Gruppe. Erhan wusste, dass alle Zeilen von einem von zwei lokalen
+  Modellen stammen, nicht von welchem, und er urteilte, bevor V1b gefragt wurde. Limiten, Untergrenze und Regeln kannte er in Worten aus dem Startdokument.
+  Zahlen je Route aus früheren Bögen standen im öffentlichen Repository und in #202. Am 24. Dezember sagte er, er habe zwischen 01:42 und 09:52 nichts
+  gelesen. Er wurde gebeten, sie bis zu seinen Urteilen nicht zu lesen. Ob er vorher welche gelesen hatte, ist nicht festgehalten.
+- **Grenzen:** Eine Tarifänderung, ein Lauf je Frage, ein Bewerter, der das System baut. Die Aussagen einer Antwort sind nicht unabhängig. Regel 4 hängt an
+  nur sieben Zeilen: Eine Freigabe weniger in zwei Durchgängen hätte sie erfüllt. Alle Zeilen sind aus den Läufen des neuen Modells gezogen, darum
+  vergleicht der Bogen die zwei Modelle nicht. 3 der 45 Zeilen stehen Wort für Wort auch in Antworten des früheren Modells Qwen3-4B. Es ist eine ergänzende Lesung festgelegter Regeln und keine Wiederholung ihres Tests.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
 - **Die 174 Labels vom 13. Dezember** sind die Lesung der Sitzung, die den Code schrieb. Von Erhan stammt nur die
   Stichprobe in Eintrag 9.
 - **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt. Zu fünf neuen Fragen vom
-  16. Dezember und zu drei vom 17. Dezember gibt es diese Urteile (Einträge 13 und 25).
+  16. Dezember und zu drei vom 17. Dezember gibt es diese Urteile (Einträge 13 und 25), zum neuen lokalen Modell für 9 Aussagen (Eintrag 31).
 - **Zehn Trainingssätze des Änderungsextraktors mit mehr als drei Positionen:** Kein Lauf benutzt sie. Auch die Sätze seiner
   Testfamilien hat niemand geprüft.
 
@@ -907,6 +953,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
   Urteil aus Eintrag 18 weiter.
 - Eintrag 30 betrifft andere Änderungen als der Freigabebogen aus Eintrag 17. Ein Abschnitt kommt in beiden vor: 2.4, dort für 4700.00,
   hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
+- Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
+  Positionen, und die Passagen stammen aus demselben Kommentar.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -924,7 +972,7 @@ Fachexperte hat nichts davon beurteilt.
 | 6 bis 8 | ja, teilweise, nein für die ganze Antwort | Pflichtaussagen und zitierten Quellen |
 | 9 | richtig, falsch, in einem Detail falsch | Fakten und Passagen der Aussage |
 | 10 | belegt, teilweise, unbelegt | dem ganzen Kommentar |
-| 11 bis 13 und 16 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
+| 11 bis 13, 16 und 31 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
@@ -933,14 +981,14 @@ Fachexperte hat nichts davon beurteilt.
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 und 31 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29 und die Antworten zu Eintrag 30
-und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
-diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle.
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30 und die
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash
 python3 docs/evidence/human-ratings/recount.py

@@ -1594,7 +1594,7 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     num_ctx = int(
         os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
     )
-    sampling = _local_sampling(num_ctx)
+    sampling = _local_sampling(num_ctx, model)
     # how the answer's form is stated while a tool is offered: "schema" (default), "example" (an
     # example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"
     raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
@@ -1636,11 +1636,12 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
 _THINK = {"true": True, "false": False} | {level: level for level in ("low", "medium", "high", "max")}
 
 
-def _local_sampling(num_ctx: int) -> dict:
+def _local_sampling(num_ctx: int, model: str) -> dict:
     """What the local route sends beside the model and the context size, read from the
-    environment of this process for every run: Ollama's ``think`` (unset: the key is not sent),
-    the longest output, temperature and seed (unset: the adapter's pinned values). A value that
-    cannot be read refuses the run before any call."""
+    environment of this process for every run: Ollama's ``think`` and the longest output (unset:
+    what ``local_provider.defaults`` names for this model), temperature and seed (unset: the
+    adapter's pinned values). A value that cannot be read refuses the run before any call."""
+    own = local_provider.defaults(model)
 
     def refuse(name: str, allowed: str) -> _Refusal:
         return _Refusal(503, "Provider falsch konfiguriert", f"{name} is {allowed}")
@@ -1664,7 +1665,7 @@ def _local_sampling(num_ctx: int) -> dict:
         raise refuse("TARIFHUB_ANALYST_THINK", "true, false, low, medium, high or max")
     max_output = number(
         "TARIFHUB_ANALYST_MAX_OUTPUT",
-        local_provider.MAX_OUTPUT,
+        own["max_output"],
         (int,),
         "a whole number of tokens from 1, below TARIFHUB_ANALYST_NUM_CTX",
         1,
@@ -1675,7 +1676,7 @@ def _local_sampling(num_ctx: int) -> dict:
             "a whole number of tokens from 1, below TARIFHUB_ANALYST_NUM_CTX",
         )
     return {
-        "think": None if raw is None else _THINK[raw],
+        "think": own["think"] if raw is None else _THINK[raw],
         "max_output": max_output,
         "temperature": number(
             "TARIFHUB_ANALYST_TEMPERATURE", 0, (int, float), "a number from 0", 0

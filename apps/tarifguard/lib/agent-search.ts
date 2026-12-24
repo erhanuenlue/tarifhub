@@ -117,7 +117,7 @@ export interface AgentFacts {
 
 /** A passage of the index: edition, page, section, occurrence (corpus.py, product_passages.py). */
 export const PASSAGE_ID = /^\d{4}-\d{2}-\d{2}\/p\d{1,4}\/s[0-9A-Za-z.-]{1,32}\/(fn)?\d{1,4}$/;
-/** A model ID as the API's configuration names it (claude-opus-5-5, qwen3:4b-instruct-2507-q4_K_M). */
+/** A model ID as the API's configuration names it (claude-opus-5-5, qwen3.5:9b-q4_K_M). */
 export const MODEL_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$/;
 /** An approval's ID (approval_sheet.py): no space, no sentence. */
 export const APPROVAL_ID = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/;
