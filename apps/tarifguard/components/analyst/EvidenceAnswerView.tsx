@@ -467,7 +467,7 @@ const runText = ({ before, after }: { before: string; after: string }) =>
   before === "" ? `eingefügt: «${after}»` : after === "" ? `gestrichen: «${before}»` : `«${before}» → «${after}»`;
 
 /** A cell's text as the workbook holds it, or the fixed sign for one that is empty there. */
-const cellText = (text: string) => (text === "" ? EMPTY_CELL : text);
+const cellText = (text: string) => (text.trim() === "" ? EMPTY_CELL : text);
 
 function TextView({ card, live, onOpen }: { card: TextCard | AnyText; live: boolean; onOpen: (source: SourceRef) => void }) {
   return (

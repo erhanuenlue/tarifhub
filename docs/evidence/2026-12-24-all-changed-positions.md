@@ -121,6 +121,9 @@ from their XML, both lists, the amendment and the commentary through `pdftotext`
   1762.00 and 6206.55, whose text did. The answers do not use this column.
 - **The oracle was tested too.** `scripts/mutate.py` spoils a recorded answer in one place at a time, and the oracle has to notice. The first run saw 24 of 25: it did not
   notice a date sentence marked in the wrong section of the same page. That gap is closed, 25 of 25.
+- **Every place opens.** `scripts/open_places.py` opened each of the 1247 different places the answers name through the viewer's own routes, and each was found and
+  marked. In a browser, on the built page, the six questions and twelve other positions were asked, and every link opened its original with a mark. At 390 pixels nothing
+  scrolls sideways, and every control has a name.
 - **What had no place:** the three notices that say something is absent. For 1762.00 all 8 pages of the commentary were searched, for the other two both approvals files.
 
 The differences of the first runs came from the oracle, none from an answer. It misread position numbers stored as binary fractions (1281.10) and footnote calls printed without a
@@ -191,6 +194,7 @@ scripts/analyst python $D/scripts/build_approvals.py --check
 scripts/analyst python $D/scripts/ask_all.py .scratch/answers.json
 python3 $D/scripts/oracle.py .scratch/answers.json .scratch/comparison.db --write $D/results.json
 python3 $D/scripts/mutate.py .scratch/answers.json .scratch/comparison.db
+scripts/analyst python $D/scripts/open_places.py .scratch/answers.json
 unset TARIFHUB_ANALYST_STORE_URL TARIFHUB_DB_URL
 scripts/analyst python -m pytest tools/commentary_rag/test_all_changed_positions.py -q
 python3 docs/evidence/human-ratings/recount.py

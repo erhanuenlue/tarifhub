@@ -190,6 +190,7 @@ VOIDS = {
     "a row that names one in its bridge": lambda s: row(s, "F06-6203.56")["bridges"][0].update(position="1745.00"),
     "a row of the pair": lambda s: s["rows"].append({**row(s, "F06-6203.56"), "row_id": "X", "target": ["1012.00", "1745.00"]}),
     "a target of a prepared position": lambda s: s["targets"].append(["1012.00"]),
+    "a note at the list on a prepared position": lambda s: s["picker_note"].update(target=["4700.00"]),
     "a notice of a prepared position": lambda s: s["notices"].append({**row(s, "N7-hinweis-1013.00"), "row_id": "X", "target": ["1368.00"]}),
     "a notice without its replaced row": lambda s: row(s, "N8-hinweis-1012.00").update(needs=[]),
     "another row replaced": lambda s: row(s, ONE_1012).update(replaces="Z27"),

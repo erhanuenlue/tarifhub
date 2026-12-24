@@ -1020,7 +1020,7 @@ def second_problem(first: Mapping, second: object) -> str | None:
     ids = [r.get("row_id") for r in [*rows, *notices]]
     if not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids) or set(ids) & set(old):
         return "every row has an ID of its own"
-    if any(set(t) & prepared for t in targets):
+    if any(set(t) & prepared for t in [*targets, (second.get("picker_note") or {}).get("target") or []]):
         return "a target names a position of the first file"
     replaced = {}
     for r in rows:
