@@ -1,0 +1,136 @@
+{
+ "schema": "section-reader-answers/1",
+ "sheet": "reader-01ab171ced3d",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "rule_sha256": "1ef96b6490b6a4c799547054b2e3b0dff226233ea36ba025fc64eed5a4d104a0",
+ "judge": "Erhan",
+ "finished": "2026-12-24T08:40:40+00:00",
+ "tasks": {
+  "A01": {
+   "grund": [
+    "S5",
+    "S6"
+   ],
+   "aenderung": [
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:35:58+00:00"
+  },
+  "A02": {
+   "grund": [],
+   "aenderung": [
+    "S10"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:36:19+00:00"
+  },
+  "A03": {
+   "grund": [],
+   "aenderung": [
+    "S11"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:36:27+00:00"
+  },
+  "A04": {
+   "grund": [],
+   "aenderung": [
+    "S12"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:36:33+00:00"
+  },
+  "A05": {
+   "grund": [
+    "S2"
+   ],
+   "aenderung": [
+    "S8"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:36:40+00:00"
+  },
+  "A06": {
+   "grund": [
+    "S5",
+    "S10",
+    "S11",
+    "S12"
+   ],
+   "aenderung": [
+    "S5",
+    "S7"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:37:10+00:00"
+  },
+  "A07": {
+   "grund": [
+    "S6"
+   ],
+   "aenderung": [
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:37:30+00:00"
+  },
+  "A08": {
+   "grund": [],
+   "aenderung": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:37:45+00:00"
+  },
+  "A09": {
+   "grund": [
+    "S2"
+   ],
+   "aenderung": [
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:37:52+00:00"
+  },
+  "A10": {
+   "grund": [
+    "S5"
+   ],
+   "aenderung": [
+    "S6"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "",
+   "zeit": "2026-12-24T08:38:02+00:00"
+  }
+ }
+}
