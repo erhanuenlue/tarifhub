@@ -1,0 +1,79 @@
+{
+ "format": "tarifhub-model-switch-freeze/1",
+ "files": {
+  "plan.md": "98c78ea8d1eb893d2aefbb097df5d7fb2dbb1d6c97bf1d09249a8151a9d0f77a",
+  "questions.json": "b4417e58e8c1536031785808f9cdddf2988ff084867eb966cad7a6c4108a657d",
+  "scripts/design.py": "34ee9725e79c8d9c228776a046b1f5a551770b674994b7a60ab6036725d47ef6",
+  "scripts/earlier.py": "a6db7a27173cce9ec3cc46408d03e70e515fbdaa0391359ae6f8f9607ae3aa7c",
+  "scripts/evaluate.py": "8774400681864248ef8683221359a02bc9c64572c2dd8294674dc04f32ca71f3",
+  "scripts/export.py": "53d853b984616316b1a42a2f04d918ef733b49c058beabfd082bb63ef23a944b",
+  "scripts/freeze.py": "c044a96f571742c973b389b62a4ed7d518c8052c75215415ff1f4ec44419f642",
+  "scripts/measure.py": "d887bfa7aa0e533b31839b63316aeadbf0dc9911715025cb2c46cf37ef37e089",
+  "scripts/memory.py": "f4c008780daae21daa7ffa35c8921b09af74ae3fbb6dfa49b77fb50792fdf76e",
+  "scripts/page_runs.py": "7a0d13a6877dcb183e77d2d6898e390849e75aac80e5bdbd869c5bf67766c7de",
+  "scripts/protect.py": "0fbc4b4796ad3df5caec20f75d05fc6dd61db91deab1b6d15e834a50d2448e4b",
+  "scripts/reading.py": "0622811e44f5fcce142bbbca559f6f84f7439bee95602ea48975929cad8789ba",
+  "scripts/recorded_api.py": "09c08dc23c1450c030c96280786aa753edbc5a082cf0d154e3ad640ebd2a80e5",
+  "scripts/runs.py": "45c2a3919b595aaef2d9f7f3f75cd1a9e917c9d73f5e63be5017564bcb36fb30",
+  "scripts/second_passes.py": "4f26b7b15c7865b11b423eef32dc5b82365a1474f355aaae7d5346699daa3df3",
+  "scripts/servers.py": "c9b6f34bf0c7b6f541a5c3009bff00dcb4760dc8c760ba56709dc176917042e4",
+  "scripts/sheet.py": "dec4efcdfb1b8cd27f5a95c350299ecc39e38a47ea210a047c8da7a7f8e566bb",
+  "scripts/test_switch.py": "1cc006961cfcf97e067056bb77e40d6fdf2c188a231547c6e64c8c5cdf94c62e",
+  "scripts/verdicts.py": "997e5be3c29b99ad8e12d2c4be48ab5bfe144185e2299b65d0fa5150d4476794",
+  "scripts/open-page.cjs": "857fd62593db4261aa50290a9d32434152368dd6d99f658af26f4bcfa4c7a6af",
+  "scripts/product-page.cjs": "6d60ad2418c01dfc0c2b77759c2ab67d870d757ee1d62fb6cf2d903372aa053b"
+ },
+ "frozen": {
+  "tools/commentary_rag/judge_v2.json": "326e6431b70a5facd5f0fd02d4754a42df8124289ed20a069537a9548b3ca3ad",
+  "tools/commentary_rag/second_check.json": "133f4414d3d0cfb1c82ab8f40b4c0dff8bb8800827ec96bfd42def1e6be16c09",
+  "docs/evidence/2026-12-16-judge-v2/freeze.json": "90d92e1d574a56fd3113f84b8fbb3cfcc8d8f312a6d849873a023690fbaae8a9",
+  "docs/evidence/2026-12-16-judge-v2/measurement-plan.md": "ee6b0cb3a8fea9a010a9921887e873a8d62ab31722fe6373209140d0c118ce4e",
+  "docs/evidence/2026-12-20-evidence-answer/approvals.json": "4339ddef50e46195d795be8e7ba136113f4ed42495c6c656469178f1b8e46692",
+  "docs/evidence/2026-12-18-pair-b/scripts/smoke.py": "ed872af00d9c05a8521618d033953b8446d2508b82ebe6a49e7e87042190c569",
+  "docs/evidence/2026-12-21-search-ways/scripts/metrics.py": "b0c798caf6e2510cbcf7948ac767c454345c3b92605da8f178827eb96f0c84bf",
+  "docs/evidence/2026-12-21-search-ways/sheet-erhan.md": "8727660cff524d1ecbff3e0d9aeb3253628ff2c6135ff57f2416e453a38f9989",
+  "docs/evidence/2026-12-21-search-ways/sheet-key.json": "14d953ccc959cbf57aa11276457711b4906376dbfae73652086fd184a39a75a3"
+ },
+ "trees": {
+  "tools/commentary_rag": "b1707f2504624560d87ae3eb285c9b795d133bc2",
+  "services/ingestion": "14f45b3a2ee97593b7cbab97cba3b5d125f4917a",
+  "apps/tarifguard": "b2daef887bc3772ffe426eb76f1180f7654497dc",
+  "data/manifests": "8d2af25f4bedcf7a4da4cf51b6326b213b677aa0"
+ },
+ "models": {
+  "qwen3.5:9b-q4_K_M": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+  "qwen3:4b-instruct-2507-q4_K_M": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0"
+ },
+ "tools": {
+  "ollama": "0.40.10",
+  "pdftotext": "26.02.0",
+  "transformers": "5.25.1",
+  "sentence-transformers": "5.6.1",
+  "python": "3.13.12",
+  "macos": "15.8.3"
+ },
+ "prompts_sha256": {
+  "comparison path, system": "f8698c98e3742f40ad329b1f2d4df40e4eebf482d1990ec36fc8c8ca93945e40",
+  "comparison path, instruction": "b42aa3c4eb876e858f638c50ecdce9d3d3132c3baa4ba2dd019dea7fa852014e",
+  "comparison path, facts": "facts/2 12605dce2e53",
+  "agent of the product page": "27b5118f0ec54c9f150365c9309de432c5d91efd3814d1c9a9d278953dbf7420",
+  "model order": "8f66b22eaca27a49ddb3911e2b34d46f7b3441baf37c1dc0cd29f9ad1ef79274",
+  "source check V0": "700830abfd0e636020078b66ade3fd39147e9a3dccbf50541c895fb8bf699ce9",
+  "section reader": "section-reader-4"
+ },
+ "comparison": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "index": {
+  "index_schema": "analyst_index_v3",
+  "index_revision": 1,
+  "settings_sha256": "696faf1eb4dc8113c3d0b0a901131bf78b201fe7b0f6253dec191bc5fdf77a19",
+  "model": {
+   "model": "intfloat/multilingual-e5-large",
+   "cache_revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+   "max_seq_length": 512
+  }
+ },
+ "stores_sha256": {
+  "store.db": "44ce96a1f3d5a1237e9f6e82fafd3e77808d74d5f409e812fda375fc1dcc0f78",
+  "al.db": "50cefaa8730b6d7543bae50a533305b9efa3ed4a324c9f85587aa0bfd9640393"
+ }
+}
