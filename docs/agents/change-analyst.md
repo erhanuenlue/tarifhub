@@ -379,12 +379,16 @@ know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence:
 
 ### The evidence answer (Belegantwort): no model, no judge
 
-The product page `/change-analyst` answers with the evidence answer: `POST /api/v1/evidence-answers` with
+The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first; below them the reader picks any
+changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
+(`evidence_questions.py`: groups by what changed, read from the stored briefs, and the note on 6299.50, whose correction stands in the
+PDF alone). `POST /api/v1/evidence-answers` with
 `{"comparison": "<key>", "positions": ["4700.00", "1368.00"]}` builds revision 1 (values, texts, approved sentences,
 fixed notices) from the stored comparison, its index revision and the checked originals; `POST
 /api/v1/evidence-answers/<answer_id>/search` adds the simple search's ranks as revision 2 (one hybrid ranking of 10
 passages for the question asked, a pair being one question; no follow-up search; it decides nothing shown). The
-question's vector is read from `tools/commentary_rag/evidence_queries.json`, recorded once offline with the index's e5
+question's vector is read from `tools/commentary_rag/evidence_queries.json` (the six prepared questions, pinned by a notebook: never
+record it again) or `evidence_queries_changed.json` (the other 170, float32 as base64), recorded once offline with the index's e5
 model for exactly that index revision and its settings: at serve time no embedding model is loaded, and a question,
 index revision or setting the file does not hold gives the search state `nicht ermittelt`. No provider, key, release
 gate, judge or language model is on this path. The old answer path (`agent-runs`) is the comparison arm on
@@ -398,12 +402,13 @@ bridge still holds and the search in the original (`find`) stay on the stored te
 remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
 
 The answer begins with `overview` (`evidence_answer._overview`): per asked position with a confirmed value its name, and
-statements in six fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
+statements in seven fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
 own cards, the console draws them and computes nothing. A stored answer has no `overview` and is drawn as before.
 
 | Form | Says | Comes from |
 | --- | --- | --- |
 | `value_changed`, `value_unchanged` | the tariff rises, falls or stays | the value card |
+| `value_new` | the position is new in the list, with its tax points, never «von 0 auf» | the card of a new position |
 | `text_changed` | a column's text changed, one replaced run of words named | the text card |
 | `offset` | the increase offsets the other position's reduction | one approved sentence that states both steps |
 | `total` | what the laboratory receives, before and after | that sentence and the one that states the total before |
@@ -423,8 +428,12 @@ own cards, the console draws them and computes nothing. A stored answer has no `
 
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
 «Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
-Label and sources of the bridge stay. A sentence that stands only below, or in another block, is shown in full, and so is every
-sentence of a stored answer. The server's answer always holds the whole text. `tests/evidence-expect.ts` states the rule itself:
+Label and sources of the bridge stay. In a pair, a sentence that the part «Beide Positionen» quotes is not repeated in the part of a
+position, neither on its card nor beside one: a line points there («Dieser Satz steht weiter oben unter «Beide Positionen»: …», with «in der
+eingeklappten Vorgeschichte» where it stands closed), and the card keeps its heading, sources and proof. A sentence that stands only below, or
+in the other position's block, is shown in full, and so is every
+sentence of a stored answer. Links side by side that would read the same also show the first words of their marked place, as many as tell them
+apart (`tellingWords`). The server's answer always holds the whole text. `tests/evidence-expect.ts` states these rules itself:
 change both together, never import one into the other.
 
 A commentary sentence is shown only with an approval in the approvals file (`TARIFHUB_EVIDENCE_APPROVALS`, in
@@ -445,8 +454,8 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 - On the filled sheet use `rebuild`, never `build`. Only Erhan ticks a box. Where he decided in a file instead of on the sheet, a
   script may transfer his ticks: it checks the file's SHA-256 and each entry's position, checksum and text hash, sets exactly the
   boxes named and writes nothing at a mismatch. Never add, drop or repair a tick.
-- The roles in the order shown: `grund`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
-  `vorgeschichte` for a pair. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
+- The roles in the order shown: `grund`, `beschreibung`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
+  `vorgeschichte` for a pair. `beschreibung` is offered by the second file only, never by the sheet. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
 - Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows. One exception: the
   reasons of a changed value begin with the sentence that names the position and both its values; those after it follow, then those
   before it (`_own_step_first`).
@@ -477,6 +486,38 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   Before `approvals.json` changes, keep the state it has in the same way, and name the rows decided again in `recount.py`: it refuses
   every other change of an earlier decision. Two states of one day with equally many rows are told apart by those rows.
 
+### The other 170 changed positions: the second approvals file
+
+`docs/evidence/2026-12-24-all-changed-positions/approvals.json` stands beside the first file. `_evidence_approvals` reads both and
+`evidence_answer.merged` joins them; `TARIFHUB_EVIDENCE_APPROVALS` replaces both. Never edit it by hand: `scripts/build_approvals.py` of that
+folder writes it from Erhan's two sheets and his answers, and stops where a row does not hold in the sources.
+
+- The second file may name no position of the first in a row, a notice or a target. The one exception: two rows replace Z26 and Z28, equal in
+  everything but the role (`REPLACEABLE`). Anything else voids the whole file (`second_problem`), and a test fails while the committed one is void.
+- A row binds the change before and after (`bound`: values, or the SHA-256 of both texts, null for an empty cell). `needs` names the rows and
+  notices it may not stand without: F09 to F11 together and in their order (`in_order`, so «Modell ordnet» answers «Nichts zu ordnen»), and a note
+  about the files with both its sentences. `superseded_by` names the later question; its row is then counted alone.
+- Links beyond a to e: f (a footnote the section's title calls, its call verified on the page, lists the number), g (the sentence names «Ziffer 8»
+  and «SR 811.11», and the position's one change is «11.11» to «811.11»), h (another sentence names the position in a section titled with another one;
+  no rule offers it, the row says so itself). They fit this commentary. Before you use one for another, ask Erhan.
+- The fixed notices (`FIXED`) have the wording of his sheets and stand only from an approved entry whose proof is read again: the section that
+  describes the change, or each file of the BAG a note names at the place that prints the reference (`file_sources`). One that says something is
+  absent has no place.
+- `evidence_cut.py` accepts a raised bis, ter, quater or quinquies right behind a single letter («b» + «quater»), nothing wider.
+- An empty cell is shown as «(leer)» only where the workbook holds the cell without a value and the brief says so too. A missing cell or row stays
+  unconfirmed.
+
+```bash
+D=docs/evidence/2026-12-24-all-changed-positions
+scripts/analyst python $D/scripts/build_approvals.py --check              # the committed file is what his answers give, and every row holds
+scripts/analyst python tools/commentary_rag/evidence_fixtures.py changed  # tools/commentary_rag/evidence_changed.json for the tests
+scripts/analyst python $D/scripts/ask_all.py /tmp/answers.json            # all 174 answers, both pairs and the negative controls
+python3 $D/scripts/oracle.py /tmp/answers.json <store.db> --write $D/results.json   # standard library only, reads the originals itself
+python3 $D/scripts/mutate.py /tmp/answers.json <store.db>                 # does the oracle see a wrong answer?
+```
+
+The oracle shares no code with `evidence_answer.py`. Keep it so, and never adjust it to an answer: name the cause of a difference instead.
+
 ### Stored runs: the runs of 20 December 2026, no model, no key
 
 `/change-analyst/gespeichert` lists the twelve live runs of
@@ -495,7 +536,8 @@ none; the originals only to open a source).
   PR #229 added. A change to either reader changes its hash: run `python tools/commentary_rag/stored_runs.py pin` and say why.
 - A stored product answer is shown only while each of its commentary sentences is approved in the approvals file in effect
   (`TARIFHUB_EVIDENCE_APPROVALS`) as on the day of the run: the same row ID, target, text hash, role, changes, segments and
-  bridges (the sheet ID does not count). Otherwise it is withheld with a fixed text.
+  bridges (the sheet ID does not count). Otherwise it is withheld with a fixed text. The second file of 24 December is not read here: a run to
+  1012.00 and 1745.00 keeps the heading «Grund der Änderung» of its day.
 - The console's offline fixtures of these responses: `python tools/commentary_rag/stored_runs.py fixture`; the journey on a real
   stack: `e2e-live/stored-runs.live.spec.ts`.
 

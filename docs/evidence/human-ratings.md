@@ -49,6 +49,10 @@ Davon liess die zweite Prüfung in drei Durchgängen 2, 1 und 2 von 7 durch, erl
 zurück, 0 von 33 in jedem Durchgang (Eintrag 31). Sie bleibt eingeschaltet, das hatte er vor den Läufen festgelegt. Auch das betrifft die
 Vergleichsseite, nicht die Antworten der Produktseite.
 
+**Für alle geänderten Positionen gab Erhan die Sätze an zwei Bögen frei.** Am 24. Dezember beantwortete er 24 Fragen mit 19 ja, 3 nein und
+2 unsicher (Eintrag 32) und danach die 8 Fragen eines Nachtrags, der diese fünf bereinigt, alle mit ja (Eintrag 33). Bei 1012.00 und 1745.00
+liest er einen Satz seither als Beschreibung, den er am 20. Dezember als Grund freigegeben hatte.
+
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
 (Eintrag 9).
@@ -135,6 +139,8 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 29 | 22. und 23. Dez. | die übrigen Trainingslabels des Änderungsextraktors | 104 von 132 Zeilen | 96 bestätigt, 5 korrigiert, 3 verworfen | Training und Entwicklung |
 | 30 | 24. Dez. | Gründe und Beschreibungen im Kommentar, als Massstab für den Abschnittsleser | 10 Änderungen, 118 Paare aus Satz und Änderung | 10 Gründe, 10 Beschreibungen; der Leser zeigt 3 von 10 Gründen, und 3 von 8 gezeigten Gründen sind bestätigt | Entwicklung |
 | 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt | Entwicklung |
+| 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher | Produkt |
+| 33 | 24. Dez. | Nachtrag zu den fünf Fragen, die nicht «ja» hatten | 8 Fragen zu 38 Positionen | 8 ja, 0 nein, 0 unsicher | Produkt |
 
 ## Antworten lesen während der Entwicklung
 
@@ -471,6 +477,8 @@ Erhan.
   [sechs ergänzten Zeilen](2026-12-23-section-sentences.md), 35 seit dem 23. Dezember mit den
   [elf Zeilen aus Abschnitt 2.5](2026-12-23-section-2-5.md) und dem neuen Entscheid zu Z18, und 37 seit dem 23. Dezember mit dem
   [zweiten Entscheid zu Z48 und Z53](2026-12-23-two-sentences.md).
+- **Nachtrag vom 24. Dezember:** Z26 und Z28 geben den Satz zum Referenzdokument bei 1012.00 und 1745.00 als Grund frei. Erhan hat ihn noch einmal gelesen
+  und nennt ihn eine Beschreibung (Eintrag 33). Sein Urteil vom 20. Dezember und die Zahlen dieses Eintrags bleiben unverändert stehen.
 - **Grenzen:** Der Bogen gilt für einen Vergleich und vier Positionen. Ein nicht freigegebener Satz kann trotzdem wichtig sein:
   Die Evaluation von 1368.00 stand am 21. Dezember auf «nicht zeigen» und fehlte Erhan in Eintrag 21. Auf den Bogen kommt nur, was
   der gespeicherte Änderungsbericht oder eine Passage mit beiden Nummern eines Paars liefert. Der Satz, den Erhan in Eintrag 22
@@ -920,6 +928,51 @@ Erhan.
   nur sieben Zeilen: Eine Freigabe weniger in zwei Durchgängen hätte sie erfüllt. Alle Zeilen sind aus den Läufen des neuen Modells gezogen, darum
   vergleicht der Bogen die zwei Modelle nicht. 3 der 45 Zeilen stehen Wort für Wort auch in Antworten des früheren Modells Qwen3-4B. Es ist eine ergänzende Lesung festgelegter Regeln und keine Wiederholung ihres Tests.
 
+## Die übrigen geänderten Positionen
+
+### 32 · Freigabebogen für 170 Positionen (24. Dezember 2026)
+
+- **Datei:** [die Fragen, wie er sie las](2026-12-24-all-changed-positions/freigabe-fragen.json),
+  [seine Antworten, unverändert](2026-12-24-all-changed-positions/freigabe-urteil-erhan.json) und die
+  [Evidenzseite](2026-12-24-all-changed-positions.md). Bogen `freigabe-436e7686a851`.
+- **Umfang:** 24 Fragen zu 170 Positionen. 22 Fragen gelten je einem Satz des Kommentars, 2 einem festen Text. Dazu zeigte jede Frage die Rolle, die
+  Änderung und alle Positionen, bei denen der Satz erscheinen soll.
+- **Kriterien:** Darf dieser Satz in dieser Rolle bei diesen Positionen erscheinen? Nur «ja» erlaubt einen Text.
+- **Ergebnis:** 19 ja, 3 nein, 2 unsicher. Seine Bemerkungen zu den fünf im Wortlaut:
+
+| Frage | Antwort | Bemerkung |
+|---|---|---|
+| F04 | nein | «Sie» meint 1779.00. Auf der Seite von 1474.10 fehlt im Einzelzitat dieser Bezug. Ich würde den Satz nur mit dem Vordersatz oder einer sichtbaren Angabe zu 1779.00 zeigen. |
+| F05 | nein | Der Kommentar nennt 1474.10 korrekt, formuliert aber pauschal für PlGF. Die gezeigte AL-Limitation betrifft das Präeklampsie-Screening im ersten Trimester bei asymptomatischen Schwangeren. Ich würde die präzisere Limitation stehen lassen. |
+| F14 | unsicher | Im BAG-Änderungsdokument sehe ich die rote 8 bei 20 von 25. Für 6206.55 fehlt ein eigener Eintrag. Bei 6206.56 und 6299.56 steht bereits SR 811.11, bei 6299.61 und 6299.62 noch SR 11.11. 6299.50 ist auf S. 187 korrigiert, fehlt aber hier. Ich würde die Gruppen trennen und PDF und Excel je Position abgleichen. |
+| F17 | nein | Alle fünf Nummern stimmen. Der Satz beschreibt die Aktualisierung auf die seit 01.02.2026 gültige Fassung, nennt aber keinen Grund dafür. Ich würde ihn als Beschreibung zeigen und die Überschrift auch bei 1012.00 und 1745.00 prüfen. |
+| F22 | unsicher | Der 1. Juli 2026 ist in Abschnitt 4.1 belegt. Offen ist die Zuordnung zu allen 29 Positionen wegen der fünf Fälle aus Frage 14. Ich würde die vier «und»-Korrekturen und die 20 belegten MedBG-Korrekturen separat freigeben. |
+
+- **Was seine Bemerkungen zu den «ja» binden:** F09, F10 und F11 erscheinen zusammen und in dieser Reihenfolge oder gar nicht. Die zehn
+  gesenkten Analysen heissen «umsatzstärkste», nicht «häufige».
+- **Folge:** Die fünf Fragen gingen in einen Nachtrag (Eintrag 33). F05 blieb beim Nein: Dieser Satz erscheint nirgends.
+- **Grenzen:** Nicht blind: Der Bogen zeigte ihm seine früheren Urteile zu denselben Abschnitten. Ein Bewerter, der das System baut. Er entschied
+  über Sätze und Gruppen von Positionen, nicht über jede der 170 Antworten einzeln.
+
+### 33 · Nachtrag zu fünf Fragen (24. Dezember 2026)
+
+- **Datei:** [die Fragen](2026-12-24-all-changed-positions/nachtrag-fragen.json),
+  [seine Antworten, unverändert](2026-12-24-all-changed-positions/nachtrag-urteil-erhan.json) und
+  [was fünf amtliche Dateien drucken](2026-12-24-all-changed-positions/sr-vergleich.json). Bogen `nachtrag-98f72ff3d420`.
+- **Umfang:** 8 Fragen zu 38 Positionen, darunter 1012.00 und 1745.00 aus Eintrag 17 und 6299.50, die der Vergleich nicht enthält.
+- **Kriterien:** dieselben wie in Eintrag 32, dazu die Hinweise zu den Dateien des BAG mit ihrem Wortlaut.
+- **Ergebnis:** 8 ja, 0 nein, 0 unsicher. Seine Bemerkungen im Wortlaut:
+
+| Frage | Antwort | Bemerkung |
+|---|---|---|
+| N4 | ja | Ich behalte die 174 Positionen als Ergebnis des Excel-Vergleichs bei. Der separate Hinweis erklärt, weshalb die reine PDF-Korrektur bei 6299.50 in der Auswahl fehlt. |
+| N6 | ja | Mit dem Vordersatz ist der Bezug von «Sie» auf 1779.00 klar. Ich gebe die beiden Sätze als zusammenhängendes Zitat für die Kumulierbarkeit frei. Für die PlGF-Limitation bleibt der präzisere Wortlaut der Analysenliste. |
+| N8 | ja | Ich gleiche alle sieben Positionen an. Am 20. Dezember habe ich den Anlass für das geänderte Versionsdatum als Grund gewertet. Der Kommentar beschreibt aber nur den Wechsel der Referenzfassung. Weshalb sie aktualisiert wurde, bleibt offen. Nach Session 46 beurteile ich 1012.00, 1745.00 und die Paarantwort neu. |
+
+- **Folge:** Zusammen sind 539 Paare aus Satz und Position freigegeben, dazu zwei Zeilen, die in Eintrag 17 die Rolle von Z26 und Z28 ablösen. Der
+  Satz steht dort als Beschreibung, und unter «Grund der Änderung» steht, dass der Kommentar keinen Grund nennt.
+- **Grenzen:** wie Eintrag 32. Die Antworten zu 1012.00, 1745.00 und ihrem Paar beurteilt er nach dieser Änderung neu, das steht noch aus.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -955,6 +1008,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
   hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
+- Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
+- Zu einem Teil der Sätze aus Eintrag 32 hatte er in Eintrag 30 schon geurteilt, ob sie ein Grund oder eine Beschreibung sind.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -980,14 +1035,15 @@ Fachexperte hat nichts davon beurteilt.
 | 18 | richtig, korrigieren, verwerfen | dem Satz; auch die Stellen der Regeln mussten stimmen |
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
+| 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 und 31 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 bis 33 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30 und die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung und die zwei Bögen der Einträge 32 und 33, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

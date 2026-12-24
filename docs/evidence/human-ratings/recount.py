@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 31 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 33 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -12,11 +12,14 @@ with the blank ones, with the file of the verdicts and, where a row keeps an ear
 sheet of entry 12. Entry 29 is counted from the file of Erhan's marks, which has to agree with the list
 of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there. Entry 30 is counted
 from Erhan's answers beside the committed copy of what the section reader shows, entry 31 from the text he
-pasted, the key of the sheet and the logged answers of the second check.
+pasted, the key of the sheet and the logged answers of the second check. Entries 32 and 33 are counted from
+his answers to the two sheets of 24 December, each file only with the SHA-256 it was handed over with; his remarks
+stand on the page word for word.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -37,6 +40,7 @@ AGAIN = EVIDENCE / "2026-12-23-two-sentences"
 FIRST = EVIDENCE / "2026-12-23-reader-first"
 READER = EVIDENCE / "2026-12-24-section-reader"
 SWITCH = EVIDENCE / "2026-12-24-local-model-switch"
+CHANGED = EVIDENCE / "2026-12-24-all-changed-positions"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -704,7 +708,50 @@ def entry_31():
     yield SECTION, f"| 5, voll belegte zurückgehalten | allen {len(good)} voll belegten | höchstens 5 % | {cells_5} | erfüllt |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 32))}
+def answered(sheet: str) -> tuple[dict, dict]:
+    """The questions of one sheet and his answers, both as they were handed over."""
+    sums = dict(reversed(line.split()) for line in text(CHANGED / "SHA256SUMS").splitlines())
+    for name in (f"{sheet}-fragen.json", f"{sheet}-urteil-erhan.json"):
+        same(f"{name}: the file handed over", hashlib.sha256((CHANGED / name).read_bytes()).hexdigest(), sums[name])
+    asked, said = data(CHANGED / f"{sheet}-fragen.json"), data(CHANGED / f"{sheet}-urteil-erhan.json")
+    questions = {q["id"]: q for q in asked["questions"]}
+    same(f"{sheet}: sheet and questions answered", (asked["sheet"], list(questions)), (said["sheet"], list(said["answers"])))
+    return questions, said["answers"]
+
+
+def sheet_of_24_december(sheet: str):
+    questions, answers = answered(sheet)
+    c = Counter(a["wahl"] for a in answers.values())
+    positions = {p for q in questions.values() for p in q["positionen"]}
+    yield BOTH, f"{len(questions)} Fragen zu {len(positions)} Positionen"
+    yield BOTH, f"{c['ja']} ja, {c['nein']} nein, {c['unsicher']} unsicher"
+    for name, a in answers.items():
+        if a["wahl"] != "ja" or (sheet == "nachtrag" and a["bemerkung"]):
+            yield SECTION, f"| {name} | {a['wahl']} | {a['bemerkung']} |"
+
+
+def entry_32():
+    yield from sheet_of_24_december("freigabe")
+    questions, answers = answered("freigabe")
+    fixed = sum(q["rolle"] == "fester_text" for q in questions.values())
+    yield SECTION, f"{len(questions) - fixed} Fragen gelten je einem Satz des Kommentars, {fixed} einem festen Text"
+    c = Counter(a["wahl"] for a in answers.values())
+    yield OPENING, f"{len(questions)} Fragen mit {c['ja']} ja, {c['nein']} nein und {c['unsicher']} unsicher (Eintrag 32)"
+
+
+def entry_33():
+    yield from sheet_of_24_december("nachtrag")
+    said = {name: a["wahl"] for sheet in ("freigabe", "nachtrag") for name, a in answered(sheet)[1].items()}
+    held = data(CHANGED / "positions.json")["positions"]
+    pairs = sum(said[s["question"]] == "ja" and s["role"] != "fester_text" for p in held.values() for s in p["sentences"])
+    rows = [r for r in data(CHANGED / "approvals.json")["rows"] if r["status"] == "approved"]
+    same("entry 33: the approved rows beside the two of N8", sum("replaces" not in r for r in rows), pairs)
+    same("entry 33: the rows he read again", sorted(r["replaces"] for r in rows if "replaces" in r), ["Z26", "Z28"])
+    yield SECTION, f"{pairs} Paare aus Satz und Position"
+    yield OPENING, f"die {len(answered('nachtrag')[0])} Fragen eines Nachtrags"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 34))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------
