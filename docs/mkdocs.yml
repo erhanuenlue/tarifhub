@@ -99,7 +99,7 @@ nav:
           - "ADR-030 · Read-only Change Analyst API for the console and a standalone installation (accepted) (Docker part superseded 13 Dec 2026)": adr/030-change-analyst-api.md
           - "ADR-031 · A passage index in PostgreSQL/pgvector, published by revision (accepted)": adr/031-passage-index.md
           - "ADR-032 · Intake parser routing, every reading checked against the workbook (proposed)": adr/032-intake-parser-routing.md
-          - "ADR-033 · Local models for the Change Analyst: Qwen3-4B, pinned rendering (proposed)": adr/033-local-models.md
+          - "ADR-033 · Local models for the Change Analyst: Qwen3.5-9B for the agent, Qwen3-4B for the section reader (accepted)": adr/033-local-models.md
           - "ADR-034 · The change extractor, an experiment outside the value path (proposed)": adr/034-change-extractor.md
           - "ADR-035 · Edition import from the browser, the commentary read by section (accepted)": adr/035-edition-import-section-reading.md
           - "ADR-036 · Z4 scored by four model judges, measured against one human reference sample (proposed)": adr/036-evaluation-data-and-judges.md

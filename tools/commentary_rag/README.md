@@ -716,8 +716,11 @@ released (`second_check.py`, modes `enforced`, `shadow` and `baseline` per route
 through the gate, offline. `"evidence": "search_only"` starts
 from the fresh ranking alone, with the follow-up search (the comparison of goal Z2). The provider is set on the server:
 `TARIFHUB_ANALYST_PROVIDER=local` (default; `local_provider.py` translates the agent's two Anthropic
-calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`, model `TARIFHUB_ANALYST_LOCAL_MODEL`, default
-`qwen3:4b-instruct-2507-q4_K_M`; no cost) or `claude` (only with `ANTHROPIC_API_KEY` and
+calls to Ollama at `TARIFHUB_ANALYST_OLLAMA`; no cost; model `TARIFHUB_ANALYST_AGENT_MODEL`, else
+`TARIFHUB_ANALYST_LOCAL_MODEL`, else since 2026-12-24 `qwen3.5:9b-q4_K_M`, asked with `think` false and at most 8192 output
+tokens; the first of the two settings changes the agent, the model order and the comparison path alone, the second also changes the
+section reader of an import, whose default stays `qwen3:4b-instruct-2507-q4_K_M`, and with it the comparison key:
+[measurement](../../docs/evidence/2026-12-24-local-model-switch.md)) or `claude` (only with `ANTHROPIC_API_KEY` and
 `TARIFHUB_ANALYST_LIMIT_USD` above 0). While a tool is offered the local adapter states the
 answer's form in one system sentence, `TARIFHUB_ANALYST_SCHEMA_HINT=schema` (default), `example`
 or `0`; the evidence page of 2026-12-02 records how Qwen3-4B fared with each.

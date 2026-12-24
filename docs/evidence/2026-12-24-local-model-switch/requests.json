@@ -1,0 +1,547 @@
+{
+ "_label": "Every request of the counted runs to Ollama, as recorded_api.py noted it: without a text, grouped by what was sent beside it",
+ "logs_sha256": {
+  "new": "05c91b8cb44f5cba261d80394e8e479e1d3961378231812c4e6a50ca55770fdc",
+  "old": "a6fd78d9b903bf0c176bf6440531eab847653fbe05f5535a815f22120b7eb136",
+  "fresh": "c3b56cec3f83832481ccc485f9898c620a0ad627881b8f399bb48d5a0795077f"
+ },
+ "arms": {
+  "new": [
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 36
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 1,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 2,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 3,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 4,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 5,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 72
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 1,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 2,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 3,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 4,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 5,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 0,
+    "requests": 14
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 0,
+    "requests": 15
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 20
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 1,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 2,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 3,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 5,
+     "temperature": 1.0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 1
+   }
+  ],
+  "old": [
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 35
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 1,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 2,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 3,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 4,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 1,
+     "seed": 5,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 71
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 1,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 2,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 3,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 4,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 5,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": "not sent",
+    "tools": 0,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 15
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 2,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 3,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   },
+   {
+    "caller": "agent",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 2048,
+     "seed": 5,
+     "temperature": 0.7
+    },
+    "think": "not sent",
+    "tools": 1,
+    "requests": 1
+   }
+  ],
+  "fresh": [
+   {
+    "caller": "agent",
+    "format": false,
+    "model": "qwen3.5:9b-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "num_predict": 8192,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": false,
+    "tools": 1,
+    "requests": 2
+   },
+   {
+    "caller": "section reader",
+    "format": true,
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "options": {
+     "num_ctx": 16384,
+     "seed": 0,
+     "temperature": 0
+    },
+    "think": "not sent",
+    "tools": 0,
+    "requests": 10
+   }
+  ]
+ }
+}
