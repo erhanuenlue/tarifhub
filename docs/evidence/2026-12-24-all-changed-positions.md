@@ -186,7 +186,8 @@ found seven places where the code relied on the approvals file being right, one 
 | a link's title and other sentence were checked in the stored passages only | they are read on their printed pages again |
 | a brief without a text field looked like one that says «empty» | the field has to be there |
 
-Each has a test that failed before. The recorded answers are the same before and after the correction. Codex did not run the whole test suite and did not open the originals.
+Each has a test that failed before. The recorded answers are the same before and after the correction. Codex then read the correction once more, `d9e5d4e2..1b576725`, with the
+same model and effort, and found nothing. In neither run did it execute the whole test suite or open the originals.
 
 ## Limits
 
