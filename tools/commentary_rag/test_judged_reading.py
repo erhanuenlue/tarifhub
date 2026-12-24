@@ -11,6 +11,7 @@ import copy
 import json
 import re
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -92,7 +93,24 @@ def asked(api):  # noqa: F811 - the fixture imported above
             assert store.counts() == before  # asked at read time, written nowhere
         return said
 
-    ask.own = own["comparison_key"]
+    def replaced(groups: list[dict], changes: dict) -> None:
+        """Another import's connection replaces the stored comparison's briefs."""
+        with analyst_store.Store(analyst_store.url_from_environment()) as store:
+            rows = {r["code"]: r for r in store.positions(KEY)}
+            briefs = [
+                {
+                    "code": code, "status": "changed", "reason_status": "documented",
+                    "changes": {"kinds": [], "counts": {}},
+                    "payload": {**store.brief(KEY, code), "reason": {"status": "documented", "changes": changes[code]}},
+                }
+                for code in rows
+            ]
+            store.save_comparison(
+                KEY, from_edition=JAN, to_edition=JUL, job_id="imp-retry", briefs=briefs, replace=True,
+                summary={**own["summary"], "reading": {"groups": groups, "readings": []}},
+            )
+
+    ask.own, ask.replaced = own["comparison_key"], replaced
     return ask
 
 
@@ -126,6 +144,33 @@ def test_a_fresh_import_with_the_same_roles_and_the_corrected_label_is_the_judge
     for change in (c for own in changes.values() for c in own):  # the model named them in another order
         change["reasons"].reverse()
     assert asked(groups[::-1], changes, "1374.00", "4700.00", job="imp-later") == {True}
+
+
+@pytest.mark.parametrize("route,after", [("", "positions"), ("/positions/1006.00", "comparison")])
+def test_an_import_that_replaces_the_comparison_during_the_request_changes_nothing_of_it(asked, api, monkeypatch, route, after) -> None:  # noqa: F811
+    groups, changes = judged()
+    failed = copy.deepcopy(changes)
+    for role in judged_reading.ROLES:
+        at(failed, "1006.00")[role] = []  # its section was not read; the retry gives the judged reading
+    assert asked(groups, failed) == {False}
+    retry = threading.Thread(target=asked.replaced, args=(groups, changes))
+    read = getattr(analyst_store.Store, after)
+
+    def slow(self, key):
+        found = read(self, key)
+        if threading.current_thread() is not retry and retry.ident is None:
+            retry.start()
+            retry.join(1.5)  # long enough to replace the comparison, if nothing keeps it waiting
+        return found
+
+    monkeypatch.setattr(analyst_store.Store, after, slow)
+    body = api.get(f"/api/v1/comparisons/{KEY}{route}").json()
+    retry.join(30)
+    assert not retry.is_alive()
+    job = body["comparison"]["job_id"] if "comparison" in body else ("imp-judged" if not body["reason"]["changes"][0]["reasons"] else "imp-retry")
+    assert (job, body["reading_judged"]) == ("imp-judged", False)  # all of it from before the retry
+    monkeypatch.setattr(analyst_store.Store, after, read)
+    assert api.get(f"/api/v1/comparisons/{KEY}{route}").json()["reading_judged"] is True
 
 
 def _text(groups, changes):

@@ -2706,7 +2706,7 @@ def comparison(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
 ) -> ComparisonView:
     """The comparison's summary and its positions with their reason status."""
-    with _store() as store:
+    with _store() as store, store.snapshot():
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
@@ -2730,10 +2730,10 @@ def comparison_position(
     code: Annotated[str, PathParam(pattern=r"^\d{4}\.\d{2}$")],
 ) -> PositionView:
     """The brief the import stored for one position (BAG notation)."""
-    with _store() as store:
+    with _store() as store, store.snapshot():
         found = store.comparison(key)
         _refuse_locked(found)
-        briefs = store.briefs(key)  # one read: the shown brief and what is said of the whole reading
+        briefs = store.briefs(key)
     payload = briefs.get(code)
     if found is None or payload is None:
         raise _Refusal(404, "Position unbekannt", f"{code} is not in comparison {key}")

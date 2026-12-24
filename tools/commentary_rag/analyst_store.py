@@ -16,6 +16,8 @@ from __future__ import annotations
 import json
 import os
 import uuid
+from collections.abc import Iterator
+from contextlib import contextmanager
 from datetime import UTC, datetime
 from typing import Any
 
@@ -261,6 +263,13 @@ class Store:
         )
 
     # --- comparisons and briefs ------------------------------------------------------------
+
+    @contextmanager
+    def snapshot(self) -> Iterator[None]:
+        """Reads that belong together, all from one state of the store: a retry that replaces an
+        incomplete comparison waits until they are done. Nothing is written."""
+        with self._db.transaction():
+            yield
 
     def has_comparison(self, key: str) -> bool:
         """Whether the comparison ``key`` is stored."""

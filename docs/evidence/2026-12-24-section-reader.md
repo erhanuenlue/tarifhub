@@ -51,13 +51,16 @@ for word, were committed before anything was counted.
   all.
 - **Descriptions:** 7 of the 9 shown are confirmed, and 7 of the 10 he ticked are shown.
 
-**The status is better than the sentences.** Each cell gives the changes and, in brackets, their positions:
+**The status is better than the sentences.** Each cell gives the changes and, in brackets, the positions they stand at:
 
 <!-- recount: status -->
 | Console | Erhan ticked a reason | Erhan ticked none |
 |---|---:|---:|
 | «Grund genannt» | 5 (170) | 0 (0) |
 | another status | 1 (4) | 4 (4) |
+
+A position counts once for each of its changes, so the brackets do not count different positions. The five changes with
+«Grund genannt» stand 170 times at 159 different positions, all ten changes 178 times at 165.
 <!-- /recount -->
 
 Where the console says «Grund genannt» for one of the ten changes, the commentary does give a reason in Erhan's reading. But for two of
@@ -107,22 +110,23 @@ confirmed reason, A06 and A07, to 10 and 2.
 
 ## Part B: the four positions of the approval sheet
 
-For 4700.00, 1368.00, 1012.00 and 1745.00 the current [approvals](2026-12-20-evidence-answer/approvals.json) hold one role per sentence
-and position. Erhan gave them to decide what the product answer shows, not to grade the reader. This part is never added to the
-counts above.
+For 4700.00, 1368.00, 1012.00 and 1745.00 the current [approvals](2026-12-20-evidence-answer/approvals.json) hold one role per row of the
+approval sheet. Erhan gave them to decide what the product answer shows, not to grade the reader. A row can hold a whole list, which
+he decided as one: Z04 covers five of the reader's numbered sentences, Z23 three. So the sentences below are derived from his rows and are
+not single judgements. This part is never added to the counts above.
 
 <!-- recount: part-b -->
-| Position | Shown as the reason | Filed by Erhan as | His reasons | Of these shown |
-|---|---|---|---|---:|
-| 4700.00 | 2.5 S8, S16 | S8: «Vorgeschichte»; S16: «nicht zeigen», no statement on the role | 2.4 S1, S2, S5, S8, S9, S10, S11, S12 | 0 of 8 |
-| 1368.00 | 2.5 S4, S8, S9, S13, S16 | S4, S8, S9, S13: «Vorgeschichte»; S16: a reason | 2.5 S16, S17, S18, S19, S20 | 1 of 5 |
-| 1012.00 | none | not applicable | 2.2 S2 | 0 of 1 |
-| 1745.00 | none | not applicable | 2.2 S2 | 0 of 1 |
+| Position | Shown as the reason | Filed by Erhan as | In his rows filed as a reason | Rows | Sentences of these shown |
+|---|---|---|---|---:|---:|
+| 4700.00 | 2.5 S8, S16 | S8: «Vorgeschichte»; S16: «nicht zeigen», no statement on the role | 2.4 S1, S2, S5, S8, S9, S10, S11, S12 | 4 | 0 of 8 |
+| 1368.00 | 2.5 S4, S8, S9, S13, S16 | S4, S8, S9, S13: «Vorgeschichte»; S16: a reason | 2.5 S16, S17, S18, S19, S20 | 3 | 1 of 5 |
+| 1012.00 | none | not applicable | 2.2 S2 | 1 | 0 of 1 |
+| 1745.00 | none | not applicable | 2.2 S2 | 1 | 0 of 1 |
 <!-- /recount -->
 
 - **4700.00 and 1368.00:** Of the 7 sentences shown as a reason he filed 1 as a reason, 5 as «Vorgeschichte» and 1 under «nicht zeigen».
 - **1012.00 and 1745.00:** The console shows S2 as the description of the change. He filed it as the reason.
-- **All four:** Of the 15 sentences he filed as a reason, the reader shows 1 as one.
+- **All four:** He filed 9 rows as a reason. They cover 15 sentences of the reader, and the reader shows 1 of them as a reason (Z53).
 
 ## Each difference, one by one
 
@@ -259,7 +263,7 @@ The rule fixed these consequences before the answers.
       of the four it shows is one of his. A file attached there gave sentence numbers of section 2.5 and named section 2.4. This became
       known after the answers, so the frozen rule.md does not mention it. Nobody recorded whether he read it.
 - **What the two sources concern:** the positions of part B, none of the ten changes. Section 2.5 is not on the sheet. Section 2.4 is, for
-  A06 and A07, and no sentence of it was named. That first comparison was a rough one. The valid count is part B above, and it differs.
+  A06 and A07, and no sentence of it was named. That first comparison was a rough one. The valid count is part B above, and it differs: there, one of his nine rows is shown as a reason.
 - **The reader's roles were reachable all along**, on the comparison page, which he was asked to leave closed, and in the project's files.
 - **What Erhan says about it:** «Ich habe den Bogen «Gründe» mit allen zehn Änderungen und 118 Satzbewertungen unabhängig ausgefüllt und
   fertig gemeldet, ohne die Modellergebnisse einzusehen.» His statement and the two sources stand side by side here. Whether the sources
@@ -283,6 +287,20 @@ repeated import finds the comparison stored and writes nothing, so the corrected
 
 The order of the commits in the pull request shows that the rule, the script and the roles came first, then the answers with the
 reasons, then the counts.
+
+## Independent review
+
+Codex reviewed the pull request #262 on 24 December 2026, read only, with `gpt-6.3-astra`, effort `ultra`, codex-cli 0.180.0. It reproduced
+`result.json` byte for byte and found the order of the commits, the approved wordings and the prompts in order. It reported three points,
+and all three were corrected:
+
+| Finding | Correction |
+|---|---|
+| A retry that replaces an incomplete comparison during a request could put the count beside the numbers of the earlier reading. | The API reads the comparison, the positions and the roles from one state of the store. |
+| Part B read as if Erhan had judged 15 sentences one by one. | The page says that they come from nine rows of the approval sheet. |
+| The positions in brackets count a position once for each of its changes. | The page says so and gives the number of different positions. |
+
+A second run checked only these corrections. Its result is in the pull request.
 
 ## Run it again
 

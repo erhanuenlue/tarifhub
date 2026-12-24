@@ -157,11 +157,17 @@ def status() -> str:
         c = A["status"].get(f"reader: {reader}; Erhan: {erhan}", {"changes": 0, "positions": 0})
         return f"{c['changes']} ({c['positions']})"
 
+    said = [set(TASKS[n]["positions"]) for n, r in ROWS.items() if r["status_reader"] == ["documented"]]
+    every = [set(t["positions"]) for t in TASKS.values()]
     return "\n".join([
         "| Console | Erhan ticked a reason | Erhan ticked none |",
         "|---|---:|---:|",
         f"| «Grund genannt» | {cell('documented', 'reason')} | {cell('documented', 'no reason')} |",
         f"| another status | {cell('no reason given', 'reason')} | {cell('no reason given', 'no reason')} |",
+        "",
+        "A position counts once for each of its changes, so the brackets do not count different positions. The five changes with",
+        f"«Grund genannt» stand {sum(map(len, said))} times at {len(set.union(*said))} different positions, all ten changes "
+        f"{sum(map(len, every))} times at {len(set.union(*every))}.",
     ])
 
 
@@ -175,7 +181,10 @@ def part_b() -> str:
             found.setdefault(section, []).append(sid)
         return "; ".join(f"{section} {listed(sids)}" for section, sids in found.items()) or "none"
 
-    out = ["| Position | Shown as the reason | Filed by Erhan as | His reasons | Of these shown |", "|---|---|---|---|---:|"]
+    out = [
+        "| Position | Shown as the reason | Filed by Erhan as | In his rows filed as a reason | Rows | Sentences of these shown |",
+        "|---|---|---|---|---:|---:|",
+    ]
     for position, p in B.items():
         filed: dict[str, list[str]] = {}
         for r in p["shown_reasons"]:
@@ -184,7 +193,7 @@ def part_b() -> str:
         found = sum(r["shown_as_reason"] for r in p["filed_reasons"])
         out.append(
             f"| {position} | {by_section(p['shown_reasons'])} | {roles} | {by_section(p['filed_reasons'])} | "
-            f"{found} of {len(p['filed_reasons'])} |"
+            f"{len({r['row'] for r in p['filed_reasons']})} | {found} of {len(p['filed_reasons'])} |"
         )
     return "\n".join(out)
 
