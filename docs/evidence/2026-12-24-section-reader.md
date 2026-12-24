@@ -60,8 +60,8 @@ for word, were committed before anything was counted.
 | another status | 1 (4) | 4 (4) |
 <!-- /recount -->
 
-Wherever the console says «Grund genannt», the commentary does give a reason in Erhan's reading. But for two of these five changes,
-A06 and A07, none of the sentences shown as the reason is one of his. For A10 the console says that no reason is given, and he
+Where the console says «Grund genannt» for one of the ten changes, the commentary does give a reason in Erhan's reading. But for two of
+these five changes, A06 and A07, none of the sentences shown as the reason is one of his. For A10 the console says that no reason is given, and he
 found one.
 
 **The simple word rule finds more and is wrong far more often.** It calls every sentence of the section a reason that holds a word such
