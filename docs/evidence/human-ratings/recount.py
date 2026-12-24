@@ -673,6 +673,13 @@ def entry_31():
     yield BOTH, f"{sum(mine[n] != 'belegt' for n in first)} von {len(first)} freigegebenen Aussagen nicht voll belegt"
     yield ROW, f"{sum(mine[n] == 'belegt' for n in other)} von {len(other)} anderen voll belegt"
     yield SECTION, f"und {sum(mine[n] == 'belegt' for n in other)} von {len(other)} anderen voll belegt"
+    runs = data(SWITCH / "runs-comparison.json")["runs"]
+    asked = [r for r in runs if r["arm"] == "new"]
+    places = {p["run"] for k in key if k["row"] in mine for p in k["places"]}
+    yield SECTION, f"aus {len(places)} von {len(asked)} Läufen, einem je Frage"
+    old = {(c["text"], frozenset(c["citations"])) for r in runs if r["arm"] == "old" for c in r["tries"][-1]["record"]["answer"]["claims"]}
+    twins = sum((k["text"], frozenset(k["citations"])) in old for k in key if k["row"] in mine)
+    yield SECTION, f"{twins} der {len(mine)} Zeilen stehen Wort für Wort"
     yield SECTION, f"zog {len(first)} Aussagen"
     yield SECTION, f"und {len(other)} andere. Jede"
     yield SECTION, f"Ein zweiter Teil mit {len(key) - len(mine)} Zeilen"

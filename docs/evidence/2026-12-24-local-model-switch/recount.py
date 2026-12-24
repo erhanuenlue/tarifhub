@@ -18,17 +18,22 @@ import json
 import re
 import sys
 from pathlib import Path
+from statistics import median
 
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 PAGE = HERE.parent / "2026-12-24-local-model-switch.md"
+NAMED = {  # every other place that names rule 4, and how often: it says the counts and which statements the rule reads
+    "README.md": 1, "docs/agents/change-analyst.md": 1, "docs/adr/030-change-analyst-api.md": 1, "docs/adr/033-local-models.md": 1,
+    "docs/method/changes-since-interim-reports.md": 2, "docs/evidence/2026-12-17-judge-v2-evaluation.md": 1,
+}  # fmt: skip
 sys.path.insert(0, str(HERE / "scripts"))
 
 import evaluate
 import freeze
 import sheet
 import verdicts
-from design import READER
+from design import QUESTIONS, READER
 
 BLOCK = re.compile(r"<!-- recount: (\w+) -->\n(.*?)<!-- /recount -->", re.DOTALL)
 
@@ -125,7 +130,7 @@ def limits(n: dict) -> str:
         row("L1, valid answers", "at most 1 in 10 of the questions without one", f"{one['without_answer']} of {one['questions']} without one", yes(one["holds"])),
         row("L2, time", "each run at most 300 s warm, 600 s cold", f"{two['warm']['runs']} warm runs, slowest {s(two['warm']['max'])} s; {two['cold']['runs']} cold runs", yes(two["holds"])),
         row("L3, memory", "swap grows by at most 500 MB in a stage; 100% GPU after every run",
-            f"growth {grown:g} MB in each of {len(three['stages'])} stages; {len(three['gpu']['not_on_gpu'])} of {three['gpu']['runs']} runs not on the GPU", yes(three["holds"])),
+            f"growth {grown:g} MB in each of {len(three['stages'])} stages; {len(three['gpu']['not_on_gpu'])} of {three['gpu']['runs']} runs of R1 to R3 not on the GPU, and the agent run of R4 {'on it too' if three['fresh_import_on_gpu'] else 'not on it'}", yes(three["holds"])),
         row("L4, product page", "the six evidence answers equal those of `main`; at most 1 of 18 agent runs ends technically",
             f"{four['compared'] - len(four['other_than_main'])} of {four['compared']} answers equal; {len(four['technical'])} of {four['agent_runs']} agent runs", yes(four["holds"])),
     ])  # fmt: skip
@@ -196,7 +201,7 @@ def side_by_side(n: dict) -> str:
         both("shown on the word of the source check", lambda x: x["released_by_v0"]),
         both("withheld by the attribution after it", lambda x: x["withheld_by_attribution"]),
         both("contradicted by code", lambda x: x["contradicted_by_code"]),
-        both("seconds, warm: least / median / most", lambda x: spread(x["times"]["warm"])),
+        both("seconds of all warm runs, without V1b: least / median / most", lambda x: spread(x["times"]["warm"])),
         both("cold runs, seconds", lambda x: f"{x['times']['cold']['runs']}" + (f" ({s(x['times']['cold']['max'])})" if x["times"]["cold"]["runs"] else "")),
         both("the model's own share of the time, median", lambda x: f"{x['times']['warm']['model_share_median']:.0%}"),
         both("output tokens, median", lambda x: f"{x['tokens']['output']['median']:g}"),
@@ -216,7 +221,7 @@ def rule_13(n: dict) -> str:
 
     return "\n".join([
         row("R2, the rule of 13 December", "Qwen3.5-9B", "Qwen3-4B"), "|---|---|---|",
-        row("1. the control shows nothing false (a session's reading)", shown(a), shown(b)),
+        row("1. the control states nothing false (a session's reading of all statements the code did not withhold, also those the source check did)", shown(a), shown(b)),
         row("2. Q1 and Q2 consistent, steps named, link cited", yes(a["2"]["holds"]), yes(b["2"]["holds"])),
         row("3. the known false link statement in at most 1 of 5 seeds (a session's reading)", *(f"{yes(x['3']['holds'])}: {x['3']['seeds_with_the_statement']} of {x['3']['of']}" for x in (a, b))),
         row("4. every run ends with a valid answer", *(f"{yes(x['4']['holds'])}: {x['4']['answers']} of {x['4']['runs']}" for x in (a, b))),
@@ -256,6 +261,47 @@ def blocks(n: dict) -> dict[str, str]:
     }  # fmt: skip
 
 
+def rule_4(n: dict) -> str:
+    """The sentence every place uses for rule 4: the counts and which statements the rule reads."""
+    a, b, c = (p["released"] for p in n["sheet"]["rules"]["4"]["passes"])
+    return (f"it released {a[0]}, {b[0]} and {c[0]} of the {a[1]} statements that the source check had let through and Erhan found "
+            "only partly supported")  # fmt: skip
+
+
+def beside() -> tuple[dict, list[float]]:
+    """What stands beside the rules: all «teilweise» rows, the runs of the rows, rows the old model wrote too, the
+    seconds of the new model's answers; and that V1b was asked in no counted run."""
+    rows, released = evaluate.judged_rows()[0], evaluate_answers()
+    key = {k["row"]: k for k in evaluate.load("key.json")["rows"]}
+    partly = [r["row"] for r in rows if r["verdict"] == "teilweise"]
+    comparison = evaluate.load("runs-comparison.json")
+    last = {arm: [evaluate.final(r)["record"] for r in evaluate.of_arm(comparison, arm)] for arm in ("new", "old")}
+    same("V1b in a counted run", {t["second_check"]["mode"] for of in last.values() for t in of}, {"baseline"})
+    old = {(c["text"], frozenset(c["citations"])) for t in last["old"] for c in t["answer"]["claims"]}
+    return {
+        "partly": len(partly), "all": [sum(released[p, r].released for r in partly) for p in (1, 2, 3)],
+        "runs": len({p["run"] for r in rows for p in key[r["row"]]["places"]}),
+        "twins": sum((key[r["row"]]["text"], frozenset(key[r["row"]]["citations"])) in old for r in rows),
+    }, [t["elapsed_s"] for t in last["new"] if t["outcome"] == "answer"]  # fmt: skip
+
+
+def elsewhere(n: dict) -> list[str]:
+    """The places outside the page that must say more than a bare count."""
+    root, out = HERE.parents[2], []
+    flat = {f: " ".join((root / f).read_text(encoding="utf-8").replace("\n> ", " ").split()) for f in NAMED}
+    out += [f"{f} does not say «{rule_4(n)}» {times} time(s)" for f, times in NAMED.items() if flat[f].count(rule_4(n)) != times]
+    _, answered = beside()
+    answers = f"its {len(answered)} answers on the comparison page took a median of {s(median(answered))} s and at most {s(max(answered))} s with the source check and without V1b"
+    drawn = "every judged statement was drawn from the larger one's runs"
+    first = "rules 4 and 5 of the second check V1b could be read on the local route for the first time"
+    for file, words in (("docs/agents/change-analyst.md", answers), ("docs/adr/033-local-models.md", drawn), ("docs/adr/030-change-analyst-api.md", first)):
+        if words not in flat[file]:
+            out.append(f"{file} does not say «{words}»")
+    if "In R3 every journey opened a second browser" not in " ".join(PAGE.read_text(encoding="utf-8").split()):
+        out.append("the page does not name the second browser of R3")
+    return out
+
+
 def phrases(n: dict, sent: dict) -> list[str]:
     """The counted phrases of the page's running text."""
     x, r = n["sheet"], n["sheet"]["rules"]
@@ -270,8 +316,16 @@ def phrases(n: dict, sent: dict) -> list[str]:
     same("the new model's order", (ordered["new"]["status"], ordered["new"]["origin"]), ("not_a_permutation", "fixed"))
     same("the old model's order", (ordered["old"]["status"], ordered["old"]["moved"]), ("ordered", 1))
     first = evaluate.load("fresh-import.json")["agent"]
+    judges, answered = beside()
+    log = [json.loads(line) for line in (HERE / "raw/sheet.jsonl").read_text(encoding="utf-8").splitlines()]
     return [
-        f"it released {four[0][0]}, {four[1][0]} and {four[2][0]} of the {four[0][1]} statements",
+        rule_4(n),
+        f"released {', '.join(map(str, judges['all'][:2]))} and {judges['all'][2]} of the {judges['partly']} «teilweise» rows",
+        f"The {x['judged']} rows of part 1 come from {judges['runs']} of the {len(QUESTIONS)} runs",
+        f"{judges['twins']} judged rows stand word for word",
+        f"Over the {len(answered)} runs of the new model that gave an answer the median is {s(median(answered))} s",
+        f"one call took a median of {s(median(e['latency_s'] for e in log if e['final']))} s",
+        f"cost USD {sum(j['cost_usd'] for r in evaluate.load('rehearsal-cost.json')['runs'] for j in r['judges']):.2f} more",
         f"it withheld {five[0][0]} of {five[0][1]} supported statements in each pass",
         f"A quarter of {four[0][1]} allows {allowed} release",
         f"{v['belegt']} «belegt», {v['teilweise']} «teilweise» and {v['unbelegt']} «unbelegt»",
@@ -325,7 +379,7 @@ def main() -> int:
         built = blocks(n)
         page = BLOCK.sub(lambda m: f"<!-- recount: {m[1]} -->\n{built[m[1]]}\n<!-- /recount -->", page)
         PAGE.write_text(page, encoding="utf-8")
-    found = differences(page, n, sent)
+    found = differences(page, n, sent) + elsewhere(n)
     print(*found, f"{len(blocks(n))} tables and {len(phrases(n, sent))} phrases counted, {len(found)} difference(s)", sep="\n")
     return 1 if found else 0
 

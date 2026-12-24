@@ -137,8 +137,8 @@ for Nvidia and AMD. To choose another model for the agent, run `ollama pull <tag
 and restart the API. Any other tag is your own experiment.
 
 **Why this model.** Erhan decided on 24 December 2026 to change from `qwen3:4b-instruct-2507-q4_K_M` if the larger model held four limits fixed
-before the runs, and it did ([measurement](../evidence/2026-12-24-local-model-switch.md)). On a MacBook Pro with M1 Pro and 32 GB its answers on the
-comparison page took a median of 54.2 s and at most 110.5 s, the agent step on the product page a median of 12.8 s and at most 44.2 s. In the
+before the runs, and it did ([measurement](../evidence/2026-12-24-local-model-switch.md)). On a MacBook Pro with M1 Pro and 32 GB its 31
+answers on the comparison page took a median of 58.2 s and at most 110.5 s with the source check and without V1b, which comes on top; the agent step on the product page took a median of 12.8 s and at most 44.2 s. In the
 one run with «Modell ordnet» it returned no complete reordering, and the page kept the fixed order.
 
 When the model answers in text that does not fit the answer
@@ -290,8 +290,9 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   code-confirmed statements are shown.
 - Why the two routes are `enforced`, and what the measurement says and cannot say about each:
   [2026-12-17](../evidence/2026-12-17-judge-v2-evaluation.md), section "Product decision". On the local route it is Erhan's product decision,
-  not a passed measurement: on 24 December 2026 the check failed one of its rules there. It released 2, 1 and 2 of 7 statements that Erhan found
-  only partly supported, in three passes, where a quarter is allowed. It withheld 0 of 33 supported ones in each pass. The mode stays, as he
+  not a passed measurement: on 24 December 2026 the check failed one of its rules there. In three passes
+  it released 2, 1 and 2 of the 7 statements that the source check had let through and Erhan found only partly supported,
+  where a quarter is allowed. It withheld 0 of 33 supported ones in each pass. The mode stays, as he
   had fixed before the runs ([measurement](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5)).
 - What leaves the machine: each asked statement and its cited passages (public BAG commentary), to `api.openai.com`. With the local
   route and `baseline` and the source check `off`, nothing does.

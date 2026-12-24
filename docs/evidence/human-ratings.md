@@ -891,7 +891,7 @@ Erhan.
 - **Datei:** [ausgefüllter Bogen](2026-12-24-local-model-switch/blind-sheet-erhan.md),
   [leerer Bogen](2026-12-24-local-model-switch/blind-sheet.md), [Urteile, wie er sie abgab](2026-12-24-local-model-switch/verdicts-erhan.json),
   [Schlüssel](2026-12-24-local-model-switch/key.json) und [Evidenzseite](2026-12-24-local-model-switch.md).
-- **Umfang:** 45 Aussagen, die `qwen3.5:9b-q4_K_M` auf der Vergleichsseite zu 32 Fragen schrieb. Ein fester Zufallsstart zog 36 Aussagen, die die
+- **Umfang:** 45 Aussagen, die `qwen3.5:9b-q4_K_M` auf der Vergleichsseite schrieb, aus 21 von 32 Läufen, einem je Frage. Ein fester Zufallsstart zog 36 Aussagen, die die
   erste Prüfung freigab, und 9 andere. Jede Aussage stand mit dem vollen Text ihrer zitierten Passagen auf dem Bogen. Ein zweiter Teil mit 15
   Zeilen war nur für den Fall vorgesehen, dass im ersten weniger als 20 belegt wären. Er blieb unbeurteilt.
 - **Kriterien:** seine strenge Linie vom 16. Dezember, sie steht oben auf dem Bogen. Gemessen wird nur an den Passagen der eigenen Zeile.
@@ -917,8 +917,8 @@ Erhan.
   Zahlen je Route aus früheren Bögen standen im öffentlichen Repository und in #202. Am 24. Dezember sagte er, er habe zwischen 01:42 und 09:52 nichts
   gelesen. Er wurde gebeten, sie bis zu seinen Urteilen nicht zu lesen. Ob er vorher welche gelesen hatte, ist nicht festgehalten.
 - **Grenzen:** Eine Tarifänderung, ein Lauf je Frage, ein Bewerter, der das System baut. Die Aussagen einer Antwort sind nicht unabhängig. Regel 4 hängt an
-  nur sieben Zeilen: Eine Freigabe weniger in zwei Durchgängen hätte sie erfüllt. Aussagen des früheren Modells Qwen3-4B standen nicht auf dem Bogen, darum vergleicht er die zwei
-  Modelle nicht. Es ist eine ergänzende Lesung festgelegter Regeln und keine Wiederholung ihres Tests.
+  nur sieben Zeilen: Eine Freigabe weniger in zwei Durchgängen hätte sie erfüllt. Alle Zeilen sind aus den Läufen des neuen Modells gezogen, darum
+  vergleicht der Bogen die zwei Modelle nicht. 3 der 45 Zeilen stehen Wort für Wort auch in Antworten des früheren Modells Qwen3-4B. Es ist eine ergänzende Lesung festgelegter Regeln und keine Wiederholung ihres Tests.
 
 ## Was niemand beurteilt hat
 

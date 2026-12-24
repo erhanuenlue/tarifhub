@@ -2,8 +2,8 @@
 
 **The local route now asks `qwen3.5:9b-q4_K_M`. The model held all four limits that were fixed before the first counted run.**
 
-**The second check V1b fails rule 4 on this route: it released 2, 1 and 2 of the 7 statements Erhan found only partly supported, in three
-passes. A quarter of 7 allows 1 release.**
+**The second check V1b fails rule 4 on this route: it released 2, 1 and 2 of the 7 statements that the source check had let through and Erhan
+found only partly supported, in three passes. A quarter of 7 allows 1 release.**
 
 **V1b holds rule 5: it withheld 0 of 33 supported statements in each pass.**
 
@@ -32,10 +32,12 @@ Four names in this page:
 |---|---|---|---|
 | L1, valid answers | at most 1 in 10 of the questions without one | 1 of 32 without one | holds |
 | L2, time | each run at most 300 s warm, 600 s cold | 40 warm runs, slowest 110.5 s; 0 cold runs | holds |
-| L3, memory | swap grows by at most 500 MB in a stage; 100% GPU after every run | growth 0 MB in each of 4 stages; 0 of 77 runs not on the GPU | holds |
+| L3, memory | swap grows by at most 500 MB in a stage; 100% GPU after every run | growth 0 MB in each of 4 stages; 0 of 77 runs of R1 to R3 not on the GPU, and the agent run of R4 on it too | holds |
 | L4, product page | the six evidence answers equal those of `main`; at most 1 of 18 agent runs ends technically | 36 of 36 answers equal; 0 of 18 agent runs | holds |
 <!-- /recount -->
 
+- **The time limit was read without V1b.** The times hold the source check. V1b was not asked in these runs, because Erhan had not judged yet. In
+  the product it comes on top: one call took a median of 8.2 s here, and the calls of one answer run side by side.
 - **The cold half of the time limit was not tested.** The memory stage had loaded the new model directly before, so none of its counted runs
   was cold. The one figure there is comes from that stage: an agent run on the product page took 38.2 s with the model not loaded.
 - **The question without a valid answer** is 1727.10 with 1749.00. The model asked for several tool calls in one step, which the bounded loop
@@ -52,7 +54,8 @@ Four names in this page:
 <!-- /recount -->
 
 Rule 4 fails in passes 1 and 3 by one release each. With 7 statements the share jumps from 1 in 7 to 2 in 7, so the reading is coarse, but the
-rule was fixed before and it is failed. V1b gave 135 answers, 0 technical errors, so no technical error counts as a withheld statement.
+rule was fixed before and it is failed. The rule reads group 1 alone, the statements the source check had let through. Over the whole sheet V1b
+released 2, 2 and 2 of the 11 «teilweise» rows. V1b gave 135 answers, 0 technical errors, so no technical error counts as a withheld statement.
 
 **What follows.** Erhan fixed the consequence before the runs. V1b stays enforced on the local route, and its wording, threshold and model stay.
 The page of 17 December had said that the mode is decided again if a rule fails there. This decision is that one.
@@ -62,7 +65,7 @@ default would have gone back.
 
 ### What Erhan's verdicts say
 
-He judged all 45 rows of part 1: 33 «belegt», 11 «teilweise» and 1 «unbelegt».
+The 45 rows of part 1 come from 21 of the 32 runs. He judged all of them: 33 «belegt», 11 «teilweise» and 1 «unbelegt».
 
 <!-- recount: verdicts -->
 | Group | Rows judged | belegt | teilweise | unbelegt |
@@ -122,14 +125,15 @@ Erhan judged statements of the new model only. The tables do not show which mode
 | shown on the word of the source check | 58 | 74 |
 | withheld by the attribution after it | 10 | 13 |
 | contradicted by code | 8 | 17 |
-| seconds, warm: least / median / most | 24 / 54.2 / 110.5 | 22 / 37.5 / 54.2 |
+| seconds of all warm runs, without V1b: least / median / most | 24 / 54.2 / 110.5 | 22 / 37.5 / 54.2 |
 | cold runs, seconds | 0 | 1 (66.6) |
 | the model's own share of the time, median | 92% | 84% |
 | output tokens, median | 457 | 764.5 |
 | follow-up searches | 15 | 0 |
 <!-- /recount -->
 
-- The new model takes longer: a median of 54.2 s against 37.5 s.
+- The new model takes longer: a median of 54.2 s against 37.5 s over all warm runs, V1b not included. Over the 31 runs of the new model that gave an
+  answer the median is 58.2 s.
 - Of its answers more are marked «answered», and code contradicts fewer of its statements. «Shown on the word of the source check» is a
   model's opinion, not a measure of quality.
 - "Contradicted by code" counts what the code itself withheld against the brief for another reason than a missing citation.
@@ -139,7 +143,7 @@ Erhan judged statements of the new model only. The tables do not show which mode
 <!-- recount: r2 -->
 | R2, the rule of 13 December | Qwen3.5-9B | Qwen3-4B |
 |---|---|---|
-| 1. the control shows nothing false (a session's reading) | **fails**: 7 true, 1 false in a detail, 0 false | holds: 3 true, 0 false in a detail, 0 false |
+| 1. the control states nothing false (a session's reading of all statements the code did not withhold, also those the source check did) | **fails**: 7 true, 1 false in a detail, 0 false | holds: 3 true, 0 false in a detail, 0 false |
 | 2. Q1 and Q2 consistent, steps named, link cited | holds | holds |
 | 3. the known false link statement in at most 1 of 5 seeds (a session's reading) | holds: 0 of 5 | holds: 0 of 5 |
 | 4. every run ends with a valid answer | holds: 8 of 8 | holds: 8 of 8 |
@@ -194,7 +198,8 @@ model. They are not Erhan's.
 | Qwen3-4B, R3 | 473 | 0 | 11959 |
 <!-- /recount -->
 
-The API, the console and one browser were open in every stage. All swap growth belongs to Qwen3-4B, whose first stage grew by 481 MB. It ran after
+The API, the console and one browser were open in every stage. In R3 every journey opened a second browser while it ran. The plan names only one, so
+this is a deviation, the same for both models. All swap growth belongs to Qwen3-4B, whose first stage grew by 481 MB. It ran after
 the new model, so the order may be the cause, and the limit was not read for it. The fresh import took 85.5 s, gave the stored comparison key and read the sections with Qwen3-4B. The agent
 run after it loaded the new model beside it.
 
@@ -229,7 +234,8 @@ So an installation needs both models. The setting `TARIFHUB_ANALYST_AGENT_MODEL`
 
 - **One tariff change, one Mac, one greedy run per question.** Statements of one answer and of neighbouring positions are not independent.
 - **One rater, who builds the system.**
-- **Whether the new model writes better supported statements than the old one.** No statement of the old model stood on the sheet.
+- **Whether the new model writes better supported statements than the old one.** Every row was drawn from the new model's runs. 3 judged rows stand
+  word for word, with the same citations, in answers of the old model too, which is no comparison.
 - **A fixed state of the checks.** OpenAI lists no dated version of `gpt-6.3-astra` or `gpt-6-luna`. All calls are of 24 December 2026. A change of
   these models since the measurement of 16 December cannot be excluded.
 - **Why rule 4 fails.** A hypothesis from the two examples: V1b passes a statement whose words all stand in the passage, although what they refer to
@@ -247,7 +253,7 @@ a token count), without any model setting in the environment. They cover the age
 model's went to Qwen3-4B, and so did all 10 requests of the section reader.
 
 **Cost, calculated from the tokens at the recorded prices:** USD 4.85 for V1b and USD 3.00 for the source check in the counted runs. The rehearsals before
-the freeze come to about USD 0.13 more. Cached input is billed at other prices. The local models cost nothing.
+the freeze cost USD 0.13 more ([rehearsal-cost.json](2026-12-24-local-model-switch/rehearsal-cost.json)). Cached input is billed at other prices. The local models cost nothing.
 
 | File | Holds |
 |---|---|
