@@ -31,13 +31,16 @@ The checks are those of the comparison page (`/change-analyst/vergleichsarm`), c
 | Source check: astra | `gpt-6.3-astra`, effort low, threshold 0.9, 20 s | supports at or above the threshold |
 | Source check, both | policy strict | both accept |
 | Second check V1b | `gpt-6.3-astra`, effort high, form b, 77 s | «belegt» with a quote that stands in the cited passage |
-| Product | all of the above, one after the other | code, both judges and V1b accept in the same pass |
+| Product | the release gate itself, over the logged answers of one pass | code, both judges and V1b accept in the same pass |
 
 - Every row goes to both checks in three passes, also where the check before it withheld it. In the product the second check only
   sees what the source check released; asking it all 51 gives every check the same denominator.
-- A timeout, an error or an unreadable reply is no verdict. The product withholds then; the tables show it in its own column, in
-  the row of the product too. Only a missing credit or a rate limit stops the run, and the open calls are asked later, at the
-  same commit.
+- A timeout, an error or an unreadable reply is no verdict and is never asked again. The product withholds then. The tables show in
+  one column where the missing verdict decided, and in another where a model gave none, whatever decided: a contradiction withholds
+  a statement also when the other judge timed out.
+- Only a missing credit or a rate limit stops the run. What was refused is asked later, at the same commit; an answer that did
+  arrive stands, also that of one of the two judges. If the process ends before an answer is written, nobody has seen it: the row
+  is asked again, and the page says how many.
 - The passages are the ones the product's index holds today, in the envelope the checks get there, with the whole title of each
   section. For 14 of the 16 cited passages the string was compared with what V1b was sent on 24 December: equal.
 - What each reader has in front of it differs. Erhan saw the position asked about and, at 16 rows, the sentence shown before. The
@@ -55,7 +58,7 @@ The checks are those of the comparison page (`/change-analyst/vergleichsarm`), c
   of that rule on new sentences.
 - **Three controls are known.** b26 and b50 stand word for word on sheet S2 of 16 December, which was used to decide on V1b, and b05
   stands in the calibration set of 14 December, on which the thresholds were chosen. The controls are therefore also counted without
-  these three. b08 and b34 are sentences of earlier live answers; nothing was chosen on them.
+  these three. b08 and b34 are older than the sheet too, sentences of earlier live answers; nothing was chosen on them.
 - **51 rows, 50 texts.** b10 and b43 have the same words and cite different passages.
 - **The author of the statements** was a session of this project that knew the checks' code. The statements are not a sample of what
   a model writes.
