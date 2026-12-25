@@ -4,10 +4,11 @@ import { longDate } from "@/lib/analyst";
 import { BAG_CODE, type SourceRef, SourceRefSchema } from "@/lib/evidence";
 
 /**
- * Where the BAG's workbook and its PDF of the list do not say the same of a position, and the one general change of the list
- * (GET /api/v1/comparisons/{key}/list-check, tools/commentary_rag/list_check.py). The server compares, the console draws: nothing
- * here decides what differs, and nothing of it is part of an evidence answer. The German texts are the ones Erhan confirmed on
- * 25 December 2026, word for word; code fills in only the column, the cell, the page, the position and the number.
+ * What the BAG's official files prove of a position number between the two editions, where the workbook and the PDF of the later one
+ * do not say the same of it, and the one general change of the list (GET /api/v1/comparisons/{key}/list-check,
+ * tools/commentary_rag/list_check.py). The server compares, the console draws: nothing here decides what differs or is unchanged,
+ * and nothing of it is part of an evidence answer. The German texts are the ones Erhan confirmed on 25 December 2026, word for
+ * word; code fills in only the column, the cell, the page, the position with its name, its tax points and the dates.
  */
 export const LIST_CHECK_SCHEMA = "list-check/1";
 export const NOT_COMPARED = "nicht verglichen";
@@ -38,6 +39,19 @@ export interface ListPosition {
   state: "verglichen" | typeof NOT_COMPARED;
   columns: ListColumn[];
 }
+export const UNCHANGED = "unverändert";
+export const NOWHERE = "nicht in der Liste";
+export const NOT_CHECKABLE = "nicht prüfbar";
+/** The states of a number (list_check.status). For the others no sentence is written: a changed position has its answer, one
+ * changed in the PDF alone its note, and «offen» means that the files prove none of the rest. */
+const STATES = [UNCHANGED, NOWHERE, NOT_CHECKABLE, "geändert", "neu", "gestrichen", "nur im PDF geändert", "offen"] as const;
+export interface NumberStatus {
+  position: string;
+  state: (typeof STATES)[number];
+  designation: string | null;
+  tax_points: string | null;
+  sources: SourceRef[];
+}
 export interface GeneralPlace {
   text: string;
   source: SourceRef;
@@ -51,7 +65,9 @@ export interface GeneralChange {
 export interface ListCheck {
   schema: typeof LIST_CHECK_SCHEMA;
   comparison_key: string;
+  from_edition: string;
   edition: string;
+  status: NumberStatus[];
   positions: ListPosition[];
   general_change: GeneralChange | null;
 }
@@ -87,14 +103,40 @@ const PositionSchema = z
     { message: "each place opens in its own file" },
   );
 
+const StatusSchema = z
+  .strictObject({
+    position: z.string().regex(BAG_CODE),
+    state: z.enum(STATES),
+    designation: z.string().min(1).nullable(),
+    tax_points: z.string().regex(/^\d+(\.\d+)?$/).nullable(),
+    sources: z.array(SourceRefSchema),
+  })
+  .refine((s) => s.state !== UNCHANGED || (s.designation !== null && s.tax_points !== null && s.sources.length === 4), {
+    message: "an unchanged position has its name, its tax points and its four places",
+  })
+  .refine((s) => ![NOWHERE, NOT_CHECKABLE].includes(s.state) || s.sources.length === 0, { message: "nothing is shown of what is in no file or was not read" });
+/** An unchanged position is proven in both files of both editions, the earlier first. */
+const inAllFour = (check: { from_edition: string; edition: string; status: NumberStatus[] }) =>
+  check.status.every(
+    (s) =>
+      s.state !== UNCHANGED ||
+      s.sources.map((x) => `${x.edition} ${x.kind}`).join() ===
+        [check.from_edition, check.edition].flatMap((e) => [`${e} full_list_xlsx`, `${e} full_list_pdf`]).join(),
+  );
+
 const General = z.strictObject({ text: z.string().min(1), source: SourceRefSchema.refine((s) => s.page !== null) });
-const ListCheckSchema: z.ZodType<ListCheck> = z.strictObject({
-  schema: z.literal(LIST_CHECK_SCHEMA),
-  comparison_key: z.string().regex(/^[0-9a-f]{64}$/),
-  edition: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  positions: z.array(PositionSchema),
-  general_change: z.strictObject({ changed: Page, before: General, after: General, commentary: General }).nullable(),
-});
+const Edition = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+const ListCheckSchema: z.ZodType<ListCheck> = z
+  .strictObject({
+    schema: z.literal(LIST_CHECK_SCHEMA),
+    comparison_key: z.string().regex(/^[0-9a-f]{64}$/),
+    from_edition: Edition,
+    edition: Edition,
+    status: z.array(StatusSchema),
+    positions: z.array(PositionSchema),
+    general_change: z.strictObject({ changed: Page, before: General, after: General, commentary: General }).nullable(),
+  })
+  .refine(inAllFour, { message: "an unchanged position stands in both files of both editions" });
 
 /** The response, or null when it is not one of this schema, or not one to exactly these positions of this comparison. */
 export function parseListCheck(raw: unknown, comparison: string, positions: string[]): ListCheck | null {
@@ -108,7 +150,9 @@ export function notComparedAll(comparison: string, positions: string[]): ListChe
   return {
     schema: LIST_CHECK_SCHEMA,
     comparison_key: comparison,
+    from_edition: "",
     edition: "",
+    status: [],
     positions: positions.map((position) => ({ position, state: NOT_COMPARED, columns: [] })),
     general_change: null,
   };
@@ -124,6 +168,19 @@ export const WHOLE_LIST_TEXTS = "Beide Texte ganz anzeigen";
 export const NOTICE_SCOPE =
   "Verglichen werden der Tarif und acht Textspalten, nicht die Ja/Nein-Spalten. Leerzeichen, Satzzeichen sowie Gross- und Kleinschreibung zählen nicht als Unterschied.";
 export const notCompared = (position: string) => `Excel-Datei und PDF der Position ${position} konnten nicht verglichen werden.`;
+/** What stands below the count of hits for a position number that is not among the changed ones, or null where no sentence is
+ * confirmed for its state. */
+export function statusSentence({ from_edition, edition }: ListCheck, { position, state, designation, tax_points }: NumberStatus): string | null {
+  const [before, after] = [longDate(from_edition), longDate(edition)];
+  if (state === UNCHANGED)
+    return `${position} ${designation}: keine Änderung zwischen den Fassungen vom ${before} und vom ${after}. Der Tarif beträgt in beiden ${tax_points} Taxpunkte.`;
+  if (state === NOWHERE)
+    return `${position} steht in keiner der beiden Fassungen der Analysenliste (${before} und ${after}). Bitte prüfe die Nummer.`;
+  if (state === NOT_CHECKABLE) return `${position} konnte nicht geprüft werden, weil eine der amtlichen Dateien nicht lesbar ist.`;
+  return null;
+}
+export const STATUS_SCOPE = "Verglichen wurden die ganze Zeile der Excel-Datei und der ganze Eintrag im PDF, in beiden Fassungen.";
+export const lookingUp = (position: string) => `${position} wird in den amtlichen Dateien nachgeschlagen…`;
 export const GENERAL_LINE = "Auch geändert: ein Verweis in den Einleitenden Bemerkungen der Liste";
 export const generalSentence = (changed: number) =>
   `Dieser Verweis gehört zu keiner Position und zählt darum nicht zu den ${changed} geänderten Positionen.`;

@@ -3,25 +3,30 @@
 import { useMemo, useState } from "react";
 
 import { Sources } from "@/components/analyst/EvidenceAnswerView";
-import { type QuestionList, searchQuestions, shortDesignation, type SourceRef } from "@/lib/evidence";
+import { NumberLookup } from "@/components/analyst/NumberLookup";
+import { BAG_CODE, type QuestionList, searchQuestions, shortDesignation, type SourceRef } from "@/lib/evidence";
+import type { ListCheck } from "@/lib/list-check";
 
 /**
  * Below the six prepared questions: every changed position of the stored comparison, searched by number or
  * designation and grouped by what changed (evidence_questions.py). The list is the server's; nothing here names a
  * position. A native list box, so that keyboard, screen reader and phone work as the browser has it; Enter in
  * the search takes the position when only one is left or the number is written out. The note says why one
- * position is not in the list: it stands under it, and in its place when the search names that position.
+ * position is not in the list: it stands under it, and in its place when the search names that position. When the search is exactly
+ * one other position number that is not in the list, what the official files say of it stands below the count (NumberLookup).
  */
 export function QuestionPicker({
   list,
   picked,
   onPick,
   onOpen,
+  lookUp,
 }: {
   list: QuestionList;
   picked: string | null;
   onPick: (position: string) => void;
   onOpen: (source: SourceRef) => void;
+  lookUp: (position: string) => Promise<ListCheck>;
 }) {
   const [search, setSearch] = useState("");
   const groups = useMemo(() => searchQuestions(list, search), [list, search]);
@@ -29,6 +34,8 @@ export function QuestionPicker({
   const wanted = search.trim();
   const { note } = list;
   const noteOnly = hits.length === 0 && note !== null && wanted !== "" && note.position.includes(wanted);
+  const listed = useMemo(() => new Set(list.groups.flatMap((g) => g.positions.map((p) => p.code))), [list]);
+  const unlisted = BAG_CODE.test(wanted) && !listed.has(wanted) && wanted !== note?.position;
   const shown = note ? (
     <div className="space-y-2 rounded-md bg-bg px-3 py-2 text-sm text-body" data-testid="picker-note" data-position={note.position}>
       <p>{note.text}</p>
@@ -57,6 +64,7 @@ export function QuestionPicker({
       <p className="text-xs text-muted" role="status" data-testid="picker-count">
         {hits.length === list.count ? `${list.count} Positionen` : `${hits.length} von ${list.count} Positionen`}
       </p>
+      {unlisted ? <NumberLookup key={wanted} position={wanted} lookUp={lookUp} onOpen={onOpen} /> : null}
       {noteOnly ? (
         shown
       ) : (

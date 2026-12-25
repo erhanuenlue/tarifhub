@@ -88,6 +88,17 @@ const QUESTION_LIST = JSON.parse(readFileSync(new URL("./fixtures/evidence-quest
 /** Where the workbook and the PDF of the list do not say the same (GET .../comparisons/{key}/list-check), recorded for the
  * positions this mock has an answer to. */
 const LIST_CHECK = JSON.parse(readFileSync(new URL("./fixtures/list-check.json", import.meta.url), "utf8"));
+/** What the official files prove of a position number, on the same address, recorded for those positions and for the numbers the
+ * tests look up. */
+const LOOKUP = JSON.parse(readFileSync(new URL("./fixtures/position-lookup.json", import.meta.url), "utf8"));
+const CHANGED_POSITIONS = new Set(QUESTION_LIST.groups.flatMap((g) => g.positions.map((p) => p.code)));
+/** This mock has no files: of any other number it says that it could not be checked, never that it is unchanged or in no file. */
+const statusOf = (position) =>
+  LOOKUP.status[position] ?? {
+    position, state: CHANGED_POSITIONS.has(position) ? "geändert" : "nicht prüfbar", designation: null, tax_points: null, sources: [],
+  };
+const comparedFiles = (position) =>
+  LIST_CHECK.positions[position] ?? LOOKUP.positions[position] ?? { position, state: "nicht verglichen", columns: [] };
 const EVIDENCE_VARIANTS = ["test", "empty", "real", "stale-comparison", "stale-position", "missing-position"];
 const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
@@ -120,11 +131,16 @@ const EVIDENCE_SOURCES = [
   ...Object.values(EVIDENCE).flat().flatMap(evidenceSources),
   ...(QUESTION_LIST.note?.sources ?? []).map((source) => ({ source, card: null })),
   // the places where the two files of the list do not say the same, and those of the general change
-  ...Object.values(LIST_CHECK.positions).flatMap((p) => p.columns).flatMap((c) => [
+  ...[...Object.values(LIST_CHECK.positions), ...Object.values(LOOKUP.positions)].flatMap((p) => p.columns).flatMap((c) => [
     ...c.workbook.places.map(({ source }) => ({ source, card: { kind: "cell", column: c.column, text: c.workbook.text } })),
     ...c.pdf.places.map(({ source }) => ({ source, card: null })),
   ]),
   ...["before", "after", "commentary"].map((k) => ({ source: LIST_CHECK.body.general_change[k].source, card: null })),
+  // and those of a number looked up: its tax points and its name in the workbook, its number in the PDF
+  ...Object.values(LOOKUP.status).flatMap((s) => s.sources.flatMap((source) =>
+    source.mode === "cells"
+      ? [["TP", s.tax_points], ["Bezeichnung", s.designation]].map(([column, text], i) => ({ source: { ...source, cells: [source.cells[i]] }, card: { kind: "cell", column, text } }))
+      : [{ source, card: null }])),
 ];
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
 // A page view for every page place the recorded answers name: the asked mode, found, one box. A
@@ -572,8 +588,8 @@ createServer((req, res) => {
     }
     if (parts.length === 3 && parts[2] === "list-check") {
       const asked = [...new Set(url.searchParams.getAll("position"))];
-      if (!asked.every((p) => LIST_CHECK.positions[p])) return problem(res, 404, "Position unbekannt", "a position asked is not in the comparison");
-      return send(res, 200, { ...LIST_CHECK.body, comparison_key: parts[1], positions: asked.map((p) => LIST_CHECK.positions[p]) });
+      if (!asked.every((p) => /^[0-9]{4}\.[0-9]{2}$/.test(p))) return problem(res, 422, "Auswahl nicht möglich", "name up to 10 positions in the BAG notation");
+      return send(res, 200, { ...LIST_CHECK.body, comparison_key: parts[1], status: asked.map(statusOf), positions: asked.map(comparedFiles) });
     }
     const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {

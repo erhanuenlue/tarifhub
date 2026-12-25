@@ -36,7 +36,8 @@ import {
  * writes any text of this page.
  *
  * The journey: the reader picks the prepared comparison and one of six questions, or below them any changed
- * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". The page asks for revision 1 (the base cards: values, texts, approved sentences) and
+ * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". A position number that is not among
+ * them is looked up in the official files, no question is asked and no answer built (NumberLookup). The page asks for revision 1 (the base cards: values, texts, approved sentences) and
  * shows it at once, then asks for the simple search and shows revision 2 in its place, only if it
  * is the same answer with a higher revision. A new question discards the answer on screen, closes
  * the source drawer and drops every late response of an earlier one. A response that is not an
@@ -82,7 +83,8 @@ function preferred(found: ComparisonInfo[]): string {
   return (found.find((c) => c.current !== false) ?? found[0])?.comparison_key ?? "";
 }
 
-/** Where the two files of the list do not say the same of these positions; without a readable response none was compared. */
+/** What the official files say of these numbers, and where the two of the later edition do not say the same; without a readable
+ * response nothing was read and none was compared. */
 async function checkList(comparison: string, positions: string[]): Promise<ListCheck> {
   const query = positions.map((p) => "position=" + encodeURIComponent(p)).join("&");
   const outcome = await call("/api/analyst/comparisons/" + comparison + "/list-check" + (query && "?" + query));
@@ -317,7 +319,7 @@ export default function ChangeAnalystPage() {
           </select>
         </label>
         <div className="min-w-0 sm:col-span-3">
-          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} /> : null}
+          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkList(key, [position])} /> : null}
           {key && !list && !listTitle ? (
             <p className="text-sm text-muted" role="status" data-testid="picker-loading">
               Die Liste der geänderten Positionen wird geladen…

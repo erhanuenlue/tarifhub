@@ -1,4 +1,5 @@
-"""Do the two official files of one edition say the same of a position, and what changed in the list outside its positions?
+"""Do the two official files of one edition say the same of a position, what is proven of a number between the two editions, and
+what changed in the list outside its positions?
 
 The BAG publishes the Analysenliste as a workbook and as a PDF. In the PDF each position has its own entry in chapter 6, under
 the labels that are the workbook's columns. This module reads the entry by those labels (``entries``), compares it with the
@@ -17,6 +18,10 @@ The rule, fixed on 25 December 2026 before any result was looked at. It holds fo
 A position is «verglichen» only when the number, the tax points and every label of its entry were read exactly once and in their
 order, and the workbook holds its row with every column. Anything else is «nicht verglichen»: a failed reading never looks like
 two equal texts.
+
+``status`` says of any position number what the four files of the two editions prove, by a stricter rule: «unverändert» needs every
+filled cell of the row and every word of the whole printed entry to be the same, not only what the rule above counts. A file that
+is not there or cannot be read proves nothing.
 
 ``general_change`` is the one statement that changed between January and July 2026 and belongs to no position. It is given only
 while the PDFs of both editions and the commentary print the quoted sentences at the named pages, under the named headings.
@@ -266,10 +271,13 @@ class Column:
 
 @dataclass(frozen=True)
 class Entry:
-    """One position of chapter 6 as the PDF prints it, whole also where it runs over a page break."""
+    """One position of chapter 6 as the PDF prints it, whole also where it runs over a page break: its nine labelled columns, its
+    number with the page it stands on, and every word up to the next entry, also those under no label of the nine."""
 
     position: str
     columns: Mapping[str, Column]
+    number: tuple[int, Word]
+    words: tuple[str, ...]
 
 
 def page_words(data: bytes) -> list[list[Word]]:
@@ -309,12 +317,13 @@ def entries(pages: Sequence[Sequence[Word]]) -> dict[str, Entry | None]:
     lines = [line for n, words in enumerate(pages, start=1) for line in _lines(words, n)]
     heads = [i for i, line in enumerate(lines) if _says(line, *_HEAD)]
     out: dict[str, Entry | None] = {}
-    for start, end in zip(heads, [*heads[1:], len(lines)], strict=True):
-        position = _number(lines[start], lines[start + 1 : end])
-        if position is None:
+    for start, end in zip(heads, [*heads[1:], len(lines)], strict=False):  # without a head there is no entry
+        number = _number(lines[start], lines[start + 1 : end])
+        if number is None:
             continue  # its position is found in no entry, so it is not compared
+        position = number[1][0]
         try:
-            entry = _entry(position, lines[start:end])
+            entry = _entry(number, lines[start:end])
         except Unread:
             entry = None
         out[position] = None if position in out else entry
@@ -332,19 +341,20 @@ def _between(line: Line, start: float, end: float) -> list[Word]:
     return held
 
 
-def _number(head: Line, below: Sequence[Line]) -> str | None:
-    """The one position number under «Pos. Nr.», before the first label."""
+def _number(head: Line, below: Sequence[Line]) -> tuple[int, Word] | None:
+    """The one position number under «Pos. Nr.», before the first label, with its page."""
     edge = head[1][2][1] - _CENTRED
     found = []
     for line in below:
         if _says(line, _LABELS[0][0]):
             break
-        found += [w[0] for w in _left(line, edge)]
-    return found[0] if len(found) == 1 and _POSITION.fullmatch(found[0]) else None
+        found += [(line[0], w) for w in _left(line, edge)]
+    return found[0] if len(found) == 1 and _POSITION.fullmatch(found[0][1][0]) else None
 
 
-def _entry(position: str, lines: Sequence[Line]) -> Entry:
-    """The entry from its head to «Zugelassene Laboratorien», cut at its labels."""
+def _entry(number: tuple[int, Word], lines: Sequence[Line]) -> Entry:
+    """The entry from its head to «Zugelassene Laboratorien», cut at its labels, and all of its words."""
+    whole = tuple(w[0] for _, line in lines for w in line)
     ends = [i for i, line in enumerate(lines) if _says(line, *_END)]
     if not ends:
         raise Unread("the entry has no end")
@@ -373,7 +383,7 @@ def _entry(position: str, lines: Sequence[Line]) -> Entry:
         edge = printed[second][1] - _EDGE  # where the second label begins
         columns[labels[0]] = _column(printed[:second], page, [(p, _between((p, ws), 0.0, edge)) for p, ws in body])
         columns[labels[1]] = _column(printed[second:], page, [(p, [w for w in ws if w[1] >= edge]) for p, ws in body])
-    return Entry(position, columns)
+    return Entry(number[1][0], columns, number, whole)
 
 
 def _column(label: Sequence[Word], page: int, lines: Sequence[Line]) -> Column:
@@ -461,10 +471,10 @@ def _on_page(file: File, page: int, find: str, occurrence: int | None) -> ea.Sou
     )
 
 
-def _in_cell(file: File, position: str, cell: str) -> ea.SourceRef:
+def _in_cells(file: File, position: str, *cells: str) -> ea.SourceRef:
     return ea.SourceRef(
         kind=file.kind, label=ea.SOURCE_LABELS[file.kind], edition=file.edition, document_sha256=file.sha256, mode="cells",
-        position=position, cells=[cell], bag_url=file.url,
+        position=position, cells=list(cells), bag_url=file.url,
     )
 
 
@@ -548,7 +558,7 @@ def check(position: str, printed: PrintedList | None, row: Row | None, files: tu
             "workbook": {
                 "text": text,
                 "whole": _plain(parts(text, words)),
-                "places": [_drawn(place(text, words, difference.places[0]), _in_cell(workbook, position, row[name][0]))],
+                "places": [_drawn(place(text, words, difference.places[0]), _in_cells(workbook, position, row[name][0]))],
             },
             "pdf": {
                 "text": column.text,
@@ -558,6 +568,94 @@ def check(position: str, printed: PrintedList | None, row: Row | None, files: tu
             },
         })
     return {"position": position, "state": COMPARED, "columns": columns}
+
+
+# --------------------------------------------------------------------------- #
+# The status of a number: what the four files of the two editions prove of it
+# --------------------------------------------------------------------------- #
+
+UNCHANGED, PDF_ALONE, ABSENT = "unverändert", "nur im PDF geändert", "nicht in der Liste"
+UNREADABLE = "nicht prüfbar"  # one of the four files is not there or cannot be read
+OPEN = "offen"  # all four were read, and none of the other states is proven: a text alone names the number, or the files disagree
+#: what the stored comparison holds of a position; it calls «unchanged» one whose text alone changed, so every other word is a change
+STORED = {"added": "neu", "removed": "gestrichen"}
+CHANGED = "geändert"
+LAST_CHANGE = "letzte Änderung (Datum)"  # the workbook dates a correction of the PDF as well: at 6299.50 nothing else of the row moved
+
+
+@dataclass(frozen=True)
+class Edition:
+    """The two files of one edition, read whole: every row of the workbook by its position, and the printed list."""
+
+    files: tuple[File, File]
+    rows: Mapping[str, Row]
+    printed: PrintedList
+
+    def names(self, position: str) -> bool:
+        """One of the two files holds the number anywhere, be it in the text of another position."""
+        return (
+            position in self.rows
+            or any(position in (text or "") for row in self.rows.values() for _, text in row.values())
+            or any(position in w[0] for page in self.printed.pages for w in page)
+        )
+
+
+def _filled(row: Row) -> dict[str, str]:
+    return {column: text for column, (_, text) in row.items() if text}
+
+
+def _prints(entry: Entry) -> tuple:
+    """Every word of the entry in its order, and which of them stand under which label: whitespace and line breaks do not count."""
+    return entry.words, {name: column.text.split() for name, column in entry.columns.items()}
+
+
+def _state(position: str, editions: tuple[Edition | None, Edition | None]) -> str:
+    if None in editions:
+        return UNREADABLE
+    if not any(e.names(position) for e in editions):
+        return ABSENT
+    rows, entries_ = [e.rows.get(position) for e in editions], [e.printed.entries.get(position) for e in editions]
+    if None in rows or None in entries_:
+        return OPEN
+    before, after = (_filled(row) for row in rows)
+    moved = {column for column in before.keys() | after.keys() if before.get(column) != after.get(column)}
+    if _prints(entries_[0]) != _prints(entries_[1]):
+        return PDF_ALONE if moved <= {LAST_CHANGE} else OPEN
+    if moved:
+        return OPEN
+    tariffs = {_tariff(row[TARIFF][1]) for row in rows} | {_to_decimal(e.columns[TARIFF].text) for e in entries_}
+    return UNCHANGED if len(tariffs) == 1 and None not in tariffs else OPEN
+
+
+def _four_places(position: str, editions: Sequence[Edition], mark: Mark) -> list[ea.SourceRef]:
+    """The row and the entry of the position in both editions: the cells of its tax points and its name, and its number on the page."""
+    out = []
+    for edition in editions:
+        (book, pdf), row, (page, word) = edition.files, edition.rows[position], edition.printed.entries[position].number
+        hit = marked(edition.printed.pages[page - 1], [word], mark)
+        if hit is None:
+            return []
+        out += [_in_cells(book, position, row[TARIFF][0], row[NAME][0]), _on_page(pdf, page, *hit)]
+    return out
+
+
+def status(position: str, stored: str | None, editions: tuple[Edition | None, Edition | None], mark: Mark) -> dict:
+    """What is proven of the number between the earlier and the later edition. ``stored`` is what the stored comparison holds of
+    it: then that is its status, and its answer speaks. Otherwise the four files decide, and what they do not prove is «offen»
+    or «nicht prüfbar». With it the name and the tax points as the later workbook has them, and the four places."""
+    later = editions[1]
+    row = later.rows.get(position) if later else None
+    state = STORED.get(stored, CHANGED) if stored else _state(position, editions)
+    sources = _four_places(position, editions, mark) if state in (UNCHANGED, PDF_ALONE) else []
+    if state in (UNCHANGED, PDF_ALONE) and not sources:
+        state = OPEN  # a place shown must open with its mark
+    return {
+        "position": position,
+        "state": state,
+        "designation": " ".join((row[NAME][1] or "").split()) if row else None,
+        "tax_points": _decimal_text(_tariff(row[TARIFF][1])) if row else None,
+        "sources": [s.model_dump(mode="json") for s in sources],
+    }
 
 
 # --------------------------------------------------------------------------- #
