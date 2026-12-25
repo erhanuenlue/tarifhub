@@ -85,6 +85,15 @@
   "a number removed from footnote 1": [
    "6203.56, page 4, section 2.3, footnote"
   ],
+  "the card of P5 taken away": [
+   "1474.10, page 3, section 2.1, sentence"
+  ],
+  "the answer to 1779.00 missing altogether": [
+   "1779.00, page 3, section 2.1, title",
+   "1779.00, page 3, section 2.1, sentence",
+   "1779.00, page 3, section 2.1, sentence",
+   "1779.00, page 3, section 2.1, sentence"
+  ],
   "sentences without a number that no sheet asked about": {
    "1": [
     "1. Einleitung In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet.",

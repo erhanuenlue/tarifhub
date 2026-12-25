@@ -751,8 +751,52 @@ def test_the_word_that_lost_its_hyphen_stands_as_printed_at_every_row_that_holds
 ANSWERS = {p: answer(p).model_dump(mode="json", by_alias=True) for p in INPUTS["briefs"]}
 
 
+def changed_in_the_workbooks() -> set[str]:
+    """The positions that changed, told by the recorded rows of both workbooks and by no answer."""
+    jan, jul = (INPUTS["documents"][f"full_list_xlsx/{e}"][0] for e in (JAN, JUL))
+    out = set()
+    for key, new in INPUTS["rows"].items():
+        document, position = key.split("/")
+        if document == jul and new:
+            old = INPUTS["rows"].get(f"{jan}/{position}") or {}
+            points = [float((r.get("TP") or ("", "0"))[1] or 0) for r in (old, new)]
+            texts = [{c: " ".join((v[1] or "").split()) for c, v in r.items() if c not in ("TP", "Pos.-Nr.") and c in ea.READABLE_COLUMNS} for r in (old, new)]
+            if not old or round(points[0], 2) != round(points[1], 2) or texts[0] != texts[1]:
+                out.add(position)
+    return out
+
+
+CHANGED_POSITIONS = changed_in_the_workbooks()
+
+
 def coverage(answers=ANSWERS, records=INPUTS["records"], file=SECOND) -> dict:
-    return evidence_coverage.report(records, answers, [FIRST, file])
+    return evidence_coverage.report(records, CHANGED_POSITIONS, answers, [FIRST, file])
+
+
+def test_a_refusal_that_a_later_answer_replaced_decides_nothing_any_more() -> None:
+    """The review of 25 December: F05 is a «nein» that P5 replaced. If the card of P5 is gone, the place is left out, whether the
+    approval of P5 still stands in the file or not."""
+    place = ("1474.10", 3, "2.1", "Die Position 1474.10 kann nicht mehr für PlG")
+    found = lambda body: [(f["position"], f["page"], f["section"], f["text"][:44]) for f in body["left_out"]]  # noqa: E731
+    answers = copy.deepcopy(ANSWERS)
+    (own,) = answers["1474.10"]["positions"]
+    own["elements"] = [e for e in own["elements"] if not e.get("list_text")]
+    assert found(coverage(answers)) == [place]
+    without = copy.deepcopy(SECOND)
+    without["rows"].remove(row(without, "P5-1474.10"))
+    assert found(coverage(answers, file=without)) == [place]
+    for question, position in (("N6", "1474.10"), ("N7-satz", "1653.00")):
+        answers = copy.deepcopy(ANSWERS)
+        (own,) = answers[position]["positions"]
+        own["elements"] = [e for e in own["elements"] if f":{question}-" not in e.get("approval", "")]
+        assert [f["position"] for f in coverage(answers)["left_out"]] == [position]
+
+
+def test_an_answer_that_is_missing_altogether_is_reported_at_each_of_its_places() -> None:
+    """The review of 25 December: which positions are looked for comes from the workbooks, not from the answers."""
+    assert set(ANSWERS) == CHANGED_POSITIONS and len(CHANGED_POSITIONS) == 174
+    found = coverage({p: a for p, a in ANSWERS.items() if p != "1779.00"})
+    assert found["places"] == 178 and [f["position"] for f in found["left_out"]] == 4 * ["1779.00"]
 
 
 def test_no_place_of_the_commentary_that_names_a_changed_position_is_left_out() -> None:

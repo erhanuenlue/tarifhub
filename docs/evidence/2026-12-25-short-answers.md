@@ -94,7 +94,7 @@ longer holds and the general sentence of the day before comes back.
 - **Sets:** all 354 cells of both workbooks that are pure lists, with numbers added, removed, exchanged and reordered, another separator, and against an empty cell. The sets were
   always what had been done. The 182 other cells with numbers gave no set and no arrow.
 - **New position:** 30 other rows of the July list, chosen by a fixed rule, asked as if January did not hold them. All 1212 filled cells appear verbatim, no empty one.
-- **Coverage:** an invented sentence, a removed approval and a number taken from footnote 1 are each reported.
+- **Coverage:** an invented sentence, a removed approval, a number taken from footnote 1, a missing card and a missing answer are each reported.
 
 ### What CI sees
 
@@ -103,7 +103,16 @@ cells, passages and pages are what the BAG files print.** `scripts/oracle.py` an
 
 ## Independent review
 
-REVIEW_PENDING
+Codex reviewed the diff `cb954a80..d4241b91` of PR #265 once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0). It found no answer with a statement of a wrong form, all 56
+conditional rules with their condition, no two position numbers paired, the statements about the PDFs in agreement with the originals, no new field in an unchanged answer, and the oracle
+free of product code. It did not run the whole test suite. It found two gaps, both P2 and both in the coverage check, none in an answer:
+
+| Finding | Correction |
+|---|---|
+| a «nein» that a later answer replaced still counted as a decision: without the card of P5 the check stayed silent | a row with a later answer decides nothing any more |
+| the check took the changed positions from the answers: an answer missing altogether was not noticed | the positions come from the two workbooks |
+
+Both have a test that failed before, and both are among the spoils of `prove_rules.py`. No answer changed with the correction. RECHECK_PENDING
 
 ## Limits
 

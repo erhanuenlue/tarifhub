@@ -265,6 +265,7 @@ class Checked(old.Checked):
         self.top = {p: oracle.top(p) for p in self.asked}
 
     def run(self) -> Checked:
+        """As before, and what stands with the new sentences."""
         super().run()
         for block in self.answer["positions"]:
             self.extras(block["position"], block["elements"])
@@ -280,9 +281,9 @@ class Checked(old.Checked):
             self.expect("a sentence with an official text stands under its card", ("text", elements[i]["list_text"]["column"]), (above["kind"], above.get("column")))
         rest = [e for i, e in enumerate(elements) if i not in tied]
         super().position(position, rest)
-        self.answered = elements
 
     def sentences(self, target: list[str], elements: list[dict], changes: dict) -> None:
+        """The approved sentences, the one that stands under its card included."""
         whole = next((b["elements"] for b in self.answer["positions"] if [b["position"]] == target), elements)
         super().sentences(target, whole if len(target) == 1 else elements, changes)
 
@@ -370,7 +371,7 @@ class Checked(old.Checked):
     def overview(self, blocks: dict[str, list[dict]]) -> None:
         """The statements of the approved forms, each with its words, cells, places and what restricts it; the others as before,
         where a change is no form."""
-        top, o = self.answer["overview"], self.o
+        top = self.answer["overview"]
         mine = [s for s in top["statements"] if s["form"] in QUESTION]
         wanted = [(p, t) for p in blocks for t in self.top[p]]
         keys = ("form", "column", "heading", "text", "before", "after")

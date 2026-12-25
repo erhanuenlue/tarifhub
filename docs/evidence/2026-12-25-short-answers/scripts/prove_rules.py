@@ -9,7 +9,8 @@
 * ``new``: thirty rows of the July list, chosen by a fixed rule (evidence_fixtures.chosen_rows), are asked through the API as if
   January did not hold them. Every filled cell must stand verbatim with its place, an empty one nowhere.
 * ``coverage``: the check over the commentary (evidence_coverage.py) on the committed answers, on a passage with an invented
-  sentence, without one approved row, and without a number of footnote 1.
+  sentence, without one approved row, without a number of footnote 1, without a card whose sentence he had first refused, and
+  without one answer altogether.
 
 What is expected is read by the oracle of 24 December 2026 from the workbooks' XML, not by the product's reader. The same rules
 run in CI on recorded inputs (test_short_answers.py). It needs the stored comparison and the originals, as ask_all.py does.
@@ -28,7 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parents[3] / "tools" / "commentary_rag")]
 
-import oracle  # noqa: E402, I001 - first: the earlier recorder puts the folder of the earlier oracle before this one
+import oracle  # noqa: E402 - first: the earlier recorder puts the folder of the earlier oracle before this one
 import ask_all  # noqa: E402
 import analyst_api  # noqa: E402
 import analyst_store  # noqa: E402
@@ -145,13 +146,21 @@ def new_rows(workbooks: dict) -> dict:
     return {"rows": len(chosen), "filled cells shown verbatim": cells, "filled at the top": dict(patterns), "positions": chosen, "wrong": wrong}
 
 
-def coverage(answers: dict) -> dict:
-    """The check on the committed state and on three spoiled ones."""
+def changed_positions(workbooks: dict) -> list[str]:
+    """The positions that differ between the two workbooks, in any column but the date of the last change, or are new."""
+    jan, jul = (workbooks[e] for e in (oracle.JAN, oracle.JUL))
+    words = lambda book, p: {c: " ".join(t.split()) for c, (_, t) in book.rows[p].items() if c not in ("TP", "Pos.-Nr.", oracle.old.TOUCHED)}  # noqa: E731
+    return sorted(p for p in jul.rows if p not in jan.rows or jan.points(p) != jul.points(p) or words(jan, p) != words(jul, p))
+
+
+def coverage(answers: dict, workbooks: dict) -> dict:
+    """The check on the committed state and on five spoiled ones."""
     inputs = analyst_api._evidence_inputs(ask_all.earlier.COMPARISON, ["1012.00"])
     records = {k: r for k, r in inputs["records"].items() if r["edition"] == oracle.JUL}
     files = [json.loads(p.read_text(encoding="utf-8")) for p in (analyst_api._EVIDENCE_APPROVALS, analyst_api._EVIDENCE_APPROVALS_CHANGED)]
     single = {p: a for p, a in answers.items() if "+" not in p}
-    found = lambda a=single, r=records: evidence_coverage.report(r, a, files)  # noqa: E731
+    changed = changed_positions(workbooks)
+    found = lambda a=single, r=records: evidence_coverage.report(r, changed, a, files)  # noqa: E731
     name = lambda body: [f"{f['position']}, page {f['page']}, section {f['section']}, {f['kind']}" for f in body["left_out"]]  # noqa: E731
     invented = copy.deepcopy(records)
     where = next(p for p in invented if p.endswith("/p7/s2.6/1"))
@@ -167,11 +176,15 @@ def coverage(answers: dict) -> dict:
             return held
         return read
 
+    without_card = copy.deepcopy(single)  # a sentence he first refused and then approved: the old «nein» decides nothing
+    (own,) = without_card["1474.10"]["positions"]
+    own["elements"] = [e for e in own["elements"] if not e.get("list_text")]
     with ask_all.replaced("_evidence_records", shorter):
         without_number = {**single, "6203.56": ask_all.ask(["6203.56"])}
     return {
         "committed": found(), "an invented sentence": name(found(r=invented)), "one approved row taken away": name(found(without_row)),
-        "a number removed from footnote 1": name(found(without_number)),
+        "a number removed from footnote 1": name(found(without_number)), "the card of P5 taken away": name(found(without_card)),
+        "the answer to 1779.00 missing altogether": name(found({p: a for p, a in single.items() if p != "1779.00"})),
         "sentences without a number that no sheet asked about": evidence_coverage.unasked(records, files),
     }
 
@@ -179,10 +192,11 @@ def coverage(answers: dict) -> dict:
 def main(argv: list[str]) -> int:
     """All three; fails where a rule does not hold."""
     workbooks = books()
-    body = {"sets": sets(workbooks), "new": new_rows(workbooks), "coverage": coverage(json.loads(Path(argv[0]).read_text(encoding="utf-8"))["answers"])}
+    body = {"sets": sets(workbooks), "new": new_rows(workbooks), "coverage": coverage(json.loads(Path(argv[0]).read_text(encoding="utf-8"))["answers"], workbooks)}
     c = body["coverage"]
     ok = not body["sets"]["wrong"] and not body["new"]["wrong"] and not c["committed"]["left_out"] and all(
-        len(c[k]) == 1 for k in ("an invented sentence", "one approved row taken away", "a number removed from footnote 1"))
+        len(c[k]) == n for k, n in (("an invented sentence", 1), ("one approved row taken away", 1), ("a number removed from footnote 1", 1),
+                                    ("the card of P5 taken away", 1), ("the answer to 1779.00 missing altogether", 4)))
     text = json.dumps(body, ensure_ascii=False, indent=1)
     if "--write" in argv:
         Path(argv[argv.index("--write") + 1]).write_text(text + "\n", encoding="utf-8")

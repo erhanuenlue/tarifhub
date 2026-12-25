@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-import oracle  # noqa: E402
+import oracle
 
 EARLIER = Path(__file__).resolve().parents[2] / "2026-12-24-all-changed-positions" / "scripts"
 SPEC = importlib.util.spec_from_file_location("mutate_24_december", EARLIER / "mutate.py")
