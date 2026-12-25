@@ -251,9 +251,9 @@
       "to_text": "1. z. B Thalassämien, Sichelzellanämie\n2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "several",
+       "state": "several_in_item",
        "runs": [],
-       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen",
        "label": "berechnet"
       },
       "sources": [
@@ -1085,9 +1085,9 @@
       "to_text": "1. z. B Thalassämien, Sichelzellanämie\n2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "several",
+       "state": "several_in_item",
        "runs": [],
-       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+       "text": "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen",
        "label": "berechnet"
       },
       "sources": [

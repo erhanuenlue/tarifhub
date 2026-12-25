@@ -46,6 +46,11 @@ QUESTION = {  # the question of the sheet each statement answers
     "reference_edition": "P8", "position_set": "P6", "percent_of_commentary": "P14", "sr_number": "P10", "double_word": "P11",
     "spelling_workbook_only": "P12", "language_workbook_only": "P13", "cumulation_limit": "P15", "new_position_columns": "P4",
 }
+# what the card of a text that changed in several places may say: which of the two depends on what stands open above it
+BOTH_OPEN = "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz"
+ONE_ITEM_OPEN = (
+    "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen"
+)
 WRONG, RIGHT = "Hochdurchsatz-sSequenzierung", "Hochdurchsatz-Sequenzierung"
 OLD_HEADINGS = dict(old.HEADINGS)
 old.HEADINGS.clear()
@@ -316,6 +321,8 @@ class Checked(old.Checked):
         self.expect("no two numbers in the changed words", [], [r for r in d["runs"] if CODE.search(r["before"] + r["after"])])
         item = one_item(before, after)
         self.expect("the one changed item", item and dict(zip(("number", "before", "after"), item, strict=True)), card.get("item"))
+        if d["state"].startswith("several"):
+            self.expect("the statement says which texts stand open", ONE_ITEM_OPEN if item else BOTH_OPEN, d["text"])
 
     def rest(self, notices: list[dict], where: str, changes: dict) -> None:
         """The notices, as before; a note about the files that stands with its statement at the top is looked for there."""

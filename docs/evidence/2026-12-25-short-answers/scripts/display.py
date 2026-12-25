@@ -44,7 +44,8 @@ def reasons(answer: dict) -> set[str]:
 
 def taken_back(new: dict, old: dict) -> dict:
     """The new answer without what ``reasons`` names. Only what a rule replaced is taken from the old one: the general sentence
-    of a column, the words of the difference of two lists, the place of the note and the counts of the sheet."""
+    of a column, the difference of two lists, the statement beside a single item, the place of the note and the counts of the
+    sheet."""
     out, was = copy.deepcopy(new), {b["position"]: b for b in old["positions"]}
     for b in out["positions"]:
         before = was[b["position"]]
@@ -52,7 +53,7 @@ def taken_back(new: dict, old: dict) -> dict:
         for e in elements:
             for field in ("item", "cells", "table"):
                 e.pop(field, None)
-            if e["kind"] == "text" and e["difference"].get("sets"):
+            if e["kind"] == "text" and e["difference"]["state"] in ("sets", "several_in_item"):
                 e["difference"] = next(x["difference"] for x in before["elements"] if x["kind"] == "text" and x["column"] == e["column"])
         for s in (s for s in out["overview"]["statements"] if s.get("note") and s["positions"] == [b["position"]]):
             at = next(i for i, e in enumerate(before["elements"]) if e["kind"] == "notice" and e["code"] == s["note"]["code"])

@@ -186,6 +186,44 @@ describe("a card shows the one changed item", () => {
     expect(plain.queryByTestId("whole-texts")).toBeNull();
     expect(plain.getByTestId("text-from").closest("details")).toBeNull();
   });
+
+  // Erhan's sentences, word for word: one beside a single open item, the other where both whole texts stand open
+  const ITEM_OPEN =
+    "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen";
+  const WHOLE_OPEN = "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz";
+
+  it("says beside a single item that the whole texts are closed, and only where they stand open that they do", () => {
+    const seen = { [ITEM_OPEN]: 0, [WHOLE_OPEN]: 0 };
+    for (const [name, [, answer]] of CHANGED) {
+      for (const card of show(answer).querySelectorAll<HTMLElement>('[data-testid="card"][data-kind="text"]')) {
+        const text = within(card).queryByTestId("text-difference-statement")?.textContent;
+        if (text !== ITEM_OPEN && text !== WHOLE_OPEN) continue;
+        seen[text] += 1;
+        const closed = within(card).getByTestId("text-from").closest("details");
+        expect(closed !== null && !closed.open, name).toBe(text === ITEM_OPEN);
+        expect(within(card).queryByTestId("item-from") !== null, name).toBe(text === ITEM_OPEN);
+      }
+      cleanup();
+    }
+    expect(seen[ITEM_OPEN]).toBeGreaterThan(0);
+    expect(seen[WHOLE_OPEN]).toBeGreaterThan(0);
+  });
+
+  it("refuses either sentence in the place of the other", () => {
+    const difference = (name: string) => {
+      const answer = copy(name);
+      return [answer, element(answer, { kind: "text", column: "Bemerkungen" }).difference as Json] as const;
+    };
+    const [, single] = difference("6206.56");
+    const [, whole] = difference("6204.56");
+    expect([single.text, whole.text]).toEqual([ITEM_OPEN, WHOLE_OPEN]);
+    for (const [name, other] of [["6206.56", whole], ["6204.56", single]] as const) {
+      const [answer, held] = difference(name);
+      expect(parseEvidenceAnswer(answer), name).not.toBeNull();
+      Object.assign(held, { state: other.state, text: other.text });
+      expect(parseEvidenceAnswer(answer), name).toBeNull();
+    }
+  });
 });
 
 describe("a new position", () => {

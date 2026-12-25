@@ -17,6 +17,7 @@ export const DIFFERENCE_HEADING = "Unterschied im Wortlaut";
 /** The fixed statements of a difference not named by runs (evidence_answer.DIFFERENCE_TEXTS). */
 export const DIFFERENCE_TEXTS = {
   several: "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+  several_in_item: "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen",
   same_words: "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
   filled: "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
   emptied: "In der späteren Fassung ist die Zelle leer: der ganze Text ist weggefallen",
@@ -201,7 +202,7 @@ export type PositionSets = { heading: typeof SETS_HEADING } & Record<keyof typeo
  * numbers, or word by word the runs where they are few and short, else a fixed statement; always marked "berechnet".
  * No run holds a position number. */
 export interface TextDifference {
-  state: "runs" | "sets" | "several" | "same_words" | "filled" | "emptied";
+  state: "runs" | "sets" | "several" | "several_in_item" | "same_words" | "filled" | "emptied";
   runs: WordRun[];
   text: string | null;
   label: "berechnet";
@@ -549,7 +550,7 @@ const HOLDS_NUMBER = /\d{4}\.\d/;
 
 const TextDifferenceSchema = z
   .strictObject({
-    state: z.enum(["runs", "sets", "several", "same_words", "filled", "emptied"]),
+    state: z.enum(["runs", "sets", "several", "several_in_item", "same_words", "filled", "emptied"]),
     runs: z.array(z.strictObject({ before: z.string(), after: z.string() })).max(MAX_RUNS),
     text: z.string().nullable(),
     label: z.literal("berechnet"),
@@ -624,6 +625,9 @@ const TextCardSchema = z
         [item.before, item.after].every((s) => s.startsWith(item.number + "."))),
     { message: "the changed item stands in both cells under its number" },
   )
+  .refine((c) => c.difference.state !== (c.item ? "several" : "several_in_item"), {
+    message: "the statement for several places says what the card shows open: its one item, or both texts whole",
+  })
   .refine(
     (c) => c.difference.runs.every((r) => holds(c.from_text, r.before) && holds(c.to_text, r.after)),
     { message: "a run shows only whole words its own cell holds, in their order" },

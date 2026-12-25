@@ -81,7 +81,7 @@ longer holds and the general sentence of the day before comes back.
   wide spacing in a line of the contents, looked for the note on the files where it stood before, and counted the commentary's own table of contents. No answer was changed for it.
 - **Negative controls:** 65 of 65 fail closed, 45 of them new. Each changes one thing in memory: a character of a cell, a «nein», a position missing from a list, a printed page, the
   percentage in the table, the lines of the contents, an empty limitation. The last one found a defect while the rules were written: the program stopped instead of dropping the sentence.
-- **Spoiled answers:** the oracle noticed 61 of 61, 36 of them new.
+- **Spoiled answers:** the oracle noticed 63 of 63, 38 of them new.
 - **Places:** all 1309 different places open with their mark, and the 39 other cells of 1779.00 open through the viewer.
 - **The page:** its visible text was recorded for all 176 answers before the first change and at the end, on the built page, every closed part opened. In a browser 24 questions were
   asked against the real originals, and every link of each was opened. At 390 pixels nothing scrolls sideways, and every control has a name.
@@ -124,9 +124,10 @@ more, `d4241b91..872a1f45`, with the same model and effort, and found nothing.
   22 of them on a rejected application (section 3.1). The commentary's own table of contents on page 2 repeats nine section titles and is not walked through.
 - **The rules fit the wording of this pair of editions.** Another wording falls back to the general sentence.
 - **One sentence of the day before is kept where a new one would fit better.** Where a changed run of words holds a position number and the cells are no lists, the card says «Der
-  Wortlaut unterscheidet sich an mehreren Stellen», also for a single place. This does not occur in this comparison. Beside a single item the same sentence says that both texts
-  stand «oben ganz»: they do, in the closed part above it.
-- **Two labels were on no sheet:** the closed parts are called «Ganzer Wortlaut beider Fassungen» and «Weitere Angaben aus der Zeile der Analysenliste».
+  Wortlaut unterscheidet sich an mehreren Stellen», also for a single place. This does not occur in this comparison.
+- **Three wordings were on no sheet.** Erhan saw and approved them on 25 December 2026, after the sheet: the labels of the closed parts, «Ganzer Wortlaut beider Fassungen» and «Weitere
+  Angaben aus der Zeile der Analysenliste», and what 86 cards say beside a single open item: «Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer,
+  der ganze Text beider Fassungen lässt sich dort aufklappen».
 - **A removed exclusion has no approved sentence.** The top would say only that the text changes, and the card would show the removed number.
 - **«Agent» and «Modell ordnet» were tried with a scripted stand-in**, not with a model. The sentence on PlGF is never offered to a model for ordering.
 

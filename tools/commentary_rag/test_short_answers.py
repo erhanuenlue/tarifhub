@@ -667,6 +667,36 @@ def test_a_card_shows_the_one_changed_item_and_holds_both_texts_whole() -> None:
     assert with_item == 86 + 29
 
 
+WHOLE_OPEN = "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz"
+ITEM_OPEN = (
+    "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen"
+)
+
+
+def test_a_card_says_that_both_texts_stand_whole_only_where_they_do() -> None:
+    """Beside a single item the whole texts are closed: a reader must not take the item for the cell (6206.56, item 2)."""
+    said = collections.defaultdict(set)
+    for position in INPUTS["briefs"]:
+        for card in (e for e in block(position).elements if e.kind == "text" and e.difference.text):
+            said[card.item is not None, card.difference.text].add(position)
+    filled = (False, "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu")
+    assert {k: len(v) for k, v in said.items()} == {(True, ITEM_OPEN): 86, (False, WHOLE_OPEN): 46, filled: 1}
+    assert "6206.56" in said[True, ITEM_OPEN]
+
+
+def test_neither_sentence_can_stand_in_the_place_of_the_other() -> None:
+    for position, own, other in (("6206.56", ITEM_OPEN, WHOLE_OPEN), ("6204.56", WHOLE_OPEN, ITEM_OPEN)):
+        card = next(e for e in block(position).elements if e.kind == "text" and e.column == "Bemerkungen")
+        assert card.difference.text == own
+        states = {text: state for state, text in ea.DIFFERENCE_TEXTS.items()}
+        swapped = {**card.difference.model_dump(), "state": states[other], "text": other}
+        ea.TextDifference(**swapped)  # a fixed sentence of its own, but not of this card
+        with pytest.raises(ValueError):
+            ea.TextCard(**{**card.model_dump(), "difference": swapped})
+        with pytest.raises(ValueError):
+            ea.TextDifference(**{**swapped, "text": own})
+
+
 def test_the_numbered_items_of_a_cell_are_read_only_where_it_consists_of_them() -> None:
     assert list(forms.numbered_items("1. a\n2.b\n 3. c\nnoch c")) == ["1", "2", "3"]
     assert forms.numbered_items("1. a\n2.b\n 3. c\nnoch c")["3"] == "3. c\nnoch c"

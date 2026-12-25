@@ -98,6 +98,10 @@ SPOILED = {
     "one item of a card shown as another": ("6299.61", lambda a: card(a, kind="text", column="Limitationen")["item"].update(number="2")),
     "an item with a changed word": ("6299.61", lambda a: card(a, kind="text", column="Bemerkungen")["item"].update(
         after=card(a, kind="text", column="Bemerkungen")["item"]["after"].replace("4 bis 8", "4 bis 9"))),
+    "both texts called open beside a single item": ("6206.56", lambda a: card(a, kind="text", column="Bemerkungen")["difference"].update(
+        state="several", text=oracle.BOTH_OPEN)),
+    "a single item named where both texts stand open": ("6204.56", lambda a: card(a, kind="text", column="Bemerkungen")["difference"].update(
+        state="several_in_item", text=oracle.ONE_ITEM_OPEN)),
     "one of the two quotations left out": ("6203.56", lambda a: drop(a, approval="kurzfassung-c14d8c4e507b:P9-2-6203.56")),
 }
 

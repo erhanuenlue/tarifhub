@@ -364,6 +364,8 @@ _WORD = re.compile(r"[^\W_]+(?:[.\-/,][^\W_]+)*|[^\w\s]|_")
 MAX_RUNS, MAX_RUN_WORDS = 3, 6
 DIFFERENCE_TEXTS = {
     "several": "Der Wortlaut unterscheidet sich an mehreren Stellen: beide Fassungen stehen oben ganz",
+    # beside a single open item (TextCard.item) the whole texts are closed: the sentence must not say they stand there
+    "several_in_item": "Der Wortlaut unterscheidet sich an mehreren Stellen: oben steht nur die geänderte Ziffer, der ganze Text beider Fassungen lässt sich dort aufklappen",
     "same_words": "Gleicher Wortlaut: Abstände und Zeilenumbrüche zählen nicht als Unterschied",
     "filled": "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
     "emptied": "In der späteren Fassung ist die Zelle leer: der ganze Text ist weggefallen",
@@ -402,7 +404,7 @@ class TextDifference(_Later):
 
     LATER = ("sets",)
 
-    state: Literal["runs", "sets", "several", "same_words", "filled", "emptied"]
+    state: Literal["runs", "sets", "several", "several_in_item", "same_words", "filled", "emptied"]
     runs: list[WordRun] = []
     text: str | None = None
     label: Literal["berechnet"] = "berechnet"
@@ -449,7 +451,8 @@ def word_difference(before: str, after: str) -> TextDifference:
     """The difference of two wordings. Two lists of position numbers, one of which may be empty, are compared as
     sets. Where one of the two cells is empty, that is the difference. Else by words: a line break or other spacing
     is none; a run is shown as its own cell spells it, its words from the first to the last changed one, spacing
-    made single. Where a changed run holds a position number, no run is named at all."""
+    made single. Where a changed run holds a position number, no run is named at all. Which statement stands for several
+    places follows from what the card shows open: the one changed item (``item_of``), or both texts whole."""
     if forms.norm(before) != forms.norm(after) and (sets := forms.position_sets(before, after)):
         return TextDifference(state="sets", sets=PositionSets(**dict(zip(("added", "kept", "removed"), sets, strict=True))))
     if bool(before.strip()) != bool(after.strip()):
@@ -459,7 +462,8 @@ def word_difference(before: str, after: str) -> TextDifference:
     if not runs:
         return TextDifference(state="same_words", text=DIFFERENCE_TEXTS["same_words"])
     if len(runs) > MAX_RUNS or any(n > MAX_RUN_WORDS for *_, n in runs) or _numbers_changed(before, after):
-        return TextDifference(state="several", text=DIFFERENCE_TEXTS["several"])
+        state = "several_in_item" if item_of(before, after) else "several"
+        return TextDifference(state=state, text=DIFFERENCE_TEXTS[state])
     return TextDifference(state="runs", runs=[WordRun(before=x, after=y) for x, y, _ in runs])
 
 
