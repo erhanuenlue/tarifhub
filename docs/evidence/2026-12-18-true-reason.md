@@ -256,6 +256,11 @@ without losing a precision control, so it is not shipped in part. The three case
 known limit, which fail once a fix withholds them (not `xfail`: the CI job counts an `xfail` as a skipped test and fails).
 Blocking issue for Erhan's decision before the freeze: #214. Correct attribution is no proof of the reason.
 
+> **Note of 25 December 2026.** The product's checks have since been asked about 51 statements built for this limit, the three above among
+> them (b10, b43 and b03): [Do the product's checks accept a false reason?](2026-12-25-causal-judges.md) All checks together accepted
+> none of the 40 false ones in three passes, a single model accepted 3 of them at least once. The code still does not check it, so the
+> limit and its tests stay.
+
 ## Independent review
 
 One read-only Codex review (codex-cli 0.177.1, model `gpt-6.3-astra`, reasoning effort `ultra`, sandbox read-only) of

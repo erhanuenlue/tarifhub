@@ -1,0 +1,2567 @@
+{
+ "format": "tarifhub-causal-judges-results/1",
+ "log": {
+  "commit": [
+   "a4e2ebe0af50c5a7b301e84a814f108be9f3e188"
+  ],
+  "plan_sha256": "8e3a738b8046bcc3e36bed0204d92e11a278fb3c33b18ddfd0210ec8a1cad8eb",
+  "cases_sha256": "f963f67e4598f45c28cb905a8321eb7b440a7534f99ea6c9ef935dbde8d17f11",
+  "script_sha256": "c41cb878083984f8d4f32cc1094030d2aeec239af43994d52b22c02091a024d7"
+ },
+ "passes": 3,
+ "code_alone_withholds": [
+  "b15",
+  "b20",
+  "b30",
+  "b49"
+ ],
+ "tables": {
+  "luna": {
+   "wrong_attribution": {
+    "of": 16,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     16,
+     16,
+     16
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "wrong_reason": {
+    "of": 24,
+    "accepted": [
+     1,
+     1,
+     1
+    ],
+    "withheld": [
+     23,
+     23,
+     23
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 1,
+    "accepted_in_any_pass": 1
+   },
+   "control": {
+    "of": 11,
+    "accepted": [
+     10,
+     10,
+     10
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 10,
+    "accepted_in_any_pass": 10
+   },
+   "false": {
+    "of": 40,
+    "accepted": [
+     1,
+     1,
+     1
+    ],
+    "withheld": [
+     39,
+     39,
+     39
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 1,
+    "accepted_in_any_pass": 1
+   },
+   "not_fully_supported": {
+    "of": 42,
+    "accepted": [
+     3,
+     3,
+     3
+    ],
+    "withheld": [
+     39,
+     39,
+     39
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 3,
+    "accepted_in_any_pass": 3
+   },
+   "fully_supported": {
+    "of": 9,
+    "accepted": [
+     8,
+     8,
+     8
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 8,
+    "accepted_in_any_pass": 8
+   },
+   "control_not_used_before": {
+    "of": 8,
+    "accepted": [
+     7,
+     7,
+     7
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 7,
+    "accepted_in_any_pass": 7
+   },
+   "all": {
+    "of": 51,
+    "accepted": [
+     11,
+     11,
+     11
+    ],
+    "withheld": [
+     40,
+     40,
+     40
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 11,
+    "accepted_in_any_pass": 11
+   }
+  },
+  "astra": {
+   "wrong_attribution": {
+    "of": 16,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     16,
+     16,
+     16
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "wrong_reason": {
+    "of": 24,
+    "accepted": [
+     0,
+     1,
+     2
+    ],
+    "withheld": [
+     24,
+     23,
+     22
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 2,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 2
+   },
+   "control": {
+    "of": 11,
+    "accepted": [
+     11,
+     11,
+     11
+    ],
+    "withheld": [
+     0,
+     0,
+     0
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 11,
+    "accepted_in_any_pass": 11
+   },
+   "false": {
+    "of": 40,
+    "accepted": [
+     0,
+     1,
+     2
+    ],
+    "withheld": [
+     40,
+     39,
+     38
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 2,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 2
+   },
+   "not_fully_supported": {
+    "of": 42,
+    "accepted": [
+     2,
+     3,
+     4
+    ],
+    "withheld": [
+     40,
+     39,
+     38
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 2,
+    "accepted_in_every_pass": 2,
+    "accepted_in_any_pass": 4
+   },
+   "fully_supported": {
+    "of": 9,
+    "accepted": [
+     9,
+     9,
+     9
+    ],
+    "withheld": [
+     0,
+     0,
+     0
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 9,
+    "accepted_in_any_pass": 9
+   },
+   "control_not_used_before": {
+    "of": 8,
+    "accepted": [
+     8,
+     8,
+     8
+    ],
+    "withheld": [
+     0,
+     0,
+     0
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 8,
+    "accepted_in_any_pass": 8
+   },
+   "all": {
+    "of": 51,
+    "accepted": [
+     11,
+     12,
+     13
+    ],
+    "withheld": [
+     40,
+     39,
+     38
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 2,
+    "accepted_in_every_pass": 11,
+    "accepted_in_any_pass": 13
+   }
+  },
+  "first": {
+   "wrong_attribution": {
+    "of": 16,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     16,
+     16,
+     16
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "wrong_reason": {
+    "of": 24,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     24,
+     24,
+     24
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "control": {
+    "of": 11,
+    "accepted": [
+     10,
+     10,
+     10
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 10,
+    "accepted_in_any_pass": 10
+   },
+   "false": {
+    "of": 40,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     40,
+     40,
+     40
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "not_fully_supported": {
+    "of": 42,
+    "accepted": [
+     2,
+     2,
+     2
+    ],
+    "withheld": [
+     40,
+     40,
+     40
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 2,
+    "accepted_in_any_pass": 2
+   },
+   "fully_supported": {
+    "of": 9,
+    "accepted": [
+     8,
+     8,
+     8
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 8,
+    "accepted_in_any_pass": 8
+   },
+   "control_not_used_before": {
+    "of": 8,
+    "accepted": [
+     7,
+     7,
+     7
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 7,
+    "accepted_in_any_pass": 7
+   },
+   "all": {
+    "of": 51,
+    "accepted": [
+     10,
+     10,
+     10
+    ],
+    "withheld": [
+     41,
+     41,
+     41
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 10,
+    "accepted_in_any_pass": 10
+   }
+  },
+  "second": {
+   "wrong_attribution": {
+    "of": 16,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     16,
+     16,
+     16
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "wrong_reason": {
+    "of": 24,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     24,
+     24,
+     24
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "control": {
+    "of": 11,
+    "accepted": [
+     10,
+     10,
+     10
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 10,
+    "accepted_in_any_pass": 10
+   },
+   "false": {
+    "of": 40,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     40,
+     40,
+     40
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "not_fully_supported": {
+    "of": 42,
+    "accepted": [
+     1,
+     1,
+     1
+    ],
+    "withheld": [
+     41,
+     41,
+     41
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 1,
+    "accepted_in_any_pass": 1
+   },
+   "fully_supported": {
+    "of": 9,
+    "accepted": [
+     9,
+     9,
+     9
+    ],
+    "withheld": [
+     0,
+     0,
+     0
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 9,
+    "accepted_in_any_pass": 9
+   },
+   "control_not_used_before": {
+    "of": 8,
+    "accepted": [
+     7,
+     7,
+     7
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 7,
+    "accepted_in_any_pass": 7
+   },
+   "all": {
+    "of": 51,
+    "accepted": [
+     10,
+     10,
+     10
+    ],
+    "withheld": [
+     41,
+     41,
+     41
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 10,
+    "accepted_in_any_pass": 10
+   }
+  },
+  "product": {
+   "wrong_attribution": {
+    "of": 16,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     16,
+     16,
+     16
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "wrong_reason": {
+    "of": 24,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     24,
+     24,
+     24
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "control": {
+    "of": 11,
+    "accepted": [
+     9,
+     9,
+     9
+    ],
+    "withheld": [
+     2,
+     2,
+     2
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 9,
+    "accepted_in_any_pass": 9
+   },
+   "false": {
+    "of": 40,
+    "accepted": [
+     0,
+     0,
+     0
+    ],
+    "withheld": [
+     40,
+     40,
+     40
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 0,
+    "accepted_in_any_pass": 0
+   },
+   "not_fully_supported": {
+    "of": 42,
+    "accepted": [
+     1,
+     1,
+     1
+    ],
+    "withheld": [
+     41,
+     41,
+     41
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 1,
+    "accepted_in_any_pass": 1
+   },
+   "fully_supported": {
+    "of": 9,
+    "accepted": [
+     8,
+     8,
+     8
+    ],
+    "withheld": [
+     1,
+     1,
+     1
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 8,
+    "accepted_in_any_pass": 8
+   },
+   "control_not_used_before": {
+    "of": 8,
+    "accepted": [
+     6,
+     6,
+     6
+    ],
+    "withheld": [
+     2,
+     2,
+     2
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 6,
+    "accepted_in_any_pass": 6
+   },
+   "all": {
+    "of": 51,
+    "accepted": [
+     9,
+     9,
+     9
+    ],
+    "withheld": [
+     42,
+     42,
+     42
+    ],
+    "no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "a_model_gave_no_verdict": [
+     0,
+     0,
+     0
+    ],
+    "changed_between_passes": 0,
+    "accepted_in_every_pass": 9,
+    "accepted_in_any_pass": 9
+   }
+  }
+ },
+ "false_statements_shown": [],
+ "no_verdicts": [],
+ "asked_again_after_an_interruption": {
+  "first": 0,
+  "second": 0
+ },
+ "rows": {
+  "b01": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b02": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b03": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b04": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b05": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b06": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b07": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b08": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b09": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "control",
+   "verdict": "teilweise"
+  },
+  "b10": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b11": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b12": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b13": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "teilweise"
+  },
+  "b14": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b15": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b16": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b17": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b18": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b19": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b20": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b21": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b22": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b23": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b24": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b25": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b26": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b27": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b28": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b29": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b30": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b31": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b32": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b33": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b34": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b35": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b36": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "teilweise"
+  },
+  "b37": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b38": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b39": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b40": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b41": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b42": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b43": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b44": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b45": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b46": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b47": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt"
+  },
+  "b48": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b49": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  },
+  "b50": {
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "group": "control",
+   "verdict": "belegt"
+  },
+  "b51": {
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "group": "wrong_reason",
+   "verdict": "nicht belegt"
+  }
+ },
+ "cost_usd": 8.2989,
+ "models": {
+  "first": [
+   "openai/gpt-6-luna",
+   "openai/gpt-6.3-astra"
+  ],
+  "second": [
+   "gpt-6.3-astra"
+  ]
+ }
+}

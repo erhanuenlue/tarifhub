@@ -77,6 +77,8 @@ Routen des Produkts: Das Modell, das antwortet, läuft über die Claude API oder
 | Eintrag 13, Claude | erste Prüfung, drei Durchgänge | 7 Aussagen | 2 von 5, 2 von 7, 2 von 7; mit V1b 2 von 7 |
 | Eintrag 13, lokal | erste Prüfung, drei Durchgänge | 21 Aussagen | 6 von 17, 7 von 21, 7 von 21; mit V1b 1, 1 und 0 von 21 |
 | Eintrag 14 | ganze Freigabe, mit V1b | 35 Aussagen | 35 von 35, davon 34 durch die Prüfmodelle und 1 durch den Code |
+| Eintrag 16, nur die falschen Gründe | erste Prüfung, drei Durchgänge | 40 Aussagen | 0, 0 und 0 von 40, luna allein 1, 1 und 1, astra allein 0, 1 und 2; mit V1b 0, 0 und 0 von 40 |
+| Eintrag 16, alle nicht voll belegten | erste Prüfung, drei Durchgänge | 42 Aussagen | 2, 2 und 2 von 42, luna allein 3, 3 und 3, astra allein 2, 3 und 4; mit V1b 1, 1 und 1 von 42 |
 | Eintrag 25, Claude | erste Prüfung | 1 Aussage | 0 von 1; mit V1b nicht auswertbar |
 | Eintrag 25, lokal | erste Prüfung | 2 Aussagen | 0 von 2; mit V1b nicht auswertbar |
 | Eintrag 31, lokal, neues Modell | erste Prüfung | 7 Aussagen | 7 von 7; mit V1b in drei Durchgängen 2, 1 und 2 von 7 |
@@ -88,6 +90,9 @@ Passage. Im ersten Durchgang sind die Nenner kleiner, weil der Code einige Aussa
 
 Der Bogen aus Eintrag 25 enthält auch die zurückgehaltenen Aussagen. Die nicht voll belegten hielt dort schon die erste Prüfung
 zurück. V1b wurde zu keiner von ihnen gefragt, der Nenner ist 0. Darum steht dort «nicht auswertbar».
+
+Die Aussagen aus Eintrag 16 sind konstruiert und stammen nicht aus Antworten des Produkts. Ihre Zeilen stehen auf einer
+[eigenen Seite](2026-12-25-causal-judges.md) und lassen sich nicht mit den anderen vergleichen.
 
 Die drei Aussagen aus Eintrag 10 zeigen das Muster: Die Zahlen stimmten, aber die Aussage ging über die Passage hinaus.
 Eine setzte zwei verschiedene Angaben gleich, eine liess eine Einschränkung weg, und eine machte aus zwei getrennten
@@ -432,8 +437,24 @@ Erhan.
 
 - **Folge:** Damit liegt ein Referenzsatz für eine Lücke vor, die der Code nicht schliesst: Er prüft nicht, ob ein genannter
   Grund wirklich der Grund ist ([bekannte Grenze](2026-12-18-true-reason.md#known-limit-causal-support-constructed-214)).
-- **Grenzen:** Kein Prüfmodell wurde an diesen Aussagen gemessen. Sie sind konstruiert, ihre Anteile sagen nichts über die
-  Häufigkeit im Produkt.
+- **Grenzen:** Bis zum 25. Dezember wurde kein Prüfmodell an diesen Aussagen gemessen, seither steht das Ergebnis im Nachtrag. Die
+  Aussagen sind konstruiert, ihre Anteile sagen nichts über die Häufigkeit im Produkt.
+- **Nachtrag vom 25. Dezember 2026:** Die Prüfungen des Produkts lasen alle 51 Aussagen in drei Durchgängen. Der
+  [Plan](2026-12-25-causal-judges/plan.md) stand vor dem ersten Aufruf fest. Erhans Urteile sind die menschliche Referenz und unverändert.
+
+| Prüfung | Falsche Gründe angenommen, von 40 | Kontrollen zurückgehalten, von 11 |
+|---|---|---|
+| Code allein | 36 | 0 |
+| luna allein | 1, 1 und 1 | 1, 1 und 1 |
+| astra allein | 0, 1 und 2 | 0, 0 und 0 |
+| erste Prüfung, luna und astra | 0, 0 und 0 | 1, 1 und 1 |
+| zweite Prüfung V1b | 0, 0 und 0 | 1, 1 und 1 |
+| alle Prüfungen zusammen | 0, 0 und 0 | 2, 2 und 2 |
+
+  Alle zusammen liessen keinen der 40 falschen Gründe durch. Ein einzelnes Modell nahm 3 der 40 mindestens einmal an, und jedes Mal hielt eine
+  andere Prüfung die Aussage zurück. Von den 42 Aussagen, die Erhan nicht voll belegt fand, nahmen alle Prüfungen zusammen in jedem Durchgang
+  1 an, eine Kontrolle. Von den 2 zurückgehaltenen Kontrollen hatte er 1 voll und 1 teilweise belegt gefunden. Ein Beweis ist das nicht: Es
+  gilt für diese 40 Aussagen ([Evidenzseite](2026-12-25-causal-judges.md)).
 
 ## Freigaben und Quellen
 
@@ -1080,7 +1101,8 @@ Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fra
 
 ## Nachzählen
 
-Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
+Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
+25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
 Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung und die drei Bögen der Einträge 32 bis 34, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
