@@ -2962,19 +2962,30 @@ class _EvidenceFiles:
 
 def _printed_list(approved: holdout.Approved, sha256: str) -> list_check.PrintedList | None:
     """The entries of a list's PDF for one request: the document must be one the request's manifest serves and its lock lets
-    out, checked on every read; what is read of the hash-checked bytes is kept by their SHA-256. None: not readable, and
-    nothing is kept of a failed reading."""
-    served = DOCUMENTS.load(approved)[2].get(sha256)
-    if served is None or approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
+    out, and its file must hold the bytes of the SHA-256, checked on every request; what is read of those bytes is kept by it.
+    None: not readable, and nothing is kept of a failed reading."""
+    data = _present(approved, sha256)
+    if data is None:
         return None
     with _PRINTED_LOCK:
         if sha256 not in _PRINTED_LISTS:
             try:
-                data, _ = DOCUMENTS.verified(sha256, approved)
                 _PRINTED_LISTS[sha256] = list_check.read(data)
-            except (_Refusal, RuntimeError, OSError, ET.ParseError, subprocess.SubprocessError):
+            except (RuntimeError, OSError, ET.ParseError, subprocess.SubprocessError):
                 return None
         return _PRINTED_LISTS[sha256]
+
+
+def _present(approved: holdout.Approved, sha256: str) -> bytes | None:
+    """The hash-checked bytes of a document the request's manifest serves and its lock lets out, or None. The two files of the
+    list are compared only while both can be opened: a place shown must have an original behind its link."""
+    served = DOCUMENTS.load(approved)[2].get(sha256)
+    if served is None or approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
+        return None
+    try:
+        return DOCUMENTS.verified(sha256, approved)[0]
+    except _Refusal:
+        return None
 
 
 def _workbook_codes(data: bytes) -> set[str]:
@@ -3172,7 +3183,7 @@ def comparison_list_check(
     named = [(kind, files.document(kind, end)) for kind in ("full_list_xlsx", "full_list_pdf")] if asked else []
     both = tuple(list_check.File(kind, end, *served) for kind, served in named if served)
     printed, rows = None, _evidence_rows(approved)
-    if len(both) == 2:
+    if len(both) == 2 and _present(approved, both[0].sha256) is not None:
         printed = _printed_list(approved, both[1].sha256)
     return JSONResponse({
         "schema": list_check.SCHEMA,

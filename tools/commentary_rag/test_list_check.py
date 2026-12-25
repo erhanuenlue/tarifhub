@@ -355,6 +355,9 @@ def says(old: str, new: str, last: bool = False):
     {JULY: lambda f: {**f, "words": [*f["words"], *AFTER.split()]}},  # or its own twice
     {JANUARY: lambda f: {**f, "words": Files().held[JULY]["words"]}},  # January already printed it
     {COMMENTARY: lambda f: {**f, "page": 9}},  # the page is not read
+    {COMMENTARY: says("4.2", "4.3")},  # the section the page names is another one
+    {JANUARY: says("Einleitende", "Allgemeine")}, {JULY: says("Einleitende", "Allgemeine")},  # or the chapter
+    {COMMENTARY: lambda f: {**f, "words": SAYS.split() + [w for w in f["words"] if w != "aufgehoben."]}},  # it begins below the sentence
     {JANUARY: lambda f: None}, {JULY: lambda f: None}, {COMMENTARY: lambda f: None},
 ])
 def test_the_general_change_is_gone_when_a_page_prints_something_else(spoil) -> None:
@@ -436,6 +439,21 @@ def test_a_list_that_cannot_be_read_says_so_and_nothing_is_kept_of_it(lists, mon
     assert lists.get(ADDRESS, params={"position": "1006.00"}).json()["positions"] == [check("1006.00")]
     monkeypatch.setattr(lc, "page_words", broken)  # the bytes under a SHA-256 stay the same: they are read once
     assert lists.get(ADDRESS, params={"position": "1006.00"}).json()["positions"] == [check("1006.00")]
+
+
+@pytest.mark.parametrize("gone", [BOOK, PDF], ids=lambda f: f.kind)
+def test_a_file_that_was_read_and_is_gone_since_is_not_compared(lists, monkeypatch, gone) -> None:
+    """Its link would open nothing, and what the installation holds now was not compared."""
+    asked = {"position": ["1006.00", "1368.00"]}
+    assert [p["state"] for p in lists.get(ADDRESS, params=asked).json()["positions"]] == ["verglichen", "verglichen"]
+
+    def verified(sha, approved=None):
+        if sha == gone.sha256:
+            raise analyst_api._Refusal(503, "Quelle nicht verfügbar", "the file is not on this installation")
+        return sha.encode(), None
+
+    monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", verified)
+    assert lists.get(ADDRESS, params=asked).json()["positions"] == [{"position": p, "state": "nicht verglichen", "columns": []} for p in asked["position"]]
 
 
 @pytest.mark.parametrize("locked", ["edition", "document"])

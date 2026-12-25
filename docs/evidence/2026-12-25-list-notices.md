@@ -63,13 +63,27 @@ Five positions differ in two columns. [`results.json`](https://github.com/erhanu
 | The built page at 1440 and 390 px, all 174 questions and the six prepared ones | the notice at exactly the 30, at none of the six; 72 links opened with a mark; no sideways scrolling |
 | The 174 answers and both pairs, recorded before the first change and at the end | equal in JSON but for time and ID, and in visible text character by character |
 | Ten answers in eight shapes, with «Agent» and «Modell ordnet» as a scripted stand-in | 80 of 80 equal byte for byte |
+| The list of the stored runs of 20 December 2026 and all twelve | equal byte for byte |
 
 One position has its places on two pages: 6247.60 differs on page 760 and on page 761, and shows both. At 3349.00 the viewer could not mark two places of one page at once, so each has its own link.
 
-The general change is read from the originals each time the page is opened: page 4 of both PDFs and page 8 of the commentary. It is gone as soon as one of them prints another sentence.
+The general change is read from the originals each time the page is opened: page 4 of both PDFs and page 8 of the commentary. It is gone as soon as one of them prints another sentence, or
+another heading above it than the one the page names.
 
 **Lasting tests** run in CI on recorded pages: `test_list_check.py`, `list-notices.test.tsx` and `list-notices.spec.ts`. **CI cannot see** the originals: whether the recorded pages are what the BAG
 prints, the other positions, and the real marks. `scripts/check.py` and `scripts/look.mjs` check that on a machine that has them.
+
+## Independent review
+
+Codex reviewed the diff `2e396729..804a0ab5` of PR #270 once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0). It compared all 1280 positions itself and found the same 76
+positions, 81 cells and 30 notices, all tax points equal, also at page breaks and under two labels on one line. It found nothing of this in an answer and no P1. It did not run the test suites. Its two P2:
+
+| Finding | What became of it |
+|---|---|
+| a PDF that was read once and is gone later still gave «verglichen», with a link that opens nothing | corrected: both files are checked on every request, else the line that says nothing was compared |
+| the general change names section 4.2 and chapter 1, but only the sentences were checked | corrected: the page has to print the heading above its sentence |
+
+Six new tests failed before the correction. No count on this page and no answer changed with it. The recheck of the correction stands in the pull request.
 
 ## Limits
 

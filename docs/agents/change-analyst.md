@@ -565,7 +565,8 @@ The page asks for it after the answer (`ListNotices.tsx`) and once with the list
 - Nothing of it enters an evidence answer, an approval or the store. The answer never waits for it, and a request that fails says «konnten nicht verglichen werden».
 - An entry of the PDF is compared only when it was read whole: its number, its tax points and every label once and in order. Never make a reading more tolerant
   without a printed page that needs it: a wrong reading must not look like two equal texts.
-- The first request after a start reads the whole PDF (about 3 s); what was read is kept by the file's SHA-256, a failed reading is not kept.
+- The first request after a start reads the whole PDF (about 3 s); what was read is kept by the file's SHA-256, a failed reading is not kept. That both files
+  are there with their SHA-256 is checked on every request.
 - The texts of the notice and of the general change are Erhan's (`lib/list-check.ts`, `GENERAL` in `list_check.py`). To change a word, ask him.
 
 ```bash

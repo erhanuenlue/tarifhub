@@ -181,7 +181,7 @@ def record() -> int:
     order = sorted(set(starts.values())) + [len(printed.pages) + 1]
     pages = sorted({n for p in RECORDED for n in range(starts[p], order[order.index(starts[p]) + 1])})
     general = {}
-    for kind, edition, page, _, _ in lc.GENERAL:
+    for kind, edition, page, *_ in lc.GENERAL:
         sha = approved.document(kind, edition)[0]
         general[f"{kind}/{edition}"] = {"sha256": sha, "page": page, "words": approved.words(sha, page)}
     body = {

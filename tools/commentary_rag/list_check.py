@@ -19,7 +19,7 @@ order, and the workbook holds its row with every column. Anything else is «nich
 two equal texts.
 
 ``general_change`` is the one statement that changed between January and July 2026 and belongs to no position. It is given only
-while the PDFs of both editions and the commentary print the quoted sentences at the named pages.
+while the PDFs of both editions and the commentary print the quoted sentences at the named pages, under the named headings.
 """
 
 from __future__ import annotations
@@ -565,12 +565,14 @@ def check(position: str, printed: PrintedList | None, row: Row | None, files: tu
 # --------------------------------------------------------------------------- #
 
 _REFERENCE = "Einzig für das ärztliche Praxislaboratorium kann für gewisse, in der Analysenliste bezeichnete Analysen, ein Tarif nach {} festgesetzt werden (Art. 52 Abs. 3 KVG)."
-#: what stands where: the document, its edition, its page, the sentence it has to print, and one it may not print
+_CHAPTER = "1. Einleitende Bemerkungen"
+#: what stands where: the document, its edition, its page, the heading the page has to print above the sentence, the sentence, and
+#: one it may not print
 GENERAL = (
-    ("full_list_pdf", "2026-01-01", 4, _REFERENCE.format("den Artikeln 46 und 48 KVG"), _REFERENCE.format("Artikel 46 KVG")),
-    ("full_list_pdf", "2026-07-01", 4, _REFERENCE.format("Artikel 46 KVG"), _REFERENCE.format("den Artikeln 46 und 48 KVG")),
+    ("full_list_pdf", "2026-01-01", 4, _CHAPTER, _REFERENCE.format("den Artikeln 46 und 48 KVG"), _REFERENCE.format("Artikel 46 KVG")),
+    ("full_list_pdf", "2026-07-01", 4, _CHAPTER, _REFERENCE.format("Artikel 46 KVG"), _REFERENCE.format("den Artikeln 46 und 48 KVG")),
     (
-        "commentary_pdf", "2026-07-01", 8,
+        "commentary_pdf", "2026-07-01", 8, "4.2 Artikel 28 Absatz 3 KLV",
         "In diesem Rahmen wurde Artikel 48 KVG aufgehoben. Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden.",
         None,
     ),
@@ -579,14 +581,16 @@ GENERAL = (
 
 def general_change(files: ea.Originals, start: str, end: str, changed: int) -> dict | None:
     """The reference that changed in chapter 1 of the list and belongs to no position, with its three places, or None: each
-    page is read when this is asked, and has to print its sentence once, and the other edition's not at all."""
+    page is read when this is asked, and has to print the heading the console names, once and above its sentence, that sentence
+    once, and the other edition's not at all."""
     if (start, end) != (GENERAL[0][1], GENERAL[1][1]):
         return None
     places = []
-    for kind, edition, page, sentence, other in GENERAL:
+    for kind, edition, page, heading, sentence, other in GENERAL:
         served = files.document(kind, edition)
         words = files.words(served[0], page) if served else None
-        if words is None or len(evidence_cut.spelled(words, sentence)) != 1 or (other and evidence_cut.spelled(words, other)):
+        above, at = (evidence_cut.spelled(words or [], text) for text in (heading, sentence))
+        if len(above) != 1 or len(at) != 1 or above[0] > at[0] or (other and evidence_cut.spelled(words, other)):
             return None
         places.append({"text": sentence, "source": _on_page(File(kind, edition, *served), page, sentence, 0).model_dump(mode="json")})
     before, after, commentary = places
