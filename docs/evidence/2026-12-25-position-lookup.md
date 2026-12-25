@@ -127,6 +127,9 @@ The recheck by the same model at the same effort covered the correction alone (`
 
 **CI cannot see** that these four are the only ones, nor the real marks: `check.py` and `look.mjs` check both on a machine that has the originals. The rule and its controls run in CI on recorded pages and rows of the four numbers.
 
+**Independent review.** Codex reviewed this change once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0), on `f2cc4f22..c9605545` of PR #272, and reported no finding. It compared all 1280 positions before and after and tried the
+sentences with recorded responses, not in a browser. So nothing was corrected after it, and no finding is open.
+
 ## Limits
 
 - **«Unverändert» speaks of these two editions only**, not of an earlier or a later one.
