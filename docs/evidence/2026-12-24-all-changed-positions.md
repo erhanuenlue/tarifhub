@@ -1,5 +1,9 @@
 # 24 December 2026 · An answer to every changed position
 
+*Note of 25 December 2026: the answers now begin with what changed, in a new approvals file that takes this one's place
+([25 December](2026-12-25-short-answers.md)). This page and its folder stay as the record of 24 December. The commands at its end repeat its results at
+commit `cb954a80`.*
+
 **Result.** The product page `/change-analyst` now answers a question about each of the 174 positions that changed between the Analysenliste of
 1 January and of 1 July 2026. Until now it could do so for four. Every answer is built by code from official values and from sentences of the BAG
 commentary that Erhan approved. No model writes or chooses anything in it.

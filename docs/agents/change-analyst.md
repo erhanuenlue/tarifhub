@@ -382,7 +382,7 @@ know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence:
 The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first; below them the reader picks any
 changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
 (`evidence_questions.py`: groups by what changed, read from the stored briefs, and the note on 6299.50, whose correction stands in the
-PDF alone). `POST /api/v1/evidence-answers` with
+PDF alone; it names its cells, its pages and the number of changes, and stands only while all of them hold). `POST /api/v1/evidence-answers` with
 `{"comparison": "<key>", "positions": ["4700.00", "1368.00"]}` builds revision 1 (values, texts, approved sentences,
 fixed notices) from the stored comparison, its index revision and the checked originals; `POST
 /api/v1/evidence-answers/<answer_id>/search` adds the simple search's ranks as revision 2 (one hybrid ranking of 10
@@ -402,7 +402,7 @@ bridge still holds and the search in the original (`find`) stay on the stored te
 remarks column names the amendment PDF's row next to the two workbooks when the brief confirmed it for the edition.
 
 The answer begins with `overview` (`evidence_answer._overview`): per asked position with a confirmed value its name, and
-statements in seven fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
+statements in fixed forms, each with the approvals it rests on and its originals. The server derives them from the answer's
 own cards, the console draws them and computes nothing. A stored answer has no `overview` and is drawn as before.
 
 | Form | Says | Comes from |
@@ -413,12 +413,15 @@ own cards, the console draws them and computes nothing. A stored answer has no `
 | `offset` | the increase offsets the other position's reduction | one approved sentence that states both steps |
 | `total` | what the laboratory receives, before and after | that sentence and the one that states the total before |
 | `evaluation` | until when the tariff stays in evaluation | an approved sentence of the role `folge` |
+| the nine forms of `evidence_forms.WORDING` | what exactly one kind of change is | the two cells, or the tariff and the commentary's table, and an approved form (below) |
 
 - `STATEMENT_FORMS` is a closed list with one pattern each, the same in `evidence_answer.py` and `lib/evidence.ts`; both schemas refuse
   any other text, a computed statement (`COMPUTED_FORMS`) without «berechnet», and one that names too few or no shown approvals.
 - The date of a change comes only from an approved sentence bound to that change. Without it the change stands undated.
+- Of one position the tariff stands first, then what changes in substance, then, set apart, corrections and what concerns the workbook alone
+  (`evidence_forms.EDITORIAL`). `text_changed` stays where a change is no approved form.
 - A pattern matches the whole sentence of the commentary, so a negation, a condition or an exception gives no statement. Never loosen
-  one with `.*`, and never write a statement or a pattern for one position. A sentence worded otherwise stands below as always.
+  one with `.*`, and never write a statement or a pattern for one position. The same holds for the rules of `evidence_forms.py`. A sentence worded otherwise stands below as always.
 - `offset` and `total` need every number of the sentence to equal the official values. Two asked positions have to be the pair of the
   sentence. For one asked position the other's brief is read (`_evidence_companion`, the same check of currency); stale or missing,
   both stay away.
@@ -455,7 +458,7 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   script may transfer his ticks: it checks the file's SHA-256 and each entry's position, checksum and text hash, sets exactly the
   boxes named and writes nothing at a mismatch. Never add, drop or repair a tick.
 - The roles in the order shown: `grund`, `beschreibung`, `inkrafttreten`, `folge`, `vorgeschichte` for a position; `zusammenhang`,
-  `vorgeschichte` for a pair. `beschreibung` is offered by the second file only, never by the sheet. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
+  `vorgeschichte` for a pair. `redaktionell` stands behind `beschreibung`. Both are offered by the second file only, never by the sheet. `evidence_answer.py` and `apps/tarifguard/lib/evidence.ts` hold the same list.
 - Within a role the sentences stand in the order of the commentary (page, section, passage, start), not of the rows. One exception: the
   reasons of a changed value begin with the sentence that names the position and both its values; those after it follow, then those
   before it (`_own_step_first`).
@@ -488,9 +491,10 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 
 ### The other 170 changed positions: the second approvals file
 
-`docs/evidence/2026-12-24-all-changed-positions/approvals.json` stands beside the first file. `_evidence_approvals` reads both and
+`docs/evidence/2026-12-25-short-answers/approvals.json` stands beside the first file. It holds the rows and notices of 24 December unchanged and what
+Erhan decided on 25 December; the folder of 24 December stays as the record of that day. `_evidence_approvals` reads both and
 `evidence_answer.merged` joins them; `TARIFHUB_EVIDENCE_APPROVALS` replaces both. Never edit it by hand: `scripts/build_approvals.py` of that
-folder writes it from Erhan's two sheets and his answers, and stops where a row does not hold in the sources. The API reads only the file whose
+folder writes it from Erhan's three sheets, his answers and his message, and stops where a row does not hold in the sources. The API reads only the file whose
 SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decision, pin the one the script prints.
 
 - The second file may name no position of the first in a row, a notice or a target. The one exception: two rows replace Z26 and Z28, equal in
@@ -509,13 +513,30 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
 - An empty cell is shown as «(leer)» only where the workbook holds the cell without a value and the brief says so too. A missing cell or row stays
   unconfirmed.
 
+- `forms` holds the approved statements at the top: per form its exact wording with named slots, its positions, the status, and the source where Erhan worded it
+  himself. A statement needs its form approved for the position (`granted`: the wording has to equal `evidence_forms.WORDING`) and a rule that fits the change
+  exactly. Otherwise `text_changed` stays. To change a word, ask Erhan, change `WORDING` and `STATEMENT_FORMS` in `lib/evidence.ts` together, rebuild and pin.
+- Two refusals stay on record as `nicht zeigen` beside his own wording (P13, P14). Never show or repair them.
+- What restricts a statement stands in the same element of the JSON and of the page, never in a closed part: the condition in the text of `reference_edition`, the
+  `note` of an `sr_number`, the `list_text` below the sentence on PlGF, the `note` of the role `redaktionell`. Where one part does not hold, neither is shown.
+- Position numbers are a set (`evidence_forms.position_sets`). Never name a changed run of words that holds one, in no column, and never write «ersetzt» or an arrow
+  between two numbers.
+- A new position shows Limitationen, Kumulierbarkeit and Bemerkungen verbatim at the top and every other filled cell of its row closed. `READABLE_COLUMNS` decides
+  only which text changes are offered.
+- `evidence_coverage.py` walks through every passage of the commentary and shares no list with the answers. If it reports a place, put the sentence before Erhan;
+  never teach the check to pass over it.
+- The six prepared answers are recorded in `evidence_prepared.json` and `apps/tarifguard/tests/fixtures/prepared-answers.json`. Only a new judgement of Erhan's changes
+  them. A rule that would change one of the six gives way.
+
 ```bash
-D=docs/evidence/2026-12-24-all-changed-positions
-scripts/analyst python $D/scripts/build_approvals.py --check              # the committed file is what his answers give, and every row holds
+N=docs/evidence/2026-12-25-short-answers
+scripts/analyst python $N/scripts/build_approvals.py --check              # the committed file is what his answers give, and every row holds
 scripts/analyst python tools/commentary_rag/evidence_fixtures.py changed  # tools/commentary_rag/evidence_changed.json for the tests
-scripts/analyst python $D/scripts/ask_all.py /tmp/answers.json            # all 174 answers, both pairs and the negative controls
-python3 $D/scripts/oracle.py /tmp/answers.json <store.db> --write $D/results.json   # standard library only, reads the originals itself
-python3 $D/scripts/mutate.py /tmp/answers.json <store.db>                 # does the oracle see a wrong answer?
+scripts/analyst python $N/scripts/ask_all.py answers /tmp/answers.json    # all 174 answers and both pairs
+scripts/analyst python $N/scripts/ask_all.py controls /tmp/controls.json  # the negative controls
+python3 $N/scripts/oracle.py /tmp/answers.json /tmp/controls.json <store.db> --write $N/results.json   # standard library only, reads the originals itself
+python3 $N/scripts/mutate.py /tmp/answers.json <store.db>                 # does the oracle see a wrong answer?
+scripts/analyst python $N/scripts/prove_rules.py /tmp/answers.json        # the rules with one position, tried on the rest of both workbooks
 ```
 
 The oracle shares no code with `evidence_answer.py`. Keep it so, and never adjust it to an answer: name the cause of a difference instead.
