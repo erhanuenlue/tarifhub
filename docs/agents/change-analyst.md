@@ -560,13 +560,15 @@ compares them for the edition the comparison ends with: with one or more `?posit
 differ, both texts with their places, or the state `nicht verglichen`; the general change of the list stands in every response.
 The page asks for it after the answer (`ListNotices.tsx`) and once with the list of positions (`GeneralChangeView.tsx`).
 
-The same route says of any position number what the four files of both editions prove (`status`): `unverändert`, `nicht in der Liste`, `nicht prüfbar`,
-`nur im PDF geändert`, `offen`, or what the stored comparison holds of it. The page asks for it when the search is exactly one number that is not among the
+The same route says of any position number what the four files of both editions prove (`status`): `unverändert`, `nicht in der Liste`, `keine Position`,
+`nicht prüfbar`, `nur im PDF geändert`, `offen`, or what the stored comparison holds of it. The page asks for it when the search is exactly one number that is not among the
 changed ones (`NumberLookup.tsx`).
 
 - «Unverändert» has a stricter rule than the notice: every filled cell and every word of the printed entry. Never loosen it. The stored comparison calls
   `unchanged` a position whose text alone changed, so its own word never means «unverändert».
-- `offen` has no confirmed sentence, so the page shows nothing: four numbers stand in a file without being a position (2520.00, 2610.00, 6225.56, 6230.61).
+- `keine Position` is a number that no file holds as a position and that both editions print at the same place (2520.00, 2610.00, 6225.56, 6230.61). `stands_at`
+  gives the positions and the column. A rule decides it (`_no_position`): never name a number in it, and leave every mixture `offen`.
+- `offen` and a request that failed have a sentence each and no link. Only `nur im PDF geändert` without the approved note has none, and the place stays empty.
 
 - One rule for all positions, in the head of `list_check.py`. Never add an exception for a position, and never adjust the rule to a result: look at the
   printed page and name the cause.

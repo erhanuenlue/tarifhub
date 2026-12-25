@@ -96,10 +96,145 @@
   "1281.09": "nicht in der Liste"
  },
  "printed_but_no_position": {
-  "2520.00": "offen",
-  "2610.00": "offen",
-  "6225.56": "offen",
-  "6230.61": "offen"
+  "2520.00": {
+   "state": "keine Position",
+   "positions": [
+    "6400.66",
+    "6401.66"
+   ],
+   "column": "TP",
+   "places": [
+    "2026-01-01, PDF, page 909",
+    "2026-01-01, PDF, page 917",
+    "2026-07-01, PDF, page 916",
+    "2026-07-01, PDF, page 924"
+   ],
+   "controls": {
+    "gone from its place": {
+     "offen": 2
+    },
+    "a longer number in its place": {
+     "offen": 2
+    },
+    "one more place in the workbook": {
+     "offen": 2
+    },
+    "one more place in the PDF": {
+     "offen": 2
+    },
+    "a row of the workbook": {
+     "offen": 2
+    },
+    "an entry of the PDF": {
+     "offen": 2
+    },
+    "a file that cannot be read": {
+     "nicht prüfbar": 4
+    }
+   }
+  },
+  "2610.00": {
+   "state": "keine Position",
+   "positions": [
+    "6230.60"
+   ],
+   "column": "TP",
+   "places": [
+    "2026-01-01, PDF, page 715",
+    "2026-07-01, PDF, page 716"
+   ],
+   "controls": {
+    "gone from its place": {
+     "offen": 2
+    },
+    "a longer number in its place": {
+     "offen": 2
+    },
+    "one more place in the workbook": {
+     "offen": 2
+    },
+    "one more place in the PDF": {
+     "offen": 2
+    },
+    "a row of the workbook": {
+     "offen": 2
+    },
+    "an entry of the PDF": {
+     "offen": 2
+    },
+    "a file that cannot be read": {
+     "nicht prüfbar": 4
+    }
+   }
+  },
+  "6225.56": {
+   "state": "keine Position",
+   "positions": [
+    "6225.60"
+   ],
+   "column": "Limitationen",
+   "places": [
+    "2026-01-01, workbook, cell I1083",
+    "2026-07-01, workbook, cell I1084"
+   ],
+   "controls": {
+    "gone from its place": {
+     "offen": 2
+    },
+    "a longer number in its place": {
+     "offen": 2
+    },
+    "one more place in the workbook": {
+     "offen": 2
+    },
+    "one more place in the PDF": {
+     "offen": 2
+    },
+    "a row of the workbook": {
+     "offen": 2
+    },
+    "an entry of the PDF": {
+     "offen": 2
+    },
+    "a file that cannot be read": {
+     "nicht prüfbar": 4
+    }
+   }
+  },
+  "6230.61": {
+   "state": "keine Position",
+   "positions": [
+    "6232.56"
+   ],
+   "column": "Kumulierbarkeit",
+   "places": [
+    "2026-01-01, workbook, cell K1091",
+    "2026-07-01, workbook, cell K1092"
+   ],
+   "controls": {
+    "gone from its place": {
+     "offen": 2
+    },
+    "a longer number in its place": {
+     "offen": 2
+    },
+    "one more place in the workbook": {
+     "offen": 2
+    },
+    "one more place in the PDF": {
+     "offen": 2
+    },
+    "a row of the workbook": {
+     "offen": 2
+    },
+    "an entry of the PDF": {
+     "offen": 2
+    },
+    "a file that cannot be read": {
+     "nicht prüfbar": 4
+    }
+   }
+  }
  },
  "unchanged_with_a_notice": {
   "count": 46,

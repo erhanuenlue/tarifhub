@@ -1,6 +1,7 @@
 """The status of every position number in the two editions of the stored comparison, the controls, and the reading notes.
 
-    python <this file> run <results.json>    all 1280 positions, 50 numbers that do not exist, the controls; exit 1 at a deviation
+    python <this file> run <results.json>    all 1280 positions, 50 numbers that do not exist, the four that a file prints without
+                                             their being a position, the controls; exit 1 at a deviation
     python <this file> record                the recorded pages and rows of the tests, and the console's fixtures
 
 ``run`` compares what the product says (tools/commentary_rag/list_check.py, through the API) with erwartet.json beside this
@@ -38,11 +39,19 @@ START, END = "2026-01-01", "2026-07-01"
 PAGES = REPO / "tools" / "commentary_rag" / "position_lookup_pages.json"
 FIXTURES = REPO / "apps" / "tarifguard" / "tests" / "fixtures"
 LISTS, CONSOLE, NOTES = FIXTURES / "list-check.json", FIXTURES / "position-lookup.json", FIXTURES / "reading-notes.json"
-# unchanged, unchanged with a notice, in no file, changed in the PDF alone, and two numbers a file prints that are no position
-LOOKED_UP = ["1021.00", "3451.00", "1999.00", "6299.50", "2610.00", "6225.56"]
+# the four numbers that are no position and that a file prints: per number the column and per edition each position with its page or
+# cell. Counted outside this repository by other code, like erwartet.json, and never an input of the product
+PRINTED = {
+    "2520.00": ("TP", {START: {"6400.66": 909, "6401.66": 917}, END: {"6400.66": 916, "6401.66": 924}}),
+    "2610.00": ("TP", {START: {"6230.60": 715}, END: {"6230.60": 716}}),
+    "6225.56": ("Limitationen", {START: {"6225.60": "I1083"}, END: {"6225.60": "I1084"}}),
+    "6230.61": ("Kumulierbarkeit", {START: {"6232.56": "K1091"}, END: {"6232.56": "K1092"}}),
+}
+# unchanged, unchanged with a notice, in no file, changed in the PDF alone, and those four
+LOOKED_UP = ["1021.00", "3451.00", "1999.00", "6299.50", *PRINTED]
 # unchanged, changed in the workbook alone, unchanged with a notice, a position whose workbook text names 6225.56, one of 2610.00
-# tax points over two pages, and the one changed in the PDF alone
-RECORDED = ["1021.00", "1762.00", "3451.00", "6225.60", "6230.60", "6299.50"]
+# tax points over two pages, the one changed in the PDF alone, one whose workbook text names 6230.61, and the two of 2520.00
+RECORDED = ["1021.00", "1762.00", "3451.00", "6225.60", "6230.60", "6299.50", "6232.56", "6400.66", "6401.66"]
 
 
 def questions() -> list[str]:
@@ -102,7 +111,7 @@ def opened(position: str, sources: list[dict]) -> list[str]:
     for s in sources:
         address = f"sources/{s['document_sha256']}"
         if s["mode"] == "cells":
-            cells = {c["cell"]: c for c in get(f"{address}/cells", position=position, cell=s["cells"])["cells"]}
+            cells = {c["cell"]: c for c in get(f"{address}/cells", position=s["position"], cell=s["cells"])["cells"]}
             if not all(cells.get(c, {}).get("raw") for c in s["cells"]):
                 problems.append(f"{position}: a cell opens empty")
         elif len(get(f"{address}/pages/{s['page']}", mode="text", find=s["find"], occurrence=s["occurrence"])["boxes"]) != 1:
@@ -188,11 +197,101 @@ def rounded(held: dict, known: set[str]) -> list[str]:
     return sorted({m[1] for text in stored if (m := re.match(r"(\d{4}\.\d{2})\d+$", text))} - known)
 
 
+def standing(number: str, found: dict, held: dict) -> list[str]:
+    """What the product says of one of the four numbers otherwise than counted: the state, the positions, the column, and per place a
+    link to exactly that cell, or to that page with its mark on exactly the printed tax points of the position."""
+    column, at = PRINTED[number]
+    wanted = [(of, position, place) for of in (START, END) for position, place in at[of].items()]
+    if (found["state"], found["stands_at"]) != (lc.NO_POSITION, {"positions": list(at[START]), "column": column}):
+        return [f"{number}: {found['state']}, {found['stands_at']}"]
+    if [(s["edition"], s["page"] or s["cells"][0]) for s in found["sources"]] != [(of, place) for of, _, place in wanted]:
+        return [f"{number}: other places"]
+    problems = opened(number, found["sources"])
+    for s, (of, position, place) in zip(found["sources"], wanted, strict=True):
+        if s["mode"] == "cells":
+            ref, text = held[of].rows[position][column]
+            right = (s["kind"], s["position"], s["cells"]) == ("full_list_xlsx", position, [ref]) and number in text
+        else:
+            words = held[of].printed.pages[place - 1]
+            hit, boxes = analyst_api.mark_text(words, s["find"][0], occurrence=s["occurrence"])
+            points = [w.word for w in held[of].printed.entries[position].columns["TP"].words]
+            right = s["kind"] == "full_list_pdf" and hit and [w for w in words if w[1:] in boxes] == points and [w[0] for w in points] == [number]
+        if not right:
+            problems.append(f"{number}: the link to {place} opens something else")
+    return problems
+
+
+def otherwise(number: str, held: dict) -> dict[str, list[tuple]]:
+    """Per control both editions with one thing about the number changed in memory, once in each edition."""
+    column, at = PRINTED[number]
+    out: dict[str, list[tuple]] = collections.defaultdict(list)
+    for of in (START, END):
+        was = held[of]
+        (position, place), free = next(iter(at[of].items())), len(was.printed.pages)
+
+        def put(what: str, row: tuple[str, dict] | None = None, page: tuple[int, list] | None = None, was: lc.Edition = was, of: str = of) -> None:
+            pages = list(was.printed.pages)
+            if page:
+                pages[page[0] - 1] = page[1]
+            changed = lc.Edition(was.files, {**was.rows, row[0]: row[1]} if row else was.rows, lc.PrintedList(pages, lc.entries(pages)) if page else was.printed)
+            out[what].append((changed, held[END]) if of == START else (held[START], changed))
+
+        for what, instead in (("gone from its place", "1000.01"), ("a longer number in its place", f"{number}1")):
+            if column == "TP":
+                put(what, page=(place, [(instead, *w[1:]) if w[0] == number else w for w in was.printed.pages[place - 1]]))
+            else:
+                row = {**was.rows[position], column: (place, was.rows[position][column][1].replace(number, instead))}
+                rows = {code: row if bag == position else kept for code, kept in was.rows.items() for bag in [analyst_api.change_brief.bag_code(code)]}
+                changed = dataclasses.replace(was, rows=rows)
+                out[what].append((changed, held[END]) if of == START else (held[START], changed))
+        same = was.rows["1021.00"]
+        entry = was.printed.entries["1021.00"].number[0]
+        put("one more place in the workbook", row=("1021.00", {**same, "Bemerkungen": (same["Bemerkungen"][0], f"siehe {number}")}))
+        put("one more place in the PDF", page=(entry, [*was.printed.pages[entry - 1], (number, 300.0, 700.0, 330.0, 710.0)]))
+        put("a row of the workbook", row=(number, same))
+        put("an entry of the PDF", page=(free, [(number, *w[1:]) if w[0] == "1021.00" else w for w in was.printed.pages[entry - 1]]))
+    return out
+
+
+def printed() -> tuple[dict, list[str]]:
+    """The numbers that a file prints without their being a position, which are those four and no others, and what is said of them
+    after each control."""
+    held = {of: edition(of) for of in (START, END)}
+    texts = [t or "" for of in (START, END) for row in held[of].rows.values() for _, t in row.values()]
+    texts += [w[0] for of in (START, END) for page in held[of].printed.pages for w in page]
+    numbers = {n for t in texts for n in re.findall(r"(?<![0-9])[0-9]{4}\.[0-9]{2}(?![0-9])", t)}
+    others = numbers - {p for of in (START, END) for p in held[of].rows} - set(PRINTED)
+    out, problems = {}, [f"{n}: a file prints it, it is no position, and it is not one of the four" for n in sorted(others)]
+    said, _ = looked_up([*PRINTED])
+    for number in PRINTED:
+        found = said[number]
+        problems += standing(number, found, held)
+        after = {what: [lc.status(number, None, editions, analyst_api._marks)["state"] for editions in both] for what, both in otherwise(number, held).items()}
+        after["a file that cannot be read"] = []
+        out[number] = {
+            "state": found["state"], **(found["stands_at"] or {}),
+            "places": [f"{s['edition']}, " + (f"PDF, page {s['page']}" if s["page"] else f"workbook, cell {s['cells'][0]}") for s in found["sources"]],
+            "controls": after,
+        }
+    present = analyst_api._present
+    for file in (f for of in (START, END) for f in held[of].files):
+        analyst_api._present = lambda approved, sha256, gone=file.sha256: None if sha256 == gone else present(approved, sha256)
+        for number, found in looked_up([*PRINTED])[0].items():
+            out[number]["controls"]["a file that cannot be read"].append(found["state"])
+    analyst_api._present = present
+    for number, body in out.items():
+        for what, states in body["controls"].items():
+            if set(states) != {lc.UNREADABLE if what.startswith("a file") else lc.OPEN}:
+                problems.append(f"{number}: {what}, and it says {states}")
+        body["controls"] = {what: dict(collections.Counter(states)) for what, states in body["controls"].items()}
+    return out, problems
+
+
 def run(target: Path) -> int:
     """The status of all positions against the second opinion, the numbers that do not exist, every place, and the controls."""
     wanted = json.loads((HERE.parent / "erwartet.json").read_text(encoding="utf-8"))["positionen"]
-    pool = ProcessPoolExecutor(4)
-    ours = pool.submit(looked_up, sorted(wanted))
+    pool = ProcessPoolExecutor(5)
+    ours, four = pool.submit(looked_up, sorted(wanted)), pool.submit(printed)
     shares = [pool.submit(controls_of, [(n, p) for n, p in enumerate(p for p, v in wanted.items() if v["status"] == "unverändert") if n % 3 == k]) for k in range(3)]
     status, notices = ours.result()
     reading, note_problems = notes()
@@ -219,8 +318,8 @@ def run(target: Path) -> int:
     problems += [f"{p}: {s['state']} instead of nowhere" for p, s in absent.items() if s["state"] != lc.ABSENT or s["designation"] or s["sources"]]
     near, _ = looked_up(remainders)
     problems += [f"{p}: {s['state']}, and only a rounding remainder begins like it" for p, s in near.items() if s["state"] != lc.ABSENT]
-    named = {p: s["state"] for p, s in looked_up(["2520.00", "2610.00", "6225.56", "6230.61"])[0].items()}
-    problems += [f"{p}: said to be in no file, and one prints it" for p, state in named.items() if state != lc.OPEN]
+    named, printed_problems = four.result()
+    problems += printed_problems
 
     controls: collections.Counter = collections.Counter()
     for position, what, state in (one for share in shares for one in share.result()):

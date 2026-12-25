@@ -97,7 +97,7 @@ const CHANGED_POSITIONS = new Set(QUESTION_LIST.groups.flatMap((g) => g.position
 /** This mock has no files: of any other number it says that it could not be checked, never that it is unchanged or in no file. */
 const statusOf = (position) =>
   LOOKUP.status[position] ?? {
-    position, state: CHANGED_POSITIONS.has(position) ? "geändert" : "nicht prüfbar", designation: null, tax_points: null, sources: [],
+    position, state: CHANGED_POSITIONS.has(position) ? "geändert" : "nicht prüfbar", designation: null, tax_points: null, sources: [], stands_at: null,
   };
 const comparedFiles = (position) =>
   LIST_CHECK.positions[position] ?? LOOKUP.positions[position] ?? { position, state: "nicht verglichen", columns: [] };
@@ -143,6 +143,8 @@ const EVIDENCE_SOURCES = [
     source.mode === "cells"
       ? [["TP", s.tax_points], ["Bezeichnung", s.designation]].map(([column, text], i) => ({ source: { ...source, cells: [source.cells[i]] }, card: { kind: "cell", column, text } }))
       : [{ source, card: null }])),
+  // and of a number that is no position the places that print it; of a cell's text this mock knows the number alone
+  ...Object.values(LOOKUP.status).filter((s) => s.stands_at).flatMap((s) => s.sources.map((source) => ({ source, card: { kind: "cell", column: s.stands_at.column, text: s.position } }))),
   ...Object.values(READING_NOTES.notes).flat().flatMap((n) => n.sources.map(({ source }) => ({ source, card: null }))),
 ];
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");

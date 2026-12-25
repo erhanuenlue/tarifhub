@@ -106,19 +106,51 @@ for (const width of [1280, 390]) {
       }
     });
 
-    test("a look-up that fails leaves its place empty and the search as it was", async ({ page }) => {
+    test("a number that a file prints without its being a position says where, and opens each place", async ({ page }) => {
+      const none = (number: string) => `${number} ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position.`;
+      const pdf = (n: number, of: string) => `Analysenliste (PDF), 1. ${of} 2026, S. ${n}`;
+      const cell = (ref: string, of: string) => `Analysenliste (Arbeitsmappe), 1. ${of} 2026, Zelle ${ref}`;
+      for (const [number, says, links] of [
+        ["2520.00", "Im PDF steht «2520.00» als Taxpunkte bei 6400.66 und 6401.66.", [pdf(909, "Januar"), pdf(917, "Januar"), pdf(916, "Juli"), pdf(924, "Juli")]],
+        ["2610.00", "Im PDF steht «2610.00» als Taxpunkte bei 6230.60.", [pdf(715, "Januar"), pdf(716, "Juli")]],
+        ["6225.56", "In der Excel-Datei steht «6225.56» in der Spalte «Limitationen» von 6225.60, im PDF nicht.", [cell("I1083", "Januar"), cell("I1084", "Juli")]],
+        ["6230.61", "In der Excel-Datei steht «6230.61» in der Spalte «Kumulierbarkeit» von 6232.56, im PDF nicht.", [cell("K1091", "Januar"), cell("K1092", "Juli")]],
+      ] as const) {
+        await page.getByTestId("picker-search").fill(number);
+        const status = page.getByTestId("list-status");
+        await expect(status.getByRole("status")).toHaveText(`${none(number)} ${says}`);
+        await expect(status).toHaveAttribute("data-state", "keine Position");
+        await expect(status.getByText(SCOPE)).toHaveCount(0);
+        await openAll(page, "list-status", [...links]);
+        await sound(page);
+      }
+    });
+
+    test("a look-up that fails or cannot be read says so, and the number typed again is asked again", async ({ page }) => {
       let release = () => undefined as void;
       const held = new Promise<void>((resolve) => (release = resolve));
+      let answer: "fails" | "is unreadable" | "is right" = "fails";
       await page.route(LOOK_UP, async (route) => {
         await held;
-        await route.abort();
+        if (answer === "fails") await route.abort();
+        else if (answer === "is unreadable") await route.fulfill({ status: 200, contentType: "application/json", body: '{"schema":"list-check/1"}' });
+        else await route.fallback();
       });
-      await page.getByTestId("picker-search").fill("1021.00");
-      await expect(page.getByTestId("list-status")).toHaveText("1021.00 wird in den amtlichen Dateien nachgeschlagen…");
+      const [search, status] = [page.getByTestId("picker-search"), page.getByTestId("list-status")];
+      await search.fill("1021.00");
+      await expect(status).toHaveText("1021.00 wird in den amtlichen Dateien nachgeschlagen…");
       release();
-      await expect(page.getByTestId("list-status")).toHaveText("");
-      await expect(page.getByTestId("picker-empty")).toHaveText("Keine der 174 geänderten Positionen passt zu «1021.00».");
-      await sound(page);
+      for (const next of ["is unreadable", "is right"] as const) {
+        await expect(status).toHaveText("1021.00 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.");
+        await expect(status.getByTestId("source")).toHaveCount(0);
+        await expect(page.getByTestId("picker-empty")).toHaveText("Keine der 174 geänderten Positionen passt zu «1021.00».");
+        await sound(page);
+        answer = next;
+        await search.press("Backspace");
+        await expect(status).toHaveCount(0);
+        await search.press("0");
+      }
+      await expect(status).toContainText("1021.00 Albumin: keine Änderung zwischen den Fassungen");
     });
 
     test("the notes stand between the answer and the notice, with the quote as a quote, and open their places", async ({ page }) => {

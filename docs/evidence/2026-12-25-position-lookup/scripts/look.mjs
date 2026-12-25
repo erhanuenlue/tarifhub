@@ -4,8 +4,10 @@
  *
  *   cd apps/tarifguard && node ../../docs/evidence/2026-12-25-position-lookup/scripts/look.mjs <url> <folder> [width]
  *
- * It looks up the six inputs and every unchanged position with a notice (results.json), asks all 14 positions with a note and
- * both pairs, and repeats one of each with a request that fails. It writes <folder>/page-<width>.json and exits 1 at any deviation.
+ * It looks up the six inputs, the four numbers that a file prints without their being a position, and every unchanged position with
+ * a notice (results.json); one number with a response that proves nothing, with a request that fails and with a response that cannot
+ * be read, and then typed again with success. It asks all 14 positions with a note and both pairs, and repeats one with a request for
+ * the notes that fails. It writes <folder>/page-<width>.json and exits 1 at any deviation.
  * That the other 160 answers have no note is recorded with the page's whole text, not here.
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -26,13 +28,21 @@ const SAYS = {
   "1021.00": `1021.00 Albumin: keine Änderung zwischen den Fassungen ${DATES}. Der Tarif beträgt in beiden 2.3 Taxpunkte.`,
   "3451.00": `3451.00 Mycobacterium tuberculosis-Komplex: keine Änderung zwischen den Fassungen ${DATES}. Der Tarif beträgt in beiden 42.3 Taxpunkte.`,
   "1999.00": "1999.00 steht in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026). Bitte prüfe die Nummer.",
+  "2520.00": "2520.00 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. Im PDF steht «2520.00» als Taxpunkte bei 6400.66 und 6401.66.",
+  "2610.00": "2610.00 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. Im PDF steht «2610.00» als Taxpunkte bei 6230.60.",
+  "6225.56": "6225.56 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. In der Excel-Datei steht «6225.56» in der Spalte «Limitationen» von 6225.60, im PDF nicht.",
+  "6230.61": "6230.61 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. In der Excel-Datei steht «6230.61» in der Spalte «Kumulierbarkeit» von 6232.56, im PDF nicht.",
 };
+const LINKS = { "1021.00": 4, "3451.00": 4, "1999.00": 0, "2520.00": 4, "2610.00": 2, "6225.56": 2, "6230.61": 2 };
+const NOT_PROVEN = "TarifHub kann nicht belegen, ob sich bei 1021.00 zwischen den beiden Fassungen etwas geändert hat.";
+const FAILED = "1021.00 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.";
 const TEN = ["1006.00", "1245.00", "1314.00", "1374.00", "1446.10", "1718.10", "1727.10", "1749.00", "3333.00", "3396.00"];
 const NOTES = {
   ...Object.fromEntries(TEN.map((p) => [p, ["vorschlag", "monitoring"]])),
   "4700.00": ["monitoring"], "4707.10": ["monitoring"], "4707.20": ["monitoring"], "6500.56": ["fehler"],
   "pair-a": ["monitoring"], "pair-b": [], "6500.53": [], "1779.00": [],
 };
+const LOOK_UP = /\/list-check\?position=/;
 const PICTURES = ["1374.00", "4707.20", "6500.56", "pair-a"];
 mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch();
@@ -65,7 +75,7 @@ async function openAll(page, part, what) {
     try {
       await viewer.locator(mode === "cells" ? 'tr[data-marked="true"]' : '[data-testid="viewer-mark"]').first().waitFor({ timeout: 20000 });
       links += 1;
-      if (["1021.00", "1374.00"].includes(what) && i === 1) await picture(page, `original-${what}`);
+      if (["1021.00", "1374.00", "2520.00", "2610.00", "6225.56", "6230.61"].includes(what) && i === 1) await picture(page, `original-${what}`);
     } catch {
       problems.push(`${what}: link ${i + 1} opens without a mark`);
     }
@@ -86,7 +96,7 @@ async function lookUps() {
   for (const [number, says] of Object.entries(SAYS)) {
     const status = await type(page, number);
     expect(number, await status.getByRole("status").innerText(), says);
-    expect(`${number}: links`, await status.getByTestId("sources").first().getByTestId("source").count().catch(() => 0), says.includes("keine Änderung") ? 4 : 0);
+    expect(`${number}: links`, await status.getByTestId("sources").first().getByTestId("source").count().catch(() => 0), LINKS[number]);
     expect(`${number}: the notice`, await status.getByTestId("list-notices").count(), number === "3451.00" ? 1 : 0);
     expect(`${number}: stands below the count`, await page.getByTestId("picker-count").evaluate((c) => c.nextElementSibling?.getAttribute("data-testid")), "list-status");
     await sound(page, number);
@@ -106,10 +116,27 @@ async function lookUps() {
     await sound(page, number);
   }
   expect("the unchanged positions with a notice", notices, NOTICES);
-  await page.route(/\/list-check\?position=/, (route) => route.abort());
-  const failed = await type(page, "1000.00");
-  expect("a look-up that fails says nothing", await failed.innerText(), "");
-  await picture(page.getByTestId("picker"), "number-failed");
+  // the same number four times: with nothing proven, with a request that fails, with a response that cannot be read, and as it is
+  const answers = {
+    "not-proven": async (route) => {
+      const body = await (await route.fetch()).json();
+      Object.assign(body.status[0], { state: "offen", sources: [] });
+      await route.fulfill({ json: body });
+    },
+    failed: (route) => route.abort(),
+    unreadable: (route) => route.fulfill({ json: { schema: "list-check/1" } }),
+    again: (route) => route.fallback(),
+  };
+  for (const [what, answer] of Object.entries(answers)) {
+    await page.unroute(LOOK_UP);
+    await page.route(LOOK_UP, answer);
+    await type(page, "1021.0");
+    const status = await type(page, "1021.00");
+    expect(`1021.00, ${what}`, await status.getByRole("status").innerText(), { "not-proven": NOT_PROVEN, again: SAYS["1021.00"] }[what] ?? FAILED);
+    expect(`1021.00, ${what}: links`, await status.getByTestId("source").count(), what === "again" ? 4 : 0);
+    await sound(page, `1021.00, ${what}`);
+    await picture(page.getByTestId("picker"), `number-${what}`);
+  }
   await page.close();
 }
 
@@ -157,7 +184,7 @@ async function failing() {
 const asked = Object.keys(NOTES);
 await Promise.all([lookUps(), failing(), ...[0, 1, 2].map((n) => notes(asked.filter((_, i) => i % 3 === n)))]);
 await browser.close();
-const result = { width: Number(width), looked_up: 7 + NOTICES.length, answers: asked.length, links_opened_with_a_mark: links, problems };
+const result = { width: Number(width), looked_up: 11 + NOTICES.length, answers: asked.length, links_opened_with_a_mark: links, problems };
 writeFileSync(path.join(folder, `page-${width}.json`), JSON.stringify(result, null, 1) + "\n");
 console.log(JSON.stringify(result));
 process.exit(problems.length ? 1 : 0);

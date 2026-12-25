@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import { Sources } from "@/components/analyst/EvidenceAnswerView";
 import { ListNotices } from "@/components/analyst/ListNotices";
 import type { SourceRef } from "@/lib/evidence";
-import { type ListCheck, lookingUp, STATUS_SCOPE, statusSentence, UNCHANGED } from "@/lib/list-check";
+import { type ListCheck, lookingUp, lookUpFailed, NO_POSITION, STATUS_SCOPE, statusSentence, UNCHANGED } from "@/lib/list-check";
 
 /**
  * What the four official files say of one position number that is not among the changed ones: unchanged, with its tariff and its
- * places, or in none of them. The server proves it (tools/commentary_rag/list_check.py, status). Where the two files of the later
- * edition differ, the notice stands with it as below an answer, whatever the earlier edition proves. Where no sentence is confirmed, a request that failed included, the
- * place stays empty: the page never guesses. Mount it with the number as its key, so that a late response of another one is dropped.
+ * places; no position, with the places that print it; in none of them; or not proven. The server proves it
+ * (tools/commentary_rag/list_check.py, status). Where the two files of the later edition differ, the notice stands with it as below
+ * an answer, whatever the earlier edition proves. A request that failed says so, and nothing of the files. For a state without a
+ * confirmed sentence the place stays empty: the page never guesses. Mount it with the number as its key, so that a late response of
+ * another one is dropped and a number typed again is asked again.
  */
 export function NumberLookup({
   position,
@@ -33,7 +35,7 @@ export function NumberLookup({
   }, [position]);
 
   const status = check?.status.find((s) => s.position === position);
-  const says = check ? status && statusSentence(check, status) : lookingUp(position);
+  const says = !check ? lookingUp(position) : status ? statusSentence(check, status) : lookUpFailed(position);
   const differs = check?.positions.some((p) => p.position === position && p.columns.length > 0);
   return (
     <div
@@ -43,12 +45,8 @@ export function NumberLookup({
       data-state={check ? (status?.state ?? "") : "open"}
     >
       <p role="status">{says}</p>
-      {status?.state === UNCHANGED ? (
-        <>
-          <p className="text-xs">{STATUS_SCOPE}</p>
-          <Sources sources={status.sources} live onOpen={onOpen} />
-        </>
-      ) : null}
+      {status?.state === UNCHANGED ? <p className="text-xs">{STATUS_SCOPE}</p> : null}
+      {status?.state === UNCHANGED || status?.state === NO_POSITION ? <Sources sources={status.sources} live onOpen={onOpen} /> : null}
       {check && differs ? <ListNotices check={check} onOpen={onOpen} /> : null}
     </div>
   );

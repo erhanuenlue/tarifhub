@@ -218,6 +218,10 @@ describe("on the product page", () => {
     const type = async (value: string) => act(async () => void fireEvent.change(screen.getByTestId("picker-search"), { target: { value } }));
     await type("1021.00");
     expect(screen.getByTestId("general-change")).toBeTruthy(); // nothing was learned of it
+    expect(text(screen.getByTestId("list-status"))).toBe("1021.00 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.");
+    reply = { body: { schema: "list-check/1" } }; // one that cannot be read
+    await type("1021.01");
+    expect(text(screen.getByTestId("list-status"))).toBe("1021.01 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.");
     reply = { body: { ...body(), general_change: null, status: [], positions: [{ position: "1999.00", state: "nicht verglichen", columns: [] }] } };
     await type("1999.00");
     expect(screen.queryByTestId("general-change")).toBeNull();

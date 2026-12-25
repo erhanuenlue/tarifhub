@@ -4,6 +4,7 @@
 
 - **1105 positions are proven unchanged** between 1 January and 1 July 2026: the whole row of the workbook and the whole entry of the PDF, in both editions. The page says so with the tax points and opens the four places.
 - **A number that stands in none of the four files is said to be in none.** A file that cannot be read never gives «unverändert» or «nicht in der Liste».
+- **Four numbers stand in a file without being a position.** The page says so and where, since a [later change of the same day](#later-on-25-december-2026-two-open-findings-closed-and-the-empty-places-filled).
 - **Below 14 answers stands a short reading note**, where a quoted sentence of the BAG points to something the answer does not show.
 - **No answer changed.** All 174 answers and both pairs are what they were, in JSON byte for byte and in the visible text character by character.
 
@@ -16,6 +17,10 @@ Code reads and compares the files, no model. Script and results are in the [fold
 | 1021.00 | «1021.00 Albumin: keine Änderung zwischen den Fassungen vom 1. Januar 2026 und vom 1. Juli 2026. Der Tarif beträgt in beiden 2.3 Taxpunkte.», and four links |
 | 3451.00 | the same with 42.3 tax points, and the [notice](2026-12-25-list-notices.md) that workbook and PDF of July do not say the same |
 | 1999.00 | «1999.00 steht in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026). Bitte prüfe die Nummer.» |
+| 2610.00 | «2610.00 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. Im PDF steht «2610.00» als Taxpunkte bei 6230.60.», and a link per place |
+| 6225.56 | «6225.56 ist in keiner der beiden Fassungen der Analysenliste (1. Januar 2026 und 1. Juli 2026) eine Position. In der Excel-Datei steht «6225.56» in der Spalte «Limitationen» von 6225.60, im PDF nicht.», and a link per place |
+| a number of which the files prove nothing | «TarifHub kann nicht belegen, ob sich bei {Nummer} zwischen den beiden Fassungen etwas geändert hat.» In these files no number is left in this state |
+| any number, and the request fails or its response cannot be read | «{Nummer} konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.» |
 | 6299.50 | the note that was there before, no second text |
 | 4700.00, 1779.00 | the list, as before |
 
@@ -52,7 +57,7 @@ At 46 of the 1105 the two files of July differ in their wording, and the notice 
 | One thing changed in memory, 15 510 times: a character of a cell, of the printed entry, of the tax points or of a date, a missing entry, a file that cannot be read | never «unverändert»; without one of the files always «nicht prüfbar», also for a number of no file |
 | Input that is no position number, digits of other scripts included | refused before any file is opened, and not repeated in the reply |
 | The places of all 1280 positions in every edition that holds them, 5118 | the mark on exactly the position's number, and the cells of its tax points and name; 84 of them opened through the API |
-| The built page at 1440 and 390 px: the six numbers above, the 46 with a notice, the 14 with a note, both pairs, and requests that fail | no deviation, no sideways scrolling, 49 links opened with their mark at each width |
+| The built page at 1440 and 390 px: 1021.00, 3451.00, 1999.00, 6299.50, 4700.00 and 1779.00, the 46 with a notice, the 14 with a note, both pairs, and requests that fail | no deviation, no sideways scrolling, 49 links opened with their mark at each width |
 | The 174 answers and both pairs, recorded before the first change and at the end | equal in JSON but for time and ID, and in the visible text. Of the whole page only the notes are new, at 15 questions |
 | Ten answers in eight shapes, with «Agent» and «Modell ordnet» as a scripted stand-in | 80 of 80 equal byte for byte |
 | The list of the stored runs and all twelve, as JSON and as pages | equal byte for byte |
@@ -88,15 +93,49 @@ input that opens a file, the answers unchanged and every reading note at its sen
 | with the January list unreadable, the notice on the two files of July was missing | corrected: it stands whatever January proves |
 | the route gave no places for the 173 changed positions | corrected: it gives them for every position, in each edition that holds it |
 
-One failing test per finding was written before the correction. No count above changed with it but the places. The recheck of the correction stands in the pull request.
+One failing test per finding was written before the correction. No count above changed with it but the places. The recheck of the correction reported no P1 and left two findings open, which the next part closes.
+
+## Later on 25 December 2026: two open findings closed, and the empty places filled
+
+The recheck by the same model at the same effort covered the correction alone (`4ac94148..68216e51` of PR #271). Its two findings were real and stayed open at first. Both are closed now, each on its own and with a test that fails without the correction.
+
+| Finding of the recheck | What a reader could have seen | What became of it |
+|---|---|---|
+| `status()` took «unverändert» and «nur im PDF geändert» back only while a position had one, two or three places. With none it kept the state and gave no source. | On the page nothing: it refuses such a response. A direct caller of the API would have read «unverändert» without a source. With the BAG's files it cannot occur: every position has its four places. | Both states need all four places. With fewer, none included, the state is «offen». |
+| The page's first request set the general change also when it had failed. When it was slow and failed after a later request had brought the change, the change disappeared. | The line «Auch geändert: ein Verweis in den Einleitenden Bemerkungen der Liste» was missing until the next look-up or answer. Nothing false was shown. | A failed or unreadable first request changes nothing about it. |
+
+**Four numbers are no position, and yet a file prints them.** They are the only ones in the four files. Until now their place stayed empty.
+
+| Number | What prints it | At | 1 January 2026 | 1 July 2026 |
+|---|---|---|---|---|
+| 2520.00 | the PDF, as tax points | 6400.66 and 6401.66 | pages 909 and 917 | pages 916 and 924 |
+| 2610.00 | the PDF, as tax points | 6230.60 | page 715 | page 716 |
+| 6225.56 | the workbook, in «Limitationen» | 6225.60 | cell I1083 | cell I1084 |
+| 6230.61 | the workbook, in «Kumulierbarkeit» | 6232.56 | cell K1091 | cell K1092 |
+
+- **A rule decides, no list of numbers.** All four files were read. The number is a row and an entry of none. It stands in both editions at the same one or two positions and in the same column, either as the printed tax points of the PDF or in a text column of the
+  workbook, and nowhere else. Everything else is «offen», and so is a place that cannot be opened.
+- **The sentences for the four numbers, for «offen» and for a request that fails** were confirmed by Erhan on 25 December 2026, before they were built.
+
+| Check | Result |
+|---|---|
+| The four numbers against a count made outside this repository by other code | equal: positions, columns, pages and cells; ten links, in the PDF with the mark on exactly the number |
+| Of each number in memory, in either edition: gone from its place, a longer number there, one more place in the workbook or in the PDF, a row, an entry | always «offen»; without one of the four files always «nicht prüfbar» |
+| All 1280 positions, the 50 invented numbers and the 14 rounding remainders | the status of each as before; in `results.json` only the part on the four numbers moved |
+| The built page at 1440 and 390 px: the inputs of the first table, a response that proves nothing, a request that fails, one that cannot be read, then the same number with success | no deviation, no sideways scrolling, 59 links opened with their mark at each width |
+| The 174 answers and both pairs, the reading notes, the notices, the general change and the stored runs, recorded before the first change and at the end | the answers equal in JSON but for time and ID, the whole page equal in its visible text. The look-up's own response has one new field, null at every position |
+
+**CI cannot see** that these four are the only ones, nor the real marks: `check.py` and `look.mjs` check both on a machine that has the originals. The rule and its controls run in CI on recorded pages and rows of the four numbers.
 
 ## Limits
 
 - **«Unverändert» speaks of these two editions only**, not of an earlier or a later one.
 - **It speaks of the position's own entry, not of the general rules of the list.** The one change there stands on the page below the list of positions.
 - **Nobody has judged the answers together with the notes.**
-- **For three cases no sentence was approved, and the place stays empty.** Four numbers are no position, and yet a file prints them: 2520.00 and 2610.00 as tax points, 6225.56 and 6230.61 in the workbook's text of another position. «Steht in keiner der beiden Fassungen» would be
-  wrong there. The same holds for a request that fails, and for a change in the PDF alone without an approved note, which does not occur in these files.
+- **A change in the PDF alone without an approved note leaves the place empty**, because no sentence was approved for it. It does not occur in these files.
+- **One number is looked up at a time.** Several at once are not possible.
+- **«Steht im PDF» and «steht in der Excel-Datei» speak of the number as it was typed.** The same tax points can be written otherwise: where the PDF prints 2520.00 or 2520.0, the workbook holds 2520.
+- **A number that a file prints at more than two positions, or in two columns, would be «offen».** The approved sentences name at most two positions and one column. It does not occur in these files.
 - **Columns without a heading are not read.** No row of either workbook holds anything in one.
 - **The first look-up or answer after a start of the API reads two whole PDFs.** The answer does not wait for it, its notice does. It took about 7 seconds, the next one 0.04 seconds.
 
