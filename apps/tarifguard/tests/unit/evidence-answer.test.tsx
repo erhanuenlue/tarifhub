@@ -617,7 +617,7 @@ describe("the view of the evidence answer", () => {
       expect(card.getByTestId("value-values").querySelector(".value-certified")).not.toBeNull();
       expect(card.getAllByTestId("frozen-record")).toHaveLength(1);
       expect(container.textContent).not.toMatch(/von 0|→ 73\.3/);
-      const line = within(container).getByTestId("statement-line");
+      const [line] = within(container).getAllByTestId("statement-line");
       expect(line.textContent?.trim()).toBe("Ab dem 1. Juli 2026 steht die Position neu in der Analysenliste, mit 73.3 Taxpunkten.");
       expect(line.querySelector(".value-certified")?.textContent).toBe("73.3");
       for (const change of [{ from_value: "0" }, { state: "geändert" }, { change: { ...(element("changed-1779.00", { kind: "new" }).found.change as object), field: "tax_points" } }]) {
@@ -631,7 +631,8 @@ describe("the view of the evidence answer", () => {
       const view = within(show(FIXTURES["changed-1777.00"][1]));
       expect(view.getByTestId("text-from").textContent).toBe("(leer)");
       expect(view.getByTestId("text-to").textContent).toBe("Nicht kumulierbar mit 1779.00");
-      expect(view.getByTestId("text-difference-statement").textContent).toBe("In der früheren Fassung ist die Zelle leer: der ganze Text ist neu");
+      const [limitation] = within(show(FIXTURES["changed-1474.10"][1])).getAllByTestId("text-difference-statement");
+      expect(limitation.textContent).toBe("In der früheren Fassung ist die Zelle leer: der ganze Text ist neu");
       const { answer, found } = element("changed-1777.00", { kind: "text" });
       found.from_text = "alt";
       expect(parseEvidenceAnswer(answer)).toBeNull();
@@ -639,7 +640,6 @@ describe("the view of the evidence answer", () => {
 
     it("says of words only put in or only taken out that they were, and never points to nothing", () => {
       const runs = (name: string) => within(show(FIXTURES[name][1])).getAllByTestId("text-run").map((r) => r.textContent);
-      expect(runs("changed-1474.10")).toEqual(["eingefügt: «, 1526.00»", "«1526.00» → «1779.00»"]);
       expect(runs("changed-6500.50")).toEqual(["gestrichen: «und»"]);
       for (const [name, answer] of ALL) expect(show(answer).textContent, name).not.toContain("«»");
     });
@@ -661,13 +661,16 @@ describe("the view of the evidence answer", () => {
       expect(view.getByTestId("notice-heading").textContent).toBe("Grund der Änderung");
       expect(view.getAllByTestId("commentary-heading").map((h) => h.textContent)).toEqual(["So beschreibt der Kommentar die Änderung", "Inkrafttreten"]);
       const file = within(show(FIXTURES["changed-6299.61"][1]));
-      const note = file.getByText("Hinweis zu den Dateien des BAG").closest('[data-testid="card"]') as HTMLElement;
+      const note = file.getByTestId("file-note"); // under the correction it restricts, at the top, and nowhere else
+      expect(file.queryByText("Hinweis zu den Dateien des BAG")).toBeNull();
+      expect(note.closest('[data-form="sr_number"]')).not.toBeNull();
       expect(within(note).getAllByTestId("source").map((s) => s.textContent)).toEqual([
         "Amtliche Änderung (PDF), 1. Juli 2026, S. 201", "Analysenliste (PDF), 1. Juli 2026, S. 895", "Analysenliste (Arbeitsmappe), 1. Juli 2026, Zelle I1235",
       ]);
       expect(file.getAllByTestId("commentary-about").map((a) => a.textContent)).toEqual([
         "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».", "Betrifft die Spalte «Bemerkungen».",
-        "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».",
+        "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Bemerkungen».",
+        "Betrifft die Spalte «Limitationen».",
       ]);
     });
 
@@ -688,12 +691,23 @@ describe("the view of the evidence answer", () => {
       expect(parseEvidenceAnswer(answer)).toBeNull();
     });
 
-    it("sets the row of the commentary's table on a line of its own", () => {
-      const quote = show(FIXTURES["changed-1718.10"][1]).querySelector('[data-role="beschreibung"] [data-testid="commentary-text"]');
-      expect(quote?.textContent?.split("\n")).toEqual([
+    it("sets the row of the commentary's table in the three columns of the original", () => {
+      const quote = show(FIXTURES["changed-1718.10"][1]).querySelector('[data-role="beschreibung"] [data-testid="commentary-text"]') as HTMLElement;
+      expect(quote.firstChild?.textContent).toBe("Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:");
+      const table = within(quote);
+      expect(table.getAllByRole("columnheader").map((c) => c.textContent)).toEqual(["Bezeichnung", "Pos.-Nr.", "Kürzung um (in %)"]);
+      expect(table.getAllByRole("row").slice(1).map((r) => within(r).getAllByRole("cell").map((c) => c.textContent))).toEqual([
+        ["…"], ["Thyreotropin (TSH)", "1718.10", "10"],
+      ]);
+      // where no form is approved, the lines stand as they did
+      const { answer, found } = element("changed-1718.10", { role: "beschreibung" });
+      delete found.table;
+      answer.overview!.statements = answer.overview!.statements.filter((s) => s.form !== "percent_of_commentary");
+      const plain = show(answer).querySelector('[data-role="beschreibung"] [data-testid="commentary-text"]');
+      expect(plain?.textContent?.split("\n")).toEqual([
         "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:", "Bezeichnung Pos.-Nr. Kürzung um (in %)", "…", "Thyreotropin (TSH) 1718.10 10",
       ]);
-      expect(quote?.className).toContain("whitespace-pre-line");
+      expect(plain?.className).toContain("whitespace-pre-line");
     });
   });
 
@@ -788,7 +802,7 @@ describe("the drawer of an evidence source", () => {
     );
     render(<EvidenceSourceViewer source={SOURCE} onClose={() => undefined} />);
     await screen.findByTestId("cell-view");
-    expect(asked).toEqual(["/api/analyst/sources/" + SOURCE.document_sha256 + "/cells?position=4700.00"]);
+    expect(asked).toEqual(["/api/analyst/sources/" + SOURCE.document_sha256 + "/cells?position=4700.00&cell=B1007&cell=D1007"]);
     expect(screen.getByTestId("viewer-label").textContent).toBe("Analysenliste (Arbeitsmappe), Fassung 1. Juli 2026");
     expect(screen.getByTestId("cell-B1007").getAttribute("data-marked")).toBe("true");
     expect(screen.getByTestId("cell-C1007").getAttribute("data-marked")).toBe("false");

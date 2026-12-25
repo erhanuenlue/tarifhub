@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "sr_number",
      "positions": [
       "6107.35"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt.",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
      "label": "berechnet",
      "approvals": [
       "nachtrag-98f72ff3d420:N1-datum-6107.35"
@@ -163,7 +163,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P10-sr_number"
     }
    ]
   },
@@ -304,7 +306,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "2",
+       "before": "2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).",
+       "after": "2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11)."
+      }
      },
      {
       "kind": "commentary",
@@ -684,11 +691,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "sr_number",
      "positions": [
       "6107.35"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt.",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
      "label": "berechnet",
      "approvals": [
       "nachtrag-98f72ff3d420:N1-datum-6107.35"
@@ -756,7 +763,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P10-sr_number"
     }
    ]
   },
@@ -897,7 +906,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "2",
+       "before": "2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).",
+       "after": "2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11)."
+      }
      },
      {
       "kind": "commentary",

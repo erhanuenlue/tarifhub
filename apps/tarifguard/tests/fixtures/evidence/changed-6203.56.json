@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "reference_edition",
      "positions": [
       "6203.56"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen».",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 2)",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F20-6203.56"
@@ -163,7 +163,11 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Bemerkungen",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8",
+     "form_approval": "kurzfassung-c14d8c4e507b:P8-reference_edition"
     }
    ]
   },
@@ -299,7 +303,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "2",
+       "before": "2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
+       "after": "2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref."
+      }
      },
      {
       "kind": "commentary",
@@ -388,6 +397,184 @@
        }
       ],
       "approval": "freigabe-436e7686a851:F06-6203.56",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6203.56"
+      ],
+      "changes": [
+       {
+        "position": "6203.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 445,
+        "end": 616,
+        "sha256": "9008a6d78916df9c53cae976ff9885a51937d24ace0c24dbec3167c983e83147"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6203.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6203.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6203.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P9-1-6203.56",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6203.56"
+      ],
+      "changes": [
+       {
+        "position": "6203.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 797,
+        "end": 1012,
+        "sha256": "671f6ae2fb31bc33804795b2f7c475f6191ffca0d37c2e86a24891bf9dab4368"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6203.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6203.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6203.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P9-2-6203.56",
       "found": "nicht ermittelt"
      },
      {
@@ -583,8 +770,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 3,
-      "shown": 3,
+      "found": 5,
+      "shown": 5,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,
@@ -738,11 +925,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "reference_edition",
      "positions": [
       "6203.56"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen».",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 2)",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F20-6203.56"
@@ -810,7 +997,11 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Bemerkungen",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8",
+     "form_approval": "kurzfassung-c14d8c4e507b:P8-reference_edition"
     }
    ]
   },
@@ -946,7 +1137,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "2",
+       "before": "2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.",
+       "after": "2. Bei Durchführung der Analysen mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref."
+      }
      },
      {
       "kind": "commentary",
@@ -1035,6 +1231,184 @@
        }
       ],
       "approval": "freigabe-436e7686a851:F06-6203.56",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6203.56"
+      ],
+      "changes": [
+       {
+        "position": "6203.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 445,
+        "end": 616,
+        "sha256": "9008a6d78916df9c53cae976ff9885a51937d24ace0c24dbec3167c983e83147"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6203.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6203.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6203.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P9-1-6203.56",
+      "found": "kein Teil"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6203.56"
+      ],
+      "changes": [
+       {
+        "position": "6203.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 797,
+        "end": 1012,
+        "sha256": "671f6ae2fb31bc33804795b2f7c475f6191ffca0d37c2e86a24891bf9dab4368"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6203.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6203.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6203.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P9-2-6203.56",
       "found": "kein Teil"
      },
      {
@@ -1230,8 +1604,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 3,
-      "shown": 3,
+      "found": 5,
+      "shown": 5,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,

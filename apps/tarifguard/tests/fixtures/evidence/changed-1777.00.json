@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1777.00"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit».",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Vorher stand in der Spalte «Kumulierbarkeit» nichts.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F19-1777.00"
@@ -163,7 +163,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     }
    ]
   },
@@ -247,10 +249,18 @@
       "to_text": "Nicht kumulierbar mit 1779.00",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "filled",
+       "state": "sets",
        "runs": [],
-       "text": "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
-       "label": "berechnet"
+       "text": null,
+       "label": "berechnet",
+       "sets": {
+        "heading": "Nicht kumulierbar mit",
+        "added": [
+         "1779.00"
+        ],
+        "kept": [],
+        "removed": []
+       }
       },
       "sources": [
        {
@@ -646,11 +656,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1777.00"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit».",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Vorher stand in der Spalte «Kumulierbarkeit» nichts.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F19-1777.00"
@@ -718,7 +728,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     }
    ]
   },
@@ -802,10 +814,18 @@
       "to_text": "Nicht kumulierbar mit 1779.00",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "filled",
+       "state": "sets",
        "runs": [],
-       "text": "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu",
-       "label": "berechnet"
+       "text": null,
+       "label": "berechnet",
+       "sets": {
+        "heading": "Nicht kumulierbar mit",
+        "added": [
+         "1779.00"
+        ],
+        "kept": [],
+        "removed": []
+       }
       },
       "sources": [
        {

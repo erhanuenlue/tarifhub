@@ -106,6 +106,96 @@
       }
      ],
      "frozen": []
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "Nur zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, nicht bei klinischem Verdacht auf Präeklampsie und nicht zur Überwachung einer nachgewiesenen Präeklampsie.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "I555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Limitationen",
+     "heading": "Limitation",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "Nicht kumulierbar mit 1777.00 und 1474.10",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "K555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "heading": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "1. Verordnung und Durchführung der Analyse gemäss Artikel 13 Absatz bquater KLV\n2. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "J555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Bemerkungen",
+     "heading": "Bemerkungen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
     }
    ]
   },
@@ -167,6 +257,788 @@
         "position": null,
         "cells": [],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=622"
+       }
+      ],
+      "cells": [
+       {
+        "column": "Kapitel / Unterkapitel",
+        "cell": "A555",
+        "text": "A",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "A555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Pos.-Nr.",
+        "cell": "B555",
+        "text": "1779",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "B555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "TP",
+        "cell": "C555",
+        "text": "73.3",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "C555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Bezeichnung",
+        "cell": "D555",
+        "text": "Placental Growth Factor (PlGF)",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "D555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Analysentechnik",
+        "cell": "E555",
+        "text": "Immunoassay",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "E555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Probenmaterial",
+        "cell": "F555",
+        "text": "Plasma, Serum",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "F555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Resultat",
+        "cell": "G555",
+        "text": "qn",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "G555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Anwendungen pro Primärprobe",
+        "cell": "H555",
+        "text": "1",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "H555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Chemie",
+        "cell": "L555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "L555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hämatologie",
+        "cell": "M555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "M555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Immunologie",
+        "cell": "N555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "N555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Genetik",
+        "cell": "O555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "O555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Mikrobiologie",
+        "cell": "P555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "P555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spezialanalyse",
+        "cell": "Q555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Q555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Basisanalyse",
+        "cell": "R555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "R555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Auftragslaboratorien nach Artikel 54 Absatz 3 KVV (im Fremdauftrag)",
+        "cell": "S555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "S555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 3 KVV (für Eigenbedarf )",
+        "cell": "T555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "T555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 3 KVV (im Fremdauftrag)",
+        "cell": "U555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "U555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (für Eigenbedarf)",
+        "cell": "V555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "V555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (im Fremdauftrag)",
+        "cell": "W555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "W555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe b KVV (für Eigenbedarf)",
+        "cell": "X555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "X555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Offizin eines Apothekers oder einer Apothekerin (im Fremdauftrag)",
+        "cell": "Y555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Y555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Praxislaboratorium eines Arztes/ einer Ärztin (für Eigenbedarf)",
+        "cell": "Z555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Z555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hausbesuch (für Eigenbedarf)",
+        "cell": "AA555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AA555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Schnelle Analyse",
+        "cell": "AB555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AB555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Allergologie und klinische Immunologie",
+        "cell": "AC555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AC555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Dermatologie und Venerologie",
+        "cell": "AD555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AD555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Endokrinologie und Diabetologie",
+        "cell": "AE555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AE555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Gastroenterologie",
+        "cell": "AF555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AF555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Gynäkologie und Geburtshilfe",
+        "cell": "AG555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AG555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hämatologie und medizinische Onkologie",
+        "cell": "AH555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AH555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Kinder und Jugendmedizin",
+        "cell": "AI555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AI555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Physikalische Medizin und Rehabilitation",
+        "cell": "AJ555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AJ555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Pneumologie",
+        "cell": "AK555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AK555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Rheumatologie",
+        "cell": "AL555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AL555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Tropen- und Reisemedizin",
+        "cell": "AM555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AM555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hebammen",
+        "cell": "AN555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AN555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Chiropraktoren oder Chiropraktorinnen",
+        "cell": "AO555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AO555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Aufnahme (Datum)",
+        "cell": "AP555",
+        "text": "01.07.2026",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AP555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
        }
       ]
      },
@@ -304,6 +1176,274 @@
      },
      {
       "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 222,
+        "end": 346,
+        "sha256": "b9a47a95bfacab8f78ad6d66d7acb3e345961a2732c8fc1ad3f05c22a1c068cd"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 347,
+        "end": 428,
+        "sha256": "d8cb46a5bc4ae2325528e372246298157c530668508d36d367cc2e4e72544867"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 429,
+        "end": 505,
+        "sha256": "ca748e92ef392780d5810c22a6a11d1b8eb2b00c7b79f89e66297aa1873e8e83"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1779.00",
+        "label": "Die Nummer 1779.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P1-1779.00",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 506,
+        "end": 813,
+        "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 814,
+        "end": 924,
+        "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1779.00",
+        "label": "Die Nummer 1779.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P2-1779.00",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/3",
+        "start": 83,
+        "end": 294,
+        "sha256": "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1779.00",
+        "label": "Der Titel von Abschnitt 2.1 nennt 1779.00",
+        "text": "2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 3,
+          "find": [
+           "2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P3-1779.00",
+      "found": "nicht ermittelt"
+     },
+     {
+      "kind": "commentary",
       "role": "inkrafttreten",
       "role_heading": "Inkrafttreten",
       "positions": [
@@ -391,8 +1531,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 3,
-      "shown": 3,
+      "found": 6,
+      "shown": 6,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,
@@ -561,6 +1701,96 @@
       }
      ],
      "frozen": []
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "Nur zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, nicht bei klinischem Verdacht auf Präeklampsie und nicht zur Überwachung einer nachgewiesenen Präeklampsie.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "I555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Limitationen",
+     "heading": "Limitation",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "Nicht kumulierbar mit 1777.00 und 1474.10",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "K555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "heading": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
+    },
+    {
+     "form": "new_position_columns",
+     "positions": [
+      "1779.00"
+     ],
+     "text": "1. Verordnung und Durchführung der Analyse gemäss Artikel 13 Absatz bquater KLV\n2. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "label": null,
+     "approvals": [],
+     "sources": [
+      {
+       "kind": "full_list_xlsx",
+       "label": "Analysenliste (Arbeitsmappe)",
+       "edition": "2026-07-01",
+       "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+       "mode": "cells",
+       "page": null,
+       "find": [],
+       "occurrence": null,
+       "position": "1779.00",
+       "cells": [
+        "J555"
+       ],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      }
+     ],
+     "frozen": [],
+     "column": "Bemerkungen",
+     "heading": "Bemerkungen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P4-new_position_columns"
     }
    ]
   },
@@ -622,6 +1852,788 @@
         "position": null,
         "cells": [],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=622"
+       }
+      ],
+      "cells": [
+       {
+        "column": "Kapitel / Unterkapitel",
+        "cell": "A555",
+        "text": "A",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "A555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Pos.-Nr.",
+        "cell": "B555",
+        "text": "1779",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "B555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "TP",
+        "cell": "C555",
+        "text": "73.3",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "C555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Bezeichnung",
+        "cell": "D555",
+        "text": "Placental Growth Factor (PlGF)",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "D555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Analysentechnik",
+        "cell": "E555",
+        "text": "Immunoassay",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "E555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Probenmaterial",
+        "cell": "F555",
+        "text": "Plasma, Serum",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "F555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Resultat",
+        "cell": "G555",
+        "text": "qn",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "G555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Anwendungen pro Primärprobe",
+        "cell": "H555",
+        "text": "1",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "H555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Chemie",
+        "cell": "L555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "L555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hämatologie",
+        "cell": "M555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "M555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Immunologie",
+        "cell": "N555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "N555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Genetik",
+        "cell": "O555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "O555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Mikrobiologie",
+        "cell": "P555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "P555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spezialanalyse",
+        "cell": "Q555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Q555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Basisanalyse",
+        "cell": "R555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "R555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Auftragslaboratorien nach Artikel 54 Absatz 3 KVV (im Fremdauftrag)",
+        "cell": "S555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "S555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 3 KVV (für Eigenbedarf )",
+        "cell": "T555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "T555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 3 KVV (im Fremdauftrag)",
+        "cell": "U555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "U555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (für Eigenbedarf)",
+        "cell": "V555",
+        "text": "Ja",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "V555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (im Fremdauftrag)",
+        "cell": "W555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "W555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe b KVV (für Eigenbedarf)",
+        "cell": "X555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "X555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Offizin eines Apothekers oder einer Apothekerin (im Fremdauftrag)",
+        "cell": "Y555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Y555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Praxislaboratorium eines Arztes/ einer Ärztin (für Eigenbedarf)",
+        "cell": "Z555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "Z555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hausbesuch (für Eigenbedarf)",
+        "cell": "AA555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AA555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Schnelle Analyse",
+        "cell": "AB555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AB555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Allergologie und klinische Immunologie",
+        "cell": "AC555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AC555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Dermatologie und Venerologie",
+        "cell": "AD555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AD555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Endokrinologie und Diabetologie",
+        "cell": "AE555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AE555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Gastroenterologie",
+        "cell": "AF555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AF555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Gynäkologie und Geburtshilfe",
+        "cell": "AG555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AG555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hämatologie und medizinische Onkologie",
+        "cell": "AH555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AH555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Kinder und Jugendmedizin",
+        "cell": "AI555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AI555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Physikalische Medizin und Rehabilitation",
+        "cell": "AJ555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AJ555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Pneumologie",
+        "cell": "AK555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AK555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Rheumatologie",
+        "cell": "AL555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AL555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Tropen- und Reisemedizin",
+        "cell": "AM555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AM555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Hebammen",
+        "cell": "AN555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AN555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Chiropraktoren oder Chiropraktorinnen",
+        "cell": "AO555",
+        "text": "Nein",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AO555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
+       },
+       {
+        "column": "Aufnahme (Datum)",
+        "cell": "AP555",
+        "text": "01.07.2026",
+        "source": {
+         "kind": "full_list_xlsx",
+         "label": "Analysenliste (Arbeitsmappe)",
+         "edition": "2026-07-01",
+         "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+         "mode": "cells",
+         "page": null,
+         "find": [],
+         "occurrence": null,
+         "position": "1779.00",
+         "cells": [
+          "AP555"
+         ],
+         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+        }
        }
       ]
      },
@@ -759,6 +2771,274 @@
      },
      {
       "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 222,
+        "end": 346,
+        "sha256": "b9a47a95bfacab8f78ad6d66d7acb3e345961a2732c8fc1ad3f05c22a1c068cd"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 347,
+        "end": 428,
+        "sha256": "d8cb46a5bc4ae2325528e372246298157c530668508d36d367cc2e4e72544867"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 429,
+        "end": 505,
+        "sha256": "ca748e92ef392780d5810c22a6a11d1b8eb2b00c7b79f89e66297aa1873e8e83"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1779.00",
+        "label": "Die Nummer 1779.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P1-1779.00",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 506,
+        "end": 813,
+        "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/2",
+        "start": 814,
+        "end": 924,
+        "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1779.00",
+        "label": "Die Nummer 1779.00 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P2-1779.00",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1779.00"
+      ],
+      "changes": [
+       {
+        "position": "1779.00",
+        "field": "added",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/3",
+        "start": 83,
+        "end": 294,
+        "sha256": "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "b",
+        "position": "1779.00",
+        "label": "Der Titel von Abschnitt 2.1 nennt 1779.00",
+        "text": "2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 3,
+          "find": [
+           "2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf Präeklampsie"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P3-1779.00",
+      "found": "alle Teile"
+     },
+     {
+      "kind": "commentary",
       "role": "inkrafttreten",
       "role_heading": "Inkrafttreten",
       "positions": [
@@ -846,8 +3126,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 3,
-      "shown": 3,
+      "found": 6,
+      "shown": 6,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,

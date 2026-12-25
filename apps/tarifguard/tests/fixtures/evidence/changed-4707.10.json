@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "cumulation_limit",
      "positions": [
       "4707.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»: «18» wird durch «13» ersetzt.",
+     "text": "Ab dem 1. Juli 2026 ist 4707.10 mit 4707.20 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F21-4707.10"
@@ -163,7 +163,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P15-cumulation_limit"
     }
    ]
   },
@@ -623,11 +625,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "cumulation_limit",
      "positions": [
       "4707.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»: «18» wird durch «13» ersetzt.",
+     "text": "Ab dem 1. Juli 2026 ist 4707.10 mit 4707.20 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F21-4707.10"
@@ -695,7 +697,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P15-cumulation_limit"
     }
    ]
   },

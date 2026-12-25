@@ -23,6 +23,11 @@ export const DIFFERENCE_TEXTS = {
 } as const;
 /** What stands in place of the text of a cell that is empty in the workbook, confirmed by the server. */
 export const EMPTY_CELL = "(leer)";
+/** Two lists of position numbers are compared as sets, under the words both begin with (evidence_answer.PositionSets):
+ * an added number is no exchanged one. */
+export const SETS_HEADING = "Nicht kumulierbar mit";
+export const SET_LINES = { added: "Neu", kept: "Unverändert", removed: "Entfernt" } as const;
+export const NO_NUMBER = "keine";
 /** The bound of a named difference (evidence_answer.MAX_RUNS): beyond it, the fixed statement. */
 export const MAX_RUNS = 3;
 
@@ -103,6 +108,7 @@ export type SourceKind = keyof typeof SOURCE_LABELS;
 export const ROLE_HEADINGS = {
   grund: "Grund der Änderung",
   beschreibung: "So beschreibt der Kommentar die Änderung",
+  redaktionell: "Redaktioneller Hinweis des Kommentars",
   inkrafttreten: "Inkrafttreten",
   folge: "Folge und weiteres Vorgehen laut Kommentar",
   zusammenhang: "Zusammenhang der beiden Positionen",
@@ -158,7 +164,16 @@ export interface ValueCard {
   sources: SourceRef[];
 }
 
-/** A position the later edition lists for the first time: its tax points there, never a step from nothing. */
+/** One filled cell of a workbook row, verbatim, with the place it opens. */
+export interface RowCell {
+  column: string;
+  cell: string;
+  text: string;
+  source: SourceRef;
+}
+
+/** A position the later edition lists for the first time: its tax points there, never a step from nothing. `cells` are
+ * the filled cells of its row that no statement at the top shows. */
 export interface NewCard {
   kind: "new";
   position: string;
@@ -170,6 +185,7 @@ export interface NewCard {
   to_edition: string;
   frozen: FrozenRecord[];
   sources: SourceRef[];
+  cells?: RowCell[];
 }
 
 /** One changed run of words: as the earlier cell spells it, and as the later one ("" where words
@@ -179,13 +195,24 @@ export interface WordRun {
   after: string;
 }
 
-/** What changed between the two wordings, computed word by word by the server from the two cells:
- * the runs where they are few and short, else a fixed statement; always marked "berechnet". */
+export type PositionSets = { heading: typeof SETS_HEADING } & Record<keyof typeof SET_LINES, string[]>;
+
+/** What changed between the two wordings, computed by the server from the two cells: the sets of two lists of position
+ * numbers, or word by word the runs where they are few and short, else a fixed statement; always marked "berechnet".
+ * No run holds a position number. */
 export interface TextDifference {
-  state: "runs" | "several" | "same_words" | "filled" | "emptied";
+  state: "runs" | "sets" | "several" | "same_words" | "filled" | "emptied";
   runs: WordRun[];
   text: string | null;
   label: "berechnet";
+  sets?: PositionSets;
+}
+
+/** The one numbered item of a cell that differs, verbatim in both wordings. */
+export interface ChangedItem {
+  number: string;
+  before: string;
+  after: string;
 }
 
 export interface TextCard {
@@ -200,6 +227,7 @@ export interface TextCard {
   label: typeof TEXT_LABEL;
   difference: TextDifference;
   sources: SourceRef[];
+  item?: ChangedItem;
 }
 
 export interface SegmentRef {
@@ -227,6 +255,35 @@ export interface Bridge {
   sources: SourceRef[];
 }
 
+/** The line and the official text a sentence may not stand without (evidence_answer.ListText). */
+export const LIST_LEAD = "Genauer steht es in der Analysenliste, Spalte «Limitationen»:";
+export interface ListText {
+  lead: typeof LIST_LEAD;
+  column: string;
+  text: string;
+  source: SourceRef;
+}
+
+/** An approved note that a sentence or a statement may not stand without, with its places (evidence_answer.FileNote). */
+export const FILE_NOTES = {
+  contents_only: "Diese Anpassung betrifft nur das Inhaltsverzeichnis im PDF der Liste. Der Vergleich der Excel-Dateien zeigt sie darum nicht.",
+  amendment_prints_old: NOTICES.amendment_prints_old,
+  workbook_only: NOTICES.workbook_only,
+} as const;
+export interface FileNote {
+  code: keyof typeof FILE_NOTES;
+  text: string;
+  sources: SourceRef[];
+}
+
+/** The position's row of the commentary's table in its three columns; the card's text stays what is approved. */
+export const TABLE_HEAD = ["Bezeichnung", "Pos.-Nr.", "Kürzung um (in %)"];
+export interface TableRow {
+  head: string[];
+  row: string[];
+  left_out: boolean;
+}
+
 export interface CommentaryCard {
   kind: "commentary";
   role: Role;
@@ -241,6 +298,11 @@ export interface CommentaryCard {
   found: Found;
   /** which of its position's changes the sentence belongs to; only where the position has more than one */
   about?: string;
+  /** a sentence approved only together with something else says so, and holds it */
+  form?: "list_text_below" | "contents_only";
+  list_text?: ListText;
+  note?: FileNote;
+  table?: TableRow;
 }
 
 export interface Notice {
@@ -311,6 +373,8 @@ export interface PairBlock {
  * text that is not exactly one of them is refused, so nothing else can stand at the top of an answer. */
 const POINTS = String.raw`\d+(?:\.\d+)?`;
 const DAY = String.raw`\d{1,2}\. [A-Za-zä]+ \d{4}`;
+const CODES = String.raw`\d{4}\.\d{2}(?:, \d{4}\.\d{2})*(?: und \d{4}\.\d{2})?`;
+const PLACE = String.raw`(?:Bemerkungen, Ziffer \d{1,2}|Bemerkungen)`;
 export const STATEMENT_FORMS = {
   value_changed: String.raw`(?:Ab dem ${DAY} (?:steigt|sinkt) der Tarif|Der Tarif (?:steigt|sinkt)) um ${POINTS} Taxpunkte, von ${POINTS} auf ${POINTS}\.`,
   value_unchanged: String.raw`Der Tarif bleibt bei ${POINTS} Taxpunkten\.`,
@@ -319,12 +383,37 @@ export const STATEMENT_FORMS = {
   offset: String.raw`Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{4}\.\d{2}, von ${POINTS} auf ${POINTS} Taxpunkte\))?\.`,
   total: String.raw`Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF ${POINTS} pro Analyse: vorher ${POINTS} \+ ${POINTS}, neu ${POINTS} \+ ${POINTS} Taxpunkte\.`,
   evaluation: String.raw`Der Tarif bleibt bis ${DAY} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden\.`,
+  reference_edition: String.raw`Geänderter Verweis auf die «Bonnes Pratiques» ab dem ${DAY} \(${PLACE}\)|Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem ${DAY} \(${PLACE}\)`,
+  position_set: String.raw`Ab dem ${DAY} neu nicht kumulierbar mit ${CODES}\. (?:Unverändert nicht kumulierbar mit ${CODES}\.|Vorher stand in der Spalte «Kumulierbarkeit» nichts\.)`,
+  percent_of_commentary: String.raw`Der BAG-Kommentar nennt eine Kürzung um ${POINTS} %\. Das ergibt ${POINTS} Taxpunkte\.|Der BAG-Kommentar nennt eine Kürzung um ${POINTS} %\. Das ergibt ${POINTS} Taxpunkte, auf eine Dezimalstelle gerundet ${POINTS}\.`,
+  sr_number: String.raw`Redaktionelle Korrektur: Ab dem ${DAY} steht in Ziffer \d{1,2} der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811\.11 statt SR 11\.11\.`,
+  double_word: String.raw`Redaktionelle Korrektur: Ab dem ${DAY} ist in Ziffer \d{1,2} der Limitationen das doppelte «und» entfernt\.`,
+  spelling_workbook_only: String.raw`Der Schreibfehler in Ziffer \d{1,2} der Bemerkungen wurde nur in der Excel-Datei korrigiert\. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung»\. Im PDF per ${DAY} stand es schon richtig\.`,
+  language_workbook_only: String.raw`In der Excel-Spalte «Gynäkologie und Geburtshilfe» steht ab ${DAY} «Ja» statt «Oui»\. Die Bedeutung bleibt gleich\. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt\.`,
+  cumulation_limit: String.raw`Ab dem ${DAY} ist \d{4}\.\d{2} mit \d{4}\.\d{2} noch bis maximal \d+ Taxpunkte pro Tag kumulierbar, bisher bis maximal \d+\.`,
+  new_position_columns: String.raw`[\s\S]*\S[\s\S]*`,
 } as const;
 export type StatementForm = keyof typeof STATEMENT_FORMS;
-/** The forms that hold what the server computed: they always say "berechnet", the others never. */
-const COMPUTED_FORMS: StatementForm[] = ["value_changed", "text_changed", "total"];
+/** The headings under which an official text stands verbatim (evidence_forms.HEADINGS): of a new limitation, and of what a
+ * new position comes with. */
+export const STATEMENT_HEADINGS = {
+  position_set: String.raw`Neue Limitation ab dem ${DAY}`,
+  new_position_columns: String.raw`Limitation|Kumulierbarkeit|Bemerkungen`,
+} as const;
+/** The forms Erhan approved on 25 December 2026 (evidence_forms.WORDING): each names its approval. */
+export const APPROVED_FORMS: StatementForm[] = [
+  "reference_edition", "position_set", "percent_of_commentary", "sr_number", "double_word", "spelling_workbook_only",
+  "language_workbook_only", "cumulation_limit", "new_position_columns",
+];
+/** A correction, or what concerns the workbook alone: set apart from what changes in substance (evidence_forms.EDITORIAL). */
+export const EDITORIAL_FORMS: StatementForm[] = ["sr_number", "double_word", "spelling_workbook_only", "language_workbook_only"];
+/** What a new edition replaces and what it is (evidence_forms.WORDING["reference_edition"]). */
+export const EDITION = { before: "Dezember 2014", after: "Version 2 vom Januar 2026, Kapitel 4 bis 8" } as const;
+/** The forms that hold what the server computed: they always say "berechnet", the others never. An official text shown
+ * verbatim under a heading is not computed. */
+const COMPUTED_FORMS: StatementForm[] = ["value_changed", "text_changed", "total", "reference_edition", "position_set", "percent_of_commentary", "sr_number", "double_word", "spelling_workbook_only", "language_workbook_only", "cumulation_limit"];
 /** The approved sentences a form rests on, at least; a date ("Ab dem ...") needs one as well. */
-const FORM_APPROVALS: Partial<Record<StatementForm, number>> = { offset: 1, total: 2, evaluation: 1 };
+const FORM_APPROVALS: Partial<Record<StatementForm, number>> = { offset: 1, total: 2, evaluation: 1, reference_edition: 1, position_set: 1, percent_of_commentary: 1, sr_number: 1, double_word: 1 };
 
 /** What a position is called: the workbook's designation, or the short name a shown sentence prints. */
 export interface PositionName {
@@ -334,7 +423,8 @@ export interface PositionName {
 }
 
 /** One statement of the overview: the server derives it from the cards of the same answer. `frozen` holds the
- * records of official values in its text that no value card of the answer shows. */
+ * records of official values in its text that no value card of the answer shows. An official text stands verbatim under
+ * its `heading`, a new edition as `before` and `after`, and a note that restricts the statement stands in it. */
 export interface Statement {
   form: StatementForm;
   positions: string[];
@@ -343,6 +433,12 @@ export interface Statement {
   approvals: string[];
   sources: SourceRef[];
   frozen: FrozenRecord[];
+  column?: string;
+  heading?: string;
+  before?: string;
+  after?: string;
+  note?: FileNote;
+  form_approval?: string;
 }
 
 export interface Overview {
@@ -424,6 +520,12 @@ const ValueCardSchema = z.strictObject({
   sources: z.array(SourceRefSchema),
 });
 
+const RowCellSchema = z
+  .strictObject({ column: z.string().min(1), cell: z.string(), text: z.string(), source: SourceRefSchema })
+  .refine((c) => c.text.trim() !== "" && c.source.mode === "cells" && c.source.cells.join() === c.cell, {
+    message: "a cell of the row holds a text and opens at itself",
+  });
+
 const NewCardSchema = z
   .strictObject({
     kind: z.literal("new"),
@@ -436,25 +538,54 @@ const NewCardSchema = z
     to_edition: edition,
     frozen: FrozenRecordsSchema,
     sources: z.array(SourceRefSchema).min(1),
+    cells: z.array(RowCellSchema).min(1).optional(),
   })
   .refine((c) => c.change.field === "added" && c.change.position === c.position, {
     message: "a new position's change is its admission",
   });
 
+/** What may be a position number in changed words: such a run is never set against another one. */
+const HOLDS_NUMBER = /\d{4}\.\d/;
+
 const TextDifferenceSchema = z
   .strictObject({
-    state: z.enum(["runs", "several", "same_words", "filled", "emptied"]),
+    state: z.enum(["runs", "sets", "several", "same_words", "filled", "emptied"]),
     runs: z.array(z.strictObject({ before: z.string(), after: z.string() })).max(MAX_RUNS),
     text: z.string().nullable(),
     label: z.literal("berechnet"),
+    sets: z
+      .strictObject({ heading: z.literal(SETS_HEADING), added: z.array(code), kept: z.array(code), removed: z.array(code) })
+      .optional(),
   })
   .refine(
     (d) =>
       d.state === "runs"
         ? d.runs.length > 0 && d.text === null && d.runs.every((r) => r.before !== r.after)
-        : d.runs.length === 0 && d.text === DIFFERENCE_TEXTS[d.state],
-    { message: "a difference is its runs, or the fixed statement of its state" },
+        : d.runs.length === 0 && d.text === (d.state === "sets" ? null : DIFFERENCE_TEXTS[d.state]),
+    { message: "a difference is its runs, its sets, or the fixed statement of its state" },
+  )
+  .refine((d) => (d.sets !== undefined) === (d.state === "sets"), { message: "sets stand in the difference of two lists" })
+  .refine((d) => d.runs.every((r) => !HOLDS_NUMBER.test(r.before) && !HOLDS_NUMBER.test(r.after)), {
+    message: "no run holds a position number",
+  });
+
+/** A cell that is nothing but its fixed words and position numbers (evidence_forms.position_list), or empty: of any other
+ * text no set is claimed. */
+const LIST = /^\s*[Nn]icht\s+kumulierbar\s+mit\s+\d{4}\.\d{2}(?:(?:\s*[,;]\s*(?:und\s+)?|\s+und\s+)\d{4}\.\d{2})*\s*\.?\s*$/;
+const isPlainList = (text: string) => text.trim() === "" || LIST.test(text);
+
+const codesIn = (text: string) => new Set(text.match(/\d{4}\.\d{2}/g) ?? []);
+/** The sets are exactly what the two cells give: new only in the later, unchanged in both, removed only from the earlier. */
+function setsHold(before: string, after: string, sets: PositionSets): boolean {
+  const [old, now] = [codesIn(before), codesIn(after)];
+  return (
+    isPlainList(before) && isPlainList(after) &&
+    sets.added.every((n) => now.has(n) && !old.has(n)) &&
+    sets.kept.every((n) => now.has(n) && old.has(n)) &&
+    sets.removed.every((n) => old.has(n) && !now.has(n)) &&
+    new Set([...old, ...now]).size === sets.added.length + sets.kept.length + sets.removed.length
   );
+}
 
 /** The words of a cell as the server reads them (evidence_answer._WORD): letters and digits joined
  * by a stop, hyphen, slash or comma inside, or one sign of punctuation. */
@@ -481,7 +612,18 @@ const TextCardSchema = z
     label: z.literal(TEXT_LABEL),
     difference: TextDifferenceSchema,
     sources: z.array(SourceRefSchema),
+    item: z.strictObject({ number: z.string().regex(/^\d{1,2}$/), before: z.string(), after: z.string() }).optional(),
   })
+  .refine((c) => !c.difference.sets || setsHold(c.from_text, c.to_text, c.difference.sets), {
+    message: "the sets are what the two cells give",
+  })
+  .refine(
+    ({ item, from_text, to_text }) =>
+      !item ||
+      (item.before !== item.after && from_text.includes(item.before) && to_text.includes(item.after) &&
+        [item.before, item.after].every((s) => s.startsWith(item.number + "."))),
+    { message: "the changed item stands in both cells under its number" },
+  )
   .refine(
     (c) => c.difference.runs.every((r) => holds(c.from_text, r.before) && holds(c.to_text, r.after)),
     { message: "a run shows only whole words its own cell holds, in their order" },
@@ -489,6 +631,7 @@ const TextCardSchema = z
   .refine(
     (c) => {
       const [before, after] = [c.from_text.trim() !== "", c.to_text.trim() !== ""];
+      if (c.difference.sets) return before || after; // the sets say it themselves
       return (before || after) && (c.difference.state === "filled") === !before && (c.difference.state === "emptied") === !after;
     },
     { message: "an empty cell is the difference, and only that one" },
@@ -520,10 +663,18 @@ function aboutOf(changes: ChangeId[]): string {
   return `Betrifft ${named.join(" und ")}.`;
 }
 
+const FileNoteSchema = z
+  .strictObject({
+    code: z.enum(Object.keys(FILE_NOTES) as [keyof typeof FILE_NOTES, ...(keyof typeof FILE_NOTES)[]]),
+    text: z.string(),
+    sources: z.array(SourceRefSchema).min(1),
+  })
+  .refine((n) => n.text === FILE_NOTES[n.code], { message: "a note's text is the approved one of its code" });
+
 const CommentaryCardSchema = z
   .strictObject({
     kind: z.literal("commentary"),
-    role: z.enum(["grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]),
+    role: z.enum(["grund", "beschreibung", "redaktionell", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]),
     role_heading: z.string(),
     positions: z.array(code),
     changes: z.array(ChangeIdSchema),
@@ -534,7 +685,23 @@ const CommentaryCardSchema = z
     approval: z.string(),
     found: z.enum(["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]),
     about: z.string().optional(),
+    form: z.enum(["list_text_below", "contents_only"]).optional(),
+    list_text: z
+      .strictObject({ lead: z.literal(LIST_LEAD), column: z.string(), text: z.string().regex(/\S/), source: SourceRefSchema })
+      .optional(),
+    note: FileNoteSchema.optional(),
+    table: z
+      .strictObject({ head: z.array(z.string()), row: z.array(z.string()).length(3), left_out: z.boolean() })
+      .refine((t) => t.head.join("|") === TABLE_HEAD.join("|"), { message: "the table has the three columns of the commentary" })
+      .optional(),
   })
+  .refine((c) => (c.list_text !== undefined) === (c.form === "list_text_below"), {
+    message: "a sentence approved only with an official text stands with it",
+  })
+  .refine((c) => c.note?.code === (c.form === "contents_only" ? "contents_only" : undefined) && (c.role === "redaktionell") === (c.form === "contents_only"), {
+    message: "an editorial note of the commentary stands with the approved line on the files",
+  })
+  .refine((c) => !c.table || c.text.split("\n").at(-1) === c.table.row.join(" "), { message: "a table's row is the row the text holds" })
   .refine((c) => c.role_heading === ROLE_HEADINGS[c.role], { message: "a role's heading is fixed" })
   .refine((c) => c.about === undefined || c.about === aboutOf(c.changes), {
     message: "what a sentence is about is the changes it is approved for",
@@ -614,6 +781,8 @@ const SearchInfoSchema = z.strictObject({
   ),
 });
 
+const whole = (pattern: string, text: string) => new RegExp("^(?:" + pattern + ")$").test(text);
+
 const StatementSchema = z
   .strictObject({
     form: z.enum(Object.keys(STATEMENT_FORMS) as [StatementForm, ...StatementForm[]]),
@@ -623,12 +792,34 @@ const StatementSchema = z
     approvals: z.array(z.string()),
     sources: z.array(SourceRefSchema).min(1),
     frozen: FrozenRecordsSchema,
+    column: z.string().optional(),
+    heading: z.string().optional(),
+    before: z.string().optional(),
+    after: z.string().optional(),
+    note: FileNoteSchema.optional(),
+    form_approval: z.string().min(1).optional(),
   })
-  .refine((s) => new RegExp("^(?:" + STATEMENT_FORMS[s.form] + ")$").test(s.text), {
+  .refine((s) => (s.heading === undefined ? whole(STATEMENT_FORMS[s.form], s.text) : s.text.trim() !== ""), {
     message: "a statement's text is the fixed form of its kind",
   })
-  .refine((s) => (s.label !== null) === COMPUTED_FORMS.includes(s.form), {
+  .refine(
+    (s) =>
+      s.heading === undefined
+        ? s.form !== "new_position_columns"
+        : (s.form === "position_set" || s.form === "new_position_columns") && whole(STATEMENT_HEADINGS[s.form], s.heading),
+    { message: "an official text, and only that, stands under a heading of its form" },
+  )
+  .refine((s) => (s.label !== null) === (COMPUTED_FORMS.includes(s.form) && s.heading === undefined), {
     message: "a computed statement, and no other, says that it is computed",
+  })
+  .refine((s) => (s.form === "reference_edition" ? s.before === EDITION.before && s.after === EDITION.after : (s.before ?? s.after) === undefined), {
+    message: "a new edition names the earlier and the later one",
+  })
+  .refine((s) => s.note === undefined || (s.form === "sr_number" && s.note.code !== "contents_only"), {
+    message: "a note about the files stands with the correction it is about",
+  })
+  .refine((s) => (s.form_approval !== undefined) === APPROVED_FORMS.includes(s.form), {
+    message: "a statement of an approved form names that approval, and no other does",
   })
   .refine((s) => new Set(s.approvals).size >= (FORM_APPROVALS[s.form] ?? Number(s.text.startsWith("Ab dem "))), {
     message: "a statement names every approved sentence it rests on",
@@ -678,7 +869,53 @@ export const EvidenceAnswerSchema: z.ZodType<EvidenceAnswer> = AnswerSchema.refi
     return (a.overview?.statements ?? []).every((s) => s.approvals.every((id) => shown.has(id)));
   },
   { message: "a statement rests only on sentences this answer shows" },
-);
+)
+  .refine((a) => (a.overview?.statements ?? []).every((s) => !APPROVED_FORMS.includes(s.form) || derived(s, a.positions)), {
+    message: "a statement of a form is the one the cards of its answer give",
+  })
+  .refine(
+    (a) =>
+      a.positions.every((b) =>
+        b.elements.every((e, i) => {
+          if (e.kind !== "commentary" || !e.list_text) return true;
+          const above = b.elements[i - 1];
+          return above?.kind === "text" && above.column === e.list_text.column && above.to_text === e.list_text.text;
+        }),
+      ),
+    { message: "a sentence with an official text stands under the card of that text" },
+  );
+
+/** «1525.00, 1526.00 und 1779.00» (evidence_forms.listed). */
+const listed = (codes: string[]) => (codes.length > 1 ? codes.slice(0, -1).join(", ") + " und " + codes.at(-1) : codes[0]);
+
+/** What the card of a statement says of it, checked once more here: the numbers of the sets, the number of the changed item,
+ * the condition of a rule, the percentage of the table, the official text itself. */
+function derived(s: Statement, blocks: PositionBlock[]): boolean {
+  const elements = blocks.find((b) => b.position === s.positions[0])?.elements ?? [];
+  if (s.note && elements.some((e) => e.kind === "notice" && e.code === s.note?.code)) return false; // it is shown once
+  if (s.form === "new_position_columns") return elements.some((e) => e.kind === "new");
+  if (s.form === "percent_of_commentary") {
+    const value = elements.find((e) => e.kind === "value");
+    const rows = elements.flatMap((e) => (e.kind === "commentary" && e.table && s.approvals.includes(e.approval) ? [e.table.row] : []));
+    const rounded = /gerundet (\S+)\.$|ergibt (\S+) Taxpunkte\.$/.exec(s.text);
+    return value !== undefined && rows.length === 1 && s.text.includes(` um ${rows[0][2]} %.`) && (rounded?.[1] ?? rounded?.[2]) === value.to_value;
+  }
+  const card = elements.find((e): e is TextCard => e.kind === "text" && e.column === s.column);
+  if (!card) return false;
+  if (s.heading !== undefined) return card.from_text.trim() === "" && card.to_text === s.text;
+  if (s.form === "position_set") {
+    const sets = card.difference.sets;
+    if (!sets || sets.removed.length || !sets.added.length) return false;
+    const kept = sets.kept.length ? `Unverändert nicht kumulierbar mit ${listed(sets.kept)}.` : "Vorher stand in der Spalte «Kumulierbarkeit» nichts.";
+    return s.text.endsWith(` neu nicht kumulierbar mit ${listed(sets.added)}. ${kept}`);
+  }
+  if (s.form === "cumulation_limit" || s.form === "language_workbook_only") return true;
+  if (s.form === "reference_edition") {
+    const conditional = /^\s*(?:\d{1,2}\.\s*)?Bei Durchführung/.test(card.item?.after ?? card.to_text);
+    if (conditional !== s.text.includes("für die Hochdurchsatz-Sequenzierung")) return false;
+  }
+  return (/Ziffer (\d+)/.exec(s.text)?.[1] ?? undefined) === card.item?.number;
+}
 
 /** A statement's text in parts, every second one an official value: the numbers its form takes over ("von",
  * "auf", "bei", "mit", "vorher", "neu", "+"). What the server computed ("um 5.0", "CHF 81") stays plain text. */
@@ -758,6 +995,14 @@ export function searchQuestions(list: QuestionList, search: string): QuestionLis
   };
   return list.groups.map((g) => ({ ...g, positions: g.positions.filter(hit) })).filter((g) => g.positions.length > 0);
 }
+
+/** The closed parts of a card: the whole texts where only their changed item stands open, and what else the row of a new
+ * position holds. */
+export const WHOLE_TEXTS = "Ganzer Wortlaut beider Fassungen";
+export const ROW_CELLS = "Weitere Angaben aus der Zeile der Analysenliste";
+/** Over the two editions of a document the list refers to. */
+export const EARLIER = "Bisher";
+export const LATER = "Neu";
 
 const ONE_LINE = 90;
 /** A designation short enough for one line: the workbook's own words, cut at a word. */
