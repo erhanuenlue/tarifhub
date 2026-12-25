@@ -188,6 +188,23 @@ def test_without_all_four_files_nothing_is_called_unchanged_or_absent(editions) 
         assert (found["state"], found["sources"]) == ("nicht prüfbar", [])
 
 
+@pytest.mark.parametrize("held", [0, 1, 2, 3])
+@pytest.mark.parametrize(("position", "state"), [(SAME, "unverändert"), ("6299.50", "nur im PDF geändert")])
+def test_with_fewer_than_all_four_places_neither_state_is_claimed(monkeypatch, position, state, held) -> None:
+    places = lc._places
+    assert (status(position)["state"], len(status(position)["sources"])) == (state, 4)
+    monkeypatch.setattr(lc, "_places", lambda *of: places(*of)[:held])
+    assert (status(position)["state"], status(position)["sources"]) == ("offen", [])
+
+
+def test_a_number_the_viewer_can_mark_nowhere_is_not_called_unchanged() -> None:
+    def nothing(*_):
+        return False, []
+    for position in (SAME, "6299.50"):
+        assert lc.status(position, None, BOTH, nothing) == {**status(position), "state": "offen", "sources": []}
+    assert lc.status("1999.00", None, BOTH, nothing) == status("1999.00")  # a number of no file has no place to open
+
+
 # --- the route ---------------------------------------------------------------------------------------------------
 
 KEY = recorded_all.KEY

@@ -651,7 +651,7 @@ def status(position: str, stored: str | None, editions: tuple[Edition | None, Ed
     row = later.rows.get(position) if later else None
     state = STORED.get(stored, CHANGED) if stored else _state(position, editions)
     sources = _places(position, editions, mark) if stored or state in (UNCHANGED, PDF_ALONE) else []
-    if not stored and sources and len(sources) < 4:
+    if state in (UNCHANGED, PDF_ALONE) and len(sources) < 4:
         state, sources = OPEN, []  # what is called unchanged opens with its mark in all four files
     return {
         "position": position,
