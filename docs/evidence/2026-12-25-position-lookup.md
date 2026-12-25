@@ -46,11 +46,12 @@ At 46 of the 1105 the two files of July differ in their wording, and the notice 
 
 | Check | Result |
 |---|---|
-| All 1280 positions against a second opinion (`erwartet.json`), made outside this repository by other code | equal: status, name, tax points and, where the page shows places, both PDF pages. No deviation to explain |
+| All 1280 positions against a second opinion (`erwartet.json`), made outside this repository by other code | equal: status, name, tax points and the PDF pages of both editions. No deviation to explain |
 | 50 numbers that exist in no file, chosen by a fixed rule | 50 times «nicht in der Liste» |
+| The 14 numbers that are only the beginning of a rounding remainder in a cell (1024.0999999999999 is stored for 1024.10) | 14 times «nicht in der Liste» |
 | One thing changed in memory, 15 510 times: a character of a cell, of the printed entry, of the tax points or of a date, a missing entry, a file that cannot be read | never «unverändert»; without one of the files always «nicht prüfbar», also for a number of no file |
 | Input that is no position number, digits of other scripts included | refused before any file is opened, and not repeated in the reply |
-| The places of the 1105 and of 6299.50 | the mark on exactly the position's number, and the cells of its tax points and name; 84 of them opened through the API |
+| The places of all 1280 positions in every edition that holds them, 5118 | the mark on exactly the position's number, and the cells of its tax points and name; 84 of them opened through the API |
 | The built page at 1440 and 390 px: the six numbers above, the 46 with a notice, the 14 with a note, both pairs, and requests that fail | no deviation, no sideways scrolling, 49 links opened with their mark at each width |
 | The 174 answers and both pairs, recorded before the first change and at the end | equal in JSON but for time and ID, and in the visible text. Of the whole page only the notes are new, at 15 questions |
 | Ten answers in eight shapes, with «Agent» and «Modell ordnet» as a scripted stand-in | 80 of 80 equal byte for byte |
@@ -77,7 +78,17 @@ missing reference, not another answer. He approved three texts for them on 25 De
 
 ## Independent review
 
-It stands in the pull request, with model, effort and revision.
+Codex reviewed the diff `e0a12908..4ac94148` of PR #271 once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0). It found all 1280 states equal to the second opinion, no control that gives «unverändert», no invalid
+input that opens a file, the answers unchanged and every reading note at its sentence. It reported no P1. Its four P2:
+
+| Finding | What became of it |
+|---|---|
+| 14 numbers got no sentence, because a rounding remainder in a cell begins like them | corrected: a number counts as printed only where it stands whole |
+| an open page kept the general change after one of its files was gone | corrected: every later response of the route takes it away or brings it back |
+| with the January list unreadable, the notice on the two files of July was missing | corrected: it stands whatever January proves |
+| the route gave no places for the 173 changed positions | corrected: it gives them for every position, in each edition that holds it |
+
+One failing test per finding was written before the correction. No count above changed with it but the places. The recheck of the correction stands in the pull request.
 
 ## Limits
 
@@ -87,7 +98,7 @@ It stands in the pull request, with model, effort and revision.
 - **For three cases no sentence was approved, and the place stays empty.** Four numbers are no position, and yet a file prints them: 2520.00 and 2610.00 as tax points, 6225.56 and 6230.61 in the workbook's text of another position. «Steht in keiner der beiden Fassungen» would be
   wrong there. The same holds for a request that fails, and for a change in the PDF alone without an approved note, which does not occur in these files.
 - **Columns without a heading are not read.** No row of either workbook holds anything in one.
-- **The first look-up after a start of the API reads two whole PDFs** and took about 7 seconds, the next one 0.04 seconds.
+- **The first look-up or answer after a start of the API reads two whole PDFs.** The answer does not wait for it, its notice does. It took about 7 seconds, the next one 0.04 seconds.
 
 ## Repeat
 

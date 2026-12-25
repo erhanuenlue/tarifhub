@@ -211,6 +211,23 @@ describe("on the product page", () => {
     expect(answer.innerHTML).toBe(before);
   });
 
+  it("takes the general change away when a later request finds it no longer printed, and keeps it when one fails", async () => {
+    let reply: Reply = { status: 503, body: {} };
+    page((positions) => (positions.length ? reply : { body: body() }));
+    await screen.findByTestId("general-change");
+    const type = async (value: string) => act(async () => void fireEvent.change(screen.getByTestId("picker-search"), { target: { value } }));
+    await type("1021.00");
+    expect(screen.getByTestId("general-change")).toBeTruthy(); // nothing was learned of it
+    reply = { body: { ...body(), general_change: null, status: [], positions: [{ position: "1999.00", state: "nicht verglichen", columns: [] }] } };
+    await type("1999.00");
+    expect(screen.queryByTestId("general-change")).toBeNull();
+    await type("");
+    reply = { body: body("1779.00") };
+    await ask("1779.00");
+    await done();
+    expect(await screen.findByTestId("general-change")).toBeTruthy(); // and it is back with the file
+  });
+
   it("drops the check of an earlier question", async () => {
     const waiting: Record<string, (reply: Reply) => void> = {};
     page((positions) => (positions.length ? new Promise((resolve) => (waiting[positions[0]] = resolve)) : { body: body() }));

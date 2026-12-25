@@ -592,11 +592,13 @@ class Edition:
     printed: PrintedList
 
     def names(self, position: str) -> bool:
-        """One of the two files holds the number anywhere, be it in the text of another position."""
+        """One of the two files holds the number anywhere, be it in the text of another position. A cell can store a number with a
+        rounding remainder (1024.0999999999999 for 1024.10): its first digits are not another number."""
+        whole = re.compile(rf"(?<![0-9]){re.escape(position)}(?![0-9])")
         return (
             position in self.rows
-            or any(position in (text or "") for row in self.rows.values() for _, text in row.values())
-            or any(position in w[0] for page in self.printed.pages for w in page)
+            or any(whole.search(text or "") for row in self.rows.values() for _, text in row.values())
+            or any(whole.search(w[0]) for page in self.printed.pages for w in page)
         )
 
 
@@ -627,28 +629,30 @@ def _state(position: str, editions: tuple[Edition | None, Edition | None]) -> st
     return UNCHANGED if len(tariffs) == 1 and None not in tariffs else OPEN
 
 
-def _four_places(position: str, editions: Sequence[Edition], mark: Mark) -> list[ea.SourceRef]:
-    """The row and the entry of the position in both editions: the cells of its tax points and its name, and its number on the page."""
+def _places(position: str, editions: Sequence[Edition | None], mark: Mark) -> list[ea.SourceRef]:
+    """The row and the entry of the position in each edition that holds both: the cells of its tax points and its name, and its
+    number on the page."""
     out = []
     for edition in editions:
-        (book, pdf), row, (page, word) = edition.files, edition.rows[position], edition.printed.entries[position].number
-        hit = marked(edition.printed.pages[page - 1], [word], mark)
-        if hit is None:
-            return []
-        out += [_in_cells(book, position, row[TARIFF][0], row[NAME][0]), _on_page(pdf, page, *hit)]
+        row, entry = (edition.rows.get(position), edition.printed.entries.get(position)) if edition else (None, None)
+        hit = marked(edition.printed.pages[entry.number[0] - 1], [entry.number[1]], mark) if row and entry else None
+        if hit:
+            book, pdf = edition.files
+            out += [_in_cells(book, position, row[TARIFF][0], row[NAME][0]), _on_page(pdf, entry.number[0], *hit)]
     return out
 
 
 def status(position: str, stored: str | None, editions: tuple[Edition | None, Edition | None], mark: Mark) -> dict:
     """What is proven of the number between the earlier and the later edition. ``stored`` is what the stored comparison holds of
     it: then that is its status, and its answer speaks. Otherwise the four files decide, and what they do not prove is «offen»
-    or «nicht prüfbar». With it the name and the tax points as the later workbook has them, and the four places."""
+    or «nicht prüfbar». With it the name and the tax points as the later workbook has them, and its places, four where both
+    editions hold it."""
     later = editions[1]
     row = later.rows.get(position) if later else None
     state = STORED.get(stored, CHANGED) if stored else _state(position, editions)
-    sources = _four_places(position, editions, mark) if state in (UNCHANGED, PDF_ALONE) else []
-    if state in (UNCHANGED, PDF_ALONE) and not sources:
-        state = OPEN  # a place shown must open with its mark
+    sources = _places(position, editions, mark) if stored or state in (UNCHANGED, PDF_ALONE) else []
+    if not stored and sources and len(sources) < 4:
+        state, sources = OPEN, []  # what is called unchanged opens with its mark in all four files
     return {
         "position": position,
         "state": state,

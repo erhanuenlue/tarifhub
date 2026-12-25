@@ -138,8 +138,8 @@ const EVIDENCE_SOURCES = [
     ...c.pdf.places.map(({ source }) => ({ source, card: null })),
   ]),
   ...["before", "after", "commentary"].map((k) => ({ source: LIST_CHECK.body.general_change[k].source, card: null })),
-  // and those of a number looked up: its tax points and its name in the workbook, its number in the PDF
-  ...Object.values(LOOKUP.status).flatMap((s) => s.sources.flatMap((source) =>
+  // and those the page shows of a number looked up, an unchanged one: its tax points and its name in the workbook, its number in the PDF
+  ...Object.values(LOOKUP.status).filter((s) => s.state === "unverändert").flatMap((s) => s.sources.flatMap((source) =>
     source.mode === "cells"
       ? [["TP", s.tax_points], ["Bezeichnung", s.designation]].map(([column, text], i) => ({ source: { ...source, cells: [source.cells[i]] }, card: { kind: "cell", column, text } }))
       : [{ source, card: null }])),

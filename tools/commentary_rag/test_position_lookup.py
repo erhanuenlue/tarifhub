@@ -90,10 +90,10 @@ def test_the_other_states() -> None:
     assert status("6299.50")["state"] == "nur im PDF geändert" and len(status("6299.50")["sources"]) == 4
     assert status("1999.00") == {"position": "1999.00", "state": "nicht in der Liste", "designation": None, "tax_points": None, "sources": []}
     for stored, state in (("changed", "geändert"), ("unchanged", "geändert"), ("added", "neu"), ("removed", "gestrichen")):
-        # the stored comparison decides, and its answer speaks: no place, and January is not even needed. «unchanged» is its word
-        # for a position whose text alone changed
-        found = status("1762.00", editions=(None, BOTH[1]), stored=stored)
-        assert (found["state"], found["sources"], found["tax_points"]) == (state, [], "60.3")
+        # the stored comparison decides, also without January. «unchanged» is its word for a position whose text alone changed
+        for editions, places in ((BOTH, 4), ((None, BOTH[1]), 2), ((None, None), 0)):
+            found = status("1762.00", editions=editions, stored=stored)
+            assert (found["state"], len(found["sources"])) == (state, places)
     assert status("1762.00")["state"] == "offen"  # both rows differ, and no comparison holds it: nothing is claimed
 
 
@@ -101,6 +101,20 @@ def test_the_other_states() -> None:
 def test_a_number_that_is_no_position_and_stands_in_a_file_is_not_said_to_be_in_no_file(position, where) -> None:
     found = status(position)
     assert (found["state"], found["designation"], found["sources"]) == ("offen", None, []), where
+
+
+def test_a_position_stored_with_a_rounding_remainder_names_no_other_number() -> None:
+    """The workbook holds 1024.10 as 1024.0999999999999: 1024.09 is a number of no file, and so is what only begins like one."""
+    def remainder(rows: dict) -> None:
+        rows["1024.10"] = {**rows[SAME], "Pos.-Nr.": ("B17", "1024.0999999999999")}
+    editions = with_(END, row=remainder)
+    assert status("1024.09", editions)["state"] == "nicht in der Liste"
+    assert status("1024.10", editions)["state"] == "offen"  # a row in one file of the four proves nothing, but it is in one
+
+    def said(rows: dict) -> None:
+        rows[SAME]["Bemerkungen"] = ("J13", "siehe Positionen 7001.00, 7002.00.")
+    editions = with_(END, row=said)
+    assert [status(n, editions)["state"] for n in ("7001.00", "7002.00", "7003.00", "0010.00")] == ["offen", "offen", "nicht in der Liste", "nicht in der Liste"]
 
 
 # --- one thing changed in memory each: never «unverändert» ----------------------------------------------------------
@@ -242,9 +256,12 @@ def test_the_route_gives_the_status_of_any_number_beside_the_comparison_of_the_t
     assert lists.get(ADDRESS).json()["status"] == []
 
 
-def test_a_changed_position_is_answered_without_january(lists) -> None:
-    assert ask(lists, "1762.00")["status"][0]["state"] == "geändert"
-    assert (START, "full_list_xlsx") not in lists.opened and [FILES[sha] for sha in analyst_api._PRINTED_LISTS] == [(END, "full_list_pdf")]
+def test_a_changed_position_has_its_places_in_both_editions_and_a_new_one_in_the_later(lists) -> None:
+    changed = ask(lists, "1762.00")["status"][0]
+    assert changed["state"] == "geändert" and [(s["kind"], s["edition"]) for s in changed["sources"]] == [(k, e) for e in (START, END) for k in KINDS]
+    assert [s["page"] for s in changed["sources"] if s["page"]] == [608, 608]
+    without = tuple(edition(e, row=(lambda rows: rows.pop("1762.00")) if e == START else None) for e in (START, END))
+    assert [(s["kind"], s["edition"]) for s in status("1762.00", without, "added")["sources"]] == [(k, END) for k in KINDS]
 
 
 @pytest.mark.parametrize("gone", FILES.values(), ids="/".join)

@@ -19,7 +19,7 @@
  },
  "names_tax_points_and_pages_compared": 1280,
  "places": {
-  "checked": 4424,
+  "checked": 5118,
   "opened_through_the_api": 84
  },
  "in_no_file": {
@@ -78,6 +78,22 @@
    "6278.57",
    "6299.52"
   ]
+ },
+ "beginning_of_a_rounding_remainder": {
+  "1024.09": "nicht in der Liste",
+  "1099.10": "nicht in der Liste",
+  "1116.09": "nicht in der Liste",
+  "1141.10": "nicht in der Liste",
+  "1160.09": "nicht in der Liste",
+  "1161.09": "nicht in der Liste",
+  "1177.09": "nicht in der Liste",
+  "1188.09": "nicht in der Liste",
+  "1190.09": "nicht in der Liste",
+  "1191.09": "nicht in der Liste",
+  "1224.09": "nicht in der Liste",
+  "1240.09": "nicht in der Liste",
+  "1265.09": "nicht in der Liste",
+  "1281.09": "nicht in der Liste"
  },
  "printed_but_no_position": {
   "2520.00": "offen",

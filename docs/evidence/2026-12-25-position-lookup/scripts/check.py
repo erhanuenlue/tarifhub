@@ -17,6 +17,7 @@ from __future__ import annotations
 import collections
 import dataclasses
 import json
+import re
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from decimal import Decimal
@@ -75,10 +76,10 @@ def looked_up(numbers: list[str]) -> tuple[dict[str, dict], dict[str, dict]]:
 
 def places(position: str, sources: list[dict], held: dict) -> list[str]:
     """What does not open as it should: the cells with the tax points and the name in the position's own row, the page with its mark
-    on exactly the position's number, at the left under «Pos. Nr.»."""
-    wanted = [(k, e) for e in (START, END) for k in ("full_list_xlsx", "full_list_pdf")]
+    on exactly the position's number, at the left under «Pos. Nr.», in each edition that holds the position."""
+    wanted = [(k, e) for e in (START, END) if position in held[e].rows for k in ("full_list_xlsx", "full_list_pdf")]
     if [(s["kind"], s["edition"]) for s in sources] != wanted:
-        return [f"{position}: not the four places"]
+        return [f"{position}: not its places in both editions"]
     problems = []
     for s in sources:
         if s["kind"] == "full_list_xlsx":
@@ -181,6 +182,12 @@ def invented(known: set[str]) -> list[str]:
     return out[:50]
 
 
+def rounded(held: dict, known: set[str]) -> list[str]:
+    """The numbers that are no position and that a workbook's stored cell begins with, as 1024.0999999999999 (1024.10) with 1024.09."""
+    stored = {text or "" for of in (START, END) for row in held[of].rows.values() for _, text in row.values()}
+    return sorted({m[1] for text in stored if (m := re.match(r"(\d{4}\.\d{2})\d+$", text))} - known)
+
+
 def run(target: Path) -> int:
     """The status of all positions against the second opinion, the numbers that do not exist, every place, and the controls."""
     wanted = json.loads((HERE.parent / "erwartet.json").read_text(encoding="utf-8"))["positionen"]
@@ -197,18 +204,21 @@ def run(target: Path) -> int:
             problems.append(f"{position}: {mine['state']}, the second opinion says {theirs['status']}")
         if mine["designation"] != " ".join(july["bezeichnung"].split()) or Decimal(mine["tax_points"]) != Decimal(july["taxpunkte"]):
             problems.append(f"{position}: another name or other tax points: {mine['designation']}, {mine['tax_points']}")
-        if mine["sources"] and [s["page"] for s in mine["sources"] if s["page"]] != [theirs[e]["pdf_seite"] for e in (START, END)]:
+        if [s["page"] for s in mine["sources"] if s["page"]] != [theirs[e]["pdf_seite"] for e in (START, END) if theirs.get(e)]:
             problems.append(f"{position}: other pages")
     unchanged = [p for p, s in status.items() if s["state"] == lc.UNCHANGED]
-    for position in [*unchanged, *(p for p, s in status.items() if s["state"] == lc.PDF_ALONE)]:
+    for position in status:
         problems += places(position, status[position]["sources"], held)
     sample = unchanged[::55]
     for position in sample:
         problems += opened(position, status[position]["sources"])
 
     nowhere = invented(set(wanted))
+    remainders = rounded(held, set(wanted))
     absent, _ = looked_up(nowhere)
     problems += [f"{p}: {s['state']} instead of nowhere" for p, s in absent.items() if s["state"] != lc.ABSENT or s["designation"] or s["sources"]]
+    near, _ = looked_up(remainders)
+    problems += [f"{p}: {s['state']}, and only a rounding remainder begins like it" for p, s in near.items() if s["state"] != lc.ABSENT]
     named = {p: s["state"] for p, s in looked_up(["2520.00", "2610.00", "6225.56", "6230.61"])[0].items()}
     problems += [f"{p}: said to be in no file, and one prints it" for p, state in named.items() if state != lc.OPEN]
 
@@ -234,8 +244,9 @@ def run(target: Path) -> int:
         "positions": len(status),
         "states": dict(collections.Counter(s["state"] for s in status.values()).most_common()),
         "names_tax_points_and_pages_compared": len(wanted),
-        "places": {"checked": 4 * (len(unchanged) + 1), "opened_through_the_api": 4 * len(sample)},
+        "places": {"checked": sum(len(s["sources"]) for s in status.values()), "opened_through_the_api": 4 * len(sample)},
         "in_no_file": {"asked": len(nowhere), "rule": invented.__doc__.split(": ")[1].rstrip("."), "said_so": sum(s["state"] == lc.ABSENT for s in absent.values()), "numbers": nowhere},
+        "beginning_of_a_rounding_remainder": {p: s["state"] for p, s in near.items()},
         "printed_but_no_position": named,
         "unchanged_with_a_notice": {"count": len(with_notice), "positions": with_notice},
         "reading_notes": reading,

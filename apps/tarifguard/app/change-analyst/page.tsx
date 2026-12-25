@@ -133,6 +133,8 @@ export default function ChangeAnalystPage() {
   // the question on screen (every click makes a new one) and the answer it shows
   const ticket = useRef(0);
   const shown = useRef<EvidenceAnswer | null>(null);
+  const chosenKey = useRef(key);
+  chosenKey.current = key;
 
   useEffect(() => {
     let live = true;
@@ -172,6 +174,14 @@ export default function ChangeAnalystPage() {
       live = false;
     };
   }, [key]);
+
+  /** The same check for positions of the comparison on screen. Every readable response says of the general change as well whether its
+   * files still print it, so the page never shows one that is gone. */
+  async function checkPositions(comparison: string, positions: string[]): Promise<ListCheck> {
+    const found = await checkList(comparison, positions);
+    if (found.edition && comparison === chosenKey.current) setGeneral(found.general_change);
+    return found;
+  }
 
   /** A listed position that is one of the six questions is that question. */
   function pick(position: string) {
@@ -216,7 +226,7 @@ export default function ChangeAnalystPage() {
     }
     shown.current = base;
     setAnswer(base);
-    void checkList(comparison, base.question.positions).then((found) => {
+    void checkPositions(comparison, base.question.positions).then((found) => {
       if (mine === ticket.current) setListCheck(found);
     });
     void readNotes(comparison, base.question.positions).then((found) => {
@@ -336,7 +346,7 @@ export default function ChangeAnalystPage() {
           </select>
         </label>
         <div className="min-w-0 sm:col-span-3">
-          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkList(key, [position])} /> : null}
+          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkPositions(key, [position])} /> : null}
           {key && !list && !listTitle ? (
             <p className="text-sm text-muted" role="status" data-testid="picker-loading">
               Die Liste der geänderten Positionen wird geladen…

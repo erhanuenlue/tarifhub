@@ -112,6 +112,13 @@ describe("a number typed into the search field", () => {
     expect(within(status()).queryByTestId("list-notices")).toBeNull(); // «nicht verglichen» is no second sentence
   });
 
+  it("keeps the notice of July where January could not be read: the two files of July were compared", async () => {
+    const { search } = show(async (p) => ({ ...found(p), status: [{ ...RECORDED.status["1999.00"], position: p, state: "nicht prüfbar" }] }));
+    await search("3451.00");
+    expect(lines()).toEqual(["3451.00 konnte nicht geprüft werden, weil eine der amtlichen Dateien nicht lesbar ist."]);
+    expect(within(status()).getByTestId("list-notices")).toBeTruthy();
+  });
+
   it("leaves the place empty where no sentence is confirmed: another state, and a request that failed", async () => {
     const { search } = show(async (p) => (p === "2610.00" ? found(p) : notComparedAll(KEY, [p])));
     for (const position of ["2610.00", "1000.00"]) {

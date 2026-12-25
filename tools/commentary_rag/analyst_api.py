@@ -3200,9 +3200,7 @@ def comparison_list_check(
         _refuse_locked(found, approved)
         held = {r["code"]: r["status"] for r in store.positions(key)}
     start, end, files = found["from_edition"], found["to_edition"], _EvidenceFiles(approved)
-    later = _edition(approved, files, end) if asked else None
-    # the earlier edition is read for a number the comparison does not hold: of the others its answer speaks
-    earlier = _edition(approved, files, start) if set(asked) - held.keys() else None
+    earlier, later = (_edition(approved, files, edition) for edition in (start, end)) if asked else (None, None)
     three = [files.document(kind, edition) for kind, edition, *_ in list_check.GENERAL]
     present = all(served and _present(approved, served[0]) is not None for served in three)
     return JSONResponse({
