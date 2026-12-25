@@ -103,6 +103,7 @@ import local_provider
 import passage_links
 import product_evidence
 import product_index
+import reading_notes
 import retrieval
 import run_question
 import second_check
@@ -3215,6 +3216,28 @@ def comparison_list_check(
             for p in asked
         ],
         "general_change": list_check.general_change(files, start, end, len(held)) if present else None,
+    })
+
+
+@app.get(
+    "/api/v1/comparisons/{key}/reading-notes",
+    summary="The reading notes below an evidence answer to one or two positions",
+    responses={409: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison_reading_notes(key: str, position: Annotated[list[str] | None, Query()] = None) -> JSONResponse:
+    """What a quoted sentence of the answer refers to where the answer does not show it (reading_notes.given): the answer is built
+    as evidence_answers builds it, and a note is given only while it shows the sentence. No model; nothing is stored, and the
+    answer knows nothing of its notes. An answer that shows no sentence has none."""
+    key, positions = _evidence_question({"comparison": key, "positions": position or []})
+    inputs = _evidence_inputs(key, positions)
+    built = _evidence_built("ea-" + "0" * 16, 1, key, positions, inputs, evidence_answer.SearchInfo(state="ausstehend"))
+    return JSONResponse({
+        "schema": reading_notes.SCHEMA,
+        "comparison_key": key,
+        "positions": positions,
+        "heading": reading_notes.NOTES["heading"],
+        "line": reading_notes.NOTES["line"],
+        "notes": reading_notes.given(built, inputs["records"]),
     })
 
 

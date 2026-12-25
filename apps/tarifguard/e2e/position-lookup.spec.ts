@@ -3,11 +3,13 @@ import { expect, type Page, request, test } from "@playwright/test";
 import { controlsWithoutName, sideways } from "../tests/page-checks";
 
 /**
- * MOCK API: a position number that is not among the changed ones, typed into the search field,
- * at a desktop's and a phone's width. The responses are recorded from the real API (tests/fixtures/position-lookup.json). The same on the real API: docs/evidence/2026-12-25-position-lookup/scripts/look.mjs.
+ * MOCK API: a position number that is not among the changed ones, typed into the search field, and the reading notes below an
+ * answer, at a desktop's and a phone's width. The responses are recorded from the real API (tests/fixtures/position-lookup.json,
+ * reading-notes.json). The same on the real API: docs/evidence/2026-12-25-position-lookup/scripts/look.mjs.
  */
 const MOCK = `http://127.0.0.1:${process.env.PLAYWRIGHT_MOCK_ANALYST_PORT ?? 8798}/api/v1`;
 const LOOK_UP = /\/api\/analyst\/comparisons\/[0-9a-f]{64}\/list-check\?position=/;
+const NOTES = /\/api\/analyst\/comparisons\/[0-9a-f]{64}\/reading-notes\?position=/;
 const DATES = "vom 1. Januar 2026 und vom 1. Juli 2026";
 const SCOPE = "Verglichen wurden die ganze Zeile der Excel-Datei und der ganze Eintrag im PDF, in beiden Fassungen.";
 
@@ -42,6 +44,17 @@ async function openAll(page: Page, testId: string, links: string[]) {
     await expect(page.getByTestId("viewer").locator(cells ? 'tr[data-marked="true"]' : '[data-testid="viewer-mark"]').first()).toBeVisible();
     await page.getByRole("button", { name: "Schliessen" }).click();
   }
+}
+
+async function ask(page: Page, question: string) {
+  if (question.startsWith("pair-")) await page.getByLabel("Frage").selectOption(question);
+  else {
+    await page.getByTestId("picker-search").fill(question);
+    await page.getByTestId("picker-search").press("Enter");
+  }
+  await page.getByTestId("ask").click();
+  await expect(page.getByTestId("evidence-answer")).toHaveAttribute("data-revision", "2");
+  await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
 }
 
 for (const width of [1280, 390]) {
@@ -107,5 +120,58 @@ for (const width of [1280, 390]) {
       await expect(page.getByTestId("picker-empty")).toHaveText("Keine der 174 geänderten Positionen passt zu «1021.00».");
       await sound(page);
     });
+
+    test("the notes stand between the answer and the notice, with the quote as a quote, and open their places", async ({ page }) => {
+      await ask(page, "1374.00");
+      const notes = page.getByRole("region", { name: "Lesehilfe" });
+      await expect(notes).toBeVisible();
+      await expect(notes.getByTestId("reading-note")).toHaveCount(2);
+      await expect(notes.getByTestId("reading-quote")).toHaveText(/^In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, .* führt\.$/);
+      await expect(notes.getByRole("heading")).toHaveText(["Lesehilfe"]);
+      expect(await page.getByTestId("evidence-answer").evaluate((a) => a.nextElementSibling?.getAttribute("data-testid"))).toBe("reading-notes");
+      await openAll(page, "reading-notes", ["Kommentar des BAG (PDF), 1. Juli 2026, S. 4", "Kommentar des BAG (PDF), 1. Juli 2026, S. 4", "Kommentar des BAG (PDF), 1. Juli 2026, S. 5"]);
+      await sound(page);
+    });
+
+    test("each question has its own notes, the pair the one of 4700.00, and others none", async ({ page }) => {
+      for (const [question, wanted] of [["4707.10", ["monitoring"]], ["6500.56", ["fehler"]], ["pair-a", ["monitoring"]], ["pair-b", []], ["6500.53", []]] as const) {
+        await ask(page, question);
+        expect(await page.getByTestId("reading-note").evaluateAll((all) => all.map((n) => (n as HTMLElement).dataset.note))).toEqual(wanted);
+        if (question === "pair-a") await expect(page.getByTestId("reading-notes")).toContainText("nicht 4700.00 allein.");
+      }
+      await page.getByTestId("way-agent").check(); // whatever search way was chosen
+      await ask(page, "6500.56");
+      await expect(page.getByTestId("reading-note")).toHaveCount(1);
+      await sound(page);
+    });
+
+    test("a request for the notes that fails, or is slow, leaves the answer as it is", async ({ page }) => {
+      let release = () => undefined as void;
+      const held = new Promise<void>((resolve) => (release = resolve));
+      await page.route(NOTES, async (route) => {
+        await held;
+        await route.fulfill({ status: 503, contentType: "application/problem+json", body: "{}" });
+      });
+      await page.getByTestId("picker-search").fill("1374.00");
+      await page.getByTestId("picker-search").press("Enter");
+      await page.getByTestId("ask").click();
+      await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+      const before = await page.getByTestId("evidence-answer").evaluate((a) => a.outerHTML);
+      await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "open");
+      release();
+      await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+      await expect(page.getByTestId("reading-notes")).toHaveCount(0);
+      expect(await page.getByTestId("evidence-answer").evaluate((a) => a.outerHTML)).toBe(before);
+      await sound(page);
+    });
   });
 }
+
+test("a stored run has no reading notes", async ({ page }) => {
+  const asked: string[] = [];
+  page.on("request", (r) => /reading-notes/.test(r.url()) && asked.push(r.url()));
+  await page.goto("/change-analyst/gespeichert/P04");
+  await expect(page.getByTestId("evidence-answer")).toBeVisible();
+  await expect(page.getByTestId("reading-notes")).toHaveCount(0);
+  expect(asked).toEqual([]);
+});

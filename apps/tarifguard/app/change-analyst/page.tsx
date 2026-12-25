@@ -11,8 +11,10 @@ import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
 import { ListNotices } from "@/components/analyst/ListNotices";
 import { OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
+import { ReadingNotesView } from "@/components/analyst/ReadingNotesView";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
 import { type GeneralChange, type ListCheck, notComparedAll, parseListCheck } from "@/lib/list-check";
+import { parseReadingNotes, type ReadingNotes } from "@/lib/reading-notes";
 import { ORDER_UNREADABLE, ORDER_WAYS, type OrderFacts, type OrderWay, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 import {
   answersQuestion,
@@ -54,6 +56,8 @@ import {
  * search, for revision 3, in which a model may reorder the sentences of one position and role; the
  * page shows it only if it is the same answer with a higher revision and says exactly what the
  * answer on screen says (sameContent), and states the order's origin either way.
+ * The reading notes: in another request of its own the page asks what the quoted sentences of the answer refer to, and shows it
+ * below the answer (ReadingNotesView). The answer never waits for it, and without a readable response nothing stands there.
  * The two files of the list: once an answer is on screen, the page asks in a request of its own whether the BAG's Excel file and
  * its PDF say the same of the positions asked, and shows below the answer where they do not (ListNotices). The answer never waits
  * for it and nothing of it enters the answer. A request that fails says that nothing was compared. Below the list of positions
@@ -92,6 +96,13 @@ async function checkList(comparison: string, positions: string[]): Promise<ListC
   return found ?? notComparedAll(comparison, positions);
 }
 
+/** The reading notes of an answer to these positions; "none" without a readable response. */
+async function readNotes(comparison: string, positions: string[]): Promise<ReadingNotes | "none"> {
+  const query = positions.map((p) => "position=" + encodeURIComponent(p)).join("&");
+  const outcome = await call("/api/analyst/comparisons/" + comparison + "/reading-notes?" + query);
+  return (outcome.kind === "body" ? parseReadingNotes(outcome.body, comparison, positions) : null) ?? "none";
+}
+
 type Phase = "idle" | "building" | "searching" | "ordering" | "done";
 
 export default function ChangeAnalystPage() {
@@ -116,6 +127,8 @@ export default function ChangeAnalystPage() {
   const [orderFailure, setOrderFailure] = useState<string | null>(null);
   // where the two files of the list do not say the same of the answer's positions; null until that is known
   const [listCheck, setListCheck] = useState<ListCheck | null>(null);
+  // what the quoted sentences of the answer refer to; null until that is known
+  const [notes, setNotes] = useState<ReadingNotes | "none" | null>(null);
   const [general, setGeneral] = useState<GeneralChange | null>(null);
   // the question on screen (every click makes a new one) and the answer it shows
   const ticket = useRef(0);
@@ -181,6 +194,7 @@ export default function ChangeAnalystPage() {
     setOrder(null);
     setOrderFailure(null);
     setListCheck(null);
+    setNotes(null);
     setAsked(chosen);
     setFailure(null);
     setSearchFailure(null);
@@ -204,6 +218,9 @@ export default function ChangeAnalystPage() {
     setAnswer(base);
     void checkList(comparison, base.question.positions).then((found) => {
       if (mine === ticket.current) setListCheck(found);
+    });
+    void readNotes(comparison, base.question.positions).then((found) => {
+      if (mine === ticket.current) setNotes(found);
     });
     if (base.search.state !== "ausstehend") {
       setPhase("done");
@@ -424,6 +441,7 @@ export default function ChangeAnalystPage() {
 
       {answer ? <OrderView facts={order} /> : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
+      {answer && notes && notes !== "none" ? <ReadingNotesView notes={notes} answer={answer} onOpen={setOpen} /> : null}
       {answer && listCheck ? <ListNotices check={listCheck} onOpen={setOpen} /> : null}
 
       {phase === "searching" ? (
@@ -450,6 +468,7 @@ export default function ChangeAnalystPage() {
 
       {open ? <EvidenceSourceViewer source={open} onClose={() => setOpen(null)} /> : null}
       <span hidden data-testid="answer-phase" data-phase={phase} />
+      <span hidden data-testid="reading-notes-phase" data-phase={notes ? "done" : "open"} />
       <span hidden data-testid="list-check-phase" data-phase={listCheck ? "done" : "open"} />
     </div>
   );

@@ -91,6 +91,8 @@ const LIST_CHECK = JSON.parse(readFileSync(new URL("./fixtures/list-check.json",
 /** What the official files prove of a position number, on the same address, recorded for those positions and for the numbers the
  * tests look up. */
 const LOOKUP = JSON.parse(readFileSync(new URL("./fixtures/position-lookup.json", import.meta.url), "utf8"));
+/** The reading notes below an answer (GET .../comparisons/{key}/reading-notes), recorded for every question that has one. */
+const READING_NOTES = JSON.parse(readFileSync(new URL("./fixtures/reading-notes.json", import.meta.url), "utf8"));
 const CHANGED_POSITIONS = new Set(QUESTION_LIST.groups.flatMap((g) => g.positions.map((p) => p.code)));
 /** This mock has no files: of any other number it says that it could not be checked, never that it is unchanged or in no file. */
 const statusOf = (position) =>
@@ -141,6 +143,7 @@ const EVIDENCE_SOURCES = [
     source.mode === "cells"
       ? [["TP", s.tax_points], ["Bezeichnung", s.designation]].map(([column, text], i) => ({ source: { ...source, cells: [source.cells[i]] }, card: { kind: "cell", column, text } }))
       : [{ source, card: null }])),
+  ...Object.values(READING_NOTES.notes).flat().flatMap((n) => n.sources.map(({ source }) => ({ source, card: null }))),
 ];
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
 // A page view for every page place the recorded answers name: the asked mode, found, one box. A
@@ -590,6 +593,11 @@ createServer((req, res) => {
       const asked = [...new Set(url.searchParams.getAll("position"))];
       if (!asked.every((p) => /^[0-9]{4}\.[0-9]{2}$/.test(p))) return problem(res, 422, "Auswahl nicht möglich", "name up to 10 positions in the BAG notation");
       return send(res, 200, { ...LIST_CHECK.body, comparison_key: parts[1], status: asked.map(statusOf), positions: asked.map(comparedFiles) });
+    }
+    if (parts.length === 3 && parts[2] === "reading-notes") {
+      const asked = url.searchParams.getAll("position").sort();
+      if (![1, 2].includes(asked.length)) return problem(res, 422, "Auswahl nicht möglich", "name one or two positions in the BAG notation");
+      return send(res, 200, { ...READING_NOTES.body, comparison_key: parts[1], positions: asked, notes: READING_NOTES.notes[asked.join("+")] ?? [] });
     }
     const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {

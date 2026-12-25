@@ -1,0 +1,36 @@
+{
+ "what": "The reading notes below an evidence answer (reading_notes.py). The texts are Erhan's, approved on 25 December 2026: to change a word, ask him. The words of the BAG stand here only as places in the stored commentary with their SHA-256.",
+ "heading": "Lesehilfe",
+ "line": "Hinweis von TarifHub, nicht vom BAG. Der Kommentar des BAG steht als Zitat mit Quelle.",
+ "source": "Kommentar des BAG, Abschnitt {Abschnitt}, Seite {Seite}",
+ "notes": [
+  {
+   "id": "vorschlag",
+   "positions": ["1006.00", "1245.00", "1314.00", "1374.00", "1446.10", "1718.10", "1727.10", "1749.00", "3333.00", "3396.00"],
+   "lead": "Mit «den Vorschlag» ist die Empfehlung des Runden Tisches zur Auftragstaxe 4700.00 gemeint. Das ist eine Empfehlung, kein Entscheid:",
+   "explains": {"passage_id": "2026-07-01/p4/s2.4/2", "start": 0, "end": 433, "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790", "under": "Grund der Änderung"},
+   "quote": {"passage_id": "2026-07-01/p4/s2.4/1", "start": 686, "end": 997, "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"},
+   "after": "Was das EDI entschieden hat, steht oben unter «Grund der Änderung»."
+  },
+  {
+   "id": "monitoring",
+   "positions": ["1006.00", "1245.00", "1314.00", "1374.00", "1446.10", "1718.10", "1727.10", "1749.00", "3333.00", "3396.00", "4700.00", "4707.10", "4707.20"],
+   "lead": "Mit den «nun beschlossenen Änderungen» meint das BAG das ganze Paket aus Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung», nicht {Nummer} allein. «Ebenfalls» verweist auf frühere Massnahmen, die der Kommentar im Satz davor nennt.",
+   "explains": {"passage_id": "2026-07-01/p5/s2.4/3", "start": 442, "end": 547, "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"},
+   "places": [
+    {"passage_id": "2026-07-01/p4/s2.4/1", "start": 0, "end": 80, "sha256": "edcee2c181fdfa727f40dd5543179d1385b4d30bd2c50ed62aafa78e98130fdf"},
+    {"passage_id": "2026-07-01/p5/s2.4/3", "start": 0, "end": 441, "sha256": "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598"}
+   ]
+  },
+  {
+   "id": "fehler",
+   "positions": ["6500.56"],
+   "lead": "Mit «Der Fehler» ist das doppelte «und» unter Punkt 4 der Limitationen gemeint. Der Satz dazu steht oben unter «Grund der Änderung».",
+   "explains": {"passage_id": "2026-07-01/p8/s4.1/1", "start": 661, "end": 719, "sha256": "0442a8ddecd9efa3a7c80c3b2c5275c420d74bf244542ac63288e9a73e31bb4a"},
+   "points_to": {"passage_id": "2026-07-01/p8/s4.1/1", "start": 518, "end": 660, "sha256": "3c748923ccff8aaed862aca8710b51906a1a1825e373d198c64114864e05c6e6", "under": "Grund der Änderung"},
+   "places": [
+    {"passage_id": "2026-07-01/p8/s4.1/1", "start": 518, "end": 660, "sha256": "3c748923ccff8aaed862aca8710b51906a1a1825e373d198c64114864e05c6e6"}
+   ]
+  }
+ ]
+}
