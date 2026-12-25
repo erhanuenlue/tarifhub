@@ -1,0 +1,848 @@
+{
+ "comparison": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "agree": {
+  "of the changed positions": "174 of 174",
+  "of the pairs": "2 of 2",
+  "the note at the list": true
+ },
+ "differences": {},
+ "changed_positions": {
+  "in the workbooks": 174,
+  "asked": 174,
+  "listed on the page": 174,
+  "the same": true
+ },
+ "second_opinion": {
+  "positions": 174,
+  "differences": []
+ },
+ "statements_by_form": {
+  "cumulation_limit": 2,
+  "double_word": 4,
+  "language_workbook_only": 1,
+  "new_position_columns": 3,
+  "percent_of_commentary": 10,
+  "position_set": 3,
+  "reference_edition": 132,
+  "spelling_workbook_only": 7,
+  "sr_number": 25
+ },
+ "conditional_rules": 56,
+ "approved_sentences_shown": 1117,
+ "statements": {
+  "with a page or cell": 2125,
+  "without: says that something is absent": 177,
+  "listed": 2301
+ },
+ "commentary_passages": {
+  "numbers in the PDF": 180,
+  "in the passages": 180,
+  "differ": [],
+  "in its table of contents": {
+   "page": 2,
+   "numbers": 9
+  }
+ },
+ "simple_search": {
+  "per_section": {
+   "2.1": {
+    "all parts": 10,
+    "none": 1
+   },
+   "2.2": {
+    "all parts": 14
+   },
+   "2.3": {
+    "none": 528,
+    "all parts": 396
+   },
+   "2.4": {
+    "none": 58,
+    "all parts": 28
+   },
+   "2.5": {
+    "all parts": 10,
+    "none": 9
+   },
+   "4.1": {
+    "all parts": 63
+   }
+  },
+  "total": {
+   "none": 596,
+   "all parts": 521
+  },
+  "differences": []
+ },
+ "controls_of_24_december": [
+  {
+   "control": "a changed text hash",
+   "position": "6203.56",
+   "gone": [
+    "F06-6203.56"
+   ],
+   "still_shown": [
+    "F07-6203.56",
+    "F20-6203.56",
+    "P9-1-6203.56",
+    "P9-2-6203.56",
+    "Q1-6203.56",
+    "Q2-6203.56",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a before-text that differs",
+   "position": "6107.35",
+   "gone": [
+    "N1-datum-6107.35",
+    "N1-grund-6107.35"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a before-value that differs",
+   "position": "1718.10",
+   "gone": [
+    "F08-1718.10"
+   ],
+   "still_shown": [
+    "F10-1718.10",
+    "F11-1718.10",
+    "F12-1718.10",
+    "F21-1718.10",
+    "Q13-1718.10",
+    "Q16-1718.10"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a sentence hash off by one character",
+   "position": "1779.00",
+   "gone": [
+    "F02-1779.00"
+   ],
+   "still_shown": [
+    "F01-1779.00",
+    "F19-1779.00",
+    "P1-1779.00",
+    "P2-1779.00",
+    "P3-1779.00",
+    "new"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a position number removed from footnote 1",
+   "position": "6203.56",
+   "gone": [
+    "F06-6203.56",
+    "F07-6203.56",
+    "F20-6203.56"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a position added to the 25",
+   "position": "6500.50",
+   "gone": [
+    "N1-grund-6500.50"
+   ],
+   "still_shown": [
+    "F15-6500.50",
+    "F16-6500.50",
+    "N5-6500.50",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» in the answers",
+   "position": "6203.56",
+   "gone": [
+    "F06-6203.56"
+   ],
+   "still_shown": [
+    "F07-6203.56",
+    "F20-6203.56",
+    "P9-1-6203.56",
+    "P9-2-6203.56",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "F10 void",
+   "position": "1718.10",
+   "gone": [
+    "F10-1718.10",
+    "F11-1718.10",
+    "Q16-1718.10"
+   ],
+   "still_shown": [
+    "F08-1718.10",
+    "F12-1718.10",
+    "F21-1718.10",
+    "Q13-1718.10"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "F11 void",
+   "position": "1718.10",
+   "gone": [
+    "F10-1718.10",
+    "F11-1718.10",
+    "Q16-1718.10"
+   ],
+   "still_shown": [
+    "F08-1718.10",
+    "F12-1718.10",
+    "F21-1718.10",
+    "Q13-1718.10"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another file behind a note of N2: amendment_pdf 2026-07-01",
+   "position": "6299.61",
+   "gone": [
+    "N2-datum-6299.61",
+    "N2-grund-6299.61",
+    "N2-hinweis-6299.61"
+   ],
+   "still_shown": [
+    "F06-6299.61",
+    "F07-6299.61",
+    "F20-6299.61",
+    "P9-1-6299.61",
+    "P9-2-6299.61",
+    "Q1-6299.61",
+    "Q2-6299.61",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another file behind a note of N2: full_list_pdf 2026-07-01",
+   "position": "6299.61",
+   "gone": [
+    "N2-datum-6299.61",
+    "N2-grund-6299.61",
+    "N2-hinweis-6299.61"
+   ],
+   "still_shown": [
+    "F06-6299.61",
+    "F07-6299.61",
+    "F20-6299.61",
+    "P9-1-6299.61",
+    "P9-2-6299.61",
+    "Q1-6299.61",
+    "Q2-6299.61",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another file behind a note of N2: full_list_xlsx 2026-07-01",
+   "position": "6299.61",
+   "gone": [
+    "N2-datum-6299.61",
+    "N2-grund-6299.61",
+    "N2-hinweis-6299.61"
+   ],
+   "still_shown": [
+    "F06-6299.61",
+    "F07-6299.61",
+    "F20-6299.61",
+    "P9-1-6299.61",
+    "P9-2-6299.61",
+    "Q1-6299.61",
+    "Q2-6299.61",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another file behind a note of N3: full_list_pdf 2026-01-01",
+   "position": "6206.55",
+   "gone": [
+    "N3-datum-6206.55",
+    "N3-grund-6206.55",
+    "N3-hinweis-6206.55"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another file behind a note of N3: full_list_xlsx 2026-01-01",
+   "position": "6206.55",
+   "gone": [
+    "N3-datum-6206.55",
+    "N3-grund-6206.55",
+    "N3-hinweis-6206.55"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the empty cell missing from the workbook",
+   "position": "1777.00",
+   "gone": [
+    "F03-1777.00",
+    "F19-1777.00",
+    "text"
+   ],
+   "still_shown": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the new position's number found in the January files",
+   "position": "1779.00",
+   "gone": [
+    "F01-1779.00",
+    "F02-1779.00",
+    "F19-1779.00",
+    "new"
+   ],
+   "still_shown": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» turned into a «ja» by hand",
+   "position": "1474.10",
+   "gone": [
+    "F19-1474.10",
+    "N6-1474.10"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a sentence beside a link without its approval",
+   "position": "1777.00",
+   "gone": [
+    "F03-1777.00",
+    "F19-1777.00"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the second file names a prepared position",
+   "position": "6203.56",
+   "gone": [
+    "F06-6203.56",
+    "F07-6203.56",
+    "F20-6203.56"
+   ],
+   "still_shown": [
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "Q16 void",
+   "position": "1718.10",
+   "gone": [
+    "F10-1718.10",
+    "F11-1718.10",
+    "Q16-1718.10"
+   ],
+   "still_shown": [
+    "F08-1718.10",
+    "F12-1718.10",
+    "F21-1718.10",
+    "Q13-1718.10"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another word in footnote 3",
+   "position": "1718.10",
+   "gone": [
+    "F10-1718.10",
+    "F11-1718.10",
+    "Q16-1718.10"
+   ],
+   "still_shown": [
+    "F08-1718.10",
+    "F12-1718.10",
+    "F21-1718.10",
+    "Q13-1718.10"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another word in the sentence of Q1",
+   "position": "6500.56",
+   "gone": [
+    "Q1-6500.56"
+   ],
+   "still_shown": [
+    "F06-6500.56",
+    "F07-6500.56",
+    "F15-6500.56",
+    "F16-6500.56",
+    "F20-6500.56",
+    "N5-6500.56",
+    "P9-1-6500.56",
+    "P9-2-6500.56",
+    "Q2-6500.56",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another word in the sentence of Q2",
+   "position": "6500.56",
+   "gone": [
+    "Q2-6500.56"
+   ],
+   "still_shown": [
+    "F06-6500.56",
+    "F15-6500.56",
+    "F16-6500.56",
+    "N5-6500.56",
+    "P9-1-6500.56",
+    "P9-2-6500.56",
+    "Q1-6500.56",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another word in the sentence of Q13",
+   "position": "4707.10",
+   "gone": [
+    "Q13-4707.10"
+   ],
+   "still_shown": [
+    "F13-4707.10",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» on Q2",
+   "position": "6500.56",
+   "gone": [
+    "Q2-6500.56"
+   ],
+   "still_shown": [
+    "F06-6500.56",
+    "F07-6500.56",
+    "F15-6500.56",
+    "F16-6500.56",
+    "F20-6500.56",
+    "N5-6500.56",
+    "P9-1-6500.56",
+    "P9-2-6500.56",
+    "Q1-6500.56",
+    "text"
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "6500.56 taken from footnote 1",
+   "position": "6500.56",
+   "gone": [
+    "Q1-6500.56",
+    "Q2-6500.56"
+   ],
+   "still_shown": [
+    "F15-6500.56",
+    "F16-6500.56",
+    "N5-6500.56",
+    "text"
+   ],
+   "fails_closed": true
+  }
+ ],
+ "controls_of_the_statements": [
+  {
+   "control": "one character of the cell changed (to, Bemerkungen)",
+   "position": "6203.60",
+   "form": "reference_edition",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Bemerkungen)",
+   "position": "6206.56",
+   "form": "reference_edition",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (from, Bemerkungen)",
+   "position": "6204.56",
+   "form": "reference_edition",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Limitationen)",
+   "position": "6107.35",
+   "form": "sr_number",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Limitationen»: «11.11» wird durch «811.12» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Limitationen)",
+   "position": "6299.61",
+   "form": "sr_number",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Limitationen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Limitationen)",
+   "position": "6500.53",
+   "form": "double_word",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (from, Bemerkungen)",
+   "position": "6279.56",
+   "form": "spelling_workbook_only",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Gynäkologie und Geburtshilfe)",
+   "position": "1762.00",
+   "form": "language_workbook_only",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Je» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Kumulierbarkeit)",
+   "position": "4707.10",
+   "form": "cumulation_limit",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Kumulierbarkeit)",
+   "position": "1474.10",
+   "form": "position_set",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "one character of the cell changed (to, Kumulierbarkeit)",
+   "position": "1777.00",
+   "form": "position_set",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1779.00",
+   "form": "new_position_columns",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1779.00",
+   "form": "new_position_columns",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1474.10",
+   "form": "list_text_below",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1474.10",
+   "form": "list_text_below",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1777.00",
+   "form": "position_set",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1777.00",
+   "form": "position_set",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1653.00",
+   "form": "contents_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1653.00",
+   "form": "contents_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "6206.56",
+   "form": "reference_edition",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "6206.56",
+   "form": "reference_edition",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "6299.61",
+   "form": "sr_number",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "6299.61",
+   "form": "sr_number",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "6500.53",
+   "form": "double_word",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "6500.53",
+   "form": "double_word",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "6279.56",
+   "form": "spelling_workbook_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "6279.56",
+   "form": "spelling_workbook_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1762.00",
+   "form": "language_workbook_only",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1762.00",
+   "form": "language_workbook_only",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "1374.00",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "1374.00",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a «nein» instead of the «ja»",
+   "position": "4707.10",
+   "form": "cumulation_limit",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»: «18» wird durch «13» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the position missing from the list of the form",
+   "position": "4707.10",
+   "form": "cumulation_limit",
+   "instead": [
+    "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit»: «18» wird durch «13» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the wording he refused in place of his own",
+   "position": "1762.00",
+   "form": "language_workbook_only",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the wording he refused in place of his own",
+   "position": "1374.00",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the January PDF prints the wrong spelling",
+   "position": "6279.56",
+   "form": "spelling_workbook_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the page no longer names the title in that column, the limitation unchanged",
+   "position": "1762.00",
+   "form": "language_workbook_only",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "another percentage in the commentary's table",
+   "position": "1718.10",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "no percentage in the commentary's table",
+   "position": "1718.10",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "a percentage the rounding does not give the new value for",
+   "position": "1718.10",
+   "form": "percent_of_commentary",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "equal lines in the table of contents",
+   "position": "1653.00",
+   "form": "contents_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the July contents print the January line as well",
+   "position": "1653.00",
+   "form": "contents_only",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "an empty limitation",
+   "position": "1474.10",
+   "form": "list_text_below",
+   "instead": [],
+   "fails_closed": true
+  },
+  {
+   "control": "the note on the files no longer holds",
+   "position": "6299.61",
+   "form": "sr_number",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt."
+   ],
+   "fails_closed": true
+  },
+  {
+   "control": "the date sentence no longer holds",
+   "position": "6206.56",
+   "form": "reference_edition",
+   "instead": [
+    "Der Text ändert sich in der Spalte «Bemerkungen»."
+   ],
+   "fails_closed": true
+  }
+ ]
+}

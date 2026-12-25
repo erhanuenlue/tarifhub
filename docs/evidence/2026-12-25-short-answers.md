@@ -122,6 +122,11 @@ more, `d4241b91..872a1f45`, with the same model and effort, and found nothing.
 - **Three rules have one position each.** Their proof elsewhere is constructed, not found in another pair of editions.
 - **The coverage check sees places that name a number.** A sentence without one can still be missing. 49 such sentences were on no sheet; `proof-elsewhere.json` lists them by section,
   22 of them on a rejected application (section 3.1). The commentary's own table of contents on page 2 repeats nine section titles and is not walked through.
+
+    **Correction of 25 December 2026, after Erhan's second round:** 44 sentences, not 49. Five of the 49 he had refused on 23 December (Z40, Z43, Z44, Z45,
+    Z47). Their rows in the first approvals file hold no place in the commentary, and the function that counts passed over them. `proof-elsewhere.json` keeps the
+    state it recorded, with the 49. Nine of the 44 stand in sections that answers quote, and two of these nine were what Erhan found missing. What followed:
+    [Erhan's second round](2026-12-25-second-round-fixes.md).
 - **The rules fit the wording of this pair of editions.** Another wording falls back to the general sentence.
 - **One sentence of the day before is kept where a new one would fit better.** Where a changed run of words holds a position number and the cells are no lists, the card says «Der
   Wortlaut unterscheidet sich an mehreren Stellen», also for a single place. This does not occur in this comparison.

@@ -44,7 +44,7 @@ export interface ExpectedSource {
   sha: string;
   page: string | null;
   cells: string | null;
-  /** what the button says of its place: "S. 25", or the cell references */
+  /** what the button says of its place: "S. 25", "S. 5, mit Fussnote 3" of a sentence quoted with that footnote, or the cell references */
   place: string;
   /** the texts the original is searched for and which printing of them is marked: two sources on
    *  the same page of the same document differ in these alone */
@@ -74,8 +74,8 @@ const record = (f: Json) => `${f.edition} v${f.version} ${f.record_hash}`;
 /** The links that stand side by side. Where two of them read the same (label, edition and place), each also
  * shows the first words of its own marked place, as many as tell all of them apart. The rule is stated here and
  * not imported. */
-function side(list: Json[] | undefined): ExpectedSource[] {
-  const all = (list ?? []).map(source);
+function side(list: Json[] | undefined, footnotes: (string | undefined)[] = []): ExpectedSource[] {
+  const all = (list ?? []).map(source).map((s, i) => (footnotes[i] ? { ...s, place: `${s.place}, mit Fussnote ${footnotes[i]}` } : s));
   const reads = (s: ExpectedSource) => [s.kind, s.edition, s.place].join("|");
   return all.map((s) => {
     const same = all.filter((other) => reads(other) === reads(s));
@@ -140,10 +140,16 @@ function setLines(sets: Record<string, string[]>): string[] {
   return ["Nicht kumulierbar mit", line("Neu", sets.added), line("Unverändert", sets.kept), line("Entfernt", sets.removed)];
 }
 
+/** Per part of a quote the number of its footnote, where the quote holds a sentence and a footnote. */
+function footnotesOf(e: Json): (string | undefined)[] {
+  const numbers = ((e.segments as Json[]) ?? []).map((s) => String(s.passage_id).match(/\/fn(\d+)$/)?.[1]);
+  return numbers.some((n) => n === undefined) ? numbers : [];
+}
+
 /** One card; `above` are the sentences of the commentary cards before it in its block, `pair` the elements of
  * the part «Beide Positionen» above the block of a position. */
 function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): ExpectedCard {
-  const sources = side(e.sources as Json[] | undefined);
+  const sources = side(e.sources as Json[] | undefined, footnotesOf(e));
   switch (e.kind) {
     case "value":
       return {
@@ -468,7 +474,7 @@ export function readCards(root: ParentNode): ShownCard[] {
       const text = b.textContent ?? "";
       const cells = b.getAttribute("data-cells");
       const page = b.getAttribute("data-page");
-      const [, place, words] = text.match(/(Zellen? .+?|S\. \d+)(?:: («.*»))?$/s) ?? [];
+      const [, place, words] = text.match(/(Zellen? .+?|S\. \d+(?:, mit Fussnote \d+)?)(?:: («.*»))?$/s) ?? [];
       return {
         words: words ?? null,
         kind: b.getAttribute("data-kind") ?? "",

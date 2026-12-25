@@ -43,7 +43,7 @@ import evidence_answer  # noqa: E402
 OUT = HERE.parent.parent / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
 BLOCK1 = HERE / "evidence_block1.json"
 CHANGED = HERE / "evidence_changed.json"
-CHANGED_APPROVALS = HERE.parent.parent / "docs" / "evidence" / "2026-12-25-short-answers" / "approvals.json"
+CHANGED_APPROVALS = HERE.parent.parent / "docs" / "evidence" / "2026-12-25-second-round-fixes" / "approvals.json"
 _TICKED = re.compile(r"^- \[[xX]\] ", re.MULTILINE)
 SELECTIONS = {
     "pair-a": ["1368.00", "4700.00"],
@@ -85,7 +85,7 @@ def decided(sheet: str, ticks: Mapping[str, Iterable[str]]) -> str:
 REAL = SELECTIONS
 KINDS = (
     "1779.00", "1777.00", "1474.10", "1653.00", "6203.56", "6204.56", "6206.56", "6279.56", "6299.61", "1718.10", "1374.00", "1749.00",
-    "4707.10", "6107.35", "6500.50", "1013.00", "1762.00",
+    "4707.10", "6107.35", "6500.50", "6500.53", "6500.56", "1013.00", "1762.00",
 )
 QUESTION_LIST = OUT.parent / "evidence-questions.json"
 

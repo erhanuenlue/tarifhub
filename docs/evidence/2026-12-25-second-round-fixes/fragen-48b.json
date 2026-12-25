@@ -1,0 +1,2132 @@
+{
+ "sheet": "ergaenzung-bd2b797d3054",
+ "supplements": [
+  "freigabe-436e7686a851",
+  "nachtrag-98f72ff3d420",
+  "kurzfassung-c14d8c4e507b"
+ ],
+ "state": "594ae168",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "questions": [
+  {
+   "id": "Q1",
+   "warum": "Der Satz nennt keine Nummer. Der Titel von Ziffer 2.3 trägt die Fussnote 1, und sie zählt genau diese 132 Positionen auf. 6500.56 steht darin, 6500.53 nicht.",
+   "satz_im_kommentar": [
+    "2.3/S6"
+   ],
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "in den Einzelheiten zur Spalte «Bemerkungen»",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei den 132 Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "start": 1013,
+     "end": 1144,
+     "sha256": "b5e21bf0464ea35b222c43d0c9e440826d0e200de97e2bb2a853826d413580b5"
+    }
+   ],
+   "text_sha256": [
+    "b5e21bf0464ea35b222c43d0c9e440826d0e200de97e2bb2a853826d413580b5"
+   ]
+  },
+  {
+   "id": "Q2",
+   "warum": "Gleiche Zuordnung wie bei Frage 1: Fussnote 1.",
+   "satz_im_kommentar": [
+    "2.3/S7"
+   ],
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "in den Einzelheiten zur Spalte «Bemerkungen»",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei den 132 Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.3/2",
+     "start": 0,
+     "end": 192,
+     "sha256": "196a136063e9e394b9a3953c42b20a6d30224b53806d6ef8950b3120d822b761"
+    }
+   ],
+   "text_sha256": [
+    "196a136063e9e394b9a3953c42b20a6d30224b53806d6ef8950b3120d822b761"
+   ]
+  },
+  {
+   "id": "Q3",
+   "warum": "Gleiche Zuordnung wie bei Frage 1: Fussnote 1. Es ist der erste Satz der Ziffer.",
+   "satz_im_kommentar": [
+    "2.3/S1"
+   ],
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "in den Einzelheiten zur Spalte «Bemerkungen»",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei den 132 Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "start": 137,
+     "end": 313,
+     "sha256": "adb922a13d7e579b795637e2d8e3a967b438c26403a647c7ce1603b62cd20292"
+    }
+   ],
+   "text_sha256": [
+    "adb922a13d7e579b795637e2d8e3a967b438c26403a647c7ce1603b62cd20292"
+   ]
+  },
+  {
+   "id": "Q4",
+   "warum": "«Dies» meint den Satz davor, den die Antwort schon zeigt. Zuordnung wie bei Frage 1: Fussnote 1.",
+   "satz_im_kommentar": [
+    "2.3/S4"
+   ],
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "in den Einzelheiten zur Spalte «Bemerkungen»",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Davor steht schon heute: Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+      },
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei den 132 Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "start": 617,
+     "end": 796,
+     "sha256": "0f0f0ac46b75928acc97495ae881350057c36d900d2ec9dece27c7f4c73c5383"
+    }
+   ],
+   "text_sha256": [
+    "0f0f0ac46b75928acc97495ae881350057c36d900d2ec9dece27c7f4c73c5383"
+   ]
+  },
+  {
+   "id": "Q5",
+   "warum": "Beide Fassungen zeigen denselben Wortlaut. Heute stehen hier drei Karten. Am 25.12. hast du zu den Sätzen 3 und 5 geschrieben: «Beide als separate Zitate mit eigenem Quellenbeleg anzeigen.» Fassung A führt das weiter, Fassung B würde es ersetzen. Ich empfehle Fassung A, weil so jeder Satz seinen eigenen Beleg behält. Für die Anforderungen der FFHS und von Arthur macht es keinen Unterschied.",
+   "satz_im_kommentar": [],
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "in den Einzelheiten zur Spalte «Bemerkungen», nach dem Grund",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Bleibt Wort für Wort wie heute, in beiden Fassungen."
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": "6284.60",
+     "fassung": "Fassung A: jeder Satz in einer eigenen Karte, sieben Karten"
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": "6284.60",
+     "fassung": "Fassung B: ein Zitat am Stück, zwei Karten"
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+         "neu": 0
+        },
+        {
+         "t": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+         "neu": 1
+        },
+        {
+         "t": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+         "neu": 0
+        },
+        {
+         "t": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+         "neu": 1
+        },
+        {
+         "t": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+         "neu": 1
+        },
+        {
+         "t": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "In welcher Fassung sollen die Sätze stehen?",
+   "antworten": [
+    "A",
+    "B",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "display_2_3",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "Q6",
+   "warum": "Der Titel von Ziffer 2.1 nennt 1779.00. Die Überschrift ist neu, weil keine der heutigen Überschriften passt.",
+   "satz_im_kommentar": [
+    "2.1/S1"
+   ],
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "in den Einzelheiten, nach der Beschreibung der Änderung",
+   "karten": [
+    {
+     "h": "Medizinischer Hintergrund laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 3"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft."
+   ],
+   "rolle": "hintergrund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 143,
+     "end": 282,
+     "sha256": "1dade2ae083258cf212d68302950aedb76cb25ca7ee91240833a8b8fe46b3550"
+    }
+   ],
+   "text_sha256": [
+    "1dade2ae083258cf212d68302950aedb76cb25ca7ee91240833a8b8fe46b3550"
+   ]
+  },
+  {
+   "id": "Q7",
+   "warum": "Gleiche Zuordnung und Überschrift wie bei der Frage davor.",
+   "satz_im_kommentar": [
+    "2.1/S2"
+   ],
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "in den Einzelheiten, nach der Beschreibung der Änderung",
+   "karten": [
+    {
+     "h": "Medizinischer Hintergrund laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 3"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden."
+   ],
+   "rolle": "hintergrund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 283,
+     "end": 410,
+     "sha256": "9575fd5fd96f4a9685d1df16eac794f99f0deb82208a5ccce3c132d6ff45deb9"
+    }
+   ],
+   "text_sha256": [
+    "9575fd5fd96f4a9685d1df16eac794f99f0deb82208a5ccce3c132d6ff45deb9"
+   ]
+  },
+  {
+   "id": "Q8",
+   "warum": "Gleiche Zuordnung und Überschrift wie bei der Frage davor.",
+   "satz_im_kommentar": [
+    "2.1/S3"
+   ],
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "in den Einzelheiten, nach der Beschreibung der Änderung",
+   "karten": [
+    {
+     "h": "Medizinischer Hintergrund laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 3"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden."
+   ],
+   "rolle": "hintergrund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 411,
+     "end": 546,
+     "sha256": "b63fa6d95e0b968063d696caf0504d44fbdbdd5806ecb66d8f5b33eb2d61d20a"
+    }
+   ],
+   "text_sha256": [
+    "b63fa6d95e0b968063d696caf0504d44fbdbdd5806ecb66d8f5b33eb2d61d20a"
+   ]
+  },
+  {
+   "id": "Q9",
+   "warum": "Gleiche Zuordnung und Überschrift wie bei der Frage davor.",
+   "satz_im_kommentar": [
+    "2.1/S4"
+   ],
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "in den Einzelheiten, nach der Beschreibung der Änderung",
+   "karten": [
+    {
+     "h": "Medizinischer Hintergrund laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 3"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+   ],
+   "rolle": "hintergrund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 547,
+     "end": 694,
+     "sha256": "e350413093976445ba1664c37e4892a8c82b046a9b279234ced55c5981bad093"
+    }
+   ],
+   "text_sha256": [
+    "e350413093976445ba1664c37e4892a8c82b046a9b279234ced55c5981bad093"
+   ]
+  },
+  {
+   "id": "Q10",
+   "warum": "Der Satz nennt keine Position und auch nicht die Auftragstaxe. Bei 4700.00 hast du ihn unter «Grund der Änderung» freigegeben, bei diesen zwölf wurdest du nie gefragt.",
+   "satz_im_kommentar": [
+    "2.4/S1"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "in den Einzelheiten",
+   "karten": [
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei diesen zwölf Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nur-zehn",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird."
+   ],
+   "rolle": "grund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 81,
+     "end": 568,
+     "sha256": "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32"
+    }
+   ],
+   "text_sha256": [
+    "7e7d7420ae37c361f4c28258161952dc33509acf4480200ec1962286987bbd32"
+   ]
+  },
+  {
+   "id": "Q11",
+   "warum": "«Damit» meint den Satz aus Frage 10. Darum gilt ein Ja hier nur, wo Frage 10 ein Ja hat. Bei 4700.00 hast du ihn unter «Grund der Änderung» freigegeben.",
+   "satz_im_kommentar": [
+    "2.4/S2"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "in den Einzelheiten",
+   "karten": [
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 4"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei diesen zwölf Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nur-zehn",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+   ],
+   "rolle": "grund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 4,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 569,
+     "end": 685,
+     "sha256": "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772"
+    }
+   ],
+   "text_sha256": [
+    "b7b31cac82672013a43d2678a9246835d0ca0c95700528530ac41c4d7d6be772"
+   ]
+  },
+  {
+   "id": "Q12",
+   "warum": "Der Satz nennt keine Position und auch nicht die Auftragstaxe. Bei 4700.00 hast du ihn mit «nicht zeigen» beantwortet. Diese Überschrift steht in der Antwort eingeklappt, ein Klick öffnet sie.",
+   "satz_im_kommentar": [
+    "2.4/S14"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "in den Einzelheiten",
+   "karten": [
+    {
+     "h": "Vorgeschichte laut Kommentar, kein aktueller Entscheid",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-D-Analysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei diesen zwölf Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nur-zehn",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben."
+   ],
+   "rolle": "vorgeschichte",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 0,
+     "end": 441,
+     "sha256": "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598"
+    }
+   ],
+   "text_sha256": [
+    "02c6b8ccc164d2c33eaefdbedf4eef425ec9227cd528866e59ca9813ea313598"
+   ]
+  },
+  {
+   "id": "Q13",
+   "warum": "Der Satz nennt keine Position und auch nicht die Auftragstaxe. Bei 4700.00 hast du ihn unter dieser Überschrift freigegeben.",
+   "satz_im_kommentar": [
+    "2.4/S15"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "in den Einzelheiten",
+   "karten": [
+    {
+     "h": "Folge und weiteres Vorgehen laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei diesen zwölf Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nur-zehn",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+   ],
+   "rolle": "folge",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 442,
+     "end": 547,
+     "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+    }
+   ],
+   "text_sha256": [
+    "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+   ]
+  },
+  {
+   "id": "Q14",
+   "warum": "Der Satz nennt keine Position und auch nicht die Auftragstaxe. Bei 4700.00 hast du ihn unter dieser Überschrift freigegeben.",
+   "satz_im_kommentar": [
+    "2.4/S17"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "in den Einzelheiten",
+   "karten": [
+    {
+     "h": "Folge und weiteres Vorgehen laut Kommentar",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei diesen zwölf Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nur-zehn",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter."
+   ],
+   "rolle": "folge",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/3",
+     "start": 680,
+     "end": 848,
+     "sha256": "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec"
+    }
+   ],
+   "text_sha256": [
+    "148ba8217088fb9432cb82449e8f26fe4f6ae1b08cd2b32d0517796e1d7e50ec"
+   ]
+  },
+  {
+   "id": "Q15",
+   "warum": "Der Satz leitet im Original die Aufzählung der Gründe ein. Die zweite Karte steht schon heute dort, danach folgen zwei weitere.",
+   "satz_im_kommentar": [
+    "2.4/S8"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "wo": "in den Einzelheiten, vor den drei Gründen",
+   "karten": [
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Die Gründe für die Tarifsenkungen sind folgende:",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    },
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Einleitungssatz bei den zehn Analysen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "Die Gründe für die Tarifsenkungen sind folgende:"
+   ],
+   "rolle": "grund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 0,
+     "end": 48,
+     "sha256": "85618ce2f6ff48f88aedfcd356473eeb3f48cfa019876e0ed780e8d6d1f3a020"
+    }
+   ],
+   "text_sha256": [
+    "85618ce2f6ff48f88aedfcd356473eeb3f48cfa019876e0ed780e8d6d1f3a020"
+   ]
+  },
+  {
+   "id": "Q16",
+   "warum": "Im Original steht hinter «2019» die kleine Ziffer 3. Der erste Satz erscheint schon heute bei den zehn Analysen, die Fussnote nirgends. Die Zeile unter dem Zitat sagt, dass eine Fussnote dabei ist.",
+   "satz_im_kommentar": [
+    "2.4/fn3"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "wo": "im selben Zitat, direkt nach dem Satz, zu dem die Fussnote gehört",
+   "karten": [
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+         "neu": 0
+        },
+        {
+         "t": "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente.",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 5, mit Fussnote 3"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf die Fussnote bei den zehn Analysen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+   ],
+   "rolle": "grund",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.4",
+     "page": 5,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p5/s2.4/fn3",
+     "start": 0,
+     "end": 155,
+     "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
+    }
+   ],
+   "text_sha256": [
+    "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
+   ]
+  },
+  {
+   "id": "Q17",
+   "warum": "Der Satz leitet im Original die drei Punkte von Ziffer 4.1 ein. Diese 29 Positionen zeigen heute den Punkt, der sie betrifft, im Beispiel den ersten.",
+   "satz_im_kommentar": [
+    "4.1/S1"
+   ],
+   "positionen": [
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "wo": "in den Einzelheiten, nach dem Grund",
+   "karten": [
+    {
+     "h": "Grund der Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+         "neu": 0
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 8"
+      }
+     ],
+     "pos": "6107.35",
+     "fassung": null
+    },
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "teile": [
+        {
+         "t": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:",
+         "neu": 1
+        }
+       ],
+       "q": "Kommentar des BAG, Seite 8"
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Einleitungssatz bei den 29 Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "occurrence": 0,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 52,
+     "end": 119,
+     "sha256": "46d5f6437422907126656f8fce5b7d718adce6783c879e701734e9306a22c8eb"
+    }
+   ],
+   "text_sha256": [
+    "46d5f6437422907126656f8fce5b7d718adce6783c879e701734e9306a22c8eb"
+   ]
+  }
+ ],
+ "nicht_vorgelegt": [
+  {
+   "ziffer": "2.1",
+   "saetze": [
+    "S1",
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6",
+    "S7",
+    "S8",
+    "S9",
+    "S13"
+   ],
+   "positionen": [
+    "1474.10",
+    "1777.00"
+   ],
+   "grund": "Titel und Sätze betreffen 1779.00."
+  },
+  {
+   "ziffer": "2.1",
+   "saetze": [
+    "S11",
+    "S12"
+   ],
+   "positionen": [
+    "1777.00",
+    "1779.00"
+   ],
+   "grund": "Die Sätze betreffen 1474.10. Bei 1474.10 stehen sie."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "S3",
+    "S4",
+    "S9",
+    "S10"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "grund": "Die Sätze betreffen die Auftragstaxe 4700.00. Dort stehen sie."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "S6"
+   ],
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "grund": "Der Satz nennt nur 4707.10 und 4707.20. Dort steht er."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "S5",
+    "S8",
+    "S11",
+    "S12",
+    "S13"
+   ],
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "grund": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "S7"
+   ],
+   "positionen": [
+    "4707.10",
+    "4707.20",
+    "4700.00"
+   ],
+   "grund": "Die Tabelle nennt nur die zehn Analysen."
+  },
+  {
+   "ziffer": "2.5",
+   "saetze": [
+    "S1",
+    "S2",
+    "S3",
+    "S10",
+    "S11",
+    "S13",
+    "S14",
+    "S15",
+    "S21"
+   ],
+   "positionen": [
+    "4700.00"
+   ],
+   "grund": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden."
+  },
+  {
+   "ziffer": "4.1",
+   "saetze": [
+    "S1",
+    "S7"
+   ],
+   "positionen": [
+    "1653.00"
+   ],
+   "grund": "Dort steht schon die Überschrift «Redaktioneller Hinweis des Kommentars» und aus Ziffer 2.2 das gleiche Datum."
+  },
+  {
+   "ziffer": "4.1",
+   "saetze": [
+    "S2",
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "positionen": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "grund": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "fn3"
+   ],
+   "positionen": [
+    "4700.00"
+   ],
+   "grund": "Der Satz dazu steht dort in einem längeren Zitat (Z04), das Erhan so freigegeben hat."
+  },
+  {
+   "ziffer": "2.4",
+   "saetze": [
+    "fn3"
+   ],
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "grund": "Der Satz, zu dem die Fussnote gehört, steht bei den Zuschlägen nicht."
+  }
+ ]
+}

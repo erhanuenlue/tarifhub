@@ -19,6 +19,7 @@ import {
   type Element,
   type EvidenceAnswer,
   type FileNote,
+  footnoteWords,
   FOUND_LABEL,
   type FrozenRecord,
   HISTORY_CLOSED,
@@ -755,7 +756,7 @@ function CommentaryView({
           {LIST_NOTE}
         </p>
       ) : null}
-      {live ? <Sources sources={card.sources} live onOpen={onOpen} /> : null}
+      {live ? <Sources sources={card.sources} behind={footnoteWords(card.segments)} live onOpen={onOpen} /> : null}
       {listText ? (
         <div className="space-y-1" data-testid="list-text">
           <p className="text-sm text-body" data-testid="list-text-lead">{listText.lead}</p>
@@ -900,15 +901,17 @@ export function sourcePlace(source: SourceRef): string {
   return "S. " + source.page;
 }
 
-/** What a link says of its original: the document, its edition and the place. */
-const sourceText = (source: SourceRef) => `${source.label}, ${longDate(source.edition)}, ${sourcePlace(source)}`;
+/** What a link says of its original: the document, its edition and the place, and behind it that a footnote is quoted. */
+const sourceText = (source: SourceRef, behind?: string | null) =>
+  `${source.label}, ${longDate(source.edition)}, ${sourcePlace(source)}` + (behind ? `, ${behind}` : "");
 
 /** The first words of each link's marked place, verbatim, where two links side by side say the same: as many
  * as tell all of these apart. Null where a link stands alone with its text. */
-export function tellingWords(sources: SourceRef[]): (string | null)[] {
+export function tellingWords(sources: SourceRef[], behind: (string | null)[] = []): (string | null)[] {
   const place = (source: SourceRef) => source.find.join(" ").split(/\s+/);
-  return sources.map((source) => {
-    const same = sources.filter((other) => sourceText(other) === sourceText(source)).map(place);
+  const says = sources.map((source, i) => sourceText(source, behind[i]));
+  return sources.map((source, i) => {
+    const same = sources.filter((_, j) => says[j] === says[i]).map(place);
     if (same.length === 1) return null;
     const longest = Math.max(...same.map((words) => words.length));
     let n = 1;
@@ -951,23 +954,26 @@ function SourceButton({
   );
 }
 
-/** The links to the originals, side by side; `live` is false in a stored answer, which keeps that day's links. */
+/** The links to the originals, side by side; `live` is false in a stored answer, which keeps that day's links. `behind`: what
+ * stands behind the page of each, where a quote's footnote is one of them. */
 export function Sources({
   sources,
+  behind = [],
   live,
   onOpen,
 }: {
   sources: SourceRef[];
+  behind?: (string | null)[];
   live: boolean;
   onOpen: (source: SourceRef) => void;
 }) {
   if (!sources.length) return null;
-  const words = live ? tellingWords(sources) : [];
+  const words = live ? tellingWords(sources, behind) : [];
   return (
     <p className="flex flex-wrap gap-2" data-testid="sources">
       {sources.map((source, i) => (
         <SourceButton key={i} source={source} onOpen={onOpen}>
-          {sourceText(source)}
+          {sourceText(source, behind[i])}
           {words[i] ? ": " + words[i] : null}
         </SourceButton>
       ))}

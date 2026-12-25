@@ -4,8 +4,8 @@ The inputs (evidence_changed.json, evidence_fixtures.py changed) are public BAG 
 answer reads of its brief and of both workbooks, the July commentary's passages and page lines, and the words
 of every page of the official files that a note speaks of. The expectations come from Erhan's two sheets and his
 answers (docs/evidence/2026-12-24-all-changed-positions/) and from the texts themselves, not from the answer. What his
-sheet of 25 December added to the same answers is held in test_short_answers.py: here its sentences are left out
-(``earlier``).
+two sheets of 25 December added to the same answers is held in test_short_answers.py and test_second_round.py: here their
+sentences are left out (``earlier``). F09 is one of them since the second: its sentence stands with footnote 3 (Q16).
 What CI cannot see is the originals: scripts/oracle.py of that folder reads them.
 """
 
@@ -54,6 +54,7 @@ QUESTIONS = {q["id"]: q for n in ("freigabe", "nachtrag") for q in SHEETS[f"{n}-
 POSITIONS = SHEETS["positions"]["positions"]
 JAN, JUL = INPUTS["from_edition"], INPUTS["to_edition"]
 KEY = INPUTS["comparison_key"]
+LATER = (SECOND["short_answers"], SECOND["second_round"])  # the sheets of 25 December
 NO_REASON = "Der Kommentar des BAG beschreibt diese Änderung, nennt aber keinen Grund dafür."
 MEDBG = ["6206.55", "6206.56", "6299.50", "6299.56", "6299.61", "6299.62"]
 TEN = QUESTIONS["F12"]["positionen"]
@@ -124,7 +125,7 @@ def cards(shown: ea.PositionBlock) -> list[ea.CommentaryCard]:
 
 def earlier(shown: ea.PositionBlock) -> list[ea.CommentaryCard]:
     """The cards of the two sheets of 24 December."""
-    return [c for c in cards(shown) if not c.approval.startswith(f"{SECOND['short_answers']}:")]
+    return [c for c in cards(shown) if c.approval.split(":", 1)[0] not in LATER]
 
 
 def ids(shown: ea.PositionBlock) -> list[str]:
@@ -160,11 +161,13 @@ def test_the_committed_second_file_grants_what_erhan_said_and_nothing_else() -> 
     assert sha(approval_sheet.APPROVALS.read_text(encoding="utf-8")).startswith("4339ddef50e4")
     status = {"ja": "approved", "nein": "nicht zeigen", "unsicher": "undecided"}
     of_that_day = json.loads((FOLDER / "approvals.json").read_text(encoding="utf-8"))
-    rows = [r for r in SECOND["rows"] if r["sheet"] != SECOND["short_answers"]]
+    rows = [r for r in SECOND["rows"] if r["sheet"] not in LATER]
     assert all(r["status"] == status[SAID[r["question"]]] for r in [*rows, *SECOND["notices"], of_that_day["picker_note"]])
-    # the file of 24 December, taken over as it stands: the one row that was asked again names the later question
-    asked_again = {"superseded_by": ["P5"]}
-    assert rows == [{**r, **(asked_again if r["row_id"] == "F05-1474.10" else {})} for r in of_that_day["rows"]]
+    # the file of 24 December, taken over as it stands: a row that was asked again names the later question, and the rows that
+    # stand only together with F09 need the one in its place
+    asked_again = {"F05": {"superseded_by": ["P5"]}, "F09": {"superseded_by": ["Q16"]}}
+    moved = lambda r: {"needs": [n.replace("F09-", "Q16-") for n in r["needs"]]} if r["question"] in ("F10", "F11") else {}  # noqa: E731
+    assert rows == [{**r, **asked_again.get(r["question"], {}), **moved(r)} for r in of_that_day["rows"]]
     assert (SECOND["notices"], SECOND["targets"]) == (of_that_day["notices"], of_that_day["targets"])
     wanted = [
         (s["question"], s["role"], p, tuple(s["changes"]), SAID[s["question"]] == "ja")
@@ -181,7 +184,7 @@ def test_the_committed_second_file_grants_what_erhan_said_and_nothing_else() -> 
 
 
 def test_each_row_binds_the_spans_of_the_sheet_and_the_change_before_and_after() -> None:
-    for r in (r for r in SECOND["rows"] if r["sheet"] != SECOND["short_answers"]):
+    for r in (r for r in SECOND["rows"] if r["sheet"] not in LATER):
         said = [s for s in POSITIONS.get(r["target"][0], {"sentences": []})["sentences"] if s["question"] == r["question"] and s["role"] == r["role"]]
         spans = (said[0].get("segments") if said else None) or QUESTIONS[r["question"]]["segmente"]
         assert r["segments"] == [{k: s[k] for k in r["segments"][0]} for s in spans]
@@ -283,7 +286,7 @@ def test_each_position_shows_the_approved_sentences_of_each_change_and_nothing_v
     built = answer(position)
     (shown,) = built.positions
     yes = [s for s in POSITIONS[position]["sentences"] if SAID[s["question"]] == "ja"]
-    sentences = [s for s in yes if s["role"] != "fester_text"]
+    sentences = [s for s in yes if s["role"] != "fester_text" and s["question"] != "F09"]
     assert sorted((c.approval.split(":")[1].split("-")[0], c.role, tuple(x.field for x in c.changes)) for c in earlier(shown)) == sorted(
         (s["question"], s["role"], tuple(s["changes"])) for s in sentences
     )
@@ -318,7 +321,7 @@ def test_no_reason_is_said_per_change_and_never_beside_a_reason() -> None:
 
 def test_the_texts_of_the_sheets_are_shown_as_he_read_them() -> None:
     """Each question's own wording, a hyphen lost at a line's end included, stands on the card of its positions."""
-    for q in ("F01", "F02", "F03", "F06", "F07", "F08", "F09", "F10", "F11", "F13", "F15", "F16", "F18", "F19", "F20", "F21"):
+    for q in ("F01", "F02", "F03", "F06", "F07", "F08", "F10", "F11", "F13", "F15", "F16", "F18", "F19", "F20", "F21"):
         position = QUESTIONS[q]["positionen"][0]
         assert [c.text for c in cards(block(position)) if f":{q}-" in c.approval] == [QUESTIONS[q]["text"]], q
     for q in ("N1", "N2", "N3", "N5", "N6", "N7"):
@@ -399,10 +402,10 @@ def test_a_row_of_the_table_stands_on_its_own_line_with_dots_where_rows_are_left
 
 def test_the_three_sentences_of_the_scale_effects_stand_together_in_their_order_or_not_at_all() -> None:
     for position in TEN:
-        shown = ids(block(position))
-        at = shown.index(f"F09-{position}")
-        assert shown[at : at + 3] == [f"{q}-{position}" for q in ("F09", "F10", "F11")]
-    for q in ("F09", "F10", "F11"):
+        shown = [c.approval.split(":", 1)[1] for c in cards(block(position))]
+        at = shown.index(f"Q16-{position}")
+        assert shown[at : at + 3] == [f"{q}-{position}" for q in ("Q16", "F10", "F11")]
+    for q in ("Q16", "F10", "F11"):
         broken = block("1718.10", approvals=without(f"{q}-1718.10", text_sha256="0" * 64))
         assert ids(broken) == ["F08-1718.10", "F12-1718.10", "F21-1718.10"]
         assert "approval_void" in codes(broken)

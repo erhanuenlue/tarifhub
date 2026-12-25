@@ -17,7 +17,8 @@ his answers to the two sheets of 24 December, entry 34 from the one of 25 Decemb
 SHA-256 it was handed over with; his remarks stand on the page word for word. Of entry 34 the texts he worded himself are looked
 for in his message and in the approvals file, and the two he refused stand there as refused. Entry 16 has an addendum: the
 log of the three passes over its 51 statements is counted here with code of its own and compared with results.json, and
-results.json with the addendum, with the tables and the drawing of the evidence page and with that page's sentences.
+results.json with the addendum, with the tables and the drawing of the evidence page and with that page's sentences. Its
+controls are looked for on the sheet of entry 12, by their words and their citations.
 """
 
 from __future__ import annotations
@@ -276,6 +277,7 @@ def entry_16():
     yield SECTION, f"{len(sheet)} Begründungen einer Tarifänderung"
     yield SECTION, f"{len(sheet)} Aussagen zur Ausgabe"
     yield BOTH, three(Counter(marks.values()), "nicht belegt")
+    yield from controls_seen_before({i: sheet[i] for i in groups["control"]}, marks)
     labels = {"wrong_attribution": "Falsche Zuordnung", "wrong_reason": "Falscher Grund", "control": "Kontrolle"}
     for group, label in labels.items():
         c = Counter(marks[i] for i in groups[group])
@@ -307,6 +309,18 @@ def entry_16():
     yield SECTION, f"nahmen alle Prüfungen zusammen in jedem Durchgang {weak} an, eine Kontrolle"
     held = Counter(r["verdict"] for r in rows.values() if r["group"] == "control" and set(r["product"]) == {"withheld"})
     yield SECTION, f"Von den {held.total()} zurückgehaltenen Kontrollen hatte er {held['belegt']} voll und {held['teilweise']} teilweise belegt gefunden"
+
+
+def controls_seen_before(controls: dict[str, str], marks: dict[str, str]):
+    """The controls of entry 16 that stand on the sheet of entry 12 with the same words and the same citations."""
+    cited = lambda cell: frozenset(re.findall(r"2026-\d\d-\d\d/p\d+/s[\d.]+/\w+", cell))  # noqa: E731
+    before = {(row[1], cited(row[2])): row[3] for row in cells(text(S2), r"\d+")}
+    asked = {i: (one(r"^\*\*Aussage:\*\* *(.+)$", b), cited(" ".join(re.findall(r"^> \*\*(\S+)\*\*:", b, flags=re.MULTILINE)))) for i, b in controls.items()}
+    again = {i: before[key] for i, key in asked.items() if key in before}
+    same("entry 16: verdicts of the controls that entry 12 holds as well", {marks[i] for i in again} | set(again.values()), {"belegt"})
+    yield OVERLAP, (
+        f"{len(again)} der {len(controls)} Kontrollen aus Eintrag 16 stehen mit denselben Worten und Zitaten schon auf dem Bogen von "
+        "Eintrag 12. Beide haben in beiden Einträgen das Urteil «belegt»")
 
 
 CAUSAL_CHECKS = ("luna", "astra", "first", "second", "product")

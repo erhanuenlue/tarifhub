@@ -261,6 +261,9 @@ Blocking issue for Erhan's decision before the freeze: #214. Correct attribution
 > none of the 40 false ones in three passes, a single model accepted 3 of them at least once. The code still does not check it, so the
 > limit and its tests stay.
 
+> **Second note of 25 December 2026.** Erhan decided the same day that this measurement is enough. It closes #214: no further check in the
+> code is planned, and the gap stays a documented limit.
+
 ## Independent review
 
 One read-only Codex review (codex-cli 0.177.1, model `gpt-6.3-astra`, reasoning effort `ultra`, sandbox read-only) of

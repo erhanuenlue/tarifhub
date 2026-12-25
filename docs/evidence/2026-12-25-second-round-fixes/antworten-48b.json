@@ -1,0 +1,95 @@
+{
+ "schema": "tarifhub-release-sheet/1",
+ "sheet": "ergaenzung-bd2b797d3054",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "judge": "Erhan",
+ "exported": "2026-12-25T16:04:30.890Z",
+ "answers": {
+  "Q1": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:56:55.727Z"
+  },
+  "Q2": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:56:56.848Z"
+  },
+  "Q3": {
+   "wahl": "nein",
+   "bemerkung": "Der Satz nennt die SGMG als Verfasserin der «Bonnes Pratiques». Das ist Hintergrund zur Quelle und erklärt keine Änderung für das Labor.",
+   "zeit": "2026-12-25T15:57:36.924Z"
+  },
+  "Q4": {
+   "wahl": "nein",
+   "bemerkung": "«Dies» bezieht sich klar auf den Satz davor. Die konkreten Vorgaben stehen dort bereits. Der Zusatz beschreibt nur den Nutzen, den das BAG ihnen zuschreibt.",
+   "zeit": "2026-12-25T15:57:43.234Z"
+  },
+  "Q5": {
+   "wahl": "A",
+   "bemerkung": "Fassung A mit fünf Karten in Originalreihenfolge. Zu den drei bestehenden Karten kommen nur die Sätze aus Fragen 1 und 2 mit je eigenem Beleg hinzu. Die Vorschau enthält auch die abgelehnten Sätze aus Fragen 3 und 4. «Auf einen Blick» bleibt unverändert.",
+   "zeit": "2026-12-25T15:57:55.540Z"
+  },
+  "Q6": {
+   "wahl": "nein",
+   "bemerkung": "Die Häufigkeit der Präeklampsie erklärt die Änderung der Laborposition 1779.00 nicht.",
+   "zeit": "2026-12-25T15:58:24.003Z"
+  },
+  "Q7": {
+   "wahl": "nein",
+   "bemerkung": "Das Risiko der Frühform beschreibt die Erkrankung. Für die Einordnung des Ersttrimestertests in der Analysenliste bringt der Satz keine zusätzliche Information.",
+   "zeit": "2026-12-25T15:58:26.703Z"
+  },
+  "Q8": {
+   "wahl": "nein",
+   "bemerkung": "Der Satz erklärt den möglichen Nutzen der Früherkennung. Für die Änderung bei 1779.00 sind der Entscheid zur Kostenübernahme und die Rolle von PlGF im Ersttrimestertest ausschlaggebend.",
+   "zeit": "2026-12-25T15:58:35.295Z"
+  },
+  "Q9": {
+   "wahl": "nein",
+   "bemerkung": "Das Therapiebeispiel erklärt die Laborposition nicht und könnte isoliert als Behandlungsempfehlung gelesen werden.",
+   "zeit": "2026-12-25T15:58:38.004Z"
+  },
+  "Q10": {
+   "wahl": "nein",
+   "bemerkung": "Den Verzicht auf «fees for service» verknüpft das BAG im Satz nach Frage 11 ausdrücklich mit der Auftragstaxe 4700.00. Für die zehn Analysen nennt das BAG eigene Gründe. Für 4707.10 und 4707.20 ist dieser direkte Zusammenhang ebenfalls nicht belegt.",
+   "zeit": "2026-12-25T15:59:54.864Z"
+  },
+  "Q11": {
+   "wahl": "nein",
+   "bemerkung": "«Damit» und «solche Gegenleistungen» beziehen sich auf den Verzicht aus Frage 10. Ohne diesen Satz fehlt der Bezug. Die Freigabe bei 4700.00 bleibt bestehen.",
+   "zeit": "2026-12-25T16:00:03.883Z"
+  },
+  "Q12": {
+   "wahl": "nein",
+   "bemerkung": "Die Zahlen für 2023 betreffen frühere Massnahmen. Auch unter der passenden Überschrift helfen sie dem Labor nicht, die aktuellen Änderungen der zwölf Positionen einzuordnen.",
+   "zeit": "2026-12-25T16:00:06.868Z"
+  },
+  "Q13": {
+   "wahl": "ja",
+   "bemerkung": "Mit den «nun beschlossenen Änderungen» meint das BAG das Gesamtpaket aus Ziffer 2.4. Für dieses Paket kündigt es das Monitoring der Einsparungen an. Eine separate Messung oder Einsparung je Position lässt sich daraus nicht ableiten.",
+   "zeit": "2026-12-25T16:00:29.338Z"
+  },
+  "Q14": {
+   "wahl": "nein",
+   "bemerkung": "«Gleichzeitig» bezieht sich im Original auf das Inkrafttreten der vorgezogenen Massnahmen. Der isolierte Projektstand zu transAL-2 erklärt die konkrete Änderung der zwölf Positionen nicht.",
+   "zeit": "2026-12-25T16:00:19.254Z"
+  },
+  "Q15": {
+   "wahl": "nein",
+   "bemerkung": "Die Überschrift «Grund der Änderung» kündigt die Gründe bereits an. Eine zusätzliche Karte mit dem Einleitungssatz liefert keinen eigenen Grund.",
+   "zeit": "2026-12-25T16:00:32.458Z"
+  },
+  "Q16": {
+   "wahl": "ja",
+   "bemerkung": "Fussnote 3 erklärt das Basisjahr 2019 für den Mengenvergleich. Bei den zehn Analysen direkt am Vergleich belassen und als Fussnote ausweisen. Die 10 % beziehen sich auf die frühere Kürzung von 2022.",
+   "zeit": "2026-12-25T16:00:35.517Z"
+  },
+  "Q17": {
+   "wahl": "nein",
+   "bemerkung": "Die konkrete Korrektur steht bereits da. Der Einleitungssatz mit Doppelpunkt kündigt danach eine Liste an, die in der Einzelantwort fehlt. 6500.53 und 6500.56 gehören hier beide zu Ziffer 4.1. Für Ziffer 2.3 gilt separat Fussnote 1.",
+   "zeit": "2026-12-25T16:01:08.699Z"
+  }
+ }
+}

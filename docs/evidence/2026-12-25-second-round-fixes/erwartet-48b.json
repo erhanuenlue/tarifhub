@@ -1,0 +1,3797 @@
+{
+ "sheet": "ergaenzung-bd2b797d3054",
+ "answers": {
+  "Q1": "ja",
+  "Q2": "ja",
+  "Q3": "nein",
+  "Q4": "nein",
+  "Q5": "A",
+  "Q6": "nein",
+  "Q7": "nein",
+  "Q8": "nein",
+  "Q9": "nein",
+  "Q10": "nein",
+  "Q11": "nein",
+  "Q12": "nein",
+  "Q13": "ja",
+  "Q14": "nein",
+  "Q15": "nein",
+  "Q16": "ja",
+  "Q17": "nein"
+ },
+ "remarks": {
+  "Q3": "Der Satz nennt die SGMG als Verfasserin der «Bonnes Pratiques». Das ist Hintergrund zur Quelle und erklärt keine Änderung für das Labor.",
+  "Q4": "«Dies» bezieht sich klar auf den Satz davor. Die konkreten Vorgaben stehen dort bereits. Der Zusatz beschreibt nur den Nutzen, den das BAG ihnen zuschreibt.",
+  "Q5": "Fassung A mit fünf Karten in Originalreihenfolge. Zu den drei bestehenden Karten kommen nur die Sätze aus Fragen 1 und 2 mit je eigenem Beleg hinzu. Die Vorschau enthält auch die abgelehnten Sätze aus Fragen 3 und 4. «Auf einen Blick» bleibt unverändert.",
+  "Q6": "Die Häufigkeit der Präeklampsie erklärt die Änderung der Laborposition 1779.00 nicht.",
+  "Q7": "Das Risiko der Frühform beschreibt die Erkrankung. Für die Einordnung des Ersttrimestertests in der Analysenliste bringt der Satz keine zusätzliche Information.",
+  "Q8": "Der Satz erklärt den möglichen Nutzen der Früherkennung. Für die Änderung bei 1779.00 sind der Entscheid zur Kostenübernahme und die Rolle von PlGF im Ersttrimestertest ausschlaggebend.",
+  "Q9": "Das Therapiebeispiel erklärt die Laborposition nicht und könnte isoliert als Behandlungsempfehlung gelesen werden.",
+  "Q10": "Den Verzicht auf «fees for service» verknüpft das BAG im Satz nach Frage 11 ausdrücklich mit der Auftragstaxe 4700.00. Für die zehn Analysen nennt das BAG eigene Gründe. Für 4707.10 und 4707.20 ist dieser direkte Zusammenhang ebenfalls nicht belegt.",
+  "Q11": "«Damit» und «solche Gegenleistungen» beziehen sich auf den Verzicht aus Frage 10. Ohne diesen Satz fehlt der Bezug. Die Freigabe bei 4700.00 bleibt bestehen.",
+  "Q12": "Die Zahlen für 2023 betreffen frühere Massnahmen. Auch unter der passenden Überschrift helfen sie dem Labor nicht, die aktuellen Änderungen der zwölf Positionen einzuordnen.",
+  "Q13": "Mit den «nun beschlossenen Änderungen» meint das BAG das Gesamtpaket aus Ziffer 2.4. Für dieses Paket kündigt es das Monitoring der Einsparungen an. Eine separate Messung oder Einsparung je Position lässt sich daraus nicht ableiten.",
+  "Q14": "«Gleichzeitig» bezieht sich im Original auf das Inkrafttreten der vorgezogenen Massnahmen. Der isolierte Projektstand zu transAL-2 erklärt die konkrete Änderung der zwölf Positionen nicht.",
+  "Q15": "Die Überschrift «Grund der Änderung» kündigt die Gründe bereits an. Eine zusätzliche Karte mit dem Einleitungssatz liefert keinen eigenen Grund.",
+  "Q16": "Fussnote 3 erklärt das Basisjahr 2019 für den Mengenvergleich. Bei den zehn Analysen direkt am Vergleich belassen und als Fussnote ausweisen. Die 10 % beziehen sich auf die frühere Kürzung von 2022.",
+  "Q17": "Die konkrete Korrektur steht bereits da. Der Einleitungssatz mit Doppelpunkt kündigt danach eine Liste an, die in der Einzelantwort fehlt. 6500.53 und 6500.56 gehören hier beide zu Ziffer 4.1. Für Ziffer 2.3 gilt separat Fussnote 1."
+ },
+ "changed": [
+  "1006.00",
+  "1245.00",
+  "1314.00",
+  "1374.00",
+  "1446.10",
+  "1718.10",
+  "1727.10",
+  "1749.00",
+  "3333.00",
+  "3396.00",
+  "4707.10",
+  "4707.20",
+  "6203.56",
+  "6203.60",
+  "6204.56",
+  "6204.60",
+  "6205.56",
+  "6205.61",
+  "6206.56",
+  "6206.60",
+  "6207.61",
+  "6207.62",
+  "6210.61",
+  "6211.56",
+  "6212.56",
+  "6212.61",
+  "6213.56",
+  "6213.61",
+  "6214.56",
+  "6214.60",
+  "6215.56",
+  "6215.60",
+  "6216.56",
+  "6216.61",
+  "6217.56",
+  "6217.60",
+  "6218.61",
+  "6218.62",
+  "6221.56",
+  "6221.60",
+  "6222.56",
+  "6223.56",
+  "6223.60",
+  "6224.61",
+  "6225.60",
+  "6226.56",
+  "6227.61",
+  "6228.60",
+  "6229.56",
+  "6230.56",
+  "6230.60",
+  "6231.60",
+  "6232.56",
+  "6233.56",
+  "6233.60",
+  "6234.56",
+  "6234.60",
+  "6235.56",
+  "6235.61",
+  "6236.56",
+  "6236.60",
+  "6237.56",
+  "6237.60",
+  "6238.61",
+  "6238.62",
+  "6241.56",
+  "6241.60",
+  "6242.56",
+  "6242.60",
+  "6243.56",
+  "6243.60",
+  "6244.56",
+  "6244.60",
+  "6245.56",
+  "6245.60",
+  "6246.56",
+  "6246.60",
+  "6247.56",
+  "6247.60",
+  "6248.61",
+  "6248.62",
+  "6252.56",
+  "6252.60",
+  "6253.56",
+  "6253.61",
+  "6255.56",
+  "6255.60",
+  "6256.56",
+  "6256.60",
+  "6258.56",
+  "6258.60",
+  "6259.56",
+  "6259.60",
+  "6260.56",
+  "6260.61",
+  "6261.62",
+  "6262.56",
+  "6262.60",
+  "6263.56",
+  "6263.60",
+  "6264.56",
+  "6264.60",
+  "6265.61",
+  "6265.62",
+  "6268.56",
+  "6268.60",
+  "6269.56",
+  "6269.60",
+  "6270.56",
+  "6270.60",
+  "6271.56",
+  "6271.60",
+  "6272.56",
+  "6272.60",
+  "6273.61",
+  "6273.62",
+  "6277.56",
+  "6277.60",
+  "6278.56",
+  "6278.60",
+  "6279.56",
+  "6279.60",
+  "6280.61",
+  "6280.62",
+  "6283.56",
+  "6283.61",
+  "6283.62",
+  "6284.56",
+  "6284.60",
+  "6285.56",
+  "6285.60",
+  "6286.56",
+  "6286.60",
+  "6287.56",
+  "6287.60",
+  "6288.61",
+  "6288.62",
+  "6299.56",
+  "6299.60",
+  "6299.61",
+  "6299.62",
+  "6500.56",
+  "6501.56",
+  "6501.60"
+ ],
+ "positions": {
+  "1006.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1245.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1314.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1374.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1446.10": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1718.10": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1727.10": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "1749.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "3333.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "3396.00": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    },
+    {
+     "role": "grund",
+     "heading": "Grund der Änderung",
+     "sentences": [
+      "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+     ],
+     "questions": [
+      "Q16"
+     ]
+    }
+   ],
+   "removed": [
+    "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+   ]
+  },
+  "4707.10": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "4707.20": {
+   "added": [
+    {
+     "role": "folge",
+     "heading": "Folge und weiteres Vorgehen laut Kommentar",
+     "sentences": [
+      "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+     ],
+     "questions": [
+      "Q13"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6203.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6203.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6204.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6204.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6205.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6205.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6206.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6206.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6207.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6207.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6210.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6211.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6212.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6212.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6213.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6213.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6214.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6214.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6215.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6215.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6216.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6216.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6217.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6217.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6218.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6218.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6221.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6221.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6222.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6223.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6223.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6224.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6225.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6226.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6227.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6228.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6229.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6230.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6230.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6231.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6232.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6233.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6233.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6234.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6234.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6235.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6235.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6236.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6236.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6237.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6237.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6238.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6238.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6241.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6241.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6242.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6242.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6243.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6243.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6244.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6244.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6245.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6245.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6246.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6246.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6247.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6247.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6248.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6248.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6252.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6252.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6253.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6253.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6255.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6255.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6256.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6256.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6258.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6258.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6259.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6259.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6260.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6260.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6261.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6262.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6262.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6263.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6263.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6264.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6264.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6265.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6265.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6268.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6268.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6269.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6269.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6270.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6270.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6271.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6271.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6272.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6272.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6273.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6273.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6277.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6277.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6278.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6278.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6279.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6279.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6280.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6280.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6283.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6283.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6283.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6284.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6284.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6285.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6285.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6286.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6286.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6287.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6287.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6288.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6288.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6299.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6299.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6299.61": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6299.62": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6500.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6501.56": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  },
+  "6501.60": {
+   "added": [
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+     ],
+     "questions": [
+      "Q1"
+     ]
+    },
+    {
+     "role": "beschreibung",
+     "heading": "So beschreibt der Kommentar die Änderung",
+     "sentences": [
+      "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+     ],
+     "questions": [
+      "Q2"
+     ]
+    }
+   ],
+   "removed": []
+  }
+ }
+}

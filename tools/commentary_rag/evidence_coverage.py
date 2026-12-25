@@ -13,18 +13,28 @@ at each of its places. Each place and position must then be exactly one of
 Anything else is a finding (``report``), and the test that runs this fails (test_short_answers.py). A quote that has gone
 since its approval no longer holds is a finding too: only a «nein» decides against a place.
 
-It sees places that name a number. A sentence that names none can still be missing: ``unasked`` lists those that no sheet
-asked about, by section. That list is a stated limit, not a failure.
+That sees places that name a number. A sentence that names none was missing for two rounds (Erhan's finding of 25 December
+2026), so ``whole_sections`` asks for every sentence: of each section an answer cites, each whole sentence and each footnote is
+for that position exactly one of ``shown``, ``link``, ``decided`` or
+
+* ``reason``: a written reason says why it was not put before Erhan for that position, on the sheet itself (a blocked row) or in
+  the list handed in with ``--reasons``.
+
+Anything else is a finding too. A sentence is always told by its place, the passage and its span, never by its words: the date
+stands with the same words in several sections. A section that no answer cites is not walked through this way: ``unasked`` lists
+the sentences without a number that no sheet asked about, by section, as a stated limit.
 
     python tools/commentary_rag/evidence_coverage.py <answers.json> <passages.json> <approvals.json> [<approvals.json> ...]
+        [--reasons <not-asked.json>]
 
 The answers are those of ask_all.py, the positions the ones of the comparison's own list in that file; the passages a file
-with ``records``. Standard library only.
+with ``records``. It exits 1 on any finding. Standard library only.
 """
 
 from __future__ import annotations
 
 import collections
+import hashlib
 import json
 import re
 import sys
@@ -119,6 +129,21 @@ def _plain(text: str) -> str:
     return re.sub(r"[\s-]", "", text)
 
 
+def _opened(answer: Mapping) -> list[Mapping]:
+    """Every place that the elements of an answer and their links open."""
+    (block,) = answer["positions"]
+    return [s for e in block["elements"] for s in [*(e.get("sources") or []), *(s for b in e.get("bridges") or [] for s in b["sources"])]]
+
+
+def _linked(answer: Mapping, unit: Unit, position: str) -> bool:
+    """A link of the answer opens this title or footnote at the position's number."""
+    for s in _opened(answer):
+        found = _plain(" ".join(s["find"]))
+        if s["kind"] == "commentary_pdf" and s["page"] == unit.page and position in found and found in _plain(unit.text):
+            return True
+    return False
+
+
 def _shown(answer: Mapping | None, place: Place) -> str | None:
     """How the answer to a position shows this place, or None, also where there is no answer."""
     if answer is None:
@@ -129,12 +154,7 @@ def _shown(answer: Mapping | None, place: Place) -> str | None:
         return "shown"
     if place.unit.kind not in ("title", "footnote"):
         return None  # a sentence that only a link quotes is shown nowhere as one
-    opened = [s for e in block["elements"] for s in [*(e.get("sources") or []), *(s for b in e.get("bridges") or [] for s in b["sources"])]]
-    for s in opened:
-        found = _plain(" ".join(s["find"]))
-        if s["kind"] == "commentary_pdf" and s["page"] == place.unit.page and place.position in found and found in _plain(place.unit.text):
-            return "link"
-    return None
+    return "link" if _linked(answer, place.unit, place.position) else None
 
 
 def _refused(rows: Sequence[Mapping], place: Place) -> bool:
@@ -161,26 +181,140 @@ def report(records: Mapping[str, Mapping], positions: Iterable[str], answers: Ma
     return {"places": len(found), "by_kind": dict(collections.Counter(p.unit.kind for p in found)), "states": dict(counted), "left_out": findings}
 
 
+# ---- every sentence of a cited section ------------------------------------------------------------------------
+
+
+def _sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def _bounds(unit: Unit) -> tuple[int, int]:
+    """Where the words of a unit begin and end, without its bullet and the space around them."""
+    return unit.start + len(unit.text) - len(unit.text.lstrip(" •")), unit.start + len(unit.text.rstrip())
+
+
+def _spans(row: Mapping, rows: Sequence[Mapping], sentences: Mapping[str, Sequence[Unit]], records: Mapping[str, Mapping]) -> list[tuple[str, int, int]]:
+    """The places of the commentary a row is about: its segments, each only while the passage still holds its hash.
+
+    A row that was refused or blocked on the first sheet has no segments, only the hash of its text. That text, a sentence or
+    several in a row, is looked for in the sections that the other rows of its positions quote, never by the hash alone, which
+    also fits the same words in another section. [] where that does not give exactly one place."""
+    if row.get("segments"):
+        held = [(s["passage_id"], s["start"], s["end"], s["sha256"]) for s in row["segments"]]
+        return [(p, a, b) for p, a, b, sha in held if p in records and _sha(records[p]["text"][a:b]) == sha]
+    about = set(row["target"])
+    sections = {s["section"] for r in rows if about & set(r["target"]) for s in r.get("segments") or []}
+    found = []
+    for own in (sentences.get(section, ()) for section in sections):
+        for i in range(len(own)):
+            text = ""
+            for j in range(i, len(own)):
+                text = f"{text} {own[j].text.strip()}".strip()
+                if row["text_sha256"] in (_sha(text), _sha(text.lstrip(" •"))):
+                    found.append(own[i : j + 1])
+    return [(u.passage, *_bounds(u)) for u in found[0]] if len(found) == 1 else []
+
+
+def _by_section(records: Mapping[str, Mapping]) -> dict[str, list[Unit]]:
+    """The sentences of each section in their order."""
+    out: dict[str, list[Unit]] = {}
+    for u in units(records):
+        if u.kind == "sentence":
+            out.setdefault(u.section, []).append(u)
+    return out
+
+
+def _cited(answer: Mapping, records: Mapping[str, Mapping]) -> set[str]:
+    """The sections of the commentary an answer cites: of its quotes, and of every other place a notice or a link opens."""
+    (block,) = answer["positions"]
+    quotes = [e for e in block["elements"] if e["kind"] == "commentary"]
+    out = {s["section"] for e in quotes for s in e["segments"]}
+    own = [s for e in quotes for s in e["sources"]]  # a quote's segments say where it stands, its words alone do not
+    for s in (s for s in _opened(answer) if s["kind"] == "commentary_pdf" and s not in own):
+        out |= {r["section"] for r in records.values() if r["page"] == s["page"] and " ".join(s["find"]) in r["text"]}
+    return out
+
+
+def _quoted(answer: Mapping, unit: Unit) -> bool:
+    """One quote of the answer holds the whole sentence at this place, and its words."""
+    start, end = _bounds(unit)
+    (block,) = answer["positions"]
+    return any(
+        s["passage_id"] == unit.passage and s["start"] <= start and end <= s["end"] and _plain(unit.text).lstrip("•") in _plain(e["text"])
+        for e in block["elements"] if e["kind"] == "commentary" for s in e["segments"]
+    )
+
+
+def whole_sections(
+    records: Mapping[str, Mapping], positions: Iterable[str], answers: Mapping[str, Mapping], approvals: Sequence[Mapping],
+    reasons: Sequence[Mapping] = (),
+) -> dict:
+    """Every whole sentence and footnote of each section the answer to a changed position cites, with what became of it for
+    that position, and the findings. ``reasons`` are the entries of the list of what was not put before Erhan: each names its
+    place, its positions and why."""
+    rows, sentences = [r for a in approvals for r in a["rows"]], _by_section(records)
+    said: dict[tuple[str, str], list[tuple[str, int, int]]] = {}  # (position, state) -> the places settled for it alone
+
+    def settle(state: str, position: str, spans: Iterable[tuple[str, int, int]]) -> None:
+        said.setdefault((position, state), []).extend(spans)
+
+    for r in rows:
+        if len(r["target"]) != 1:
+            continue  # asked for a pair: that decides nothing for one of the two alone
+        if r["status"] == "nicht zeigen" and not r.get("superseded_by"):
+            settle("decided", r["target"][0], _spans(r, rows, sentences, records))
+        elif r["status"] == "blocked" and r.get("reason"):
+            settle("reason", r["target"][0], _spans(r, rows, sentences, records))
+    for entry in reasons:
+        for position in entry["positions"] if entry["reason"].strip() else ():
+            settle("reason", position, _spans({**entry, "target": entry["positions"]}, (), {}, records))
+    names = {(u.passage, u.start): f"S{n}" for own in sentences.values() for n, u in enumerate(own, 1)}
+    counted, findings = collections.Counter(), []
+    wanted = [u for u in units(records) if u.kind in ("sentence", "footnote")]
+    for position in sorted(set(positions)):
+        answer = answers.get(position)
+        cited = _cited(answer, records) if answer else set()  # an answer that is missing altogether is a finding of ``report``
+        for u in (u for u in wanted if u.section in cited):
+            start, end = _bounds(u)
+            settled = [s for s in ("decided", "reason") if any(
+                p == u.passage and a <= start and end <= b for p, a, b in said.get((position, s), ()))]
+            linked = u.kind == "footnote" and _linked(answer, u, position)
+            state = "shown" if _quoted(answer, u) else "link" if linked else settled[0] if settled else None
+            counted[state or "open"] += 1
+            if state is None:
+                name = names.get((u.passage, u.start)) or u.passage.rsplit("/", 1)[1]
+                findings.append({"position": position, "page": u.page, "section": u.section, "sentence": name, "kind": u.kind, "text": u.text})
+    return {"sentences": sum(counted.values()), "states": dict(counted), "open": findings}
+
+
 def unasked(records: Mapping[str, Mapping], approvals: Sequence[Mapping]) -> dict[str, list[str]]:
-    """The sentences that name no position of the list at all and that no sheet asked about, by section."""
-    asked = [s for a in approvals for r in a["rows"] for s in r.get("segments") or []]
+    """The sentences that name no position of the list at all and that no sheet asked about, by section. A row without
+    segments asked as well (``_spans``)."""
+    rows, sentences = [r for a in approvals for r in a["rows"]], _by_section(records)
+    asked = {span for r in rows for span in _spans(r, rows, sentences, records)}
     out: dict[str, list[str]] = {}
     for u in units(records):
-        if u.kind != "sentence" or NUMBER.search(u.text) or any(s["passage_id"] == u.passage and s["start"] < u.end and u.start < s["end"] for s in asked):
+        if u.kind != "sentence" or NUMBER.search(u.text) or any(p == u.passage and a < u.end and u.start < b for p, a, b in asked):
             continue
         out.setdefault(u.section, []).append(u.text)
     return out
 
 
 def main(argv: list[str]) -> int:
-    """Print the report; fail where a place is left out."""
+    """Print the report; fail where a place is left out or a sentence of a cited section is open."""
+    reasons: list[dict] = []
+    if "--reasons" in argv:
+        at = argv.index("--reasons")
+        reasons = json.loads(Path(argv[at + 1]).read_text(encoding="utf-8"))["entries"]
+        argv = [*argv[:at], *argv[at + 2 :]]
     read = [json.loads(Path(name).read_text(encoding="utf-8")) for name in argv]
     answers = {p: a for p, a in read[0]["answers"].items() if "+" not in p}
     listed = [p["code"] for g in read[0]["questions"]["groups"] for p in g["positions"]]
     body = report(read[1]["records"], listed, answers, read[2:])
+    body["whole_sections"] = whole_sections(read[1]["records"], listed, answers, read[2:], reasons)
     rest = unasked(read[1]["records"], read[2:])
     print(json.dumps(body | {"sentences_without_a_number_no_sheet_asked_about": rest}, ensure_ascii=False, indent=1))
-    return 1 if body["left_out"] else 0
+    return 1 if body["left_out"] or body["whole_sections"]["open"] else 0
 
 
 if __name__ == "__main__":
