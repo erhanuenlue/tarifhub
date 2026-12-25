@@ -395,6 +395,56 @@ def test_a_sentence_is_decided_by_its_place_and_never_by_its_words() -> None:
     assert ("2.3", "S9") in open_at(not_open(SECOND, answers))
 
 
+def answers_without(position: str, *row_ids: str) -> dict:
+    """All answers, one of them without these cards."""
+    one = copy.deepcopy(body(_now(position)))
+    (block,) = one["positions"]
+    kept = [e for e in block["elements"] if e.get("approval", ":").split(":")[1] not in row_ids]
+    assert len(kept) == len(block["elements"]) - len(row_ids)
+    block["elements"] = kept
+    return {**{p: body(_now(p)) for p in INPUTS["briefs"]}, position: one}
+
+
+def test_a_written_reason_never_stands_in_for_an_approved_sentence_that_is_gone() -> None:
+    """The review of 25 December: one entry gives its reason for all bullets of section 4.1 at all their positions, also where
+    one of them is approved."""
+    assert any("6500.53" in e["positions"] and (e["section"], e["sentence"]) == ("4.1", "S6") for e in NOT_ASKED["entries"])
+    found = not_open(SECOND, answers_without("6500.53", "F16-6500.53"))
+    assert [(f["section"], f["sentence"], f["position"]) for f in found["open"]] == [("4.1", "S6", "6500.53")]
+    both = spoiled(lambda s: s["rows"].append({**row(s, "Q17-6500.53"), "row_id": "X", "segments": row(s, "F16-6500.53")["segments"]}))
+    assert open_at(not_open(both, answers_without("6500.53", "F16-6500.53"))) == {("4.1", "S6")}  # nor does a refusal beside the approval
+
+
+def test_only_a_row_of_the_first_sheet_is_found_by_its_hash() -> None:
+    """The review of 25 December: a later row always has its places. Without them it is about no sentence."""
+    assert open_at(not_open(spoiled(lambda s: row(s, "Q3-6500.56").pop("segments")))) == {("2.3", "S1")}
+    (date,) = [r for r in SECOND["rows"] if r["row_id"] == "F20-6500.56"]
+
+    def by_words(second: dict) -> None:
+        second["rows"].append({**{k: v for k, v in row(second, "Q3-6500.56").items() if k != "segments"}, "row_id": "X", "text_sha256": date["text_sha256"]})
+        row(second, "F20-6500.56")["status"] = "undecided"
+    assert open_at(not_open(spoiled(by_words), answers_without("6500.56", "F20-6500.56"))) == {("2.3", "S9")}
+
+
+def test_an_answer_that_is_missing_altogether_is_a_finding_at_each_of_the_174() -> None:
+    """The review of 25 December: the commentary names 15 of them nowhere by number, 6107.35 among them."""
+    answers = {p: body(_now(p)) for p in INPUTS["briefs"]}
+    for position in INPUTS["briefs"]:
+        found = not_open(SECOND, {p: a for p, a in answers.items() if p != position})
+        assert [(f["position"], f["kind"]) for f in found["open"]] == [(position, "no answer")]
+
+
+def test_a_section_that_only_the_top_of_an_answer_cites_is_walked_through_as_well() -> None:
+    """The review of 25 December: a correction at the top names its place in section 4.1, also without its two cards below."""
+    found = not_open(SECOND, answers_without("6206.56", "N3-grund-6206.56", "N3-datum-6206.56"))
+    assert open_at(found) == {("4.1", "S2"), ("4.1", "S7")} and {f["position"] for f in found["open"]} == {"6206.56"}
+    # where a place is cited, its printing tells the section: the date stands twice on page 4
+    for position in INPUTS["briefs"]:
+        answer = body(_now(position))
+        own = {s["section"] for e in answer["positions"][0]["elements"] if e["kind"] == "commentary" for s in e["segments"]}
+        assert evidence_coverage._cited(answer, INPUTS["records"]) == own, position
+
+
 def test_a_reason_counts_only_with_words_for_its_positions_and_at_its_place() -> None:
     entries = NOT_ASKED["entries"]
     at = next(i for i, e in enumerate(entries) if (e["section"], e["sentence"]) == ("2.5", "S21"))

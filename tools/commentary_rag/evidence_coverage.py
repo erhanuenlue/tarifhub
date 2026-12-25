@@ -20,7 +20,8 @@ for that position exactly one of ``shown``, ``link``, ``decided`` or
 * ``reason``: a written reason says why it was not put before Erhan for that position, on the sheet itself (a blocked row) or in
   the list handed in with ``--reasons``.
 
-Anything else is a finding too. A sentence is always told by its place, the passage and its span, never by its words: the date
+Neither a decision nor a reason stands in for a sentence that is approved for the position and not shown. Anything else is a
+finding too, and so is a changed position without an answer. A sentence is always told by its place, the passage and its span, never by its words: the date
 stands with the same words in several sections. A section that no answer cites is not walked through this way: ``unasked`` lists
 the sentences without a number that no sheet asked about, by section, as a stated limit.
 
@@ -198,10 +199,13 @@ def _spans(row: Mapping, rows: Sequence[Mapping], sentences: Mapping[str, Sequen
 
     A row that was refused or blocked on the first sheet has no segments, only the hash of its text. That text, a sentence or
     several in a row, is looked for in the sections that the other rows of its positions quote, never by the hash alone, which
-    also fits the same words in another section. [] where that does not give exactly one place."""
+    also fits the same words in another section. [] where that does not give exactly one place, and for a row of a later sheet,
+    which names its question: such a row always has its places, or it is about none."""
     if row.get("segments"):
         held = [(s["passage_id"], s["start"], s["end"], s["sha256"]) for s in row["segments"]]
         return [(p, a, b) for p, a, b, sha in held if p in records and _sha(records[p]["text"][a:b]) == sha]
+    if "question" in row:
+        return []
     about = set(row["target"])
     sections = {s["section"] for r in rows if about & set(r["target"]) for s in r.get("segments") or []}
     found = []
@@ -224,15 +228,29 @@ def _by_section(records: Mapping[str, Mapping]) -> dict[str, list[Unit]]:
     return out
 
 
+def _section_of(source: Mapping, records: Mapping[str, Mapping]) -> set[str]:
+    """The section in which a place of the commentary stands: the printing the source marks, counted over the page in its
+    reading order, footnotes last. The same words can stand twice on a page, in two sections."""
+    def order(passage: str) -> tuple:
+        *_, section, n = passage.split("/")
+        return n.startswith("fn"), [int(x) for x in re.findall(r"\d+", section)], int(re.sub(r"\D", "", n) or 0)
+
+    text, left = " ".join(source["find"]), source["occurrence"] or 0
+    for pid in sorted((pid for pid, r in records.items() if r["page"] == source["page"]), key=order):
+        here = records[pid]["text"].count(text)
+        if left < here:
+            return {records[pid]["section"]}
+        left -= here
+    return set()
+
+
 def _cited(answer: Mapping, records: Mapping[str, Mapping]) -> set[str]:
-    """The sections of the commentary an answer cites: of its quotes, and of every other place a notice or a link opens."""
+    """The sections of the commentary an answer cites: of its quotes, and of every other place that a link, a notice or a
+    statement at its top opens."""
     (block,) = answer["positions"]
-    quotes = [e for e in block["elements"] if e["kind"] == "commentary"]
-    out = {s["section"] for e in quotes for s in e["segments"]}
-    own = [s for e in quotes for s in e["sources"]]  # a quote's segments say where it stands, its words alone do not
-    for s in (s for s in _opened(answer) if s["kind"] == "commentary_pdf" and s not in own):
-        out |= {r["section"] for r in records.values() if r["page"] == s["page"] and " ".join(s["find"]) in r["text"]}
-    return out
+    out = {s["section"] for e in block["elements"] if e["kind"] == "commentary" for s in e["segments"]}
+    top = [s for said in (answer["overview"] or {"statements": []})["statements"] for s in said["sources"]]
+    return out.union(*(_section_of(s, records) for s in [*_opened(answer), *top] if s["kind"] == "commentary_pdf"))
 
 
 def _quoted(answer: Mapping, unit: Unit) -> bool:
@@ -261,8 +279,8 @@ def whole_sections(
     for r in rows:
         if len(r["target"]) != 1:
             continue  # asked for a pair: that decides nothing for one of the two alone
-        if r["status"] == "nicht zeigen" and not r.get("superseded_by"):
-            settle("decided", r["target"][0], _spans(r, rows, sentences, records))
+        if r["status"] in ("approved", "nicht zeigen") and not r.get("superseded_by"):
+            settle("approved" if r["status"] == "approved" else "decided", r["target"][0], _spans(r, rows, sentences, records))
         elif r["status"] == "blocked" and r.get("reason"):
             settle("reason", r["target"][0], _spans(r, rows, sentences, records))
     for entry in reasons:
@@ -273,13 +291,17 @@ def whole_sections(
     wanted = [u for u in units(records) if u.kind in ("sentence", "footnote")]
     for position in sorted(set(positions)):
         answer = answers.get(position)
-        cited = _cited(answer, records) if answer else set()  # an answer that is missing altogether is a finding of ``report``
+        if answer is None:  # not every changed position is named by number, so ``report`` alone would not notice
+            findings.append({"position": position, "page": None, "section": None, "sentence": None, "kind": "no answer", "text": ""})
+            continue
+        cited = _cited(answer, records)
         for u in (u for u in wanted if u.section in cited):
             start, end = _bounds(u)
-            settled = [s for s in ("decided", "reason") if any(
+            settled = [s for s in ("approved", "decided", "reason") if any(
                 p == u.passage and a <= start and end <= b for p, a, b in said.get((position, s), ()))]
             linked = u.kind == "footnote" and _linked(answer, u, position)
             state = "shown" if _quoted(answer, u) else "link" if linked else settled[0] if settled else None
+            state = None if state == "approved" else state  # approved for this position, and the answer does not show it
             counted[state or "open"] += 1
             if state is None:
                 name = names.get((u.passage, u.start)) or u.passage.rsplit("/", 1)[1]

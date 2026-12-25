@@ -20,7 +20,7 @@ it took his choice and two more. Four were never offered for display, so he neve
 ## The rule now
 
 - **Each sentence and each footnote of a quoted section is one of four things for that position:** shown, opened by a link (footnote 1), decided by Erhan with «nein», or listed with a written reason why nobody asked him.
-  Anything else is a finding, and the check exits 1.
+  Anything else is a finding, and the check exits 1. Neither a «nein» nor a reason stands in for a sentence approved for the position and not shown.
 - **The place decides, never the words.** «Diese Änderungen treten per 1. Juli 2026 in Kraft.» stands on page 4 in section 2.2 and in 2.3.
 - **The same section alone is no link.** The reach is proven per sentence. 6500.56 and 6500.53 are both quoted in section 4.1 with the same words. Footnote 1 lists 6500.56 and not 6500.53, so only 6500.56 shows the two sentences.
 
@@ -61,6 +61,21 @@ sentence and position. The API reads only this file, pinned by its SHA-256.
 **Lasting tests** (`test_second_round.py`, `changed-positions.spec.ts`) run in CI on recorded passages: the set of positions equals the recorded footnote 1, 6500.56 against 6500.53, the order and
 the source of the five descriptions, and the spoils (a position added, one left out, a changed word, a refused sentence shown, a decided row taken away). **CI cannot see** whether the
 recorded passages are what the BAG prints. `oracle.py`, `open_places.py` and `marked_words.py` check that where the originals are.
+
+## Independent review
+
+Codex reviewed the diff `ac3781f9..b5fb1949` of PR #269 once, read-only, with `gpt-6.3-astra` at effort `ultra` (codex-cli 0.180.0). It found no deviation in the approvals, the reach, the
+expected cards or the dated notes on #214, and no P1. It found five P2, none of them a wrong sentence in an answer:
+
+| Finding | What became of it |
+|---|---|
+| a written reason hid an approved sentence that was gone from an answer | corrected: it is a finding |
+| any row without a place was found by its words, not only those of the first sheet | corrected: a later row without its place decides nothing |
+| an answer missing altogether was not noticed at 15 positions the commentary names nowhere by number | corrected: noticed at each of the 174 |
+| a section that only the top of an answer cites was not walked through | corrected: its places count, and the printing on the page tells the section |
+| «Modell ordnet» may reorder the five descriptions | open, for Erhan: the page's fixed order is the approved one, and the mode could reorder the three earlier ones as well |
+
+The first four are gaps of the new check, not of an answer. Each has a test that failed before. No figure on this page and no answer changed with the correction.
 
 ## Limits
 
