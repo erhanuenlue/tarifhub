@@ -556,17 +556,25 @@ The oracle shares no code with `evidence_answer.py`. Keep it so, and never adjus
 ### The two files of the list (`list_check.py`): no model, beside the answer
 
 The BAG publishes the list as a workbook and as a PDF, and they do not say the same everywhere. `GET /api/v1/comparisons/<key>/list-check`
-compares them for the edition the comparison ends with: with one or more `?position=<code>` of the comparison it gives per position the columns that
+compares them for the edition the comparison ends with: with one or more `?position=<code>` it gives per position the columns that
 differ, both texts with their places, or the state `nicht verglichen`; the general change of the list stands in every response.
 The page asks for it after the answer (`ListNotices.tsx`) and once with the list of positions (`GeneralChangeView.tsx`).
+
+The same route says of any position number what the four files of both editions prove (`status`): `unverändert`, `nicht in der Liste`, `nicht prüfbar`,
+`nur im PDF geändert`, `offen`, or what the stored comparison holds of it. The page asks for it when the search is exactly one number that is not among the
+changed ones (`NumberLookup.tsx`).
+
+- «Unverändert» has a stricter rule than the notice: every filled cell and every word of the printed entry. Never loosen it. The stored comparison calls
+  `unchanged` a position whose text alone changed, so its own word never means «unverändert».
+- `offen` has no confirmed sentence, so the page shows nothing: four numbers stand in a file without being a position (2520.00, 2610.00, 6225.56, 6230.61).
 
 - One rule for all positions, in the head of `list_check.py`. Never add an exception for a position, and never adjust the rule to a result: look at the
   printed page and name the cause.
 - Nothing of it enters an evidence answer, an approval or the store. The answer never waits for it, and a request that fails says «konnten nicht verglichen werden».
 - An entry of the PDF is compared only when it was read whole: its number, its tax points and every label once and in order. Never make a reading more tolerant
   without a printed page that needs it: a wrong reading must not look like two equal texts.
-- The first request after a start reads the whole PDF (about 3 s); what was read is kept by the file's SHA-256, a failed reading is not kept. That both files
-  are there with their SHA-256 is checked on every request.
+- The first request after a start reads the PDFs of both editions (about 3 s each); what was read is kept by the file's SHA-256, a failed reading is not kept. That the files
+  are there with their SHA-256 is checked on every request, those of the general change as well.
 - The texts of the notice and of the general change are Erhan's (`lib/list-check.ts`, `GENERAL` in `list_check.py`). To change a word, ask him.
 
 ```bash
@@ -576,8 +584,24 @@ scripts/analyst python $L/scripts/check.py record                # the recorded 
 (cd apps/tarifguard && node ../../$L/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 390)   # the built page, all 174 and the six
 ```
 
+```bash
+P=docs/evidence/2026-12-25-position-lookup
+scripts/analyst python $P/scripts/check.py run $P/results.json   # the status of all 1280 positions, the controls, the reading notes
+scripts/analyst python $P/scripts/check.py record                # the recorded pages of both editions and the console's two fixtures
+(cd apps/tarifguard && node ../../$P/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 390)   # the search field and the notes
+```
+
 All need the originals and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`. After a change of `results.json` or `erwartet.json` renew that folder's
-`SHA256SUMS`. Evidence: [2026-12-25](../evidence/2026-12-25-list-notices.md).
+`SHA256SUMS`. Evidence: 2026-12-25 ([list notices](../evidence/2026-12-25-list-notices.md), [position look-up](../evidence/2026-12-25-position-lookup.md)).
+
+### The reading notes (`reading_notes.py`): no model, below the answer
+
+At 14 positions a quoted sentence points to something the answer does not show. `GET /api/v1/comparisons/<key>/reading-notes?position=<code>` gives the notes of
+that answer, and the page shows them below it (`ReadingNotesView.tsx`). Nothing of them enters the answer, and a stored run has none.
+
+- Texts, positions and places live in `reading_notes.json` alone. The texts are Erhan's: to change a word or a position, ask him.
+- A note stands only while the answer shows the sentence it explains and the stored commentary holds every place under its SHA-256. The words of the BAG are
+  read from there, never written into the file. Never make a note a card or a reason of an answer.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 

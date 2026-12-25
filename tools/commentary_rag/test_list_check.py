@@ -393,7 +393,7 @@ def lists(monkeypatch):
             return {"comparison_key": key, "from_edition": "2026-01-01", "to_edition": END, "summary": {}} if key == KEY else None
 
         def positions(self, key):
-            return [{"code": p} for p in recorded_all.INPUTS["briefs"]]
+            return [{"code": p, "status": b["item"]["status"]} for p, b in recorded_all.INPUTS["briefs"].items()]
 
     class Recorded(analyst_api._EvidenceFiles):
         def words(self, sha: str, page: int):
@@ -402,10 +402,12 @@ def lists(monkeypatch):
     monkeypatch.setattr(analyst_api, "_store", Stored)
     monkeypatch.setattr(analyst_api, "_refuse_locked", lambda *_: None)
     monkeypatch.setattr(analyst_api, "_EvidenceFiles", Recorded)
-    monkeypatch.setattr(analyst_api, "_evidence_rows", lambda _: lambda sha, p: {c: tuple(v) for c, v in ROWS[p].items()} if sha == BOOK.sha256 else None)
+    monkeypatch.setattr(analyst_api, "_sheet_rows", lambda data: {p: {c: tuple(v) for c, v in row.items()} for p, row in ROWS.items()})
+    monkeypatch.setattr(analyst_api, "_EVIDENCE_SHEETS", {})
     monkeypatch.setattr(analyst_api, "_PRINTED_LISTS", {})
     monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", lambda sha, approved=None: (sha.encode(), None))
-    monkeypatch.setattr(lc, "page_words", lambda data: pages() if data == PDF.sha256.encode() else pytest.fail("another file was read"))
+    # of January nothing is recorded here: its list holds no entry, so nothing but the two files of July is compared
+    monkeypatch.setattr(lc, "page_words", lambda data: pages() if data == PDF.sha256.encode() else [])
     return TestClient(analyst_api.app)
 
 
@@ -417,9 +419,8 @@ def test_the_route_gives_each_position_asked_and_the_general_change(lists) -> No
     assert lists.get(ADDRESS).json()["positions"] == []
 
 
-def test_the_route_refuses_what_is_no_position_of_the_comparison(lists) -> None:
+def test_the_route_refuses_what_is_no_position_number(lists) -> None:
     assert lists.get(ADDRESS, params={"position": "1006.00"}).status_code == 200
-    assert lists.get(ADDRESS, params={"position": "3403.00"}).status_code == 404
     for wrong in ("1006", "1006.00 ", "x"):
         reply = lists.get(ADDRESS, params={"position": wrong})
         assert reply.status_code == 422 and wrong not in reply.json()["detail"].split()
@@ -454,6 +455,27 @@ def test_a_file_that_was_read_and_is_gone_since_is_not_compared(lists, monkeypat
 
     monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", verified)
     assert lists.get(ADDRESS, params=asked).json()["positions"] == [{"position": p, "state": "nicht verglichen", "columns": []} for p in asked["position"]]
+
+
+@pytest.mark.parametrize("why", ["is gone", "holds other bytes"])
+@pytest.mark.parametrize("gone", [(kind, edition) for kind, edition, *_ in lc.GENERAL], ids="/".join)
+def test_the_general_change_is_gone_with_each_of_its_three_files_also_after_it_was_read(lists, monkeypatch, gone, why) -> None:
+    """What was read of a file is kept by its SHA-256: the statement needs the file itself, now."""
+    asked = {"position": "1006.00"}
+    before = lists.get(ADDRESS, params=asked).json()
+    assert before["general_change"] and before["positions"] == [check("1006.00")]
+    sha = analyst_api._EvidenceFiles(analyst_api.DOCUMENTS.approve()).document(*gone)[0]
+
+    def verified(asked_sha, approved=None):
+        if asked_sha == sha:
+            raise analyst_api._Refusal(503, "Quelle nicht verfügbar", "gone") if why == "is gone" else analyst_api._Refusal(409, "Quelle weicht ab", "other bytes")
+        return asked_sha.encode(), None
+
+    monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", verified)
+    after = lists.get(ADDRESS, params=asked).json()
+    assert after["general_change"] is None and lists.get(ADDRESS).json()["general_change"] is None
+    if sha != PDF.sha256:  # the notices rest on the two files of July alone
+        assert after["positions"] == before["positions"]
 
 
 @pytest.mark.parametrize("locked", ["edition", "document"])

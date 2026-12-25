@@ -103,6 +103,7 @@ import local_provider
 import passage_links
 import product_evidence
 import product_index
+import reading_notes
 import retrieval
 import run_question
 import second_check
@@ -2791,7 +2792,7 @@ _EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-25-secon
 # exactly the file that build_approvals.py wrote from his answers and that the tests hold to them: any other grants
 # nothing. After a new decision, run that script and pin the new file here
 _EVIDENCE_APPROVALS_CHANGED_SHA256 = "b4fa10d2e5c7f16f8bc78249c3070fd3dba036c35a76180514ede8a4bf810903"
-_EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
+_EVIDENCE_POSITION = re.compile(r"^[0-9]{4}\.[0-9]{2}$")  # these digits alone: \d takes those of every script
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
 _EVIDENCE_SHEETS: dict[str, dict[str, dict[str, tuple[str, str | None]]]] = {}
@@ -2976,6 +2977,26 @@ def _printed_list(approved: holdout.Approved, sha256: str) -> list_check.Printed
         return _PRINTED_LISTS[sha256]
 
 
+def _edition(approved: holdout.Approved, files: _EvidenceFiles, edition: str) -> list_check.Edition | None:
+    """The workbook and the PDF of an edition, both read whole, or None while one of them is not there with the bytes of its
+    SHA-256, cannot be read, or holds no position at all. The rows are those the answers read (_EVIDENCE_SHEETS), kept by the document's SHA-256."""
+    served = [files.document(kind, edition) for kind in ("full_list_xlsx", "full_list_pdf")]
+    if None in served:
+        return None
+    book, pdf = (list_check.File(kind, edition, *one) for kind, one in zip(("full_list_xlsx", "full_list_pdf"), served, strict=True))
+    data = _present(approved, book.sha256)
+    printed = _printed_list(approved, pdf.sha256) if data is not None else None
+    if printed is None:
+        return None
+    if book.sha256 not in _EVIDENCE_SHEETS:
+        try:
+            _EVIDENCE_SHEETS[book.sha256] = _sheet_rows(data)
+        except _Refusal:
+            return None
+    rows = _EVIDENCE_SHEETS[book.sha256]
+    return list_check.Edition((book, pdf), rows, printed) if rows and printed.entries else None
+
+
 def _present(approved: holdout.Approved, sha256: str) -> bytes | None:
     """The hash-checked bytes of a document the request's manifest serves and its lock lets out, or None. The two files of the
     list are compared only while both can be opened: a place shown must have an original behind its link."""
@@ -3157,43 +3178,64 @@ def comparison_questions(key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$"
 
 @app.get(
     "/api/v1/comparisons/{key}/list-check",
-    summary="Where the workbook and the PDF of the later edition do not say the same of a position, and the general change",
+    summary="What the official files of both editions prove of a position number, where the two of the later one differ, and the general change",
     responses={404: {"model": Problem}, 409: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}},
 )
 def comparison_list_check(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
-    position: Annotated[list[str] | None, Query(max_length=_MAX_POSITIONS)] = None,
+    position: Annotated[list[str] | None, Query()] = None,
 ) -> JSONResponse:
-    """Per position asked the columns of which the two files of the edition the comparison ends with do not say the same
-    (list_check.check), or that it was not compared; and, whatever is asked, the one general change while the files print it
-    (list_check.general_change). Code reads both files, no model; nothing is stored and no answer is touched."""
+    """Per position number asked its status between the two editions (list_check.status), and the columns of which the two files of
+    the edition the comparison ends with do not say the same (list_check.check), or that it was not compared; and, whatever is
+    asked, the one general change while the files print it (list_check.general_change). Any number in the BAG notation may be
+    asked. Code reads the files, no model; nothing is stored and no answer is touched."""
     asked = list(dict.fromkeys(position or []))
-    if not all(_EVIDENCE_POSITION.fullmatch(p) for p in asked):
-        raise _Refusal(422, "Auswahl nicht möglich", "name positions of the comparison in the BAG notation")
+    if len(position or []) > _MAX_POSITIONS or not all(_EVIDENCE_POSITION.fullmatch(p) for p in asked):
+        raise _Refusal(422, "Auswahl nicht möglich", f"name up to {_MAX_POSITIONS} positions in the BAG notation")
     approved = DOCUMENTS.approve()
     with _store() as store, store.snapshot():
         found = store.comparison(key)
         if found is None:
             raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
         _refuse_locked(found, approved)
-        changed = {r["code"] for r in store.positions(key)}
-    if not changed.issuperset(asked):
-        raise _Refusal(404, "Position unbekannt", "a position asked is not in the comparison")
-    end, files = found["to_edition"], _EvidenceFiles(approved)
-    named = [(kind, files.document(kind, end)) for kind in ("full_list_xlsx", "full_list_pdf")] if asked else []
-    both = tuple(list_check.File(kind, end, *served) for kind, served in named if served)
-    printed, rows = None, _evidence_rows(approved)
-    if len(both) == 2 and _present(approved, both[0].sha256) is not None:
-        printed = _printed_list(approved, both[1].sha256)
+        held = {r["code"]: r["status"] for r in store.positions(key)}
+    start, end, files = found["from_edition"], found["to_edition"], _EvidenceFiles(approved)
+    earlier, later = (_edition(approved, files, edition) for edition in (start, end)) if asked else (None, None)
+    three = [files.document(kind, edition) for kind, edition, *_ in list_check.GENERAL]
+    present = all(served and _present(approved, served[0]) is not None for served in three)
     return JSONResponse({
         "schema": list_check.SCHEMA,
         "comparison_key": key,
+        "from_edition": start,
         "edition": end,
+        "status": [list_check.status(p, held.get(p), (earlier, later), _marks) for p in asked],
         "positions": [
-            list_check.check(p, printed, rows(both[0].sha256, p) if printed else None, both if printed else None, _marks)
+            list_check.check(p, later.printed, later.rows.get(p), later.files, _marks) if later else list_check.check(p, None, None, None, _marks)
             for p in asked
         ],
-        "general_change": list_check.general_change(files, found["from_edition"], end, len(changed)),
+        "general_change": list_check.general_change(files, start, end, len(held)) if present else None,
+    })
+
+
+@app.get(
+    "/api/v1/comparisons/{key}/reading-notes",
+    summary="The reading notes below an evidence answer to one or two positions",
+    responses={409: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison_reading_notes(key: str, position: Annotated[list[str] | None, Query()] = None) -> JSONResponse:
+    """What a quoted sentence of the answer refers to where the answer does not show it (reading_notes.given): the answer is built
+    as evidence_answers builds it, and a note is given only while it shows the sentence. No model; nothing is stored, and the
+    answer knows nothing of its notes. An answer that shows no sentence has none."""
+    key, positions = _evidence_question({"comparison": key, "positions": position or []})
+    inputs = _evidence_inputs(key, positions)
+    built = _evidence_built("ea-" + "0" * 16, 1, key, positions, inputs, evidence_answer.SearchInfo(state="ausstehend"))
+    return JSONResponse({
+        "schema": reading_notes.SCHEMA,
+        "comparison_key": key,
+        "positions": positions,
+        "heading": reading_notes.NOTES["heading"],
+        "line": reading_notes.NOTES["line"],
+        "notes": reading_notes.given(built, inputs["records"]),
     })
 
 

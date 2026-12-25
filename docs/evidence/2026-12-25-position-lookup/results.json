@@ -1,0 +1,242 @@
+{
+ "what": "the status of every position of the Analysenliste between 1 January and 1 July 2026, by tools/commentary_rag/list_check.py",
+ "files": {
+  "2026-01-01": {
+   "full_list_xlsx": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+   "full_list_pdf": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"
+  },
+  "2026-07-01": {
+   "full_list_xlsx": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+   "full_list_pdf": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826"
+  }
+ },
+ "positions": 1280,
+ "states": {
+  "unverändert": 1105,
+  "geändert": 173,
+  "neu": 1,
+  "nur im PDF geändert": 1
+ },
+ "names_tax_points_and_pages_compared": 1280,
+ "places": {
+  "checked": 5118,
+  "opened_through_the_api": 84
+ },
+ "in_no_file": {
+  "asked": 50,
+  "rule": "of every 25th position the number one hundredth higher that is no position",
+  "said_so": 50,
+  "numbers": [
+   "1000.01",
+   "1038.01",
+   "1072.01",
+   "1105.01",
+   "1139.01",
+   "1182.01",
+   "1218.01",
+   "1251.01",
+   "1287.01",
+   "1329.01",
+   "1368.01",
+   "1418.01",
+   "1459.01",
+   "1492.01",
+   "1523.01",
+   "1564.01",
+   "1595.01",
+   "1632.01",
+   "1662.01",
+   "1689.01",
+   "1721.01",
+   "1747.01",
+   "1777.01",
+   "3010.01",
+   "3041.01",
+   "3066.01",
+   "3092.01",
+   "3113.01",
+   "3141.01",
+   "3168.01",
+   "3301.01",
+   "3327.01",
+   "3352.01",
+   "3376.01",
+   "3402.01",
+   "3426.11",
+   "3449.01",
+   "3472.01",
+   "3506.01",
+   "3531.11",
+   "3563.01",
+   "6101.31",
+   "6207.63",
+   "6221.61",
+   "6237.57",
+   "6248.63",
+   "6259.61",
+   "6268.61",
+   "6278.57",
+   "6299.52"
+  ]
+ },
+ "beginning_of_a_rounding_remainder": {
+  "1024.09": "nicht in der Liste",
+  "1099.10": "nicht in der Liste",
+  "1116.09": "nicht in der Liste",
+  "1141.10": "nicht in der Liste",
+  "1160.09": "nicht in der Liste",
+  "1161.09": "nicht in der Liste",
+  "1177.09": "nicht in der Liste",
+  "1188.09": "nicht in der Liste",
+  "1190.09": "nicht in der Liste",
+  "1191.09": "nicht in der Liste",
+  "1224.09": "nicht in der Liste",
+  "1240.09": "nicht in der Liste",
+  "1265.09": "nicht in der Liste",
+  "1281.09": "nicht in der Liste"
+ },
+ "printed_but_no_position": {
+  "2520.00": "offen",
+  "2610.00": "offen",
+  "6225.56": "offen",
+  "6230.61": "offen"
+ },
+ "unchanged_with_a_notice": {
+  "count": 46,
+  "positions": [
+   "1042.00",
+   "1099.11",
+   "1141.11",
+   "1249.00",
+   "1660.00",
+   "1661.00",
+   "1662.00",
+   "1663.00",
+   "1674.00",
+   "1730.00",
+   "1774.00",
+   "1775.00",
+   "1776.00",
+   "1778.01",
+   "1900.60",
+   "3023.00",
+   "3087.10",
+   "3120.10",
+   "3141.10",
+   "3329.00",
+   "3349.00",
+   "3349.10",
+   "3363.00",
+   "3403.00",
+   "3428.00",
+   "3432.00",
+   "3433.00",
+   "3451.00",
+   "3475.00",
+   "3517.10",
+   "3556.00",
+   "4706.00",
+   "6104.31",
+   "6301.38",
+   "6302.38",
+   "6303.38",
+   "6304.32",
+   "6309.34",
+   "6310.34",
+   "6311.36",
+   "6601.52",
+   "6603.51",
+   "6603.54",
+   "6604.50",
+   "6701.90",
+   "6702.63"
+  ]
+ },
+ "reading_notes": {
+  "asked": 176,
+  "at": {
+   "vorschlag": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "monitoring": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4700.00",
+    "4707.10",
+    "4707.20",
+    "1368.00+4700.00"
+   ],
+   "fehler": [
+    "6500.56"
+   ]
+  },
+  "places_marked": 4
+ },
+ "controls": {
+  "a character of a cell, 2026-01-01": {
+   "offen": 1105
+  },
+  "a character of a cell, 2026-07-01": {
+   "offen": 1105
+  },
+  "a character of the printed entry, 2026-01-01": {
+   "nur im PDF geändert": 903,
+   "offen": 202
+  },
+  "a character of the printed entry, 2026-07-01": {
+   "nur im PDF geändert": 903,
+   "offen": 202
+  },
+  "a date of the workbook, 2026-01-01": {
+   "offen": 1075
+  },
+  "a date of the workbook, 2026-07-01": {
+   "offen": 1075
+  },
+  "a file that cannot be read, 2026-01-01": {
+   "nicht prüfbar": 1105
+  },
+  "a file that cannot be read, 2026-07-01": {
+   "nicht prüfbar": 1105
+  },
+  "a number of no file while a file cannot be read": {
+   "nicht prüfbar": 100
+  },
+  "the entry is missing, 2026-01-01": {
+   "offen": 1105
+  },
+  "the entry is missing, 2026-07-01": {
+   "offen": 1105
+  },
+  "the tax points of the PDF, 2026-01-01": {
+   "nur im PDF geändert": 1105
+  },
+  "the tax points of the PDF, 2026-07-01": {
+   "nur im PDF geändert": 1105
+  },
+  "the tax points of the workbook, 2026-01-01": {
+   "offen": 1105
+  },
+  "the tax points of the workbook, 2026-07-01": {
+   "offen": 1105
+  }
+ },
+ "deviations": []
+}

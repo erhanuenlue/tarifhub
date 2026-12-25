@@ -35,7 +35,7 @@ describe("the list of changed positions", () => {
   });
 
   function show(onPick = vi.fn(), onOpen = vi.fn()) {
-    render(<QuestionPicker list={RECORDED} picked={null} onPick={onPick} onOpen={onOpen} />);
+    render(<QuestionPicker list={RECORDED} picked={null} onPick={onPick} onOpen={onOpen} lookUp={vi.fn(() => new Promise(() => undefined))} />);
     return { onPick, onOpen, search: (value: string) => fireEvent.change(screen.getByTestId("picker-search"), { target: { value } }) };
   }
 

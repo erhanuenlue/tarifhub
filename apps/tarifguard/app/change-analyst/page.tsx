@@ -11,8 +11,10 @@ import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
 import { ListNotices } from "@/components/analyst/ListNotices";
 import { OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
+import { ReadingNotesView } from "@/components/analyst/ReadingNotesView";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
 import { type GeneralChange, type ListCheck, notComparedAll, parseListCheck } from "@/lib/list-check";
+import { parseReadingNotes, type ReadingNotes } from "@/lib/reading-notes";
 import { ORDER_UNREADABLE, ORDER_WAYS, type OrderFacts, type OrderWay, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 import {
   answersQuestion,
@@ -36,7 +38,8 @@ import {
  * writes any text of this page.
  *
  * The journey: the reader picks the prepared comparison and one of six questions, or below them any changed
- * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". The page asks for revision 1 (the base cards: values, texts, approved sentences) and
+ * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". A position number that is not among
+ * them is looked up in the official files, no question is asked and no answer built (NumberLookup). The page asks for revision 1 (the base cards: values, texts, approved sentences) and
  * shows it at once, then asks for the simple search and shows revision 2 in its place, only if it
  * is the same answer with a higher revision. A new question discards the answer on screen, closes
  * the source drawer and drops every late response of an earlier one. A response that is not an
@@ -53,6 +56,8 @@ import {
  * search, for revision 3, in which a model may reorder the sentences of one position and role; the
  * page shows it only if it is the same answer with a higher revision and says exactly what the
  * answer on screen says (sameContent), and states the order's origin either way.
+ * The reading notes: in another request of its own the page asks what the quoted sentences of the answer refer to, and shows it
+ * below the answer (ReadingNotesView). The answer never waits for it, and without a readable response nothing stands there.
  * The two files of the list: once an answer is on screen, the page asks in a request of its own whether the BAG's Excel file and
  * its PDF say the same of the positions asked, and shows below the answer where they do not (ListNotices). The answer never waits
  * for it and nothing of it enters the answer. A request that fails says that nothing was compared. Below the list of positions
@@ -82,12 +87,20 @@ function preferred(found: ComparisonInfo[]): string {
   return (found.find((c) => c.current !== false) ?? found[0])?.comparison_key ?? "";
 }
 
-/** Where the two files of the list do not say the same of these positions; without a readable response none was compared. */
+/** What the official files say of these numbers, and where the two of the later edition do not say the same; without a readable
+ * response nothing was read and none was compared. */
 async function checkList(comparison: string, positions: string[]): Promise<ListCheck> {
   const query = positions.map((p) => "position=" + encodeURIComponent(p)).join("&");
   const outcome = await call("/api/analyst/comparisons/" + comparison + "/list-check" + (query && "?" + query));
   const found = outcome.kind === "body" ? parseListCheck(outcome.body, comparison, positions) : null;
   return found ?? notComparedAll(comparison, positions);
+}
+
+/** The reading notes of an answer to these positions; "none" without a readable response. */
+async function readNotes(comparison: string, positions: string[]): Promise<ReadingNotes | "none"> {
+  const query = positions.map((p) => "position=" + encodeURIComponent(p)).join("&");
+  const outcome = await call("/api/analyst/comparisons/" + comparison + "/reading-notes?" + query);
+  return (outcome.kind === "body" ? parseReadingNotes(outcome.body, comparison, positions) : null) ?? "none";
 }
 
 type Phase = "idle" | "building" | "searching" | "ordering" | "done";
@@ -114,10 +127,14 @@ export default function ChangeAnalystPage() {
   const [orderFailure, setOrderFailure] = useState<string | null>(null);
   // where the two files of the list do not say the same of the answer's positions; null until that is known
   const [listCheck, setListCheck] = useState<ListCheck | null>(null);
+  // what the quoted sentences of the answer refer to; null until that is known
+  const [notes, setNotes] = useState<ReadingNotes | "none" | null>(null);
   const [general, setGeneral] = useState<GeneralChange | null>(null);
   // the question on screen (every click makes a new one) and the answer it shows
   const ticket = useRef(0);
   const shown = useRef<EvidenceAnswer | null>(null);
+  const chosenKey = useRef(key);
+  chosenKey.current = key;
 
   useEffect(() => {
     let live = true;
@@ -158,6 +175,14 @@ export default function ChangeAnalystPage() {
     };
   }, [key]);
 
+  /** The same check for positions of the comparison on screen. Every readable response says of the general change as well whether its
+   * files still print it, so the page never shows one that is gone. */
+  async function checkPositions(comparison: string, positions: string[]): Promise<ListCheck> {
+    const found = await checkList(comparison, positions);
+    if (found.edition && comparison === chosenKey.current) setGeneral(found.general_change);
+    return found;
+  }
+
   /** A listed position that is one of the six questions is that question. */
   function pick(position: string) {
     const prepared = SELECTIONS.find((s) => s.positions.length === 1 && s.positions[0] === position);
@@ -179,6 +204,7 @@ export default function ChangeAnalystPage() {
     setOrder(null);
     setOrderFailure(null);
     setListCheck(null);
+    setNotes(null);
     setAsked(chosen);
     setFailure(null);
     setSearchFailure(null);
@@ -200,8 +226,11 @@ export default function ChangeAnalystPage() {
     }
     shown.current = base;
     setAnswer(base);
-    void checkList(comparison, base.question.positions).then((found) => {
+    void checkPositions(comparison, base.question.positions).then((found) => {
       if (mine === ticket.current) setListCheck(found);
+    });
+    void readNotes(comparison, base.question.positions).then((found) => {
+      if (mine === ticket.current) setNotes(found);
     });
     if (base.search.state !== "ausstehend") {
       setPhase("done");
@@ -317,7 +346,7 @@ export default function ChangeAnalystPage() {
           </select>
         </label>
         <div className="min-w-0 sm:col-span-3">
-          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} /> : null}
+          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkPositions(key, [position])} /> : null}
           {key && !list && !listTitle ? (
             <p className="text-sm text-muted" role="status" data-testid="picker-loading">
               Die Liste der geänderten Positionen wird geladen…
@@ -422,6 +451,7 @@ export default function ChangeAnalystPage() {
 
       {answer ? <OrderView facts={order} /> : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
+      {answer && notes && notes !== "none" ? <ReadingNotesView notes={notes} answer={answer} onOpen={setOpen} /> : null}
       {answer && listCheck ? <ListNotices check={listCheck} onOpen={setOpen} /> : null}
 
       {phase === "searching" ? (
@@ -448,6 +478,7 @@ export default function ChangeAnalystPage() {
 
       {open ? <EvidenceSourceViewer source={open} onClose={() => setOpen(null)} /> : null}
       <span hidden data-testid="answer-phase" data-phase={phase} />
+      <span hidden data-testid="reading-notes-phase" data-phase={notes ? "done" : "open"} />
       <span hidden data-testid="list-check-phase" data-phase={listCheck ? "done" : "open"} />
     </div>
   );
