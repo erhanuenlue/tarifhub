@@ -1,0 +1,882 @@
+{
+ "was": "Excel gegen PDF, Fassung 1. Juli 2026, 1280 Positionen, acht Textspalten; gerechnet am 25.12.2026 ausserhalb des Repos aus pdftotext -layout",
+ "quellen_sha256": {
+  "2026-01-01 xlsx": "f0e748748f3b11d3a11529397d6a1bbd896691d93c95df533a77e95d8b94a551",
+  "2026-01-01 pdf": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+  "2026-07-01 xlsx": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+  "2026-07-01 pdf": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826"
+ },
+ "zaehlung": {
+  "positionen": 76,
+  "zellen": 81,
+  "davon unter den 174": 30
+ },
+ "positionen": {
+  "1006.00": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 68,
+     "excel": "1. Nur einmal verrechenbar im Falle einer separaten Bestimmung der beiden Formen von 25-Hydroxy-Vitamin-D (25- OH-D3 und 25-OH-D2)\n2. Nur bei Patienten und Patientinnen: \n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen: \n• Osteomalazie, Rachitis\n• Osteopenie\n• Osteoporose\n• nicht traumatische Fraktur\n• nach unklarem Sturzereignis bei Patienten und Patientinnen ≥ 65 Jahre\n• bei anamnestisch erhöhtem Frakturrisiko bei Patienten und Patientinnen ≥ 65 Jahre\n- mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen: \n• Nierenerkrankungen, inkl. Urolithiasis \n• Störungen des Parathormons, der Kalzämie und/oder der Phosphatämie\n• Gastrointestinale Erkrankungen\n• Malabsorptionssyndrome\n• Lebererkrankungen\n- die Medikamente einnehmen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen\n3. Falls eine Verlaufskontrolle des Vitamin D Spiegels im Rahmen einer der unter Punkt 2 gelisteten Fälle indiziert ist, darf die Analyse maximal einmal pro 3 Monat.",
+     "pdf": "1. Nur einmal verrechenbar im Falle einer separaten Bestimmung der beiden Formen von 25-Hydroxy-Vitamin-D (25- OH-D3 und 25-OH-D2) 2. Nur bei Patienten und Patientinnen: - mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen: - Osteomalazie, Rachitis - Osteopenie - Osteoporose - nicht traumatische Fraktur - nach unklarem Sturzereignis bei Patienten und Patientinnen ≥ 65 Jahre - bei anamnestisch erhöhtem Frakturrisiko bei Patienten und Patientinnen ≥ 65 Jahre - mit einer der folgenden Erkrankungen oder Verdacht auf eine der folgenden Erkrankungen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen: - Nierenerkrankungen, inkl. Urolithiasis - Störungen des Parathormons, der Kalzämie und/oder der Phosphatämie - Gastrointestinale Erkrankungen - Malabsorptionssyndrome - Lebererkrankungen - die Medikamente einnehmen, die den Vitamin D Stoffwechsel oder dessen Absorption beeinflussen 3. Falls eine Verlaufskontrolle des Vitamin D Spiegels im Rahmen einer der unter Punkt 2 gelisteten Fälle indiziert ist, darf die Analyse maximal einmal pro 3 Monate verrechnet werden."
+    }
+   ]
+  },
+  "1042.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 93,
+     "excel": "Aminosäurenchromatographie und/oder Acylcarnitine",
+     "pdf": "Aminosäuren und/oder Acylcarnitine"
+    }
+   ]
+  },
+  "1099.11": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 140,
+     "excel": "1 pro Immunglobulin",
+     "pdf": "1 pro Immunoglobulin"
+    }
+   ]
+  },
+  "1141.11": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 168,
+     "excel": "1 pro Immunglobulin",
+     "pdf": "1 pro Immunoglobulin"
+    }
+   ]
+  },
+  "1249.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 242,
+     "excel": "Für Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (im Fremdauftrag) und das Offizin eines Apothekers oder einer Apothekerin, nicht kumulierbar mit 1734.00",
+     "pdf": "Für Spitallaboratorien nach Artikel 54 Absatz 1 Buchstabe c in Verbindung mit Artikel 54 Absatz 2 KVV (im Fremdauftrag) und die Offizin eines Apothekers oder einer Apothekerin, nicht kumulierbar mit 1734.00."
+    }
+   ]
+  },
+  "1653.00": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 513,
+     "excel": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigene",
+     "pdf": "RH und KEL1-Phänotyp, Bestimmung der RH2 (C), Rh3 (E), Rh4 (c), RH5 (e) und KEL1 (K) Antigen"
+    }
+   ]
+  },
+  "1660.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 518,
+     "excel": "Sedativa/Hypnotika der SL/ALT inkl. Metaboliten",
+     "pdf": "Sedativa oder Hypnotika der SL/ALT inkl. Metaboliten"
+    }
+   ]
+  },
+  "1661.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 519,
+     "excel": "Sedativa/Hypnotika der SL/ALT inkl. Metaboliten",
+     "pdf": "Sedativa oder Hypnotika der SL/ALT inkl. Metaboliten"
+    }
+   ]
+  },
+  "1662.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 520,
+     "excel": "Sedativa/Hypnotika der SL/ALT",
+     "pdf": "Sedativa oder Hypnotika der SL/ALT"
+    }
+   ]
+  },
+  "1663.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 521,
+     "excel": "Sedativa/Hypnotika der SL/ALT inkl. Metaboliten",
+     "pdf": "Sedativa oder Hypnotika der SL/ALT inkl. Metaboliten"
+    }
+   ]
+  },
+  "1674.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 532,
+     "excel": "1. Bei Durchführung durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss \na. der Facharzt / die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und\nb. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden.",
+     "pdf": "Bei Durchführung durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss a. der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden."
+    }
+   ]
+  },
+  "1730.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 578,
+     "excel": "1 pro Trizyklisches Antidepressivum",
+     "pdf": "1 pro Tricyclisches Antidepressivum"
+    }
+   ]
+  },
+  "1762.00": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 608,
+     "excel": "1. Bei Durchführung durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären \nMedizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11),\na. muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der \nFortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und\nb. muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt \nwerden.\n2. Darf die Position nur zur Diagnose einer männlichen Sterilität, nicht zur Vorbereitung des Spermas zur \nInsemination verrechnet werden.",
+     "pdf": "Bei Durchführung durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), a. muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden. c. darf die Position nur zur Diagnose einer männlichen Sterilität, nicht zur Vorbereitung des Spermas zur Insemination verrechnet werden."
+    }
+   ]
+  },
+  "1774.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 617,
+     "excel": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann.\n2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem anerkannten Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref\n3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten.\n4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein.\n5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+     "pdf": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann. 2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem eidgenössischem Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten. 4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein. 5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+    }
+   ]
+  },
+  "1775.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 618,
+     "excel": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann.\n2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem anerkannten Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref\n3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten.\n4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein.\n5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.\n",
+     "pdf": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann. 2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem eidgenössischem Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter : www.bag.admin.ch/ref 3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten. 4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein. 5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+    }
+   ]
+  },
+  "1776.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 619,
+     "excel": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann.\n2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem anerkannten Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref\n3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten.\n4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein.\n5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.\n",
+     "pdf": "1. Zum Ausschluss einer Alzheimer Krankheit bei Patienten und Patientinnen mit MCI (Mild Cognitive Impairment) und zur Differentialdiagnose bei Patienten, die im Hinblick auf eine Alzheimer Krankheit oder anderer kognitiver Leiden untersucht werden, und bei denen eine Alzheimer Krankheit mit klinischen Diagnosekriterien und struktureller Bildgebung nicht erhärtet oder ausgeschlossen werden kann. 2. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit einem eidgenössischem Weiterbildungstitel in Psychiatrie und Psychotherapie, Neurologie oder Allgemeine Innere Medizin mit Schwerpunkt Geriatrie (Weiterbildungsprogramm vom 1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 3. Bei einem Mini-Mental-Status-Test (MMST) von mindestens 10 Punkten. 4. Es darf keine Untersuchung mit PET oder SPECT vorausgegangen sein. 5. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+    }
+   ]
+  },
+  "1778.01": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Analysentechnik",
+     "seite": 621,
+     "excel": "Immunoassay",
+     "pdf": "Immunassay"
+    }
+   ]
+  },
+  "1779.00": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Analysentechnik",
+     "seite": 622,
+     "excel": "Immunoassay",
+     "pdf": "Immunassay"
+    }
+   ]
+  },
+  "1900.60": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Analysentechnik",
+     "seite": 629,
+     "excel": "Gelelektrophorese, Dünnschichtchromatographie, Flüssigkeitschromatographie (inkl. HPLC), Gaschromatographie, Kapillarelektrophorese \n\nmit besonders komplexer Datenauswertung und Interpretation",
+     "pdf": "Gelelektrophorese, Dünnschichtchromatographie, Flüssigkeitschromatographie (inkl. HPLC), Gaschromatographie, Kapillarelektrophorese unter Verwendung von MS oder NMR oder Radioisotopen mit besonders komplexer Datenauswertung und Interpretation"
+    },
+    {
+     "spalte": "Bemerkungen",
+     "seite": 629,
+     "excel": "1. Die diagnostische Durchführung der Analysen richtet sich nach dem Gesetz über genetische Untersuchungen beim Menschen (GUMG, SR 810.12). \n2. Führt ein Laboratorium eine Untersuchung des unmittelbaren Genprodukts nach Artikel 3 Buchstabe c GUMG durch, benötigt es eine Bewilligung nach Artikel 28 GUMG.\n3. Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst. \n4. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+     "pdf": "1. Die diagnostische Durchführung der Analysen richtet sich nach dem Gesetz über genetische Untersuchungen beim Menschen (GUMG, SR 810.12). 2. Führt ein Laboratorium eine Untersuchung des unmittelbaren Genprodukts nach Artikel 3 Buchstabe c GUMG durch, benötigt es eine Bewilligung nach Artikel 28 GUMG. 3. Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst. 4. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV."
+    }
+   ]
+  },
+  "3023.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 965,
+     "excel": "Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime.\n2.Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 2. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3087.10": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 1026,
+     "excel": "1 pro Typ, maximal 2",
+     "pdf": "1 pro Typ, bis maximal 2"
+    }
+   ]
+  },
+  "3120.10": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 1062,
+     "excel": "1 pro Typ, maximal 2",
+     "pdf": "1 pro Typ, bis maximal 2"
+    }
+   ]
+  },
+  "3141.10": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 1081,
+     "excel": "1 pro Typ, maximal 3",
+     "pdf": "1 pro Typ, bis maximal 3"
+    }
+   ]
+  },
+  "3329.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 1157,
+     "excel": "Uebewachungskulturen ",
+     "pdf": "Ueberwachungskulturen"
+    }
+   ]
+  },
+  "3349.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1176,
+     "excel": "1. Für individualmedizinische Fragestellung, nicht für epidemiologische Abklärungen.\n2. Bei Nachweis von Resistenz- oder Pathogenitätsfaktor pro Reaktionsansatz oder als 1. Resistenz- oder Pathogenitätsfaktor bei einem Reaktionsansatz zum Nachweis mehrere Keime oder Resistenz- oder Pathogenitätsfaktoren\n3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Für individualmedizinische Fragestellung, nicht für epidemiologische Abklärungen. 2. Bei Nachweis von einem Resistenz- oder Pathogenitätsfaktor pro Reaktionsansatz oder als 1. Resistenz- oder Pathogenitätsfaktor bei einem Reaktionsansatz zum Nachweis mehrerer Keime, Resistenzgene und/oder Pathogenitätsfaktoren. 3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3349.10": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1177,
+     "excel": "1. Für individualmedizinische Fragestellung, nicht für epidemiologische Abklärungen.\n2. Als zusätzlicher Parameter bei einem Ansatz zum Nachweis mehrerer Parameter. \n3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Für individualmedizinische Fragestellung, nicht für epidemiologische Abklärungen. 2. Als zusätzlicher Resistenz- oder Pathogenitätsfaktor bei einem Ansatz zum Nachweis mehrerer Keime, Resistenzgene und/oder Pathogenitätsfaktoren. 3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3363.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1192,
+     "excel": "1. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime.\n2. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 2. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3403.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Resultat",
+     "seite": 1231,
+     "excel": "negativ",
+     "pdf": "ql"
+    }
+   ]
+  },
+  "3428.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1257,
+     "excel": "1. Durchfall bei Kindern unter 5 Jahren und bei immunsupprimierten Personen.\n2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrere Keime.\n3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Durchfall bei Kindern unter 5 Jahren und bei immunsupprimierten Personen. 2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3432.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 1262,
+     "excel": "Zur Durchführung dieser Analyse ist keine Bewilligung des Bundesamtes für Gesundheit im Sinne des Artikel 16 Absatz 1 des Epidemiengesetzes vom 28. September 2012 erforderlich",
+     "pdf": "Zur Durchführung dieser Analyse ist keine Bewilligung des Bundesamtes für Gesundheit im Sinne des Artikels 16 Absatz 1 des Epidemiengesetzes vom 28. September 2012 erforderlich."
+    }
+   ]
+  },
+  "3433.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 1263,
+     "excel": "1. Das 13C-Harnstoff-Präparat muss beim Schweizerischen Heilmittelinstitut (Swissmedic) zugelassen sein.\n2. Zur Durchführung dieser Analyse ist keine Bewilligung des Bundesamtes für Gesundheit im Sinne des Artikel 16 Absatz 1 des Epidemiengesetzes vom 28. September 2012 erforderlich\n",
+     "pdf": "1. Das 13C-Harnstoff-Präparat muss beim Schweizerischen Heilmittelinstitut (Swissmedic) zugelassen sein. 2. Zur Durchführung dieser Analyse ist keine Bewilligung des Bundesamtes für Gesundheit im Sinne des Artikels 16 Absatz 1 des Epidemiengesetzes vom 28. September 2012 erforderlich."
+    }
+   ]
+  },
+  "3451.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 1282,
+     "excel": "1 pro Antibiotikum, maximal 5 ",
+     "pdf": "1 pro Antibiotikum"
+    }
+   ]
+  },
+  "3475.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1308,
+     "excel": "1. Schwangerschaft innert 1 Monat vor Geburt.\n2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrere Keime.\n3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Schwangerschaft innert 1 Monat vor Geburt. 2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "3517.10": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 1341,
+     "excel": "1",
+     "pdf": "1 pro Spezies"
+    }
+   ]
+  },
+  "3556.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 1373,
+     "excel": "1. Nur bei klinischem Verdacht auf Toxoplasmose.\n2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrere Keime.\n3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "pdf": "1. Nur bei klinischem Verdacht auf Toxoplasmose. 2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 3. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)."
+    }
+   ]
+  },
+  "4706.00": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 1388,
+     "excel": "1. Ein Auftrag entspricht der Verordnung von Analysen durch einen Auftraggeber an ein Laboratorium, unabhängig von der Anzahl der Analysen, den Untersuchungsproben, der ausgefüllten Auftragsformulare und der betroffenen Laborfachbereiche (klinische Chemie, Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie).\n2. Sind mehrere Analysen Teil einer voraussichtlicher Serie von Analysen, die sich über eine Nacht, einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil, Verlauf der Troponinwerte), so entsprechen sie einem einzigen Auftrag.\n3. Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden, darf dieses die Position 4706.00 zusätzlich verrechnen. Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium, darf nur letzteres die Position 4706.00 verrechnen.\n",
+     "pdf": "1. Ein Auftrag entspricht der Verordnung von Analysen durch einen Auftraggeber an ein Laboratorium, unabhängig von der Anzahl der Analysen, den Untersuchungsproben, der ausgefüllten Auftragsformulare und der betroffenen Laborfachbereiche (klinische Chemie, Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie). 2. Sind mehrere Analysen Teil einer voraussichtlichen Serie von Analysen, die sich über eine Nacht, einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil, Verlauf der Troponinwerte), so entsprechen sie einem einzigen Auftrag. 3. Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden, darf dieses die Position 4706.00 zusätzlich verrechnen. Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium, darf nur letzteres die Position 4706.00 verrechnen."
+    }
+   ]
+  },
+  "4707.10": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 1390,
+     "excel": "Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag",
+     "pdf": "Kumulierbar mit der Position 4707.20 bis maximal 13 Taxpunkte pro Tag"
+    }
+   ]
+  },
+  "4707.20": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 1391,
+     "excel": "Kumulierbar mit 4707.10 bis maximal 13 Taxpunkte pro Tag",
+     "pdf": "Kumulierbar mit der Position 4707.10 bis maximal 13 Taxpunkte pro Tag"
+    }
+   ]
+  },
+  "6104.31": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 651,
+     "excel": "1 pro Färbung, maximal 4 \n\n",
+     "pdf": "1 pr Färbung, maximal 4"
+    }
+   ]
+  },
+  "6206.55": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 670,
+     "excel": "1. Zum Nachweis von Deletionen/Duplikationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.\n",
+     "pdf": "1. Zum Nachweis von Deletionen/Duplikationen. 2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser bzw. diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab."
+    }
+   ]
+  },
+  "6206.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 672,
+     "excel": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen.\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+     "pdf": "1. Zum gezielten Nachweis von bekannten Mutationen (z.B. familiär), sowie zum Screening nach unbekannten Mutationen. 2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 3. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser bzw. diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab."
+    }
+   ]
+  },
+  "6217.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 697,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)"
+    }
+   ]
+  },
+  "6225.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 710,
+     "excel": "1. Nicht zum Nachweis von bekannten familiären Mutationen.\n2. Darf nur verrechnet werden, wenn die Position 6225.56 mehr als 13 Mal durchgeführt werden müsste.\n3. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n",
+     "pdf": "1. Nicht zum Nachweis von bekannten familiären Mutationen. 2. Darf nur verrechnet werden, wenn die Position 6226.56 mehr als 13 Mal durchgeführt werden müsste. 3. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11)."
+    }
+   ]
+  },
+  "6228.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 713,
+     "excel": "Galaktosämie, Fructoseintoleranz",
+     "pdf": "Galaktosämie, Fruktoseintoleranz"
+    }
+   ]
+  },
+  "6230.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 715,
+     "excel": "1. Nur zur Bestätigung der genetischen Mutation des Porphyrietyps, welcher anhand von biochemischen Metaboliten-Bestimmungen und/oder Enzymbestimmungen vermutet wird oder zur Untersuchung von Familienangehörigen von Personen mit symptomatischer nachgewiesener Erkrankung gemäss Artikel 12d Buchstabe g KLV\n2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n3. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen Weiterbildungstitel verfügt.",
+     "pdf": "1. Nur zur Bestätigung der genetischen Mutation des Porphyrietyps, welcher anhand von biochemischen Metaboliten- Bestimmungen und/oder Enzymbestimmungen vermutet wird oder zur Untersuchung von Familienangehörigen von Personen mit symptomatischer nachgewiesener Erkrankung gemäss Artikel 12d Buchstabe g KLV. 2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 3. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischem Weiterbildungstitel verfügt."
+    }
+   ]
+  },
+  "6230.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 716,
+     "excel": "1. Nur zur Bestätigung der genetischen Mutation des Porphyrietyps, welcher anhand von biochemischen Metaboliten-Bestimmungen und/oder Enzymbestimmungen vermutet wird.\n2. Nicht zum Nachweis von bekannten familiären Mutationen.\n3. Darf nur verrechnet werden, wenn die Position 6230.56 mehr als 13 Mal durchgeführt werden müsste.\n4. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).\n5. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen Weiterbildungstitel verfügt.",
+     "pdf": "1. Nur zur Bestätigung der genetischen Mutation des Porphyrietyps, welcher anhand von biochemischen Metaboliten- Bestimmungen und/oder Enzymbestimmungen vermutet wird. 2. Nicht zum Nachweis von bekannten familiären Mutationen. 3. Darf nur verrechnet werden, wenn die Position 6230.56 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 5. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischem Weiterbildungstitel verfügt."
+    }
+   ]
+  },
+  "6232.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 719,
+     "excel": "Nicht kumulierbar mit 6230.61, 6231.60 und 6013.58",
+     "pdf": "Nicht kumulierbar mit 6231.60 und 6013.58"
+    }
+   ]
+  },
+  "6237.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 733,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in  oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte).\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)."
+    }
+   ]
+  },
+  "6247.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 760,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte).\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absaatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)"
+    }
+   ]
+  },
+  "6256.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 779,
+     "excel": "Nicht kumulierbar mit 6256.60 und 6013.58",
+     "pdf": "Nicht kumulierbar mit 6256.60 nd 6013.58"
+    }
+   ]
+  },
+  "6264.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 808,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in  oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)."
+    }
+   ]
+  },
+  "6272.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 836,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)."
+    }
+   ]
+  },
+  "6279.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 854,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)"
+    }
+   ]
+  },
+  "6283.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 859,
+     "excel": "Nicht kumulierbar mit 6283.61 und 6283.62 und 6013.58",
+     "pdf": "Nicht kumulierbar mit 6283.61, 6283.62 und 6013.58"
+    }
+   ]
+  },
+  "6287.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 875,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)."
+    }
+   ]
+  },
+  "6299.51": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 883,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.54": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 885,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.55": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 887,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich\n",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.56": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 889,
+     "excel": "Nicht kumulierbar mit 6299.60, 6299.61 und 6299.62 und 6013.58",
+     "pdf": "Nicht kumulierbar mit 6299.60, 6299.61, 6299.62 und 6013.58"
+    },
+    {
+     "spalte": "Bezeichnung",
+     "seite": 889,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.60": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 893,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)."
+    },
+    {
+     "spalte": "Bezeichnung",
+     "seite": 893,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich\n",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.61": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 895,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 11-100 Gene (900 Taxpunkte). \n\n\n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 11-100 Gene (900 Taxpunkte)."
+    },
+    {
+     "spalte": "Bezeichnung",
+     "seite": 895,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich\n",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6299.62": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Bemerkungen",
+     "seite": 897,
+     "excel": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref.\n2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. \n3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. \n4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient(Patient/-in oder Krankenversicherer).\n5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen:\na) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden.\nb) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen.\nc) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.\n6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellungfür über 100 Gene (1350 Taxpunkte). \n\n\n",
+     "pdf": "1. Die Analysen müssen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellungfür über 100 Gene (1350 Taxpunkte)."
+    },
+    {
+     "spalte": "Bezeichnung",
+     "seite": 897,
+     "excel": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich\n",
+     "pdf": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen: a. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener b. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) c. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit d. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben e. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) f. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich"
+    }
+   ]
+  },
+  "6301.38": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 899,
+     "excel": "Zellkultur und Chromosomenpräparation für maligne Hämopathien",
+     "pdf": "Zellkultur und Chromosomenpräparation, maligne Hämopathien"
+    }
+   ]
+  },
+  "6302.38": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 900,
+     "excel": "Zellkultur und Chromosomenpräparation für maligne Hämopathien, Zuschlag für zusätzliche Kultur- oder Synchronisierungsbedingungen",
+     "pdf": "Zellkultur und Chromosomenpräparation, Zuschlag für zusätzliche Kultur- oder Synchronisierungsbedingungen, maligne Hämopathien"
+    }
+   ]
+  },
+  "6303.38": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Resultat",
+     "seite": 901,
+     "excel": "Kein",
+     "pdf": "Nicht spezifiziert"
+    }
+   ]
+  },
+  "6304.32": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 902,
+     "excel": "Chromosomenuntersuchung, maligne Hämopathien, Zuschlag für Zelltrennung und Einfrieren",
+     "pdf": "Chromosomenuntersuchung, Zuschlag für Zelltrennung und Einfrieren, maligne Hämopathien"
+    }
+   ]
+  },
+  "6309.34": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 907,
+     "excel": "Somatische in-situ-Hybridisierung an Interphasekernen, inkl. Präparation und Analyse von 50 oder mehr Zellen",
+     "pdf": "Somatische in-situ-Hybridisierung an Interphasekernen, inkl. Präparation und Analyse von 50 oder mehr Zellen, maligne Hämopathien"
+    }
+   ]
+  },
+  "6310.34": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 908,
+     "excel": "Maligne Hämopathien, Zuschlag für In-situ-Hybridisierung an Metaphasen- oder Interphasekernen",
+     "pdf": "Zuschlag für In-situ-Hybridisierung an Metaphasen- oder Interphasekernen, maligne Hämopathien"
+    }
+   ]
+  },
+  "6311.36": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 909,
+     "excel": "Maligne Hämopathien, Reihen-Hybridisierung in situ oder / und genomisch (Chromosomale Microarray-Analyse) ",
+     "pdf": "Reihen-Hybridisierung in situ oder / und genomisch (Chromosomale Microarray-Analyse), maligne Hämopathien"
+    }
+   ]
+  },
+  "6500.51": {
+   "unter_den_174": true,
+   "unterschiede": [
+    {
+     "spalte": "Kumulierbarkeit",
+     "seite": 928,
+     "excel": "Nur kumulierbar mit 6001.03, 6500.50 und 6500.56",
+     "pdf": "Nur kumulierbar mit 6001.03, 6500.50 oder 6500.56"
+    }
+   ]
+  },
+  "6601.52": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 935,
+     "excel": "Nur bei Abklärung von alloimmunen anti-HPA-assoziierten Krankheiten und Komplikationen: Fötale / Neonatale Alloimmunthrombozytopenie (fötal/neonatal allo-immune thrombocytopenia FNAITP) Refraktärzustand gegenüber Thrombozytentransfusion, Posttransfusionelle Purpura.\n\n",
+     "pdf": "Nur bei Abklärung von alloimmunen anti-HPA-assoziierten Krankheiten und Komplikationen: Fötale oder neonatale Alloimmunthrombozytopenie (fetal/neonatal allo-immune thrombocytopenia FNAITP) Refraktärzustand gegenüber Thrombozytentransfusion, Posttransfusionelle Purpura."
+    }
+   ]
+  },
+  "6603.51": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 938,
+     "excel": "Bei Monoplex-Ansatz, 1 pro Zielsequenz, \nbei Multiplex-Ansatz, 1 pro Ansatz",
+     "pdf": "Bei Monoplex-Ansatz, 1 pro Zielseuqnez, bei Multiplex-Ansatz, 1 pro Ansatz"
+    }
+   ]
+  },
+  "6603.54": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Anwendungen pro Primärprobe",
+     "seite": 939,
+     "excel": "Bei Monoplex-Ansatz, 1 pro Zielsequenz, \nbei Multiplex-Ansatz, 1 pro Ansatz",
+     "pdf": "Bei Monoplex-Ansatz, 1 pro Zielseuqnez, bei Multiplex-Ansatz, 1 pro Ansatz"
+    }
+   ]
+  },
+  "6604.50": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Probenmaterial",
+     "seite": 940,
+     "excel": "Fœtale DNA in mütterlichem Blut",
+     "pdf": "Fœtales DNA in mütterlichem Blut"
+    }
+   ]
+  },
+  "6701.90": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Bezeichnung",
+     "seite": 943,
+     "excel": "Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13: pregnancy-associated plasma protein-A (PAPP-A) und freies β-Human Choriongonadotropin (β-HCG) ohne informatische Auswertung und Risikoberechnung \n\n",
+     "pdf": "Ersttrimester-Test als pränatale Risikoabklärung für Trisomie 21, 18 und 13: pregnancy-associated plasma protein-A (PAPP-A) und freies β- Human Choriongonadotropin (fB-HCG) ohne informatische Auswertung und Risikoberechnung"
+    }
+   ]
+  },
+  "6702.63": {
+   "unter_den_174": false,
+   "unterschiede": [
+    {
+     "spalte": "Limitationen",
+     "seite": 944,
+     "excel": "1. Kostenübernahme beschränkt auf NIPT, die über eine von einer benannten Stelle (Notified Body) ausgestellte CE-Konformitätserklärung verfügen.\n2. Verordnung und Durchführung gemäss Artikel 13bter KLV\n3. Das Labor muss an den externen Qualitätskontrollen gemäss QUALAB bzw. Artikel 23 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) teilnehmen.\n\n\n",
+     "pdf": "1. Kostenübernahme beschränkt auf NIPT, die über eine von einer benannten Stelle (Notified Body) ausgestellte CE- Konformitätserklärung verfügen. 2. Verordnung und Durchführung gemäss Artikel 13 Buchstabe b ter KLV. 3. Das Labor muss an den externen Qualitätskontrollen gemäss QUALAB bzw. Artikel 23 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) teilnehmen."
+    }
+   ]
+  }
+ }
+}

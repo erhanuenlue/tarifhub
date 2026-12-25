@@ -98,6 +98,7 @@ import evidence_search
 import generation
 import holdout
 import judged_reading
+import list_check
 import local_provider
 import passage_links
 import product_evidence
@@ -2797,7 +2798,9 @@ _EVIDENCE_SHEETS: dict[str, dict[str, dict[str, tuple[str, str | None]]]] = {}
 _EVIDENCE_LINES: dict[tuple[str, int], list[tuple[str, ...]]] = {}
 _EVIDENCE_WORDS: dict[tuple[str, int], list[str]] = {}
 _EVIDENCE_LACKS: dict[tuple[str, str], bool] = {}
+_PRINTED_LISTS: dict[str, list_check.PrintedList] = {}
 _EVIDENCE_LOCK = threading.Lock()
+_PRINTED_LOCK = threading.Lock()  # one reading of a whole list at a time
 _INDEX_ERROR = product_index.pi.PassageIndexError  # a revision or document the index cannot serve
 
 
@@ -2955,6 +2958,34 @@ class _EvidenceFiles:
                 return False
             _EVIDENCE_LACKS[(document_sha256, position)] = bool(held) and position not in held
         return _EVIDENCE_LACKS[(document_sha256, position)]
+
+
+def _printed_list(approved: holdout.Approved, sha256: str) -> list_check.PrintedList | None:
+    """The entries of a list's PDF for one request: the document must be one the request's manifest serves and its lock lets
+    out, and its file must hold the bytes of the SHA-256, checked on every request; what is read of those bytes is kept by it.
+    None: not readable, and nothing is kept of a failed reading."""
+    data = _present(approved, sha256)
+    if data is None:
+        return None
+    with _PRINTED_LOCK:
+        if sha256 not in _PRINTED_LISTS:
+            try:
+                _PRINTED_LISTS[sha256] = list_check.read(data)
+            except (RuntimeError, OSError, ET.ParseError, subprocess.SubprocessError):
+                return None
+        return _PRINTED_LISTS[sha256]
+
+
+def _present(approved: holdout.Approved, sha256: str) -> bytes | None:
+    """The hash-checked bytes of a document the request's manifest serves and its lock lets out, or None. The two files of the
+    list are compared only while both can be opened: a place shown must have an original behind its link."""
+    served = DOCUMENTS.load(approved)[2].get(sha256)
+    if served is None or approved.lock.why(served[1].edition) or approved.lock.why_document(sha256):
+        return None
+    try:
+        return DOCUMENTS.verified(sha256, approved)[0]
+    except _Refusal:
+        return None
 
 
 def _workbook_codes(data: bytes) -> set[str]:
@@ -3122,6 +3153,53 @@ def comparison_questions(key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$"
         approvals, briefs, key, start, end, _evidence_rows(approved), _EvidenceFiles(approved)
     )
     return JSONResponse(evidence_questions.listing(briefs, approvals, key, end, noted))
+
+
+@app.get(
+    "/api/v1/comparisons/{key}/list-check",
+    summary="Where the workbook and the PDF of the later edition do not say the same of a position, and the general change",
+    responses={404: {"model": Problem}, 409: {"model": Problem}, 422: {"model": Problem}, 503: {"model": Problem}},
+)
+def comparison_list_check(
+    key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
+    position: Annotated[list[str] | None, Query(max_length=_MAX_POSITIONS)] = None,
+) -> JSONResponse:
+    """Per position asked the columns of which the two files of the edition the comparison ends with do not say the same
+    (list_check.check), or that it was not compared; and, whatever is asked, the one general change while the files print it
+    (list_check.general_change). Code reads both files, no model; nothing is stored and no answer is touched."""
+    asked = list(dict.fromkeys(position or []))
+    if not all(_EVIDENCE_POSITION.fullmatch(p) for p in asked):
+        raise _Refusal(422, "Auswahl nicht möglich", "name positions of the comparison in the BAG notation")
+    approved = DOCUMENTS.approve()
+    with _store() as store, store.snapshot():
+        found = store.comparison(key)
+        if found is None:
+            raise _Refusal(404, "Vergleich unbekannt", f"no stored comparison {key}")
+        _refuse_locked(found, approved)
+        changed = {r["code"] for r in store.positions(key)}
+    if not changed.issuperset(asked):
+        raise _Refusal(404, "Position unbekannt", "a position asked is not in the comparison")
+    end, files = found["to_edition"], _EvidenceFiles(approved)
+    named = [(kind, files.document(kind, end)) for kind in ("full_list_xlsx", "full_list_pdf")] if asked else []
+    both = tuple(list_check.File(kind, end, *served) for kind, served in named if served)
+    printed, rows = None, _evidence_rows(approved)
+    if len(both) == 2 and _present(approved, both[0].sha256) is not None:
+        printed = _printed_list(approved, both[1].sha256)
+    return JSONResponse({
+        "schema": list_check.SCHEMA,
+        "comparison_key": key,
+        "edition": end,
+        "positions": [
+            list_check.check(p, printed, rows(both[0].sha256, p) if printed else None, both if printed else None, _marks)
+            for p in asked
+        ],
+        "general_change": list_check.general_change(files, found["from_edition"], end, len(changed)),
+    })
+
+
+def _marks(words: list[Word], text: str, occurrence: int) -> tuple[bool, list[Rect]]:
+    """What the page view marks of a text on a page (mode text)."""
+    return mark_text(words, text, occurrence=occurrence)
 
 
 @app.post(

@@ -14,6 +14,7 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  * Allowed GET paths (everything else is a 404 of the BFF itself):
  *   health · editions · brief · imports · imports/latest
  *   comparisons · comparisons/{key} · comparisons/{key}/positions/{code} · comparisons/{key}/questions
+ *   comparisons/{key}/list-check (with one or more "position"; the API checks them)
  *   sources/{sha256} · sources/{sha256}/cells · sources/{sha256}/pages/{n}[/image]
  *   stored-runs · stored-runs/{cell} (the stored runs of 20 December 2026, read from committed
  *   files: no model, provider or judge is asked; cell P01 to P08 or V01 to V04 by its pattern)
@@ -50,7 +51,8 @@ function allowed(path: string[]): boolean {
   if (head === "imports") return path.length === 2 && sha === "latest";
   if (head === "comparisons") {
     if (!KEY.test(sha ?? "")) return false;
-    if (path.length === 3) return sub === "questions"; // every changed position, grouped by what changed
+    // every changed position, grouped by what changed; and where the two files of the list do not say the same
+    if (path.length === 3) return sub === "questions" || sub === "list-check";
     return path.length === 2 || (path.length === 4 && sub === "positions" && BAG_CODE.test(page ?? ""));
   }
   if (head !== "sources" || !SHA.test(sha ?? "")) return false;

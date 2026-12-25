@@ -45,6 +45,9 @@ it took his choice and two more. Four were never offered for display, so he neve
 All 15 remarks stand whole in `antworten-48b.json` and in the rows of `approvals.json`. That file takes over every row of the earlier one and adds 286 approved and 355 refused, one per
 sentence and position. The API reads only this file, pinned by its SHA-256.
 
+**Note of 25 December 2026, after the sheet was answered:** an internal remark without bearing on the question was taken out of `fragen-48b.json` (question Q5), and `SHA256SUMS` names the file as it
+now stands. His answers are untouched.
+
 ## How it was checked
 
 | Check | Result |
@@ -73,7 +76,7 @@ expected cards or the dated notes on #214, and no P1. It found five P2, none of 
 | any row without a place was found by its words, not only those of the first sheet | corrected: a later row without its place decides nothing |
 | an answer missing altogether was not noticed at 15 positions the commentary names nowhere by number | corrected: noticed at each of the 174 |
 | a section that only the top of an answer cites was not walked through | corrected: its places count, and the printing on the page tells the section |
-| «Modell ordnet» may reorder the five descriptions | open, for Erhan: the page's fixed order is the approved one, and the mode could reorder the three earlier ones as well |
+| «Modell ordnet» may reorder the five descriptions | decided by Erhan on 25 December 2026: no lock. The fixed order is preselected and is the one he approved; the mode has to be chosen, says that a model ordered, and changes no content |
 
 The first four are gaps of the new check, not of an answer. Each has a test that failed before. No figure on this page and no answer changed with the correction.
 
@@ -85,6 +88,7 @@ The first four are gaps of the new check, not of an answer. Each has a test that
 - **Only quoted sections are walked through.** 35 sentences without a number are still on no sheet, in sections 1, 2.6, 3.1 and 4.2, which no answer quotes.
 - **One approved sentence leans on one that is not shown.** «ebenfalls» in the sentence on monitoring points to the savings of 2023, which he refused. It stays so by his decision.
 - **The viewer marks words.** A «%» standing alone has no box, as before.
+- **A chosen model order can separate two sentences.** Where «Modell ordnet» is chosen, a model may show the five descriptions of section 2.3 in another order than the commentary at 132 positions, so that a sentence can begin with «Auch» without the one before it. Nobody has compared that.
 - **One rater, who builds the system.** Whether the changed answers are now complete is judged separately.
 
 ## Repeat

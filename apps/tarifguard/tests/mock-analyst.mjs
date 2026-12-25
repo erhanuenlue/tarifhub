@@ -85,6 +85,9 @@ const STORED = Object.fromEntries(
 );
 /** The list of every changed position as a question (GET .../comparisons/{key}/questions), recorded. */
 const QUESTION_LIST = JSON.parse(readFileSync(new URL("./fixtures/evidence-questions.json", import.meta.url), "utf8"));
+/** Where the workbook and the PDF of the list do not say the same (GET .../comparisons/{key}/list-check), recorded for the
+ * positions this mock has an answer to. */
+const LIST_CHECK = JSON.parse(readFileSync(new URL("./fixtures/list-check.json", import.meta.url), "utf8"));
 const EVIDENCE_VARIANTS = ["test", "empty", "real", "stale-comparison", "stale-position", "missing-position"];
 const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
@@ -116,6 +119,12 @@ function evidenceSources(answer) {
 const EVIDENCE_SOURCES = [
   ...Object.values(EVIDENCE).flat().flatMap(evidenceSources),
   ...(QUESTION_LIST.note?.sources ?? []).map((source) => ({ source, card: null })),
+  // the places where the two files of the list do not say the same, and those of the general change
+  ...Object.values(LIST_CHECK.positions).flatMap((p) => p.columns).flatMap((c) => [
+    ...c.workbook.places.map(({ source }) => ({ source, card: { kind: "cell", column: c.column, text: c.workbook.text } })),
+    ...c.pdf.places.map(({ source }) => ({ source, card: null })),
+  ]),
+  ...["before", "after", "commentary"].map((k) => ({ source: LIST_CHECK.body.general_change[k].source, card: null })),
 ];
 const placeKey = (sha, page, mode, find, occurrence) => [sha, page, mode, JSON.stringify(find), occurrence ?? ""].join("/");
 // A page view for every page place the recorded answers name: the asked mode, found, one box. A
@@ -560,6 +569,11 @@ createServer((req, res) => {
     }
     if (parts.length === 3 && parts[2] === "questions") {
       return send(res, 200, { ...QUESTION_LIST, comparison_key: parts[1] });
+    }
+    if (parts.length === 3 && parts[2] === "list-check") {
+      const asked = [...new Set(url.searchParams.getAll("position"))];
+      if (!asked.every((p) => LIST_CHECK.positions[p])) return problem(res, 404, "Position unbekannt", "a position asked is not in the comparison");
+      return send(res, 200, { ...LIST_CHECK.body, comparison_key: parts[1], positions: asked.map((p) => LIST_CHECK.positions[p]) });
     }
     const found = (state.agentCase?.startsWith("demo_") ? DEMO.positions[parts[3]] : undefined) ?? POSITIONS[parts[3]];
     if (!found || (isNew && parts[3] === "1474.10")) {

@@ -553,6 +553,32 @@ scripts/analyst python $S/scripts/prove_rules.py /tmp/answers.json        # the 
 
 The oracle shares no code with `evidence_answer.py`. Keep it so, and never adjust it to an answer: name the cause of a difference instead.
 
+### The two files of the list (`list_check.py`): no model, beside the answer
+
+The BAG publishes the list as a workbook and as a PDF, and they do not say the same everywhere. `GET /api/v1/comparisons/<key>/list-check`
+compares them for the edition the comparison ends with: with one or more `?position=<code>` of the comparison it gives per position the columns that
+differ, both texts with their places, or the state `nicht verglichen`; the general change of the list stands in every response.
+The page asks for it after the answer (`ListNotices.tsx`) and once with the list of positions (`GeneralChangeView.tsx`).
+
+- One rule for all positions, in the head of `list_check.py`. Never add an exception for a position, and never adjust the rule to a result: look at the
+  printed page and name the cause.
+- Nothing of it enters an evidence answer, an approval or the store. The answer never waits for it, and a request that fails says «konnten nicht verglichen werden».
+- An entry of the PDF is compared only when it was read whole: its number, its tax points and every label once and in order. Never make a reading more tolerant
+  without a printed page that needs it: a wrong reading must not look like two equal texts.
+- The first request after a start reads the whole PDF (about 3 s); what was read is kept by the file's SHA-256, a failed reading is not kept. That both files
+  are there with their SHA-256 is checked on every request.
+- The texts of the notice and of the general change are Erhan's (`lib/list-check.ts`, `GENERAL` in `list_check.py`). To change a word, ask him.
+
+```bash
+L=docs/evidence/2026-12-25-list-notices
+scripts/analyst python $L/scripts/check.py run $L/results.json   # all 1280 positions against the second opinion, every place opened, the controls
+scripts/analyst python $L/scripts/check.py record                # the recorded pages of the tests and the console's fixture, from the originals
+(cd apps/tarifguard && node ../../$L/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 390)   # the built page, all 174 and the six
+```
+
+All need the originals and the API's `TARIFHUB_ANALYST_STORE_URL` and `TARIFHUB_DB_URL`. After a change of `results.json` or `erwartet.json` renew that folder's
+`SHA256SUMS`. Evidence: [2026-12-25](../evidence/2026-12-25-list-notices.md).
+
 ### Stored runs: the runs of 20 December 2026, no model, no key
 
 `/change-analyst/gespeichert` lists the twelve live runs of

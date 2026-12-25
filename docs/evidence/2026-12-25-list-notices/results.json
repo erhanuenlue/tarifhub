@@ -1,0 +1,1359 @@
+{
+ "what": "workbook against PDF of the list of 2026-07-01, by tools/commentary_rag/list_check.py",
+ "files": {
+  "full_list_xlsx": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+  "full_list_pdf": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826"
+ },
+ "positions": 1280,
+ "compared": 1280,
+ "tax_points": {
+  "compared": 1280,
+  "equal": 1280
+ },
+ "positions_that_differ": 76,
+ "cells_that_differ": 81,
+ "by_column": {
+  "Bezeichnung": 22,
+  "Limitationen": 20,
+  "Bemerkungen": 14,
+  "Anwendungen pro Primärprobe": 11,
+  "Kumulierbarkeit": 8,
+  "Analysentechnik": 3,
+  "Resultat": 2,
+  "Probenmaterial": 1
+ },
+ "places_opened": {
+  "cells": 81,
+  "pages": 83
+ },
+ "asked_through_the_api": {
+  "questions": 176,
+  "with_a_notice": 30
+ },
+ "general_change": [
+  4,
+  4,
+  8
+ ],
+ "controls": {
+  "a letter changed: a difference": {
+   "tried": 6291,
+   "as expected": 6291
+  },
+  "a space: no difference more or less": {
+   "tried": 6291,
+   "as expected": 6291
+  },
+  "a line break: no difference more or less": {
+   "tried": 6291,
+   "as expected": 6291
+  },
+  "a comma: no difference more or less": {
+   "tried": 6291,
+   "as expected": 6291
+  },
+  "a capital letter: no difference more or less": {
+   "tried": 6291,
+   "as expected": 6291
+  }
+ },
+ "deviations_from_the_second_opinion": [],
+ "cells": [
+  {
+   "position": "1006.00",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I5",
+   "pages": [
+    68
+   ],
+   "only_in_the_workbook": [
+    "Monat."
+   ],
+   "only_in_the_pdf": [
+    "Monate",
+    "verrechnet",
+    "werden."
+   ]
+  },
+  {
+   "position": "1042.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D30",
+   "pages": [
+    93
+   ],
+   "only_in_the_workbook": [
+    "Aminosäurenchromatographie"
+   ],
+   "only_in_the_pdf": [
+    "Aminosäuren"
+   ]
+  },
+  {
+   "position": "1099.11",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H77",
+   "pages": [
+    140
+   ],
+   "only_in_the_workbook": [
+    "Immunglobulin"
+   ],
+   "only_in_the_pdf": [
+    "Immunoglobulin"
+   ]
+  },
+  {
+   "position": "1141.11",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H105",
+   "pages": [
+    168
+   ],
+   "only_in_the_workbook": [
+    "Immunglobulin"
+   ],
+   "only_in_the_pdf": [
+    "Immunoglobulin"
+   ]
+  },
+  {
+   "position": "1249.00",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": false,
+   "cell": "K175",
+   "pages": [
+    242
+   ],
+   "only_in_the_workbook": [
+    "das"
+   ],
+   "only_in_the_pdf": [
+    "die"
+   ]
+  },
+  {
+   "position": "1653.00",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D446",
+   "pages": [
+    513
+   ],
+   "only_in_the_workbook": [
+    "Antigene"
+   ],
+   "only_in_the_pdf": [
+    "Antigen"
+   ]
+  },
+  {
+   "position": "1660.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D451",
+   "pages": [
+    518
+   ],
+   "only_in_the_workbook": [
+    "Sedativa/Hypnotika"
+   ],
+   "only_in_the_pdf": [
+    "Sedativa",
+    "oder",
+    "Hypnotika"
+   ]
+  },
+  {
+   "position": "1661.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D452",
+   "pages": [
+    519
+   ],
+   "only_in_the_workbook": [
+    "Sedativa/Hypnotika"
+   ],
+   "only_in_the_pdf": [
+    "Sedativa",
+    "oder",
+    "Hypnotika"
+   ]
+  },
+  {
+   "position": "1662.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D453",
+   "pages": [
+    520
+   ],
+   "only_in_the_workbook": [
+    "Sedativa/Hypnotika"
+   ],
+   "only_in_the_pdf": [
+    "Sedativa",
+    "oder",
+    "Hypnotika"
+   ]
+  },
+  {
+   "position": "1663.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D454",
+   "pages": [
+    521
+   ],
+   "only_in_the_workbook": [
+    "Sedativa/Hypnotika"
+   ],
+   "only_in_the_pdf": [
+    "Sedativa",
+    "oder",
+    "Hypnotika"
+   ]
+  },
+  {
+   "position": "1674.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I465",
+   "pages": [
+    532
+   ],
+   "only_in_the_workbook": [
+    "1."
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "1730.00",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H511",
+   "pages": [
+    578
+   ],
+   "only_in_the_workbook": [
+    "Trizyklisches"
+   ],
+   "only_in_the_pdf": [
+    "Tricyclisches"
+   ]
+  },
+  {
+   "position": "1762.00",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I541",
+   "pages": [
+    608
+   ],
+   "only_in_the_workbook": [
+    "1.",
+    "2."
+   ],
+   "only_in_the_pdf": [
+    "c."
+   ]
+  },
+  {
+   "position": "1774.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I550",
+   "pages": [
+    617
+   ],
+   "only_in_the_workbook": [
+    "anerkannten"
+   ],
+   "only_in_the_pdf": [
+    "eidgenössischem"
+   ]
+  },
+  {
+   "position": "1775.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I551",
+   "pages": [
+    618
+   ],
+   "only_in_the_workbook": [
+    "anerkannten"
+   ],
+   "only_in_the_pdf": [
+    "eidgenössischem"
+   ]
+  },
+  {
+   "position": "1776.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I552",
+   "pages": [
+    619
+   ],
+   "only_in_the_workbook": [
+    "anerkannten"
+   ],
+   "only_in_the_pdf": [
+    "eidgenössischem"
+   ]
+  },
+  {
+   "position": "1778.01",
+   "column": "Analysentechnik",
+   "changed_in_july": false,
+   "cell": "E554",
+   "pages": [
+    621
+   ],
+   "only_in_the_workbook": [
+    "Immunoassay"
+   ],
+   "only_in_the_pdf": [
+    "Immunassay"
+   ]
+  },
+  {
+   "position": "1779.00",
+   "column": "Analysentechnik",
+   "changed_in_july": true,
+   "cell": "E555",
+   "pages": [
+    622
+   ],
+   "only_in_the_workbook": [
+    "Immunoassay"
+   ],
+   "only_in_the_pdf": [
+    "Immunassay"
+   ]
+  },
+  {
+   "position": "1900.60",
+   "column": "Analysentechnik",
+   "changed_in_july": false,
+   "cell": "E562",
+   "pages": [
+    629
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "unter",
+    "Verwendung",
+    "von",
+    "MS",
+    "oder",
+    "NMR",
+    "oder",
+    "Radioisotopen"
+   ]
+  },
+  {
+   "position": "1900.60",
+   "column": "Bemerkungen",
+   "changed_in_july": false,
+   "cell": "J562",
+   "pages": [
+    629
+   ],
+   "only_in_the_workbook": [
+    "Absätze"
+   ],
+   "only_in_the_pdf": [
+    "Absatz"
+   ]
+  },
+  {
+   "position": "3023.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I588",
+   "pages": [
+    965
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "1."
+   ]
+  },
+  {
+   "position": "3087.10",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H649",
+   "pages": [
+    1026
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "bis"
+   ]
+  },
+  {
+   "position": "3120.10",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H685",
+   "pages": [
+    1062
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "bis"
+   ]
+  },
+  {
+   "position": "3141.10",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H704",
+   "pages": [
+    1081
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "bis"
+   ]
+  },
+  {
+   "position": "3329.00",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D780",
+   "pages": [
+    1157
+   ],
+   "only_in_the_workbook": [
+    "Uebewachungskulturen"
+   ],
+   "only_in_the_pdf": [
+    "Ueberwachungskulturen"
+   ]
+  },
+  {
+   "position": "3349.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I799",
+   "pages": [
+    1176,
+    1176
+   ],
+   "only_in_the_workbook": [
+    "mehrere",
+    "oder",
+    "Resistenz-",
+    "oder"
+   ],
+   "only_in_the_pdf": [
+    "einem",
+    "mehrerer",
+    "Resistenzgene",
+    "und/oder"
+   ]
+  },
+  {
+   "position": "3349.10",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I800",
+   "pages": [
+    1177
+   ],
+   "only_in_the_workbook": [
+    "Parameter",
+    "Parameter."
+   ],
+   "only_in_the_pdf": [
+    "Resistenz-",
+    "oder",
+    "Pathogenitätsfaktor",
+    "Keime,",
+    "Resistenzgene",
+    "und/oder",
+    "Pathogenitätsfaktoren."
+   ]
+  },
+  {
+   "position": "3363.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I815",
+   "pages": [
+    1192
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "Pathogenitätsfaktor",
+    "als",
+    "1.",
+    "Keim,",
+    "Resistenzgen",
+    "oder",
+    "Pathogenitätsfaktor",
+    "und",
+    "maximal",
+    "4",
+    "Keime,",
+    "Resistenzgene",
+    "und/oder"
+   ]
+  },
+  {
+   "position": "3403.00",
+   "column": "Resultat",
+   "changed_in_july": false,
+   "cell": "G854",
+   "pages": [
+    1231
+   ],
+   "only_in_the_workbook": [
+    "negativ"
+   ],
+   "only_in_the_pdf": [
+    "ql"
+   ]
+  },
+  {
+   "position": "3428.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I880",
+   "pages": [
+    1257
+   ],
+   "only_in_the_workbook": [
+    "mehrere"
+   ],
+   "only_in_the_pdf": [
+    "mehrerer"
+   ]
+  },
+  {
+   "position": "3432.00",
+   "column": "Bemerkungen",
+   "changed_in_july": false,
+   "cell": "J885",
+   "pages": [
+    1262
+   ],
+   "only_in_the_workbook": [
+    "Artikel"
+   ],
+   "only_in_the_pdf": [
+    "Artikels"
+   ]
+  },
+  {
+   "position": "3433.00",
+   "column": "Bemerkungen",
+   "changed_in_july": false,
+   "cell": "J886",
+   "pages": [
+    1263
+   ],
+   "only_in_the_workbook": [
+    "Artikel"
+   ],
+   "only_in_the_pdf": [
+    "Artikels"
+   ]
+  },
+  {
+   "position": "3451.00",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H905",
+   "pages": [
+    1282
+   ],
+   "only_in_the_workbook": [
+    "maximal",
+    "5"
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "3475.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I931",
+   "pages": [
+    1308
+   ],
+   "only_in_the_workbook": [
+    "mehrere"
+   ],
+   "only_in_the_pdf": [
+    "mehrerer"
+   ]
+  },
+  {
+   "position": "3517.10",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H964",
+   "pages": [
+    1341
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "pro",
+    "Spezies"
+   ]
+  },
+  {
+   "position": "3556.00",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I996",
+   "pages": [
+    1373
+   ],
+   "only_in_the_workbook": [
+    "mehrere"
+   ],
+   "only_in_the_pdf": [
+    "mehrerer"
+   ]
+  },
+  {
+   "position": "4706.00",
+   "column": "Bemerkungen",
+   "changed_in_july": false,
+   "cell": "J1011",
+   "pages": [
+    1388
+   ],
+   "only_in_the_workbook": [
+    "voraussichtlicher"
+   ],
+   "only_in_the_pdf": [
+    "voraussichtlichen"
+   ]
+  },
+  {
+   "position": "4707.10",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1013",
+   "pages": [
+    1390
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "der",
+    "Position"
+   ]
+  },
+  {
+   "position": "4707.20",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1014",
+   "pages": [
+    1391
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "der",
+    "Position"
+   ]
+  },
+  {
+   "position": "6104.31",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H1031",
+   "pages": [
+    651
+   ],
+   "only_in_the_workbook": [
+    "pro"
+   ],
+   "only_in_the_pdf": [
+    "pr"
+   ]
+  },
+  {
+   "position": "6206.55",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I1050",
+   "pages": [
+    670
+   ],
+   "only_in_the_workbook": [
+    "oder"
+   ],
+   "only_in_the_pdf": [
+    "bzw."
+   ]
+  },
+  {
+   "position": "6206.56",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I1051",
+   "pages": [
+    672
+   ],
+   "only_in_the_workbook": [
+    "oder"
+   ],
+   "only_in_the_pdf": [
+    "bzw."
+   ]
+  },
+  {
+   "position": "6217.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1072",
+   "pages": [
+    697
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6225.60",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I1084",
+   "pages": [
+    710
+   ],
+   "only_in_the_workbook": [
+    "6225.56"
+   ],
+   "only_in_the_pdf": [
+    "6226.56"
+   ]
+  },
+  {
+   "position": "6228.60",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1087",
+   "pages": [
+    713
+   ],
+   "only_in_the_workbook": [
+    "Fructoseintoleranz"
+   ],
+   "only_in_the_pdf": [
+    "Fruktoseintoleranz"
+   ]
+  },
+  {
+   "position": "6230.56",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I1089",
+   "pages": [
+    715
+   ],
+   "only_in_the_workbook": [
+    "eidgenössischen"
+   ],
+   "only_in_the_pdf": [
+    "eidgenössischem"
+   ]
+  },
+  {
+   "position": "6230.60",
+   "column": "Limitationen",
+   "changed_in_july": true,
+   "cell": "I1090",
+   "pages": [
+    716
+   ],
+   "only_in_the_workbook": [
+    "eidgenössischen"
+   ],
+   "only_in_the_pdf": [
+    "eidgenössischem"
+   ]
+  },
+  {
+   "position": "6232.56",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1092",
+   "pages": [
+    719
+   ],
+   "only_in_the_workbook": [
+    "6230.61,"
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "6237.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1104",
+   "pages": [
+    733
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6247.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1127",
+   "pages": [
+    760,
+    761
+   ],
+   "only_in_the_workbook": [
+    "Absätze",
+    "Absatz"
+   ],
+   "only_in_the_pdf": [
+    "Absatz",
+    "Absaatz"
+   ]
+  },
+  {
+   "position": "6256.56",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1145",
+   "pages": [
+    779
+   ],
+   "only_in_the_workbook": [
+    "und"
+   ],
+   "only_in_the_pdf": [
+    "nd"
+   ]
+  },
+  {
+   "position": "6264.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1172",
+   "pages": [
+    808
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6272.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1194",
+   "pages": [
+    836
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6279.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1207",
+   "pages": [
+    854
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6283.56",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1211",
+   "pages": [
+    859
+   ],
+   "only_in_the_workbook": [
+    "und"
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "6287.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1225",
+   "pages": [
+    875
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6299.51",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1229",
+   "pages": [
+    883
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.54",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1230",
+   "pages": [
+    885
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.55",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1231",
+   "pages": [
+    887
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.56",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1232",
+   "pages": [
+    889
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.56",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1232",
+   "pages": [
+    889
+   ],
+   "only_in_the_workbook": [
+    "und"
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "6299.60",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1234",
+   "pages": [
+    893
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6299.60",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1234",
+   "pages": [
+    893
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.61",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1235",
+   "pages": [
+    895
+   ],
+   "only_in_the_workbook": [
+    "oder",
+    "an",
+    "die",
+    "Schuldnerin",
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6299.61",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1235",
+   "pages": [
+    895
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6299.62",
+   "column": "Bemerkungen",
+   "changed_in_july": true,
+   "cell": "J1236",
+   "pages": [
+    897
+   ],
+   "only_in_the_workbook": [
+    "(Patient(Patient/-in"
+   ],
+   "only_in_the_pdf": [
+    "(Patient/-in"
+   ]
+  },
+  {
+   "position": "6299.62",
+   "column": "Bezeichnung",
+   "changed_in_july": true,
+   "cell": "D1236",
+   "pages": [
+    897
+   ],
+   "only_in_the_workbook": [
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten",
+    "Krankheiten,"
+   ],
+   "only_in_the_pdf": [
+    "Krankheit",
+    "Krankheit",
+    "Krankheit",
+    "Krankheit,"
+   ]
+  },
+  {
+   "position": "6301.38",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1237",
+   "pages": [
+    899
+   ],
+   "only_in_the_workbook": [
+    "für"
+   ],
+   "only_in_the_pdf": []
+  },
+  {
+   "position": "6302.38",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1238",
+   "pages": [
+    900
+   ],
+   "only_in_the_workbook": [
+    "für",
+    "maligne",
+    "Hämopathien,"
+   ],
+   "only_in_the_pdf": [
+    "maligne",
+    "Hämopathien"
+   ]
+  },
+  {
+   "position": "6303.38",
+   "column": "Resultat",
+   "changed_in_july": false,
+   "cell": "G1239",
+   "pages": [
+    901
+   ],
+   "only_in_the_workbook": [
+    "Kein"
+   ],
+   "only_in_the_pdf": [
+    "Nicht",
+    "spezifiziert"
+   ]
+  },
+  {
+   "position": "6304.32",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1240",
+   "pages": [
+    902
+   ],
+   "only_in_the_workbook": [
+    "maligne",
+    "Hämopathien,"
+   ],
+   "only_in_the_pdf": [
+    "maligne",
+    "Hämopathien"
+   ]
+  },
+  {
+   "position": "6309.34",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1245",
+   "pages": [
+    907
+   ],
+   "only_in_the_workbook": [],
+   "only_in_the_pdf": [
+    "maligne",
+    "Hämopathien"
+   ]
+  },
+  {
+   "position": "6310.34",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1246",
+   "pages": [
+    908
+   ],
+   "only_in_the_workbook": [
+    "Maligne",
+    "Hämopathien,"
+   ],
+   "only_in_the_pdf": [
+    "maligne",
+    "Hämopathien"
+   ]
+  },
+  {
+   "position": "6311.36",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1247",
+   "pages": [
+    909
+   ],
+   "only_in_the_workbook": [
+    "Maligne",
+    "Hämopathien,"
+   ],
+   "only_in_the_pdf": [
+    "maligne",
+    "Hämopathien"
+   ]
+  },
+  {
+   "position": "6500.51",
+   "column": "Kumulierbarkeit",
+   "changed_in_july": true,
+   "cell": "K1266",
+   "pages": [
+    928
+   ],
+   "only_in_the_workbook": [
+    "und"
+   ],
+   "only_in_the_pdf": [
+    "oder"
+   ]
+  },
+  {
+   "position": "6601.52",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I1273",
+   "pages": [
+    935
+   ],
+   "only_in_the_workbook": [
+    "/",
+    "(fötal/neonatal"
+   ],
+   "only_in_the_pdf": [
+    "oder",
+    "(fetal/neonatal"
+   ]
+  },
+  {
+   "position": "6603.51",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H1276",
+   "pages": [
+    938
+   ],
+   "only_in_the_workbook": [
+    "Zielsequenz,"
+   ],
+   "only_in_the_pdf": [
+    "Zielseuqnez,"
+   ]
+  },
+  {
+   "position": "6603.54",
+   "column": "Anwendungen pro Primärprobe",
+   "changed_in_july": false,
+   "cell": "H1277",
+   "pages": [
+    939
+   ],
+   "only_in_the_workbook": [
+    "Zielsequenz,"
+   ],
+   "only_in_the_pdf": [
+    "Zielseuqnez,"
+   ]
+  },
+  {
+   "position": "6604.50",
+   "column": "Probenmaterial",
+   "changed_in_july": false,
+   "cell": "F1278",
+   "pages": [
+    940
+   ],
+   "only_in_the_workbook": [
+    "Fœtale"
+   ],
+   "only_in_the_pdf": [
+    "Fœtales"
+   ]
+  },
+  {
+   "position": "6701.90",
+   "column": "Bezeichnung",
+   "changed_in_july": false,
+   "cell": "D1281",
+   "pages": [
+    943
+   ],
+   "only_in_the_workbook": [
+    "(β-HCG)"
+   ],
+   "only_in_the_pdf": [
+    "(fB-HCG)"
+   ]
+  },
+  {
+   "position": "6702.63",
+   "column": "Limitationen",
+   "changed_in_july": false,
+   "cell": "I1282",
+   "pages": [
+    944
+   ],
+   "only_in_the_workbook": [
+    "13bter"
+   ],
+   "only_in_the_pdf": [
+    "13",
+    "Buchstabe",
+    "b",
+    "ter"
+   ]
+  }
+ ]
+}
