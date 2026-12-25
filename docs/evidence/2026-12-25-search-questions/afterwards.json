@@ -1,0 +1,22 @@
+{
+ "schema": "search-questions-afterwards/1",
+ "left_open_by_H": {
+  "questions": 3,
+  "ids": [
+   "q28",
+   "q40",
+   "n03"
+  ],
+  "sections": 3,
+  "smallest_p": 0.25
+ },
+ "two_runs": {
+  "files_sha256": {
+   "rankings-first-run.json": "bee00450e3f21f9613387e485c4186ac1d8b93f3c35a19c1a16a628c7059366b",
+   "rankings.json": "5201df03d295121c15457be6c6f3d2a44659d43fdcce0217486c310dbfcae0dc"
+  },
+  "searches": 382,
+  "same_order": 382,
+  "same_scores": 382
+ }
+}

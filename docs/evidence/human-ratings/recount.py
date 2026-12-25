@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 34 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 36 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -19,6 +19,7 @@ for in his message and in the approvals file, and the two he refused stand there
 log of the three passes over its 51 statements is counted here with code of its own and compared with results.json, and
 results.json with the addendum, with the tables and the drawing of the evidence page and with that page's sentences. Its
 controls are looked for on the sheet of entry 12, by their words and their citations.
+Entries 35 and 36 are counted from what he exported for the two sets of search questions, compared with the frozen sets.
 """
 
 from __future__ import annotations
@@ -48,6 +49,7 @@ SWITCH = EVIDENCE / "2026-12-24-local-model-switch"
 CHANGED = EVIDENCE / "2026-12-24-all-changed-positions"
 SHORT = EVIDENCE / "2026-12-25-short-answers"
 CAUSAL = EVIDENCE / "2026-12-25-causal-judges"
+SEARCH = EVIDENCE / "2026-12-25-search-questions"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -986,7 +988,54 @@ def entry_34():
         same(f"entry 34: his words for {form}", shown.format(**slots) in message, True)
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 35))}
+def search_questions(name: str) -> tuple[dict, dict]:
+    """The frozen questions of one set and his answers. The export is the one the set names, and both agree."""
+    handed_over(SEARCH, f"set-{name}.json", f"export-{name}.json", f"message-{name}.md")
+    frozen, said = data(SEARCH / f"set-{name}.json"), data(SEARCH / f"export-{name}.json")
+    exported = hashlib.sha256((SEARCH / f"export-{name}.json").read_bytes()).hexdigest()
+    same(f"set {name}: the export the frozen set names", exported, frozen["export_sha256"])
+    questions, answers = {q["id"]: q for q in frozen["questions"]}, said["answers"]
+    same(f"set {name}: sheet and questions answered", (frozen["sheet"], sorted(questions)), (said["sheet"], sorted(answers)))
+    for n, q in questions.items():
+        same(f"set {name}: the sentences of {n}", [e["sentence"] for e in q["evidence"]], answers[n]["saetze"])
+        if answers[n].get("frage_ok") == "um":
+            same(f"set {name}: the wording of {n}", q["question"], answers[n]["text"])
+    return questions, answers
+
+
+def entry_35():
+    questions, answers = search_questions("a")
+    drafted = {n: q for n, q in questions.items() if q["group"] == "prepared"}
+    c = Counter(answers[n]["frage_ok"] for n in drafted)
+    marked = sum(len(q["evidence"]) for q in questions.values())
+    corrected = [n for n, q in drafted.items() if q.get("draft_evidence")]
+    same("entry 35: a corrected draft is another choice", [n for n in corrected if questions[n]["draft_evidence"] == answers[n]["saetze"]], [])
+    yield (OPENING, *BOTH), f"{len(questions)} Fragen mit {marked} Belegsätzen"
+    yield BOTH, f"{len(drafted)} Entwürfe: {c['ja']} übernommen, {c['um']} präzisiert"
+    yield BOTH, f"bei {len(corrected)} der {len(drafted)}"
+    yield SECTION, f"{len(questions) - len(drafted)} Fragen sind mit KI formuliert"
+    yield SECTION, f"in {len({q['section'] for q in questions.values()})} Abschnitten"
+    yield SECTION, f"({', '.join(corrected)})"
+
+
+def entry_36():
+    questions, answers = search_questions("b")
+    c, whole = (Counter(a[k] for a in answers.values()) for k in ("frage_ok", "beleg_ok"))
+    before = {n: q.get("draft_evidence") or answers[n]["saetze"] for n, q in questions.items()}
+    longer = [n for n in questions if before[n] != answers[n]["saetze"]]
+    same("entry 36: he only added sentences", [n for n in longer if not set(before[n]) < set(answers[n]["saetze"])], [])
+    same("entry 36: the questions that count", {n for n, q in questions.items() if q["in_main_comparison"]}, {n for n, a in answers.items() if a["beleg_ok"] == "ja"})
+    marked = sum(len(a["saetze"]) for a in answers.values())
+    yield (OPENING, *BOTH), f"{len(questions)} Fragen mit {marked} Belegsätzen"
+    yield BOTH, f"{c['ja']} übernommen, {c['um']} umformuliert, {len(questions) - c['ja'] - c['um']} gestrichen"
+    yield BOTH, f"{whole['ja']} ganz beantwortet, {whole['nein']} nicht ganz"
+    yield SECTION, f"bei {len(longer)} Fragen erweitert, von {sum(map(len, before.values()))} auf {marked} Sätze"
+    for n, a in answers.items():
+        if a["beleg_ok"] == "nein":
+            yield SECTION, f"| {n} | {a['bemerkung']} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 37))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

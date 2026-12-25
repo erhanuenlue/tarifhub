@@ -1,0 +1,478 @@
+{
+ "schema": "search-questions-verdict/1",
+ "sheet": "questions-32986d1a8b5a",
+ "judge": "Erhan",
+ "exported": "2026-12-24T21:46:21.111Z",
+ "answers": {
+  "q01": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2",
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:13:25.348Z"
+  },
+  "q02": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S6",
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:13:51.236Z"
+  },
+  "q03": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2",
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:13:55.628Z"
+  },
+  "q04": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wir bestimmen freie Metanephrine im Plasma. Warum verlangt die Kasse für die Messung von Methoxytyramin eine besonders empfindliche Methode?",
+   "saetze": [
+    "S4",
+    "S5"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:19.050Z"
+  },
+  "q05": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:23.669Z"
+  },
+  "q06": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2",
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:27.402Z"
+  },
+  "q07": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Bei unserer Patientin liegt eine Indikation aus der Positivliste vor. Wie oft dürfen wir die Vitamin-D-Bestimmung zur Verlaufskontrolle verrechnen?",
+   "saetze": [
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:34.641Z"
+  },
+  "q08": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Warum wurde bei den Enzymtests für seltene angeborene Stoffwechselkrankheiten die Angabe zum Probenmaterial geändert?",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:42.823Z"
+  },
+  "q09": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:47.146Z"
+  },
+  "q10": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Können wir die bakterielle Breitspektrum-PCR schon am ersten Tag verrechnen, oder müssen wir das Kulturergebnis abwarten? Für welche Proben gilt das?",
+   "saetze": [
+    "S10",
+    "S11"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:14:53.496Z"
+  },
+  "q11": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wie oft dürfen wir die molekulare HLA-Typisierung je nach Auflösung pro Primärprobe verrechnen? Können wir die serologische Typisierung zusätzlich abrechnen?",
+   "saetze": [
+    "S21"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:00.140Z"
+  },
+  "q12": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Warum reicht eine erneute SARS-CoV-2-Infektion oder eine Infektion nach der Impfung allein nicht mehr aus, um die Genotypisierung zu verrechnen?",
+   "saetze": [
+    "S25"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:10.029Z"
+  },
+  "q13": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S9"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:15.086Z"
+  },
+  "q14": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Welche Praxislabors dürfen die automatisierte Retikulozytenzählung neu selbst über die Grundversicherung abrechnen?",
+   "saetze": [
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:21.483Z"
+  },
+  "q15": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Können wir die Ferritinbestimmung in unserem Hausarztlabor neu zulasten der OKP verrechnen?",
+   "saetze": [
+    "S12"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:27.540Z"
+  },
+  "q16": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Nach der Tarifkürzung 2022 wurde beantragt, den Tarif fürs Neugeborenen-Screening nochmals zu prüfen. Wie wurde über den Antrag entschieden und warum?",
+   "saetze": [
+    "S5",
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:34.771Z"
+  },
+  "q17": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Unter welchen Voraussetzungen übernimmt die Grundversicherung den BRCA-Test, wenn wir damit abklären, ob eine gezielte Krebstherapie infrage kommt?",
+   "saetze": [
+    "S10",
+    "S11"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:41.463Z"
+  },
+  "q18": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:47.417Z"
+  },
+  "q19": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:51.826Z"
+  },
+  "q20": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S17"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:15:56.464Z"
+  },
+  "q21": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wir aktualisieren unseren Laborkatalog. Welche Sprachfassung der Kumulierbarkeitsregel beim Nachweis eines bestimmten Bakteriums wurde korrigiert und wie lautet der korrigierte Ausdruck?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:04.809Z"
+  },
+  "q22": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:11.190Z"
+  },
+  "q23": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S11"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:15.440Z"
+  },
+  "q24": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wir lassen fetale Blutgruppenantigene im Ausland bestimmen. An welche Regelung wird der Passus zu ausländischen Labors angepasst?",
+   "saetze": [
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:22.252Z"
+  },
+  "q25": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:27.765Z"
+  },
+  "q26": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wie viele Taxpunkte dürfen wir für die Zuschläge 4707.10 und 4707.20 zusammen pro Tag höchstens verrechnen, und warum wurde die Grenze gesenkt?",
+   "saetze": [
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:35.015Z"
+  },
+  "q27": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Die Praxis fragt nach dem GAAD-Test zur Früherkennung von Leberzellkrebs, in den auch der AFP-Wert einfliesst. Übernimmt die Grundversicherung diesen Test samt Risikoberechnung?",
+   "saetze": [
+    "S23"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:16:59.825Z"
+  },
+  "q28": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2",
+    "S8"
+   ],
+   "bemerkung": "Dokument und Grund sind belegt. Die angezeigte Fussnote endet bei 6242.60. Vor dem Vergleich nach Positionsnummer bitte die Zuordnung von 6243.56 im vollständigen Text prüfen.",
+   "zeit": "2026-12-24T21:17:16.343Z"
+  },
+  "q29": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Beim Check-up soll Vitamin D rein vorsorglich mitbestimmt werden. Können wir das der Grundversicherung verrechnen?",
+   "saetze": [
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:17:28.384Z"
+  },
+  "q30": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir prüfen in der klinischen Immunologie die Verträglichkeit für eine Organtransplantation. Welche Position rechnen wir für den ersten Spender ab und welche für jeden weiteren?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:17:38.367Z"
+  },
+  "q31": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wie wird die 16S-PCR bei einem stationären Patienten abgegolten, und können wir sie auch bei einem ambulanten Auftrag über die Grundversicherung abrechnen?",
+   "saetze": [
+    "S12",
+    "S13",
+    "S14"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:17:47.840Z"
+  },
+  "q32": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir stellen die Abrechnung der molekularen HLA-Typisierung um. Ab welchem Datum gelten die neuen Höchstzahlen pro Primärprobe und das Verbot, die Serologie zusätzlich zu verrechnen?",
+   "saetze": [
+    "S21",
+    "S22"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:17:58.414Z"
+  },
+  "q33": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir zählen die Retikulozyten inzwischen am Automaten. Wann müssen wir noch von Hand zählen können und unter welcher Position läuft die manuelle Zählung?",
+   "saetze": [
+    "S4",
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:18:07.395Z"
+  },
+  "q34": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Bei derselben Probe liegt das Ferritin in der Praxis zu tief und bei uns im Normbereich. Kann das an unterschiedlichen Messmethoden liegen und was heisst das für die nächste Verlaufskontrolle?",
+   "saetze": [
+    "S12",
+    "S14",
+    "S15"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:18:16.496Z"
+  },
+  "q35": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Eine Hausarztpraxis schickt uns eine Probe für Procalcitonin. Unter welcher Position und mit wie vielen Taxpunkten können wir die Bestimmung als Auftragslabor abrechnen?",
+   "saetze": [
+    "S10",
+    "S11"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:18:23.349Z"
+  },
+  "q36": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Beim Stuhltest zur Darmkrebsvorsorge sehe ich zwei Daten. Seit wann gilt die höhere Altersgrenze in der KLV und ab wann gelten die angepassten Limitationen in der Analysenliste?",
+   "saetze": [
+    "S2",
+    "S3",
+    "S6",
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:18:34.339Z"
+  },
+  "q37": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir aktualisieren den Laborkatalog für seltene Blut- und Gerinnungskrankheiten. Mit welchen anderen Positionen wurden die Hinweise zur Hochdurchsatz-Sequenzierung abgestimmt?",
+   "saetze": [
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:18:42.293Z"
+  },
+  "q38": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Eine Patientin möchte nach der Hochdurchsatz-Sequenzierung ihre Ergebnisse sehen. Welche Befunde kann sie laut den überarbeiteten «Bonnes Pratiques» auf Wunsch einsehen?",
+   "saetze": [
+    "S6"
+   ],
+   "bemerkung": "Wie bei Frage 28 endet die sichtbare Liste bei 6242.60. Die Aussage zur Befundeinsicht ist vollständig, die Zuordnung zu 6247.56 ist im Ausschnitt nicht überprüfbar.",
+   "zeit": "2026-12-24T21:18:51.921Z"
+  },
+  "q39": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir übernehmen die Limitationen für die Pharmakogenetik aus Excel. Was war in Punkt 4 der deutschen Fassung falsch und wird das auch in unserer Excel-Version korrigiert?",
+   "saetze": [
+    "S5",
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:19:00.285Z"
+  },
+  "q40": {
+   "fertig": true,
+   "frage_ok": null,
+   "beleg_ok": null,
+   "text": "Wir aktualisieren die Arbeitsanweisung für die Bestimmung des RH- und KEL1-Phänotyps. Seit wann gilt die neue Fassung der Empfehlungen und ab wann verweist die Analysenliste darauf?",
+   "saetze": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-24T21:19:08.976Z"
+  }
+ }
+}
