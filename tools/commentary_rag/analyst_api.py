@@ -3185,6 +3185,8 @@ def comparison_list_check(
     printed, rows = None, _evidence_rows(approved)
     if len(both) == 2 and _present(approved, both[0].sha256) is not None:
         printed = _printed_list(approved, both[1].sha256)
+    three = [files.document(kind, edition) for kind, edition, *_ in list_check.GENERAL]
+    present = all(served and _present(approved, served[0]) is not None for served in three)
     return JSONResponse({
         "schema": list_check.SCHEMA,
         "comparison_key": key,
@@ -3193,7 +3195,7 @@ def comparison_list_check(
             list_check.check(p, printed, rows(both[0].sha256, p) if printed else None, both if printed else None, _marks)
             for p in asked
         ],
-        "general_change": list_check.general_change(files, found["from_edition"], end, len(changed)),
+        "general_change": list_check.general_change(files, found["from_edition"], end, len(changed)) if present else None,
     })
 
 

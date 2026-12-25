@@ -67,8 +67,9 @@ Five positions differ in two columns. [`results.json`](https://github.com/erhanu
 
 One position has its places on two pages: 6247.60 differs on page 760 and on page 761, and shows both. At 3349.00 the viewer could not mark two places of one page at once, so each has its own link.
 
-The general change is read from the originals each time the page is opened: page 4 of both PDFs and page 8 of the commentary. It is gone as soon as one of them prints another sentence, or
-another heading above it than the one the page names.
+The general change rests on page 4 of both PDFs and page 8 of the commentary. Every request checks the three files against their SHA-256, and what was read of those bytes is kept. The statement is
+gone as soon as one of the files is missing or holds other bytes, or a page prints another sentence, or another heading above it than the one the page names. *Corrected later on 25 December 2026: until
+then the three files were looked at once per start of the API, so the statement stayed when one was removed or exchanged while it ran (the open P2 of PR #270).*
 
 **Lasting tests** run in CI on recorded pages: `test_list_check.py`, `list-notices.test.tsx` and `list-notices.spec.ts`. **CI cannot see** the originals: whether the recorded pages are what the BAG
 prints, the other positions, and the real marks. `scripts/check.py` and `scripts/look.mjs` check that on a machine that has them.

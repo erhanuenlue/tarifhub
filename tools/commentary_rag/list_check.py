@@ -581,8 +581,8 @@ GENERAL = (
 
 def general_change(files: ea.Originals, start: str, end: str, changed: int) -> dict | None:
     """The reference that changed in chapter 1 of the list and belongs to no position, with its three places, or None: each
-    page is read when this is asked, and has to print the heading the console names, once and above its sentence, that sentence
-    once, and the other edition's not at all."""
+    page has to print the heading the console names, once and above its sentence, that sentence once, and the other edition's
+    not at all. The route checks the three files against their SHA-256 on every request; what was read of those bytes is kept."""
     if (start, end) != (GENERAL[0][1], GENERAL[1][1]):
         return None
     places = []

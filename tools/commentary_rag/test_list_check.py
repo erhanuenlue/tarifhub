@@ -456,6 +456,27 @@ def test_a_file_that_was_read_and_is_gone_since_is_not_compared(lists, monkeypat
     assert lists.get(ADDRESS, params=asked).json()["positions"] == [{"position": p, "state": "nicht verglichen", "columns": []} for p in asked["position"]]
 
 
+@pytest.mark.parametrize("why", ["is gone", "holds other bytes"])
+@pytest.mark.parametrize("gone", [(kind, edition) for kind, edition, *_ in lc.GENERAL], ids="/".join)
+def test_the_general_change_is_gone_with_each_of_its_three_files_also_after_it_was_read(lists, monkeypatch, gone, why) -> None:
+    """What was read of a file is kept by its SHA-256: the statement needs the file itself, now."""
+    asked = {"position": "1006.00"}
+    before = lists.get(ADDRESS, params=asked).json()
+    assert before["general_change"] and before["positions"] == [check("1006.00")]
+    sha = analyst_api._EvidenceFiles(analyst_api.DOCUMENTS.approve()).document(*gone)[0]
+
+    def verified(asked_sha, approved=None):
+        if asked_sha == sha:
+            raise analyst_api._Refusal(503, "Quelle nicht verfügbar", "gone") if why == "is gone" else analyst_api._Refusal(409, "Quelle weicht ab", "other bytes")
+        return asked_sha.encode(), None
+
+    monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", verified)
+    after = lists.get(ADDRESS, params=asked).json()
+    assert after["general_change"] is None and lists.get(ADDRESS).json()["general_change"] is None
+    if sha != PDF.sha256:  # the notices rest on the two files of July alone
+        assert after["positions"] == before["positions"]
+
+
 @pytest.mark.parametrize("locked", ["edition", "document"])
 def test_a_list_the_lock_does_not_let_out_is_not_read_even_when_it_was(lists, monkeypatch, locked) -> None:
     assert lists.get(ADDRESS, params={"position": "1006.00"}).json()["positions"][0]["columns"]
