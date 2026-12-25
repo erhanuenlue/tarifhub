@@ -9,7 +9,7 @@ The Compose stack described here until 2026-12-13 was removed (ADR-009 addendum)
 
 Each one has burned a session.
 
-- After any `uv run --extra ai` step (e5 recording), re-sync with `uv sync --frozen --extra dev` before running the offline suite: a polluted venv masks the e5-to-stub fallback. In CI the service test environments stay dev-only; only the separate `commentary-rag` job installs the ingestion ai, dev and trace extras, on its own runner. Keep the two apart locally as well: the pilot gets its own `UV_PROJECT_ENVIRONMENT` (Commands).
+- After any `uv run --extra ai` step (e5 recording), re-sync with `uv sync --frozen --extra dev` before running the offline suite: a polluted venv masks the e5-to-stub fallback. In CI the service test environments stay dev-only; only the separate `commentary-tests` job installs the ingestion ai, dev and trace extras, on its own runners. Keep the two apart locally as well: the pilot gets its own `UV_PROJECT_ENVIRONMENT` (Commands).
 - A host-side recipe that builds a Postgres URL (`scripts/run_serving.sh` with a Postgres `TARIFHUB_DB_URL`, `scripts/init_db.sh`, a `TARIFHUB_PG_TEST_URL`) needs `TARIFHUB_PG_*` exported in that shell; a human can load the root `.env` with `set -a; . ./.env; set +a` (it exports every variable in the file; AI never reads `.env`). Guard the expansion with `${TARIFHUB_PG_PASSWORD:?}` so an unset password stops the recipe instead of producing a URL with an empty one.
 - When capturing test counts or coverage for docs, re-derive from a fresh run with `uv run --no-sync pytest -q --junitxml=out.xml` and read the testsuite attributes: the piped `-q` summary line is swallowed in this repo's services. Never trust committed doc numbers.
 

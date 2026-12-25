@@ -365,7 +365,7 @@ Offline tests, every one of them (no model, no key, no network; pytest-socket bl
 test): poppler's `pdftotext`, the ingestion `ai` extra (the locked `anthropic` client) and the
 `dev` extra's `pytest-socket` are required, and the suite refuses to start without them. A
 separate environment keeps the `ai` extra out of the ingestion venv (CI runs the same suite in its
-own `commentary-rag` job):
+own job `commentary-tests`):
 
 ```bash
 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \

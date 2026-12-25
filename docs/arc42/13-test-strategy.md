@@ -253,8 +253,11 @@ From `.github/workflows/ci.yml`, on every push to `main` and every pull request:
 |---|---|
 | `python` | First `uv lock --check` for every service with a `uv.lock` (UV_FROZEN unset for that step, so a stale lock fails). Per service: `uv sync --frozen` → `uvx ruff check .` → `uv run pytest -q` (offline). A dedicated step re-runs the ingestion + serving boundary tests with `-v` so the determinism gate is visible in the log, and a coverage step gates ingestion, serving, mcp and intelligence at `--cov-fail-under=80`. |
 | `python-parity` | Spins a `pgvector/pgvector:pg16` service container and runs the ingestion + serving read-parity suites against real Postgres 16 + pgvector (`TARIFHUB_PG_TEST_URL` set). |
-| `commentary-rag` | The commentary pilot in its own runner, so the `ai` extra never enters the dev-only service environments: `uv sync --frozen --extra ai --extra dev` for ingestion, poppler, `ruff check` of `tools/commentary_rag` under the ingestion ruleset, the offline suite, and a junit check that fails on any skipped test or uncollected test file. No secret, no model download (`HF_HUB_OFFLINE=1`). |
-| `console` | When `apps/tarifguard/package.json` exists: `npm ci` → `npm run lint` → `npm run build` → `npm run test --if-present`. |
+| `commentary-tests` | The commentary pilot on its own runners, so the `ai` extra never enters the dev-only service environments: `uv sync --frozen --extra ai --extra dev --extra trace` for ingestion, poppler, `ruff check` of `tools/commentary_rag` under the ingestion ruleset, and the offline suite in three parts. Each part runs every third test file in four worker processes (`-n 4 --dist loadfile`, pytest-xdist); each worker loads `conftest.py` and its guards. No secret, no model download (`HF_HUB_OFFLINE=1`). |
+| `commentary-rag` | The required check for the parts above. It always runs and passes only when every part ended with `success` and the JUnit files together show every test file, no test twice and no skipped test. |
+| `console-checks` | `npm ci` → `npm run lint` → `npm run build` → `npm run test:unit` (Vitest), and the complete list of the Playwright tests for the job `console`. |
+| `console-e2e` | The Playwright tests in four shards (`--shard`), each on its own runner with its own console and mock servers and one worker. |
+| `console` | The required check for the two jobs above. It always runs and passes only when both ended with `success`, the shards together ran every listed test exactly once, and no test was skipped beyond the 28 known ones (27 need the pinned amendment PDF, one only takes screenshots). |
 | `security` | `gitleaks` (secrets) → `Trivy` (fs scan, fail on HIGH/CRITICAL) → `Syft` SBOM (`spdx-json`, uploaded as an artifact). |
 | `docs` | `mkdocs build -f docs/mkdocs.yml --strict`: a broken link or nav entry fails the build. |
 | `structure-floor` | `python3 tools/cas_check.py --ci`, the CAS ratchet (its status uploaded as an artifact). |
@@ -288,9 +291,10 @@ regression that drops one of those totals below 80 % fails the build. The per-se
 
 The TarifGuard console is tested in CI. The `apps/tarifguard/package.json` `test`
 script runs `vitest run && playwright test` (with `test:unit` and `test:e2e` running each half),
-and has done so since the console landed (PR #16, commit `265b2e3`, 2026-06-13). The CI
-`console` job (`.github/workflows/ci.yml`) runs `npm ci`, lint, build, installs Chromium, and
-then the suite, on every push to `main` and every pull request.
+and has done so since the console landed (PR #16, commit `265b2e3`, 2026-06-13). In CI
+(`.github/workflows/ci.yml`, on every push to `main` and every pull request) the job
+`console-checks` runs lint, build and the Vitest half, `console-e2e` runs the Playwright half in
+four shards, and the required check `console` passes only when every part did.
 
 The suite is **40 Vitest tests across six files** plus a **Playwright end-to-end
 smoke**. The component tests assert the brand visual law: that frozen values render in navy mono

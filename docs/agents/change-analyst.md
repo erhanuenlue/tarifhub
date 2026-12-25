@@ -14,16 +14,20 @@ files after three days, and outside `~/Documents`, where sync can offload files.
 needs the uv cache or network access. To rebuild explicitly run `scripts/analyst repair`.
 
 ```bash
-scripts/analyst python -m pytest tools/commentary_rag -q
+scripts/analyst python -m pytest tools/commentary_rag -n 4 --dist loadfile -q
 uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
 ```
 
 - The suite needs `--extra trace` beside `--extra ai` and `--extra dev` (the helper installs all three):
   `test_analyst_api.py` imports OpenTelemetry, which only that extra installs.
+- `-n 4 --dist loadfile` (pytest-xdist) runs the suite in four worker processes; a test file stays whole in one worker. CI
+  does the same on three runners with a third of the files each (`commentary-tests`). Without the two options the same
+  tests run in one process. An environment built before 25 December 2026 answers `unrecognized arguments: -n`: run
+  `scripts/analyst repair` once.
 - The run stops before the first test when the `anthropic` client, `pytest-socket` or poppler's `pdftotext` is missing.
-  Each test runs with Python sockets blocked (Unix sockets excepted).
-- CI (job `commentary-rag`) fails on any skipped test and on any `test_*.py` under `tools/commentary_rag` that ran no
-  test. Check the same locally with `-rs --junitxml=<file>` and read the suite attributes.
+  Each test runs with Python sockets blocked (Unix sockets excepted), in every worker process.
+- CI (the required check `commentary-rag`) fails when a part failed, on any skipped test and on any `test_*.py` under
+  `tools/commentary_rag` that ran no test. Check the same locally with `-rs --junitxml=<file>` and read the suite attributes.
 
 ## Start
 

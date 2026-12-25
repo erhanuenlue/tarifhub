@@ -122,14 +122,19 @@ jobs:
           PY
 
   # The BAG commentary RAG pilot (tools/commentary_rag, ADR-025) lives outside every service, so
-  # the per-service loop above never collects it. Its own runner keeps the ingestion `ai` extra
+  # the per-service loop above never collects it. Its own runners keep the ingestion `ai` extra
   # (the locked anthropic client) out of the dev-only service environments. No secret is passed:
   # the provider is a mocked HTTP transport, the embedder a stand-in, and HF_HUB_OFFLINE refuses
-  # any model download. The junit check fails the job if a test is skipped or a test file was
-  # not collected (the suite also refuses to start without anthropic, pytest-socket or pdftotext,
-  # and blocks every Python socket but Unix sockets during each test).
-  commentary-rag:
+  # any model download. The suite refuses to start without anthropic, pytest-socket or pdftotext,
+  # and blocks every Python socket but Unix sockets during each test.
+  # Three runners take every third test file each, in four worker processes: each worker loads
+  # conftest.py and with it every guard, and a test file stays whole in one worker. Branch protection
+  # requires the name `commentary-rag`, so the last job carries it and is green only when every part is.
+  commentary-tests:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # a red part does not cancel the others
+      matrix: { part: [1, 2, 3] }
     env:
       UV_FROZEN: "1"
       HF_HUB_OFFLINE: "1"
@@ -139,45 +144,145 @@ jobs:
       - name: Poppler (pdftotext reads the generated test PDFs)
         run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
       - name: Lint + offline tests of the commentary pilot (ingestion lockfile, ai + dev extras)
+        env: { PART: "${{ matrix.part }}", PARTS: "${{ strategy.job-total }}" }
         run: |
           (cd services/ingestion && uv sync --quiet --frozen --extra ai --extra dev --extra trace)
           uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
-          uv run --project services/ingestion --no-sync python -m pytest tools/commentary_rag -q -rs --junitxml="$RUNNER_TEMP/commentary-rag.xml"
-          python3 - "$RUNNER_TEMP/commentary-rag.xml" tools/commentary_rag <<'PY'
+          # both file names pytest collects by default
+          files=$(git ls-files -- ':(glob)tools/commentary_rag/**/test_*.py' ':(glob)tools/commentary_rag/**/*_test.py' \
+            | awk -v part="$PART" -v parts="$PARTS" 'NR % parts == part % parts')
+          uv run --project services/ingestion --no-sync python -m pytest $files -n 4 --dist loadfile -q -rs --junitxml="$RUNNER_TEMP/commentary-$PART.xml"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: commentary-junit-${{ matrix.part }}
+          path: ${{ runner.temp }}/commentary-${{ matrix.part }}.xml
+          overwrite: true
+
+  commentary-rag:
+    needs: commentary-tests
+    # GitHub reports a skipped job as success: without always() a red part would skip this job.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part ended with success
+        env: { TESTS: "${{ needs.commentary-tests.result }}" } # success only when every part succeeded
+        run: |
+          echo "commentary-tests: $TESTS"
+          [ "$TESTS" = success ]
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v8
+        with: { pattern: commentary-junit-*, path: reports, merge-multiple: true }
+      - name: The parts together ran every test file, no test twice and none skipped
+        run: |
+          python3 - reports tools/commentary_rag <<'PY'
           import collections
           import pathlib
           import sys
           import xml.etree.ElementTree as ET
-          suite = ET.parse(sys.argv[1]).getroot()
-          suite = suite if suite.tag == "testsuite" else suite.find("testsuite")
-          tests, skipped = int(suite.get("tests")), int(suite.get("skipped"))
-          per_file = collections.Counter(c.get("classname").rsplit(".", 1)[-1] for c in suite.iter("testcase"))
+          cases, skipped = [], 0
+          for path in sorted(pathlib.Path(sys.argv[1]).glob("*.xml")):
+              suite = ET.parse(path).getroot()
+              suite = suite if suite.tag == "testsuite" else suite.find("testsuite")
+              skipped += int(suite.get("skipped"))
+              cases += [(c.get("classname"), c.get("name")) for c in suite.iter("testcase")]
+          per_file = collections.Counter(classname.rsplit(".", 1)[-1] for classname, _ in cases)
           files = sorted(p.stem for p in pathlib.Path(sys.argv[2]).rglob("test_*.py"))  # split/, z4/, ocr_compare/ too
-          print(f"{tests} pilot tests ran, {skipped} skipped: {dict(sorted(per_file.items()))}")
+          print(f"{len(cases)} pilot tests ran, {skipped} skipped: {dict(sorted(per_file.items()))}")
           missing = [f for f in files if not per_file[f]]
-          if skipped or missing or not tests:
-              sys.exit(f"the pilot suite did not run in full (skipped {skipped}, files without tests {missing})")
+          twice = [case for case, n in collections.Counter(cases).items() if n > 1]
+          if skipped or missing or twice or not cases:
+              sys.exit(f"the pilot suite did not run in full (skipped {skipped}, files without tests {missing}, run twice {twice})")
           PY
 
-  console:
+  # The console's checks run side by side: lint, build and Vitest in one job, the Playwright tests in
+  # four shards, each on its own runner with its own three servers and one worker. Branch protection
+  # requires the name `console`, so the last job carries it and is green only when every part is.
+  console-checks:
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/tarifguard } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: 22 }
-      - name: Lint + build + test (when the console exists)
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:unit
+      - name: The complete list of browser tests, for the job `console`
+        env: { PLAYWRIGHT_JSON_OUTPUT_FILE: "${{ runner.temp }}/list.json" }
+        run: npx playwright test --list --reporter=json
+      - uses: actions/upload-artifact@v7
+        with: { name: console-e2e-list, path: "${{ runner.temp }}/list.json", overwrite: true }
+
+  console-e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # a red shard does not cancel the others
+      matrix: { shard: [1, 2, 3, 4] }
+    defaults: { run: { working-directory: apps/tarifguard } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: npm ci
+      # The browser tests need a browser; install only chromium (with OS deps).
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests of this shard
+        env: { PLAYWRIGHT_JSON_OUTPUT_FILE: "${{ runner.temp }}/shard-${{ matrix.shard }}.json" }
+        run: npx playwright test --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: console-e2e-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.json
+          overwrite: true
+
+  console:
+    needs: [console-checks, console-e2e]
+    # GitHub reports a skipped job as success: without always() a red part would skip this job.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part ended with success
+        env:
+          CHECKS: ${{ needs.console-checks.result }}
+          E2E: ${{ needs.console-e2e.result }} # success only when every shard succeeded
         run: |
-          if [ -f apps/tarifguard/package.json ]; then
-            cd apps/tarifguard
-            npm ci
-            npm run lint
-            npm run build
-            # The Playwright smoke needs a browser; install only chromium (with OS deps).
-            npx playwright install --with-deps chromium
-            npm run test --if-present
-          else
-            echo "console not yet scaffolded — skipping"
-          fi
+          echo "console-checks: $CHECKS, console-e2e: $E2E"
+          [ "$CHECKS" = success ] && [ "$E2E" = success ]
+      - uses: actions/download-artifact@v8
+        with: { pattern: console-e2e-*, path: reports, merge-multiple: true }
+      - name: The shards together ran the complete list, and no further test was skipped
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import pathlib
+          import sys
+          # 27 tests need the pinned amendment PDF, which CI does not have; one only takes screenshots (CAPTURE=1).
+          may_skip = {"original-page-control.spec.ts": 27, "smoke.spec.ts": 1}
+          def specs(suite):
+              yield from suite.get("specs", [])
+              for inner in suite.get("suites", []):
+                  yield from specs(inner)
+          def read(path):
+              return list(specs(json.loads(path.read_text(encoding="utf-8"))))
+          listed = {s["id"]: f'{s["file"]}:{s["line"]} {s["title"]}' for s in read(pathlib.Path("reports/list.json"))}
+          ran = [s for path in sorted(pathlib.Path("reports").glob("shard-*.json")) for s in read(path)]
+          times = collections.Counter(s["id"] for s in ran)
+          # a test that never started has the status "skipped" too
+          skipped = collections.Counter(s["file"] for s in ran for t in s["tests"] if t["status"] == "skipped")
+          retried = [s["title"] for s in ran for t in s["tests"] if len(t["results"]) > 1]
+          print(f"{len(listed)} browser tests listed, {len(ran)} in the shards, {sum(skipped.values())} of them skipped: {dict(skipped)}")
+          print(f"{len(retried)} needed a retry: {retried}")
+          problems = {
+              "missing": [name for i, name in listed.items() if not times[i]],
+              "not in the list": [s["title"] for s in ran if s["id"] not in listed],
+              "run twice": [name for i, name in listed.items() if times[i] > 1],
+              "skipped beyond the known ones": {f: n for f, n in skipped.items() if n > may_skip.get(f, 0)},
+          }
+          if not listed or any(problems.values()):
+              sys.exit(f"the browser tests did not run in full: {problems}")
+          PY
 
   # Cockpit build-machinery tests (C-01..C-04). stdlib-only cockpit code, no uv. Guarded like
   # `console`: green (skips) until cockpit d0 creates tests/cockpit, then runs the fitness-function
