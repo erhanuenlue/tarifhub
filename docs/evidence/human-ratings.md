@@ -57,6 +57,10 @@ liest er einen Satz seither als Beschreibung, den er am 20. Dezember als Grund f
 zu den Kurzfassungen (Eintrag 34): 12 ja, 1 Fassung B, 1 beide und 2 nein. Für beide abgelehnten Texte schrieb er selbst einen Ersatz, und nur
 dieser erscheint.
 
+**Für die Messung der Suche markierte Erhan die Belege.** Am 24. und 25. Dezember bestimmte er zu 40 Fragen mit 70 Belegsätzen (Eintrag 35) und
+zu 39 Fragen mit 73 Belegsätzen (Eintrag 36), welche Sätze des Kommentars eine Antwort braucht. Beide Sätze waren eingefroren, bevor eine Suche sie sah.
+An ihnen misst die [Suchmessung](2026-12-25-search-questions/README.md), welche Rangfolge die Belege findet.
+
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
 (Eintrag 9).
@@ -109,6 +113,9 @@ Alle anderen Einträge betreffen Entwicklung, Produkt, Trainingsdaten oder Quell
 waren vor dem Lauf eingefroren. Sie fragen aber nach denselben zwei Kommentaren von 2026, mit denen entwickelt wurde, und
 sind kein unabhängiger Test.
 
+Auch die Fragen der Einträge 35 und 36 waren vor der ersten Suche eingefroren. Sie stammen aus sechs Kommentaren, die für die Entwicklung
+offen sind, und gehören nicht zu Z4.
+
 ## Übersicht
 
 Drei Zahlen hintereinander bedeuten belegt, teilweise und nicht belegt. Einige Bögen schreiben «unbelegt» statt «nicht
@@ -151,6 +158,8 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher | Produkt |
 | 33 | 24. Dez. | Nachtrag zu den fünf Fragen, die nicht «ja» hatten | 8 Fragen zu 38 Positionen | 8 ja, 0 nein, 0 unsicher | Produkt |
 | 34 | 25. Dez. | Bogen zu den Kurzfassungen am Anfang der Antworten, mit eigenen Formulierungen | 16 Fragen zu 167 Positionen | 12 ja, 1 Fassung B, 1 beide, 2 nein | Produkt |
+| 35 | 24. Dez. | Suchfragen und ihre Belegsätze, Satz A | 40 Fragen mit 70 Belegsätzen | 28 Entwürfe: 14 übernommen, 14 präzisiert; bei 8 der 28 die Belegsätze korrigiert | Entwicklung |
+| 36 | 25. Dez. | Suchfragen und ihre Belegsätze, Satz B | 39 Fragen mit 73 Belegsätzen | 28 übernommen, 11 umformuliert, 0 gestrichen; 36 ganz beantwortet, 3 nicht ganz | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -1029,6 +1038,44 @@ Erhan.
   späteren Antwort. Der Hinweis zu 6299.50 aus P16 ersetzt den aus N4 in Eintrag 33.
 - **Grenzen:** Ein Bewerter, der das System baut und einen Teil der Texte selbst formulierte. Er gab Formen und Sätze frei, nicht jede Antwort einzeln.
 
+## Die Fragen für die Suchmessung
+
+### 35 · 40 Suchfragen, Satz A (24. Dezember 2026)
+
+- **Datei:** [die eingefrorenen Fragen mit seinen Belegsätzen](2026-12-25-search-questions/set-a.json),
+  [seine Antworten, unverändert](2026-12-25-search-questions/export-a.json),
+  [seine Nachricht im Wortlaut](2026-12-25-search-questions/message-a.md) und die
+  [Evidenzseite](2026-12-25-search-questions/README.md). Bogen `questions-32986d1a8b5a`.
+- **Umfang:** 40 Fragen mit 70 Belegsätzen in 29 Abschnitten aus sechs Kommentaren des BAG, von Juli 2022 bis Juli 2026.
+- **Kriterien:** Welche Sätze des Abschnitts braucht eine vollständige Antwort? Zu den Entwürfen dazu: Bleibt die Frage, wird sie präzisiert oder gestrichen?
+- **Ergebnis:** 28 Entwürfe: 14 übernommen, 14 präzisiert. Die 12 übrigen Fragen kamen mit seinem Bogen dazu.
+- **Herkunft:** «28 Fragen hat Claude entworfen und Erhan geprüft: 14 übernommen, 14 präzisiert. 12 Fragen sind mit KI formuliert. Die Belegsätze aller 40
+  hat Erhan markiert, bei 8 der 28 hat er den Entwurf korrigiert.» Korrigiert hat er sie bei acht Fragen (q01, q03, q04, q13, q17, q19, q22, q28).
+- **Folge:** An seinen Markierungen misst die Suchmessung drei Rangfolgen und das Nachschlagen der Position.
+- **Grenzen:** Ein Bewerter, der das System baut. Alle Fragen begannen als Text eines Modells. Ein anderer Satz mit demselben Inhalt zählt als Fehlen.
+  Bei den 28 Entwürfen beantwortete er, ob die Belegsätze genügen, und sagte bei allen ja. Bei den 12 anderen stand diese Frage nicht auf dem Bogen.
+
+### 36 · 39 Suchfragen, Satz B (25. Dezember 2026)
+
+- **Datei:** [die eingefrorenen Fragen mit seinen Belegsätzen](2026-12-25-search-questions/set-b.json),
+  [seine Antworten, unverändert](2026-12-25-search-questions/export-b.json),
+  [seine Nachricht im Wortlaut](2026-12-25-search-questions/message-b.md) und die
+  [Evidenzseite](2026-12-25-search-questions/README.md). Bogen `questions2-a4b85d43c66b`.
+- **Umfang:** 39 Fragen mit 73 Belegsätzen, je eine zu 39 Abschnitten derselben sechs Kommentare. 28 davon nennen keine Position.
+- **Kriterien:** Bleibt die Frage, wird sie umformuliert oder gestrichen? Welche Sätze braucht die Antwort, und beantworten sie die Frage ganz?
+- **Ergebnis:** 28 übernommen, 11 umformuliert, 0 gestrichen; 36 ganz beantwortet, 3 nicht ganz. Seine Bemerkungen zu den drei im Wortlaut:
+
+| Frage | Bemerkung |
+|---|---|
+| n02 | Der Text nennt nur eine teilweise Ergänzung beim FDG-PET. Welche zusätzliche Information die Liquoruntersuchung liefert, bleibt offen. |
+| n09 | Für die Umsetzung im Laborkatalog fehlt der eindeutige neue Wortlaut der Bezeichnung. Nur bei «Resultat» steht der genaue Wechsel von «positiv» zu «qualitativ». |
+| n29 | Facharzttitel und Links ändern sich per 1. Januar 2026. Ein Abgleich des eigenen Katalogs ist sinnvoll. Eine Prüfpflicht für das Labor nennt der Abschnitt nicht. |
+
+- **Herkunft:** «39 Fragen hat Claude am 25. Dezember 2026 entworfen und Erhan geprüft: 28 übernommen, 11 umformuliert, keine gestrichen. Die Belegsätze hat
+  Erhan markiert, bei 12 Fragen hat er die vorgeschlagene Auswahl erweitert.» Die Auswahl hat er bei 12 Fragen erweitert, von 59 auf 73 Sätze.
+- **Folge:** Die 36 ganz beantworteten Fragen zählen in der Suchmessung mit, die drei anderen beschreibt sie nur in Worten.
+- **Grenzen:** wie in Eintrag 35. Jede Frage gehört zu einem der 39 Abschnitte, die auch die Messung als Einheit nimmt, und 29 davon kommen schon in Satz A vor.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -1068,6 +1115,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 34 legt mit P5 die Frage F05 aus Eintrag 32 noch einmal vor und löst mit P16 den Hinweis N4 aus Eintrag 33 ab. Die Sätze seiner Fragen P1 bis P3,
   P7 und P9 hatte er vorher nie auf einem Freigabebogen.
 - Zu einem Teil der Sätze aus Eintrag 32 hatte er in Eintrag 30 schon geurteilt, ob sie ein Grund oder eine Beschreibung sind.
+- Die Einträge 35 und 36 haben keine Frage gemeinsam, aber 29 Abschnitte. Sie betreffen auch Abschnitte aus dem Kommentar vom Juli 2026, zu denen er in den Einträgen 17 und
+  30 bis 34 Sätze beurteilte. Hier entschied er, welche Sätze eine Frage braucht, nicht, ob das Produkt sie zeigen darf.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -1095,15 +1144,16 @@ Fachexperte hat nichts davon beurteilt.
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
+| 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
 
 **Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 bis 34 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
-Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
+Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung und die drei Bögen der Einträge 32 bis 34, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34 und die zwei Exporte der Einträge 35 und 36, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

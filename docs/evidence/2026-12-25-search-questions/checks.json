@@ -1,0 +1,147 @@
+{
+ "schema": "search-questions-checks/1",
+ "written": "2026-12-25T16:20:24+00:00",
+ "environment": {
+  "git_head": "ac3781f9e005dc87d6e813b8e5a46a3a501f6077",
+  "platform": "macOS-15.8.3-arm64-arm-64bit-Mach-O",
+  "python": "3.13.12",
+  "pdftotext": "pdftotext version 26.02.0",
+  "packages": {
+   "transformers": "5.25.1",
+   "tokenizers": "0.23.3",
+   "sentence-transformers": "5.6.1",
+   "torch": "2.12.0",
+   "huggingface-hub": "2.8.0"
+  },
+  "device": "mps:0",
+  "embedding_model": "intfloat/multilingual-e5-large@3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "reranker": "BAAI/bge-reranker-v2-m3@953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+  "rerank_top_n": 20,
+  "token_budget": 256
+ },
+ "naming_rule_equals_product": {
+  "question_and_section_pairs": 406
+ },
+ "text_comparison_on_development_cases": {
+  "marked_texts": 15
+ },
+ "query_tokens_largest": 239,
+ "query_tokens_limit": 512,
+ "reranker_pairs": {
+  "passages": {
+   "pairs": 1385,
+   "tokens_largest": 488,
+   "over_its_limit_of_512": 0
+  },
+  "product_passages": {
+   "pairs": 1445,
+   "tokens_largest": 887,
+   "over_its_limit_of_512": 16
+  }
+ },
+ "sets": {
+  "passages_per_edition": {
+   "2022-07-01": 17,
+   "2023-07-01": 8,
+   "2024-07-01": 20,
+   "2025-07-01": 10,
+   "2026-01-01": 11,
+   "2026-07-01": 29
+  },
+  "product_passages_per_edition": {
+   "2022-07-01": 17,
+   "2023-07-01": 8,
+   "2024-07-01": 20,
+   "2025-07-01": 12,
+   "2026-01-01": 12,
+   "2026-07-01": 31
+  },
+  "questions": {
+   "set_a": 40,
+   "set_b_main": 36,
+   "described_only": [
+    "n02",
+    "n09",
+    "n29"
+   ]
+  },
+  "sections": 39,
+  "sections_of_set_a": 29,
+  "sections_with_one_two_three_questions": [
+   12,
+   17,
+   10
+  ],
+  "sections_where_10_can_differ": 31,
+  "sentences": {
+   "set_a": 70,
+   "set_b_main": 68
+  },
+  "several_sentences": {
+   "set_a": 21,
+   "set_b_main": 23
+  },
+  "all_in_one_passage": 65,
+  "in_two_passages": {
+   "q01": [
+    "2022-07-01/p3/s2.1/1",
+    "2022-07-01/p3/s2.1/2"
+   ],
+   "q03": [
+    "2022-07-01/p4/s2.3/1",
+    "2022-07-01/p4/s2.3/2"
+   ],
+   "q06": [
+    "2022-07-01/p5/s2.5/1",
+    "2022-07-01/p5/s2.5/2"
+   ],
+   "q17": [
+    "2024-07-01/p4/s2.4/2",
+    "2024-07-01/p4/s2.4/3"
+   ],
+   "q28": [
+    "2026-07-01/p4/s2.3/1",
+    "2026-07-01/p4/s2.3/2"
+   ],
+   "q40": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "n03": [
+    "2022-07-01/p4/s2.3/1",
+    "2022-07-01/p4/s2.3/3"
+   ],
+   "n14": [
+    "2024-07-01/p3/s2.1/1",
+    "2024-07-01/p3/s2.1/2"
+   ],
+   "n21": [
+    "2025-07-01/p3/s2.1/2",
+    "2025-07-01/p3/s2.1/3"
+   ],
+   "n34": [
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "n35": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4"
+   ]
+  },
+  "in_more_passages": {},
+  "split_sentences": [
+   "n34 S7"
+  ],
+  "more_than_one_place_in_own_section": [],
+  "same_words_in_another_section": [
+   "q36 S7",
+   "q40 S3",
+   "n36 S4",
+   "n29 S6"
+  ],
+  "sentences_the_sections_hold_but_no_passage": [
+   "2026-07-01 2.3 F1"
+  ],
+  "marked_sentences_found_in_the_product_cut": 143
+ }
+}
