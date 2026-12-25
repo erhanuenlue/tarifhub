@@ -15,12 +15,15 @@ from Erhan's answers beside the committed copy of what the section reader shows,
 pasted, the key of the sheet and the logged answers of the second check. Entries 32 and 33 are counted from
 his answers to the two sheets of 24 December, entry 34 from the one of 25 December and his message, each file only with the
 SHA-256 it was handed over with; his remarks stand on the page word for word. Of entry 34 the texts he worded himself are looked
-for in his message and in the approvals file, and the two he refused stand there as refused.
+for in his message and in the approvals file, and the two he refused stand there as refused. Entry 16 has an addendum: the
+log of the three passes over its 51 statements is counted here with code of its own and compared with results.json, and
+results.json with the addendum, with the tables and the drawing of the evidence page and with that page's sentences.
 """
 
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
 import re
 import subprocess
@@ -43,6 +46,7 @@ READER = EVIDENCE / "2026-12-24-section-reader"
 SWITCH = EVIDENCE / "2026-12-24-local-model-switch"
 CHANGED = EVIDENCE / "2026-12-24-all-changed-positions"
 SHORT = EVIDENCE / "2026-12-25-short-answers"
+CAUSAL = EVIDENCE / "2026-12-25-causal-judges"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -277,6 +281,173 @@ def entry_16():
         c = Counter(marks[i] for i in groups[group])
         yield SECTION, f"| {label} | {c.total()} | {c['belegt']} | {c['teilweise']} | {c['nicht belegt']} |"
     yield SECTION, f"{remarks} von {len(sheet)} Zeilen tragen eine Bemerkung"
+    results = causal_log(CAUSAL)
+    tables, rows = results["tables"], results["rows"]
+    of = lambda check, name, said: "{}, {} und {}".format(*tables[check][name][said])  # noqa: E731
+    for label, name in (("nur die falschen Gründe", "false"), ("alle nicht voll belegten", "not_fully_supported")):
+        n = tables["first"][name]["of"]
+        both, luna, astra, all_ = (of(c, name, "accepted") for c in ("first", "luna", "astra", "product"))
+        yield OPENING, (
+            f"| Eintrag 16, {label} | erste Prüfung, drei Durchgänge | {n} Aussagen | {both} von {n}, luna allein {luna}, "
+            f"astra allein {astra}; mit V1b {all_} von {n} |"
+        )
+    false = [i for i, r in rows.items() if r["group"] != "control"]
+    alone = len(results["code_alone_withholds"])
+    same("entry 16: the code alone withholds no control", set(results["code_alone_withholds"]) <= set(false), True)
+    yield SECTION, f"| Code allein | {len(false) - alone} | 0 |"
+    named = {"luna": "luna allein", "astra": "astra allein", "first": "erste Prüfung, luna und astra", "second": "zweite Prüfung V1b", "product": "alle Prüfungen zusammen"}
+    for check, label in named.items():
+        yield SECTION, f"| {label} | {of(check, 'false', 'accepted')} | {of(check, 'control', 'withheld')} |"
+    missing = [n for c in tables.values() for s in c.values() for n in (*s["no_verdict"], *s["a_model_gave_no_verdict"])]
+    same("entry 16: every call gave a verdict", (set(missing), results["no_verdicts"]), ({0}, []))
+    same("entry 16: none of the false reasons passes all checks", tables["product"]["false"]["accepted_in_any_pass"], 0)
+    single = [i for i in false if any("accepted" in rows[i][c] for c in ("luna", "astra", "second"))]
+    yield SECTION, f"nahm {len(single)} der {len(false)} mindestens einmal an"
+    (weak,) = {*tables["product"]["not_fully_supported"]["accepted"]}
+    yield SECTION, f"nahmen alle Prüfungen zusammen in jedem Durchgang {weak} an, eine Kontrolle"
+    held = Counter(r["verdict"] for r in rows.values() if r["group"] == "control" and set(r["product"]) == {"withheld"})
+    yield SECTION, f"Von den {held.total()} zurückgehaltenen Kontrollen hatte er {held['belegt']} voll und {held['teilweise']} teilweise belegt gefunden"
+
+
+CAUSAL_CHECKS = ("luna", "astra", "first", "second", "product")
+
+
+def causal_log(folder: Path) -> dict:
+    """What the log of the 51 says, counted here from its lines and compared with results.json: one final line per
+    row, check and pass, every line bound to the plan, the rows and the script beside it, one commit."""
+    held = {r["id"]: r for r in data(folder / "cases.json")["rows"]}
+    sheet = blocks(text(HERE / "causal-support-sheet-erhan.md"), r"b\d+")
+    groups = {i: g for g, ids in data(HERE / "causal-support-key.json")["groups"].items() for i in ids}
+    same("entry 16: rows, group and verdict of the cases and the sheet", {i: (r["group"], r["verdict"]) for i, r in held.items()},
+         {i: (groups[i], one(r"^Urteil: *(.+)$", b)) for i, b in sheet.items()})
+    logs = {n: [json.loads(line) for line in text(folder / f"raw/{n}.jsonl").splitlines()] for n in ("started", "first", "second")}
+    files = {"plan": folder / "plan.md", "cases": folder / "cases.json", "script": folder / "scripts/causal.py"}
+    pins = {f"{n}_sha256": hashlib.sha256(f.read_bytes()).hexdigest() for n, f in files.items()}
+    lines = [line for log in logs.values() for line in log]
+    same("entry 16: the plan, the rows and the script of the log", {k: {line[k] for line in lines} for k in pins}, {k: {v} for k, v in pins.items()})
+    commits = {line["commit"] for line in lines}
+    final = {n: {(e["pass"], e["row"]): e for e in logs[n] if e["final"]} for n in ("first", "second")}
+    asked = sorted((p, i) for p in (1, 2, 3) for i in held)
+    for name, found in final.items():
+        same(f"entry 16: one final line per row and pass, {name}", (sorted(found), sum(e["final"] for e in logs[name])), (asked, len(asked)))
+    said = {c: {i: [] for i in held} for c in CAUSAL_CHECKS}
+    silent = {c: {i: [] for i in held} for c in CAUSAL_CHECKS}
+    for number, i in asked:
+        early, late, code = final["first"][number, i]["judges"], final["second"][number, i], held[i]["code"]
+        read = {n: early[n]["verdict"]["relation"] for n in ("luna", "astra")}
+        now = {n: {None: "no verdict", "supports": "accepted"}.get(r, "withheld") for n, r in read.items()}
+        both = set(read.values())
+        now["first"] = "accepted" if both == {"supports"} else "no verdict" if None in both and "contradicts" not in both else "withheld"
+        now["second"] = "accepted" if late["released"] else "no verdict" if late["cause"] == "judge_no_verdict" else "withheld"
+        # the code reads a value of the brief before the models and whose reason a passage gives after them
+        steps = [now["first"], now["second"], "accepted" if code["released"] else "withheld"]
+        before = code["cause"] == "brief_unconfirmed"
+        now["product"] = "withheld" if before else next((s for s in steps if s != "accepted"), "accepted")
+        none = {n: now[n] == "no verdict" for n in ("luna", "astra", "second")}
+        none["first"] = none["luna"] or none["astra"]
+        none["product"] = not before and (none["first"] or (now["first"] == "accepted" and none["second"]))
+        for c in CAUSAL_CHECKS:
+            said[c][i].append(now[c])
+            silent[c][i].append(none[c])
+    of = {g: [i for i in held if held[i]["group"] == g] for g in ("wrong_attribution", "wrong_reason", "control")}
+    known = ("on_an_earlier_sheet", "in_the_calibration_set")
+    sets = {
+        **of,
+        "false": of["wrong_attribution"] + of["wrong_reason"],
+        "not_fully_supported": [i for i in held if held[i]["verdict"] != "belegt"],
+        "fully_supported": [i for i in held if held[i]["verdict"] == "belegt"],
+        "control_not_used_before": [i for i in of["control"] if not any(held[i][k] for k in known)],
+        "all": list(held),
+    }
+    tables = {
+        c: {
+            name: {
+                "of": len(ids),
+                **{k: [sum(said[c][i][p] == v for i in ids) for p in range(3)] for k, v in (("accepted", "accepted"), ("withheld", "withheld"), ("no_verdict", "no verdict"))},
+                "a_model_gave_no_verdict": [sum(silent[c][i][p] for i in ids) for p in range(3)],
+                "changed_between_passes": sum(len(set(said[c][i])) > 1 for i in ids),
+                "accepted_in_every_pass": sum(set(said[c][i]) == {"accepted"} for i in ids),
+                "accepted_in_any_pass": sum("accepted" in said[c][i] for i in ids),
+            }
+            for name, ids in sets.items()
+        }
+        for c in CAUSAL_CHECKS
+    }
+    results = data(folder / "results.json")
+    same("entry 16: the tables of results.json and the log", results["tables"], tables)
+    same("entry 16: the rows of results.json and the log", results["rows"], {i: {c: said[c][i] for c in CAUSAL_CHECKS} | {k: held[i][k] for k in ("group", "verdict")} for i in held})
+    same("entry 16: the commit and the files of results.json", results["log"], {"commit": sorted(commits), **pins})
+    same("entry 16: what the code alone withholds", results["code_alone_withholds"], sorted(i for i in held if not held[i]["code"]["released"]))
+    same("entry 16: the cost", results["cost_usd"], round(sum(e["cost_usd"] for n in ("first", "second") for e in logs[n]), 4))
+    quoted = [
+        {
+            "id": i, "passes": [p for p in (1, 2, 3) if said["product"][i][p - 1] == "accepted"],
+            **{k: held[i][k] for k in ("group", "positions", "text", "citations", "verdict", "remark")},
+            "quotes": {str(p): [q["quote"] for q in final["second"][p, i]["quotes"]] for p in (1, 2, 3) if final["second"][p, i]["released"]},
+        }
+        for i in sets["false"] if "accepted" in said["product"][i]
+    ]
+    same("entry 16: the false statements shown", results["false_statements_shown"], quoted)
+    return results
+
+
+def causal_page(results: dict) -> list[str]:
+    """What the evidence page of the addendum says otherwise than results.json and the log: its tables and drawing
+    through its own generator, its sentences here."""
+    spec = importlib.util.spec_from_file_location("causal_page", CAUSAL / "scripts/page.py")
+    made = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(made)
+    page, cases = text(made.PAGE), data(made.CASES)
+    out = [] if made.filled(page, results, cases) == page else ["causal page: a table differs from results.json"]
+    out += [] if text(made.DRAWING) == made.drawing(results, cases) else ["causal page: the drawing differs from results.json"]
+    tables, rows = results["tables"], results["rows"]
+    n, false, control = len(rows), tables["luna"]["false"]["of"], tables["luna"]["control"]["of"]
+    luna, astra = (tables[c]["false"]["accepted"] for c in ("luna", "astra"))
+    code = false - len(results["code_alone_withholds"])
+    held = {c: tables[c]["control"]["withheld"] for c in ("luna", "second", "product")}
+    same("causal page: the same count in every pass", {len({*v}) for v in (luna, *held.values())}, {1})
+    logged = [json.loads(line) for line in text(CAUSAL / "raw/first.jsonl").splitlines()]
+    sure = {(e["row"], j): [] for e in logged for j in ("luna", "astra")}
+    for e in sorted(logged, key=lambda e: e["pass"]):
+        for j in ("luna", "astra"):
+            sure[e["row"], j].append(f"{e['judges'][j]['verdict']['probability']:.2f}")
+    same("causal page: luna on b07 in every pass", len({*sure["b07", "luna"]}), 1)
+    points = [json.loads(line) for line in text(CAUSAL / "raw/second.jsonl").splitlines()]
+    wrong = {i for i, r in rows.items() if r["group"] != "control"}
+    actor = Counter(e["pass"] for e in points if e["row"] in wrong and e["answer"]["pruefpunkte"]["p09_actor"] == "unsupported")
+    same("causal page: the point on who acts in every pass", len({actor[p] for p in (1, 2, 3)}), 1)
+    single = sum(any("accepted" in rows[i][c] for c in ("luna", "astra", "second")) for i in wrong)
+    weak = tables["product"]["not_fully_supported"]
+    (through,) = {phrase for _, phrase in entry_31() if phrase.startswith("in drei Durchgängen")}
+    a, b, c, seven = re.findall(r"\d+", through)
+    texts = len({r["text"] for r in cases["rows"]})
+    drawn = (
+        f"of {false} false statements the code alone lets {code} through, luna {luna[0]}, {luna[1]} and {luna[2]}, "
+        f"astra {astra[0]}, {astra[1]} and {astra[2]}, both together, V1b and the product 0 in every pass"
+    )
+    phrases = {
+        f"accepted none of {false} false reasons, in each of three passes",
+        f"luna {luna[0]} of {false} in every pass, astra {astra[0]}, {astra[1]} and {astra[2]} of {false}",
+        f"Of the {control} controls, whose reason the passage does give, all checks together withheld {held['product'][0]} in every pass",
+        f"{n} statements constructed for",
+        f"{false} with a false reason, {control} controls",
+        f"3 passes, {3 * n} final answers per check, none missing, USD {results['cost_usd']:.2f} at",
+        f"({code} of {false} pass it)",
+        drawn,
+        f"Of {control} controls luna and V1b withhold {held['luna'][0]} each and the product {held['product'][0]} in every pass",
+        f"astra gave it {sure['b15', 'astra'][0]}, {sure['b15', 'astra'][1]} and {sure['b15', 'astra'][2]}",
+        f"luna gave b07 a probability of {sure['b07', 'luna'][0]} in every pass",
+        f"At {actor[1]} of the {false} it also objected",
+        f"For those {actor[1]} this run",
+        f"accepted {single} of these {false} false reasons at least once",
+        f"accepted {weak['accepted'][0]} of the {weak['of']} statements that Erhan did not find fully supported",
+        f"let through {a}, {b} and {c} of {seven} that",
+        f"{n} rows hold {texts} different texts",
+        f"the bound is these {false} statements",
+    }
+    known = " ".join(text(EVIDENCE / "2026-12-18-true-reason.md").split())
+    note = {f"asked about {n} statements built", f"none of the {false} false ones", f"accepted {single} of them at least once"}
+    return out + compare("causal page", phrases, " ".join(page.split())) + compare("known limit", note, known.replace(" > ", " "))
 
 
 def bridge(b: dict) -> tuple[str, str, list[str]]:
@@ -818,6 +989,21 @@ def places(page: str) -> dict:
     return {place: " ".join(content.split()) for place, content in found.items()}
 
 
+def compare(place, phrases: set[str], said: str) -> list[str]:
+    """The phrases that do not stand in ``said``, and what stands there in the same words with another number."""
+    out = []
+    for phrase in sorted(phrases):
+        exact = re.escape(phrase)
+        words = re.sub(r"\d+", r"\\d+", exact)
+        if not re.search(rf"(?<!\d){exact}(?!\d)", said):
+            out.append(f"{place}: the sheets give «{phrase}», the page does not say so")
+        for stated in re.findall(rf"(?<!\d){words}(?!\d)", said):
+            part = re.compile(rf"(?<!\d){re.escape(stated)}(?!\d)")
+            if not any(part.search(counted) for counted in phrases):  # or part of a longer counted phrase
+                out.append(f"{place}: the page says «{stated}», the sheets do not")
+    return out
+
+
 def differences(page: str) -> list[str]:
     expected = defaultdict(set)
     for number, count in ENTRIES.items():
@@ -826,20 +1012,12 @@ def differences(page: str) -> list[str]:
                 expected[place if place in (OPENING, OVERLAP) else (place, number)].add(phrase)
     out, contents = [], places(page)
     for place, phrases in expected.items():
-        for phrase in sorted(phrases):
-            exact = re.escape(phrase)
-            words = re.sub(r"\d+", r"\\d+", exact)
-            if not re.search(rf"(?<!\d){exact}(?!\d)", contents[place]):
-                out.append(f"{place}: the sheets give «{phrase}», the page does not say so")
-            for stated in re.findall(rf"(?<!\d){words}(?!\d)", contents[place]):
-                part = re.compile(rf"(?<!\d){re.escape(stated)}(?!\d)")
-                if not any(part.search(counted) for counted in phrases):  # or part of a longer counted phrase
-                    out.append(f"{place}: the page says «{stated}», the sheets do not")
+        out += compare(place, phrases, contents[place])
     return list(dict.fromkeys(out))
 
 
 def main() -> int:
-    found = differences(text(EVIDENCE / "human-ratings.md"))
+    found = differences(text(EVIDENCE / "human-ratings.md")) + causal_page(data(CAUSAL / "results.json"))
     print(*found, f"{len(ENTRIES)} entries counted, {len(found)} difference(s)", sep="\n")
     return 1 if found else 0
 
