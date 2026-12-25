@@ -214,3 +214,380 @@ def place(text: str, words: Sequence[Span], places: Sequence[Span]) -> Place:
         cut_before=bool(windows) and windows[0][0] > 0,
         cut_after=bool(windows) and windows[-1][1] < len(held),
     )
+
+
+# --------------------------------------------------------------------------- #
+# The entry of a position in the PDF, read by its labels
+# --------------------------------------------------------------------------- #
+
+_HEAD = ("Pos.", "Nr.", "TP", "Bezeichnung", "FB", "AG")
+_END = ("Zugelassene", "Laboratorien")
+# the labels below the head in the order printed; two on one line stand over two columns
+_LABELS = (
+    ("Analysentechnik",),
+    ("Probenmaterial", "Resultat"),
+    ("Anwendungen pro Primärprobe", "Kumulierbarkeit"),
+    ("Limitationen",),
+    ("Bemerkungen",),
+)
+_CENTRED = 12.0  # points a centred cell may begin left of its label (TP, FB)
+_EDGE = 3.0  # points a left-aligned cell may begin left of its label
+_ONE_LINE = 4.0  # points between the middles of the words of one line; the lines stand 12 apart
+_POSITION = re.compile(r"\d{4}\.\d{2}")
+_NS = "{http://www.w3.org/1999/xhtml}"
+
+
+class Unread(Exception):
+    """An entry that is not printed as every other one: nothing is claimed of it."""
+
+
+@dataclass(frozen=True)
+class Printed:
+    """One word of a column: where it stands on its page, and its span in the column's text."""
+
+    word: Word
+    page: int
+    span: Span
+
+
+@dataclass(frozen=True)
+class Column:
+    """What the entry prints under one label: the text line by line, its words, and the label itself with its page."""
+
+    text: str
+    words: tuple[Printed, ...]
+    page: int
+    label: tuple[Word, ...]
+
+    def at(self, place: int) -> Printed | None:
+        """The word that covers this place of the text."""
+        return next((w for w in self.words if w.span[0] <= place < w.span[1]), None)
+
+
+@dataclass(frozen=True)
+class Entry:
+    """One position of chapter 6 as the PDF prints it, whole also where it runs over a page break."""
+
+    position: str
+    columns: Mapping[str, Column]
+
+
+def page_words(data: bytes) -> list[list[Word]]:
+    """The words of every page of the checked PDF bytes with their boxes, as poppler reads them."""
+    result = subprocess.run(["pdftotext", "-bbox", "-", "-"], input=data, capture_output=True, check=False, timeout=180)
+    if result.returncode != 0:
+        raise RuntimeError("pdftotext could not read the list")
+    return [
+        [
+            (w.text or "", float(w.get("xMin")), float(w.get("yMin")), float(w.get("xMax")), float(w.get("yMax")))
+            for w in page.iter(f"{_NS}word")
+        ]
+        for page in ET.fromstring(result.stdout).iter(f"{_NS}page")
+    ]
+
+
+Line = tuple[int, list[Word]]  # its page and its words from left to right
+
+
+def _lines(words: Sequence[Word], page: int) -> list[Line]:
+    out: list[tuple[float, list[Word]]] = []
+    for w in sorted(words, key=lambda w: w[2] + w[4]):
+        middle = (w[2] + w[4]) / 2
+        if out and middle - out[-1][0] <= _ONE_LINE:
+            out[-1][1].append(w)
+        else:
+            out.append((middle, [w]))
+    return [(page, sorted(line, key=lambda w: w[1])) for _, line in out]
+
+
+def _says(line: Line, *words: str) -> bool:
+    return [w[0] for w in line[1]] == list(words)
+
+
+def entries(pages: Sequence[Sequence[Word]]) -> dict[str, Entry | None]:
+    """Every entry by its position; None for one that is not read whole, or stands more than once."""
+    lines = [line for n, words in enumerate(pages, start=1) for line in _lines(words, n)]
+    heads = [i for i, line in enumerate(lines) if _says(line, *_HEAD)]
+    out: dict[str, Entry | None] = {}
+    for start, end in zip(heads, [*heads[1:], len(lines)], strict=True):
+        position = _number(lines[start], lines[start + 1 : end])
+        if position is None:
+            continue  # its position is found in no entry, so it is not compared
+        try:
+            entry = _entry(position, lines[start:end])
+        except Unread:
+            entry = None
+        out[position] = None if position in out else entry
+    return out
+
+
+def _left(line: Line, edge: float) -> list[Word]:
+    return [w for w in line[1] if w[1] < edge]
+
+
+def _between(line: Line, start: float, end: float) -> list[Word]:
+    held = [w for w in line[1] if start <= w[1] < end]
+    if any(w[3] > end + _CENTRED for w in held):
+        raise Unread("a word stands across two columns")
+    return held
+
+
+def _number(head: Line, below: Sequence[Line]) -> str | None:
+    """The one position number under «Pos. Nr.», before the first label."""
+    edge = head[1][2][1] - _CENTRED
+    found = []
+    for line in below:
+        if _says(line, _LABELS[0][0]):
+            break
+        found += [w[0] for w in _left(line, edge)]
+    return found[0] if len(found) == 1 and _POSITION.fullmatch(found[0]) else None
+
+
+def _entry(position: str, lines: Sequence[Line]) -> Entry:
+    """The entry from its head to «Zugelassene Laboratorien», cut at its labels."""
+    ends = [i for i, line in enumerate(lines) if _says(line, *_END)]
+    if not ends:
+        raise Unread("the entry has no end")
+    lines = lines[: ends[0]]
+    at = [0]
+    for labels in _LABELS:
+        found = [i for i, line in enumerate(lines) if _says(line, *" ".join(labels).split())]
+        if len(found) != 1 or found[0] <= at[-1]:
+            raise Unread("a label is missing, stands twice or stands out of its order")
+        at.append(found[0])
+    first, head = lines[0]
+    tariff, name, field = head[2][1] - _CENTRED, head[3][1] - _EDGE, head[4][1] - _CENTRED
+    columns = {
+        TARIFF: _column(head[2:3], first, [(p, _between((p, ws), tariff, name)) for p, ws in lines[1 : at[1]]]),
+        NAME: _column(head[3:4], first, [(p, _between((p, ws), name, field)) for p, ws in lines[1 : at[1]]]),
+    }
+    if any(not w[0].isalpha() or not w[0].isupper() for _, ws in lines[1 : at[1]] for w in ws if w[1] >= field):
+        raise Unread("something else than a field stands under «FB» or «AG»")
+    for labels, start, end in zip(_LABELS, at[1:], [*at[2:], len(lines)], strict=True):
+        page, printed = lines[start]
+        body = lines[start + 1 : end]
+        if len(labels) == 1:
+            columns[labels[0]] = _column(printed, page, body)
+            continue
+        second = len(labels[0].split())
+        edge = printed[second][1] - _EDGE  # where the second label begins
+        columns[labels[0]] = _column(printed[:second], page, [(p, _between((p, ws), 0.0, edge)) for p, ws in body])
+        columns[labels[1]] = _column(printed[second:], page, [(p, [w for w in ws if w[1] >= edge]) for p, ws in body])
+    return Entry(position, columns)
+
+
+def _column(label: Sequence[Word], page: int, lines: Sequence[Line]) -> Column:
+    text, words = "", []
+    for number, line in lines:
+        for i, w in enumerate(line):
+            text += (" " if i else "\n") if text else ""
+            words.append(Printed(w, number, (len(text), len(text) + len(w[0]))))
+            text += w[0]
+    return Column(text, tuple(words), page, tuple(label))
+
+
+@dataclass(frozen=True)
+class PrintedList:
+    """What is read of one PDF of the list: the words of its pages and its entries."""
+
+    pages: Sequence[Sequence[Word]]
+    entries: Mapping[str, Entry | None]
+
+
+def read(data: bytes) -> PrintedList:
+    """The checked bytes of a PDF of the list, read once."""
+    pages = page_words(data)
+    return PrintedList(pages, entries(pages))
+
+
+# --------------------------------------------------------------------------- #
+# The position: its row against its entry
+# --------------------------------------------------------------------------- #
+
+Row = Mapping[str, tuple[str, str | None]]  # per column of the workbook the cell and its stored text (analyst_api._sheet_rows)
+
+
+def _tariff(stored: str | None) -> Decimal | None:
+    """The tax points as the ingestion mapper converts the number of the cell, or as the page prints them."""
+    try:
+        return _to_decimal(float(stored)) if stored else None
+    except ValueError:
+        return None
+
+
+def compared(entry: Entry | None, row: Row | None) -> list[tuple[str, str, Difference]] | None:
+    """The columns of which the two files do not say the same, each with the workbook's text and where the two differ; None
+    where the position cannot be compared whole: the entry not read, the row or a column missing, tax points that are no number."""
+    if entry is None or row is None or any(c not in row or c not in entry.columns for c in (TARIFF, *COLUMNS)):
+        return None
+    book, print_ = _tariff(row[TARIFF][1]), _to_decimal(entry.columns[TARIFF].text)
+    if book is None or print_ is None:
+        return None
+    out = []
+    if book != print_:
+        text = _decimal_text(book) or ""
+        out.append((TARIFF, text, Difference(([(0, len(text))], [(0, len(entry.columns[TARIFF].text))]), ([(0, 1)], [(0, 1)]))))
+    for column in COLUMNS:
+        text = row[column][1] or ""  # a cell the file does not hold is as empty as one it holds without a text
+        found = differing(text, entry.columns[column].text)
+        if found:
+            out.append((column, text, found))
+    return out
+
+
+# --------------------------------------------------------------------------- #
+# What the page is given: each text verbatim, its places that differ, and where each opens
+# --------------------------------------------------------------------------- #
+
+
+@dataclass(frozen=True)
+class File:
+    """A served document of the BAG, with its address there."""
+
+    kind: str
+    edition: str
+    sha256: str
+    url: str | None
+
+
+_MOST_MARKED = 1200  # characters one marked place may name (analyst_api._MAX_FIND_CHARS)
+_SAME_WORDS = 100  # occurrences of equal words on one page that a place can be told from
+
+
+def _on_page(file: File, page: int, find: str, occurrence: int | None) -> ea.SourceRef:
+    return ea.SourceRef(
+        kind=file.kind, label=ea.SOURCE_LABELS[file.kind], edition=file.edition, document_sha256=file.sha256, mode="text",
+        page=page, find=[find] if find else [], occurrence=occurrence, bag_url=f"{file.url}#page={page}" if file.url else None,
+    )
+
+
+def _in_cell(file: File, position: str, cell: str) -> ea.SourceRef:
+    return ea.SourceRef(
+        kind=file.kind, label=ea.SOURCE_LABELS[file.kind], edition=file.edition, document_sha256=file.sha256, mode="cells",
+        position=position, cells=[cell], bag_url=file.url,
+    )
+
+
+def marked(page: Sequence[Word], wanted: Sequence[Word], mark: Mark) -> tuple[str, int] | None:
+    """The words to look for on the page and which of their occurrences to mark, so that the viewer's own marking
+    (analyst_api.mark_text) marks exactly the wanted words and nothing else; None where it cannot."""
+    find = " ".join(w[0] for w in wanted)
+    boxes = {w[1:] for w in wanted if re.search(r"\w", w[0])}  # it marks no sign that stands alone
+    if not boxes or len(find) > _MOST_MARKED:
+        return None
+    for occurrence in range(_SAME_WORDS):
+        found, at = mark(list(page), find, occurrence)
+        if not at:
+            return None
+        if found and set(at) == boxes:
+            return find, occurrence
+    return None
+
+
+def _drawn(shown: Place, source: ea.SourceRef) -> dict:
+    return {
+        "source": source.model_dump(mode="json"),
+        "cut_before": shown.cut_before,
+        "windows": [_plain(window) for window in shown.windows],
+        "cut_after": shown.cut_after,
+    }
+
+
+def _plain(held: Sequence[Part]) -> list[dict]:
+    return [{"text": p.text, "differs": p.differs} for p in held]
+
+
+def _pdf_places(printed: PrintedList, column: Column, found: Difference, file: File, mark: Mark) -> list[dict]:
+    """The places of the PDF. One per page they stand on, since an entry can run over a page break, and one per window where
+    the viewer could not mark all windows of a page at once: each place opens with exactly its own words marked."""
+    words, held = found.words[1], _words(column.text)
+
+    def stands(run: Span) -> int:
+        """Where the run stands in the text; one that holds no word stands at the word before it."""
+        first, last = run
+        return held[first if first < last else max(first - 1, 0)][1] if held else 0
+
+    def source(shown: Place, page: int, wanted: Sequence[Sequence[Word]]) -> ea.SourceRef | None:
+        hit = next((m for one in wanted if (m := marked(printed.pages[page - 1], one, mark))), None)
+        return _on_page(file, page, *hit) if hit else None
+
+    def on(page: int, spans: Sequence[Span]) -> list[Word]:
+        return [w.word for w in column.words if w.page == page and any(s < w.span[1] and w.span[0] < e for s, e in spans)]
+
+    by_page: dict[int, list[Span]] = {}
+    for run in found.places[1]:
+        at = column.at(stands(run))
+        by_page.setdefault(at.page if at else column.page, []).append(run)
+    out = []
+    for page, runs in by_page.items():
+        whole = place(column.text, words, runs)
+        ref = source(whole, page, [on(page, whole.spans)])
+        if ref:
+            out.append(_drawn(whole, ref))
+            continue
+        for start, end in whole.spans or [(0, 0)]:
+            shown = place(column.text, words, [r for r in runs if start <= stands(r) < end or not whole.spans])
+            # its window, else the words that differ, else the label over a column that prints nothing
+            wanted = [on(page, shown.spans), on(page, [w for w in words if start <= w[0] < end]), [] if held else column.label]
+            out.append(_drawn(shown, source(shown, page, wanted) or _on_page(file, page, "", None)))
+    return out
+
+
+def check(position: str, printed: PrintedList | None, row: Row | None, files: tuple[File, File] | None, mark: Mark) -> dict:
+    """One position of the edition's workbook and PDF (``files``): whether it was compared, and every column of which the two
+    do not say the same. Without one of the files, its row or its entry nothing is claimed but that."""
+    found = compared(printed.entries.get(position), row) if printed and files else None
+    if found is None:
+        return {"position": position, "state": NOT_COMPARED, "columns": []}
+    workbook, pdf = files
+    columns = []
+    for name, text, difference in found:
+        column, (words, _) = printed.entries[position].columns[name], difference.words
+        columns.append({
+            "column": name,
+            "workbook": {
+                "text": text,
+                "whole": _plain(parts(text, words)),
+                "places": [_drawn(place(text, words, difference.places[0]), _in_cell(workbook, position, row[name][0]))],
+            },
+            "pdf": {
+                "text": column.text,
+                "pages": sorted({w.page for w in column.words}) or [column.page],  # the whole text can run over a page break
+                "whole": _plain(parts(column.text, difference.words[1])),
+                "places": _pdf_places(printed, column, difference, pdf, mark),
+            },
+        })
+    return {"position": position, "state": COMPARED, "columns": columns}
+
+
+# --------------------------------------------------------------------------- #
+# The one general change of July 2026
+# --------------------------------------------------------------------------- #
+
+_REFERENCE = "Einzig für das ärztliche Praxislaboratorium kann für gewisse, in der Analysenliste bezeichnete Analysen, ein Tarif nach {} festgesetzt werden (Art. 52 Abs. 3 KVG)."
+#: what stands where: the document, its edition, its page, the sentence it has to print, and one it may not print
+GENERAL = (
+    ("full_list_pdf", "2026-01-01", 4, _REFERENCE.format("den Artikeln 46 und 48 KVG"), _REFERENCE.format("Artikel 46 KVG")),
+    ("full_list_pdf", "2026-07-01", 4, _REFERENCE.format("Artikel 46 KVG"), _REFERENCE.format("den Artikeln 46 und 48 KVG")),
+    (
+        "commentary_pdf", "2026-07-01", 8,
+        "In diesem Rahmen wurde Artikel 48 KVG aufgehoben. Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden.",
+        None,
+    ),
+)
+
+
+def general_change(files: ea.Originals, start: str, end: str, changed: int) -> dict | None:
+    """The reference that changed in chapter 1 of the list and belongs to no position, with its three places, or None: each
+    page is read when this is asked, and has to print its sentence once, and the other edition's not at all."""
+    if (start, end) != (GENERAL[0][1], GENERAL[1][1]):
+        return None
+    places = []
+    for kind, edition, page, sentence, other in GENERAL:
+        served = files.document(kind, edition)
+        words = files.words(served[0], page) if served else None
+        if words is None or len(evidence_cut.spelled(words, sentence)) != 1 or (other and evidence_cut.spelled(words, other)):
+            return None
+        places.append({"text": sentence, "source": _on_page(File(kind, edition, *served), page, sentence, 0).model_dump(mode="json")})
+    before, after, commentary = places
+    return {"changed": changed, "before": before, "after": after, "commentary": commentary}

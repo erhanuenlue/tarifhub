@@ -491,7 +491,7 @@ const ChangeIdSchema = z.strictObject({
   to_edition: edition,
 });
 
-const SourceRefSchema = z
+export const SourceRefSchema = z
   .strictObject({
     kind: z.enum(["amendment_pdf", "full_list_pdf", "full_list_xlsx", "commentary_pdf"]),
     label: z.string(),

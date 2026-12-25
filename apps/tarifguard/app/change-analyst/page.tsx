@@ -7,9 +7,12 @@ import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { AGENT_UNREADABLE, type AgentFacts, parseAgentFacts, SEARCH_WAYS, type SearchWay } from "@/lib/agent-search";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
+import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
+import { ListNotices } from "@/components/analyst/ListNotices";
 import { OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
+import { type GeneralChange, type ListCheck, notComparedAll, parseListCheck } from "@/lib/list-check";
 import { ORDER_UNREADABLE, ORDER_WAYS, type OrderFacts, type OrderWay, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 import {
   answersQuestion,
@@ -50,6 +53,10 @@ import {
  * search, for revision 3, in which a model may reorder the sentences of one position and role; the
  * page shows it only if it is the same answer with a higher revision and says exactly what the
  * answer on screen says (sameContent), and states the order's origin either way.
+ * The two files of the list: once an answer is on screen, the page asks in a request of its own whether the BAG's Excel file and
+ * its PDF say the same of the positions asked, and shows below the answer where they do not (ListNotices). The answer never waits
+ * for it and nothing of it enters the answer. A request that fails says that nothing was compared. Below the list of positions
+ * stands the one general change that belongs to no position (GeneralChangeView), only while the API finds it printed.
  * The comparison path where a model writes the answer is the separate, marked page
  * /change-analyst/vergleichsarm, linked below the form.
  */
@@ -75,6 +82,14 @@ function preferred(found: ComparisonInfo[]): string {
   return (found.find((c) => c.current !== false) ?? found[0])?.comparison_key ?? "";
 }
 
+/** Where the two files of the list do not say the same of these positions; without a readable response none was compared. */
+async function checkList(comparison: string, positions: string[]): Promise<ListCheck> {
+  const query = positions.map((p) => "position=" + encodeURIComponent(p)).join("&");
+  const outcome = await call("/api/analyst/comparisons/" + comparison + "/list-check" + (query && "?" + query));
+  const found = outcome.kind === "body" ? parseListCheck(outcome.body, comparison, positions) : null;
+  return found ?? notComparedAll(comparison, positions);
+}
+
 type Phase = "idle" | "building" | "searching" | "ordering" | "done";
 
 export default function ChangeAnalystPage() {
@@ -97,6 +112,9 @@ export default function ChangeAnalystPage() {
   const [orderWay, setOrderWay] = useState<OrderWay>("fest");
   const [order, setOrder] = useState<OrderFacts | null>(null);
   const [orderFailure, setOrderFailure] = useState<string | null>(null);
+  // where the two files of the list do not say the same of the answer's positions; null until that is known
+  const [listCheck, setListCheck] = useState<ListCheck | null>(null);
+  const [general, setGeneral] = useState<GeneralChange | null>(null);
   // the question on screen (every click makes a new one) and the answer it shows
   const ticket = useRef(0);
   const shown = useRef<EvidenceAnswer | null>(null);
@@ -131,6 +149,10 @@ export default function ChangeAnalystPage() {
       if (found && found.comparison_key === key) setList(found);
       else setListTitle(outcome.kind === "problem" ? problemTitle(outcome.status) : UNREADABLE_LIST);
     });
+    setGeneral(null);
+    checkList(key, []).then((found) => {
+      if (live) setGeneral(found.general_change);
+    });
     return () => {
       live = false;
     };
@@ -156,6 +178,7 @@ export default function ChangeAnalystPage() {
     setFacts(null);
     setOrder(null);
     setOrderFailure(null);
+    setListCheck(null);
     setAsked(chosen);
     setFailure(null);
     setSearchFailure(null);
@@ -177,6 +200,9 @@ export default function ChangeAnalystPage() {
     }
     shown.current = base;
     setAnswer(base);
+    void checkList(comparison, base.question.positions).then((found) => {
+      if (mine === ticket.current) setListCheck(found);
+    });
     if (base.search.state !== "ausstehend") {
       setPhase("done");
       return;
@@ -302,6 +328,7 @@ export default function ChangeAnalystPage() {
               Liste der geänderten Positionen: {listTitle}
             </p>
           ) : null}
+          {general ? <GeneralChangeView key={"general-" + key} change={general} onOpen={setOpen} /> : null}
         </div>
         <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="search-way">
           <legend className="block text-xs font-medium text-muted">Suchweg</legend>
@@ -395,6 +422,7 @@ export default function ChangeAnalystPage() {
 
       {answer ? <OrderView facts={order} /> : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
+      {answer && listCheck ? <ListNotices check={listCheck} onOpen={setOpen} /> : null}
 
       {phase === "searching" ? (
         <p className="text-sm text-body" role="status" data-testid="search-running">
@@ -420,6 +448,7 @@ export default function ChangeAnalystPage() {
 
       {open ? <EvidenceSourceViewer source={open} onClose={() => setOpen(null)} /> : null}
       <span hidden data-testid="answer-phase" data-phase={phase} />
+      <span hidden data-testid="list-check-phase" data-phase={listCheck ? "done" : "open"} />
     </div>
   );
 }
