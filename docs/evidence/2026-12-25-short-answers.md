@@ -112,7 +112,8 @@ free of product code. It did not run the whole test suite. It found two gaps, bo
 | a «nein» that a later answer replaced still counted as a decision: without the card of P5 the check stayed silent | a row with a later answer decides nothing any more |
 | the check took the changed positions from the answers: an answer missing altogether was not noticed | the positions come from the two workbooks |
 
-Both have a test that failed before, and both are among the spoils of `prove_rules.py`. No answer changed with the correction. RECHECK_PENDING
+Both have a test that failed before, and both are among the spoils of `prove_rules.py`. No answer changed with the correction. Codex then read the correction once
+more, `d4241b91..872a1f45`, with the same model and effort, and found nothing.
 
 ## Limits
 
