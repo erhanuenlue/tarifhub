@@ -80,7 +80,7 @@ SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
 ```
 
 `npm run lint`, `npm run build` and `npm test` (Vitest tests, one of which starts `npm run dev:mock`,
-+ a Playwright smoke against a mocked API) are the CI gates; see `.github/workflows/ci.yml`. The smoke is fully
++ a Playwright smoke against a mocked API) are the CI gates; CI runs the Playwright half in four shards (`.github/workflows/ci.yml`). The smoke is fully
 offline (a mock serving server + fixture review queue), so it is deterministic and needs no
 live backend. It owns isolated ports: the smoke serves the console on `127.0.0.1:3100` and the mock on
 `127.0.0.1:8799` by default, and never reuses a pre-existing server. Override with
