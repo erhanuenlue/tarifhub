@@ -1,0 +1,471 @@
+{
+ "schema": "search-questions-verdict/2",
+ "sheet": "questions2-a4b85d43c66b",
+ "judge": "Erhan",
+ "exported": "2026-12-25T15:49:29.746Z",
+ "answers": {
+  "n01": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:34:17.314Z"
+  },
+  "n02": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "nein",
+   "text": "",
+   "saetze": [
+    "S5"
+   ],
+   "bemerkung": "Der Text nennt nur eine teilweise Ergänzung beim FDG-PET. Welche zusätzliche Information die Liquoruntersuchung liefert, bleibt offen.",
+   "zeit": "2026-12-25T15:26:55.756Z"
+  },
+  "n03": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:27:19.093Z"
+  },
+  "n04": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Bei welchen Genmutationen ausser BRCA1 und BRCA2 geht man von einem erhöhten Brustkrebsrisiko aus? Seit wann gilt das für die Vorsorge nach KLV?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:27:33.147Z"
+  },
+  "n05": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:27:53.711Z"
+  },
+  "n06": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Welche Begriffe waren beim Probenmaterial für die Enzymtests auf seltene Stoffwechselkrankheiten zu ungenau?",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:01.004Z"
+  },
+  "n07": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:14.177Z"
+  },
+  "n08": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:19.237Z"
+  },
+  "n09": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "nein",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "Für die Umsetzung im Laborkatalog fehlt der eindeutige neue Wortlaut der Bezeichnung. Nur bei «Resultat» steht der genaue Wechsel von «positiv» zu «qualitativ».",
+   "zeit": "2026-12-25T15:28:31.589Z"
+  },
+  "n10": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:41.121Z"
+  },
+  "n11": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S5",
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:54.071Z"
+  },
+  "n12": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S18"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:28:59.554Z"
+  },
+  "n13": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S23"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:29:10.436Z"
+  },
+  "n14": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "bemerkung": "Zum Nutzen für die Kinder gehören auch die frühere verlässliche Diagnose, wenige Fehlalarme, rasche Bestätigung und enge Begleitung. Die Befristung der Vergütung gehört nicht dazu.",
+   "zeit": "2026-12-25T15:29:19.079Z"
+  },
+  "n15": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Gibt es bei spinaler Muskelatrophie im Säuglingsalter schon Medikamente, und übernimmt die Grundversicherung die Kosten?",
+   "saetze": [
+    "S3",
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:29:30.441Z"
+  },
+  "n16": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2",
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:29:42.365Z"
+  },
+  "n17": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Warum braucht es bei manchen Tumoren einen Gentest, bevor wir einen PARP-Hemmer einsetzen?",
+   "saetze": [
+    "S7",
+    "S8"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:29:50.940Z"
+  },
+  "n18": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S18",
+    "S19",
+    "S20",
+    "S21"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:29:59.298Z"
+  },
+  "n19": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:05.457Z"
+  },
+  "n20": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Messen wir beim Ersttrimester-Test zur Abschätzung des Trisomierisikos jetzt anders, oder hat sich nur die Bezeichnung geändert?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:13.211Z"
+  },
+  "n21": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S7",
+    "S9"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:24.108Z"
+  },
+  "n22": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Was war bei der Vorgabe zur Messmethode für Procalcitonin unklar, und auf welche Fachgesellschaft stützt sich das BAG bei der Präzisierung?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:34.213Z"
+  },
+  "n23": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S5",
+    "S6",
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:42.255Z"
+  },
+  "n24": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:49.092Z"
+  },
+  "n25": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wie stand «eine Vergiftung» früher in der italienischen Analysenliste, und wie heisst es jetzt?",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:30:56.976Z"
+  },
+  "n26": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:31:04.698Z"
+  },
+  "n27": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Wie kam der neue Tarif für Procalcitonin zustande, und wie viele Taxpunkte können wir ab Januar 2026 verrechnen?",
+   "saetze": [
+    "S3",
+    "S4",
+    "S5",
+    "S6"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:31:12.927Z"
+  },
+  "n28": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S8"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:31:22.151Z"
+  },
+  "n29": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "nein",
+   "text": "",
+   "saetze": [
+    "S5",
+    "S6"
+   ],
+   "bemerkung": "Facharzttitel und Links ändern sich per 1. Januar 2026. Ein Abgleich des eigenen Katalogs ist sinnvoll. Eine Prüfpflicht für das Labor nennt der Abschnitt nicht.",
+   "zeit": "2026-12-25T15:31:29.402Z"
+  },
+  "n30": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S4"
+   ],
+   "bemerkung": "Satz 1 grenzt die betroffenen Labore ein. Satz 4 nennt den konsekutiven Master und schliesst gleichwertige Life-Sciences-Fächer ein. Gefragt ist nur nach dem Studium.",
+   "zeit": "2026-12-25T15:31:44.262Z"
+  },
+  "n31": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Der Ersttrimestertest zeigt ein erhöhtes Risiko für Präeklampsie. Welche Massnahme zur Vorbeugung nennt das BAG?",
+   "saetze": [
+    "S3",
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:31:55.800Z"
+  },
+  "n32": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S1",
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:32:03.810Z"
+  },
+  "n33": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S7"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:32:14.770Z"
+  },
+  "n34": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S7",
+    "S11",
+    "S12"
+   ],
+   "bemerkung": "Erst die Tabelle ordnet TSH der betroffenen Gruppe zu. Die Gründe gelten für die Gruppe, ein eigener TSH-spezifischer Grund steht hier nicht. Damit enthält der Beleg nun die Positionsnummer.",
+   "zeit": "2026-12-25T15:32:39.796Z"
+  },
+  "n35": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Was kann beim Neugeborenen-Screening für das Labor mehr Büroarbeit verursachen?",
+   "saetze": [
+    "S12",
+    "S13"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:32:50.958Z"
+  },
+  "n36": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S3",
+    "S4"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:32:59.809Z"
+  },
+  "n37": {
+   "fertig": true,
+   "frage_ok": "um",
+   "beleg_ok": "ja",
+   "text": "Welche Untersuchungen sind in der Schweiz bei Leberzirrhose zur Früherkennung eines Leberzellkarzinoms üblich?",
+   "saetze": [
+    "S8"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:33:08.352Z"
+  },
+  "n38": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:33:18.253Z"
+  },
+  "n39": {
+   "fertig": true,
+   "frage_ok": "ja",
+   "beleg_ok": "ja",
+   "text": "",
+   "saetze": [
+    "S2",
+    "S3"
+   ],
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:33:24.822Z"
+  }
+ }
+}

@@ -1,0 +1,1174 @@
+{
+ "schema": "search-questions/2",
+ "sheet": "questions2-a4b85d43c66b",
+ "frozen": "2026-12-25",
+ "export_sha256": "cb9cce1288bd26a0587ea5e99545e9f1fc3cb884e5286d162743f29d098d84bb",
+ "evidence_marked_by": "Erhan",
+ "sentence_ids": "section_reader.sections, commit b936361",
+ "questions": [
+  {
+   "id": "n01",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.1",
+   "section_title": "2.1 Position 3186.10 SARS-Coronavirus-2 (SARS-CoV-2), zusätzlicher Keim",
+   "refused_application": false,
+   "question": "Unser Gerät sucht mehrere Erreger in einem Durchgang. Warum wird das pro Erreger nicht gleich bezahlt wie ein Einzeltest?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 3,
+     "text": "Der Nachweis von Infektionserregern mittels Nukleinsäure-Amplifikation kann sowohl in einem Monoplex-Ansatz erfolgen, d.h. pro Reaktionsansatz wird ein einzelner Erreger nachgewiesen, als auch in einem Multiplex-Ansatz, wobei mehrere Erreger in einem ReaktionsAnsatz nachgewiesen werden."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 3,
+     "text": "Da der Aufwand für den Nachweis eines Erregers innerhalb eines Multiplex-Ansatzes geringer ist als derjenige in einem Monoplex-Ansatz, wird der Erregernachweis, je nach Art des Reaktionsansatzes, unterschiedlich vergütet."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "draft_evidence": [
+    "S2"
+   ]
+  },
+  {
+   "id": "n02",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "1774.00",
+   "designation": "Amyloid Beta 1-42 (Aβ42)",
+   "section": "2022-07-01 2.2",
+   "section_title": "2.2 Änderung der Positionen",
+   "refused_application": false,
+   "question": "Von einer Patientin mit Verdacht auf Demenz gibt es schon ein PET des Gehirns. Was bringt die Untersuchung des Nervenwassers zusätzlich?",
+   "evidence": [
+    {
+     "sentence": "S5",
+     "pdf_page": 3,
+     "text": "Da die Aussagen von Liquormarkern und FDG-PET teilweise überlappend und teilweise ergänzend sind, ist ein schrittweises Vorgehen vorgesehen."
+    }
+   ],
+   "answered_by_evidence": "not whole",
+   "in_main_comparison": false,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "remark": "Der Text nennt nur eine teilweise Ergänzung beim FDG-PET. Welche zusätzliche Information die Liquoruntersuchung liefert, bleibt offen."
+  },
+  {
+   "id": "n03",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.3",
+   "section_title": "2.3 Ergänzung von Methoxytyramin zur Bestimmung von Metanephrinen für die Diagnose und die Behandlung von Phäochromozytomen, Paragangliomen und Neuroblastomen:",
+   "refused_application": false,
+   "question": "Welche Analysen zur Abklärung eines Neuroblastoms wurden angepasst, und ändert sich ihr Preis?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 4,
+     "text": "- Neue Positionen 1563.00 «freie Metanephrine» und 1564.00 «Metanephrine gesamt», - Anpassung der Positionen 1011.00 «5-Hydroxyindolacetat (HIA), 1424.00 «Homovanillinsäure (HVA)», 1489.00 «Katecholamine» und 1742.00 «Vanillinmandelsäure (VMA)» an den aktuellen Stand der Wissenschaft und der Labortechnik. - Streichung der Position 1562.00 «Metanephrin plus Normetanephrin, frei und konjugiert»."
+    },
+    {
+     "sentence": "S6",
+     "pdf_page": 4,
+     "text": "Die Positionen 1011.00, 1424.00, 1489.00 und 1742.00 für die Diagnose von Neuroblastomen werden parallel dazu ohne Tarifänderung aktualisiert."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "draft_evidence": [
+    "S6"
+   ]
+  },
+  {
+   "id": "n04",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.4",
+   "section_title": "2.4 Erweiterung der Indikation der genetischen Positionen, die von der Regelungsänderung der Brustkrebsvorsorge durch bildgebende Untersuchungen gemäss Artikel 12d Buchstabe d KLV betroffen sind, auf präventive Analysen",
+   "refused_application": false,
+   "question": "Bei welchen Genmutationen ausser BRCA1 und BRCA2 geht man von einem erhöhten Brustkrebsrisiko aus? Seit wann gilt das für die Vorsorge nach KLV?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 4,
+     "text": "Per 1. Januar 2021 hat das EDI das Referenzdokument zur Brustkrebsvorsorge in Artikel 12d Buchstabe d Punkt 1 der KLV aktualisiert."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 4,
+     "text": "Demnach gelten die Genmutationen STK11, TP53, PTEN, CDH1 und PALB2 ebenso wie die Genmutationen BRCA 1 und 2 als erhöhte Risikofaktoren für Brustkrebs."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "draft_question": "Welche Gene gelten neben BRCA1 und BRCA2 als erhöhtes Risiko für Brustkrebs, und seit wann steht das so in der Verordnung?"
+  },
+  {
+   "id": "n05",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.5",
+   "section_title": "2.5 Ergänzung des Laborbereichs Klinische Immunologie zu den Positionen",
+   "refused_application": false,
+   "question": "Welche Analysen können Labors für klinische Immunologie nicht mehr abrechnen, und warum nicht?",
+   "evidence": [
+    {
+     "sentence": "S4",
+     "pdf_page": 5,
+     "text": "Da die Positionen 1326.00 «Fibronectin», 1369.00 «Haemopexin», 1422.00 «Homocystein» und 6700.90/6701.90 «Ersttrimester-Test» nicht von diesem Laborbereich durchgeführt werden, werden sie daraus gestrichen."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6"
+  },
+  {
+   "id": "n06",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.6",
+   "section_title": "2.6 Änderung des Analysematerials der Positionen 1901.00 - 1901.40 « Hochspezialisierte biochemische Protein-/Enzymaktivitätsbestimmung für seltene angeborene Stoffwechselkrankheit (Orphan Disease) ».",
+   "refused_application": false,
+   "question": "Welche Begriffe waren beim Probenmaterial für die Enzymtests auf seltene Stoffwechselkrankheiten zu ungenau?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 5,
+     "text": "Der Wortlaut der Rubrik «Analysematerial» der Positionen 1901.00 - 1901.40 wird angepasst, da die Begriffe «humanes Gewebe» und «humane Zellen» Interpretationsspielraum bieten."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "draft_question": "Bei den Enzymtests für seltene Krankheiten liess die Angabe zum Untersuchungsmaterial zu viel offen. Um welche Begriffe ging es?"
+  },
+  {
+   "id": "n07",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 2.7",
+   "section_title": "2.7 Position 1006.00 «Vitamin D»: Einführung von Limitationen",
+   "refused_application": false,
+   "question": "Wann bezahlt die Grundversicherung eine Laboranalyse, die nur der Vorsorge dient?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 5,
+     "text": "Grundsätzlich gelten Laboranalysen, die der Prävention (Artikel 26 des Bundesgesetzes über die Krankenversicherung [KVG]) dienen, nur dann als Pflichtleistung der OKP, wenn sie in der Analysenliste ausdrücklich als Massnahme der Prävention und in Artikel 12d oder 12e der KLV aufgeführt sind."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6"
+  },
+  {
+   "id": "n08",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 3.1",
+   "section_title": "3.1 Position 3147.00 «Poliovirus, Ig»",
+   "refused_application": false,
+   "question": "Warum heisst der Antikörpertest auf Kinderlähmung in der Analysenliste jetzt anders?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 6,
+     "text": "Die Bezeichnung der Position wird an die neue Struktur der Analysenliste, die seit dem 1. Januar 2021 in Kraft ist, angepasst."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6"
+  },
+  {
+   "id": "n09",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 3.2",
+   "section_title": "3.2 Position 3422.00 «Diphtherie-Toxin»",
+   "refused_application": false,
+   "question": "Was müssen wir beim Nachweis des Diphtheriegifts in unserem Laborkatalog anpassen?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 6,
+     "text": "Die Bezeichnung der Position wird angepasst."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 6,
+     "text": "Ebenso die Rubrik «Resultat», wo der Begriff «positiv» durch «qualitativ» ersetzt wird."
+    }
+   ],
+   "answered_by_evidence": "not whole",
+   "in_main_comparison": false,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6",
+   "remark": "Für die Umsetzung im Laborkatalog fehlt der eindeutige neue Wortlaut der Bezeichnung. Nur bei «Resultat» steht der genaue Wechsel von «positiv» zu «qualitativ»."
+  },
+  {
+   "id": "n10",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2022-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2022-07-01 3.3",
+   "section_title": "3.3 Position 3432.00 «Helicobacter pylori» und 3433.00 «Helicobacter pylori, inkl.",
+   "refused_application": false,
+   "question": "Was hat sich bei den Tests auf das Magenbakterium in der Analysenliste geändert?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 6,
+     "text": "13C-Harnstoff» Die Version des Epidemiengesetzes, auf die sich diese Positionen beziehen, wurde aktualisiert."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/eGN04VvYS3vy/kommentar-aenderungen-al-01072022.PDF",
+   "source_sha256": "2e659780506876cde7bcf2265f4b15089d6ba6239b98ab8ffc197e236c40d0a6"
+  },
+  {
+   "id": "n11",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2023-07-01",
+   "position": "3565.00",
+   "designation": "Bakterielle DNA (16S rRNA Gen)",
+   "section": "2023-07-01 2.1",
+   "section_title": "2.1 Neuaufnahme der Positionen 3565.00 und 3566.00 Bakterielle DNA (16S rRNA Gen)",
+   "refused_application": false,
+   "question": "Der Patient bekommt schon Antibiotika, und die Kultur bleibt leer. Kann die PCR trotzdem noch Bakterien finden?",
+   "evidence": [
+    {
+     "sentence": "S5",
+     "pdf_page": 3,
+     "text": "Die bakterielle Breitspektrum-PCR (Bakterielle DNA (16S rRNA Gen)) amplifiziert die DNA von bakteriellen Krankheitserregern."
+    },
+    {
+     "sentence": "S7",
+     "pdf_page": 3,
+     "text": "Im Gegensatz zur Bakterienkultur, welche nur lebende Bakterien nachweisen kann, können mit diesem Verfahren auch Bakterien nachgewiesen werden, die durch eine Antibiotika-Behandlung abgestorben sind oder aus anderen Gründen mit den üblichen Kulturmethoden nicht nachweisbar sind."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+   "source_sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd",
+   "draft_evidence": [
+    "S7"
+   ]
+  },
+  {
+   "id": "n12",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2023-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2023-07-01 2.2",
+   "section_title": "2.2 Position 6605.64 Molekulare Genotypisierung humaner leukozytärer Antigene (HLA)",
+   "refused_application": false,
+   "question": "Was bringt es bei einer Transplantation, wenn Spender und Empfänger gut zusammenpassen?",
+   "evidence": [
+    {
+     "sentence": "S18",
+     "pdf_page": 4,
+     "text": "Ein hoher Kompatibilitätsgrad ermöglicht eine Reduzierung der mit der Transplantation verbundenen Komplikationen, der Transplantatabstossungen und der Rezidive."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+   "source_sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd"
+  },
+  {
+   "id": "n13",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2023-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2023-07-01 2.3",
+   "section_title": "2.3 Position 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung",
+   "refused_application": false,
+   "question": "Wer hat die Corona-Analysen bis Ende 2022 bezahlt, und ab wann galten dafür die Positionen der Analysenliste?",
+   "evidence": [
+    {
+     "sentence": "S23",
+     "pdf_page": 4,
+     "text": "Position 3188.00 SARS-Coronavirus-2 (SARS-CoV-2), Genotypisierung: Änderung betreffend die klinischen Situationen, in denen zu Lasten der OKP verrechnet werden darf 2.3 Da die Kosten der Analysen auf SARS-CoV-2 bis zum 31. Dezember 2022 im Rahmen der Covid-19Verordnung 3 vom Bund übernommen wurden, traten die am 1. Januar 2022 in die AL aufgenommenen Positionen zu SARS-CoV-2 de facto am 1. Januar 2023 (Datum der Aufhebung der Kostenübernahme durch den Bund) in Kraft."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/kTgiv8VUDAIm/kommentar_aenderungen_anh3_010723.pdf",
+   "source_sha256": "3757f895997a631b7d342d0c8e276054acb0eb8331fa9eacf1b05d20da91c0dd"
+  },
+  {
+   "id": "n14",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2024-07-01",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "section": "2024-07-01 2.1",
+   "section_title": "2.1 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "refused_application": false,
+   "question": "Was bringt es den Kindern, dass schwere Immundefekte schon kurz nach der Geburt gesucht werden?",
+   "evidence": [
+    {
+     "sentence": "S3",
+     "pdf_page": 3,
+     "text": "Das Neugeborenen-Screening (NGS) auf SCID führt dank eines klar definierten Screening-Ablaufs zu früheren, zuverlässigen Diagnosen von schweren angeborenen Immundefekten."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 3,
+     "text": "Die Anzahl falschpositiver Resultate wird tief gehalten, Bestätigungstests werden rasch durchgeführt und Betroffene beziehungsweise deren Familien eng begleitet."
+    },
+    {
+     "sentence": "S5",
+     "pdf_page": 3,
+     "text": "Aufgrund der früheren Erkennung der Betroffenen können vorbeugende Massnahmen sowie Therapien früher gestartet werden."
+    },
+    {
+     "sentence": "S6",
+     "pdf_page": 3,
+     "text": "Im Vergleich mit der Zeit vor dem Neugeborenen-Screening auf SCID wird die Prognose durch eine niedrigere Mortalität und Morbidität verbessert."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "draft_evidence": [
+    "S5",
+    "S6"
+   ],
+   "remark": "Zum Nutzen für die Kinder gehören auch die frühere verlässliche Diagnose, wenige Fehlalarme, rasche Bestätigung und enge Begleitung. Die Befristung der Vergütung gehört nicht dazu."
+  },
+  {
+   "id": "n15",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2024-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2024-07-01 2.2",
+   "section_title": "2.2 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "refused_application": false,
+   "question": "Gibt es bei spinaler Muskelatrophie im Säuglingsalter schon Medikamente, und übernimmt die Grundversicherung die Kosten?",
+   "evidence": [
+    {
+     "sentence": "S3",
+     "pdf_page": 3,
+     "text": "In den letzten Jahren haben die ersten spezifischen Behandlungen zu einem Paradigmenwechsel in der Therapie und Betreuung dieser Personen geführt."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 3,
+     "text": "Diese krankheitsmodifizierenden Medikamente werden von der OKP übernommen."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "draft_question": "Gibt es gegen den angeborenen Muskelschwund bei Säuglingen schon Medikamente, und bezahlt sie die Grundversicherung?"
+  },
+  {
+   "id": "n16",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2024-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2024-07-01 2.3",
+   "section_title": "2.3 Position 1649.00 «Retikulozyten, automatisiert»: Erweiterung auf Praxislaboratorien der Hämatologie und medizinischen Onkologie",
+   "refused_application": false,
+   "question": "Ein Patient hat Blutarmut. Was verrät die Zahl seiner jungen roten Blutkörperchen?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 4,
+     "text": "Retikulozyten sind frisch gebildete rote Blutkörperchen."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 4,
+     "text": "Die Menge der Retikulozyten im Blut gibt Aufschlüsse darüber, ob genügend rote Blutkörperchen gebildet werden."
+    },
+    {
+     "sentence": "S3",
+     "pdf_page": 4,
+     "text": "Eine Einschätzung zur Ursache einer Blutarmut erlaubt die Zahl der Retikulozyten im Blut."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "draft_evidence": [
+    "S2",
+    "S3"
+   ]
+  },
+  {
+   "id": "n17",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2024-07-01",
+   "position": "6241.60",
+   "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+   "section": "2024-07-01 2.4",
+   "section_title": "2.4 Positionen 6241.55, 6241.56, 6241.60 «Hereditärer Brust- und Eierstockkrebs,",
+   "refused_application": false,
+   "question": "Warum braucht es bei manchen Tumoren einen Gentest, bevor wir einen PARP-Hemmer einsetzen?",
+   "evidence": [
+    {
+     "sentence": "S7",
+     "pdf_page": 4,
+     "text": "PARP Inhibitoren wirken besonders gut, wenn eine BRCA Genveränderung vorliegt."
+    },
+    {
+     "sentence": "S8",
+     "pdf_page": 4,
+     "text": "Aus diesem Grund ist bei einigen Tumorerkrankungen für den wirksamen Einsatz dieser Medikamente der Nachweis einer BRCA Genveränderung in der Keimbahn oder im Tumor eine Vorbedingung."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "draft_question": "Eine Onkologin möchte einen PARP-Hemmer einsetzen. Warum braucht sie vorher den Gentest?"
+  },
+  {
+   "id": "n18",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2024-07-01",
+   "position": "1314.00",
+   "designation": "Ferritin",
+   "section": "2024-07-01 3.1",
+   "section_title": "3.1 Ferritin-Bestimmung im Praxislaboratorium der Grundversorgung",
+   "refused_application": true,
+   "question": "Ein Praxisgerät misst genau genug. Warum hat man die Analyse nicht einfach für dieses eine Gerät zugelassen?",
+   "evidence": [
+    {
+     "sentence": "S18",
+     "pdf_page": 5,
+     "text": "Die Beschränkung auf einen einzigen Hersteller würde zu einem Monopol einer privaten Organisation und zu einer erheblichen Einschränkung der wirtschaftlichen Freiheit anderer Hersteller von In-vitro-Diagnostika führen."
+    },
+    {
+     "sentence": "S19",
+     "pdf_page": 5,
+     "text": "Die Wettbewerbsneutralität des Staates würde in einem solchen Fall das Vorliegen eines überwiegenden öffentlichen Interesses erfordern."
+    },
+    {
+     "sentence": "S20",
+     "pdf_page": 5,
+     "text": "Beim derzeitigen Stand der technisch-wissenschaftlichen Erkenntnisse lässt sich dies nicht belegen."
+    },
+    {
+     "sentence": "S21",
+     "pdf_page": 5,
+     "text": "Die Durchführung der Analyse auf das Gerät eines einzigen Herstellers zu beschränken ist daher nicht zulässig."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc"
+  },
+  {
+   "id": "n19",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2024-07-01",
+   "position": "1368.00",
+   "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), die schweren angeborenen Immundefekte und Spinale Muskelatrophien",
+   "section": "2024-07-01 3.2",
+   "section_title": "3.2 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "refused_application": true,
+   "question": "Welches Labor in der Schweiz macht das Neugeborenen-Screening?",
+   "evidence": [
+    {
+     "sentence": "S4",
+     "pdf_page": 6,
+     "text": "Das Neugeborenen-Screening wird in der Schweiz im Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich durchgeführt."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc"
+  },
+  {
+   "id": "n20",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2024-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2024-07-01 4.1",
+   "section_title": "4.1 Positionen 6700.90 und 6701.90 «Ersttrimester-Test als pränatale",
+   "refused_application": false,
+   "question": "Messen wir beim Ersttrimester-Test zur Abschätzung des Trisomierisikos jetzt anders, oder hat sich nur die Bezeichnung geändert?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 6,
+     "text": "Risikoabklärung für Trisomie 21, 18 und 13»: Umformulierung der Analysentechnik in der deutschen Version Der Begriff «Biochemische Dosierung» für die Analysentechnik der Positionen 6700.90 und 6701.90 ist nicht gebräuchlich."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 6,
+     "text": "Folglich wird er durch den Ausdruck «Biochemische Bestimmung» ersetzt."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/ZgI8A0wqAPPC/al-kommentar-01072024.pdf",
+   "source_sha256": "3e3e9017c4ae6459656d4c5a799d196918d5a1a8e66d54047ac49b33076454cc",
+   "draft_question": "Wird beim Bluttest auf Trisomien jetzt anders gemessen, oder hat sich nur ein Wort geändert?"
+  },
+  {
+   "id": "n21",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2025-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2025-07-01 2.1",
+   "section_title": "2.1 Position 1368.00 «Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "refused_application": false,
+   "question": "Warum kann das Labor, das in der Schweiz die Neugeborenen testet, seine Kosten nicht mit anderen Analysen oder mehr Proben decken?",
+   "evidence": [
+    {
+     "sentence": "S7",
+     "pdf_page": 3,
+     "text": "Das Neugeborenen-Screening wird in der Schweiz nur im Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich angeboten, welches nur diese Analyse durchführt."
+    },
+    {
+     "sentence": "S9",
+     "pdf_page": 3,
+     "text": "Sie führen aber auch dazu, dass zur Überbrückung der Finanzierung bis zum Abschluss des Projektes transAL-2 eine Querfinanzierung durch andere Analysen oder eine Mengenausweitung, da die Analysenmenge an die Geburtenzahl gebunden ist, nicht möglich ist."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "source_sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c"
+  },
+  {
+   "id": "n22",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2025-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2025-07-01 2.2",
+   "section_title": "2.2 Position 1619.00 «Procalcitonin»: Anpassung Analysentechnik",
+   "refused_application": false,
+   "question": "Was war bei der Vorgabe zur Messmethode für Procalcitonin unklar, und auf welche Fachgesellschaft stützt sich das BAG bei der Präzisierung?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 3,
+     "text": "Die Beschränkung der Analysetechnik in Position 1619.00 ist unklar, da der Bezug der sensitiven Methode nicht eindeutig ist."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 3,
+     "text": "Gemäss der Schweizerischen Gesellschaft für Klinische Chemie (SGKC) basiert sie auf der Quantifizierungsgrenze (LoQ)."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "source_sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
+   "draft_question": "Bei einem Entzündungswert verlangt die Liste eine empfindliche Methode. Warum musste das genauer beschrieben werden, und auf welche Fachgesellschaft stützt man sich?"
+  },
+  {
+   "id": "n23",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2025-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2025-07-01 3.1",
+   "section_title": "3.1 Aufnahme von Procalcitonin (PCT) für die Praxislaboratorien der Grundversorgung in die Analysenliste",
+   "refused_application": true,
+   "question": "Wie oft stecken Viren hinter akuten Infekten der unteren Atemwege, und nützen dann Antibiotika?",
+   "evidence": [
+    {
+     "sentence": "S5",
+     "pdf_page": 4,
+     "text": "Akute Infektionen der unteren Atemwege sind ein häufiger Grund für Arztbesuche."
+    },
+    {
+     "sentence": "S6",
+     "pdf_page": 4,
+     "text": "Etwa 70 % dieser Infektionen werden durch Viren verursacht."
+    },
+    {
+     "sentence": "S7",
+     "pdf_page": 4,
+     "text": "In diesen Fällen sind Antibiotika wirkungslos."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "source_sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
+   "draft_evidence": [
+    "S6",
+    "S7"
+   ]
+  },
+  {
+   "id": "n24",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2025-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2025-07-01 4.1",
+   "section_title": "4.1 Positionen 3340.00 und 3341.00 «Nachweis eines bestimmten Bakteriums»:",
+   "refused_application": false,
+   "question": "Unser Labor im Tessin nutzt die italienische Fassung. In welchen Positionen war die Stelle über eine weitere Bakterienkultur falsch geschrieben?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 5,
+     "text": "sprachliche Korrektur der Kumulierbarkeit in der italienischen Version In der italienischen Fassung der Positionen 3340.00 und 3341.00 ist der Teil «una altra cultura bacteriologica» orthographisch nicht korrekt."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "source_sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c"
+  },
+  {
+   "id": "n25",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2025-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2025-07-01 4.2",
+   "section_title": "4.2 Position 1690.00 « Sulfhämoglobin » : sprachliche Korrektur der Limitation in der",
+   "refused_application": false,
+   "question": "Wie stand «eine Vergiftung» früher in der italienischen Analysenliste, und wie heisst es jetzt?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 5,
+     "text": "italienischen Version In der italienischen Fassung der Position 1690.00 ist der Teil «una avvelenamento» orthographisch nicht korrekt."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 5,
+     "text": "Er wird durch «un avvelenamento» ersetzt."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/8dMJK4PMfF-t/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%201.7.2025.pdf",
+   "source_sha256": "ae9e480c177c6e81605bb946320be91a7944c7fb189a09a91edcccce5c5c5a0c",
+   "draft_question": "Wie heisst in der italienischen Fassung der korrigierte Ausdruck für eine Vergiftung, und was stand vorher dort?"
+  },
+  {
+   "id": "n26",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-01-01",
+   "position": "1583.00",
+   "designation": "Okkultes Blut",
+   "section": "2026-01-01 2.1",
+   "section_title": "2.1 Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach",
+   "refused_application": false,
+   "question": "Warum wurde die Altersgrenze für die Darmkrebsvorsorge erhöht?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 3,
+     "text": "Artikel 12e Buchstabe d KLV Das Alter ist ein wichtiger Risikofaktor für Darmkrebs."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "source_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc"
+  },
+  {
+   "id": "n27",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2026-01-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-01-01 2.2",
+   "section_title": "2.2 Position 1619.00 «Procalcitonin»: Tarifrevision",
+   "refused_application": false,
+   "question": "Wie kam der neue Tarif für Procalcitonin zustande, und wie viele Taxpunkte können wir ab Januar 2026 verrechnen?",
+   "evidence": [
+    {
+     "sentence": "S3",
+     "pdf_page": 3,
+     "text": "Aufgrund von Anhaltspunkten, dass die Position 1619.00 übertarifiert ist, hat die Schweizerische Gesellschaft für Klinische Chemie die detaillierten Kosten transparent ausgewiesen."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 3,
+     "text": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP."
+    },
+    {
+     "sentence": "S5",
+     "pdf_page": 3,
+     "text": "Bei dieser Tarifanpassung handelt sich um eine Übergangslösung bis zum Zeitpunkt des Inkrafttretens der im Rahmen des Projekts transAL-2 überarbeiteten Tarife aller Positionen der AL."
+    },
+    {
+     "sentence": "S6",
+     "pdf_page": 3,
+     "text": "Diese Änderung tritt per 1. Januar 2026 in Kraft."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "source_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+   "draft_question": "Für einen Entzündungswert bekommen wir ab Januar 2026 weniger Taxpunkte. Wie kam der neue Tarif zustande, und wie hoch ist er?",
+   "draft_evidence": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "id": "n28",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-01-01",
+   "position": "3489.00",
+   "designation": "Dermatophyten",
+   "section": "2026-01-01 2.3",
+   "section_title": "2.3 Position 3489.00 Dermatophyten",
+   "refused_application": false,
+   "question": "Wie lange wartet die Ärztin auf das Resultat der PCR, und wie lange wäre es bei einer Kultur?",
+   "evidence": [
+    {
+     "sentence": "S8",
+     "pdf_page": 4,
+     "text": "Die Dermatophyten-PCR liefert innert 24-48h Resultate, ungleich schneller zur Kultur, welche 4-6 Wochen dauern kann."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "source_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc"
+  },
+  {
+   "id": "n29",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-01-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-01-01 3.1",
+   "section_title": "3.1 Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen",
+   "refused_application": false,
+   "question": "Wir haben Facharzttitel und Links aus der Analysenliste in unseren Katalog übernommen. Müssen wir sie für Januar 2026 prüfen?",
+   "evidence": [
+    {
+     "sentence": "S5",
+     "pdf_page": 4,
+     "text": "Weitere redaktionelle Änderungen werden vorgenommen, darunter eine Vereinheitlichung der Facharzttitel, die Angleichung von Rechtszitaten, die Aktualisierung von Krankheitsbezeichnungen, die Aktualisierung und Vereinheitlichung der Links zu Referenzdokumenten, die Vereinheitlichung des Inhaltsverzeichnisses sowie Korrekturen an Rechtschreibung, Grammatik und Formatierung."
+    },
+    {
+     "sentence": "S6",
+     "pdf_page": 4,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ],
+   "answered_by_evidence": "not whole",
+   "in_main_comparison": false,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "source_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+   "draft_evidence": [
+    "S5"
+   ],
+   "remark": "Facharzttitel und Links ändern sich per 1. Januar 2026. Ein Abgleich des eigenen Katalogs ist sinnvoll. Eine Prüfpflicht für das Labor nennt der Abschnitt nicht."
+  },
+  {
+   "id": "n30",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-01-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-01-01 3.2",
+   "section_title": "3.2 Änderung von Artikel 42 KLV aufgrund BAG-Kriterien",
+   "refused_application": false,
+   "question": "Welches Studium braucht jemand neu, um ein Spitallabor oder ein Auftragslabor zu leiten?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 5,
+     "text": "Spitallaboratorien, die für den Eigenbedarf des Spitals Analysen durchführen und Laboratorien, die im Auftrag eines anderen zugelassenen Leistungserbringers neben den Analysen der Grundversorgung weitere Analysen durchführen, sind nur zugelassen, wenn sie unter der Leitung einer spezifisch ausgebildeten Person stehen (Art. 54 Abs. 2 und 3 Bst. a der Verordnung über die Krankenversicherung [KVV; SR 832.102])."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 5,
+     "text": "Neu wird im Weiterbildungsreglement präzisiert (Anpassung per 1. Juli 2024), dass die Hochschulausbildung einen konsekutiven Master-Abschluss in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences umfassen muss."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+   "source_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+   "draft_evidence": [
+    "S4"
+   ],
+   "remark": "Satz 1 grenzt die betroffenen Labore ein. Satz 4 nennt den konsekutiven Master und schliesst gleichwertige Life-Sciences-Fächer ein. Gefragt ist nur nach dem Studium."
+  },
+  {
+   "id": "n31",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2026-07-01",
+   "position": "1779.00",
+   "designation": "Placental Growth Factor (PlGF)",
+   "section": "2026-07-01 2.1",
+   "section_title": "2.1 Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+   "refused_application": false,
+   "question": "Der Ersttrimestertest zeigt ein erhöhtes Risiko für Präeklampsie. Welche Massnahme zur Vorbeugung nennt das BAG?",
+   "evidence": [
+    {
+     "sentence": "S3",
+     "pdf_page": 3,
+     "text": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 3,
+     "text": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "draft_question": "Der Test zeigt bei einer Schwangeren ein erhöhtes Risiko. Welche Vorbeugung nennt das BAG?",
+   "draft_evidence": [
+    "S4"
+   ]
+  },
+  {
+   "id": "n32",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 2.2",
+   "section_title": "2.2 Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+   "refused_application": false,
+   "question": "Wer gibt die Empfehlungen heraus, nach denen wir das Blut vor einer Transfusion untersuchen?",
+   "evidence": [
+    {
+     "sentence": "S1",
+     "pdf_page": 3,
+     "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+    },
+    {
+     "sentence": "S2",
+     "pdf_page": 3,
+     "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "draft_evidence": [
+    "S2"
+   ]
+  },
+  {
+   "id": "n33",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "6260.56",
+   "designation": "Mitochondriale Zytopathien",
+   "section": "2026-07-01 2.3",
+   "section_title": "2.3 Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "refused_application": false,
+   "question": "Wir finden eine Genvariante, deren Bedeutung unklar ist. Macht das neue Referenzdokument dazu genauere Vorgaben?",
+   "evidence": [
+    {
+     "sentence": "S7",
+     "pdf_page": 4,
+     "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+  },
+  {
+   "id": "n34",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "1718.10",
+   "designation": "Thyreotropin (TSH)",
+   "section": "2026-07-01 2.4",
+   "section_title": "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+   "refused_application": false,
+   "question": "Warum wurde gerade der Tarif für das TSH gekürzt?",
+   "evidence": [
+    {
+     "sentence": "S7",
+     "pdf_page": 5,
+     "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende:"
+    },
+    {
+     "sentence": "S11",
+     "pdf_page": 5,
+     "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+    },
+    {
+     "sentence": "S12",
+     "pdf_page": 5,
+     "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": true,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "draft_evidence": [
+    "S11",
+    "S12"
+   ],
+   "remark": "Erst die Tabelle ordnet TSH der betroffenen Gruppe zu. Die Gründe gelten für die Gruppe, ein eigener TSH-spezifischer Grund steht hier nicht. Damit enthält der Beleg nun die Positionsnummer."
+  },
+  {
+   "id": "n35",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 2.5",
+   "section_title": "2.5 Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+   "refused_application": false,
+   "question": "Was kann beim Neugeborenen-Screening für das Labor mehr Büroarbeit verursachen?",
+   "evidence": [
+    {
+     "sentence": "S12",
+     "pdf_page": 6,
+     "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+    },
+    {
+     "sentence": "S13",
+     "pdf_page": 6,
+     "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "draft_question": "Warum macht ein Auftrag für ein Neugeborenes dem Labor mehr Büroarbeit?"
+  },
+  {
+   "id": "n36",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 2.6",
+   "section_title": "2.6 Handbuch zur Analysenliste: Aktualisierung",
+   "refused_application": false,
+   "question": "Gibt es zur Analysenliste ein neues Handbuch, ab wann gilt es, und warum wurde es überarbeitet?",
+   "evidence": [
+    {
+     "sentence": "S3",
+     "pdf_page": 7,
+     "text": "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen."
+    },
+    {
+     "sentence": "S4",
+     "pdf_page": 7,
+     "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+  },
+  {
+   "id": "n37",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, reworded by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 3.1",
+   "section_title": "3.1 GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms",
+   "refused_application": true,
+   "question": "Welche Untersuchungen sind in der Schweiz bei Leberzirrhose zur Früherkennung eines Leberzellkarzinoms üblich?",
+   "evidence": [
+    {
+     "sentence": "S8",
+     "pdf_page": 7,
+     "text": "Die Früherkennung des HCC wird in der Schweiz gemäss Guideline aktuell mittels Ultraschalls +/- der Analyse Alpha-Fetoprotein (AFP, Position 1034.00) bei Menschen mit Leberzirrhose oder -fibrose verschiedener Ursachen gemacht."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "draft_question": "Wie wird Leberkrebs bei Menschen mit einer Leberzirrhose heute früh erkannt?"
+  },
+  {
+   "id": "n38",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 4.1",
+   "section_title": "4.1 Diverse Änderungen",
+   "refused_application": false,
+   "question": "Was fehlte in der deutschen Fassung beim Verweis auf das Medizinalberufegesetz?",
+   "evidence": [
+    {
+     "sentence": "S2",
+     "pdf_page": 8,
+     "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+  },
+  {
+   "id": "n39",
+   "group": "drafted 25 December",
+   "origin": "drafted by Claude, taken over by Erhan",
+   "edition": "2026-07-01",
+   "position": "",
+   "designation": "",
+   "section": "2026-07-01 4.2",
+   "section_title": "4.2 Artikel 28 Absatz 3 KLV",
+   "refused_application": false,
+   "question": "Warum verweist die Analysenliste nicht mehr auf Artikel 48 des Krankenversicherungsgesetzes?",
+   "evidence": [
+    {
+     "sentence": "S2",
+     "pdf_page": 8,
+     "text": "In diesem Rahmen wurde Artikel 48 KVG aufgehoben."
+    },
+    {
+     "sentence": "S3",
+     "pdf_page": 8,
+     "text": "Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden."
+    }
+   ],
+   "answered_by_evidence": "whole",
+   "in_main_comparison": true,
+   "position_in_evidence": false,
+   "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+   "source_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+  }
+ ]
+}
