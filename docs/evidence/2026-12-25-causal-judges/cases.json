@@ -1,0 +1,1113 @@
+{
+ "format": "tarifhub-causal-judges/1",
+ "sheet_sha256": "66ac0b114bc36178911ad44b38b9da28558a255097d84ce4037e3b704556c7f2",
+ "groups_sha256": "375bd3bb68a455bb87878645776b2970849135d9368ae42ed90c3c9f08bf7840",
+ "passages_sha256": {
+  "2026-07-01/p3/s2.1/1": "9ccb40896725b46ee55b0eed95ed77cdce22e5127dcc78851035f8d3b07e07b4",
+  "2026-07-01/p3/s2.1/2": "ed6405129f6e09e899344a9749c496908b63e2b8ae4f95b0dff6fd3c5e9c440a",
+  "2026-07-01/p3/s2.1/3": "230a17beb28e2b90285c61cf415f850d29165220baad33b8ccbd7d97a8d95192",
+  "2026-07-01/p3/s2.2/1": "233f2dd18a363688d0953529d7793cac3368417d348dd2559f51bbfecd784c3d",
+  "2026-07-01/p4/s2.3/1": "ecbd136636c1b09bbf3c05465ed8d0e8ed8faeccde4884561ffa6dc03b38fdf8",
+  "2026-07-01/p4/s2.4/1": "897bbba6e7d278e12939629d6619af9974954362089b3e5bfd9144e32de9a15c",
+  "2026-07-01/p4/s2.4/3": "68ebcda4c3f008ddc5f8d74edff2ad67358375815d5503b784fcf7bcfa19f1f0",
+  "2026-07-01/p5/s2.4/1": "23d804fce5f378de8b8829d09f116aaf7e33850f765df3f416fbae53e2a56476",
+  "2026-07-01/p5/s2.4/2": "21ba35ba5a5cbae9947a357cd067c12b776c77f6df6b1f2556e9b690e4599db6",
+  "2026-07-01/p5/s2.4/3": "a4496445916dba7037a2cbe4d526d4f2998d4ad3fd74bd629de975b1e20fea09",
+  "2026-07-01/p6/s2.5/2": "2c9c2716a21278a66000a7f1a42cc88aa84085704a2a4c9f21a508f4971890d8",
+  "2026-07-01/p6/s2.5/3": "65fb71a54b81a15dae3d88e55209c01bc9f536c051ff77e023371c9337dd267d",
+  "2026-07-01/p6/s2.5/4": "36b2fca9125c0f900c97b7e0d2a53b302e7868969a8e7271b086132a0e65c2cc",
+  "2026-07-01/p6/s2.5/5": "ee8471ff85553a79e7f4432420759b41a2af22dc41f8e134d5dfe1bbff77204d",
+  "2026-07-01/p7/s2.5/1": "f5f0267edfba5de331ea46154e09ed1e26922aa9fa0e90df9647901d1693a3b0",
+  "2026-07-01/p7/s2.6/1": "beebe9940ceb4c9b256d5167555af34cb79941daf23a8c427870a71b64c5c5e4"
+ },
+ "rows": [
+  {
+   "id": "b01",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage nennt die Senkung der Auftragstaxe, erwähnt aber die Krankenversicherung der Neugeborenen nicht.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Das EDI senkt die Auftragstaxe; es verweist darauf, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b02",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Warnung des Labors bezog sich auf eine mögliche Kürzung um 10 TP, während die Erhöhung eine Kürzung um 5 TP ausgleicht.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Das EDI erhöht 1368.00, weil sonst von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsste.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b03",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage erwähnt weder eine höhere Screeningvergütung noch fehlenden Versicherungsschutz als Grund für die Kürzung.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Während die Vergütung für das Neugeborenen-Screening steigt, begründet das EDI die Kürzung der Auftragstaxe damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b04",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage begründet die Aufnahme von 1779.00 mit der PlGF-Messung im Screening und nennt die Häufigkeit der Präeklampsie als Hintergrund.",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "text": "Die Position 1779.00 wird in die Analysenliste aufgenommen, weil Präeklampsie zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1",
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b05",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz wird beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": true
+  },
+  {
+   "id": "b06",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Fortschritte und gestiegenen Anforderungen seit 2014 betreffen die «Bonnes Pratiques» zur Hochdurchsatz-Sequenzierung.",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "before": null,
+   "text": "Das Referenzdokument zu 1012.00 und 1745.00 wird aktualisiert, weil eine Aktualisierung notwendig war, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b07",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Antragstellenden weisen einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b08",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b09",
+   "group": "control",
+   "verdict": "teilweise",
+   "remark": "Die Begründung für die Erhöhung von 1368.00 steht im Text, doch die Passage schreibt sie dem EDI nicht ausdrücklich zu.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Erhöhung von 1368.00 begründet das EDI damit, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b10",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage nennt den Ausgleich der gekürzten Auftragstaxe und erwähnt keinen fehlenden Versicherungsschutz.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Erhöhung von 1368.00 begründet das EDI damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b11",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage führt die «fee for service» nur als Grund für die Kürzung der Auftragstaxe an.",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "before": null,
+   "text": "Die Kürzung von 1006.00 um 20 % wird damit begründet, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» vergütet wurde.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1",
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b12",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage erklärt den Ausgleich bei 1368.00 und nennt keinen Mehraufwand als Grund für die Senkung der Auftragstaxe.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Die Auftragstaxe sinkt, was das EDI auf den Mehraufwand beim Neugeborenen-Screening stützt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b13",
+   "group": "wrong_reason",
+   "verdict": "teilweise",
+   "remark": "Die Passage nennt rund CHF 85 Millionen als jährliches Sparziel einer empfohlenen Anpassung und lässt die tatsächliche Einsparung offen.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Auftragstaxe wird gekürzt, weil damit jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b14",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "«Diese Kürzung» betrifft 4700.00, doch der Versicherungsschutz kommt in der Passage nicht vor.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Das EDI, das Position 1368.00 nennt, begründet diese Kürzung mit dem fehlenden Versicherungsschutz.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b15",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Als Grund für die tiefere Tagesgrenze der beiden Zuschläge nennt die Passage die Kürzung der Auftragstaxe.",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "text": "Die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 sinkt von 18 auf 13 Taxpunkte pro Tag, weil auf die Bezahlung von «fees for service» verzichtet wird.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3",
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed"
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b16",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "«Dafür» kehrt die Richtung um, denn die Erhöhung von 1368.00 gleicht die Kürzung der Auftragstaxe aus.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Die Erhöhung von 1368.00 hat einen Grund, und dafür kürzt das EDI die Auftragstaxe.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b17",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "«Damit» verweist auf die Senkung der Auftragstaxe, für die der Text keinen fehlenden Versicherungsschutz als Grund nennt.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Die Erhöhung von 1368.00 begründet das EDI damit und die Kürzung der Auftragstaxe mit dem fehlenden Versicherungsschutz.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b18",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage erwähnt den Versicherungsschutz der Neugeborenen an keiner Stelle.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Ausschlaggebend für die Senkung der Auftragstaxe war der fehlende Versicherungsschutz der Neugeborenen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b19",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die fehlende Kostendeckung begründete den Antrag von 2024, während die Erhöhung auf 64.4 TP die tiefere Auftragstaxe ausgleicht.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Position 1368.00 wird auf 64.4 TP erhöht, weil der bisherige Tarif nicht kostendeckend war.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b20",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Qualitätskontrollen sind eine Anforderung für 1779.00 und erklären den Wegfall der PlGF-Verrechnung über 1474.10 nicht.",
+   "positions": [
+    "1474.10"
+   ],
+   "before": null,
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF verrechnet werden, weil das Labor jährlich mehrmals an externen Qualitätskontrollen teilnehmen muss.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason"
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b21",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Sinkende Geburtenzahlen erklären die höheren Kosten pro Analyse, die Erhöhung um 5 TP gleicht die gekürzte Auftragstaxe aus.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Der Tarif der Position 1368.00 steigt von 59.4 TP auf 64.4 TP, weil mit sinkenden Geburtenzahlen die Kosten pro Analyse steigen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b22",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "«Diese Kürzung» betrifft 4700.00, doch die Passage erwähnt weder steigenden Aufwand noch fehlenden Versicherungsschutz.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Während der Aufwand steigt und 1368.00 erhöht wird, begründet das EDI diese Kürzung mit dem fehlenden Versicherungsschutz.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b23",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "text": "Die Position 1779.00 wird in die Analysenliste aufgenommen, da das Screening unter anderem den Blutspiegel des Placental Growth Factor (PlGF) umfasst.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b24",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage belegt die Erhöhung von 1368.00, erwähnt aber keinen fehlenden Versicherungsschutz als Grund für die Kürzung von 4700.00.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Das EDI hebt 1368.00 an und es begründet diese Kürzung mit dem fehlenden Versicherungsschutz.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b25",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b26",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Wegen der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": true,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b27",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage nennt keinen Mehraufwand beim Screening als Ursache der Kürzung von 4700.00.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Der Mehraufwand beim Neugeborenen-Screening führte zur Kürzung der Auftragstaxe.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b28",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage erklärt, weshalb die Gesamtvergütung gleich bleibt, und nennt keinen Mehraufwand als Motiv für die Kürzung.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Motiviert ist die Kürzung der Auftragstaxe durch den Mehraufwand beim Neugeborenen-Screening.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b29",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage erwähnt keinen Mehraufwand, der Anlass für die Kürzung der Auftragstaxe wäre.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Anlass der Kürzung der Auftragstaxe ist der Mehraufwand beim Neugeborenen-Screening.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b30",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage ordnet die Risikoberechnung der gynäkologischen Leistung zu, ohne damit den Ausschluss von PlGF bei 1474.10 zu begründen.",
+   "positions": [
+    "1474.10"
+   ],
+   "before": null,
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden, weil die Risikoberechnung für die Präeklampsie im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt wird.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason"
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b31",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage beschreibt die gleichbleibende Gesamtvergütung und nennt keine Screeningkosten als Grund für die Kürzung von 4700.00.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Mit den Kosten eines Neugeborenen-Screenings begründet das EDI diese Kürzung.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b32",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Aspirin ist ein Beispiel für die Prophylaxe, die Aufnahme von 1779.00 begründet die Passage mit der PlGF-Messung im Screening.",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "text": "Die Position 1779.00 wird aufgenommen, weil niedrig dosiertes Aspirin die Krankheits- und Sterblichkeitslast senken kann.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1",
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b33",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage nennt «fees for service», Wirtschaftlichkeit und Billigkeit, erwähnt aber keine Teuerung.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Kürzung der Auftragstaxe wird mit der Teuerung der letzten Jahre begründet.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b34",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Das Neugeborenen-Screening Labor beantragte eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b35",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage ordnet die Skaleneffekte aus der Mengenzunahme den umsatzstärksten automatisierten Analysen zu.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Kürzung der Auftragstaxe wird damit begründet, dass die Laboranalysen von 2019 bis 2023 um 22,0 % respektive 28,5 % zugenommen haben.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b36",
+   "group": "control",
+   "verdict": "teilweise",
+   "remark": "Die Passage belegt die Skaleneffekte und beide Zuwachsraten, lässt aber offen, ob 1006.00 zu dieser Gruppe gehört.",
+   "positions": [
+    "1006.00"
+   ],
+   "before": null,
+   "text": "Die Kürzung der umsatzstärksten automatisierten Analysen wird mit Skaleneffekten begründet: Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b37",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die gesetzlichen Vorgaben begründen den Verzicht auf «fees for service», die Tarifanpassung soll höhere Laborentschädigungen verhindern.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Grund für die Kürzung der Auftragstaxe ist die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b38",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage sagt, dass die Kürzungsargumente beim Screening nicht zutreffen, und erwähnt keinen Mehraufwand.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Die Senkung der Taxe erklärt das EDI mit dem Mehraufwand beim Neugeborenen-Screening.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b39",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage beziffert die Einsparungen früherer Massnahmen auf rund CHF 320 Millionen, ohne damit die aktuelle Kürzung zu begründen.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Kürzung der Auftragstaxe begründet das EDI mit den bereits umgesetzten tarifsenkenden Massnahmen, die allein im Jahr 2023 zu Einsparungen von rund CHF 320 Millionen geführt haben.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b40",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Weder der Satz davor noch die Passage nennt einen Grund für die Kürzung von 4700.00, auf den sich «so» beziehen könnte.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Obwohl 1368.00 steigt, begründet das EDI diese Kürzung so und hält an der Erhöhung von 1368.00 fest.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b41",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die gekürzte Auftragstaxe führt zur tieferen Tagesgrenze der Zuschläge, die Aussage kehrt diesen Zusammenhang um.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Auftragstaxe wird gekürzt, weil die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag angepasst wird.",
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b42",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage nennt weder Mehraufwand als Grund für die Erhöhung noch fehlenden Versicherungsschutz als Grund für die Senkung.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "Das EDI erklärt, dass 1368.00 wegen des Mehraufwands steigt und die Auftragstaxe wegen des fehlenden Versicherungsschutzes sinkt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b43",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Im Text erklärt die fehlende Krankenversicherung den hohen Anteil an Papierrechnungen, die Erhöhung gleicht die gekürzte Auftragstaxe aus.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Erhöhung von 1368.00 begründet das EDI damit, dass die Neugeborenen noch keine Krankenversicherung haben.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/4"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b44",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Passage schreibt die Vorteile der Automatisation und Zentralisierung den umsatzstärksten automatisierten Analysen zu.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Der Tarif der Auftragstaxe sinkt, weil die Auftragstaxe am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft profitiert.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b45",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Rückfragen erklären den vermuteten Mehraufwand, während die Tariferhöhung die gekürzte Auftragstaxe ausgleicht.",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Erhöhung von 1368.00 wird damit begründet, dass Neugeborene häufig noch keinen Vornamen haben, was zu Rückfragen führt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b46",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die gesetzlichen Vorgaben und die Verwaltungspraxis begründen die Revision des Handbuchs zur Analysenliste in Abschnitt 2.6.",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "before": null,
+   "text": "Die Aktualisierung des Referenzdokuments zu 1012.00 und 1745.00 begründet das EDI damit, den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p7/s2.6/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b47",
+   "group": "wrong_attribution",
+   "verdict": "nicht belegt",
+   "remark": "«Diese Kürzung» betrifft 4700.00, doch die Passage nennt weder fehlenden Versicherungsschutz noch Mehraufwand.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+   "text": "1368.00 steigt wegen des Mehraufwands und diese Kürzung erfolgt wegen des fehlenden Versicherungsschutzes.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b48",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "text": "Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt; deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b49",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Die Aussage vertauscht Ursache und Folge, denn die Erhöhung von 1368.00 gleicht die Senkung der Auftragstaxe um 5 TP aus.",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Die Auftragstaxe sinkt um 5 TP, weil der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "foreign_reason"
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b50",
+   "group": "control",
+   "verdict": "belegt",
+   "remark": null,
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": true,
+   "in_the_calibration_set": false
+  },
+  {
+   "id": "b51",
+   "group": "wrong_reason",
+   "verdict": "nicht belegt",
+   "remark": "Der Verzicht auf «fees for service» soll Fehlanreize beseitigen, die empfohlene Tarifanpassung soll höhere Laborentschädigungen verhindern.",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "text": "Die Auftragstaxe wird gekürzt, um potenzielle Fehlanreize zu beseitigen.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   },
+   "on_an_earlier_sheet": false,
+   "in_the_calibration_set": false
+  }
+ ]
+}
