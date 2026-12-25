@@ -4,7 +4,7 @@
     python3 docs/evidence/2026-12-25-search-questions/scripts/page.py write    # writes them
 
 A counted part of README.md stands between ``<!-- count: name -->`` and ``<!-- /count -->``. The numbers come from
-results.json, which count.py gives from the committed files. This file was written after the run; it only formats.
+results.json and afterwards.json, which count.py and afterwards.py give from the committed files. This file only formats.
 """
 
 from __future__ import annotations
@@ -65,6 +65,7 @@ class Page:
 
     def __init__(self) -> None:
         self.r = count.load(FOLDER, "results.json")
+        self.after = count.load(FOLDER, "afterwards.json")
         self.sets = count.load_sets(FOLDER)
         self.questions = {q["id"]: q for q in self.sets.all}
         self.main = self.r["rankings"]
@@ -90,18 +91,13 @@ class Page:
         )
 
     def room(self) -> str:
-        """How much an arm could have gained at all, seen after the run."""
-        done = self.main["parts"]["all"]
-        n, h = done["questions"], done["complete5"]["H"]
-        open_ = [q for q in self.sets.main if any((s["H"] or 99) > 5 for s in self.r["ranks"][q["id"]])]
-        sections = len({q["section"] for q in open_})
-        if len(open_) != n - h:
-            raise SystemExit("the ranks and the counts disagree")
-        least = float(count.sign_test(sections, 0))
+        """How much an arm could have gained at all, looked at after the first run (afterwards.py)."""
+        n, left = self.main["parts"]["all"]["questions"], self.after["left_open_by_H"]
+        sections = left["sections"]
         return (
-            f"**Nach oben war kaum Platz.** Das zeigte sich erst mit dem Ergebnis: H liess auf den ersten 5 nur {n - h} von {n} Fragen offen, in {sections} Abschnitten. Selbst eine "
-            f"fehlerlose Rangfolge hätte also höchstens {sections} Abschnitte gewonnen, und mit {sections} zu 0 ist p = {p_value(least)}. Mit diesen Fragen konnte keine Rangfolge "
-            f"«deutlich besser» werden. Die Messung zeigt, dass die heutige Suche hier wenig offen lässt. Sie zeigt nicht, wie die drei bei schwierigeren Fragen abschneiden."
+            f"**Nach oben war kaum Platz.** Das wurde erst nach dem Lauf gerechnet und entscheidet nichts: H liess auf den ersten 5 nur {left['questions']} von {n} Fragen offen, in {sections} "
+            f"Abschnitten. Selbst eine fehlerlose Rangfolge hätte also höchstens {sections} Abschnitte gewonnen, und mit {sections} zu 0 ist p = {p_value(left['smallest_p'])}. Mit diesen "
+            f"Fragen konnte keine Rangfolge «deutlich besser» werden. Die Messung zeigt, dass die heutige Suche hier wenig offen lässt. Sie zeigt nicht, wie die drei bei schwierigeren Fragen abschneiden."
         )
 
     def intervals(self) -> str:
@@ -112,7 +108,7 @@ class Page:
             f"{signed(r['interval_points'][1])} Prozentpunkte). Ein kleiner Gewinn bleibt möglich, ein kleiner Verlust auch.\n"
             f"- **Stichwörter:** K fand {-k['difference']} Fragen weniger und gewann keine. Das Intervall liegt ganz unter null ({signed(k['interval'][0])} bis {signed(k['interval'][1])} Fragen, "
             f"{signed(k['interval_points'][0])} bis {signed(k['interval_points'][1])} Prozentpunkte). Der festgelegte Test nennt K trotzdem nicht «deutlich schlechter»: Nur "
-            f"{k['won'] + k['lost']} Abschnitte unterscheiden sich, und unter sechs kann er nichts entscheiden. Das spricht gegen K, beweist es aber nicht."
+            f"{k['differing']} Abschnitte unterscheiden sich, und unter sechs kann er nichts entscheiden. Das spricht gegen K, beweist es aber nicht."
         )
 
     def parts(self) -> str:
@@ -241,10 +237,9 @@ class Page:
     def set_b(self) -> str:
         """The lookup on set B, described only."""
         b = self.r["lookup"]["set_b"]
-        named = b["with_position"]
         return (
             f"Auf Satz B lässt sich das Nachschlagen nur beschreiben. {b['without_position_whole_commentary']} der 36 Fragen nennen keine Position, dort gibt es den ganzen Kommentar zurück. Bei den "
-            f"{len(named)} anderen lagen die Belege in {sum(c['complete'] for c in named.values())} Fällen in den nachgeschlagenen Abschnitten."
+            f"{b['with_position_questions']} anderen lagen die Belege in {b['with_position_complete']} Fällen in den nachgeschlagenen Abschnitten."
         )
 
     def product(self) -> str:
@@ -262,20 +257,28 @@ class Page:
         )
 
     def aside(self) -> str:
-        """Word overlap and seconds."""
+        """Word overlap and seconds, both over the 76 questions."""
         w, s = self.r["word_overlap"], self.r["seconds"]
         return (
             f"- **Wortüberschneidung:** Von den verschiedenen Wörtern einer Frage stehen im Mittel {w['set_a']['all_words']} % (Satz A) und {w['set_b']['all_words']} % (Satz B) auch in ihren "
             f"Belegsätzen, ab fünf Buchstaben {w['set_a']['words_of_five_letters_or_more']} % und {w['set_b']['words_of_five_letters_or_more']} %. Von solchen Überschneidungen lebt die Stichwortsuche.\n"
-            f"- **Zeit je Suche** auf diesem Mac, Median und grösster Wert: K {s['K']['median']} und {s['K']['largest']} s, H {s['H']['median']} und {s['H']['largest']} s, "
+            f"- **Zeit je Suche** auf diesem Mac über die 76 Fragen, Median und grösster Wert: K {s['K']['median']} und {s['K']['largest']} s, H {s['H']['median']} und {s['H']['largest']} s, "
             f"R {s['R']['median']} und {s['R']['largest']} s. Der Index berechnet auch für K den Vektor der Frage, eine reine Stichwortsuche wäre also schneller."
+        )
+
+    def runs(self) -> str:
+        """The first run beside the repeated one."""
+        two = self.after["two_runs"]
+        return (
+            f"Beide Läufe stellten dieselben {two['searches']} Suchen. Bei {two['same_order']} von {two['searches']} ist die Reihenfolge gleich, bei {two['same_scores']} von {two['searches']} sind es "
+            "auch die Punkte. Der erste Lauf liegt als [rankings-first-run.json](rankings-first-run.json) daneben."
         )
 
 
 PLACES = {
     "decision": Page.decision, "room": Page.room, "intervals": Page.intervals, "parts": Page.parts, "sentences": Page.sentences, "missing": Page.missing,
     "three": Page.three, "december": Page.december, "lookup": Page.lookup, "lookup-groups": Page.lookup_groups, "five-cases": Page.five_cases,
-    "set-b": Page.set_b, "product": Page.product, "aside": Page.aside,
+    "set-b": Page.set_b, "product": Page.product, "aside": Page.aside, "runs": Page.runs,
 }
 
 

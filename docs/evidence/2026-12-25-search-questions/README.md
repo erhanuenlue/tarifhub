@@ -46,8 +46,9 @@ und Juli 2026. Seine Markierungen sind die [Einträge 35 und 36](../human-rating
 
 Der [Plan](plan.md) enthält die drei Regeltexte Wort für Wort. Er kam mit Fragen und Zählskript am 25. Dezember um 17:21 Uhr in den
 [Commit 3b912b8c](https://github.com/erhanuenlue/tarifhub/commit/3b912b8c3d32b4d8aaaaadf2249e44dbd85c8f99), der eine Messlauf folgte danach
-([Commit d9f6009d](https://github.com/erhanuenlue/tarifhub/commit/d9f6009d14d720c4e71f262649e5b8e73fac0815)). Gemessen ist der Stand `ac3781f9` des Produkts. Seither wurde an Fragen,
-Belegsätzen, Regeln und Zählskript nichts geändert.
+([Commit d9f6009d](https://github.com/erhanuenlue/tarifhub/commit/d9f6009d14d720c4e71f262649e5b8e73fac0815)). Gemessen ist der Stand `ac3781f9` des Produkts. An Fragen, Belegsätzen, Regeln und
+Messskript wurde seither nichts geändert. Am Zählskript sind zwei Fehler behoben, die den Vergleich nicht berühren, und der ganze Lauf ist danach wiederholt
+([Unabhängige Prüfung](#unabhangige-prufung)).
 
 Gezählt wird nach Abschnitten, weil sich Fragen zum selben Abschnitt gleichen. Ein Abschnitt ist gewonnen, wenn eine Rangfolge dort mehr Fragen vollständig findet als H, und verloren, wenn
 es weniger sind. Eine Rangfolge ist nur dann «deutlich besser», wenn drei Dinge zutreffen:
@@ -113,7 +114,7 @@ Einen Gewinn von 10 Punkten fände er höchstens in 38 % der Fälle.
 
 <!-- count: room -->
 
-**Nach oben war kaum Platz.** Das zeigte sich erst mit dem Ergebnis: H liess auf den ersten 5 nur 3 von 76 Fragen offen, in 3 Abschnitten. Selbst eine fehlerlose Rangfolge hätte also höchstens 3 Abschnitte gewonnen, und mit 3 zu 0 ist p = 0.25. Mit diesen Fragen konnte keine Rangfolge «deutlich besser» werden. Die Messung zeigt, dass die heutige Suche hier wenig offen lässt. Sie zeigt nicht, wie die drei bei schwierigeren Fragen abschneiden.
+**Nach oben war kaum Platz.** Das wurde erst nach dem Lauf gerechnet und entscheidet nichts: H liess auf den ersten 5 nur 3 von 76 Fragen offen, in 3 Abschnitten. Selbst eine fehlerlose Rangfolge hätte also höchstens 3 Abschnitte gewonnen, und mit 3 zu 0 ist p = 0.25. Mit diesen Fragen konnte keine Rangfolge «deutlich besser» werden. Die Messung zeigt, dass die heutige Suche hier wenig offen lässt. Sie zeigt nicht, wie die drei bei schwierigeren Fragen abschneiden.
 
 <!-- /count -->
 
@@ -289,10 +290,31 @@ Einzelne Ränge verschieben sich, die Zahl der vollständigen Fragen bleibt in j
 
 <!-- count: aside -->
 
-- **Wortüberschneidung:** Von den verschiedenen Wörtern einer Frage stehen im Mittel 29.5 % (Satz A) und 28.0 % (Satz B) auch in ihren Belegsätzen, ab fünf Buchstaben 20.9 % und 19.6 %. Von solchen Überschneidungen lebt die Stichwortsuche.
-- **Zeit je Suche** auf diesem Mac, Median und grösster Wert: K 0.028 und 0.066 s, H 0.028 und 0.075 s, R 1.103 und 2.345 s. Der Index berechnet auch für K den Vektor der Frage, eine reine Stichwortsuche wäre also schneller.
+- **Wortüberschneidung:** Von den verschiedenen Wörtern einer Frage stehen im Mittel 29.5 % (Satz A) und 28.0 % (Satz B) auch in ihren Belegsätzen, ab fünf Buchstaben 20.6 % und 19.6 %. Von solchen Überschneidungen lebt die Stichwortsuche.
+- **Zeit je Suche** auf diesem Mac über die 76 Fragen, Median und grösster Wert: K 0.028 und 0.067 s, H 0.028 und 0.066 s, R 1.127 und 2.396 s. Der Index berechnet auch für K den Vektor der Frage, eine reine Stichwortsuche wäre also schneller.
 
 <!-- /count -->
+
+## Unabhängige Prüfung
+
+Ein zweites Modell, `gpt-6.3-astra` von OpenAI auf der Stufe «ultra», hat die ganze Änderung nur lesend geprüft (Stand `ee9d8964`). Es zählte den Vergleich selbst nach und kam auf dieselben Fragen,
+Abschnitte, Intervalle und denselben Entscheid. Es fand drei Fehler, keiner berührt den Entscheid:
+
+- Die Zeiten enthielten auch n02, n09 und n29, die in keine gemeinsame Zahl gehören. Jetzt zählen nur die 76 Fragen.
+- «Wörter ab fünf Buchstaben» zählte auch Positionsnummern. Jetzt zählen nur Wörter aus Buchstaben.
+- Das Skript, das die Zahlen in die Seite setzt, rechnete einige Werte selbst. Jetzt zählt sie `count.py`, und was erst nach dem Lauf gerechnet wurde, steht getrennt in
+  [afterwards.json](afterwards.json).
+
+Die ersten zwei waren Fehler des Zählskripts. Der Plan verlangt dafür einen eigenen Commit
+([60b6eaa8](https://github.com/erhanuenlue/tarifhub/commit/60b6eaa811acf7b60459e0f4cf2981f4b0914019)) und den ganzen Lauf noch einmal. Diese Seite zeigt den zweiten Lauf.
+
+<!-- count: runs -->
+
+Beide Läufe stellten dieselben 382 Suchen. Bei 382 von 382 ist die Reihenfolge gleich, bei 382 von 382 sind es auch die Punkte. Der erste Lauf liegt als [rankings-first-run.json](rankings-first-run.json) daneben.
+
+<!-- /count -->
+
+Was die Nachprüfung der Korrekturen ergab, steht im Pull Request.
 
 ## Grenzen
 
@@ -315,12 +337,14 @@ Einzelne Ränge verschieben sich, die Zahl der vollständigen Fragen bleibt in j
 
 ## Nachrechnen und wiederholen
 
-Diese drei Befehle brauchen kein Modell und keine BAG-Dateien, nur Python ab 3.10. Der erste prüft das Zählskript an erfundenen Ranglisten, der zweite rechnet jede Zahl neu und vergleicht sie mit den
-[Zählwerten](results.json), der dritte vergleicht diese Seite, die [Fragenseite](questions.md) und die Prüfsummen damit.
+Diese Befehle brauchen kein Modell und keine BAG-Dateien, nur Python ab 3.10. Die ersten zwei sind Tests: das Zählen an erfundenen Ranglisten, und dass die Seite nur wiedergibt, was gezählt ist. Der
+dritte rechnet alle [Zählwerte](results.json) neu, der vierte die [nachträglichen](afterwards.json). Der letzte vergleicht diese Seite, die [Fragenseite](questions.md) und die Prüfsummen damit.
 
 ```bash
 python3 docs/evidence/2026-12-25-search-questions/scripts/test_count.py
+python3 docs/evidence/2026-12-25-search-questions/scripts/test_page.py
 python3 docs/evidence/2026-12-25-search-questions/scripts/count.py
+python3 docs/evidence/2026-12-25-search-questions/scripts/afterwards.py
 python3 docs/evidence/2026-12-25-search-questions/scripts/page.py
 ```
 
@@ -335,6 +359,8 @@ torch 2.12.0. Ein anderer Rechner kann bei fast gleichen Punkten anders runden.
 | [export-a.json](export-a.json), [export-b.json](export-b.json), [message-a.md](message-a.md), [message-b.md](message-b.md) | was Erhan exportierte und schrieb, unverändert |
 | [dev-check.json](dev-check.json) | die sechs Entwicklungsfälle vom 23. Dezember, vor dem Öffnen der Fragen wiederholt |
 | [texts.json](texts.json), [checks.json](checks.json) | Passagen und Abschnitte der sechs Kommentare, und die Kontrollen ohne Suche |
-| [rankings.json](rankings.json) | jede Rangliste des Messlaufs mit Punkten, Zeiten, Versionen und Prüfsummen |
+| [rankings.json](rankings.json) | jede Rangliste des gültigen Laufs mit Punkten, Zeiten, Versionen und Prüfsummen |
+| [rankings-first-run.json](rankings-first-run.json) | der erste Lauf, vor der Korrektur des Zählskripts |
 | [results.json](results.json), [questions.md](questions.md) | alle Zählwerte, und jede Frage mit ihren Rängen |
-| `scripts/` | `rank.py` misst, `count.py` zählt, `test_count.py` prüft das Zählen, `page.py` setzt die Zahlen ein |
+| [afterwards.json](afterwards.json) | was erst nach dem ersten Lauf gerechnet wurde |
+| `scripts/` | `rank.py` misst, `count.py` und `afterwards.py` zählen, `page.py` setzt die Zahlen ein, `test_count.py` und `test_page.py` prüfen |
