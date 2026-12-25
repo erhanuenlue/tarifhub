@@ -26,7 +26,7 @@ to Erhan first; every new canonical content field does, through `HASHED_FIELDS` 
 cd services/<svc> && uv sync --frozen --extra dev   # once per service; plain `uv sync` drops pytest and ruff
 cd services/<svc> && uv run --no-sync pytest -q     # offline suite: SQLite mirror, stub embedder, no containers
 cd services/<svc> && uvx ruff check .               # the CI lint gate; fix with `--fix <touched paths>`
-scripts/analyst python -m pytest tools/commentary_rag -q   # commentary tool: own venv, needs pdftotext
+scripts/analyst python -m pytest tools/commentary_rag -n 4 --dist loadfile -q   # commentary tool: own venv, needs pdftotext
 cd apps/tarifguard && npm ci && npm run lint && npm run build && npm test   # console: all three are CI gates
 mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # when docs/ changed
 ```

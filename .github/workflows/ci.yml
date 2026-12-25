@@ -127,7 +127,9 @@ jobs:
   # the provider is a mocked HTTP transport, the embedder a stand-in, and HF_HUB_OFFLINE refuses
   # any model download. The junit check fails the job if a test is skipped or a test file was
   # not collected (the suite also refuses to start without anthropic, pytest-socket or pdftotext,
-  # and blocks every Python socket but Unix sockets during each test).
+  # and blocks every Python socket but Unix sockets during each test). The suite runs in four worker
+  # processes, one per core of the runner; each loads conftest.py and with it every guard, and a
+  # test file stays whole in one worker.
   commentary-rag:
     runs-on: ubuntu-latest
     env:
@@ -142,7 +144,7 @@ jobs:
         run: |
           (cd services/ingestion && uv sync --quiet --frozen --extra ai --extra dev --extra trace)
           uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
-          uv run --project services/ingestion --no-sync python -m pytest tools/commentary_rag -q -rs --junitxml="$RUNNER_TEMP/commentary-rag.xml"
+          uv run --project services/ingestion --no-sync python -m pytest tools/commentary_rag -n 4 --dist loadfile -q -rs --junitxml="$RUNNER_TEMP/commentary-rag.xml"
           python3 - "$RUNNER_TEMP/commentary-rag.xml" tools/commentary_rag <<'PY'
           import collections
           import pathlib
@@ -158,26 +160,98 @@ jobs:
           if skipped or missing or not tests:
               sys.exit(f"the pilot suite did not run in full (skipped {skipped}, files without tests {missing})")
           PY
+      - uses: actions/upload-artifact@v7
+        with: { name: commentary-rag-junit, path: "${{ runner.temp }}/commentary-rag.xml", overwrite: true }
 
-  console:
+  # The console's checks run side by side: lint, build and Vitest in one job, the Playwright tests in
+  # four shards, each on its own runner with its own three servers and one worker. Branch protection
+  # requires the name `console`, so the last job carries it and is green only when every part is.
+  console-checks:
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: apps/tarifguard } }
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with: { node-version: 22 }
-      - name: Lint + build + test (when the console exists)
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npm run test:unit
+      - name: The complete list of browser tests, for the job `console`
+        env: { PLAYWRIGHT_JSON_OUTPUT_FILE: "${{ runner.temp }}/list.json" }
+        run: npx playwright test --list --reporter=json
+      - uses: actions/upload-artifact@v7
+        with: { name: console-e2e-list, path: "${{ runner.temp }}/list.json", overwrite: true }
+
+  console-e2e:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # a red shard does not cancel the others
+      matrix: { shard: [1, 2, 3, 4] }
+    defaults: { run: { working-directory: apps/tarifguard } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with: { node-version: 22 }
+      - run: npm ci
+      # The browser tests need a browser; install only chromium (with OS deps).
+      - run: npx playwright install --with-deps chromium
+      - name: Browser tests of this shard
+        env: { PLAYWRIGHT_JSON_OUTPUT_FILE: "${{ runner.temp }}/shard-${{ matrix.shard }}.json" }
+        run: npx playwright test --shard=${{ matrix.shard }}/${{ strategy.job-total }} --reporter=list,json
+      - uses: actions/upload-artifact@v7
+        with:
+          name: console-e2e-${{ matrix.shard }}
+          path: ${{ runner.temp }}/shard-${{ matrix.shard }}.json
+          overwrite: true
+
+  console:
+    needs: [console-checks, console-e2e]
+    # GitHub reports a skipped job as success: without always() a red part would skip this job.
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every part ended with success
+        env:
+          CHECKS: ${{ needs.console-checks.result }}
+          E2E: ${{ needs.console-e2e.result }} # success only when every shard succeeded
         run: |
-          if [ -f apps/tarifguard/package.json ]; then
-            cd apps/tarifguard
-            npm ci
-            npm run lint
-            npm run build
-            # The Playwright smoke needs a browser; install only chromium (with OS deps).
-            npx playwright install --with-deps chromium
-            npm run test --if-present
-          else
-            echo "console not yet scaffolded — skipping"
-          fi
+          echo "console-checks: $CHECKS, console-e2e: $E2E"
+          [ "$CHECKS" = success ] && [ "$E2E" = success ]
+      - uses: actions/download-artifact@v8
+        with: { pattern: console-e2e-*, path: reports, merge-multiple: true }
+      - name: The shards together ran the complete list, and no further test was skipped
+        run: |
+          python3 - <<'PY'
+          import collections
+          import json
+          import pathlib
+          import sys
+          # 27 tests need the pinned amendment PDF, which CI does not have; one only takes screenshots (CAPTURE=1).
+          may_skip = {"original-page-control.spec.ts": 27, "smoke.spec.ts": 1}
+          def specs(suite):
+              yield from suite.get("specs", [])
+              for inner in suite.get("suites", []):
+                  yield from specs(inner)
+          def read(path):
+              return list(specs(json.loads(path.read_text(encoding="utf-8"))))
+          listed = {s["id"]: f'{s["file"]}:{s["line"]} {s["title"]}' for s in read(pathlib.Path("reports/list.json"))}
+          ran = [s for path in sorted(pathlib.Path("reports").glob("shard-*.json")) for s in read(path)]
+          times = collections.Counter(s["id"] for s in ran)
+          # a test that never started has the status "skipped" too
+          skipped = collections.Counter(s["file"] for s in ran for t in s["tests"] if t["status"] == "skipped")
+          retried = [s["title"] for s in ran for t in s["tests"] if len(t["results"]) > 1]
+          print(f"{len(listed)} browser tests listed, {len(ran)} in the shards, {sum(skipped.values())} of them skipped: {dict(skipped)}")
+          print(f"{len(retried)} needed a retry: {retried}")
+          problems = {
+              "missing": [name for i, name in listed.items() if not times[i]],
+              "not in the list": [s["title"] for s in ran if s["id"] not in listed],
+              "run twice": [name for i, name in listed.items() if times[i] > 1],
+              "skipped beyond the known ones": {f: n for f, n in skipped.items() if n > may_skip.get(f, 0)},
+          }
+          if not listed or any(problems.values()):
+              sys.exit(f"the browser tests did not run in full: {problems}")
+          PY
 
   # Cockpit build-machinery tests (C-01..C-04). stdlib-only cockpit code, no uv. Guarded like
   # `console`: green (skips) until cockpit d0 creates tests/cockpit, then runs the fitness-function
