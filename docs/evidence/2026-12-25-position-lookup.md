@@ -101,7 +101,7 @@ The recheck by the same model at the same effort covered the correction alone (`
 
 | Finding of the recheck | What a reader could have seen | What became of it |
 |---|---|---|
-| `status()` took «unverändert» and «nur im PDF geändert» back only while a position had one, two or three places. With none it kept the state and gave no source. | On the page nothing: it refuses such a response. A direct caller of the API would have read «unverändert» without a source. With the BAG's files it cannot occur: every position has its four places. | Both states need all four places. With fewer, none included, the state is «offen». |
+| `status()` took «unverändert» and «nur im PDF geändert» back only while a position had one, two or three places. With none it kept the state and gave no source. | On the page an empty place, because it refuses such a response. A direct caller of the API would have read «unverändert» without a source. With the BAG's files it cannot occur: every position has its four places. | Both states need all four places. With fewer, none included, the state is «offen». |
 | The page's first request set the general change also when it had failed. When it was slow and failed after a later request had brought the change, the change disappeared. | The line «Auch geändert: ein Verweis in den Einleitenden Bemerkungen der Liste» was missing until the next look-up or answer. Nothing false was shown. | A failed or unreadable first request changes nothing about it. |
 
 **Four numbers are no position, and yet a file prints them.** They are the only ones in the four files. Until now their place stayed empty.
