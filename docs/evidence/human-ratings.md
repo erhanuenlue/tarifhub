@@ -1107,6 +1107,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
   Sie zählen nirgends ein zweites Mal.
 - Die Einträge 18 und 29 haben keine Zeile gemeinsam, aber Sätze: Bei 16 der 104 Zeilen aus Eintrag 29 gilt für die Begründung sein
   Urteil aus Eintrag 18 weiter.
+- 2 der 11 Kontrollen aus Eintrag 16 stehen mit denselben Worten und Zitaten schon auf dem Bogen von Eintrag 12. Beide haben in beiden Einträgen das Urteil «belegt».
 - Eintrag 30 betrifft andere Änderungen als der Freigabebogen aus Eintrag 17. Ein Abschnitt kommt in beiden vor: 2.4, dort für 4700.00,
   hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben

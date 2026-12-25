@@ -917,6 +917,186 @@
         "to_edition": "2026-07-01"
        }
       ],
+      "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 1013,
+        "end": 1144,
+        "sha256": "b5e21bf0464ea35b222c43d0c9e440826d0e200de97e2bb2a853826d413580b5"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6279.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6279.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6279.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q1-6279.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6279.56"
+      ],
+      "changes": [
+       {
+        "position": "6279.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 0,
+        "end": 192,
+        "sha256": "196a136063e9e394b9a3953c42b20a6d30224b53806d6ef8950b3120d822b761"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6279.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6279.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6279.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q2-6279.56",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6279.56"
+      ],
+      "changes": [
+       {
+        "position": "6279.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
       "text": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
       "segments": [
        {
@@ -1217,8 +1397,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 7,
-      "shown": 7,
+      "found": 9,
+      "shown": 9,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,
@@ -2198,6 +2378,186 @@
         "to_edition": "2026-07-01"
        }
       ],
+      "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/1",
+        "start": 1013,
+        "end": 1144,
+        "sha256": "b5e21bf0464ea35b222c43d0c9e440826d0e200de97e2bb2a853826d413580b5"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6279.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6279.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6279.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q1-6279.56",
+      "found": "kein Teil",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6279.56"
+      ],
+      "changes": [
+       {
+        "position": "6279.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.3",
+        "page": 4,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p4/s2.3/2",
+        "start": 0,
+        "end": 192,
+        "sha256": "196a136063e9e394b9a3953c42b20a6d30224b53806d6ef8950b3120d822b761"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "f",
+        "position": "6279.56",
+        "label": "Der Satz steht in Abschnitt 2.3 des Kommentars, und die Fussnote 1 im Titel dieses Abschnitts zählt unten auf Seite 4 Positionen auf, darunter 6279.56.",
+        "text": "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.3 Konstitutionelle genetische Positionen mittels Hochdurchsatz-Sequenzierung: Aktualisierung des Referenzdokumentes «Bonnes Pratiques»"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "6279.56"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 4,
+        "find": [
+         "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q2-6279.56",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Bemerkungen»."
+     },
+     {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "6279.56"
+      ],
+      "changes": [
+       {
+        "position": "6279.56",
+        "field": "text:Bemerkungen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
       "text": "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
       "segments": [
        {
@@ -2498,8 +2858,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 7,
-      "shown": 7,
+      "found": 9,
+      "shown": 9,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,

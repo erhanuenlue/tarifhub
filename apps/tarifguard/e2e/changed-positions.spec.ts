@@ -50,7 +50,7 @@ for (const width of [1280, 390]) {
     });
 
     test("one position of each kind is found by its number with the keyboard and answered", async ({ page }) => {
-      expect(KINDS).toHaveLength(17);
+      expect(KINDS).toHaveLength(19);
       for (const position of KINDS) {
         await page.getByTestId("picker-search").fill(position);
         await expect(page.getByTestId("picker-count")).toHaveText("1 von 174 Positionen");
@@ -104,6 +104,40 @@ for (const width of [1280, 390]) {
         }
       });
     }
+
+    // Erhan's second round (25 December 2026): footnote 1 lists 6500.56 and not 6500.53, and both have a quote of section 4.1
+    test("the sentences of section 2.3 stand at 6500.56 in the order of the original and not at 6500.53", async ({ page }) => {
+      const five = [
+        "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+        "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+        "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+        "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+        "In der AL wird die Referenzierung in den entsprechenden Positionen angepasst.",
+      ];
+      const corrected = "Der Fehler wird im PDF- und im Excel-Format der AL behoben.";
+      const described = page.locator('[data-role="beschreibung"]').getByTestId("commentary-text");
+      for (const [position, texts] of [["6500.56", [...five, corrected]], ["6500.53", [corrected]]] as const) {
+        await page.getByTestId("picker-search").fill(position);
+        await page.getByTestId("picker-search").press("Enter");
+        await answered(page, "changed-" + position);
+        await expect(described).toHaveText(texts);
+        await expect(page.getByTestId("evidence-answer").getByText("das Wort «und» zweimal.").first()).toBeVisible();
+      }
+    });
+
+    test("footnote 3 stands in the quote of its sentence, and each of the two opens at its own place", async ({ page }) => {
+      await page.getByTestId("picker-search").fill("1374.00");
+      await page.getByTestId("picker-search").press("Enter");
+      await answered(page, "changed-1374.00");
+      const quote = page.locator('[data-kind="commentary"]').filter({ hasText: "2019 wird als Basisjahr verwendet" });
+      await expect(quote).toHaveCount(1);
+      const links = quote.locator(':scope > [data-testid="sources"]').getByTestId("source");
+      await expect(links).toHaveText(["Kommentar des BAG (PDF), 1. Juli 2026, S. 5", "Kommentar des BAG (PDF), 1. Juli 2026, S. 5, mit Fussnote 3"]);
+      for (const [i, begin] of ["Von 2019 bis 2023", "2019 wird als Basisjahr"].entries()) {
+        await expect(links.nth(i)).toHaveAttribute("data-find", new RegExp(`^\\["${begin}`));
+      }
+      await expect(page.getByText("Fussnote 3", { exact: false })).toHaveCount(1);
+    });
 
     test("a cell of the new position's row opens in the workbook with its mark", async ({ page }) => {
       await page.getByTestId("picker-search").fill("1779.00");

@@ -38,7 +38,7 @@ from test_agent_route import Provider, reply
 recorded, api = recorded_all.recorded, recorded_all.api  # the fixtures of the API over the same inputs
 INPUTS, FIRST, SECOND, JAN, JUL, KEY = (getattr(recorded_all, n) for n in ("INPUTS", "FIRST", "SECOND", "JAN", "JUL", "KEY"))
 grants, changed_inputs = recorded_all.grants, recorded_all.changed_inputs
-FOLDER = evidence_fixtures.CHANGED_APPROVALS.parent
+FOLDER = evidence_fixtures.CHANGED_APPROVALS.parents[1] / "2026-12-25-short-answers"
 SHEET, SAID, WANTED = (json.loads((FOLDER / f"{n}.json").read_text(encoding="utf-8")) for n in ("kurzfassung-fragen", "kurzfassung-urteil-erhan", "erwartet"))
 MESSAGE = (FOLDER / "kurzfassung-nachricht-erhan.md").read_text(encoding="utf-8").replace("‹", "«").replace("›", "»")
 QUESTIONS = {q["id"]: q for q in SHEET["questions"]}
@@ -111,7 +111,7 @@ def test_the_file_holds_exactly_his_answers() -> None:
     wanted = [(q, p) for q in ("P1", "P2", "P3", "P5", "P7") for p in QUESTIONS[q]["positionen"]] + 2 * [("P9", p) for p in QUESTIONS["P9"]["positionen"]]
     assert sorted((r["question"], *r["target"]) for r in new) == sorted(wanted) and len(new) == 269
     assert {r["status"] for r in new} == {"approved"} and all(r["role"] == QUESTIONS[r["question"]]["rolle"] for r in new)
-    assert sum(r["status"] == "approved" for r in SECOND["rows"]) == 541 + 269
+    assert sum(r["status"] == "approved" for r in SECOND["rows"] if r["sheet"] != SECOND["second_round"]) == 541 + 269
     spans = {q["id"]: [{k: s[k] for k in new[0]["segments"][0]} for s in q["segmente"]] for q in SHEET["questions"]}
     for r in new:
         n = int(r["row_id"].split("-")[1]) - 1 if r["question"] == "P9" else 0

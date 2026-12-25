@@ -455,7 +455,7 @@
         "to_edition": "2026-07-01"
        }
       ],
-      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. 2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente.",
       "segments": [
        {
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
@@ -467,6 +467,17 @@
         "start": 361,
         "end": 485,
         "sha256": "9b20c4351c50a5770bcd56d314e5ae3c31a35afedfd88b82ff520f59f28fe551"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/fn3",
+        "start": 0,
+        "end": 155,
+        "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
        }
       ],
       "bridges": [
@@ -554,9 +565,24 @@
         "position": null,
         "cells": [],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "freigabe-436e7686a851:F09-1374.00",
+      "approval": "ergaenzung-bd2b797d3054:Q16-1374.00",
       "found": "nicht ermittelt"
      },
      {
@@ -1040,6 +1066,125 @@
       "found": "nicht ermittelt"
      },
      {
+      "kind": "commentary",
+      "role": "folge",
+      "role_heading": "Folge und weiteres Vorgehen laut Kommentar",
+      "positions": [
+       "1374.00"
+      ],
+      "changes": [
+       {
+        "position": "1374.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 442,
+        "end": 547,
+        "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1374.00",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1374.00 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nHämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q13-1374.00",
+      "found": "nicht ermittelt"
+     },
+     {
       "kind": "notice",
       "code": "no_history",
       "text": "Keine freigegebene Vorgeschichte vorhanden",
@@ -1054,8 +1199,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 6,
-      "shown": 6,
+      "found": 7,
+      "shown": 7,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,
@@ -1573,7 +1718,7 @@
         "to_edition": "2026-07-01"
        }
       ],
-      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu.",
+      "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. 2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente.",
       "segments": [
        {
         "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
@@ -1585,6 +1730,17 @@
         "start": 361,
         "end": 485,
         "sha256": "9b20c4351c50a5770bcd56d314e5ae3c31a35afedfd88b82ff520f59f28fe551"
+       },
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/fn3",
+        "start": 0,
+        "end": 155,
+        "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
        }
       ],
       "bridges": [
@@ -1672,9 +1828,24 @@
         "position": null,
         "cells": [],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       },
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
        }
       ],
-      "approval": "freigabe-436e7686a851:F09-1374.00",
+      "approval": "ergaenzung-bd2b797d3054:Q16-1374.00",
       "found": "kein Teil"
      },
      {
@@ -2158,6 +2329,125 @@
       "found": "alle Teile"
      },
      {
+      "kind": "commentary",
+      "role": "folge",
+      "role_heading": "Folge und weiteres Vorgehen laut Kommentar",
+      "positions": [
+       "1374.00"
+      ],
+      "changes": [
+       {
+        "position": "1374.00",
+        "field": "tax_points",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.4",
+        "page": 5,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p5/s2.4/3",
+        "start": 442,
+        "end": 547,
+        "sha256": "d350d3e4056d045debeccfa7f606502cb46a0cffd0713f0da5115f8d204c5887"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "e",
+        "position": "1374.00",
+        "label": "Abschnittsbrücke: Der Titel von Abschnitt 2.4 «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung» nennt keine Position. Eine Tabelle dieses Abschnitts nennt 1374.00 mit der Nummer. Das zeigt, dass der Gegenstand des Abschnitts diese Position einschliesst, nicht, dass der Satz allein von dieser Position spricht.",
+        "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:\nBezeichnung Pos.-Nr. Kürzung um (in %)\n…\nHämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10",
+        "sources": [
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 5,
+          "find": [
+           "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+         },
+         {
+          "kind": "commentary_pdf",
+          "label": "Kommentar des BAG (PDF)",
+          "edition": "2026-07-01",
+          "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+          "mode": "text",
+          "page": 4,
+          "find": [
+           "2.4 Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung"
+          ],
+          "occurrence": 0,
+          "position": null,
+          "cells": [],
+          "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=4"
+         }
+        ]
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 5,
+        "find": [
+         "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+       }
+      ],
+      "approval": "ergaenzung-bd2b797d3054:Q13-1374.00",
+      "found": "alle Teile"
+     },
+     {
       "kind": "notice",
       "code": "no_history",
       "text": "Keine freigegebene Vorgeschichte vorhanden",
@@ -2172,8 +2462,8 @@
      "state": "complete",
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
-      "found": 6,
-      "shown": 6,
+      "found": 7,
+      "shown": 7,
       "not_shown": 0,
       "void": 0,
       "undecided": 0,

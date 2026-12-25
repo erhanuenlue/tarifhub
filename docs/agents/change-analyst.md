@@ -495,17 +495,21 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
 
 ### The other 170 changed positions: the second approvals file
 
-`docs/evidence/2026-12-25-short-answers/approvals.json` stands beside the first file. It holds the rows and notices of 24 December unchanged and what
-Erhan decided on 25 December; the folder of 24 December stays as the record of that day. `_evidence_approvals` reads both and
+The file in effect is `docs/evidence/2026-12-25-second-round-fixes/approvals.json`. It stands beside the first file and holds the rows, notices and forms of
+`docs/evidence/2026-12-25-short-answers/approvals.json` and what Erhan decided on sheet 48b; the folders of 24 December and of the short answers stay as records. `_evidence_approvals` reads both files in effect and
 `evidence_answer.merged` joins them; `TARIFHUB_EVIDENCE_APPROVALS` replaces both. Never edit it by hand: `scripts/build_approvals.py` of that
-folder writes it from Erhan's three sheets, his answers and his message, and stops where a row does not hold in the sources. The API reads only the file whose
+folder writes it from the earlier file and his answers, and stops where a row does not hold in the sources. The API reads only the file whose
 SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decision, pin the one the script prints.
 
 - The second file may name no position of the first in a row, a notice or a target. The one exception: two rows replace Z26 and Z28, equal in
   everything but the role (`REPLACEABLE`). Anything else voids the whole file (`second_problem`), and a test fails while the committed one is void.
 - A row binds the change before and after (`bound`: values, or the SHA-256 of both texts, null for an empty cell). `needs` names the rows and
-  notices it may not stand without: F09 to F11 together and in their order (`in_order`, so «Modell ordnet» answers «Nichts zu ordnen»), and a note
-  about the files with both its sentences. `superseded_by` names the later question; its row is then counted alone.
+  notices it may not stand without: Q16 (F09's sentence with footnote 3), F10 and F11 together and in their order (`in_order`, so «Modell ordnet» answers
+  «Nichts zu ordnen»), and a note about the files with both its sentences. `superseded_by` names the later question; its row alone is then shown and counted.
+- A refusal of sheet 48b has no link and says `counted: false`: it decides the sentence for the position in `evidence_coverage.py` and stands in no count of the
+  page. `remark` is Erhan's own record and never reaches an answer.
+- The reach of a sentence is proven per sentence: through footnote 1, the section's title, a number or an approved neighbour. The same section or a similar
+  wording is no link: 6500.56 stands in footnote 1, 6500.53 does not.
 - Links beyond a to e: f (a footnote the section's title calls, its call verified on the page, lists the number), g (the sentence names «Ziffer 8»
   and «SR 811.11», and the position's one change is «11.11» to «811.11»), h (another sentence names the position in a section titled with another one;
   no rule offers it, the row says so itself). They fit this commentary. Before you use one for another, ask Erhan.
@@ -529,18 +533,22 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
   only which text changes are offered.
 - `evidence_coverage.py` walks through every passage of the commentary and shares no list with the answers. If it reports a place, put the sentence before Erhan;
   never teach the check to pass over it.
+- `evidence_coverage.whole_sections` asks for every sentence: of each section an answer cites, each whole sentence and footnote is shown, decided for this position
+  or listed with a written reason in `docs/evidence/2026-12-25-second-round-fixes/not-asked.json`; anything else exits 1. It tells a sentence by its place, never by
+  its words. A reason says why nobody asked Erhan. It is no approval, and only a new sheet turns it into a decision.
 - The six prepared answers are recorded in `evidence_prepared.json` and `apps/tarifguard/tests/fixtures/prepared-answers.json`. Only a new judgement of Erhan's changes
   them. A rule that would change one of the six gives way.
 
 ```bash
-N=docs/evidence/2026-12-25-short-answers
-scripts/analyst python $N/scripts/build_approvals.py --check              # the committed file is what his answers give, and every row holds
+N=docs/evidence/2026-12-25-second-round-fixes
+S=docs/evidence/2026-12-25-short-answers                                  # its recorder and its rule proofs are used as they are
+scripts/analyst python $N/scripts/build_approvals.py --check              # the committed files are what his answers give, and every row holds
 scripts/analyst python tools/commentary_rag/evidence_fixtures.py changed  # tools/commentary_rag/evidence_changed.json for the tests
-scripts/analyst python $N/scripts/ask_all.py answers /tmp/answers.json    # all 174 answers and both pairs
-scripts/analyst python $N/scripts/ask_all.py controls /tmp/controls.json  # the negative controls
+scripts/analyst python $S/scripts/ask_all.py answers /tmp/answers.json    # all 174 answers and both pairs
+scripts/analyst python $N/scripts/ask_all.py /tmp/controls.json           # the negative controls
 python3 $N/scripts/oracle.py /tmp/answers.json /tmp/controls.json <store.db> --write $N/results.json   # standard library only, reads the originals itself
 python3 $N/scripts/mutate.py /tmp/answers.json <store.db>                 # does the oracle see a wrong answer?
-scripts/analyst python $N/scripts/prove_rules.py /tmp/answers.json        # the rules with one position, tried on the rest of both workbooks
+scripts/analyst python $S/scripts/prove_rules.py /tmp/answers.json        # the rules with one position, tried on the rest of both workbooks
 ```
 
 The oracle shares no code with `evidence_answer.py`. Keep it so, and never adjust it to an answer: name the cause of a difference instead.

@@ -277,6 +277,13 @@ export interface FileNote {
   sources: SourceRef[];
 }
 
+/** Behind the page of a footnote that a sentence is quoted with, in the words Erhan read on sheet 48b (25 December 2026); null
+ * for a part that is no footnote, or a footnote quoted by itself. The passage's own ID says which footnote it is. */
+export function footnoteWords(segments: { passage_id: string }[]): (string | null)[] {
+  const numbers = segments.map((s) => /\/fn(\d+)$/.exec(s.passage_id)?.[1] ?? null);
+  return numbers.map((n) => (n !== null && numbers.includes(null) ? `mit Fussnote ${n}` : null));
+}
+
 /** The position's row of the commentary's table in its three columns; the card's text stays what is approved. */
 export const TABLE_HEAD = ["Bezeichnung", "Pos.-Nr.", "Kürzung um (in %)"];
 export interface TableRow {

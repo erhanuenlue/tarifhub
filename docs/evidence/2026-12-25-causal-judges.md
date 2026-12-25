@@ -178,6 +178,9 @@ not name who acts. For those 20 this run does not show that the false reason alo
 - **Nothing in the product changes** with this page. The code still does not check whether a reason is the real one. What stopped the false
   ones here were the model checks, and #214 stays open.
 
+> **Note of 25 December 2026, after this page.** Erhan decided the same day that the measurement is enough. It closes #214: no further check
+> in the code is planned, and the gap stays a documented limit.
+
 ## Limits
 
 - **Constructed statements.** A session that knew the code wrote them. They are no sample of what a model writes, and the shares say nothing
@@ -195,6 +198,9 @@ known control and says that the code is not independent. One read-only Codex rev
 four P2 in the script, all about interrupted runs, missing verdicts and the cost limit. All were reproduced offline and corrected in one
 round. The recheck left one P2 open: in the product's row, `a_model_gave_no_verdict` counts only the models the gate would have asked. It
 has no effect here, because every call gave a verdict and the run was never interrupted.
+
+> **Note of 25 December 2026.** By the same decision this P2 stays a documented limit: it has no effect on this run, and the script stays as
+> it ran.
 
 ## Rerun
 

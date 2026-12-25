@@ -3,7 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import ChangeAnalystPage from "@/app/change-analyst/page";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
-import { type EvidenceAnswer, EvidenceAnswerSchema, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";
+import { type EvidenceAnswer, EvidenceAnswerSchema, footnoteWords, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";
 
 import {
   evidenceFixtures,
@@ -670,7 +670,7 @@ describe("the view of the evidence answer", () => {
       expect(file.getAllByTestId("commentary-about").map((a) => a.textContent)).toEqual([
         "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».", "Betrifft die Spalte «Bemerkungen».",
         "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Bemerkungen».",
-        "Betrifft die Spalte «Limitationen».",
+        "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Bemerkungen».", "Betrifft die Spalte «Limitationen».",
       ]);
     });
 
@@ -808,6 +808,16 @@ describe("the drawer of an evidence source", () => {
     expect(screen.getByTestId("cell-C1007").getAttribute("data-marked")).toBe("false");
     expect(screen.getByTestId("cell-D1007").getAttribute("data-marked")).toBe("true");
     expect(screen.getByRole("link", { name: "BAG-Original (bag.admin.ch)" }).getAttribute("href")).toBe(SOURCE.bag_url);
+  });
+
+  it("says «mit Fussnote» behind the page of a footnote quoted with its sentence, and nowhere else", () => {
+    const [sentence, note] = ["2026-07-01/p5/s2.4/2", "2026-07-01/p5/s2.4/fn3"].map((passage_id) => ({ passage_id }));
+    expect(footnoteWords([sentence, note])).toEqual([null, "mit Fussnote 3"]);
+    expect([footnoteWords([sentence]), footnoteWords([note]), footnoteWords([])]).toEqual([[null], [null], []]);
+    const said = Object.entries(FIXTURES).filter(([, answers]) => {
+      return (show(answers[1] ?? answers[0]).textContent ?? "").includes("mit Fussnote");
+    });
+    expect(said.map(([name]) => name)).toEqual(["changed-1374.00", "changed-1718.10", "changed-1749.00"]);
   });
 
   it("asks for the page with the text and its occurrence, and shows only a fixed title on failure", async () => {

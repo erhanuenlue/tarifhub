@@ -2786,10 +2786,10 @@ _EVIDENCE_APPROVALS = (
 )
 # every other changed position, the two rows of the first file that Erhan read again (evidence_answer.merged) and the forms
 # of the short statements at the top
-_EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-25-short-answers" / "approvals.json"
+_EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-25-second-round-fixes" / "approvals.json"
 # exactly the file that build_approvals.py wrote from his answers and that the tests hold to them: any other grants
 # nothing. After a new decision, run that script and pin the new file here
-_EVIDENCE_APPROVALS_CHANGED_SHA256 = "f31b3e2603326728f86cac5e25a934de21b3f0684789612e63a2115da2e95bc1"
+_EVIDENCE_APPROVALS_CHANGED_SHA256 = "b4fa10d2e5c7f16f8bc78249c3070fd3dba036c35a76180514ede8a4bf810903"
 _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}

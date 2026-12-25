@@ -2204,16 +2204,23 @@ def _blocked_class(reason: str | None) -> str:
     return "no_link"
 
 
+def _asked_again(row: Mapping, rows: Sequence[Mapping]) -> bool:
+    """A later question about the same target put this row's sentence again (``superseded_by``): only the later row is in
+    effect, whatever it says, and this one is neither shown nor counted."""
+    later = set(row.get("superseded_by") or [])
+    return bool(later) and any(r.get("question") in later and sorted(r.get("target") or []) == sorted(row.get("target") or []) for r in rows)
+
+
 def _target_check(target: Sequence[str], approvals: Mapping, held: Callable[[dict], bool]) -> Check:
     """The state of the check of one target, from the rows the approvals file keeps for it. The
     sheet searched a target that its file names (``targets``) or that has a row there (a file
     written before ``targets`` names none); any other target is not checked, never "nothing
     found". The counts are of sentences: a row that a later question put again (``superseded_by``)
-    is counted with that question's row, not beside it."""
+    is counted with that question's row, not beside it. A refusal whose row says ``counted: false`` is decided, which
+    evidence_coverage.py reads, and stands in no count of the page."""
     wanted = sorted(target)
     mine = [r for r in approvals.get("rows") or [] if sorted(r.get("target") or []) == wanted]
-    asked_again = {r.get("question") for r in mine}
-    mine = [r for r in mine if not asked_again & set(r.get("superseded_by") or [])]
+    mine = [r for r in mine if not _asked_again(r, mine) and not (r.get("status") == "nicht zeigen" and r.get("counted") is False)]
     covered = [
         sorted(t)
         for t in approvals.get("targets") or []
@@ -2598,7 +2605,8 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     withheld = set(status.stale) | set(status.missing)
     current = [briefs[p] for p in asked if p not in withheld and briefs.get(p) is not None]
     current_changes = {c.key: c for payload in current for c in changes(payload, start, end)}
-    approved = [r for r in (approvals.get("rows") or []) if r.get("status") == "approved"]
+    every = approvals.get("rows") or []
+    approved = [r for r in every if r.get("status") == "approved" and not _asked_again(r, every)]
     fixed = [n for n in (approvals.get("notices") or []) if n.get("status") == "approved"]
     evidence, can = Evidence(lines), _Forms(approvals, question, files)
     if any("bound" in r and set(r.get("target") or []) & set(asked) for r in [*approved, *fixed]):

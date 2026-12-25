@@ -1,0 +1,968 @@
+{
+ "sheet": "ergaenzung-bd2b797d3054",
+ "note": "Reasons why a sentence was not put before Erhan for a position. No entry is a decision of his.",
+ "entries": [
+  {
+   "section": "2.1",
+   "sentence": "S1",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 143,
+     "end": 282,
+     "sha256": "1dade2ae083258cf212d68302950aedb76cb25ca7ee91240833a8b8fe46b3550"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S2",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 283,
+     "end": 410,
+     "sha256": "9575fd5fd96f4a9685d1df16eac794f99f0deb82208a5ccce3c132d6ff45deb9"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S3",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 411,
+     "end": 546,
+     "sha256": "b63fa6d95e0b968063d696caf0504d44fbdbdd5806ecb66d8f5b33eb2d61d20a"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S4",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 547,
+     "end": 694,
+     "sha256": "e350413093976445ba1664c37e4892a8c82b046a9b279234ced55c5981bad093"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S5",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/1",
+     "start": 695,
+     "end": 926,
+     "sha256": "87a6effc33b73f55320ab5d0b739d8051855a47ea47da642ec102e669af4dca0"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S6",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 0,
+     "end": 221,
+     "sha256": "bf34cb0c029d51870a2fa42a375898529743f417c0dcd66342d08be9a7b1aa67"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S7",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 222,
+     "end": 346,
+     "sha256": "b9a47a95bfacab8f78ad6d66d7acb3e345961a2732c8fc1ad3f05c22a1c068cd"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S8",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 347,
+     "end": 428,
+     "sha256": "d8cb46a5bc4ae2325528e372246298157c530668508d36d367cc2e4e72544867"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S9",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 429,
+     "end": 505,
+     "sha256": "ca748e92ef392780d5810c22a6a11d1b8eb2b00c7b79f89e66297aa1873e8e83"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S13",
+   "positions": [
+    "1474.10",
+    "1777.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1779.00.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "start": 83,
+     "end": 294,
+     "sha256": "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S11",
+   "positions": [
+    "1777.00",
+    "1779.00"
+   ],
+   "reason": "Die Sätze betreffen 1474.10. Bei 1474.10 stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 814,
+     "end": 924,
+     "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5"
+    }
+   ]
+  },
+  {
+   "section": "2.1",
+   "sentence": "S12",
+   "positions": [
+    "1777.00",
+    "1779.00"
+   ],
+   "reason": "Die Sätze betreffen 1474.10. Bei 1474.10 stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "start": 0,
+     "end": 82,
+     "sha256": "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S3",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe 4700.00. Dort stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 686,
+     "end": 997,
+     "sha256": "9dcf8071a9b8620a7da31b1d60c28e7700b8c25b0a31b0113728ae6175835da1"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S4",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe 4700.00. Dort stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p4/s2.4/1",
+     "start": 998,
+     "end": 1075,
+     "sha256": "2aec40e9bf378739a8c98f3787891408728b101381f9cfea90b4a86da52708b9"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S9",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe 4700.00. Dort stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 51,
+     "end": 197,
+     "sha256": "c26f3d92f7b1fc9d94c56db27a2a048333e38bd000fb45562f9fad5cc95cb580"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S10",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe 4700.00. Dort stehen sie.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 198,
+     "end": 358,
+     "sha256": "3d8924b8fcb35a88e108ef3879ef3aa61a33c1e4f9b879cc1ed3517724e8ab72"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S6",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "reason": "Der Satz nennt nur 4707.10 und 4707.20. Dort steht er.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p4/s2.4/3",
+     "start": 0,
+     "end": 164,
+     "sha256": "1dc1a2eaea634664fbd1455b8220bd61f36e688654a716c82a5f8a8ab8667a78"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S5",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p4/s2.4/2",
+     "start": 0,
+     "end": 433,
+     "sha256": "338fbc959434f1a9250d2a427fb50b6fffd91d8e5ca36f729ee2e36021b69790"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S8",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 0,
+     "end": 48,
+     "sha256": "85618ce2f6ff48f88aedfcd356473eeb3f48cfa019876e0ed780e8d6d1f3a020"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S11",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 361,
+     "end": 485,
+     "sha256": "9b20c4351c50a5770bcd56d314e5ae3c31a35afedfd88b82ff520f59f28fe551"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S12",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 486,
+     "end": 673,
+     "sha256": "72610d01545c24a1c5dbb4e546a8d4e16a354830057cbfde94492dd047c4035b"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S13",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Sätze betreffen die Auftragstaxe und die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/2",
+     "start": 676,
+     "end": 838,
+     "sha256": "16e441007a7c65e257f48b8b3fd67984fc50376201393dd35939d2e14d8abca0"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "S7",
+   "positions": [
+    "4707.10",
+    "4707.20",
+    "4700.00"
+   ],
+   "reason": "Die Tabelle nennt nur die zehn Analysen.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/1",
+     "start": 0,
+     "end": 79,
+     "sha256": "5e7b0f8f04927423470d4bf849d50d67fd497ec0c44b7e65f793dc9ea5499781"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S1",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 360,
+     "end": 470,
+     "sha256": "92b38014edbfde3f75411a1f16df1707f43287d0591771dc470c22d45ab22a73"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S2",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 471,
+     "end": 558,
+     "sha256": "bfc592080ac4f8b1c0d40f98c328ccf2fa3749e5ddc04dabb5d48f63898c1454"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S3",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/1",
+     "start": 559,
+     "end": 793,
+     "sha256": "b69036afc2906e0b8ddaae2ac8c9cc18999b5f3b267fc8e869c4fbef99683a56"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S10",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 595,
+     "end": 647,
+     "sha256": "6efef2ce6a17b9ce29435481ec67c9718114cf3a88ab462418284accaf247e5c"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S11",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/3",
+     "start": 648,
+     "end": 722,
+     "sha256": "a4a11b1cf70cbbc87c4e32f7c514556e97e6466db4ea74d4ce6d3504044ab20a"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S13",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 0,
+     "end": 170,
+     "sha256": "ad670a4bf076e51ad795344fa25e34c7ab01611d3d279183202433326036bb3e"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S14",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 171,
+     "end": 311,
+     "sha256": "5f5f95bb0a695a20a239d5e74ec96a62942cd2cf9b6fd20a25c1987c542e71f1"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S15",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/4",
+     "start": 312,
+     "end": 409,
+     "sha256": "140a9785f7081b41b4b183040c9df9a6c3192b5998e9ec2f211022ad85f0ba6a"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "S21",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Titel und Sätze betreffen 1368.00. Dort hast du über jeden entschieden.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p7/s2.5/1",
+     "start": 290,
+     "end": 484,
+     "sha256": "15ee9bf0c4fdedb0f494aaca2480f96bd7d06b6ef0aa16a32a7aa9e47610327a"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S1",
+   "positions": [
+    "1653.00"
+   ],
+   "reason": "Dort steht schon die Überschrift «Redaktioneller Hinweis des Kommentars» und aus Ziffer 2.2 das gleiche Datum.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 52,
+     "end": 119,
+     "sha256": "46d5f6437422907126656f8fce5b7d718adce6783c879e701734e9306a22c8eb"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S7",
+   "positions": [
+    "1653.00"
+   ],
+   "reason": "Dort steht schon die Überschrift «Redaktioneller Hinweis des Kommentars» und aus Ziffer 2.2 das gleiche Datum.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 720,
+     "end": 768,
+     "sha256": "2ea0a3694f7c9b2b76d36c2e8ad88d5cb8868a9f8ec17e5253217cb2b9f94255"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S2",
+   "positions": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "reason": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 122,
+     "end": 326,
+     "sha256": "98213a2f307e97ebc938bb7b773f890ca94ced1b7bb149736eea597807031233"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S3",
+   "positions": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "reason": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 329,
+     "end": 488,
+     "sha256": "cad32614cd0ddf27e1c60d967c17d13f965378d0d969c8b7e68578e55f7d3a26"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S4",
+   "positions": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "reason": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 489,
+     "end": 515,
+     "sha256": "9664d5360199b82df1afe9c4e2073ec6bb93ffc4919211e817863cddcfd808e0"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S5",
+   "positions": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "reason": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 518,
+     "end": 660,
+     "sha256": "3c748923ccff8aaed862aca8710b51906a1a1825e373d198c64114864e05c6e6"
+    }
+   ]
+  },
+  {
+   "section": "4.1",
+   "sentence": "S6",
+   "positions": [
+    "1653.00",
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.61",
+    "6299.62",
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "reason": "Jeder Punkt nennt eine andere Korrektur. Jede Position zeigt den Punkt, der sie betrifft.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 661,
+     "end": 719,
+     "sha256": "0442a8ddecd9efa3a7c80c3b2c5275c420d74bf244542ac63288e9a73e31bb4a"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "fn3",
+   "positions": [
+    "4700.00"
+   ],
+   "reason": "Der Satz dazu steht dort in einem längeren Zitat (Z04), das Erhan so freigegeben hat.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/fn3",
+     "start": 0,
+     "end": 155,
+     "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "fn3",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Der Satz, zu dem die Fussnote gehört, steht bei den Zuschlägen nicht.",
+   "from": "fragen-48b.json",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p5/s2.4/fn3",
+     "start": 0,
+     "end": 155,
+     "sha256": "dd350e4ef17ed52c766bd3622213292aea6605e2d61a2053563d55d079e7a7fc"
+    }
+   ]
+  },
+  {
+   "section": "2.4",
+   "sentence": "fn2",
+   "positions": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00",
+    "4700.00",
+    "4707.10",
+    "4707.20"
+   ],
+   "reason": "Die Fussnote nennt nur eine Fundstelle im Internet und sagt nichts über eine Änderung.",
+   "from": "this session",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p4/s2.4/fn2",
+     "start": 0,
+     "end": 102,
+     "sha256": "80e3627c81c4319593b75ff386434445dbb2df1bea2acdb4a0bc90296104cfac"
+    }
+   ]
+  },
+  {
+   "section": "2.5",
+   "sentence": "fn4",
+   "positions": [
+    "1368.00",
+    "4700.00"
+   ],
+   "reason": "Die Fussnote nennt nur eine Fundstelle im Internet und sagt nichts über eine Änderung.",
+   "from": "this session",
+   "segments": [
+    {
+     "passage_id": "2026-07-01/p6/s2.5/fn4",
+     "start": 0,
+     "end": 151,
+     "sha256": "e2be2765bc73fc2e8d20f40ebe9e117ce0e838e203149bac8e3d52159e6eb009"
+    }
+   ]
+  }
+ ]
+}
