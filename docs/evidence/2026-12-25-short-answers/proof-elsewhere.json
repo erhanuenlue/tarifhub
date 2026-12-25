@@ -1,0 +1,158 @@
+{
+ "sets": {
+  "lists": 354,
+  "other cells with numbers": 182,
+  "pairs": {
+   "added": 354,
+   "exchanged": 354,
+   "reordered": 354,
+   "separators": 354,
+   "emptied": 354,
+   "filled": 354,
+   "removed": 157,
+   "another text": 546
+  },
+  "wrong": []
+ },
+ "new": {
+  "rows": 30,
+  "filled cells shown verbatim": 1212,
+  "filled at the top": {
+   "none of the three": 4,
+   "Limitationen + Bemerkungen": 4,
+   "Bemerkungen": 4,
+   "Limitationen": 4,
+   "Kumulierbarkeit": 4,
+   "Kumulierbarkeit + Bemerkungen": 4,
+   "Limitationen + Kumulierbarkeit": 3,
+   "Limitationen + Kumulierbarkeit + Bemerkungen": 3
+  },
+  "positions": [
+   "1000.00",
+   "1011.00",
+   "1042.00",
+   "1177.10",
+   "1249.00",
+   "1286.00",
+   "1297.00",
+   "1445.10",
+   "1473.00",
+   "1489.00",
+   "1594.00",
+   "1901.10",
+   "3100.00",
+   "3108.00",
+   "3120.10",
+   "3340.00",
+   "3396.10",
+   "3418.00",
+   "4707.00",
+   "6005.06",
+   "6012.08",
+   "6243.55",
+   "6301.38",
+   "6311.36",
+   "6400.67",
+   "6402.54",
+   "6602.52",
+   "6604.50",
+   "6605.64",
+   "6701.90"
+  ],
+  "wrong": []
+ },
+ "coverage": {
+  "committed": {
+   "places": 178,
+   "by_kind": {
+    "title": 9,
+    "sentence": 27,
+    "footnote": 132,
+    "row": 10
+   },
+   "states": {
+    "link": 141,
+    "shown": 37
+   },
+   "left_out": []
+  },
+  "an invented sentence": [
+   "6500.53, page 7, section 2.6, sentence"
+  ],
+  "one approved row taken away": [
+   "1653.00, page 8, section 4.1, sentence"
+  ],
+  "a number removed from footnote 1": [
+   "6203.56, page 4, section 2.3, footnote"
+  ],
+  "sentences without a number that no sheet asked about": {
+   "1": [
+    "1. Einleitung In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet.",
+    "Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen.",
+    "Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen.",
+    "Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK).",
+    "Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen."
+   ],
+   "2.1": [
+    "Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft.",
+    "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden.",
+    "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden.",
+    "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+   ],
+   "2.3": [
+    "Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt.",
+    "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+    "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+    "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+   ],
+   "2.4": [
+    "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben."
+   ],
+   "2.5": [
+    "Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten.",
+    "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden.",
+    "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt.",
+    "Zusätzlich wurden weitere Tariferhöhungen beantragt."
+   ],
+   "2.6": [
+    "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021.",
+    "Es muss regelmässig aktualisiert werden.",
+    "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen.",
+    "Die Änderungen treten per 1. Juli 2026 in Kraft."
+   ],
+   "3.1": [
+    "Das hepatozelluläre Karzinom (hepatocellular carcinoma, HCC) entsteht aus entarteten Leberzellen und ist ein bösartiger Tumor.",
+    "Meist entstehen HCC in Patientinnen und Patienten mit Leberzirrhose.",
+    "Eine Neuerkrankung mit HCC wird in der Schweiz jährlich bei knapp 900 Personen festgestellt.",
+    "Im Jahr 2021 schätzte das Bundesamt für Statistik die Anzahl an HCC erkrankten Personen auf rund 2'200 Personen.",
+    "HCC führt jährlich bei über 700 Personen zum Tod, obschon diverse Therapien zur Verfügung stehen.",
+    "Der medizinische Bedarf nach verbesserter Früherkennung von HCC ist unbestritten: die Diagnose von HCC in einem Frühstadium verlängert die Überlebenszeit der betroffenen Personen.",
+    "Kurative Therapien existieren und können eine komplette Remission ermöglichen.",
+    "Die deutsche Guideline bezeichnet die Früherkennung mittels Ultraschalls als unbefriedigend und gemäss der europäischen sowie amerikanischen Guideline werden vielversprechende Biomarker-basierte Früherkennungs-Strategien aktuell erforscht.",
+    "Das zur Aufnahme in die AL beantragte GAAD zur Früherkennung des HCC, nimmt eine Risikobewertung vor.",
+    "Die Berechnung erfolgt basierend auf dem biologischen Geschlecht, dem Alter, sowie den Biomarkern AFP und DCP (Des-Gamma-Carboxy-Prothrombin).",
+    "Neben Risikobewertungsalgorithmen, welche auf denselben Parametern basieren, wird auch an weiteren Algorithmen geforscht, welche eine Risikobewertung mittels zusätzlicher oder gänzlich unterschiedlicher Parameter vornehmen.",
+    "Das Kriterium der Wirksamkeit ist nicht erfüllt, da die Evidenz für die klinische Validität, den klinischen Nutzen, die Sicherheit, sowie die Wirksamkeit von GAAD unter Alltagsbedingungen im direkten Vergleich mit dem üblichen Verfahren fehlen.",
+    "Das Kriterium der Zweckmässigkeit ist nicht erfüllt, da GAAD nicht in der klinischen Routine in der Schweiz angekommen ist.",
+    "GAAD wird in einem einzigen Laboratorium angeboten und eine Testphase, welche in eine Studie überführt werden soll, läuft an einem Spital.",
+    "Es liegen keine Statements von betroffenen Fachgesellschaften zu GAAD vor.",
+    "Obschon vielversprechende erste Resultate zu Biomarkerbasierten Modellen wie GAAD vorliegen, geben Guidelines aufgrund fehlender abschliessender Evidenz keine Empfehlung zu deren Einbettung in der Früherkennung von HCC ab.",
+    "Ausserdem basiert GAAD unter anderem auf DCP, welches nicht auf der AL gelistet ist.",
+    "Darüber hinaus entspräche die Aufnahme",
+    "von GAAD in die AL nicht den üblichen generischen Positionen der AL, da GAAD nur durch den Hersteller berechnet werden kann und für die dafür benötigten Biomarker nur die Reagenzien des Herstellers benutzt werden dürfen.",
+    "Das Kriterium der Wirtschaftlichkeit ist nicht erfüllt, da die Einbettung von GAAD in Programme zur Früherkennung von HCC aufgrund fehlender Guideline-Empfehlungen, Expertenmeinungen oder Aussagen von Fachgesellschaften unklar ist.",
+    "Angaben zur Beurteilung der Wirtschaftlichkeit fehlen.",
+    "Da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind, wird der Antrag auf Neuaufnahme von GAAD zur Früherkennung des HCC inklusive Risikobewertung zulasten der OKP abgelehnt."
+   ],
+   "4.1": [
+    "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen: "
+   ],
+   "4.2": [
+    "Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft.",
+    "In diesem Rahmen wurde Artikel 48 KVG aufgehoben.",
+    "Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden.",
+    "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+   ]
+  }
+ }
+}

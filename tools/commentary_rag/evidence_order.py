@@ -95,12 +95,13 @@ def _blocks(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, list]]:
 
 def groups(answer: evidence_answer.EvidenceAnswer) -> list[dict]:
     """The groups a model may order: per block and role, the commentary cards' element indexes in
-    the fixed order, where there are two or more."""
+    the fixed order, where there are two or more. A sentence that shows an official text below it stands under the card of
+    that text and is offered to no model."""
     out = []
     for b, (block, elements) in enumerate(_blocks(answer)):
         roles: dict[str, list[int]] = {}
         for i, element in enumerate(elements):
-            if isinstance(element, evidence_answer.CommentaryCard):
+            if isinstance(element, evidence_answer.CommentaryCard) and element.list_text is None:
                 roles.setdefault(element.role, []).append(i)
         for role, indexes in roles.items():
             if len(indexes) > 1:

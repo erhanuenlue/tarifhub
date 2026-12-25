@@ -1,0 +1,1192 @@
+{
+ "sheet": "kurzfassung-c14d8c4e507b",
+ "supplements": [
+  "freigabe-436e7686a851",
+  "nachtrag-98f72ff3d420"
+ ],
+ "state": "cb954a80",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "questions": [
+  {
+   "id": "P1",
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "unter der Karte der Position",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+       "q": "Kommentar des BAG, Seite 3",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Dürfen diese drei Sätze zusammen bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "A"
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 222,
+     "end": 346,
+     "sha256": "b9a47a95bfacab8f78ad6d66d7acb3e345961a2732c8fc1ad3f05c22a1c068cd",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 347,
+     "end": 428,
+     "sha256": "d8cb46a5bc4ae2325528e372246298157c530668508d36d367cc2e4e72544867",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 429,
+     "end": 505,
+     "sha256": "ca748e92ef392780d5810c22a6a11d1b8eb2b00c7b79f89e66297aa1873e8e83",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "2d5ad5a8449747611a077f5e1d3e0a59f92888485e8f2c1e4367294d074dd2c3"
+   ]
+  },
+  {
+   "id": "P2",
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "unter der Karte der Position",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist. Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+       "q": "Kommentar des BAG, Seite 3",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Dürfen diese zwei Sätze auch bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "B"
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 506,
+     "end": 813,
+     "sha256": "32aa75e91c1e134e51724bbd322e678a66847d2f21ff0f368a36a6b94a5c7a15",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/2",
+     "start": 814,
+     "end": 924,
+     "sha256": "4a0970f555733e738d64c406bb4b364ee01e494d3c3e44f6eddbbab1480a85d5",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "1cb75641cfbc6e4640c70b8d0d506f9ef933456504afb6141d24f94f2408c34a"
+   ]
+  },
+  {
+   "id": "P3",
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "unter der Karte der Position",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+       "q": "Kommentar des BAG, Seite 3",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf dieser Satz bei 1779.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "C"
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "start": 83,
+     "end": 294,
+     "sha256": "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "be06c7c922644506008008804aa4a4841ae83d3d1776368ecf4b8086442546a0"
+   ]
+  },
+  {
+   "id": "P4",
+   "positionen": [
+    "1779.00"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 steht die Position neu in der Analysenliste, mit 73.3 Taxpunkten."
+      },
+      {
+       "a": "liste",
+       "l": "Limitation",
+       "t": "Nur zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, nicht bei klinischem Verdacht auf Präeklampsie und nicht zur Überwachung einer nachgewiesenen Präeklampsie.",
+       "neu": 1
+      },
+      {
+       "a": "liste",
+       "l": "Kumulierbarkeit",
+       "t": "Nicht kumulierbar mit 1777.00 und 1474.10",
+       "neu": 1
+      },
+      {
+       "a": "liste",
+       "l": "Bemerkungen",
+       "t": "1. Verordnung und Durchführung der Analyse gemäss Artikel 13 Absatz bquater KLV\n2. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Soll die Kurzfassung von 1779.00 so aussehen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "new_position_columns",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P5",
+   "positionen": [
+    "1474.10"
+   ],
+   "wo": "unter der Karte «Limitationen»",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+       "q": "Kommentar des BAG, Seite 3",
+       "neu": 1
+      },
+      {
+       "a": "satz",
+       "neu": 1,
+       "t": "Genauer steht es in der Analysenliste, Spalte «Limitationen»:"
+      },
+      {
+       "a": "liste",
+       "l": "",
+       "t": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Darf der Satz so, zusammen mit der Limitation, bei 1474.10 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "D"
+   ],
+   "rolle": "beschreibung",
+   "form": "list_text_below",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.1",
+     "page": 3,
+     "passage_id": "2026-07-01/p3/s2.1/3",
+     "start": 0,
+     "end": 82,
+     "sha256": "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050"
+   ]
+  },
+  {
+   "id": "P6",
+   "positionen": [
+    "1474.10",
+    "1777.00"
+   ],
+   "wo": "ganz oben und in der Karte «Kumulierbarkeit»",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Der Tarif bleibt bei 78.3 Taxpunkten."
+      },
+      {
+       "a": "liste",
+       "l": "Neue Limitation ab dem 1. Juli 2026",
+       "t": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+       "neu": 1
+      },
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Unverändert nicht kumulierbar mit 1525.00 und 1526.00.",
+       "neu": 1
+      }
+     ],
+     "pos": "1474.10",
+     "fassung": null
+    },
+    {
+     "h": "Karte «Kumulierbarkeit»",
+     "z": [
+      {
+       "a": "menge",
+       "neu": 1,
+       "z": [
+        [
+         "Neu",
+         "1779.00"
+        ],
+        [
+         "Unverändert",
+         "1525.00, 1526.00"
+        ],
+        [
+         "Entfernt",
+         "keine"
+        ]
+       ]
+      }
+     ],
+     "pos": "1474.10",
+     "fassung": null
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Der Tarif bleibt bei 144 Taxpunkten."
+      },
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Vorher stand in der Spalte «Kumulierbarkeit» nichts.",
+       "neu": 1
+      }
+     ],
+     "pos": "1777.00",
+     "fassung": null
+    }
+   ],
+   "frage": "Sollen neue Ausschlüsse so gezeigt werden?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "position_set",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P7",
+   "positionen": [
+    "1653.00"
+   ],
+   "wo": "nach der Beschreibung des Referenzdokuments, als eigener Abschnitt",
+   "karten": [
+    {
+     "h": "Redaktioneller Hinweis des Kommentars",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab. Sie wurde vereinheitlicht.",
+       "q": "Kommentar des BAG, Seite 8",
+       "neu": 1
+      },
+      {
+       "a": "hinweis",
+       "t": "Diese Anpassung betrifft nur das Inhaltsverzeichnis im PDF der Liste. Der Vergleich der Excel-Dateien zeigt sie darum nicht.",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Dürfen Zitat und Hinweis so bei 1653.00 erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "E"
+   ],
+   "rolle": "redaktionell",
+   "form": "contents_only",
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 329,
+     "end": 488,
+     "sha256": "cad32614cd0ddf27e1c60d967c17d13f965378d0d969c8b7e68578e55f7d3a26",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "4.1",
+     "page": 8,
+     "passage_id": "2026-07-01/p8/s4.1/1",
+     "start": 489,
+     "end": 515,
+     "sha256": "9664d5360199b82df1afe9c4e2073ec6bb93ffc4919211e817863cddcfd808e0",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "338157aa454d71a90a55ce0829fc57c34eeecdcc953cf6edd9d5d7629d2a5a4f"
+   ]
+  },
+  {
+   "id": "P8",
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 gilt der Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026. Bisher galt die Fassung vom Dezember 2014 (Bemerkungen, Ziffer 1).",
+       "neu": 1
+      }
+     ],
+     "pos": "6299.61",
+     "fassung": "Fassung A"
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "wechsel",
+       "neu": 1,
+       "t": "Neue Fassung der «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+       "v": "Dezember 2014",
+       "n": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+      }
+     ],
+     "pos": "6299.61",
+     "fassung": "Fassung B"
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Bei Hochdurchsatz-Sequenzierung gilt ab dem 1. Juli 2026 der Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026. Bisher galt die Fassung vom Dezember 2014 (Bemerkungen, Ziffer 1).",
+       "neu": 1
+      }
+     ],
+     "pos": "6206.56",
+     "fassung": "Fassung A, wenn die Regel nur bei Hochdurchsatz-Sequenzierung gilt"
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "wechsel",
+       "neu": 1,
+       "t": "Neue Fassung der «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+       "v": "Dezember 2014",
+       "n": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+      }
+     ],
+     "pos": "6206.56",
+     "fassung": "Fassung B, wenn die Regel nur bei Hochdurchsatz-Sequenzierung gilt"
+    }
+   ],
+   "frage": "Welche Fassung soll oben stehen?",
+   "antworten": [
+    "A",
+    "B",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "reference_edition",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P9",
+   "positionen": [
+    "6203.56",
+    "6203.60",
+    "6204.56",
+    "6204.60",
+    "6205.56",
+    "6205.61",
+    "6206.56",
+    "6206.60",
+    "6207.61",
+    "6207.62",
+    "6210.61",
+    "6211.56",
+    "6212.56",
+    "6212.61",
+    "6213.56",
+    "6213.61",
+    "6214.56",
+    "6214.60",
+    "6215.56",
+    "6215.60",
+    "6216.56",
+    "6216.61",
+    "6217.56",
+    "6217.60",
+    "6218.61",
+    "6218.62",
+    "6221.56",
+    "6221.60",
+    "6222.56",
+    "6223.56",
+    "6223.60",
+    "6224.61",
+    "6225.60",
+    "6226.56",
+    "6227.61",
+    "6228.60",
+    "6229.56",
+    "6230.56",
+    "6230.60",
+    "6231.60",
+    "6232.56",
+    "6233.56",
+    "6233.60",
+    "6234.56",
+    "6234.60",
+    "6235.56",
+    "6235.61",
+    "6236.56",
+    "6236.60",
+    "6237.56",
+    "6237.60",
+    "6238.61",
+    "6238.62",
+    "6241.56",
+    "6241.60",
+    "6242.56",
+    "6242.60",
+    "6243.56",
+    "6243.60",
+    "6244.56",
+    "6244.60",
+    "6245.56",
+    "6245.60",
+    "6246.56",
+    "6246.60",
+    "6247.56",
+    "6247.60",
+    "6248.61",
+    "6248.62",
+    "6252.56",
+    "6252.60",
+    "6253.56",
+    "6253.61",
+    "6255.56",
+    "6255.60",
+    "6256.56",
+    "6256.60",
+    "6258.56",
+    "6258.60",
+    "6259.56",
+    "6259.60",
+    "6260.56",
+    "6260.61",
+    "6261.62",
+    "6262.56",
+    "6262.60",
+    "6263.56",
+    "6263.60",
+    "6264.56",
+    "6264.60",
+    "6265.61",
+    "6265.62",
+    "6268.56",
+    "6268.60",
+    "6269.56",
+    "6269.60",
+    "6270.56",
+    "6270.60",
+    "6271.56",
+    "6271.60",
+    "6272.56",
+    "6272.60",
+    "6273.61",
+    "6273.62",
+    "6277.56",
+    "6277.60",
+    "6278.56",
+    "6278.60",
+    "6279.56",
+    "6279.60",
+    "6280.61",
+    "6280.62",
+    "6283.56",
+    "6283.61",
+    "6283.62",
+    "6284.56",
+    "6284.60",
+    "6285.56",
+    "6285.60",
+    "6286.56",
+    "6286.60",
+    "6287.56",
+    "6287.60",
+    "6288.61",
+    "6288.62",
+    "6299.56",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6500.56",
+    "6501.56",
+    "6501.60"
+   ],
+   "wo": "unter der Karte «Bemerkungen», nach dem Grund",
+   "karten": [
+    {
+     "h": "So beschreibt der Kommentar die Änderung",
+     "z": [
+      {
+       "a": "zitat",
+       "t": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+       "q": "Kommentar des BAG, Seite 4",
+       "neu": 1
+      },
+      {
+       "a": "zitat",
+       "t": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+       "q": "Kommentar des BAG, Seite 4",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Welche Sätze dürfen bei den 132 Positionen zusätzlich erscheinen?",
+   "antworten": [
+    "beide",
+    "erster",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [
+    "F1",
+    "F2"
+   ],
+   "rolle": "beschreibung",
+   "form": null,
+   "segmente": [
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "start": 445,
+     "end": 616,
+     "sha256": "9008a6d78916df9c53cae976ff9885a51937d24ace0c24dbec3167c983e83147",
+     "occurrence": 0
+    },
+    {
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "edition": "2026-07-01",
+     "section": "2.3",
+     "page": 4,
+     "passage_id": "2026-07-01/p4/s2.3/1",
+     "start": 797,
+     "end": 1012,
+     "sha256": "671f6ae2fb31bc33804795b2f7c475f6191ffca0d37c2e86a24891bf9dab4368",
+     "occurrence": 0
+    }
+   ],
+   "text_sha256": [
+    "9008a6d78916df9c53cae976ff9885a51937d24ace0c24dbec3167c983e83147",
+    "671f6ae2fb31bc33804795b2f7c475f6191ffca0d37c2e86a24891bf9dab4368"
+   ]
+  },
+  {
+   "id": "P10",
+   "positionen": [
+    "6107.35",
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.56",
+    "6237.55",
+    "6237.56",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6279.55",
+    "6279.56",
+    "6287.55",
+    "6287.56",
+    "6299.55",
+    "6299.56",
+    "6299.51",
+    "6299.54",
+    "6299.59",
+    "6299.61",
+    "6299.62"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 3 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+       "neu": 1
+      },
+      {
+       "a": "hinweis",
+       "t": "Das Änderungsdokument des BAG druckt hier noch die alte Angabe SR 11.11. In der Analysenliste per 1. Juli 2026 steht SR 811.11, im PDF und in der Excel-Datei.",
+       "neu": 1
+      }
+     ],
+     "pos": "6299.61",
+     "fassung": null
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+       "neu": 1
+      },
+      {
+       "a": "hinweis",
+       "t": "Der Fehler stand nur in der Excel-Datei der Analysenliste. Im PDF per 1. Januar 2026 steht bereits SR 811.11.",
+       "neu": 1
+      }
+     ],
+     "pos": "6206.55",
+     "fassung": null
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+       "neu": 1
+      }
+     ],
+     "pos": "6107.35",
+     "fassung": null
+    }
+   ],
+   "frage": "Soll die Korrektur der Gesetzesnummer so oben stehen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "sr_number",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P11",
+   "positionen": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt.",
+       "neu": 1
+      }
+     ],
+     "pos": "6500.53",
+     "fassung": null
+    }
+   ],
+   "frage": "Soll die Korrektur so oben stehen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "double_word",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P12",
+   "positionen": [
+    "6237.56",
+    "6247.56",
+    "6264.56",
+    "6272.56",
+    "6279.56",
+    "6287.56",
+    "6299.56"
+   ],
+   "wo": "ganz oben, nach dem Satz zu den «Bonnes Pratiques»",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Nur die Excel-Datei ist berichtigt: In Ziffer 1 der Bemerkungen steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig.",
+       "neu": 1
+      }
+     ],
+     "pos": "6279.56",
+     "fassung": null
+    }
+   ],
+   "frage": "Soll dieser Satz bei den sieben Positionen erscheinen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "spelling_workbook_only",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P13",
+   "positionen": [
+    "1762.00"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Nur die Excel-Datei ist sprachlich angepasst: In der Spalte «Gynäkologie und Geburtshilfe» steht neu «Ja» statt «Oui». Die Bedeutung ist dieselbe, es entsteht keine neue Berechtigung. Im PDF der Liste ist diese Angabe am 1. Januar und am 1. Juli 2026 gleich.",
+       "neu": 1
+      }
+     ],
+     "pos": "1762.00",
+     "fassung": null
+    }
+   ],
+   "frage": "Soll der Satz bei 1762.00 so lauten?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "language_workbook_only",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P14",
+   "positionen": [
+    "1006.00",
+    "1245.00",
+    "1314.00",
+    "1374.00",
+    "1446.10",
+    "1718.10",
+    "1727.10",
+    "1749.00",
+    "3333.00",
+    "3396.00"
+   ],
+   "wo": "ganz oben und in der Tabelle des Kommentars",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 sinkt der Tarif um 1.3 Taxpunkte, von 13.1 auf 11.8."
+      },
+      {
+       "a": "satz",
+       "t": "Das ist die Kürzung um 10 %, die der Kommentar des BAG für diese Position nennt (auf eine Kommastelle gerundet).",
+       "neu": 1
+      }
+     ],
+     "pos": "1374.00",
+     "fassung": null
+    },
+    {
+     "h": "Tabelle aus dem Kommentar",
+     "z": [
+      {
+       "a": "tabelle",
+       "neu": 1,
+       "k": [
+        "Bezeichnung",
+        "Pos.-Nr.",
+        "Kürzung um (in %)"
+       ],
+       "z": [
+        "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+        "1374.00",
+        "10"
+       ]
+      }
+     ],
+     "pos": "1374.00",
+     "fassung": null
+    }
+   ],
+   "frage": "Sollen die zehn gesenkten Analysen diesen Satz und die Spalten bekommen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "percent_of_commentary",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P15",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "wo": "ganz oben in der Antwort",
+   "karten": [
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 ist 4707.10 mit 4707.20 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18.",
+       "neu": 1
+      }
+     ],
+     "pos": "4707.10",
+     "fassung": null
+    },
+    {
+     "h": "Auf einen Blick",
+     "z": [
+      {
+       "a": "satz",
+       "t": "Ab dem 1. Juli 2026 ist 4707.20 mit 4707.10 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18.",
+       "neu": 1
+      }
+     ],
+     "pos": "4707.20",
+     "fassung": null
+    }
+   ],
+   "frage": "Soll die neue Grenze so oben stehen?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "cumulation_limit",
+   "segmente": [],
+   "text_sha256": []
+  },
+  {
+   "id": "P16",
+   "positionen": [
+    "6299.50"
+   ],
+   "wo": "bei der Auswahl der Positionen, nicht in einer Antwort",
+   "karten": [
+    {
+     "h": "Hinweis bei der Auswahl der Positionen",
+     "z": [
+      {
+       "a": "satz",
+       "t": "6299.50 ist nicht unter den 174 Änderungen, weil in beiden Excel-Dateien schon SR 811.11 steht (Zellen I1227 und I1228). Korrigiert wurde nur das PDF der Liste: im Januar SR 11.11 (Seite 874), im Juli SR 811.11 (Seite 881).",
+       "neu": 1
+      }
+     ],
+     "pos": null,
+     "fassung": null
+    }
+   ],
+   "frage": "Soll der Hinweis so lauten?",
+   "antworten": [
+    "ja",
+    "nein",
+    "unsicher"
+   ],
+   "satz": [],
+   "rolle": null,
+   "form": "picker_note",
+   "segmente": [],
+   "text_sha256": []
+  }
+ ]
+}

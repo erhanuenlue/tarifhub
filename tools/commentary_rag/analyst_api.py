@@ -70,7 +70,7 @@ from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from urllib.parse import quote
 
 import httpx
@@ -776,8 +776,10 @@ def page_image(
 def cells(
     sha256: Annotated[str, PathParam(min_length=64, max_length=64)],
     position: Annotated[str, Query(min_length=4, max_length=12)],
+    cell: Annotated[list[str] | None, Query(max_length=8)] = None,
 ) -> CellsView:
-    """The German sheet's row of the position in the hash-checked full-list workbook."""
+    """The German sheet's row of the position in the hash-checked full-list workbook: the columns read here, and the
+    ones of the cells a source names (``cell``), so that every place of the evidence answer opens at its cell."""
     data, document = DOCUMENTS.verified(sha256)
     if document.kind != "full_list_xlsx":
         raise _Refusal(
@@ -787,7 +789,7 @@ def cells(
         change_brief.stored_code(position)
     except change_brief.BriefInputError as exc:
         raise _Refusal(422, "Ungültige Position", str(exc)) from None
-    return workbook_row(data, document, position)
+    return workbook_row(data, document, position, cell or ())
 
 
 # --------------------------------------------------------------------------- #
@@ -1208,8 +1210,9 @@ def _german_rows(data: bytes) -> tuple[str, list[str], dict[str, tuple[int, list
     return title, header, rows
 
 
-def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsView:
-    """The German sheet's row of the position: number, TP, designation and the text columns read here.
+def workbook_row(data: bytes, document: SourceDocument, position: str, named: Sequence[str] = ()) -> CellsView:
+    """The German sheet's row of the position: number, TP, designation and the text columns read here, and any other
+    column of which ``named`` holds this row's cell, in the order of the sheet.
 
     The stored text of each cell is read from the sheet XML itself (so 16.600000000000001 is shown
     as the file holds it); the TP's contract value is the ingestion mapper's own conversion of the
@@ -1224,6 +1227,9 @@ def workbook_row(data: bytes, document: SourceDocument, position: str) -> CellsV
         raise _Refusal(404, "Position fehlt", str(exc)) from None
     number, values = rows[code]
     columns = [(name, header.index(name)) for name in _ROW_COLUMNS if name in header]
+    others = [(name, i) for i, name in enumerate(header) if name and name not in _ROW_COLUMNS and f"{get_column_letter(i + 1)}{number}" in named]
+    if others:
+        columns = sorted([*columns, *others], key=lambda c: c[1])
     refs = {name: f"{get_column_letter(i + 1)}{number}" for name, i in columns}
     stored = stored_texts(data, title, list(refs.values()))
     out = []
@@ -2778,11 +2784,12 @@ _EVIDENCE_APPROVALS = (
     / "2026-12-20-evidence-answer"
     / "approvals.json"
 )
-# every other changed position, and the two rows of the first file that Erhan read again (evidence_answer.merged)
-_EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-24-all-changed-positions" / "approvals.json"
+# every other changed position, the two rows of the first file that Erhan read again (evidence_answer.merged) and the forms
+# of the short statements at the top
+_EVIDENCE_APPROVALS_CHANGED = _EVIDENCE_APPROVALS.parents[1] / "2026-12-25-short-answers" / "approvals.json"
 # exactly the file that build_approvals.py wrote from his answers and that the tests hold to them: any other grants
 # nothing. After a new decision, run that script and pin the new file here
-_EVIDENCE_APPROVALS_CHANGED_SHA256 = "d98ea6459af43da08af6beb2c2bc789b3f5b1bde292ed056bfe7619652543c1f"
+_EVIDENCE_APPROVALS_CHANGED_SHA256 = "f31b3e2603326728f86cac5e25a934de21b3f0684789612e63a2115da2e95bc1"
 _EVIDENCE_POSITION = re.compile(r"^\d{4}\.\d{2}$")
 _EVIDENCE_KEEP = 64  # the answers a search step may still name
 _EVIDENCE_ANSWERS: dict[str, tuple[str, list[str]]] = {}
@@ -2835,13 +2842,13 @@ def _evidence_records(url: str, revision: int, split_lock: holdout.Lock) -> dict
 
 
 def _sheet_rows(data: bytes) -> dict[str, dict[str, tuple[str, str | None]]]:
-    """Every row of the German sheet by its position, each column as workbook_row reads it: the cell and its
-    stored text, "" where the file holds the cell without a value, None where it does not hold the cell.
+    """Every row of the German sheet by its position, every column under its header as workbook_row reads it: the cell and
+    its stored text, "" where the file holds the cell without a value, None where it does not hold the cell.
     A row stands under its stored code and, where no other row has the same number, in the BAG notation."""
     from openpyxl.utils import get_column_letter  # noqa: PLC0415 - only the workbook's readers need it
 
     title, header, rows = _german_rows(data)
-    columns = [(name, get_column_letter(header.index(name) + 1)) for name in _ROW_COLUMNS if name in header]
+    columns = [(name, get_column_letter(i + 1)) for i, name in enumerate(header) if name and header.index(name) == i]
     cells = {code: {name: f"{letter}{number}" for name, letter in columns} for code, (number, _) in rows.items()}
     stored = stored_texts(data, title, [ref for refs in cells.values() for ref in refs.values()], empty="")
     read = {code: {name: (ref, stored[ref]) for name, ref in refs.items()} for code, refs in cells.items()}

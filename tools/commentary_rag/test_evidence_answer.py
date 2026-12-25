@@ -1143,9 +1143,9 @@ def test_a_wording_not_changed_at_one_place_is_only_said_to_have_changed(old, ne
 
 def test_the_console_knows_the_same_forms_of_the_overview() -> None:
     console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
-    slots = dict(re.findall(r"^const (POINTS|DAY) = String\.raw`(.*?)`;$", console, re.M))
+    slots = dict(re.findall(r"^const (POINTS|DAY|CODES|PLACE) = String\.raw`(.*?)`;$", console, re.M))
     block = re.search(r"export const STATEMENT_FORMS = \{(.*?)\} as const;", console, re.S)
-    assert block is not None and set(slots) == {"POINTS", "DAY"}
+    assert block is not None and set(slots) == {"POINTS", "DAY", "CODES", "PLACE"}
     forms = dict(re.findall(r"^\s*(\w+): String\.raw`(.*?)`,$", block.group(1), re.M))
     for name, pattern in slots.items():
         forms = {form: text.replace("${" + name + "}", pattern) for form, text in forms.items()}
@@ -1155,3 +1155,17 @@ def test_the_console_knows_the_same_forms_of_the_overview() -> None:
     assert computed is not None and tuple(re.findall(r'"(\w+)"', computed.group(1))) == ea.COMPUTED_FORMS
     needed = re.search(r"const FORM_APPROVALS: .*? = \{(.*?)\};", console)
     assert needed is not None and {k: int(n) for k, n in re.findall(r"(\w+): (\d)", needed.group(1))} == ea.FORM_APPROVALS
+
+
+def test_the_console_knows_the_approved_forms_and_what_stands_with_them() -> None:
+    console = (Path(__file__).resolve().parents[2] / "apps" / "tarifguard" / "lib" / "evidence.ts").read_text(encoding="utf-8")
+    day = re.search(r"^const DAY = String\.raw`(.*?)`;$", console, re.M).group(1)
+    headings = re.search(r"export const STATEMENT_HEADINGS = \{(.*?)\} as const;", console, re.S).group(1)
+    assert {k: v.replace("${DAY}", day) for k, v in re.findall(r"^\s*(\w+): String\.raw`(.*?)`,$", headings, re.M)} == ea.forms.HEADINGS
+    names = lambda block: re.findall(r'"(\w+)"', re.search(rf"export const {block}: StatementForm\[\] = \[(.*?)\];", console, re.S).group(1))  # noqa: E731
+    assert set(names("APPROVED_FORMS")) == set(ea.STATEMENT_FORMS) & set(ea.forms.WORDING)
+    assert names("EDITORIAL_FORMS") == list(ea.forms.EDITORIAL)
+    w = ea.forms.WORDING
+    for text in (w["list_text_below"]["lead"], w["contents_only"]["note"], w["position_set"]["card"], *ea.forms.TABLE_HEAD,
+                 w["reference_edition"]["before"], w["reference_edition"]["after"]):
+        assert f'"{text}"' in console

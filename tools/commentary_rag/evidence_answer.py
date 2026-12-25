@@ -27,11 +27,16 @@ beside it. Its fixed notices (``FIXED``) say what the commentary does not, or wh
 differently, each only from an approved entry whose proof is read again for the answer.
 
 What the answer says first (``Overview``) is derived from these elements: a name per position and short
-statements in seven fixed forms, each with the approved sentences it rests on. A sentence worded in
-another way than a form expects gives no statement and stands below like every other.
+statements in fixed forms, each with the approved sentences it rests on. A sentence worded in
+another way than a form expects gives no statement and stands below like every other. Since 25 December
+2026 a change that is exactly one of the forms of ``evidence_forms`` is named by it, where the approvals
+hold that form for the position (``granted``); any other change keeps the general sentence. A statement or
+a sentence and what restricts it are one element: a note, a condition or an official text stands inside it,
+and where one of the two does not hold, neither is shown.
 
 The order is fixed: per position VALUE, TEXT, then the roles in the order of ``ROLES``, a note about the
-files before the entry into force; the pair's elements last; each block's check after its elements. Within one role the sentences stand in the
+files before the entry into force (it stands with its statement at the top instead, where there is one), and a
+sentence that shows an official text below it right behind the card of that text; the pair's elements last; each block's check after its elements. Within one role the sentences stand in the
 order of the commentary (``_place``), whatever the order of their rows. One exception: the reasons of
 a changed value begin with the sentence that names both its values (``_own_step_first``). The console
 draws the overview and the pair's block before the positions. Which sentences were found,
@@ -53,6 +58,7 @@ from typing import Annotated, Any, ClassVar, Literal, NamedTuple, Protocol
 from pydantic import BaseModel, ConfigDict, Field, model_serializer, model_validator
 
 import evidence_cut
+import evidence_forms as forms
 
 SCHEMA = "evidence-answer/1"
 APPROVALS_SCHEMA = "approvals/1"
@@ -60,12 +66,14 @@ SEARCH_WAY = "Einfache Suche, 10 Passagen, keine Nachsuche"
 SEARCH_K = 10
 MODEL = "ohne Modell"
 # the columns the workbook cell reader offers (analyst_api._ROW_COLUMNS): a text change of another
-# column has no original to open here, so it is reported as open
+# column has no original to open here, so it is reported as open. A new position shows every filled cell of its
+# row whatever its column (``_row_cells``): this list decides only which text changes are offered
 READABLE_COLUMNS = ("Bezeichnung", "Limitationen", "Bemerkungen", "Kumulierbarkeit", "Gynäkologie und Geburtshilfe")
-ROLES = ("grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte")
+ROLES = ("grund", "beschreibung", "redaktionell", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte")
 ROLE_HEADINGS = {
     "grund": "Grund der Änderung",
     "beschreibung": "So beschreibt der Kommentar die Änderung",
+    "redaktionell": "Redaktioneller Hinweis des Kommentars",
     "inkrafttreten": "Inkrafttreten",
     "folge": "Folge und weiteres Vorgehen laut Kommentar",
     "zusammenhang": "Zusammenhang der beiden Positionen",
@@ -140,7 +148,10 @@ FIXED = {
 # what the files must print for a note about them, the reference to the act on medical professions (MedBG): the
 # old one without its first digit, or the corrected one. The note at the list of positions (PICKER_NOTE) is one
 OLD_ACT, NEW_ACT = "11.11", "811.11"
-PICKER_NOTE = "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11."
+PICKER_NOTE = (
+    "6299.50 ist nicht unter den 174 Änderungen, weil in beiden Excel-Dateien schon SR 811.11 steht (Zellen I1227 und I1228). "
+    "Korrigiert wurde nur das PDF der Liste: im Januar SR 11.11 (Seite 874), im Juli SR 811.11 (Seite 881)."
+)
 FILE_PROOFS = {
     "amendment_prints_old": (("amendment_pdf", "to", OLD_ACT), ("full_list_pdf", "to", NEW_ACT), ("full_list_xlsx", "to", NEW_ACT)),
     "workbook_only": (("full_list_xlsx", "from", OLD_ACT), ("full_list_pdf", "from", NEW_ACT)),
@@ -305,8 +316,26 @@ class ValueCard(_Strict):
     sources: list[SourceRef]
 
 
-class NewCard(_Strict):
-    """A position the later edition lists for the first time: its tax points there, never a step from nothing."""
+class RowCell(_Strict):
+    """One filled cell of a workbook row, verbatim, with the place it opens."""
+
+    column: str
+    cell: str
+    text: str
+    source: SourceRef
+
+    @model_validator(mode="after")
+    def _filled(self) -> RowCell:
+        if not self.text.strip() or self.source.mode != "cells" or self.source.cells != [self.cell]:
+            raise ValueError("a cell of the row holds a text and opens at itself")
+        return self
+
+
+class NewCard(_Later):
+    """A position the later edition lists for the first time: its tax points there, never a step from nothing.
+    ``cells`` are the filled cells of its row that no statement at the top shows."""
+
+    LATER = ("cells",)
 
     kind: Literal["new"] = "new"
     position: str
@@ -318,6 +347,7 @@ class NewCard(_Strict):
     to_edition: str
     frozen: list[FrozenRecord]
     sources: list[SourceRef]
+    cells: list[RowCell] = []
 
     @model_validator(mode="after")
     def _added(self) -> NewCard:
@@ -356,51 +386,103 @@ class WordRun(_Strict):
         return self
 
 
-class TextDifference(_Strict):
-    """What changed between a text card's two wordings, computed word by word from the two cells
-    (``word_difference``): the changed runs where they are few and short, else a fixed statement."""
+class PositionSets(_Strict):
+    """Two lists of position numbers compared as sets, under the words both lists begin with."""
 
-    state: Literal["runs", "several", "same_words", "filled", "emptied"]
+    heading: Literal["Nicht kumulierbar mit"] = forms.WORDING["position_set"]["card"]
+    added: list[str]
+    kept: list[str]
+    removed: list[str]
+
+
+class TextDifference(_Later):
+    """What changed between a text card's two wordings, computed from the two cells (``word_difference``): the sets of
+    two lists of position numbers, or word by word the changed runs where they are few and short, else a fixed
+    statement. No run holds a position number: an added number is no exchanged one."""
+
+    LATER = ("sets",)
+
+    state: Literal["runs", "sets", "several", "same_words", "filled", "emptied"]
     runs: list[WordRun] = []
     text: str | None = None
     label: Literal["berechnet"] = "berechnet"
+    sets: PositionSets | None = None
 
     @model_validator(mode="after")
     def _fixed(self) -> TextDifference:
-        if self.state == "runs":
+        if (self.sets is not None) != (self.state == "sets"):
+            raise ValueError("sets stand in the difference of two lists, and only there")
+        if self.state == "sets":
+            if self.runs or self.text is not None:
+                raise ValueError("the sets are the whole difference")
+        elif self.state == "runs":
             if not 1 <= len(self.runs) <= MAX_RUNS or self.text is not None:
                 raise ValueError("a named difference has its runs, at most MAX_RUNS, and no statement")
+            if any(forms.holds_position(r.before + " " + r.after) for r in self.runs):
+                raise ValueError("no run holds a position number")
         elif self.runs or self.text != DIFFERENCE_TEXTS[self.state]:
             raise ValueError("a difference not named by runs is the fixed statement of its state")
         return self
 
 
-def word_difference(before: str, after: str) -> TextDifference:
-    """The difference of two wordings by words: a line break or other spacing is none. A run is
-    shown as its own cell spells it, its words from the first to the last changed one, spacing
-    made single. Where one of the two cells is empty, that is the difference."""
-    if bool(before.strip()) != bool(after.strip()):
-        state = "emptied" if before.strip() else "filled"
-        return TextDifference(state=state, text=DIFFERENCE_TEXTS[state])
+def _changed_runs(before: str, after: str) -> list[tuple[str, str, int]]:
+    """The changed runs of words, each as its own cell spells it, with the words of its longer side."""
     a, b = list(_WORD.finditer(before)), list(_WORD.finditer(after))
     matcher = difflib.SequenceMatcher(None, [m.group() for m in a], [m.group() for m in b], autojunk=False)
 
     def spelled(words: list, text: str) -> str:
         return " ".join(text[words[0].start() : words[-1].end()].split()) if words else ""
 
-    runs = [
+    return [
         (spelled(a[i1:i2], before), spelled(b[j1:j2], after), max(i2 - i1, j2 - j1))
         for tag, i1, i2, j1, j2 in matcher.get_opcodes()
         if tag != "equal"
     ]
+
+
+def _numbers_changed(before: str, after: str) -> bool:
+    """Whether a changed run of words holds a position number: then nothing is set against anything."""
+    return any(forms.holds_position(f"{x} {y}") for x, y, _ in _changed_runs(before, after))
+
+
+def word_difference(before: str, after: str) -> TextDifference:
+    """The difference of two wordings. Two lists of position numbers, one of which may be empty, are compared as
+    sets. Where one of the two cells is empty, that is the difference. Else by words: a line break or other spacing
+    is none; a run is shown as its own cell spells it, its words from the first to the last changed one, spacing
+    made single. Where a changed run holds a position number, no run is named at all."""
+    if forms.norm(before) != forms.norm(after) and (sets := forms.position_sets(before, after)):
+        return TextDifference(state="sets", sets=PositionSets(**dict(zip(("added", "kept", "removed"), sets, strict=True))))
+    if bool(before.strip()) != bool(after.strip()):
+        state = "emptied" if before.strip() else "filled"
+        return TextDifference(state=state, text=DIFFERENCE_TEXTS[state])
+    runs = _changed_runs(before, after)
     if not runs:
         return TextDifference(state="same_words", text=DIFFERENCE_TEXTS["same_words"])
-    if len(runs) > MAX_RUNS or any(n > MAX_RUN_WORDS for *_, n in runs):
+    if len(runs) > MAX_RUNS or any(n > MAX_RUN_WORDS for *_, n in runs) or _numbers_changed(before, after):
         return TextDifference(state="several", text=DIFFERENCE_TEXTS["several"])
     return TextDifference(state="runs", runs=[WordRun(before=x, after=y) for x, y, _ in runs])
 
 
-class TextCard(_Strict):
+class ChangedItem(_Strict):
+    """The one numbered item of a cell that differs, verbatim in both wordings."""
+
+    number: str
+    before: str
+    after: str
+
+
+def item_of(before: str, after: str) -> ChangedItem | None:
+    """The changed item, where both cells have the same numbered items, more than one, and exactly one differs. None
+    where a changed run holds a position number: such texts are shown whole."""
+    found = forms.changed_item(before, after)
+    if found is None or len(forms.numbered_items(before) or {}) < 2 or _numbers_changed(before, after):
+        return None
+    return ChangedItem(number=found[0], before=found[1], after=found[2])
+
+
+class TextCard(_Later):
+    LATER = ("item",)
+
     kind: Literal["text"] = "text"
     position: str
     change: ChangeId
@@ -414,11 +496,14 @@ class TextCard(_Strict):
     )
     difference: TextDifference  # computed from from_text and to_text, marked "berechnet"
     sources: list[SourceRef]
+    item: ChangedItem | None = None  # the numbered item to show first, the whole texts behind it
 
     @model_validator(mode="after")
     def _computed(self) -> TextCard:
         if self.difference != word_difference(self.from_text, self.to_text):
             raise ValueError("a text card's difference is the one its two wordings give")
+        if self.item != item_of(self.from_text, self.to_text):
+            raise ValueError("a text card's item is the one its two wordings give")
         return self
 
 
@@ -454,11 +539,56 @@ def about_of(changes: Sequence[ChangeId]) -> str:
     return f"Betrifft {' und '.join(named)}."
 
 
+class ListText(_Strict):
+    """The official text a sentence may not stand without, verbatim, under the approved line."""
+
+    lead: str
+    column: str
+    text: str
+    source: SourceRef
+
+    @model_validator(mode="after")
+    def _whole(self) -> ListText:
+        if self.lead != forms.WORDING["list_text_below"]["lead"] or not self.text.strip():
+            raise ValueError("the official text stands under its approved line")
+        return self
+
+
+class FileNote(_Strict):
+    """An approved note that a sentence or a statement may not stand without, with its places."""
+
+    code: Literal["contents_only", "amendment_prints_old", "workbook_only"]
+    text: str
+    sources: list[SourceRef]
+
+    @model_validator(mode="after")
+    def _worded(self) -> FileNote:
+        if self.text != (forms.WORDING["contents_only"]["note"] if self.code == "contents_only" else NOTICES[self.code]):
+            raise ValueError("a note's text is the approved one of its code")
+        if not self.sources:
+            raise ValueError("a note names its places")
+        return self
+
+
+class TableRow(_Strict):
+    """The position's row of the commentary's table in its three columns. The card's text stays what is approved."""
+
+    head: list[str]
+    row: list[str]
+    left_out: bool  # rows stand between the head and this one
+
+    @model_validator(mode="after")
+    def _columns(self) -> TableRow:
+        if tuple(self.head) != forms.TABLE_HEAD or len(self.row) != len(self.head):
+            raise ValueError("the table has the three columns of the commentary")
+        return self
+
+
 class CommentaryCard(_Later):
-    LATER = ("about",)
+    LATER = ("about", "form", "list_text", "note", "table")
 
     kind: Literal["commentary"] = "commentary"
-    role: Literal["grund", "beschreibung", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]
+    role: Literal["grund", "beschreibung", "redaktionell", "inkrafttreten", "folge", "zusammenhang", "vorgeschichte"]
     role_heading: str
     positions: list[str]
     changes: list[ChangeId]
@@ -469,11 +599,24 @@ class CommentaryCard(_Later):
     approval: str
     found: Literal["alle Teile", "einzelne Teile", "kein Teil", "nicht ermittelt"]
     about: str | None = None  # which change it belongs to, where its position has more than one
+    # a sentence approved only together with something else says so by its form, and holds it
+    form: Literal["list_text_below", "contents_only"] | None = None
+    list_text: ListText | None = None
+    note: FileNote | None = None
+    table: TableRow | None = None
 
     @model_validator(mode="after")
     def _heading(self) -> CommentaryCard:
         if self.role_heading != ROLE_HEADINGS[self.role]:
             raise ValueError("a role's heading is fixed")
+        if (self.list_text is not None) != (self.form == "list_text_below"):
+            raise ValueError("a sentence approved only with an official text stands with it")
+        if (self.note.code if self.note else None) != ("contents_only" if self.form == "contents_only" else None):
+            raise ValueError("a sentence approved only with a note stands with it")
+        if (self.role == "redaktionell") != (self.form == "contents_only"):
+            raise ValueError("an editorial note of the commentary stands with the approved line on the files")
+        if self.table is not None and self.text.split("\n")[-1] != " ".join(self.table.row):
+            raise ValueError("a table's row is the row the text holds")
         if self.about is not None and self.about != about_of(self.changes):
             raise ValueError("what a sentence is about is the changes it is approved for")
         return self
@@ -621,12 +764,24 @@ STATEMENT_FORMS = {
     "offset": rf"Die Erhöhung gleicht die tiefere [^.,]+ aus(?: \(Position \d{{4}}\.\d{{2}}, von {_TP} auf {_TP} Taxpunkte\))?\.",
     "total": rf"Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF {_TP} pro Analyse: vorher {_TP} \+ {_TP}, neu {_TP} \+ {_TP} Taxpunkte\.",
     "evaluation": rf"Der Tarif bleibt bis {_DAY} in Evaluation und muss im Rahmen der Tarifrevision transAL-2 neu berechnet werden\.",
+    **forms.TEXTS,
 }
-StatementForm = Literal["value_changed", "value_unchanged", "value_new", "text_changed", "offset", "total", "evaluation"]
-# the forms that hold what code computed: they always carry the word "berechnet", the others never
-COMPUTED_FORMS = ("value_changed", "text_changed", "total")
+StatementForm = Literal[
+    "value_changed", "value_unchanged", "value_new", "text_changed", "offset", "total", "evaluation",
+    "reference_edition", "position_set", "percent_of_commentary", "sr_number", "double_word", "spelling_workbook_only",
+    "language_workbook_only", "cumulation_limit", "new_position_columns",
+]
+# the forms that hold what code computed: they always carry the word "berechnet", the others never. An official text shown
+# verbatim under a heading (forms.HEADINGS) is not computed, whatever its form
+COMPUTED_FORMS = (
+    "value_changed", "text_changed", "total", "reference_edition", "position_set", "percent_of_commentary", "sr_number",
+    "double_word", "spelling_workbook_only", "language_workbook_only", "cumulation_limit",
+)
 # the approved sentences a form rests on, at least; a date ("Ab dem ...") needs one as well
-FORM_APPROVALS = {"offset": 1, "total": 2, "evaluation": 1}
+FORM_APPROVALS = {
+    "offset": 1, "total": 2, "evaluation": 1, "reference_edition": 1, "position_set": 1, "percent_of_commentary": 1,
+    "sr_number": 1, "double_word": 1,
+}
 
 
 class PositionName(_Strict):
@@ -638,10 +793,14 @@ class PositionName(_Strict):
     sources: list[SourceRef]
 
 
-class Statement(_Strict):
+class Statement(_Later):
     """One statement of the overview, in one of the fixed forms, with the approved sentences it rests on
     (each one a card of the same answer) and the originals behind it. ``frozen`` holds the records of
-    official values in the text that no value card of the answer shows."""
+    official values in the text that no value card of the answer shows. A statement of ``evidence_forms`` names the
+    approval of its form; an official text stands verbatim under a ``heading``, a new edition as ``before`` and
+    ``after``, and a note that restricts the statement stands in it."""
+
+    LATER = ("column", "heading", "before", "after", "note", "form_approval")
 
     form: StatementForm
     positions: list[str]
@@ -650,13 +809,31 @@ class Statement(_Strict):
     approvals: list[str] = []
     sources: list[SourceRef]
     frozen: list[FrozenRecord] = []
+    column: str | None = None
+    heading: str | None = None
+    before: str | None = None
+    after: str | None = None
+    note: FileNote | None = None
+    form_approval: str | None = None
 
     @model_validator(mode="after")
     def _fixed(self) -> Statement:
-        if not re.fullmatch(STATEMENT_FORMS[self.form], self.text):
+        verbatim = self.heading is not None
+        if verbatim and not re.fullmatch(forms.HEADINGS.get(self.form, "(?!)"), self.heading):
+            raise ValueError("an official text stands under a heading of its form")
+        if verbatim != (self.form == "new_position_columns") and self.form != "position_set":
+            raise ValueError("an official text, and only that, stands under a heading")
+        if not verbatim and not re.fullmatch(STATEMENT_FORMS[self.form], self.text) or not self.text.strip():
             raise ValueError("a statement's text is the fixed form of its kind")
-        if (self.label is not None) != (self.form in COMPUTED_FORMS):
+        if (self.label is not None) != (self.form in COMPUTED_FORMS and not verbatim):
             raise ValueError("a computed statement, and no other, says that it is computed")
+        w = forms.WORDING["reference_edition"]
+        if (self.before, self.after) != ((w["before"], w["after"]) if self.form == "reference_edition" else (None, None)):
+            raise ValueError("a new edition names the earlier and the later one")
+        if self.note is not None and (self.form != "sr_number" or self.note.code not in FILE_PROOFS):
+            raise ValueError("a note about the files stands with the correction it is about")
+        if (self.form_approval is not None) != (self.form in forms.WORDING):
+            raise ValueError("a statement of an approved form names that approval, and no other does")
         if len(set(self.approvals)) < FORM_APPROVALS.get(self.form, int(self.text.startswith("Ab dem "))):
             raise ValueError("a statement names every approved sentence it rests on")
         if not self.sources:
@@ -694,7 +871,46 @@ class EvidenceAnswer(_Strict):
             shown = {e.approval for b in blocks for e in b.elements if isinstance(e, CommentaryCard)}
             if any(set(s.approvals) - shown for s in self.overview.statements):
                 raise ValueError("a statement rests only on sentences this answer shows")
+            for s in self.overview.statements:
+                if s.form in forms.WORDING:
+                    _derived(s, self)
+        for block in self.positions:
+            for i, e in enumerate(block.elements):
+                if isinstance(e, CommentaryCard) and e.list_text is not None:
+                    above = block.elements[i - 1] if i else None
+                    if not isinstance(above, TextCard) or (above.column, above.to_text) != (e.list_text.column, e.list_text.text):
+                        raise ValueError("a sentence with an official text stands under the card of that text")
         return self
+
+
+def _derived(statement: Statement, answer: EvidenceAnswer) -> None:
+    """Refuse a statement of an approved form that the cards of its own answer do not give: another form, another item, a
+    condition left out, a note that stands apart from it."""
+    (position,) = statement.positions
+    (block,) = [b for b in answer.positions if b.position == position]
+    cards = [e for b in (*answer.positions, *([answer.pair] if answer.pair else [])) for e in b.elements if isinstance(e, CommentaryCard)]
+    shown = {k: v for k in ("text", "heading", "before", "after") if (v := getattr(statement, k)) is not None}
+    if statement.form == "new_position_columns":
+        ok = any(isinstance(e, NewCard) for e in block.elements) and statement.heading == forms.WORDING[statement.form].get(statement.column or "")
+    elif statement.form == "percent_of_commentary":
+        value = next((e for e in block.elements if isinstance(e, ValueCard)), None)
+        rows = [c.table.row for c in block.elements if isinstance(c, CommentaryCard) and c.table is not None and c.approval in statement.approvals]
+        ok = value is not None and [forms.percent_said(value.from_value, value.to_value, r[2]) for r in rows] == [statement.text]
+    else:
+        card = next((e for e in block.elements if isinstance(e, TextCard) and e.column == statement.column), None)
+        ok = card is not None and shown in _of_text(card, cards, answer.question, statement.form)
+    if statement.note is not None:
+        ok = ok and not any(isinstance(e, Notice) and e.code == statement.note.code for e in block.elements)
+    if not ok:
+        raise ValueError("a statement of a form is the one the cards of its answer give")
+
+
+def _of_text(card: TextCard, cards: Sequence[CommentaryCard], question: Question, form: str) -> list[dict[str, str]]:
+    """What a form says of a text change, dated by the approved sentence of that change."""
+    date = _in_force(cards, card.change)
+    dates = {"day": date[0] if date else None, "start": long_date(question.from_edition), "end": long_date(question.to_edition)}
+    found = forms.text_forms(card.column, card.from_text, card.to_text, card.position)
+    return [told for kind, slots in found if kind == form and (told := forms.said(kind, slots, **dates)) is not None]
 
 
 # --------------------------------------------------------------------------- #
@@ -880,6 +1096,17 @@ def new_card(payload: dict, start: str, end: str, files: Originals | None) -> Ne
     )
 
 
+def _row_cells(payload: dict, end: str, rows: RowReader) -> dict[str, RowCell]:
+    """Every filled cell of the position's row in the later workbook, by its column header, in the row's order."""
+    position, anchor = payload["item"]["bag_code"], _anchor(payload, "workbook", end)
+    held = (rows(anchor["document_sha256"], position) if anchor else None) or {}
+    return {
+        column: RowCell(column=column, cell=cell, text=text, source=_cell_source(anchor, position, cell))
+        for column, (cell, text) in held.items()
+        if text is not None and text.strip()
+    }
+
+
 # a reader of one workbook row: (document SHA-256, position) -> {column: (cell, text)} or None. An empty text
 # is a cell the file holds without a value; None a cell it does not hold: that one confirms nothing
 RowReader = Callable[[str, str], Mapping[str, tuple[str, str | None]] | None]
@@ -938,6 +1165,7 @@ def text_cards(payload: dict, start: str, end: str, rows: RowReader) -> list[Tex
                 from_text=sides[0][2],
                 to_text=sides[1][2],
                 difference=word_difference(sides[0][2], sides[1][2]),
+                item=item_of(sides[0][2], sides[1][2]),
                 sources=[*printed, *(_cell_source(a, position, c) for a, c, _ in sides)],
             )
         )
@@ -1009,17 +1237,18 @@ _REPLACING = frozenset({*_SAME, "row_id", "sheet", "question", "status", "role",
 
 def second_problem(first: Mapping, second: object) -> str | None:
     """Why the second file grants nothing, or None. It may name no position of the first file in a row, a
-    fixed notice or a target, except for the two rows that replace Z26 and Z28: both or none, each equal to
+    fixed notice, a target or a form, except for the two rows that replace Z26 and Z28: both or none, each equal to
     the row it replaces in everything but the role. And each of its rows and notices is bound to the content of
-    exactly the changes it names."""
+    exactly the changes it names; a row of the role ``redaktionell`` alone names no change and is bound to the lines of
+    the table of contents instead. A form is approved at most once."""
     if not isinstance(second, dict) or second.get("schema") != APPROVALS_SCHEMA:
         return "not an approvals file"
     if second.get("comparison_key") != first.get("comparison_key"):
         return "another comparison than the first file's"
-    entries = [second.get("rows"), second.get("notices") or [], second.get("targets") or []]
-    if not all(isinstance(e, list) for e in entries) or not all(isinstance(r, dict) for e in entries[:2] for r in e):
-        return "rows, notices and targets are lists"
-    rows, notices, targets = entries
+    entries = [second.get("rows"), second.get("notices") or [], second.get("forms") or [], second.get("targets") or []]
+    if not all(isinstance(e, list) for e in entries) or not all(isinstance(r, dict) for e in entries[:3] for r in e):
+        return "rows, notices, forms and targets are lists"
+    rows, notices, named_forms, targets = entries
     old = {r["row_id"]: r for r in first.get("rows") or []}
     prepared = {p for t in [*(first.get("targets") or []), *(r.get("target") or [] for r in old.values())] for p in t}
     ids = [r.get("row_id") for r in [*rows, *notices]]
@@ -1027,9 +1256,17 @@ def second_problem(first: Mapping, second: object) -> str | None:
         return "every row has an ID of its own"
     if any(set(t) & prepared for t in [*targets, (second.get("picker_note") or {}).get("target") or []]):
         return "a target names a position of the first file"
+    if any(set(f.get("positions") or []) & prepared for f in named_forms):
+        return "a form names a position of the first file"
+    form_ids, yes = [f.get("form_id") for f in named_forms], [f.get("form") for f in named_forms if f.get("status") == "approved"]
+    if len(set(form_ids)) != len(form_ids) or len(set(yes)) != len(yes) or not set(yes) <= set(forms.WORDING):
+        return "a form has an ID of its own and is approved once"
     for r in [*rows, *notices]:
         fields = [c.get("field") for c in r.get("changes") or []]
-        if not fields or fields != [b.get("field") for b in r.get("bound") or []]:
+        if r.get("role") == "redaktionell":
+            if fields or r.get("bound") or r.get("form") != "contents_only" or not r.get("contents"):
+                return f"{r['row_id']} is not bound to the lines of the table of contents alone"
+        elif not fields or fields != [b.get("field") for b in r.get("bound") or []] or "contents" in r:
             return f"{r['row_id']} is not bound to the change it names"
 
     def positions(r: dict) -> set:
@@ -1071,9 +1308,21 @@ def merged(first: Mapping, second: object) -> Mapping:
         "targets": [*(first.get("targets") or []), *(second.get("targets") or [])],
         "rows": [*(instead.get(r["row_id"], r) for r in first["rows"]), *(r for r in second["rows"] if "replaces" not in r)],
         "notices": list(second.get("notices") or []),
+        "forms": list(second.get("forms") or []),
         "picker_note": second.get("picker_note"),
         "top_group": second.get("top_group"),
     }
+
+
+def granted(approvals: Mapping, form: str, position: str, key: str) -> dict | None:
+    """The approval of a form for this position, or None: approved for this comparison, for exactly the wording that
+    ``evidence_forms`` holds, and with the position in its own list."""
+    for entry in approvals.get("forms") or []:
+        if (entry.get("form"), entry.get("status"), entry.get("comparison_key")) != (form, "approved", key):
+            continue
+        if position in (entry.get("positions") or []) and entry.get("wording") == forms.WORDING.get(form):
+            return entry
+    return None
 
 
 # --------------------------------------------------------------------------- #
@@ -1143,6 +1392,41 @@ def _bound_holds(entry: dict, evidence: Evidence) -> bool:
         elif set(was) != {"field", "before", "after"} or [_dec(v) for v in state] != [_dec(was["before"]), _dec(was["after"])]:
             return False
     return True
+
+
+def _contents_hold(row: dict, evidence: Evidence, rows: RowReader) -> list[SourceRef] | None:
+    """The places a row about the table of contents rests on, or None: the two lists the manifest serves print the
+    position's line on the named page, each its own and not the other's, and both workbooks hold the same designation."""
+    bound, (position,) = row.get("contents") or {}, row["target"]
+    lines, cells, files = bound.get("lines") or [], bound.get("designation") or [], evidence.files
+    if files is None or len(lines) != 2 or len(cells) != 2 or _norm(lines[0].get("prints") or "") == _norm(lines[1].get("prints") or ""):
+        return None
+    out = []
+    for one, other in (lines, lines[::-1]):
+        served = files.document("full_list_pdf", one.get("edition") or "")
+        words = files.words(served[0], one["page"]) if served and served[0] == one.get("document_sha256") else None
+        if words is None or list(words).count(position) != 1 or len(evidence_cut.spelled(list(words), one["prints"])) != 1:
+            return None
+        if evidence_cut.spelled(list(words), other["prints"]):
+            return None
+        out.append(_page_source(one, served[1], one["prints"], 0))
+    texts = []
+    for one in cells:
+        served = files.document("full_list_xlsx", one.get("edition") or "")
+        held = (rows(served[0], position) or {}).get("Bezeichnung") if served and served[0] == one.get("document_sha256") else None
+        if held is None or held[0] != one.get("cell") or _digest(held[1]) != one.get("text_sha256"):
+            return None
+        texts.append(held[1])
+        out.append(_cell_source({"edition": one["edition"], "document_sha256": served[0], "bag_url": served[1]}, position, held[0]))
+    return out if texts[0] == texts[1] and lines[0]["edition"] < lines[1]["edition"] else None
+
+
+def _page_source(one: dict, url: str | None, text: str, occurrence: int) -> SourceRef:
+    """A place on a page of the list."""
+    return SourceRef(
+        kind="full_list_pdf", label=SOURCE_LABELS["full_list_pdf"], edition=one["edition"], document_sha256=one["document_sha256"],
+        mode="text", page=one["page"], find=[text], occurrence=occurrence, bag_url=f"{url}#page={one['page']}" if url else None,
+    )
 
 
 def _link_on_page(bridge: dict, records: Mapping[str, dict], lines: PageLines | None) -> bool:
@@ -1433,7 +1717,7 @@ def _later_rule(row: dict) -> bool:
     title behind its chapter's): such a row must be bound to the content of its change."""
     bridges = row.get("bridges") or []
     return (
-        row.get("role") == "beschreibung"
+        row.get("role") in ("beschreibung", "redaktionell")
         or "lines" in row
         or any(b.get("kind") in ("f", "g", "h") or b.get("carries") == "g" or "lines" in b for b in bridges)
         or any(s.get("start") != 0 for b in bridges for s in (b.get("heading") or [])[:1])
@@ -1472,9 +1756,13 @@ def valid(  # noqa: PLR0913 - the row and what it is bound to, one refusal per r
     if hashlib.sha256(_text(segments, records).encode("utf-8")).hexdigest() != row.get("text_sha256"):
         return False  # the approved sentence whole: no part of it left out, none swapped in
     if "bound" in row or _later_rule(row):
-        if not _bound_holds(row, evidence) or not all(_on_page(s, records, evidence.lines) for s in segments):
+        # an editorial note of the commentary belongs to no compared change: the lines of the contents bind it instead
+        holds = _contents_hold(row, evidence, rows) is not None if row["role"] == "redaktionell" else _bound_holds(row, evidence)
+        if not holds or not all(_on_page(s, records, evidence.lines) for s in segments):
             return False
         if "lines" in row and _left_out(segments, records) is None:
+            return False
+        if row.get("form") == "list_text_below" and not _official_text(row, evidence):
             return False
         if not all(_link_on_page(b, records, evidence.lines) for b in row.get("bridges") or []):
             return False
@@ -1535,6 +1823,51 @@ def file_sources(
             )
         )
     return out
+
+
+_COLUMN_OF_TITLES = re.compile(
+    r"Grundversorgung Ärzte oder Ärztinnen mit bestimmten Weiterbildungstiteln Hausbesuch Schnelle Analysen "
+    r"(?:Ja|Nein) (?P<titles>(?:(?!Ja |Nein ).)+) (?:Ja|Nein) (?:Ja|Nein) Analyse verordnet durch Hebammen"
+)
+
+
+def title_in_column(words: Sequence[str], title: str) -> int | None:
+    """Which printing of the title on the page, counted from 0, stands in the column of the specialists who may do the
+    analysis in their practice, or None. The limitation above may hold the same words: that one does not count."""
+    page = " ".join(words)
+    found = _COLUMN_OF_TITLES.search(page)
+    if found is None or title not in found["titles"]:
+        return None
+    return page[: found.start("titles")].count(title)
+
+
+def form_sources(entry: dict, position: str, start: str, end: str, files: Originals | None) -> list[SourceRef]:
+    """The pages a statement about the list's PDF rests on, or [] where one no longer prints what it says: the January
+    list the right spelling at this position and nowhere the wrong one, or both lists the title in its column."""
+    named, spelling = (entry.get("files") or {}).get(position) or [], entry["form"] == "spelling_workbook_only"
+    if files is None or [one.get("edition") for one in named] != ([start] if spelling else [start, end]):
+        return []
+    out = []
+    for one in named:
+        served = files.document("full_list_pdf", one["edition"])
+        words = files.words(served[0], one["page"]) if served and served[0] == one.get("document_sha256") else None
+        if words is None or next((w for w in words if POSITION_NUMBER.fullmatch(w)), None) != position:
+            return []
+        if spelling:
+            text = f"mittels {forms.RIGHT_SPELLING}"
+            occurrence = 0 if evidence_cut.spelled(list(words), text) and not any(forms.WRONG_SPELLING in w for w in _joined(words)) else None
+        else:
+            text = "Gynäkologie und Geburtshilfe"
+            occurrence = title_in_column(words, text)
+        if occurrence is None:
+            return []
+        out.append(_page_source(one, served[1], text, occurrence))
+    return out
+
+
+def _joined(words: Sequence[str]) -> list[str]:
+    """The words of a page, and each that ends with a hyphen also with the next one."""
+    return [*words, *(a + b for a, b in zip(words, words[1:], strict=False) if a.endswith("-"))]
 
 
 def _fixed_holds(  # noqa: PLR0913 - the notice and what it is bound to, one refusal per rule
@@ -1795,10 +2128,39 @@ def _printed(segs: Sequence[dict], records: Mapping[str, dict], lines: PageLines
     return " ".join(parts)
 
 
-def _card(
-    row: dict, records: Mapping[str, dict], search: SearchInfo, evidence: Evidence, several: bool = False
+def _table(row: dict, records: Mapping[str, dict]) -> TableRow | None:
+    """The position's row of a quoted table in its columns, where the parts are its introduction, its head and the row."""
+    parts = [_text([s], records) for s in row["segments"]]
+    if len(parts) != 3 or parts[1] != " ".join(forms.TABLE_HEAD) or len(row["target"]) != 1:
+        return None
+    cells, cut = forms.table_row(parts[2], row["target"][0]), _left_out(row["segments"], records)
+    return TableRow(head=list(forms.TABLE_HEAD), row=list(cells), left_out=cut[1]) if cells and cut else None
+
+
+def _official_text(row: dict, evidence: Evidence) -> str:
+    """The later text of the one column a sentence is approved together with; "" where that cell is empty or not confirmed."""
+    change = _text_change(row)
+    return ((evidence.states.get(change.key) or (None, None))[1] or "") if change else ""
+
+
+def _beside(row: dict, evidence: Evidence, rows: RowReader) -> dict[str, Any]:
+    """What a row's sentence was approved together with, and may not stand without."""
+    if row.get("form") == "list_text_below":
+        change, lead = _text_change(row), forms.WORDING["list_text_below"]["lead"]
+        column, cell = change.field.removeprefix("text:"), evidence.cells[change.key][1]
+        return {"list_text": ListText(lead=lead, column=column, text=_official_text(row, evidence), source=cell)}
+    if row.get("form") == "contents_only":
+        places = _contents_hold(row, evidence, rows) or []
+        return {"note": FileNote(code="contents_only", text=forms.WORDING["contents_only"]["note"], sources=places)}
+    return {}
+
+
+def _card(  # noqa: PLR0913 - the row and what its display is read from
+    row: dict, records: Mapping[str, dict], search: SearchInfo, evidence: Evidence, several: bool = False,
+    rows: RowReader = lambda sha, position: None, columns: bool = False,
 ) -> CommentaryCard:
-    """``several``: the position has more than one change, so the card says which one it belongs to."""
+    """``several``: the position has more than one change, so the card says which one it belongs to. ``columns``: a row of
+    the commentary's table is approved to stand in its columns."""
     segs, lines = row["segments"], evidence.lines
     named = [ChangeId(**c) for c in row.get("changes") or []]
     return CommentaryCard(
@@ -1816,6 +2178,9 @@ def _card(
         approval=f"{row.get('sheet')}:{row['row_id']}",
         found=_found(row, search),
         about=about_of(named) if several and named else None,
+        form=row.get("form"),
+        table=_table(row, records) if columns and row.get("lines") else None,
+        **_beside(row, evidence, rows),
     )
 
 
@@ -1987,6 +2352,71 @@ def _changed(card: ValueCard | NewCard | TextCard, cards: Sequence[CommentaryCar
     )
 
 
+class _Forms(NamedTuple):
+    """What a statement of an approved form is given out by: the approvals, the question and the official files."""
+
+    approvals: Mapping
+    question: Question
+    files: Originals | None
+
+    def entry(self, form: str, position: str) -> dict | None:
+        """The approval of the form at this position."""
+        return granted(self.approvals, form, position, self.question.comparison_key)
+
+
+def _named(form: str, position: str, entry: dict, **said: Any) -> Statement:
+    """A statement of an approved form, with that approval."""
+    label = "berechnet" if form in COMPUTED_FORMS and "heading" not in said else None
+    return Statement(form=form, positions=[position], label=label, form_approval=f"{entry['sheet']}:{entry['form_id']}", **said)
+
+
+def _of_change(card: TextCard, cards: Sequence[CommentaryCard], block: PositionBlock, can: _Forms) -> list[Statement]:
+    """What the top says of one text change: a statement for each form it is and is approved for, else the general
+    sentence. That one stays as well where only a corrected spelling beside another change is named."""
+    dates = {"start": long_date(can.question.from_edition), "end": long_date(can.question.to_edition)}
+    date, found = _in_force(cards, card.change), forms.text_forms(card.column, card.from_text, card.to_text, card.position)
+    out = []
+    for form, slots in found:
+        entry = can.entry(form, card.position)
+        told = forms.said(form, slots, day=date[0] if date else None, **dates) if entry else None
+        if entry is None or told is None:
+            continue
+        files, dated = "files" in entry, form not in ("spelling_workbook_only", "language_workbook_only")
+        printed = form_sources(entry, card.position, can.question.from_edition, can.question.to_edition, can.files) if not dated else []
+        if not dated and not (files and printed):
+            continue
+        notes = [n for n in block.elements if form == "sr_number" and isinstance(n, Notice) and n.code in FILE_PROOFS and n.column in (None, card.column)]
+        note = FileNote(code=notes[0].code, text=notes[0].text, sources=notes[0].sources) if notes else None
+        out.append(_named(
+            form, card.position, entry, **told, column=card.column, note=note,
+            approvals=[date[1].approval] if dated else [], sources=[*(date[1].sources if dated else []), *card.sources, *printed],
+        ))
+    beside = {form for form, _ in found} > {"spelling_workbook_only"}
+    whole = [s for s in out if not (beside and s.form == "spelling_workbook_only")]
+    return out if whole else [_changed(card, cards), *out]
+
+
+def _percent(card: ValueCard, block: PositionBlock, can: _Forms) -> list[Statement]:
+    """Behind the sentence on a reduction: the percentage the commentary's own table gives for this position and what it
+    comes to, only where that is the published value."""
+    entry = can.entry("percent_of_commentary", card.position)
+    for c in block.elements if entry else ():
+        if isinstance(c, CommentaryCard) and c.table is not None and (text := forms.percent_said(card.from_value, card.to_value, c.table.row[2])):
+            return [_named("percent_of_commentary", card.position, entry, text=text, approvals=[c.approval], sources=[*c.sources, *card.sources])]
+    return []
+
+
+def _conditions(card: NewCard, payload: dict, end: str, rows: RowReader, can: _Forms) -> list[Statement]:
+    """What a new position comes with: its limitation, its exclusions and its remarks verbatim, each only where its cell is
+    filled."""
+    entry, held = can.entry("new_position_columns", card.position), _row_cells(payload, end, rows)
+    return [
+        _named("new_position_columns", card.position, entry, heading=heading, text=held[column].text, column=column, sources=[held[column].source])
+        for column, heading in forms.WORDING["new_position_columns"].items()
+        if entry and column in held
+    ]
+
+
 def _kept(
     cards: Sequence[CommentaryCard], asked: Sequence[str], value_of: Callable[[str], ValueCard | None]
 ) -> list[Statement]:
@@ -2064,12 +2494,15 @@ def _overview(  # noqa: PLR0913 - the blocks and what their names and the compan
     briefs: Mapping[str, dict | None],
     companion: BriefReader | None,
     rows: RowReader,
+    can: _Forms | None = None,
 ) -> Overview | None:
     """The overview of an answer, from its own cards: per position with a confirmed value its name and what
-    changed, then what an approved sentence says of two steps together, then what is still to come."""
+    changed, then what an approved sentence says of two steps together, then what is still to come. Of one position the
+    tariff stands first, then what changes in substance, then corrections and what concerns the workbook alone."""
     values = {e.position: e for b in blocks for e in b.elements if isinstance(e, ValueCard | NewCard)}
     if not values:
         return None
+    can = can or _Forms({}, question, None)  # no form is approved
     # the pair's own sentences first: they are approved for both positions
     cards = [e for b in ([pair] if pair else []) + list(blocks) for e in b.elements if isinstance(e, CommentaryCard)]
 
@@ -2082,17 +2515,34 @@ def _overview(  # noqa: PLR0913 - the blocks and what their names and the compan
         return card if isinstance(card, ValueCard) else None
 
     changed = []
-    for e in (e for b in blocks if b.position in values for e in b.elements):
-        if isinstance(e, ValueCard) and e.state == "unverändert":
-            text = f"Der Tarif bleibt bei {e.to_value} Taxpunkten."
-            changed.append(Statement(form="value_unchanged", positions=[e.position], text=text, sources=e.sources))
-        elif isinstance(e, ValueCard | NewCard | TextCard):
-            changed.append(_changed(e, cards))
+    for b in (b for b in blocks if b.position in values):
+        own: list[Statement] = []
+        for e in b.elements:
+            if isinstance(e, ValueCard) and e.state == "unverändert":
+                text = f"Der Tarif bleibt bei {e.to_value} Taxpunkten."
+                own.append(Statement(form="value_unchanged", positions=[e.position], text=text, sources=e.sources))
+            elif isinstance(e, ValueCard):
+                own += [_changed(e, cards), *_percent(e, b, can)]
+            elif isinstance(e, NewCard):
+                own += [_changed(e, cards), *_conditions(e, briefs[b.position], question.to_edition, rows, can)]
+            elif isinstance(e, TextCard):
+                own += _of_change(e, cards, b, can)
+        changed += sorted(own, key=lambda s: forms.EDITORIAL.get(s.form, 0))
     names = (_name(value, briefs[p], cards, rows) for p, value in values.items())
     return Overview(
         names=[n for n in names if n],
         statements=[*changed, *_kept(cards, question.positions, value_of), *_evaluations(cards, values)],
     )
+
+
+def _without_moved(blocks: list[PositionBlock], overview: Overview | None) -> list[PositionBlock]:
+    """The blocks without a note about the files that a statement at the top holds: it is shown once, there."""
+    moved = {(s.positions[0], s.note.code) for s in overview.statements if s.note} if overview else set()
+    return [
+        b.model_copy(update={"elements": [e for e in b.elements if not (isinstance(e, Notice) and (b.position, e.code) in moved)]})
+        if any(p == b.position for p, _ in moved) else b
+        for b in blocks
+    ]
 
 
 def _names(entry: dict, change: ChangeId) -> bool:
@@ -2146,17 +2596,18 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     current_changes = {c.key: c for payload in current for c in changes(payload, start, end)}
     approved = [r for r in (approvals.get("rows") or []) if r.get("status") == "approved"]
     fixed = [n for n in (approvals.get("notices") or []) if n.get("status") == "approved"]
-    evidence = Evidence(lines)
+    evidence, can = Evidence(lines), _Forms(approvals, question, files)
     if any("bound" in r and set(r.get("target") or []) & set(asked) for r in [*approved, *fixed]):
         evidence = evidence_of(current, start, end, rows, lines, files)
     by_id = {e.get("row_id"): e for e in [*approved, *fixed]}
 
     def quotes_approved(row: dict) -> bool:
         """A link that shows another sentence shows only one that stands approved at the same position itself, by a
-        link that needs no other sentence: what he refused, or what no longer holds, is quoted nowhere."""
+        link that needs no other sentence: what he refused, what no longer holds, or what he approved only together
+        with something else is quoted nowhere."""
         others = [b.get("segments") for b in row.get("bridges") or [] if b.get("kind") in ("d", "e", "h")]
         return "bound" not in row or all(
-            any(r.get("segments") == segs and r.get("target") == row.get("target")
+            any(r.get("segments") == segs and r.get("target") == row.get("target") and not r.get("form")
                 and all(b.get("kind") in ("a", "b", "f", "g") for b in r.get("bridges") or []) and itself(r) for r in approved)
             for segs in others
         )
@@ -2167,6 +2618,8 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
     def itself(row: dict) -> bool:
         if "code" in row:
             return places(row) is not None
+        if row.get("form") and not all(can.entry(row["form"], p) for p in row.get("target") or [None]):
+            return False  # approved only together with something else, in that form
         return valid(
             row,
             key=question.comparison_key,
@@ -2201,6 +2654,9 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         payload = briefs[position]
         added = payload["item"].get("status") == "added"
         first = new_card(payload, start, end, files) if added else value_card(payload, start, end)
+        if isinstance(first, NewCard) and can.entry("new_position_columns", position):
+            others = [c for column, c in _row_cells(payload, end, rows).items() if column not in forms.TOP_COLUMNS]
+            first = first.model_copy(update={"cells": others})
         elements: list = [first, *text_cards(payload, start, end, rows)]
         own = [r for r in approved if sorted(r.get("target") or []) == [position]]
         notes = [n for n in fixed if n.get("target") == [position]]
@@ -2208,9 +2664,15 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         void = any(not held(r) for r in [*own, *notes])
         its = changes(payload, start, end)
         several = len(its) > 1  # then every sentence and notice says which change it belongs to
-        for role in ("grund", "beschreibung", "inkrafttreten", "folge", "vorgeschichte"):
-            good = sorted((r for r in own if r.get("role") == role and held(r)), key=_place)
-            shown = [_card(r, records, search, evidence, several) for r in good]
+        columns = can.entry("percent_of_commentary", position) is not None
+        for r in (r for r in own if r.get("form") == "list_text_below" and held(r)):
+            # approved only with the official text directly visible: it stands under the card of that text
+            card = _card(r, records, search, evidence, several, rows)
+            at = next(i for i, e in enumerate(elements) if isinstance(e, TextCard) and e.change == card.changes[0])
+            elements.insert(at + 1, card)
+        for role in ("grund", "beschreibung", "redaktionell", "inkrafttreten", "folge", "vorgeschichte"):
+            good = sorted((r for r in own if r.get("role") == role and r.get("form") != "list_text_below" and held(r)), key=_place)
+            shown = [_card(r, records, search, evidence, several, rows, columns) for r in good]
             if role == "grund":
                 elements += _own_step_first(shown, elements[0])
                 for change in its or [None]:
@@ -2267,6 +2729,7 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
                 elements.append(notice("approval_void"))
             pair = PairBlock(positions=asked, elements=elements, check=check)
     notices = [] if search.state != "nicht ermittelt" else [notice("search_unavailable")]
+    overview = _overview(question, blocks, pair, briefs, companion, rows, can)
     return EvidenceAnswer(
         answer_id=answer_id,
         revision=revision,
@@ -2274,8 +2737,8 @@ def build(  # noqa: PLR0913 - the answer's inputs, each from one place
         mode=mode,
         question=question,
         search=search,
-        overview=_overview(question, blocks, pair, briefs, companion, rows),
-        positions=blocks,
+        overview=overview,
+        positions=_without_moved(blocks, overview),
         pair=pair,
         notices=notices,
     )
