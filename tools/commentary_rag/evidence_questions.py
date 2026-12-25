@@ -6,9 +6,10 @@ hard-coded. A group's name is a fixed German phrase over what the brief compares
 columns of the workbook whose text changed. The one group the commentary names, the ten analyses with the
 highest turnover, holds the reduced positions whose row of the commentary's own table Erhan approved.
 
-The note (``note``) says why 6299.50 is not in the list: the comparison reads the workbooks, and its
+The note (``note``) says why 6299.50 is not in the list: both workbooks hold the right reference already, and its
 correction stands in the PDF of the list alone. It is given only while the four files it speaks of still print
-what it claims, and only while the comparison really holds no such position.
+what it claims, at the pages and cells it names, and only while the comparison holds as many changes as it says and
+no such position.
 """
 
 from __future__ import annotations
@@ -41,6 +42,10 @@ def group_of(item: dict, end: str, top: bool) -> tuple[int, str]:
         name = TOP_GROUP if top and tariff == "Tarif gesenkt" else tariff
         return (3 if name == TOP_GROUP else 2, f"{name}. {text}" if text else name)
     return (4 + len(columns), text) if text else (9, "Andere Angaben geändert")
+
+
+def _month(iso: str) -> str:
+    return ea.long_date(iso).split()[1]
 
 
 def listing(briefs: Mapping[str, dict], approvals: Mapping, key: str, end: str, noted: dict | None) -> dict:
@@ -78,6 +83,14 @@ def note(  # noqa: PLR0913 - the entry and what its proof is read with
         return None
     (position,) = entry["target"]
     sources = ea.file_sources(entry, start, end, rows, files)
-    if position in held or position not in ea.PICKER_NOTE or not sources:
+    if position in held or not sources:
         return None
+    pages, cells = [s.page for s in sources if s.page], [c for s in sources for c in s.cells]
+    named = (
+        f"{position} ist nicht unter den {len(held)} Änderungen, weil in beiden Excel-Dateien schon SR {ea.NEW_ACT} steht (Zellen "
+        f"{' und '.join(cells)}). Korrigiert wurde nur das PDF der Liste: im {_month(start)} SR {ea.OLD_ACT} (Seite {pages[0]}), im "
+        f"{_month(end)} SR {ea.NEW_ACT} (Seite {pages[1]})."
+    )
+    if named != ea.PICKER_NOTE:
+        return None  # the approved wording names other places than the files print it at
     return {"position": position, "text": ea.PICKER_NOTE, "sources": [s.model_dump(mode="json") for s in sources]}

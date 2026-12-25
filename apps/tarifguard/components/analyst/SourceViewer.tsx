@@ -277,8 +277,10 @@ function Cells({
   useEffect(() => {
     let live = true;
     setError(null); // the same row asked again, after a failure
+    // the cells to mark are named: the row's view adds their columns where it does not show them anyway
+    const named = (marks ?? []).map((cell) => "&cell=" + encodeURIComponent(cell)).join("");
     fetch(
-      "/api/analyst/sources/" + anchor.document_sha256 + "/cells?position=" + encodeURIComponent(anchor.position),
+      "/api/analyst/sources/" + anchor.document_sha256 + "/cells?position=" + encodeURIComponent(anchor.position) + named,
     )
       .then(async (res) => {
         const body = await res.json();
@@ -290,7 +292,7 @@ function Cells({
     return () => {
       live = false;
     };
-  }, [anchor]);
+  }, [anchor, marks]);
   if (error) return <ErrorBox error={error} errors={errors} />;
   if (!view) return <p className="text-sm text-muted" data-testid="viewer-loading">Zeile wird gelesen…</p>;
   return (

@@ -13,7 +13,8 @@ import { parseQuestionList, type QuestionList, searchQuestions, SELECTIONS, shor
  */
 const RECORDED = JSON.parse(readFileSync(path.join(__dirname, "../fixtures/evidence-questions.json"), "utf8")) as QuestionList;
 const NOTE =
-  "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11.";
+  "6299.50 ist nicht unter den 174 Änderungen, weil in beiden Excel-Dateien schon SR 811.11 steht (Zellen I1227 und I1228). " +
+  "Korrigiert wurde nur das PDF der Liste: im Januar SR 11.11 (Seite 874), im Juli SR 811.11 (Seite 881).";
 const LINE = "Suchentscheid und Reihenfolge des Modells sind an sechs Fragen gemessen, diese gehört nicht dazu.";
 const codes = (groups: QuestionList["groups"]) => groups.flatMap((g) => g.positions.map((p) => p.code));
 

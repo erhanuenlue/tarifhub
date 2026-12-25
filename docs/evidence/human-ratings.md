@@ -3,7 +3,7 @@
 Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
 hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
-menschlicher Bewerter. Stand: 24. Dezember 2026.
+menschlicher Bewerter. Stand: 25. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -52,6 +52,10 @@ Vergleichsseite, nicht die Antworten der Produktseite.
 **Für alle geänderten Positionen gab Erhan die Sätze an zwei Bögen frei.** Am 24. Dezember beantwortete er 24 Fragen mit 19 ja, 3 nein und
 2 unsicher (Eintrag 32) und danach die 8 Fragen eines Nachtrags, der diese fünf bereinigt, alle mit ja (Eintrag 33). Bei 1012.00 und 1745.00
 liest er einen Satz seither als Beschreibung, den er am 20. Dezember als Grund freigegeben hatte.
+
+**Was zuoberst in einer Antwort steht, gab Erhan im Wortlaut frei und formulierte einen Teil selbst.** Am 25. Dezember antwortete er auf 16 Fragen
+zu den Kurzfassungen (Eintrag 34): 12 ja, 1 Fassung B, 1 beide und 2 nein. Für beide abgelehnten Texte schrieb er selbst einen Ersatz, und nur
+dieser erscheint.
 
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
@@ -141,6 +145,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt | Entwicklung |
 | 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher | Produkt |
 | 33 | 24. Dez. | Nachtrag zu den fünf Fragen, die nicht «ja» hatten | 8 Fragen zu 38 Positionen | 8 ja, 0 nein, 0 unsicher | Produkt |
+| 34 | 25. Dez. | Bogen zu den Kurzfassungen am Anfang der Antworten, mit eigenen Formulierungen | 16 Fragen zu 167 Positionen | 12 ja, 1 Fassung B, 1 beide, 2 nein | Produkt |
 
 ## Antworten lesen während der Entwicklung
 
@@ -950,7 +955,8 @@ Erhan.
 
 - **Was seine Bemerkungen zu den «ja» binden:** F09, F10 und F11 erscheinen zusammen und in dieser Reihenfolge oder gar nicht. Die zehn
   gesenkten Analysen heissen «umsatzstärkste», nicht «häufige».
-- **Folge:** Die fünf Fragen gingen in einen Nachtrag (Eintrag 33). F05 blieb beim Nein: Dieser Satz erscheint nirgends.
+- **Folge:** Die fünf Fragen gingen in einen Nachtrag (Eintrag 33). F05 blieb beim Nein: Dieser Satz erschien nirgends. Am 25. Dezember gab er
+  ihn frei, aber nur zusammen mit der Limitation (Eintrag 34, Frage P5).
 - **Grenzen:** Nicht blind: Der Bogen zeigte ihm seine früheren Urteile zu denselben Abschnitten. Ein Bewerter, der das System baut. Er entschied
   über Sätze und Gruppen von Positionen, nicht über jede der 170 Antworten einzeln.
 
@@ -972,6 +978,35 @@ Erhan.
 - **Folge:** Zusammen sind 539 Paare aus Satz und Position freigegeben, dazu zwei Zeilen, die in Eintrag 17 die Rolle von Z26 und Z28 ablösen. Der
   Satz steht dort als Beschreibung, und unter «Grund der Änderung» steht, dass der Kommentar keinen Grund nennt.
 - **Grenzen:** wie Eintrag 32. Die Antworten zu 1012.00, 1745.00 und ihrem Paar beurteilt er nach dieser Änderung neu, das steht noch aus.
+
+### 34 · Kurzfassungen am Anfang der Antworten (25. Dezember 2026)
+
+- **Datei:** [die Fragen, wie er sie las](2026-12-25-short-answers/kurzfassung-fragen.json),
+  [seine Antworten, unverändert](2026-12-25-short-answers/kurzfassung-urteil-erhan.json),
+  [seine Nachricht im Wortlaut](2026-12-25-short-answers/kurzfassung-nachricht-erhan.md) und die
+  [Evidenzseite](2026-12-25-short-answers.md). Bogen `kurzfassung-c14d8c4e507b`.
+- **Umfang:** 16 Fragen zu 167 Positionen, darunter 6299.50, die der Vergleich nicht enthält. 6 Fragen legten Sätze des Kommentars vor, 10 eine
+  Form der Anzeige mit ihrem genauen Wortlaut.
+- **Kriterien:** Darf dieser Text so an dieser Stelle bei diesen Positionen erscheinen? Bei P8 wählte er zwischen zwei Fassungen, bei P9 zwischen einem
+  Satz und beiden.
+- **Ergebnis:** 12 ja, 1 Fassung B, 1 beide, 2 nein. Seine Bemerkungen im Wortlaut:
+
+| Frage | Antwort | Bemerkung |
+|---|---|---|
+| P4 | ja | Ich gebe den Wortlaut der Analysenliste frei. Sie schreibt «Absatz bquater», der BAG-Kommentar auf S. 3 «Buchstabe bquater». Bitte die jeweilige Quelle sichtbar lassen und die beiden Fassungen beim Zitieren getrennt beibehalten. |
+| P5 | ja | Ich gebe den Kommentar nur zusammen mit der direkt sichtbaren Limitation frei. Beim Kürzen müssen beide Aussagen zusammenbleiben, damit der Anwendungsbereich des Ausschlusses klar bleibt. |
+| P6 | ja | Der Vergleich stimmt. Für eine auch einzeln verständliche Karte empfehle ich als Zwischenüberschrift «Nicht kumulierbar mit». So ist bei «Neu» sofort klar, dass ein Ausschluss hinzukommt. |
+| P8 | B | Mit «Bisher» und «Neu» sehe ich Jahr, Version und Kapitel sofort. Als Überschrift empfehle ich «Geänderter Verweis auf die ‹Bonnes Pratiques› ab dem 1. Juli 2026». Wo die Vorgabe nur bei Hochdurchsatz-Sequenzierung gilt, muss diese Bedingung sichtbar bleiben. |
+| P12 | ja | Ich würde den Einstieg auf den Schreibfehler eingrenzen. «Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert.» Bei allen sieben Positionen ändern sich zusätzlich der Verweis auf die «Bonnes Pratiques» und die SR-Nummer. |
+| P13 | nein | «Es entsteht keine neue Berechtigung» geht über den gezeigten Sprachvergleich hinaus. Ich empfehle «In der Excel-Spalte ‹Gynäkologie und Geburtshilfe› steht ab 1. Juli 2026 ‹Ja› statt ‹Oui›. Die Bedeutung bleibt gleich. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt.» |
+| P14 | nein | Die Tabellenspalten passen. Der Klammerzusatz lässt offen, was gerundet wird. Aus 13.1 und 11.8 ergeben sich rückgerechnet 9.9 %. Ich empfehle als Zusatz «Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 11.79 Taxpunkte, auf eine Dezimalstelle gerundet 11.8.» Prozent und Werte je Position einsetzen. |
+
+- **Seine eigenen Worte:** Die Nachricht wurde am 25. Dezember um 01:20 Uhr geschrieben. Sie gibt für P13 und P14 den Ersatz, für P8 die Überschrift, für P12
+  den ersten Satz und für P6 die Zwischenüberschrift. In der Freigabedatei steht bei jedem dieser Texte die Nachricht als Quelle. Die zwei abgelehnten Texte
+  stehen daneben als «nicht zeigen».
+- **Folge:** 269 neue Zeilen aus Satz und Position, dazu 11 freigegebene Formen. P5 ist die zweite Vorlage von F05 aus Eintrag 32 und zählt einmal, mit der
+  späteren Antwort. Der Hinweis zu 6299.50 aus P16 ersetzt den aus N4 in Eintrag 33.
+- **Grenzen:** Ein Bewerter, der das System baut und einen Teil der Texte selbst formulierte. Er gab Formen und Sätze frei, nicht jede Antwort einzeln.
 
 ## Was niemand beurteilt hat
 
@@ -1009,6 +1044,8 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
+- Eintrag 34 legt mit P5 die Frage F05 aus Eintrag 32 noch einmal vor und löst mit P16 den Hinweis N4 aus Eintrag 33 ab. Die Sätze seiner Fragen P1 bis P3,
+  P7 und P9 hatte er vorher nie auf einem Freigabebogen.
 - Zu einem Teil der Sätze aus Eintrag 32 hatte er in Eintrag 30 schon geurteilt, ob sie ein Grund oder eine Beschreibung sind.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
@@ -1036,14 +1073,15 @@ Fachexperte hat nichts davon beurteilt.
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
+| 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 bis 33 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 bis 34 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung und die zwei Bögen der Einträge 32 und 33, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung und die drei Bögen der Einträge 32 bis 34, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

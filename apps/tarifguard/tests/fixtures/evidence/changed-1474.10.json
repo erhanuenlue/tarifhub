@@ -91,12 +91,12 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1474.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen».",
-     "label": "berechnet",
+     "text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+     "label": null,
      "approvals": [
       "freigabe-436e7686a851:F19-1474.10"
      ],
@@ -163,14 +163,17 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "heading": "Neue Limitation ab dem 1. Juli 2026",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1474.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit».",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Unverändert nicht kumulierbar mit 1525.00 und 1526.00.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F19-1474.10"
@@ -238,7 +241,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     }
    ]
   },
@@ -377,6 +382,86 @@
       ]
      },
      {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1474.10"
+      ],
+      "changes": [
+       {
+        "position": "1474.10",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/3",
+        "start": 0,
+        "end": 82,
+        "sha256": "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1474.10",
+        "label": "Die Nummer 1474.10 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P5-1474.10",
+      "found": "nicht ermittelt",
+      "about": "Betrifft die Spalte «Limitationen».",
+      "form": "list_text_below",
+      "list_text": {
+       "lead": "Genauer steht es in der Analysenliste, Spalte «Limitationen»:",
+       "column": "Limitationen",
+       "text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+       "source": {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "1474.10",
+        "cells": [
+         "I313"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      }
+     },
+     {
       "kind": "text",
       "position": "1474.10",
       "change": {
@@ -392,19 +477,21 @@
       "to_text": "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "runs",
-       "runs": [
-        {
-         "before": "",
-         "after": ", 1526.00"
-        },
-        {
-         "before": "1526.00",
-         "after": "1779.00"
-        }
-       ],
+       "state": "sets",
+       "runs": [],
        "text": null,
-       "label": "berechnet"
+       "label": "berechnet",
+       "sets": {
+        "heading": "Nicht kumulierbar mit",
+        "added": [
+         "1779.00"
+        ],
+        "kept": [
+         "1525.00",
+         "1526.00"
+        ],
+        "removed": []
+       }
       },
       "sources": [
        {
@@ -723,8 +810,8 @@
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
       "found": 3,
-      "shown": 2,
-      "not_shown": 1,
+      "shown": 3,
+      "not_shown": 0,
       "void": 0,
       "undecided": 0,
       "no_link": 0,
@@ -877,12 +964,12 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1474.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen».",
-     "label": "berechnet",
+     "text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+     "label": null,
      "approvals": [
       "freigabe-436e7686a851:F19-1474.10"
      ],
@@ -949,14 +1036,17 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "heading": "Neue Limitation ab dem 1. Juli 2026",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     },
     {
-     "form": "text_changed",
+     "form": "position_set",
      "positions": [
       "1474.10"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Kumulierbarkeit».",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Unverändert nicht kumulierbar mit 1525.00 und 1526.00.",
      "label": "berechnet",
      "approvals": [
       "freigabe-436e7686a851:F19-1474.10"
@@ -1024,7 +1114,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Kumulierbarkeit",
+     "form_approval": "kurzfassung-c14d8c4e507b:P6-position_set"
     }
    ]
   },
@@ -1163,6 +1255,86 @@
       ]
      },
      {
+      "kind": "commentary",
+      "role": "beschreibung",
+      "role_heading": "So beschreibt der Kommentar die Änderung",
+      "positions": [
+       "1474.10"
+      ],
+      "changes": [
+       {
+        "position": "1474.10",
+        "field": "text:Limitationen",
+        "from_edition": "2026-01-01",
+        "to_edition": "2026-07-01"
+       }
+      ],
+      "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+      "segments": [
+       {
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "edition": "2026-07-01",
+        "section": "2.1",
+        "page": 3,
+        "occurrence": 0,
+        "passage_id": "2026-07-01/p3/s2.1/3",
+        "start": 0,
+        "end": 82,
+        "sha256": "12f2ab48819949b13e786ffb5157c6722955ab48585aad485af3b0e5ac262050"
+       }
+      ],
+      "bridges": [
+       {
+        "kind": "a",
+        "position": "1474.10",
+        "label": "Die Nummer 1474.10 steht im Satz",
+        "text": null,
+        "sources": []
+       }
+      ],
+      "sources": [
+       {
+        "kind": "commentary_pdf",
+        "label": "Kommentar des BAG (PDF)",
+        "edition": "2026-07-01",
+        "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+        "mode": "text",
+        "page": 3,
+        "find": [
+         "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+        ],
+        "occurrence": 0,
+        "position": null,
+        "cells": [],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=3"
+       }
+      ],
+      "approval": "kurzfassung-c14d8c4e507b:P5-1474.10",
+      "found": "alle Teile",
+      "about": "Betrifft die Spalte «Limitationen».",
+      "form": "list_text_below",
+      "list_text": {
+       "lead": "Genauer steht es in der Analysenliste, Spalte «Limitationen»:",
+       "column": "Limitationen",
+       "text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+       "source": {
+        "kind": "full_list_xlsx",
+        "label": "Analysenliste (Arbeitsmappe)",
+        "edition": "2026-07-01",
+        "document_sha256": "0b0730ee89f6758236dd11e7bf92598cb4d5055b1034cbca9511e080f9591454",
+        "mode": "cells",
+        "page": null,
+        "find": [],
+        "occurrence": null,
+        "position": "1474.10",
+        "cells": [
+         "I313"
+        ],
+        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+       }
+      }
+     },
+     {
       "kind": "text",
       "position": "1474.10",
       "change": {
@@ -1178,19 +1350,21 @@
       "to_text": "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00",
       "label": "Aus den beiden Listenfassungen übernommen",
       "difference": {
-       "state": "runs",
-       "runs": [
-        {
-         "before": "",
-         "after": ", 1526.00"
-        },
-        {
-         "before": "1526.00",
-         "after": "1779.00"
-        }
-       ],
+       "state": "sets",
+       "runs": [],
        "text": null,
-       "label": "berechnet"
+       "label": "berechnet",
+       "sets": {
+        "heading": "Nicht kumulierbar mit",
+        "added": [
+         "1779.00"
+        ],
+        "kept": [
+         "1525.00",
+         "1526.00"
+        ],
+        "removed": []
+       }
       },
       "sources": [
        {
@@ -1509,8 +1683,8 @@
      "text": "Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor",
      "counts": {
       "found": 3,
-      "shown": 2,
-      "not_shown": 1,
+      "shown": 3,
+      "not_shown": 0,
       "void": 0,
       "undecided": 0,
       "no_link": 0,

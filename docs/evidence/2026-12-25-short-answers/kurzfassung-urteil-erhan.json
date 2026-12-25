@@ -1,0 +1,90 @@
+{
+ "schema": "tarifhub-release-sheet/1",
+ "sheet": "kurzfassung-c14d8c4e507b",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+ "judge": "Erhan",
+ "exported": "2026-12-25T00:15:22.906Z",
+ "answers": {
+  "P1": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:01:46.572Z"
+  },
+  "P2": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:02:06.808Z"
+  },
+  "P3": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:02:07.480Z"
+  },
+  "P4": {
+   "wahl": "ja",
+   "bemerkung": "Ich gebe den Wortlaut der Analysenliste frei. Sie schreibt «Absatz bquater», der BAG-Kommentar auf S. 3 «Buchstabe bquater». Bitte die jeweilige Quelle sichtbar lassen und die beiden Fassungen beim Zitieren getrennt beibehalten.",
+   "zeit": "2026-12-25T00:02:14.821Z"
+  },
+  "P5": {
+   "wahl": "ja",
+   "bemerkung": "Ich gebe den Kommentar nur zusammen mit der direkt sichtbaren Limitation frei. Beim Kürzen müssen beide Aussagen zusammenbleiben, damit der Anwendungsbereich des Ausschlusses klar bleibt.",
+   "zeit": "2026-12-25T00:02:41.855Z"
+  },
+  "P6": {
+   "wahl": "ja",
+   "bemerkung": "Der Vergleich stimmt. Für eine auch einzeln verständliche Karte empfehle ich als Zwischenüberschrift «Nicht kumulierbar mit». So ist bei «Neu» sofort klar, dass ein Ausschluss hinzukommt.",
+   "zeit": "2026-12-25T00:02:50.237Z"
+  },
+  "P7": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:02:55.189Z"
+  },
+  "P8": {
+   "wahl": "B",
+   "bemerkung": "Mit «Bisher» und «Neu» sehe ich Jahr, Version und Kapitel sofort. Als Überschrift empfehle ich «Geänderter Verweis auf die ‹Bonnes Pratiques› ab dem 1. Juli 2026». Wo die Vorgabe nur bei Hochdurchsatz-Sequenzierung gilt, muss diese Bedingung sichtbar bleiben.",
+   "zeit": "2026-12-25T00:03:53.613Z"
+  },
+  "P9": {
+   "wahl": "beide",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:03:58.841Z"
+  },
+  "P10": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:04:37.461Z"
+  },
+  "P11": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:04:45.557Z"
+  },
+  "P12": {
+   "wahl": "ja",
+   "bemerkung": "Ich würde den Einstieg auf den Schreibfehler eingrenzen. «Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert.» Bei allen sieben Positionen ändern sich zusätzlich der Verweis auf die «Bonnes Pratiques» und die SR-Nummer.",
+   "zeit": "2026-12-25T00:04:59.209Z"
+  },
+  "P13": {
+   "wahl": "nein",
+   "bemerkung": "«Es entsteht keine neue Berechtigung» geht über den gezeigten Sprachvergleich hinaus. Ich empfehle «In der Excel-Spalte ‹Gynäkologie und Geburtshilfe› steht ab 1. Juli 2026 ‹Ja› statt ‹Oui›. Die Bedeutung bleibt gleich. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt.»",
+   "zeit": "2026-12-25T00:05:17.045Z"
+  },
+  "P14": {
+   "wahl": "nein",
+   "bemerkung": "Die Tabellenspalten passen. Der Klammerzusatz lässt offen, was gerundet wird. Aus 13.1 und 11.8 ergeben sich rückgerechnet 9.9 %. Ich empfehle als Zusatz «Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 11.79 Taxpunkte, auf eine Dezimalstelle gerundet 11.8.» Prozent und Werte je Position einsetzen.",
+   "zeit": "2026-12-25T00:06:29.692Z"
+  },
+  "P15": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:06:30.442Z"
+  },
+  "P16": {
+   "wahl": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T00:06:39.905Z"
+  }
+ }
+}

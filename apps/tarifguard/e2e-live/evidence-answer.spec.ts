@@ -44,7 +44,10 @@ const isAnswer = (r: Response) => r.request().method() === "POST" && new URL(r.u
 const isSearch = (r: Response) => r.request().method() === "POST" && /^\/api\/analyst\/evidence-answers\/ea-[0-9a-f]{16}\/search$/.test(new URL(r.url()).pathname);
 
 /** One position of each kind of the 170 beside the six questions. */
-const KINDS = ["1779.00", "1777.00", "1474.10", "6203.56", "6206.56", "6299.61", "1006.00", "4707.10", "6107.35", "6500.50", "1013.00", "1762.00"];
+const KINDS = [
+  "1779.00", "1777.00", "1474.10", "1653.00", "6203.56", "6203.60", "6204.56", "6206.56", "6279.56", "6299.61", "1006.00", "1374.00", "1749.00",
+  "4707.10", "6107.35", "6500.50", "1013.00", "1762.00",
+];
 const PHONE = { width: 390, height: 844 };
 const DESKTOP = { width: 1280, height: 900 };
 

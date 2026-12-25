@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "language_workbook_only",
      "positions": [
       "1762.00"
      ],
-     "text": "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt.",
+     "text": "In der Excel-Spalte «Gynäkologie und Geburtshilfe» steht ab 1. Juli 2026 «Ja» statt «Oui». Die Bedeutung bleibt gleich. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt.",
      "label": "berechnet",
      "approvals": [],
      "sources": [
@@ -128,9 +128,41 @@
         "AG541"
        ],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "text",
+       "page": 608,
+       "find": [
+        "Gynäkologie und Geburtshilfe"
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=608"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "text",
+       "page": 608,
+       "find": [
+        "Gynäkologie und Geburtshilfe"
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=608"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Gynäkologie und Geburtshilfe",
+     "form_approval": "kurzfassung-c14d8c4e507b:P13-language_workbook_only-eigene-worte"
     }
    ]
   },
@@ -448,11 +480,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "language_workbook_only",
      "positions": [
       "1762.00"
      ],
-     "text": "Der Text ändert sich in der Spalte «Gynäkologie und Geburtshilfe»: «Oui» wird durch «Ja» ersetzt.",
+     "text": "In der Excel-Spalte «Gynäkologie und Geburtshilfe» steht ab 1. Juli 2026 «Ja» statt «Oui». Die Bedeutung bleibt gleich. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt.",
      "label": "berechnet",
      "approvals": [],
      "sources": [
@@ -485,9 +517,41 @@
         "AG541"
        ],
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "text",
+       "page": 608,
+       "find": [
+        "Gynäkologie und Geburtshilfe"
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=608"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "text",
+       "page": 608,
+       "find": [
+        "Gynäkologie und Geburtshilfe"
+       ],
+       "occurrence": 1,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=608"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Gynäkologie und Geburtshilfe",
+     "form_approval": "kurzfassung-c14d8c4e507b:P13-language_workbook_only-eigene-worte"
     }
    ]
   },

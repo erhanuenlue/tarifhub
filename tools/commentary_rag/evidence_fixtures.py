@@ -14,9 +14,11 @@ passages, the page lines and the exact footnote calls on those pages, and the fo
 rows. All of it is the public BAG material of the development comparison.
 
 ``changed``: the inputs of all changed positions' answers, for the offline tests of the second approvals
-file (test_all_changed_positions.py): per position what the answer reads of its brief and of both workbook
-rows, the July commentary's passages, the page lines its approvals name, and the words of every page of the
-official files that a note speaks of. A text that stands in more than one place is stored once.
+file (test_all_changed_positions.py, test_short_answers.py): per position what the answer reads of its brief and of both
+workbook rows, the July commentary's passages, the page lines its approvals name, and the words of every page of the
+official files that a note or a statement speaks of. For the rules that only one position of this comparison needs it
+holds as well every cell of the column Kumulierbarkeit of both workbooks that names a position (``lists``), and thirty
+whole rows of the July list (``whole_rows``, ``chosen_rows``). A text that stands in more than one place is stored once.
 
     TARIFHUB_ANALYST_STORE_URL=sqlite:///... TARIFHUB_DB_URL=sqlite:///... \\
         python tools/commentary_rag/evidence_fixtures.py console|block1|changed
@@ -41,7 +43,7 @@ import evidence_answer  # noqa: E402
 OUT = HERE.parent.parent / "apps" / "tarifguard" / "tests" / "fixtures" / "evidence"
 BLOCK1 = HERE / "evidence_block1.json"
 CHANGED = HERE / "evidence_changed.json"
-CHANGED_APPROVALS = HERE.parent.parent / "docs" / "evidence" / "2026-12-24-all-changed-positions" / "approvals.json"
+CHANGED_APPROVALS = HERE.parent.parent / "docs" / "evidence" / "2026-12-25-short-answers" / "approvals.json"
 _TICKED = re.compile(r"^- \[[xX]\] ", re.MULTILINE)
 SELECTIONS = {
     "pair-a": ["1368.00", "4700.00"],
@@ -79,9 +81,12 @@ def decided(sheet: str, ticks: Mapping[str, Iterable[str]]) -> str:
     return sheet
 
 
-# the pairs with the approvals in effect, and one position of each kind of the other changed ones
-REAL = {name: SELECTIONS[name] for name in ("pair-a", "pair-b")}
-KINDS = ("1779.00", "1777.00", "1474.10", "6203.56", "6206.56", "6299.61", "1718.10", "4707.10", "6107.35", "6500.50", "1013.00", "1762.00")
+# the six prepared questions with the approvals in effect, and one position of each kind of the other changed ones
+REAL = SELECTIONS
+KINDS = (
+    "1779.00", "1777.00", "1474.10", "1653.00", "6203.56", "6204.56", "6206.56", "6279.56", "6299.61", "1718.10", "1374.00", "1749.00",
+    "4707.10", "6107.35", "6500.50", "1013.00", "1762.00",
+)
 QUESTION_LIST = OUT.parent / "evidence-questions.json"
 
 
@@ -236,6 +241,22 @@ def restored(body: dict) -> dict:
     return {k: back(v) for k, v in body.items() if k != "texts"}
 
 
+WHOLE_ROWS = 30
+
+
+def chosen_rows(rows: Mapping[str, Mapping[str, tuple[str, str | None]]], beside: Iterable[str]) -> list[str]:
+    """Thirty rows of a list by a fixed rule, none of ``beside``: grouped by which of the three columns of a new position
+    are filled, from each group in turn the next of its positions, spread evenly over the group from its first to its last."""
+    groups: dict[tuple, list[str]] = {}
+    for position in sorted(set(rows) - set(beside)):
+        filled = tuple(bool((rows[position].get(c) or ("", ""))[1]) for c in evidence_answer.forms.TOP_COLUMNS)
+        groups.setdefault(filled, []).append(position)
+    share = -(-WHOLE_ROWS // len(groups))
+    spread = [list(dict.fromkeys(g[round(i * (len(g) - 1) / (share - 1))] for i in range(share))) for _, g in sorted(groups.items())]
+    turns = [g[i] for i in range(share) for g in spread if i < len(g)]
+    return sorted(turns[:WHOLE_ROWS])
+
+
 def changed() -> int:
     """Record the inputs of every changed position's answer into ``CHANGED``."""
     import analyst_api  # noqa: PLC0415 - the recording only
@@ -250,6 +271,7 @@ def changed() -> int:
     with analyst_store.Store(analyst_store.url_from_environment()) as store:
         briefs = store.briefs(key)
     entries = [*granted["rows"], *granted["notices"]]
+    default = set(analyst_api._ROW_COLUMNS)
     spans = [s for e in entries for s in [*(e.get("segments") or []), *(
         s for b in e.get("bridges") or [] for s in [*(b.get("segments") or []), *(b.get("heading") or [])])]]
     (commentary,) = {s["document_sha256"] for s in spans}
@@ -268,10 +290,16 @@ def changed() -> int:
         for edition in (inputs["start"], inputs["end"])
     }
     named = [f for e in [*granted["notices"], granted["picker_note"]] for f in e.get("files") or []]
+    named += [f for e in granted["forms"] for one in (e.get("files") or {}).values() for f in one]
+    named += [f for r in granted["rows"] for f in (r.get("contents") or {}).get("lines") or []]
     pages = {f"{f['document_sha256']}/{f['page']}": files.words(f["document_sha256"], f["page"]) for f in named if "page" in f}
     workbooks = [documents[f"full_list_xlsx/{e}"][0] for e in (inputs["start"], inputs["end"])]
     new = [p for p, b in briefs.items() if b["item"]["status"] == "added"]
     earlier = [documents[f"{kind}/{inputs['start']}"][0] for kind in ("full_list_xlsx", "full_list_pdf")]
+    for sha in workbooks:
+        row(sha, "4700.00")  # reads the whole sheet once
+    in_code = {sha: {p: r for p, r in analyst_api._EVIDENCE_SHEETS[sha].items() if evidence_answer.POSITION_NUMBER.fullmatch(p)} for sha in workbooks}
+    number = re.compile(r"\d{4}\.\d")
     texts = _Texts()
     body = {
         "comparison_key": key,
@@ -286,8 +314,14 @@ def changed() -> int:
             for p, b in briefs.items()
         }),
         "rows": texts.put({
-            f"{sha}/{p}": row(sha, p) for p in [*briefs, granted["picker_note"]["target"][0]] for sha in workbooks
+            f"{sha}/{p}": held if held is None or p in new else {c: v for c, v in held.items() if c in default}
+            for p in [*briefs, granted["picker_note"]["target"][0]] for sha in workbooks for held in [row(sha, p)]
         }),
+        "lists": texts.put({
+            f"{sha}/{p}": list(cell) for sha in workbooks for p, r in sorted(in_code[sha].items())
+            for cell in [r.get("Kumulierbarkeit") or ("", "")] if number.search(cell[1] or "")
+        }),
+        "whole_rows": texts.put({p: in_code[workbooks[1]][p] for p in chosen_rows(in_code[workbooks[1]], briefs)}),
         "records": texts.put({
             pid: {k: r[k] for k in _PASSAGE} for pid, r in inputs["records"].items() if r["document_sha256"] == commentary
         }),

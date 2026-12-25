@@ -3,7 +3,9 @@
 The inputs (evidence_changed.json, evidence_fixtures.py changed) are public BAG material: per position what the
 answer reads of its brief and of both workbooks, the July commentary's passages and page lines, and the words
 of every page of the official files that a note speaks of. The expectations come from Erhan's two sheets and his
-answers (docs/evidence/2026-12-24-all-changed-positions/) and from the texts themselves, not from the answer.
+answers (docs/evidence/2026-12-24-all-changed-positions/) and from the texts themselves, not from the answer. What his
+sheet of 25 December added to the same answers is held in test_short_answers.py: here its sentences are left out
+(``earlier``).
 What CI cannot see is the originals: scripts/oracle.py of that folder reads them.
 """
 
@@ -40,7 +42,7 @@ import run_question
 import second_check
 from fastapi.testclient import TestClient
 
-FOLDER = evidence_fixtures.CHANGED_APPROVALS.parent
+FOLDER = evidence_fixtures.CHANGED_APPROVALS.parents[1] / "2026-12-24-all-changed-positions"
 RECORDED = evidence_fixtures.CHANGED.read_text(encoding="utf-8")
 INPUTS = evidence_fixtures.restored(json.loads(RECORDED))
 FIRST = json.loads(approval_sheet.APPROVALS.read_text(encoding="utf-8"))
@@ -120,12 +122,22 @@ def cards(shown: ea.PositionBlock) -> list[ea.CommentaryCard]:
     return [e for e in shown.elements if e.kind == "commentary"]
 
 
+def earlier(shown: ea.PositionBlock) -> list[ea.CommentaryCard]:
+    """The cards of the two sheets of 24 December."""
+    return [c for c in cards(shown) if not c.approval.startswith(f"{SECOND['short_answers']}:")]
+
+
 def ids(shown: ea.PositionBlock) -> list[str]:
-    return [c.approval.split(":", 1)[1] for c in cards(shown)]
+    return [c.approval.split(":", 1)[1] for c in earlier(shown)]
 
 
 def codes(shown: ea.PositionBlock) -> list[str]:
     return [e.code for e in shown.elements if e.kind == "notice"]
+
+
+def notes(built: ea.EvidenceAnswer) -> list[ea.FileNote]:
+    """The notes about the files that stand with their statement at the top."""
+    return [s.note for s in built.overview.statements if s.note] if built.overview else []
 
 
 def without(row_id: str, **change) -> dict:
@@ -147,23 +159,29 @@ def test_the_committed_second_file_grants_what_erhan_said_and_nothing_else() -> 
     assert ea.second_problem(FIRST, SECOND) is None
     assert sha(approval_sheet.APPROVALS.read_text(encoding="utf-8")).startswith("4339ddef50e4")
     status = {"ja": "approved", "nein": "nicht zeigen", "unsicher": "undecided"}
-    assert all(r["status"] == status[SAID[r["question"]]] for r in [*SECOND["rows"], *SECOND["notices"], SECOND["picker_note"]])
+    of_that_day = json.loads((FOLDER / "approvals.json").read_text(encoding="utf-8"))
+    rows = [r for r in SECOND["rows"] if r["sheet"] != SECOND["short_answers"]]
+    assert all(r["status"] == status[SAID[r["question"]]] for r in [*rows, *SECOND["notices"], of_that_day["picker_note"]])
+    # the file of 24 December, taken over as it stands: the one row that was asked again names the later question
+    asked_again = {"superseded_by": ["P5"]}
+    assert rows == [{**r, **(asked_again if r["row_id"] == "F05-1474.10" else {})} for r in of_that_day["rows"]]
+    assert (SECOND["notices"], SECOND["targets"]) == (of_that_day["notices"], of_that_day["targets"])
     wanted = [
         (s["question"], s["role"], p, tuple(s["changes"]), SAID[s["question"]] == "ja")
         for p, held in POSITIONS.items() for s in held["sentences"] if s["role"] != "fester_text"
     ]
-    mine = [r for r in SECOND["rows"] if "replaces" not in r]
+    mine = [r for r in rows if "replaces" not in r]
     assert sorted(wanted) == sorted(
         (r["question"], r["role"], *r["target"], tuple(c["field"] for c in r["changes"]), r["status"] == "approved") for r in mine
     )
-    approved = [r for r in SECOND["rows"] if r["status"] == "approved"]
+    approved = [r for r in rows if r["status"] == "approved"]
     assert (sum(w[-1] for w in wanted), len(approved)) == (539, 541)
     assert {tuple(t) for t in SECOND["targets"]} == {(p,) for p in POSITIONS} and len(POSITIONS) == 170
     assert {r["replaces"]: r["target"] for r in SECOND["rows"] if "replaces" in r} == {"Z26": ["1012.00"], "Z28": ["1745.00"]}
 
 
 def test_each_row_binds_the_spans_of_the_sheet_and_the_change_before_and_after() -> None:
-    for r in SECOND["rows"]:
+    for r in (r for r in SECOND["rows"] if r["sheet"] != SECOND["short_answers"]):
         said = [s for s in POSITIONS.get(r["target"][0], {"sentences": []})["sentences"] if s["question"] == r["question"] and s["role"] == r["role"]]
         spans = (said[0].get("segments") if said else None) or QUESTIONS[r["question"]]["segmente"]
         assert r["segments"] == [{k: s[k] for k in r["segments"][0]} for s in spans]
@@ -262,16 +280,18 @@ ROLE_ORDER = list(ea.ROLES)
 
 @pytest.mark.parametrize("position", sorted(POSITIONS))
 def test_each_position_shows_the_approved_sentences_of_each_change_and_nothing_void(position) -> None:
-    shown = block(position)
+    built = answer(position)
+    (shown,) = built.positions
     yes = [s for s in POSITIONS[position]["sentences"] if SAID[s["question"]] == "ja"]
     sentences = [s for s in yes if s["role"] != "fester_text"]
-    assert sorted((c.approval.split(":")[1].split("-")[0], c.role, tuple(x.field for x in c.changes)) for c in cards(shown)) == sorted(
+    assert sorted((c.approval.split(":")[1].split("-")[0], c.role, tuple(x.field for x in c.changes)) for c in earlier(shown)) == sorted(
         (s["question"], s["role"], tuple(s["changes"])) for s in sentences
     )
-    assert [ROLE_ORDER.index(c.role) for c in cards(shown)] == sorted(ROLE_ORDER.index(c.role) for c in cards(shown))
+    in_order = [c for c in cards(shown) if c.list_text is None]  # that one stands under the card of its text
+    assert [ROLE_ORDER.index(c.role) for c in in_order] == sorted(ROLE_ORDER.index(c.role) for c in in_order)
     # each fixed notice once per change it was approved for, worded as on the sheet
     fixed = sorted((s.get("text") or QUESTIONS[s["question"]]["text"]) for s in yes if s["role"] == "fester_text" for _ in s["changes"])
-    assert sorted(e.text for e in shown.elements if e.kind == "notice" and e.code in ea.FIXED) == fixed
+    assert sorted([e.text for e in shown.elements if e.kind == "notice" and e.code in ea.FIXED] + [n.text for n in notes(built)]) == fixed
     # a change is confirmed on its card, and every reason, description and date says which one it means
     changed = {c["field"] for c in POSITIONS[position]["changes"]}
     on_cards = {e.change.field for e in shown.elements if e.kind in ("value", "text", "new") and e.change}
@@ -302,8 +322,9 @@ def test_the_texts_of_the_sheets_are_shown_as_he_read_them() -> None:
         position = QUESTIONS[q]["positionen"][0]
         assert [c.text for c in cards(block(position)) if f":{q}-" in c.approval] == [QUESTIONS[q]["text"]], q
     for q in ("N1", "N2", "N3", "N5", "N6", "N7"):
-        shown = block(QUESTIONS[q]["positionen"][0])
-        texts = [e.text for e in shown.elements if (e.kind == "commentary" and f":{q}" in e.approval) or (
+        built = answer(QUESTIONS[q]["positionen"][0])
+        (shown,) = built.positions
+        texts = [n.text for n in notes(built)] + [e.text for e in shown.elements if (e.kind == "commentary" and f":{q}" in e.approval) or (
             e.kind == "notice" and e.code in ea.FIXED and q != "N6")]  # the notice beside N6 is F23's
         assert sorted(texts) == sorted(k["text"] for k in QUESTIONS[q]["karten"]), q
     assert QUESTIONS["F12"]["text"] in [c.text for c in cards(block("1718.10"))]
@@ -360,7 +381,7 @@ def test_the_label_of_each_new_link_is_one_plain_sentence_with_its_places() -> N
     assert h.text.startswith("Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00")
     # Erhan does not want «Sie ist auch nicht ...» without the sentence before it: the link shows both
     both = bridge("1474.10", "F19")
-    assert both.text == next(c.text for c in cards(block("1474.10")) if c.role == "beschreibung") and " Sie ist auch nicht" in both.text
+    assert both.text == next(c.text for c in earlier(block("1474.10")) if c.role == "beschreibung") and " Sie ist auch nicht" in both.text
     table = bridge("1718.10", "F08")
     assert table.kind == "e" and "Eine Tabelle dieses Abschnitts nennt 1718.10 mit der Nummer." in table.label
     assert table.text == QUESTIONS["F12"]["text"]
@@ -506,16 +527,17 @@ def test_a_link_quotes_only_a_sentence_that_stands_approved_at_the_same_position
         assert said not in json.dumps([s for c in cards(shown) for b in c.bridges for s in [b.text]], ensure_ascii=False)
 
 
-def test_no_link_and_no_notice_can_quote_the_sentence_he_refused() -> None:
+def test_no_link_and_no_notice_can_quote_the_sentence_he_first_refused() -> None:
+    """He approved it on 25 December together with the limitation alone (P5): it stands on that card and nowhere else."""
     refused = row(SECOND, "F05-1474.10")["segments"]
     text = ea._text(refused, INPUTS["records"])
     for row_id in ("F19-1474.10", "F23-1474.10-Limitationen"):
         second = copy.deepcopy(SECOND)
         row(second, row_id)["bridges"][0]["segments"] = refused
         shown = block("1474.10", approvals=grants(second))
-        assert text not in shown.model_dump_json() and row_id not in ids(shown)
-    # and no answer at all holds it, or its first words
-    assert not [p for p in INPUTS["briefs"] if text in block(p).model_dump_json()]
+        assert [c.text for c in cards(shown)].count(text) == shown.model_dump_json().count(text) - 1 == 1  # the quote and its place
+        assert row_id not in ids(shown)
+    assert [p for p in INPUTS["briefs"] if text in block(p).model_dump_json()] == ["1474.10"]
 
 
 def test_every_place_a_link_names_is_read_on_its_page_again() -> None:
@@ -600,7 +622,7 @@ def test_a_new_position_has_its_card_and_never_a_step_from_nothing() -> None:
     card = built.positions[0].elements[0]
     assert (card.kind, card.state, card.value, card.unit) == ("new", "neu in der Liste", "73.3", "TP")
     assert [(s.kind, s.page) for s in card.sources] == [("amendment_pdf", 22), ("full_list_pdf", 622)]
-    (said,) = built.overview.statements
+    said = built.overview.statements[0]
     assert (said.form, said.text) == ("value_new", "Ab dem 1. Juli 2026 steht die Position neu in der Analysenliste, mit 73.3 Taxpunkten.")
     assert not re.search(r"von 0|from_value|to_value", built.model_dump_json())
     assert built.overview.names[0].text == "Placental Growth Factor (PlGF)"
@@ -622,8 +644,9 @@ def test_a_new_position_that_one_source_does_not_confirm_has_no_card(change) -> 
 
 def test_an_empty_cell_is_shown_only_where_the_workbook_and_the_brief_say_so() -> None:
     (card,) = [e for e in block("1777.00").elements if e.kind == "text"]
-    assert (card.column, card.from_text, card.to_text, card.difference.state) == ("Kumulierbarkeit", "", "Nicht kumulierbar mit 1779.00", "filled")
-    assert card.difference.text == "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu"
+    assert (card.column, card.from_text, card.to_text, card.difference.state) == ("Kumulierbarkeit", "", "Nicht kumulierbar mit 1779.00", "sets")
+    limitation = next(e for e in block("1474.10").elements if e.kind == "text" and e.column == "Limitationen")
+    assert (limitation.from_text, limitation.difference.text) == ("", "In der früheren Fassung ist die Zelle leer: der ganze Text ist neu")
     assert [s.cells for s in card.sources if s.mode == "cells"] == [["K553"], ["K553"]]
     key = f"{INPUTS['documents'][f'full_list_xlsx/{JAN}'][0]}/1777.00"
 
@@ -645,7 +668,8 @@ def test_an_empty_cell_is_shown_only_where_the_workbook_and_the_brief_say_so() -
 
 
 def test_the_date_of_the_corrections_is_read_word_for_word() -> None:
-    said = [s.text for s in answer("6107.35").overview.statements]
+    without_forms = {**GRANTS, "forms": []}  # today's general sentence, where no form is approved
+    said = [s.text for s in answer("6107.35", approvals=without_forms).overview.statements]
     assert said[1] == "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen»: «11.11» wird durch «811.11» ersetzt."
     assert ea._IN_FORCE.fullmatch("Die Änderungen treten per 1. Juli 2026 in Kraft.")["day"] == "1. Juli 2026"
     for other in ("Die Änderungen treten nicht per 1. Juli 2026 in Kraft.", "Die Änderung treten per 1. Juli 2026 in Kraft.",
@@ -702,21 +726,26 @@ def places(sources) -> list[tuple]:
 @pytest.mark.parametrize("position", SIX)
 def test_a_special_case_shows_its_change_both_sentences_and_its_note_with_every_place(position) -> None:
     text, question, where = SIX[position]
-    shown = block(position)
+    built = answer(position)
+    (shown,) = built.positions
     (change,) = [e for e in shown.elements if e.kind == "text" and e.column == "Limitationen"]
     assert [(r.before, r.after) for r in change.difference.runs] == [("11.11", "811.11")]
     of_note = [c for c in cards(shown) if f":{question}-" in c.approval]
     assert [(c.role, [b.kind for b in c.bridges], c.bridges[0].position) for c in of_note] == [
         ("grund", ["g"], position), ("inkrafttreten", ["e"], position)]
-    (note,) = [e for e in shown.elements if e.kind == "notice" and e.heading == "Hinweis zu den Dateien des BAG"]
+    # the note stands with the correction at the top, once, and no longer in the block below
+    (note,) = notes(built)
+    assert [s.form for s in built.overview.statements if s.note] == ["sr_number"]
+    assert not [e for e in shown.elements if e.kind == "notice" and e.heading == "Hinweis zu den Dateien des BAG"]
     assert (note.text, places(note.sources)) == (text, where)
     assert [s.find for s in note.sources if s.mode == "text"] == [
         [f"MedBG, SR {'11.11' if s.kind == 'amendment_pdf' else '811.11'}"] for s in note.sources if s.mode == "text"]
+    # without the approved form of that statement it stands where it stood: between the reasons and the date
+    shown = block(position, approvals={**GRANTS, "forms": []})
+    (stood,) = [e for e in shown.elements if e.kind == "notice" and e.heading == "Hinweis zu den Dateien des BAG"]
     order = [e.approval.split(":")[1] if e.kind == "commentary" else e.kind for e in shown.elements]
-    at = shown.elements.index(note)  # between the reasons and the date
-    assert order.index(f"{question}-grund-{position}") < at < order.index(f"{question}-datum-{position}")
-    several = position != "6206.55"
-    assert note.column == ("Limitationen" if several else None)
+    assert order.index(f"{question}-grund-{position}") < shown.elements.index(stood) < order.index(f"{question}-datum-{position}")
+    assert (stood.text, stood.column) == (text, "Limitationen" if position != "6206.55" else None)
 
 
 def test_the_recorded_pages_print_what_the_comparison_of_the_files_says() -> None:
@@ -736,13 +765,14 @@ def test_6299_50_is_no_changed_position_and_the_search_shows_its_note() -> None:
     assert "6299.50" not in INPUTS["briefs"] and len(INPUTS["briefs"]) == 174
     listed = questions()
     assert all(p["code"] != "6299.50" for g in listed["groups"] for p in g["positions"])
-    assert (listed["note"]["position"], listed["note"]["text"]) == ("6299.50", QUESTIONS["N4"]["karten"][0]["text"])
+    assert (listed["note"]["position"], listed["note"]["text"]) == ("6299.50", ea.PICKER_NOTE)
     assert [(s["kind"], s["edition"], s["cells"] or s["page"]) for s in listed["note"]["sources"]] == [
         ("full_list_pdf", JAN, 874), ("full_list_pdf", JUL, 881), ("full_list_xlsx", JAN, ["I1227"]), ("full_list_xlsx", JUL, ["I1228"])]
 
 
 def closed(shown: ea.PositionBlock, question: str) -> bool:
-    """The note is gone, and both sentences of its question with it."""
+    """The note is gone, and both sentences of its question with it. (Without their date the correction at the top is not
+    stated as one either: test_short_answers.py.)"""
     return not {"amendment_prints_old", "workbook_only"} & set(codes(shown)) and not [i for i in ids(shown) if i.startswith(question)]
 
 
@@ -825,8 +855,8 @@ def _fail(name: str):
 
 
 @pytest.fixture()
-def api(monkeypatch):
-    """The API over the recorded inputs, every model, provider, judge and gate entry point refused."""
+def recorded(monkeypatch):
+    """The API over the recorded inputs."""
 
     class Stored:
         def __enter__(self):
@@ -856,6 +886,12 @@ def api(monkeypatch):
     monkeypatch.setattr(analyst_api, "_evidence_lines", lambda _: lines_of(INPUTS))
     monkeypatch.setattr(analyst_api, "_EvidenceFiles", lambda _: Files(INPUTS))
     monkeypatch.delenv("TARIFHUB_EVIDENCE_APPROVALS", raising=False)
+    return TestClient(analyst_api.app)
+
+
+@pytest.fixture()
+def api(recorded, monkeypatch):
+    """The same with every model, provider, judge and gate entry point refused."""
     for module in (answer_gate, claim_verifier, second_check, generation, evidence_agent, local_provider):
         for name, value in vars(module).items():
             if (inspect.isfunction(value) or inspect.isclass(value)) and value.__module__ == module.__name__:
@@ -863,7 +899,7 @@ def api(monkeypatch):
     monkeypatch.setattr(run_question, "_e5", _fail("run_question._e5"))
     for name in ("_configured", "_provider", "_reader", "_agent_run", "_embedder"):
         monkeypatch.setattr(analyst_api, name, _fail(f"analyst_api.{name}"))
-    return TestClient(analyst_api.app)
+    return recorded
 
 
 def ask(api, *positions: str) -> dict:

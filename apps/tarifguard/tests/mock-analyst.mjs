@@ -99,12 +99,17 @@ function evidenceFixture(variant, positions) {
 function evidenceSources(answer) {
   const elements = [...answer.positions.flatMap((b) => b.elements), ...(answer.pair?.elements ?? []), ...answer.notices];
   const { names = [], statements = [] } = answer.overview ?? {};
+  const named = (column, text) => ({ kind: "cell", column, text }); // a cell whose wording the answer shows verbatim
   const overview = [
     ...names.flatMap((n) => n.sources.map((source) => ({ source, card: { kind: "name", text: n.text } }))),
-    ...statements.flatMap((s) => s.sources.map((source) => ({ source, card: null }))),
+    ...statements.flatMap((s) => [...s.sources, ...(s.note?.sources ?? [])].map((source) => ({ source, card: null }))),
+    ...statements.filter((s) => s.heading).flatMap((s) => s.sources.slice(-1).map((source) => ({ source, card: named(s.column, s.text) }))),
   ];
   return overview.concat(elements.flatMap((e) => [
     ...(e.sources ?? []).map((source) => ({ source, card: e })),
+    ...(e.cells ?? []).map((c) => ({ source: c.source, card: named(c.column, c.text) })),
+    ...(e.list_text ? [{ source: e.list_text.source, card: named(e.list_text.column, e.list_text.text) }] : []),
+    ...(e.note?.sources ?? []).map((source) => ({ source, card: null })),
     ...(e.bridges ?? []).flatMap((b) => b.sources.map((source) => ({ source, card: null }))),
   ]));
 }
@@ -129,11 +134,13 @@ const EVIDENCE_PAGES = new Map(
 // view of it: the cell of the column with the wording the answer took from that edition.
 const EVIDENCE_CELLS = {};
 for (const { source: s, card } of EVIDENCE_SOURCES) {
-  if (s.mode !== "cells" || !["text", "name"].includes(card?.kind)) continue;
+  if (s.mode !== "cells" || !["text", "name", "cell"].includes(card?.kind)) continue;
   const from = card.kind === "text" && s.edition === card.change.from_edition;
   const [column, cell, raw] =
     card.kind === "name"
       ? ["Bezeichnung", s.cells[0], card.text]
+      : card.kind === "cell"
+        ? [card.column, s.cells[0], card.text]
       : [card.column, from ? card.from_cell : card.to_cell, (from ? card.from_text : card.to_text) || null];
   const row = (EVIDENCE_CELLS[s.document_sha256 + "/" + s.position] ??= {
     sha256: s.document_sha256, edition: s.edition, sheet: "Deutsch", position: s.position, row: Number(cell.replace(/^[A-Z]+/, "")), cells: [],

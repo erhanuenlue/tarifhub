@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 33 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 34 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -13,8 +13,9 @@ sheet of entry 12. Entry 29 is counted from the file of Erhan's marks, which has
 of all 132 rows; what that list alone holds, the rows data set V2 keeps, is counted there. Entry 30 is counted
 from Erhan's answers beside the committed copy of what the section reader shows, entry 31 from the text he
 pasted, the key of the sheet and the logged answers of the second check. Entries 32 and 33 are counted from
-his answers to the two sheets of 24 December, each file only with the SHA-256 it was handed over with; his remarks
-stand on the page word for word.
+his answers to the two sheets of 24 December, entry 34 from the one of 25 December and his message, each file only with the
+SHA-256 it was handed over with; his remarks stand on the page word for word. Of entry 34 the texts he worded himself are looked
+for in his message and in the approvals file, and the two he refused stand there as refused.
 """
 
 from __future__ import annotations
@@ -41,6 +42,7 @@ FIRST = EVIDENCE / "2026-12-23-reader-first"
 READER = EVIDENCE / "2026-12-24-section-reader"
 SWITCH = EVIDENCE / "2026-12-24-local-model-switch"
 CHANGED = EVIDENCE / "2026-12-24-all-changed-positions"
+SHORT = EVIDENCE / "2026-12-25-short-answers"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -708,12 +710,17 @@ def entry_31():
     yield SECTION, f"| 5, voll belegte zurückgehalten | allen {len(good)} voll belegten | höchstens 5 % | {cells_5} | erfüllt |"
 
 
-def answered(sheet: str) -> tuple[dict, dict]:
+def handed_over(folder: Path, *names: str) -> None:
+    """Each file is the one the folder's SHA256SUMS names."""
+    sums = dict(reversed(line.split()) for line in text(folder / "SHA256SUMS").splitlines())
+    for name in names:
+        same(f"{name}: the file handed over", hashlib.sha256((folder / name).read_bytes()).hexdigest(), sums[name])
+
+
+def answered(sheet: str, folder: Path = CHANGED) -> tuple[dict, dict]:
     """The questions of one sheet and his answers, both as they were handed over."""
-    sums = dict(reversed(line.split()) for line in text(CHANGED / "SHA256SUMS").splitlines())
-    for name in (f"{sheet}-fragen.json", f"{sheet}-urteil-erhan.json"):
-        same(f"{name}: the file handed over", hashlib.sha256((CHANGED / name).read_bytes()).hexdigest(), sums[name])
-    asked, said = data(CHANGED / f"{sheet}-fragen.json"), data(CHANGED / f"{sheet}-urteil-erhan.json")
+    handed_over(folder, f"{sheet}-fragen.json", f"{sheet}-urteil-erhan.json")
+    asked, said = data(folder / f"{sheet}-fragen.json"), data(folder / f"{sheet}-urteil-erhan.json")
     questions = {q["id"]: q for q in asked["questions"]}
     same(f"{sheet}: sheet and questions answered", (asked["sheet"], list(questions)), (said["sheet"], list(said["answers"])))
     return questions, said["answers"]
@@ -751,7 +758,50 @@ def entry_33():
     yield OPENING, f"die {len(answered('nachtrag')[0])} Fragen eines Nachtrags"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 34))}
+def entry_34():
+    handed_over(SHORT, "kurzfassung-nachricht-erhan.md")
+    questions, answers = answered("kurzfassung", SHORT)
+    message = " ".join(text(SHORT / "kurzfassung-nachricht-erhan.md").replace("‹", "«").replace("›", "»").split())
+    held = data(SHORT / "approvals.json")
+    c = Counter(a["wahl"] for a in answers.values())
+    positions = {p for q in questions.values() for p in q["positionen"]}
+    result = f"{c['ja']} ja, {c['B']} Fassung B, {c['beide']} beide"
+    yield BOTH, f"{len(questions)} Fragen zu {len(positions)} Positionen"
+    yield BOTH, f"{result}, {c['nein']} nein"
+    yield OPENING, f"antwortete er auf {len(questions)} Fragen"
+    yield OPENING, f"{result} und {c['nein']} nein"
+    sentences = [q for q in questions.values() if q["satz"]]
+    yield SECTION, f"{len(sentences)} Fragen legten Sätze des Kommentars vor, {len(questions) - len(sentences)} eine Form der Anzeige"
+    for name, a in answers.items():
+        if a["bemerkung"]:
+            yield SECTION, f"| {name} | {a['wahl']} | {a['bemerkung']} |"
+    chosen = {"beide": 2, "erster": 1}
+    pairs = sum(len(q["positionen"]) * chosen.get(answers[q["id"]]["wahl"], 1) for q in sentences)
+    rows = [r for r in held["rows"] if r["sheet"] == held["short_answers"]]
+    same("entry 34: the rows of the approvals", (len(rows), {r["status"] for r in rows}), (pairs, {"approved"}))
+    yield SECTION, f"{pairs} neue Zeilen aus Satz und Position"
+    forms = [q["id"] for q in questions.values() if q["form"] and q["id"] != "P16"]
+    yes = [f for f in held["forms"] if f["status"] == "approved"]
+    same("entry 34: the forms of the approvals", [f["question"] for f in yes], forms)
+    yield SECTION, f"dazu {len(yes)} freigegebene Formen"
+    # his «nein» twice: the sheet's text stays refused, and the one shown is his own, as his message holds it
+    refused = [f for f in held["forms"] if f["status"] == "nicht zeigen"]
+    same("entry 34: the two refusals", [f["question"] for f in refused], [n for n, a in answers.items() if a["wahl"] == "nein"])
+    for no in refused:
+        (own,) = [f for f in yes if f["question"] == no["question"]]
+        same(f"entry 34: {no['question']} was on the sheet", no["wording"]["text"] in json.dumps(questions[no["question"]], ensure_ascii=False), True)
+        same(f"entry 34: {no['question']} names his message", own["worded"]["source"], "kurzfassung-nachricht-erhan.md")
+    filled = {
+        "language_workbook_only": {"end": "1. Juli 2026"}, "percent_of_commentary": {"percent": "10", "exact": "11.79", "rounded": "11.8"},
+        "reference_edition": {"day": "1. Juli 2026"},
+    }
+    for form, slots in filled.items():
+        (wording,) = [f["wording"] for f in yes if f["form"] == form]
+        shown = wording.get("text") or wording.get("rounded") or wording["general"].removesuffix(" ({place})")
+        same(f"entry 34: his words for {form}", shown.format(**slots) in message, True)
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 35))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

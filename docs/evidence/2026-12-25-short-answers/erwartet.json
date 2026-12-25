@@ -1,0 +1,5050 @@
+{
+ "sheet": "kurzfassung-c14d8c4e507b",
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "answers": {
+  "P1": "ja",
+  "P2": "ja",
+  "P3": "ja",
+  "P4": "ja",
+  "P5": "ja",
+  "P6": "ja",
+  "P7": "ja",
+  "P8": "B",
+  "P9": "beide",
+  "P10": "ja",
+  "P11": "ja",
+  "P12": "ja",
+  "P13": "nein",
+  "P14": "nein",
+  "P15": "ja",
+  "P16": "ja"
+ },
+ "own_wording": [
+  "P13",
+  "P14"
+ ],
+ "positions": {
+  "1006.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "38.2"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 20 %. Das ergibt 38.16 Taxpunkte, auf eine Dezimalstelle gerundet 38.2.",
+     "percent": 20,
+     "exact": "38.16",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 9.5 Taxpunkte, von 47.7 auf 38.2."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1012.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J8",
+     "to_cell": "J8",
+     "before_sha256": "39ef2c624fe3de46e838348bd4484d3251654ef086f8a6ef749043f10b5d09d1",
+     "after_sha256": "e57c5199792a2145931e336ede8805187021d5ce2352bf314dba0d67d2a93055",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1013.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J9",
+     "to_cell": "J9",
+     "before_sha256": "13ab6c5e9ba726d6a589113eb855921c32df2141c7c3255a1ff9c568abad1bcf",
+     "after_sha256": "95d424db9f616eb1b7aa395ef5f3cd4494e46b51f6f051e9010383b1531c4124",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1245.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "9",
+     "after": "8.1"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 8.1 Taxpunkte.",
+     "percent": 10,
+     "exact": "8.1",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 0.9 Taxpunkte, von 9 auf 8.1."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1281.10": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J198",
+     "to_cell": "J198",
+     "before_sha256": "39ef2c624fe3de46e838348bd4484d3251654ef086f8a6ef749043f10b5d09d1",
+     "after_sha256": "e57c5199792a2145931e336ede8805187021d5ce2352bf314dba0d67d2a93055",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1288.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J204",
+     "to_cell": "J204",
+     "before_sha256": "d9fcae2f9904ee0a0c0e34c3da89b9663be5fe05ad4fe9170fad0046027b48ca",
+     "after_sha256": "c3f0d458511a70daa972afc4bcb3ac1331c47e52f377345a334c50bbd898bc35",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1314.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "7.1",
+     "after": "6.4"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 6.39 Taxpunkte, auf eine Dezimalstelle gerundet 6.4.",
+     "percent": 10,
+     "exact": "6.39",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 0.7 Taxpunkte, von 7.1 auf 6.4."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1368.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "59.4",
+     "after": "64.4"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1374.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "13.1",
+     "after": "11.8"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 11.79 Taxpunkte, auf eine Dezimalstelle gerundet 11.8.",
+     "percent": 10,
+     "exact": "11.79",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 1.3 Taxpunkte, von 13.1 auf 11.8."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1446.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "32.4",
+     "after": "29.2"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 29.16 Taxpunkte, auf eine Dezimalstelle gerundet 29.2.",
+     "percent": 10,
+     "exact": "29.16",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 3.2 Taxpunkte, von 32.4 auf 29.2."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1474.10": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I313",
+     "to_cell": "I313",
+     "before_sha256": null,
+     "after_sha256": "716304324c30a8bce56d476bc96e0c83bb5a9e97ba1931ff85cd2af5de4301f3"
+    },
+    {
+     "field": "text:Kumulierbarkeit",
+     "from_cell": "K313",
+     "to_cell": "K313",
+     "before_sha256": "6c1160d85be81f37e06411b5ecb72379d4a98ed7949a3d1017e76e62144b3a4e",
+     "after_sha256": "9b770d3bdaafb6f0327c97f38e89216d6bd81a60e9ca8cf3d706f1ab3e569155",
+     "sets": {
+      "zwischenueberschrift": "Nicht kumulierbar mit",
+      "neu": [
+       "1779.00"
+      ],
+      "entfernt": [],
+      "unveraendert": [
+       "1525.00",
+       "1526.00"
+      ]
+     }
+    }
+   ],
+   "top": [
+    {
+     "form": "position_set",
+     "question": "P6",
+     "column": "Limitationen",
+     "text": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+     "label": "Neue Limitation ab dem 1. Juli 2026"
+    },
+    {
+     "form": "position_set",
+     "question": "P6",
+     "column": "Kumulierbarkeit",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Unverändert nicht kumulierbar mit 1525.00 und 1526.00."
+    }
+   ],
+   "questions": [
+    "P5",
+    "P6"
+   ],
+   "sentences": [
+    "P5"
+   ]
+  },
+  "1653.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J446",
+     "to_cell": "J446",
+     "before_sha256": "39ef2c624fe3de46e838348bd4484d3251654ef086f8a6ef749043f10b5d09d1",
+     "after_sha256": "e57c5199792a2145931e336ede8805187021d5ce2352bf314dba0d67d2a93055",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": [
+    "P7"
+   ],
+   "sentences": [
+    "P7"
+   ]
+  },
+  "1718.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "8.1",
+     "after": "7.3"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 7.29 Taxpunkte, auf eine Dezimalstelle gerundet 7.3.",
+     "percent": 10,
+     "exact": "7.29",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 0.8 Taxpunkte, von 8.1 auf 7.3."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1727.10": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "54.9",
+     "after": "43.9"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 20 %. Das ergibt 43.92 Taxpunkte, auf eine Dezimalstelle gerundet 43.9.",
+     "percent": 20,
+     "exact": "43.92",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 11.0 Taxpunkte, von 54.9 auf 43.9."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1744.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J525",
+     "to_cell": "J525",
+     "before_sha256": "13ab6c5e9ba726d6a589113eb855921c32df2141c7c3255a1ff9c568abad1bcf",
+     "after_sha256": "95d424db9f616eb1b7aa395ef5f3cd4494e46b51f6f051e9010383b1531c4124",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1745.00": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J526",
+     "to_cell": "J526",
+     "before_sha256": "13ab6c5e9ba726d6a589113eb855921c32df2141c7c3255a1ff9c568abad1bcf",
+     "after_sha256": "95d424db9f616eb1b7aa395ef5f3cd4494e46b51f6f051e9010383b1531c4124",
+     "item": null,
+     "kept": "today"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "1749.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "22.5",
+     "after": "18"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 20 %. Das ergibt 18 Taxpunkte.",
+     "percent": 20,
+     "exact": "18",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 4.5 Taxpunkte, von 22.5 auf 18."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "1762.00": {
+   "changes": [
+    {
+     "field": "text:Gynäkologie und Geburtshilfe",
+     "from_cell": "AG541",
+     "to_cell": "AG541",
+     "before_sha256": "0a90407639c4155a2fa08ac4c97bfd08fa4856b31f167978918ffe0f1fa8defa",
+     "after_sha256": "cde9e58a9a4e1f369839d800aebbe5e4c19e2efa9f5791ecda15e9e87eb652e3"
+    }
+   ],
+   "top": [
+    {
+     "form": "language_workbook_only",
+     "question": "P13",
+     "column": "Gynäkologie und Geburtshilfe",
+     "text": "In der Excel-Spalte «Gynäkologie und Geburtshilfe» steht ab 1. Juli 2026 «Ja» statt «Oui». Die Bedeutung bleibt gleich. Im PDF ist das Fachgebiet in beiden Fassungen aufgeführt."
+    }
+   ],
+   "questions": [
+    "P13"
+   ]
+  },
+  "1777.00": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "from_cell": "K553",
+     "to_cell": "K553",
+     "before_sha256": null,
+     "after_sha256": "f44490fe5fb22a277f5710a2a6ac053c4c05d566673ac56d6a4c8bfc0a7f4121",
+     "sets": {
+      "zwischenueberschrift": "Nicht kumulierbar mit",
+      "neu": [
+       "1779.00"
+      ],
+      "entfernt": [],
+      "unveraendert": []
+     }
+    }
+   ],
+   "top": [
+    {
+     "form": "position_set",
+     "question": "P6",
+     "column": "Kumulierbarkeit",
+     "text": "Ab dem 1. Juli 2026 neu nicht kumulierbar mit 1779.00. Vorher stand in der Spalte «Kumulierbarkeit» nichts."
+    }
+   ],
+   "questions": [
+    "P6"
+   ]
+  },
+  "1779.00": {
+   "changes": [
+    "added"
+   ],
+   "top": [
+    {
+     "form": "new_position_columns",
+     "question": "P4",
+     "column": "Limitation",
+     "cell": "I555",
+     "text": "Nur zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren, nicht bei klinischem Verdacht auf Präeklampsie und nicht zur Überwachung einer nachgewiesenen Präeklampsie."
+    },
+    {
+     "form": "new_position_columns",
+     "question": "P4",
+     "column": "Kumulierbarkeit",
+     "cell": "K555",
+     "text": "Nicht kumulierbar mit 1777.00 und 1474.10"
+    },
+    {
+     "form": "new_position_columns",
+     "question": "P4",
+     "column": "Bemerkungen",
+     "cell": "J555",
+     "text": "1. Verordnung und Durchführung der Analyse gemäss Artikel 13 Absatz bquater KLV\n2. Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+    }
+   ],
+   "questions": [
+    "P1",
+    "P2",
+    "P3",
+    "P4"
+   ],
+   "sentences": [
+    "P1",
+    "P2",
+    "P3"
+   ]
+  },
+  "3333.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "99",
+     "after": "89.1"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 89.1 Taxpunkte.",
+     "percent": 10,
+     "exact": "89.1",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 9.9 Taxpunkte, von 99 auf 89.1."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "3396.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "42.9"
+    }
+   ],
+   "top": [
+    {
+     "form": "percent_of_commentary",
+     "question": "P14",
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 42.93 Taxpunkte, auf eine Dezimalstelle gerundet 42.9.",
+     "percent": 10,
+     "exact": "42.93",
+     "follows": "Ab dem 1. Juli 2026 sinkt der Tarif um 4.8 Taxpunkte, von 47.7 auf 42.9."
+    }
+   ],
+   "questions": [
+    "P14"
+   ]
+  },
+  "4700.00": {
+   "changes": [
+    {
+     "field": "tax_points",
+     "before": "21.6",
+     "after": "16.6"
+    }
+   ],
+   "top": [],
+   "questions": []
+  },
+  "4707.10": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "from_cell": "K1012",
+     "to_cell": "K1013",
+     "before_sha256": "71264146bf7267f3d0c0df2499e50b9bb2c593c92f8c59113692976a99cbceb2",
+     "after_sha256": "e3330ac147d7a937dfb9fb3cdd7b0a8a8ea4c675ffde7cfbee9f8c199cd090f5"
+    }
+   ],
+   "top": [
+    {
+     "form": "cumulation_limit",
+     "question": "P15",
+     "column": "Kumulierbarkeit",
+     "text": "Ab dem 1. Juli 2026 ist 4707.10 mit 4707.20 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18."
+    }
+   ],
+   "questions": [
+    "P15"
+   ]
+  },
+  "4707.20": {
+   "changes": [
+    {
+     "field": "text:Kumulierbarkeit",
+     "from_cell": "K1013",
+     "to_cell": "K1014",
+     "before_sha256": "7d54aa993fd8f27e2581b71ee1db853c8680c1fcdddbe26e6b365be9b6648b9b",
+     "after_sha256": "f11eb611119fca7e7788de35212059c07a2080fa9a5565833c6379257d3478f6"
+    }
+   ],
+   "top": [
+    {
+     "form": "cumulation_limit",
+     "question": "P15",
+     "column": "Kumulierbarkeit",
+     "text": "Ab dem 1. Juli 2026 ist 4707.20 mit 4707.10 noch bis maximal 13 Taxpunkte pro Tag kumulierbar, bisher bis maximal 18."
+    }
+   ],
+   "questions": [
+    "P15"
+   ]
+  },
+  "6107.35": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1033",
+     "to_cell": "I1034",
+     "before_sha256": "54ef9c12cd7bcbae8fe251e8e65394a50386f6b3e7ae35db6f6342f0c1b628f2",
+     "after_sha256": "7a73aa6cc6e229ad83f7fd9dafd7189f331fc793c8f67427e62d03a5a8a7809f",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6203.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1042",
+     "to_cell": "J1043",
+     "before_sha256": "438714a9375319a28f1ca6ab88717f80b93013d66c6ab113539f9b1397e32ade",
+     "after_sha256": "82485db503047d7e9d9188f38897c841bd631ae5818f049a9861a8daa08a6488",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 2)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6203.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1043",
+     "to_cell": "J1044",
+     "before_sha256": "700f903f76d1da4c9451916a909e3fdb02c37614b790b5430e1570a7ab732b0e",
+     "after_sha256": "68e8086009426b91abbae40d286b96ec76ba3dba51e3bfc627987df6670892a2",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 2)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6204.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1045",
+     "to_cell": "J1046",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6204.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1046",
+     "to_cell": "J1047",
+     "before_sha256": "4e7802a97693ba7cf6cf63ca099cfe66316e6aa9d66182c5e3952c7648732c6c",
+     "after_sha256": "533e6d145f271968eaee845afcfb98ec79241c568aed8fb33a615e6458ca4e03",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6205.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1047",
+     "to_cell": "J1048",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6205.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1048",
+     "to_cell": "J1049",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6206.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1049",
+     "to_cell": "I1050",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+     "note": "workbook_only"
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6206.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1050",
+     "to_cell": "I1051",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1050",
+     "to_cell": "J1051",
+     "before_sha256": "58ea513ec2548f0b6833df3a73ca841b59a682b10d9d3c9234393454fed5aa4d",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+     "note": "workbook_only"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6206.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1051",
+     "to_cell": "J1052",
+     "before_sha256": "d570c254597a244bcf117867e57447d171b673c3baf0aaed9f5b57df2db7a5c1",
+     "after_sha256": "dfdbbf708c11a6ca69a26be4d09d2222283c9c10804dd28582061d5ca51fff65",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6207.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1052",
+     "to_cell": "J1053",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6207.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1053",
+     "to_cell": "J1054",
+     "before_sha256": "08cded7f44c97fe0147bbe36fc58c89489c60eb7396a81788bc706f2b82d4dd3",
+     "after_sha256": "582ca86aba19ad603fca85e8106c1b30c569d077c5dcfc4acaf53413bbcaac45",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6210.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1054",
+     "to_cell": "J1055",
+     "before_sha256": "b831297bdf6af5d2a3f04fdb26512b073faaf13ced32c13afa468ccb9a87e08e",
+     "after_sha256": "56ecd63a51d0f5053073541e14830344fc61d559c9f6215251810182874768b5",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6211.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1056",
+     "to_cell": "J1057",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6212.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1057",
+     "to_cell": "J1058",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6212.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1058",
+     "to_cell": "J1059",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6213.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1060",
+     "to_cell": "J1061",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6213.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1061",
+     "to_cell": "J1062",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6214.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1063",
+     "to_cell": "J1064",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6214.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1064",
+     "to_cell": "J1065",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6215.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1065",
+     "to_cell": "J1066",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6215.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1066",
+     "to_cell": "J1067",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6216.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1067",
+     "to_cell": "J1068",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6216.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1068",
+     "to_cell": "J1069",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6217.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1069",
+     "to_cell": "I1070",
+     "before_sha256": "6019f85b4f53c67bf98bca47ff233a100fd225decf25050a4c6c58084ae55655",
+     "after_sha256": "d3f23075561a73cff0d2e9f4d2f8e9e57b58ec45bf47aa06e934ef0fdc1ab905",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6217.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1070",
+     "to_cell": "I1071",
+     "before_sha256": "cd46e2aebf933c412284c02c0aadf82a21f686596fd17e21a1134c63a01b2ff1",
+     "after_sha256": "9e7f9a91566313a0af2c18ee4b00761d1262bec36ca1ddc31da5882f3a7aa2ed",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1070",
+     "to_cell": "J1071",
+     "before_sha256": "58ea513ec2548f0b6833df3a73ca841b59a682b10d9d3c9234393454fed5aa4d",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6217.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1071",
+     "to_cell": "J1072",
+     "before_sha256": "4efc5c355f57f162dbdfcd39b0791ea8263f0722e004138193204ad14b095094",
+     "after_sha256": "8192a46d30810f56f778b17ae19df8eccce19414cee40b2448ef0825bf630d60",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6218.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1072",
+     "to_cell": "J1073",
+     "before_sha256": "e46b1d7ecfc7f33392fed73456f5746fcb78506db1a150dfe5667eddf5542cdb",
+     "after_sha256": "d75a97843fb2e7dc651cadc6e254bdf95e11403c3ff0b0f6ce655aaba28fc966",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6218.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1073",
+     "to_cell": "J1074",
+     "before_sha256": "7767cde3085fdd723d82e26fff715fe86a492abcc495d4c3e2ce467c60612404",
+     "after_sha256": "781914a9078372578101cba9b34a67b0787639ee67b00bbba5e4d814eb1e4b8e",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6221.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1076",
+     "to_cell": "J1077",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6221.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1077",
+     "to_cell": "J1078",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6222.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1078",
+     "to_cell": "J1079",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6223.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1080",
+     "to_cell": "J1081",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6223.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1081",
+     "to_cell": "J1082",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6224.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1082",
+     "to_cell": "J1083",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6225.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1083",
+     "to_cell": "J1084",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6226.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1084",
+     "to_cell": "J1085",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6227.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1085",
+     "to_cell": "J1086",
+     "before_sha256": "b831297bdf6af5d2a3f04fdb26512b073faaf13ced32c13afa468ccb9a87e08e",
+     "after_sha256": "56ecd63a51d0f5053073541e14830344fc61d559c9f6215251810182874768b5",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6228.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1086",
+     "to_cell": "J1087",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6229.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1087",
+     "to_cell": "J1088",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6230.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1088",
+     "to_cell": "J1089",
+     "before_sha256": "4f8faf94b66ac5917d1516e3cfc090ef18424ad1197d72a8603f796a278c5b0c",
+     "after_sha256": "4ef2ad1653e000298105eb13fd274f1d35e21d84711630c8e4268c435d2c7a1a",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6230.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1089",
+     "to_cell": "J1090",
+     "before_sha256": "f2b731e74eae81cc73f244bd05f735b19a926c75f75d2021be492dbf1af6e86a",
+     "after_sha256": "20397ddf456b926c822272dc5e0b78d5ae57097843720208b2e2cf63a0cb14bc",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6231.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1090",
+     "to_cell": "J1091",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6232.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1091",
+     "to_cell": "J1092",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6233.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1092",
+     "to_cell": "J1093",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6233.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1093",
+     "to_cell": "J1094",
+     "before_sha256": "0116754bd86b44311267e186391bbf2961a34aee66f9bb87bf0f4f053c9f77ae",
+     "after_sha256": "e6569b1d1c5fd64d305c582991e8e7bece0792b74cf4cce560882a05c7af3e37",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6234.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1095",
+     "to_cell": "J1096",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6234.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1096",
+     "to_cell": "J1097",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6235.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1097",
+     "to_cell": "J1098",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6235.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1098",
+     "to_cell": "J1099",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6236.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1099",
+     "to_cell": "J1100",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6236.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1100",
+     "to_cell": "J1101",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6237.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1101",
+     "to_cell": "I1102",
+     "before_sha256": "0d40247980fe9413e72bb7ae984d4aa64ff4714d5f1b4ee48cf62cd5afbdf812",
+     "after_sha256": "dc3beb6482a5d423bc78ba6088c41844769e79298d6b1015f697e901b615e289",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6237.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1102",
+     "to_cell": "I1103",
+     "before_sha256": "cd46e2aebf933c412284c02c0aadf82a21f686596fd17e21a1134c63a01b2ff1",
+     "after_sha256": "9e7f9a91566313a0af2c18ee4b00761d1262bec36ca1ddc31da5882f3a7aa2ed",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1102",
+     "to_cell": "J1103",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6237.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1103",
+     "to_cell": "J1104",
+     "before_sha256": "07c1c8d1314e95a8c6da7697fb42a5801610a95d138a6b8ed5878e4a792f67ca",
+     "after_sha256": "bbc526faf07dac2d48383adcd80c23996ddcf8579de17f34a113117e26827323",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6238.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1104",
+     "to_cell": "J1105",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6238.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1105",
+     "to_cell": "J1106",
+     "before_sha256": "08cded7f44c97fe0147bbe36fc58c89489c60eb7396a81788bc706f2b82d4dd3",
+     "after_sha256": "582ca86aba19ad603fca85e8106c1b30c569d077c5dcfc4acaf53413bbcaac45",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6241.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1107",
+     "to_cell": "J1108",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6241.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1108",
+     "to_cell": "J1109",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6242.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1110",
+     "to_cell": "J1111",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6242.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1111",
+     "to_cell": "J1112",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6243.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1113",
+     "to_cell": "J1114",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6243.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1114",
+     "to_cell": "J1115",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6244.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1116",
+     "to_cell": "J1117",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6244.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1117",
+     "to_cell": "J1118",
+     "before_sha256": "6e36c90bbc118ddc335992d9aa94aa0297d56461d3ef4ed35cdf7117df8c13ad",
+     "after_sha256": "076f6bb87195762a1d24c0d7bc4cc6696034440d73ab2e0298deb34847082ac8",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6245.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1119",
+     "to_cell": "J1120",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6245.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1120",
+     "to_cell": "J1121",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6246.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1122",
+     "to_cell": "J1123",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6246.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1123",
+     "to_cell": "J1124",
+     "before_sha256": "ff3faaabc6a9faccb6e789301e0413c5e5b739c72036a9c88099d04ea5e57642",
+     "after_sha256": "43c563922f33d865c559a693d98a31edc786f9526b146ac9c11b1bdd8051d724",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6247.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1124",
+     "to_cell": "I1125",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6247.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1125",
+     "to_cell": "I1126",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1125",
+     "to_cell": "J1126",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6247.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1126",
+     "to_cell": "J1127",
+     "before_sha256": "45bf8a2fc1b34cf866a1ce9318ee8a25fe2822e1c71c2762dbc2578d88ef9345",
+     "after_sha256": "2e853bf722bffac77497376ef5cee98d0fd88bd6400d2e3b3510d360986fd608",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6248.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1127",
+     "to_cell": "J1128",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6248.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1128",
+     "to_cell": "J1129",
+     "before_sha256": "1f8afdd986c52141ca0fb788bffc7e8ee54496693f8ba1b2ee254338734fba39",
+     "after_sha256": "3639d5d5a825aab58e2b939158c06e71104c0687cdafb7fdae8206cb6e801002",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6252.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1131",
+     "to_cell": "J1132",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6252.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1132",
+     "to_cell": "J1133",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6253.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1134",
+     "to_cell": "J1135",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6253.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1135",
+     "to_cell": "J1136",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6255.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1140",
+     "to_cell": "J1141",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6255.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1142",
+     "to_cell": "J1143",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6256.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1144",
+     "to_cell": "J1145",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6256.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1145",
+     "to_cell": "J1146",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6258.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1148",
+     "to_cell": "J1149",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6258.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1149",
+     "to_cell": "J1150",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6259.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1151",
+     "to_cell": "J1152",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6259.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1152",
+     "to_cell": "J1153",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6260.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1157",
+     "to_cell": "J1158",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6260.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1158",
+     "to_cell": "J1159",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6261.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1159",
+     "to_cell": "J1160",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6262.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1162",
+     "to_cell": "J1163",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6262.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1164",
+     "to_cell": "J1165",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6263.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1167",
+     "to_cell": "J1168",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6263.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1168",
+     "to_cell": "J1169",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6264.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1169",
+     "to_cell": "I1170",
+     "before_sha256": "b0d7ed46d4f6dbc1a229e01c0c5c6941ea033f6b1df37ffd1f2030bf84bc8a65",
+     "after_sha256": "e84bf703578893ed6f4b01012432a50136d35eb67d1ce4354da907c2842afa76",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6264.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1170",
+     "to_cell": "I1171",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1170",
+     "to_cell": "J1171",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6264.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1171",
+     "to_cell": "J1172",
+     "before_sha256": "b4b757a86bba8e01ffe4dbf8b530ee950a36c68abab001baad80801c5f6f5a20",
+     "after_sha256": "449b04cb147c315d987afb421841c38efccbdbe9292d1e2a8e2ca2eabb5b5ba7",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6265.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1172",
+     "to_cell": "J1173",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6265.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1173",
+     "to_cell": "J1174",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6268.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1176",
+     "to_cell": "J1177",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6268.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1177",
+     "to_cell": "J1178",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6269.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1180",
+     "to_cell": "J1181",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6269.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1181",
+     "to_cell": "J1182",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6270.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1184",
+     "to_cell": "J1185",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6270.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1185",
+     "to_cell": "J1186",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6271.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1188",
+     "to_cell": "J1189",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6271.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1189",
+     "to_cell": "J1190",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6272.50": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1190",
+     "to_cell": "I1191",
+     "before_sha256": "b15bd606a7096deb4691139b9000f6ca7bebe5cee579d8332875e30d1cff0f0d",
+     "after_sha256": "254aada6f0f3909b889760eaacd0b16af1f171e485863629755fa43f45e81b75",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6272.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1191",
+     "to_cell": "I1192",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6272.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1192",
+     "to_cell": "I1193",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1192",
+     "to_cell": "J1193",
+     "before_sha256": "566d9a297c55b713971128b0c10b8f316092a98041e33160d0bffff4adbf9638",
+     "after_sha256": "fd27fbf929dc2e12fc8f4d7c72fed296e01bbaaabc80f454a5b46b11e4a13397",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6272.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1193",
+     "to_cell": "J1194",
+     "before_sha256": "e944b54ddd366eea410a68016804c8da9cd4cc871a28a8e1e4d52ae26af2abe9",
+     "after_sha256": "5f580ec71b97712a8dead8811ff1f731fc2a4488c7054164e49d85a6a832d12c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6273.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1194",
+     "to_cell": "J1195",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6273.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1195",
+     "to_cell": "J1196",
+     "before_sha256": "5dbd2414cb14fd65899a8ff400b3aef48f3ba67fedeb99153b9d1a1761ae587c",
+     "after_sha256": "b1433104638b5a8a50aa9132bdb2852e3b48cf07039ed71e506f11de45b9bf15",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6277.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1199",
+     "to_cell": "J1200",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6277.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1200",
+     "to_cell": "J1201",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6278.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1202",
+     "to_cell": "J1203",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6278.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1203",
+     "to_cell": "J1204",
+     "before_sha256": "e55e9ad382be9f2fb15a00fcf29d46c78203e02be40d70563b2c90947b27de04",
+     "after_sha256": "18eb5460bec7f202311c1b996b447c7f5f76ed5c0731a6a0f9808159460313c6",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6279.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1204",
+     "to_cell": "I1205",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6279.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1205",
+     "to_cell": "I1206",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1205",
+     "to_cell": "J1206",
+     "before_sha256": "566d9a297c55b713971128b0c10b8f316092a98041e33160d0bffff4adbf9638",
+     "after_sha256": "fd27fbf929dc2e12fc8f4d7c72fed296e01bbaaabc80f454a5b46b11e4a13397",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6279.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1206",
+     "to_cell": "J1207",
+     "before_sha256": "e944b54ddd366eea410a68016804c8da9cd4cc871a28a8e1e4d52ae26af2abe9",
+     "after_sha256": "5f580ec71b97712a8dead8811ff1f731fc2a4488c7054164e49d85a6a832d12c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6280.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1207",
+     "to_cell": "J1208",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6280.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1208",
+     "to_cell": "J1209",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6283.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1210",
+     "to_cell": "J1211",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6283.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1211",
+     "to_cell": "J1212",
+     "before_sha256": "b4e464d1ba27e77de9d0af83cced4d5dc6f959ed902ef289d65fd5a2a34acd6f",
+     "after_sha256": "07161419be7251ca0e3599e699dc3305875f5340f7551f5776b784d1bb22ec0a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6283.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1212",
+     "to_cell": "J1213",
+     "before_sha256": "f279ae6c224a035381f76535edb7eadc9543212b9c7bd8da958dcfd4d231662d",
+     "after_sha256": "1211decacf5de76cc0bede0ebaeaee52f45efc6a8ce645f1f2517072c4c1f367",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6284.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1214",
+     "to_cell": "J1215",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6284.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1215",
+     "to_cell": "J1216",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6285.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1217",
+     "to_cell": "J1218",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6285.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1218",
+     "to_cell": "J1219",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6286.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1220",
+     "to_cell": "J1221",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6286.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1221",
+     "to_cell": "J1222",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6287.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1222",
+     "to_cell": "I1223",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6287.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1223",
+     "to_cell": "I1224",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1223",
+     "to_cell": "J1224",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6287.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1224",
+     "to_cell": "J1225",
+     "before_sha256": "a3b10c2336c89cc750b33378f16479c575167c1d575443ee706f1a960e63aa26",
+     "after_sha256": "38ab0796986b85b5568daaaeea284f17cd4b2306c1bc67b5d4fdd5179aae4a83",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6288.61": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1225",
+     "to_cell": "J1226",
+     "before_sha256": "5761cef0a092a89ce43b64f13232c86819aa7d6f0ff0ba5ee450274937b13fbb",
+     "after_sha256": "4bcf995726ea44150fd6225adb2ec258e9b15f2339d3a5fd5220172168d4cf5c",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6288.62": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1226",
+     "to_cell": "J1227",
+     "before_sha256": "1f8afdd986c52141ca0fb788bffc7e8ee54496693f8ba1b2ee254338734fba39",
+     "after_sha256": "3639d5d5a825aab58e2b939158c06e71104c0687cdafb7fdae8206cb6e801002",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6299.51": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1228",
+     "to_cell": "I1229",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 1 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6299.54": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1229",
+     "to_cell": "I1230",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 1 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6299.55": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1230",
+     "to_cell": "I1231",
+     "before_sha256": "fabb6a9517d205bbd2cbee3194d508f45f98e2d797a1271eeec75edfde5f407d",
+     "after_sha256": "26569e7c8902656df85324b74481f4981087d126397b7bca9689375cc344f6ea",
+     "item": "2"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6299.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1231",
+     "to_cell": "I1232",
+     "before_sha256": "33f8184036f9aa1dadf35124325d6886b485f3b7c1275f5d476467d69f07f26b",
+     "after_sha256": "996bb48107d19add4bc5d3d86ddc7b49ee9c22372da1019164605f6add6ecbe1",
+     "item": "2"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1231",
+     "to_cell": "J1232",
+     "before_sha256": "1ca329a5c7398cc0cf585af4cd0009cdb468186ea452b3bb0bb5c27da1b70463",
+     "after_sha256": "5c0b4d9b32447124e52c49f51d5114518b43965559d2a0908c6aad0eb76c692a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 2 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+     "note": "workbook_only"
+    },
+    {
+     "form": "spelling_workbook_only",
+     "question": "P12",
+     "column": "Bemerkungen",
+     "text": "Der Schreibfehler in Ziffer 1 der Bemerkungen wurde nur in der Excel-Datei korrigiert. Dort steht neu «Hochdurchsatz-Sequenzierung» statt «Hochdurchsatz-sSequenzierung». Im PDF per 1. Januar 2026 stand es schon richtig."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10",
+    "P12"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6299.59": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1232",
+     "to_cell": "I1233",
+     "before_sha256": "115c058db820d46e9332350408d0188d43b14f96d1c5180dfbd439f2c5688c04",
+     "after_sha256": "b37b8d5e8667319c55cd8e6986ae436093ca858e5c609cb53668852c1568a33a",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 1 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11."
+    }
+   ],
+   "questions": [
+    "P10"
+   ]
+  },
+  "6299.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1233",
+     "to_cell": "J1234",
+     "before_sha256": "bb1b90a1a406a3fd361d6c5c638975ca268c14e797a367fc33bf1e583470000e",
+     "after_sha256": "a1b8a4f55713d92efd3966bea23d78bdf5f45c50abef7f62b92b9e64fc6d8ad9",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6299.61": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1234",
+     "to_cell": "I1235",
+     "before_sha256": "85f92338323555f0de3b1ea391ccbb765f83666227ad0f6cffcdfa3d213229d1",
+     "after_sha256": "1d83c4904ca28faed927726217dc35963cbb5f97ff54a925f2d72fddb56b5d46",
+     "item": "3"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1234",
+     "to_cell": "J1235",
+     "before_sha256": "e159599e1094054db69e4f0e2d286b9a037af12a96af65480bd4e076f5c79cc2",
+     "after_sha256": "f643b4d1eac65f484087aef9e874c7bd3e01208df7604e6fb804e01adb1035be",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 3 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+     "note": "amendment_prints_old"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6299.62": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1235",
+     "to_cell": "I1236",
+     "before_sha256": "23fe5d0986dabcb637a80c694421396e26e28badffba8f96925b3d32b7aebe8a",
+     "after_sha256": "2b782ae778d0577224b5011886873ed2f7e6966a8515413a785d5faaf0de43a6",
+     "item": "3"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1235",
+     "to_cell": "J1236",
+     "before_sha256": "0dd81ad734b6071ec5cee85789bc5ab220e4f226839c9a78160fe2aa3939fe76",
+     "after_sha256": "6b12af3f8724bd06fbb393eda2023927dde04833f98eca87741ed7d1f17cc343",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "sr_number",
+     "question": "P10",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 steht in Ziffer 3 der Limitationen die richtige Nummer des Medizinalberufegesetzes, SR 811.11 statt SR 11.11.",
+     "note": "amendment_prints_old"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P10"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6500.50": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1264",
+     "to_cell": "I1265",
+     "before_sha256": "b0a99aed4d6484673ed01841666f535f84024422682bd77f23a64f7cf475b195",
+     "after_sha256": "7d0e97723ffc18eabe6192ff6f05889a55d7a0e634c44f50bad97af006b9ae83",
+     "item": "4"
+    }
+   ],
+   "top": [
+    {
+     "form": "double_word",
+     "question": "P11",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt."
+    }
+   ],
+   "questions": [
+    "P11"
+   ]
+  },
+  "6500.51": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1265",
+     "to_cell": "I1266",
+     "before_sha256": "edd92a1731b4b1090fdfec353b8d5e5ebf423382c4a9a05e4f3520874d5b0f45",
+     "after_sha256": "9ad9db549f3d6c24afb8266c6cd1729bc74ad804d6f1ad4fbfca23d88f7410c8",
+     "item": "4"
+    }
+   ],
+   "top": [
+    {
+     "form": "double_word",
+     "question": "P11",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt."
+    }
+   ],
+   "questions": [
+    "P11"
+   ]
+  },
+  "6500.53": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1266",
+     "to_cell": "I1267",
+     "before_sha256": "d83d4e2f3685726c670efb3845e67dfa9518f5712472ab1fc7832eebc248e8b8",
+     "after_sha256": "f7f609e91b273c154f44bf0d82bbdd7eb968e34dbce3c4b8bda2184a4fb2816e",
+     "item": "4"
+    }
+   ],
+   "top": [
+    {
+     "form": "double_word",
+     "question": "P11",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt."
+    }
+   ],
+   "questions": [
+    "P11"
+   ]
+  },
+  "6500.56": {
+   "changes": [
+    {
+     "field": "text:Limitationen",
+     "from_cell": "I1267",
+     "to_cell": "I1268",
+     "before_sha256": "b0a99aed4d6484673ed01841666f535f84024422682bd77f23a64f7cf475b195",
+     "after_sha256": "7d0e97723ffc18eabe6192ff6f05889a55d7a0e634c44f50bad97af006b9ae83",
+     "item": "4"
+    },
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1267",
+     "to_cell": "J1268",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    },
+    {
+     "form": "double_word",
+     "question": "P11",
+     "column": "Limitationen",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt."
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9",
+    "P11"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6501.56": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1268",
+     "to_cell": "J1269",
+     "before_sha256": "3d10c2b19f64d2377af96bdbb64829ed33b45abb3b8937832847c64531ef2c93",
+     "after_sha256": "65fb11342b1c17f8e05404fa8593a44c27ac5f0b3bfb665a510c2ef609c8a191",
+     "item": null
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» für die Hochdurchsatz-Sequenzierung ab dem 1. Juli 2026 (Bemerkungen)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  },
+  "6501.60": {
+   "changes": [
+    {
+     "field": "text:Bemerkungen",
+     "from_cell": "J1269",
+     "to_cell": "J1270",
+     "before_sha256": "ba0c37502a362d441a88b2174d196c75bc82aa09d66ef4a542a2ccaa15a844d1",
+     "after_sha256": "107f4c8d2f817ff6576b35eb05e9c5c91a0ff261fa553be9ce9503666daac27b",
+     "item": "1"
+    }
+   ],
+   "top": [
+    {
+     "form": "reference_edition",
+     "question": "P8",
+     "column": "Bemerkungen",
+     "text": "Geänderter Verweis auf die «Bonnes Pratiques» ab dem 1. Juli 2026 (Bemerkungen, Ziffer 1)",
+     "before": "Dezember 2014",
+     "after": "Version 2 vom Januar 2026, Kapitel 4 bis 8"
+    }
+   ],
+   "questions": [
+    "P8",
+    "P9"
+   ],
+   "sentences": [
+    "P9"
+   ]
+  }
+ },
+ "count": {
+  "positions": 174,
+  "changed": 166,
+  "unchanged": [
+   "1012.00",
+   "1013.00",
+   "1281.10",
+   "1288.00",
+   "1368.00",
+   "1744.00",
+   "1745.00",
+   "4700.00"
+  ],
+  "per_question": {
+   "P1": 1,
+   "P2": 1,
+   "P3": 1,
+   "P4": 1,
+   "P5": 1,
+   "P6": 2,
+   "P7": 1,
+   "P8": 132,
+   "P9": 132,
+   "P10": 25,
+   "P11": 4,
+   "P12": 7,
+   "P13": 1,
+   "P14": 10,
+   "P15": 2
+  }
+ }
+}

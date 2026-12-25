@@ -752,7 +752,7 @@
  ],
  "note": {
   "position": "6299.50",
-  "text": "Verglichen werden die Excel-Dateien der Analysenliste. Im PDF der Liste wurde zusätzlich die Position 6299.50 korrigiert: SR 11.11 zu SR 811.11.",
+  "text": "6299.50 ist nicht unter den 174 Änderungen, weil in beiden Excel-Dateien schon SR 811.11 steht (Zellen I1227 und I1228). Korrigiert wurde nur das PDF der Liste: im Januar SR 11.11 (Seite 874), im Juli SR 811.11 (Seite 881).",
   "sources": [
    {
     "kind": "full_list_pdf",

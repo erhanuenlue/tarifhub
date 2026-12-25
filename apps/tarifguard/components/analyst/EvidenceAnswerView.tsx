@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
+  APPROVED_FORMS,
   type Bridge,
   type Check,
   CHECK_COUNTS,
@@ -12,32 +13,42 @@ import {
   type CheckCountKey,
   type CommentaryCard,
   DIFFERENCE_HEADING,
+  EARLIER,
+  EDITORIAL_FORMS,
   EMPTY_CELL,
   type Element,
   type EvidenceAnswer,
+  type FileNote,
   FOUND_LABEL,
   type FrozenRecord,
   HISTORY_CLOSED,
   HISTORY_NOTE,
   isList,
+  LATER,
   LIST_NOTE,
   LONG_NAME,
   type NewCard,
+  NO_NUMBER,
   type Notice,
   OVERVIEW_HEADING,
   OVERVIEW_NOTE,
   type Overview,
   type PositionName,
+  type PositionSets,
   PROOF_HEADING,
   ROLE_HEADINGS,
+  ROW_CELLS,
+  SET_LINES,
   shortDesignation,
   type SourceRef,
   type Statement,
   statementParts,
   STORED_FOUND_LABEL,
+  type TableRow,
   type TextCard,
   type ValueCard,
   WHOLE_NAME,
+  WHOLE_TEXTS,
 } from "@/lib/evidence";
 import type { StoredAnswer } from "@/lib/stored-shape";
 
@@ -69,6 +80,9 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * target and how each was decided, or why it could not be put before the author, as counts and
  * reason classes only, never a sentence, page or row that is not approved; a role without an
  * approved sentence names the same state as its case. The details hold only identifiers and numbers.
+ * What restricts a statement or a sentence stands in the same element and never in a closed part of it: the note about the
+ * files under its correction, the limitation under the sentence that is approved only with it, the line on the files under an
+ * editorial note. At the top, corrections and what concerns the workbook alone stand apart from what changes in substance.
  * Two fixed lines say what the reader must not read into it: a decided approval sheet does not make the
  * answer complete, because the sheet is not the whole commentary, and not every item of a quoted list has
  * to concern the asked position.
@@ -186,7 +200,9 @@ function OverviewView({
 }) {
   const two = values.length > 1;
   const name = (position: string) => overview.names.find((n) => n.position === position);
-  const ofOne = (s: Statement) => ["value_changed", "value_unchanged", "value_new", "text_changed"].includes(s.form);
+  const ofOne = (s: Statement) => !["offset", "total", "evaluation"].includes(s.form);
+  const editorial = (s: Statement) => EDITORIAL_FORMS.includes(s.form);
+  const own = (position: string) => overview.statements.filter((s) => ofOne(s) && s.positions.includes(position));
   // beside another position, a statement about one of the two says which
   const about = (s: Statement) =>
     two && s.positions.length === 1 ? `${name(s.positions[0])?.text ?? "Position"} (${s.positions[0]})` : undefined;
@@ -201,11 +217,16 @@ function OverviewView({
             ) : (
               <ValueView card={card} name={name(card.position)} live onOpen={onOpen} />
             )}
-            {overview.statements
-              .filter((s) => ofOne(s) && s.positions.includes(card.position))
-              .map((s) => (
-                <StatementView key={s.text} statement={s} onOpen={onOpen} />
-              ))}
+            {own(card.position).filter((s) => !editorial(s)).map((s) => (
+              <StatementView key={s.text} statement={s} onOpen={onOpen} />
+            ))}
+            {own(card.position).some(editorial) ? (
+              <div className="space-y-3 border-t border-line pt-3" data-testid="overview-editorial">
+                {own(card.position).filter(editorial).map((s) => (
+                  <StatementView key={s.text} statement={s} onOpen={onOpen} />
+                ))}
+              </div>
+            ) : null}
           </div>
         ))}
       </div>
@@ -222,7 +243,8 @@ function OverviewView({
 }
 
 /** One statement, whole and as the server gave it, its official values in the certified style; `about` names its
- * position where two stand side by side. */
+ * position where two stand side by side. An official text stands verbatim under its heading with its place in sight, a new
+ * edition below the earlier one, and a note that restricts the statement directly under it, in the same element. */
 function StatementView({
   statement,
   about,
@@ -240,9 +262,18 @@ function StatementView({
       data-form={statement.form}
       data-position={statement.positions.join(" ")}
     >
-      <p className="text-base text-body" data-testid="statement-line">
+      {statement.heading ? (
+        <p className="text-xs font-medium text-muted" data-testid="statement-heading">
+          {statement.heading}
+        </p>
+      ) : null}
+      <p
+        className={statement.heading ? "whitespace-pre-wrap break-words text-base text-navy" : "text-base text-body"}
+        data-testid="statement-line"
+      >
         {about ? <span className="font-medium">{about}: </span> : null}
-        {statementParts(statement.text).map((part, i) =>
+        {/* the numbers of the earlier forms are official values; a position number or a computed result is none */}
+        {(APPROVED_FORMS.includes(statement.form) ? [statement.text] : statementParts(statement.text)).map((part, i) =>
           i % 2 ? (
             <span key={i} className="value-certified">
               {part}
@@ -253,8 +284,31 @@ function StatementView({
         )}{" "}
         {statement.label ? <span className="chip-version whitespace-nowrap">{statement.label}</span> : null}
       </p>
-      <ClosedSources sources={statement.sources} onOpen={onOpen} />
+      {statement.before !== undefined ? (
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base" data-testid="statement-editions">
+          <dt className="text-muted">{EARLIER}</dt>
+          <dd className="text-body">{statement.before}</dd>
+          <dt className="text-muted">{LATER}</dt>
+          <dd className="font-medium text-navy">{statement.after}</dd>
+        </dl>
+      ) : null}
+      {statement.note ? <NoteView note={statement.note} onOpen={onOpen} /> : null}
+      {statement.heading ? (
+        <Sources sources={statement.sources} live onOpen={onOpen} />
+      ) : (
+        <ClosedSources sources={statement.sources} onOpen={onOpen} />
+      )}
       <FrozenRecords records={statement.frozen} />
+    </div>
+  );
+}
+
+/** The approved note a sentence or a statement may not stand without: always in sight, with the places that prove it. */
+function NoteView({ note, onOpen }: { note: FileNote; onOpen: (source: SourceRef) => void }) {
+  return (
+    <div className="space-y-1 rounded-md bg-warning/10 px-3 py-2 text-sm text-body" data-testid="file-note" data-code={note.code}>
+      <p data-testid="file-note-text">{note.text}</p>
+      <Sources sources={note.sources} live onOpen={onOpen} />
     </div>
   );
 }
@@ -437,7 +491,8 @@ function ValueView({
   );
 }
 
-/** A position new in the later edition: its tax points there, with no earlier value beside them. */
+/** A position new in the later edition: its tax points there, with no earlier value beside them, and closed what else its
+ * row holds. */
 function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; onOpen: (source: SourceRef) => void }) {
   return (
     <article
@@ -457,6 +512,26 @@ function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; o
         Fassung {longDate(card.to_edition)}
       </p>
       <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+      {card.cells ? (
+        <details data-testid="row-cells">
+          <summary className="cursor-pointer text-xs text-blue">
+            {ROW_CELLS} ({card.cells.length})
+          </summary>
+          <dl className="mt-2 divide-y divide-line text-sm">
+            {card.cells.map((c) => (
+              <div key={c.cell} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 py-1.5" data-testid="row-cell" data-cell={c.cell}>
+                <dt className="min-w-0 basis-full break-words text-xs text-muted sm:basis-1/2">{c.column}</dt>
+                <dd className="min-w-0 flex-1 whitespace-pre-wrap break-words text-navy">{c.text}</dd>
+                <dd>
+                  <SourceButton source={c.source} label={`${c.column}: ${sourceText(c.source)}`} onOpen={onOpen}>
+                    {sourcePlace(c.source)}
+                  </SourceButton>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
       <FrozenRecords records={card.frozen} />
     </article>
   );
@@ -469,7 +544,74 @@ const runText = ({ before, after }: { before: string; after: string }) =>
 /** A cell's text as the workbook holds it, or the fixed sign for one that is empty there. */
 const cellText = (text: string) => (text.trim() === "" ? EMPTY_CELL : text);
 
+/** Two lists of position numbers as sets: what is new, unchanged and removed, never one number against another. */
+function SetsView({ sets }: { sets: PositionSets }) {
+  return (
+    <div className="space-y-1" data-testid="text-sets">
+      <p className="font-medium text-navy" data-testid="sets-heading">{sets.heading}</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+        {(Object.keys(SET_LINES) as (keyof typeof SET_LINES)[]).map((k) => (
+          <div key={k} className="contents" data-testid="set-line" data-set={k}>
+            <dt className="text-muted">{SET_LINES[k]}</dt>
+            <dd className={sets[k].length ? "font-mono text-navy" : "text-body"}>{sets[k].length ? sets[k].join(", ") : NO_NUMBER}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  );
+}
+
+/** Both wordings side by side, each under its edition and its cell. */
+function Wordings({ card, before, after, whole }: { card: TextCard | AnyText; before: string; after: string; whole: boolean }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-2">
+      <div className="space-y-1">
+        <p className="text-xs text-muted" data-testid={whole ? "text-from-cell" : "item-from-cell"}>
+          Fassung {longDate(card.change.from_edition)}, Zelle <span className="font-mono text-navy">{card.from_cell}</span>
+        </p>
+        <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid={whole ? "text-from" : "item-from"}>
+          {before}
+        </p>
+      </div>
+      <div className="space-y-1">
+        <p className="text-xs text-muted" data-testid={whole ? "text-to-cell" : "item-to-cell"}>
+          Fassung {longDate(card.change.to_edition)}, Zelle <span className="font-mono text-navy">{card.to_cell}</span>
+        </p>
+        <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid={whole ? "text-to" : "item-to"}>
+          {after}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** A changed text. Where one numbered item of the cell differs, that item stands open before and after and the whole texts
+ * closed below it; two lists of position numbers show their sets first. */
 function TextView({ card, live, onOpen }: { card: TextCard | AnyText; live: boolean; onOpen: (source: SourceRef) => void }) {
+  const item = "item" in card ? card.item : undefined;
+  const sets = "difference" in card ? card.difference.sets : undefined;
+  const wordings = <Wordings card={card} before={cellText(card.from_text)} after={cellText(card.to_text)} whole />;
+  const difference =
+    "difference" in card ? (
+      <div className="space-y-1 text-sm text-body" data-testid="text-difference" data-state={card.difference.state}>
+        <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
+          {DIFFERENCE_HEADING} <span className="chip-version">{card.difference.label}</span>
+        </p>
+        {sets ? (
+          <SetsView sets={sets} />
+        ) : card.difference.runs.length ? (
+          <ul className="space-y-0.5">
+            {card.difference.runs.map((run, i) => (
+              <li key={i} data-testid="text-run">
+                {runText(run)}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p data-testid="text-difference-statement">{card.difference.text}</p>
+        )}
+      </div>
+    ) : null;
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -481,45 +623,22 @@ function TextView({ card, live, onOpen }: { card: TextCard | AnyText; live: bool
       <p className="text-xs font-medium text-muted">
         Spalte <span className="text-navy" data-testid="text-column">{card.column}</span>
       </p>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1">
-          <p className="text-xs text-muted" data-testid="text-from-cell">
-            Fassung {longDate(card.change.from_edition)}, Zelle <span className="font-mono text-navy">{card.from_cell}</span>
-          </p>
-          <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-from">
-            {cellText(card.from_text)}
-          </p>
-        </div>
-        <div className="space-y-1">
-          <p className="text-xs text-muted" data-testid="text-to-cell">
-            Fassung {longDate(card.change.to_edition)}, Zelle <span className="font-mono text-navy">{card.to_cell}</span>
-          </p>
-          <p className="whitespace-pre-wrap break-words text-sm text-navy" data-testid="text-to">
-            {cellText(card.to_text)}
-          </p>
-        </div>
-      </div>
+      {sets ? difference : null}
+      {item ? (
+        <>
+          <Wordings card={card} before={item.before} after={item.after} whole={false} />
+          <details data-testid="whole-texts">
+            <summary className="cursor-pointer text-xs text-blue">{WHOLE_TEXTS}</summary>
+            <div className="mt-2">{wordings}</div>
+          </details>
+        </>
+      ) : (
+        wordings
+      )}
       <p className="text-xs text-muted" data-testid="text-label">
         {card.label}
       </p>
-      {"difference" in card ? (
-        <div className="space-y-1 text-sm text-body" data-testid="text-difference" data-state={card.difference.state}>
-          <p className="flex flex-wrap items-center gap-2 text-xs font-medium text-muted">
-            {DIFFERENCE_HEADING} <span className="chip-version">{card.difference.label}</span>
-          </p>
-          {card.difference.runs.length ? (
-            <ul className="space-y-0.5">
-              {card.difference.runs.map((run, i) => (
-                <li key={i} data-testid="text-run">
-                  {runText(run)}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p data-testid="text-difference-statement">{card.difference.text}</p>
-          )}
-        </div>
-      ) : null}
+      {sets ? null : difference}
       <Sources sources={card.sources} live={live} onOpen={onOpen} />
     </article>
   );
@@ -540,8 +659,39 @@ const sameSentence = (a: CommentaryCard | AnyCommentary, b: CommentaryCard) =>
   a.segments.length === b.segments.length &&
   a.segments.every((s, i) => s.passage_id === b.segments[i].passage_id && s.start === b.segments[i].start && s.end === b.segments[i].end);
 
+/** The position's row of the commentary's table in the three columns of the original, under the line that introduces it. */
+function TableView({ table, intro }: { table: TableRow; intro: string }) {
+  return (
+    <>
+      <span className="block">{intro}</span>
+      <table className="mt-2 w-full text-left" data-testid="commentary-table">
+        <thead>
+          <tr className="text-xs text-muted">
+            {table.head.map((h) => (
+              <th key={h} className="py-1 pr-3 align-bottom font-medium">{h}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.left_out ? (
+            <tr className="border-t border-line">
+              <td colSpan={table.head.length} className="py-1">…</td>
+            </tr>
+          ) : null}
+          <tr className="border-t border-line align-top">
+            {table.row.map((cell, i) => (
+              <td key={i} className={i ? "whitespace-nowrap py-1 pr-3" : "break-words py-1 pr-3"}>{cell}</td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </>
+  );
+}
+
 /** `above` holds the sentences of the commentary cards before this one in its block, as the server gave them,
- * `joint` the cards of the part of both positions. */
+ * `joint` the cards of the part of both positions. A sentence approved only with an official text or a note shows it
+ * directly below, in this element and in sight. */
 function CommentaryView({
   card,
   live,
@@ -555,7 +705,10 @@ function CommentaryView({
   joint: CommentaryCard[];
   onOpen: (source: SourceRef) => void;
 }) {
-  const shown = joint.find((j) => sameSentence(card, j));
+  const listText = "list_text" in card ? card.list_text : undefined;
+  const note = "note" in card ? card.note : undefined;
+  const table = "table" in card ? card.table : undefined;
+  const shown = listText || note ? undefined : joint.find((j) => sameSentence(card, j));
   const about = "about" in card ? card.about : undefined;
   // why the sentence belongs to the position, and what the search found: closed in a live answer
   const proof = (
@@ -594,7 +747,7 @@ function CommentaryView({
           className="whitespace-pre-line rounded-md border-l-4 border-sky bg-bg px-3 py-2 text-sm text-body"
           data-testid="commentary-text"
         >
-          {card.text}
+          {table ? <TableView table={table} intro={card.text.split("\n")[0]} /> : card.text}
         </blockquote>
       )}
       {live && !shown && isList(card.text) ? (
@@ -603,6 +756,16 @@ function CommentaryView({
         </p>
       ) : null}
       {live ? <Sources sources={card.sources} live onOpen={onOpen} /> : null}
+      {listText ? (
+        <div className="space-y-1" data-testid="list-text">
+          <p className="text-sm text-body" data-testid="list-text-lead">{listText.lead}</p>
+          <p className="whitespace-pre-wrap break-words rounded-md border-l-4 border-line bg-bg px-3 py-2 text-sm text-navy" data-testid="list-text-text">
+            {listText.text}
+          </p>
+          <Sources sources={[listText.source]} live onOpen={onOpen} />
+        </div>
+      ) : null}
+      {note ? <NoteView note={note} onOpen={onOpen} /> : null}
       {live ? (
         <details data-testid="proof">
           <summary className="cursor-pointer text-xs text-muted">{PROOF_HEADING}</summary>
@@ -755,6 +918,39 @@ export function tellingWords(sources: SourceRef[]): (string | null)[] {
   });
 }
 
+/** A link to one original at its place. `label` says it whole where the text shows only the place. */
+function SourceButton({
+  source,
+  label,
+  onOpen,
+  children,
+}: {
+  source: SourceRef;
+  label?: string;
+  onOpen: (source: SourceRef) => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={() => onOpen(source)}
+      aria-label={label}
+      data-testid="source"
+      data-kind={source.kind}
+      data-edition={source.edition}
+      data-mode={source.mode}
+      data-sha={source.document_sha256}
+      data-page={source.page ?? undefined}
+      data-cells={source.mode === "cells" ? source.cells.join(" ") : undefined}
+      data-find={JSON.stringify(source.find)}
+      data-occurrence={source.occurrence ?? undefined}
+      className="rounded border border-line px-2 py-1 text-xs text-blue hover:border-sky hover:text-navy"
+    >
+      {children}
+    </button>
+  );
+}
+
 /** The links to the originals, side by side; `live` is false in a stored answer, which keeps that day's links. */
 export function Sources({
   sources,
@@ -770,24 +966,10 @@ export function Sources({
   return (
     <p className="flex flex-wrap gap-2" data-testid="sources">
       {sources.map((source, i) => (
-        <button
-          key={i}
-          type="button"
-          onClick={() => onOpen(source)}
-          data-testid="source"
-          data-kind={source.kind}
-          data-edition={source.edition}
-          data-mode={source.mode}
-          data-sha={source.document_sha256}
-          data-page={source.page ?? undefined}
-          data-cells={source.mode === "cells" ? source.cells.join(" ") : undefined}
-          data-find={JSON.stringify(source.find)}
-          data-occurrence={source.occurrence ?? undefined}
-          className="rounded border border-line px-2 py-1 text-xs text-blue hover:border-sky hover:text-navy"
-        >
+        <SourceButton key={i} source={source} onOpen={onOpen}>
           {sourceText(source)}
           {words[i] ? ": " + words[i] : null}
-        </button>
+        </SourceButton>
       ))}
     </p>
   );
@@ -798,7 +980,9 @@ function Details({ answer }: { answer: AnyAnswer }) {
     ...(answer.positions as { elements: (Element | AnyElement)[] }[]).flatMap((b) => b.elements),
     ...(answer.pair?.elements ?? []),
   ];
-  const approvals = elements.flatMap((e) => (e.kind === "commentary" ? [e.approval] : []));
+  const statements = "overview" in answer ? (answer.overview?.statements ?? []) : [];
+  const forms = statements.flatMap((s) => (s.form_approval ? [s.form_approval] : []));
+  const approvals = [...elements.flatMap((e) => (e.kind === "commentary" ? [e.approval] : [])), ...new Set(forms)];
   const { search } = answer;
   return (
     <details className="rounded-lg border border-line bg-card p-4 text-xs text-body" data-testid="answer-details">

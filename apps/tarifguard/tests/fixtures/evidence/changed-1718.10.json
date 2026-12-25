@@ -123,6 +123,115 @@
       }
      ],
      "frozen": []
+    },
+    {
+     "form": "percent_of_commentary",
+     "positions": [
+      "1718.10"
+     ],
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 7.29 Taxpunkte, auf eine Dezimalstelle gerundet 7.3.",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F12-1718.10"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Thyreotropin (TSH) 1718.10 10"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 16,
+       "find": [
+        "1718.10",
+        "8.1",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "8.1"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+      }
+     ],
+     "frozen": [],
+     "form_approval": "kurzfassung-c14d8c4e507b:P14-percent_of_commentary-eigene-worte"
     }
    ]
   },
@@ -796,7 +905,20 @@
        }
       ],
       "approval": "freigabe-436e7686a851:F12-1718.10",
-      "found": "nicht ermittelt"
+      "found": "nicht ermittelt",
+      "table": {
+       "head": [
+        "Bezeichnung",
+        "Pos.-Nr.",
+        "Kürzung um (in %)"
+       ],
+       "row": [
+        "Thyreotropin (TSH)",
+        "1718.10",
+        "10"
+       ],
+       "left_out": true
+      }
      },
      {
       "kind": "commentary",
@@ -1119,6 +1241,115 @@
       }
      ],
      "frozen": []
+    },
+    {
+     "form": "percent_of_commentary",
+     "positions": [
+      "1718.10"
+     ],
+     "text": "Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 7.29 Taxpunkte, auf eine Dezimalstelle gerundet 7.3.",
+     "label": "berechnet",
+     "approvals": [
+      "freigabe-436e7686a851:F12-1718.10"
+     ],
+     "sources": [
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen:"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Bezeichnung Pos.-Nr. Kürzung um (in %)"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "commentary_pdf",
+       "label": "Kommentar des BAG (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+       "mode": "text",
+       "page": 5,
+       "find": [
+        "Thyreotropin (TSH) 1718.10 10"
+       ],
+       "occurrence": 0,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf#page=5"
+      },
+      {
+       "kind": "amendment_pdf",
+       "label": "Amtliche Änderung (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "ea19b151280ec1e64c167491b6f331d3c05258729ac320bd4f768062113f8441",
+       "mode": "row",
+       "page": 16,
+       "find": [
+        "1718.10",
+        "8.1",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/FZbkfHKvmCuc/Anhang%203%20KLV%20AL%20%C3%84nderungen_01.07.2026.pdf#page=16"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-01-01",
+       "document_sha256": "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "8.1"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/Tt1ZCXfTmDbd/Analysenliste%20per%201.%20Januar%202026.pdf#page=568"
+      },
+      {
+       "kind": "full_list_pdf",
+       "label": "Analysenliste (PDF)",
+       "edition": "2026-07-01",
+       "document_sha256": "5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826",
+       "mode": "row",
+       "page": 568,
+       "find": [
+        "1718.10",
+        "7.3"
+       ],
+       "occurrence": null,
+       "position": null,
+       "cells": [],
+       "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf#page=568"
+      }
+     ],
+     "frozen": [],
+     "form_approval": "kurzfassung-c14d8c4e507b:P14-percent_of_commentary-eigene-worte"
     }
    ]
   },
@@ -1792,7 +2023,20 @@
        }
       ],
       "approval": "freigabe-436e7686a851:F12-1718.10",
-      "found": "kein Teil"
+      "found": "kein Teil",
+      "table": {
+       "head": [
+        "Bezeichnung",
+        "Pos.-Nr.",
+        "Kürzung um (in %)"
+       ],
+       "row": [
+        "Thyreotropin (TSH)",
+        "1718.10",
+        "10"
+       ],
+       "left_out": true
+      }
      },
      {
       "kind": "commentary",

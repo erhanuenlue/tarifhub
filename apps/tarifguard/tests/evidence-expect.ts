@@ -65,6 +65,8 @@ export interface ExpectedCard {
   history?: true;
   /** the frozen records its official values come from, each a line of chips in sight */
   frozen?: string[];
+  /** what stands in this order outside every closed part of the card: a statement or a sentence and what restricts it */
+  sight?: string[];
 }
 
 const record = (f: Json) => `${f.edition} v${f.version} ${f.record_hash}`;
@@ -129,6 +131,15 @@ function bridgeText(text: string | null, above: string[], pair: Json[]): string 
   return above.includes(text) ? `Dieser Satz steht weiter oben als eigener Beleg: ${eight(text)}` : text;
 }
 
+/** The approved note that stands with a sentence or a statement: its text in sight, and its places. */
+const noteOf = (e: Json) => e.note as { text: string; sources: Json[] } | undefined;
+
+/** Two lists of position numbers as sets, one line each; nothing sets one number against another. */
+function setLines(sets: Record<string, string[]>): string[] {
+  const line = (label: string, codes: string[]) => label + (codes.length ? codes.join(", ") : "keine");
+  return ["Nicht kumulierbar mit", line("Neu", sets.added), line("Unverändert", sets.kept), line("Entfernt", sets.removed)];
+}
+
 /** One card; `above` are the sentences of the commentary cards before it in its block, `pair` the elements of
  * the part «Beide Positionen» above the block of a position. */
 function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): ExpectedCard {
@@ -160,6 +171,9 @@ function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): 
           `${e.value} ${e.unit}`,
           String(e.state),
           ...(e.frozen as Json[]).flatMap((f) => ["v" + String(f.version), String(f.record_hash).slice(0, 12) + "…"]),
+          // closed, what else its row holds: each filled cell under its column, with its place
+          ...((e.cells as Json[]) ?? []).map((c) => `${c.column}${c.text}Zelle ${c.cell}`),
+          ...(e.cells ? [`Weitere Angaben aus der Zeile der Analysenliste (${(e.cells as Json[]).length})`] : []),
         ],
         bridges: [],
         sources,
@@ -167,7 +181,9 @@ function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): 
       };
     case "text": {
       // the computed difference: each changed run as «before» → «after», or its fixed statement
-      const d = e.difference as { runs: { before: string; after: string }[]; text: string | null; label: string };
+      const d = e.difference as { runs: { before: string; after: string }[]; text: string | null; label: string; sets?: Record<string, string[]> };
+      // one changed numbered item stands open before and after, the whole texts closed below it
+      const item = e.item as { before: string; after: string } | undefined;
       return {
         block,
         kind: "text",
@@ -176,16 +192,27 @@ function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): 
           ...[e.column, e.from_cell, e.to_cell, e.from_text || "(leer)", e.to_text || "(leer)", e.label].map(String),
           ...d.runs.map((r) => (r.before && r.after ? `«${r.before}» → «${r.after}»` : r.before ? `gestrichen: «${r.before}»` : `eingefügt: «${r.after}»`)),
           ...(d.text !== null ? [d.text] : []),
+          ...(d.sets ? setLines(d.sets) : []),
+          ...(item ? ["Ganzer Wortlaut beider Fassungen"] : []),
           d.label,
         ],
         bridges: [],
         sources,
+        sight: item
+          ? [`Zelle ${e.from_cell}${item.before}`, `Zelle ${e.to_cell}${item.after}`, String(e.label)]
+          : [...(d.sets ? setLines(d.sets) : []), `Zelle ${e.from_cell}${e.from_text || "(leer)"}`, `Zelle ${e.to_cell}${e.to_text || "(leer)"}`],
       };
     }
     case "commentary": {
       const bridges = e.bridges as Json[];
       // the sentence, or in its place the line that points to the part of both positions
-      const quote = inPair(String(e.text), pair, e.segments) ?? String(e.text);
+      const table = e.table as { head: string[]; row: string[]; left_out: boolean } | undefined;
+      const text = table // the introduction, then the three columns of the original
+        ? [String(e.text).split("\n")[0], ...table.head, ...(table.left_out ? ["…"] : []), ...table.row].join("")
+        : String(e.text);
+      const quote = inPair(String(e.text), pair, e.segments) ?? text;
+      const official = e.list_text as { lead: string; text: string; source: Json } | undefined;
+      const note = noteOf(e);
       return {
         block,
         kind: "commentary",
@@ -200,8 +227,15 @@ function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): 
           ...(quote.includes("•") ? [LIST_LINE] : []), // of a list that stands here whole
         ],
         bridges: bridges.map((b) => bridgeText(b.text as string | null, above, pair)),
-        // the sentence's own sources stand under it, then, closed, the bridges with theirs
-        sources: [...sources, ...bridges.flatMap((b) => side(b.sources as Json[]))],
+        // the sentence's own sources stand under it, then what it may not stand without with its place, then, closed, the
+        // bridges with theirs
+        sources: [
+          ...sources,
+          ...(official ? side([official.source]) : []),
+          ...side(note?.sources),
+          ...bridges.flatMap((b) => side(b.sources as Json[])),
+        ],
+        sight: [quote, ...(official ? [official.lead, official.text] : []), ...(note ? [note.text] : [])],
         ...(e.role === "vorgeschichte" ? { history: true as const } : {}),
       };
     }
@@ -280,7 +314,8 @@ function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
   if (!answer.overview) return [];
   const { names, statements } = answer.overview;
   const values = answer.positions.flatMap((b) => b.elements.filter((e) => TARIFF.includes(String(e.kind))));
-  const ownChange = (s: Json) => ["value_changed", "value_unchanged", "value_new", "text_changed"].includes(String(s.form));
+  // everything but what the commentary says of two steps together or of what is still to come
+  const ownChange = (s: Json) => !["offset", "total", "evaluation"].includes(String(s.form));
   const nameOf = (position: unknown) => names.find((n) => n.position === position);
   const statement = (s: Json): ExpectedCard => {
     const [position, ...others] = s.positions as string[];
@@ -290,7 +325,15 @@ function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
       kind: "statement",
       texts: [about + String(s.text) + (s.label === null ? "" : " " + String(s.label))],
       bridges: [],
-      sources: side(s.sources as Json[]),
+      sources: [...side(noteOf(s)?.sources), ...side(s.sources as Json[])],
+      sight: [
+        ...(s.heading ? [String(s.heading)] : []),
+        String(s.text),
+        ...(s.before ? [`Bisher${s.before}`, `Neu${s.after}`] : []),
+        ...(noteOf(s) ? [noteOf(s)!.text] : []),
+        // an official text shows its place at once: nobody has to open anything to see where it stands
+        ...(s.heading ? side(s.sources as Json[]).map((x) => (x.cells ? `Zelle ${x.place}` : x.place)) : []),
+      ],
       frozen: (s.frozen as Json[]).map(record),
     };
   };
@@ -299,6 +342,7 @@ function overviewCards(answer: RecordedAnswer): ExpectedCard[] {
       const name = nameOf(e.position);
       // the name's original stands in the same line as those of the values
       const shown = card("overview", name ? { ...e, sources: [...(e.sources as Json[]), ...name.sources] } : e);
+      shown.sources.push(...((e.cells as Json[]) ?? []).flatMap((c) => side([c.source as Json])));
       // a designation of more than 200 characters only begins the heading and stands whole, closed, below it
       if (name && name.text.length <= 200) shown.texts.push(`${name.text} (${name.position})`);
       if (name && name.text.length > 200) shown.texts.push(` … (${name.position})`, "Ganze Bezeichnung" + name.text);
@@ -326,11 +370,15 @@ export function expectedCards(answer: RecordedAnswer): ExpectedCard[] {
   ];
 }
 
-/** The approval IDs of an answer's commentary cards, in order. */
+/** The approval IDs of an answer's commentary cards, in order, and of the forms of its statements, each once. */
 export function expectedApprovals(answer: RecordedAnswer): string[] {
-  return expectedElements(answer)
-    .filter((e) => e.kind === "commentary")
-    .map((e) => String(e.approval));
+  const forms = (answer.overview?.statements ?? []).filter((s) => s.form_approval).map((s) => String(s.form_approval));
+  return [
+    ...expectedElements(answer)
+      .filter((e) => e.kind === "commentary")
+      .map((e) => String(e.approval)),
+    ...new Set(forms),
+  ];
 }
 
 function expectedElements(answer: RecordedAnswer): Json[] {
@@ -348,6 +396,10 @@ export interface ShownCard {
   history: boolean;
   /** the frozen records whose chips stand outside every closed part */
   frozen: string[];
+  /** its text without what stands in a closed part of it; the card's own text where nothing is closed */
+  sight: string;
+  /** it stands itself in a closed part other than the history */
+  closed: boolean;
 }
 
 /** The difference between what is shown and what the fixture says must be shown; [] when none. */
@@ -364,6 +416,14 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     if (want.kind === "statement" && got.text !== want.texts[0]) out.push(`card ${i}: «${got.text}» shown, «${want.texts[0]}» expected`);
     if (got.history !== (want.history ?? false)) out.push(`card ${i}: ${got.history ? "" : "not "}in the closed history`);
     if (got.frozen.join() !== (want.frozen ?? []).join()) out.push(`card ${i}: frozen records ${got.frozen} in sight, ${want.frozen} expected`);
+    // a statement or a sentence and what restricts it: all of it in sight, in this order
+    let from = 0;
+    for (const text of want.sight ?? []) {
+      const at = got.sight.indexOf(text, from);
+      if (at < 0) out.push(`card ${i}: «${text.slice(0, 60)}» not in sight behind what stands before it`);
+      else from = at + text.length;
+    }
+    if (got.closed) out.push(`card ${i}: in a closed part`);
     for (const text of want.texts) if (!got.text.includes(text)) out.push(`card ${i}: «${text.slice(0, 60)}» missing`);
     for (const line of [LIST_LINE, SCOPE_LINE]) {
       if (got.text.includes(line) && !want.texts.includes(line)) out.push(`card ${i}: «${line.slice(0, 60)}» not expected`);
@@ -391,6 +451,12 @@ export function readCards(root: ParentNode): ShownCard[] {
     kind: el.getAttribute("data-kind") ?? "",
     text: ((el.querySelector('[data-testid="statement-line"]') ?? el).textContent ?? "").trim(),
     history: el.closest('details[data-testid="history"]') !== null,
+    closed: el.parentElement?.closest('details:not([data-testid="history"])') !== null,
+    sight: (() => {
+      const open = el.cloneNode(true) as HTMLElement;
+      for (const part of Array.from(open.querySelectorAll("details"))) part.remove();
+      return open.textContent ?? "";
+    })(),
     frozen: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="frozen-record"]'))
       .filter((r) => !r.closest("details") && r.textContent?.includes(String(r.dataset.hash).slice(0, 12)))
       .map((r) => `${r.dataset.edition} v${r.dataset.version} ${r.dataset.hash}`),

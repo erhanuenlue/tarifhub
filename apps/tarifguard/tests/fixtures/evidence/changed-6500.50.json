@@ -91,11 +91,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "double_word",
      "positions": [
       "6500.50"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen».",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt.",
      "label": "berechnet",
      "approvals": [
       "nachtrag-98f72ff3d420:N5-6500.50"
@@ -163,7 +163,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P11-double_word"
     }
    ]
   },
@@ -304,7 +306,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "4",
+       "before": "4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+       "after": "4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+      }
      },
      {
       "kind": "commentary",
@@ -697,11 +704,11 @@
      "frozen": []
     },
     {
-     "form": "text_changed",
+     "form": "double_word",
      "positions": [
       "6500.50"
      ],
-     "text": "Ab dem 1. Juli 2026 ändert sich der Text in der Spalte «Limitationen».",
+     "text": "Redaktionelle Korrektur: Ab dem 1. Juli 2026 ist in Ziffer 4 der Limitationen das doppelte «und» entfernt.",
      "label": "berechnet",
      "approvals": [
       "nachtrag-98f72ff3d420:N5-6500.50"
@@ -769,7 +776,9 @@
        "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
       }
      ],
-     "frozen": []
+     "frozen": [],
+     "column": "Limitationen",
+     "form_approval": "kurzfassung-c14d8c4e507b:P11-double_word"
     }
    ]
   },
@@ -910,7 +919,12 @@
         ],
         "bag_url": "https://www.bag.admin.ch/dam/de/sd-web/a-xPwK6T1P0m/Analysenliste%20per%201.%20Juli%202026_Excel-Format.xlsx"
        }
-      ]
+      ],
+      "item": {
+       "number": "4",
+       "before": "4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11).",
+       "after": "4. Für Medikamente, die nicht auf der Liste der SGKPT stehen, Verordnung der Analyse nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+      }
      },
      {
       "kind": "commentary",
