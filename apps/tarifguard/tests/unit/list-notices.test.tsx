@@ -228,6 +228,18 @@ describe("on the product page", () => {
     expect(await screen.findByTestId("general-change")).toBeTruthy(); // and it is back with the file
   });
 
+  it.each([
+    ["fails", { status: 503, body: {} }],
+    ["is not readable", { body: undefined }],
+  ])("keeps the general change a later request brought when the first request is slow and %s", async (_, late) => {
+    let release: (reply: Reply) => void = () => undefined;
+    page((positions) => (positions.length ? { body: { ...body(), positions: [{ position: positions[0], state: "nicht verglichen", columns: [] }] } } : new Promise((resolve) => (release = resolve))));
+    fireEvent.change(await screen.findByTestId("picker-search"), { target: { value: "1999.00" } });
+    const general = await screen.findByTestId("general-change");
+    await act(async () => release(late));
+    expect(screen.queryByTestId("general-change")).toBe(general);
+  });
+
   it("drops the check of an earlier question", async () => {
     const waiting: Record<string, (reply: Reply) => void> = {};
     page((positions) => (positions.length ? new Promise((resolve) => (waiting[positions[0]] = resolve)) : { body: body() }));

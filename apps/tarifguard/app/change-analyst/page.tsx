@@ -168,7 +168,7 @@ export default function ChangeAnalystPage() {
     });
     setGeneral(null);
     checkList(key, []).then((found) => {
-      if (live) setGeneral(found.general_change);
+      if (live && found.edition) setGeneral(found.general_change); // one that failed says nothing of it, and a later one may have brought it
     });
     return () => {
       live = false;
