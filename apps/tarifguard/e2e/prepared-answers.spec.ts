@@ -47,6 +47,9 @@ test("the six prepared answers read as recorded, character by character", async 
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/change-analyst");
   expect(SELECTIONS).toHaveLength(6);
+  // the comparison the recording was made in: an earlier spec may have imported again, and the mock then lists a newer one
+  const comparison = /\nVergleich\n([0-9a-f]{64})\n/.exec(RECORDED["4700.00"])![1];
+  await page.getByLabel("Vorbereiteter Vergleich").selectOption(comparison);
   for (const { id, positions } of SELECTIONS) {
     await page.getByLabel("Frage").selectOption(id);
     await page.getByTestId("ask").click();
