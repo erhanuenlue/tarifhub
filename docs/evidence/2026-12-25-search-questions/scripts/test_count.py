@@ -147,5 +147,16 @@ class Lookup(unittest.TestCase):
         self.assertFalse(count.names("Eisen", {"position": "1.00", "designation": "Eisen"}))  # five letters
 
 
+class Described(unittest.TestCase):
+    def test_a_question_that_does_not_count_is_on_no_clock_either(self):
+        rows = [{"question": n, "form": f, "arm": "R", "seconds": s} for n, f, s in
+                (("q1", "main", 1.0), ("q2", "main", 3.0), ("n02", "main", 90.0), ("q1", "product", 80.0))]
+        self.assertEqual(count.seconds(rows, {"q1", "q2"})["R"], {"median": 2.0, "largest": 3.0})
+
+    def test_a_number_is_no_word_of_five_letters(self):
+        asked_ = [{"question": "Wie viele Taxpunkte gibt 4707.10?", "evidence": [{"text": "4707.10 gibt 13 Taxpunkte"}]}]
+        self.assertEqual(count.overlap(asked_), {"all_words": 60.0, "words_of_five_letters_or_more": 50.0})
+
+
 if __name__ == "__main__":
     unittest.main()

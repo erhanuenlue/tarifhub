@@ -3,7 +3,8 @@
     python3 docs/evidence/2026-12-25-search-questions/scripts/count.py          # exit 1 if results.json differs
     python3 docs/evidence/2026-12-25-search-questions/scripts/count.py write    # writes results.json
 
-The rules are in ../plan.md. This file and the plan were committed before the first search.
+The rules are in ../plan.md. This file and the plan were committed before the first search. Two defects were corrected
+after the independent review, and the whole run was repeated: see README.md, «Unabhängige Prüfung».
 """
 
 from __future__ import annotations
@@ -206,6 +207,7 @@ def compare(rows: Sequence[Mapping], arm: str, base: str = "H", *, seed: int, dr
         "won": won,
         "lost": lost,
         "tied": tied,
+        "differing": won + lost,
         "fewer_than_six_differ": won + lost < 6,
         "p": round(float(sign_test(won, lost)), 6),
         "difference": difference,
@@ -384,6 +386,8 @@ def lookup(sets: Sets, texts: Mapping, rankings: Mapping) -> dict:
         "five_cases": five,
         "set_b": {
             "without_position_whole_commentary": sum(not q["position"] for q in sets.b),
+            "with_position_questions": len(with_position),
+            "with_position_complete": sum(of["N"][q["id"]]["complete"] for q in with_position),
             "with_position": {
                 q["id"]: {"named_by": by_name[q["id"]], **{k: of["N"][q["id"]][k] for k in ("complete", "sections", "named")}}
                 for q in with_position
@@ -513,13 +517,19 @@ def overlap(questions: Sequence[Mapping]) -> dict:
     def share(least: int) -> float:
         shares = []
         for q in questions:
-            asked = {t for t in terms(q["question"]) if len(t) >= least}
+            asked = {t for t in terms(q["question"]) if least == 1 or (t.isalpha() and len(t) >= least)}
             held = terms(" ".join(e["text"] for e in q["evidence"]))
             if asked:
                 shares.append(len(asked & held) / len(asked))
         return round(100 * sum(shares) / len(shares), 1)
 
     return {"all_words": share(1), "words_of_five_letters_or_more": share(5)}
+
+
+def seconds(rows: Sequence[Mapping], counted: set[str]) -> dict:
+    """Median and largest seconds per arm over the main searches of the questions that count."""
+    of = {arm: [r["seconds"] for r in rows if r["form"] == "main" and r["arm"] == arm and r["question"] in counted] for arm in ARMS}
+    return {arm: {"median": round(statistics.median(v), 3), "largest": round(max(v), 3)} for arm, v in of.items() if v}
 
 
 # --- what needs no search ------------------------------------------------------------------------------
@@ -581,13 +591,13 @@ def checks(sets: Sets, texts: Mapping) -> dict:
 
 
 def read_rankings(folder: Path, sets: Sets, texts: Mapping) -> tuple[dict, dict, dict, dict]:
-    """The committed rankings by question and arm: measured, bare question, product's cut; and the seconds."""
+    """The committed rankings by question and arm: measured, bare question, product's cut; and the seconds of the 76."""
     record = load(folder, "rankings.json")
     for name, value in record["files_sha256"].items():
         if hashlib.sha256((folder / name).read_bytes()).hexdigest() != value:
             raise SystemExit(f"stop: {name} is not the file the run read")
     known = {q["id"]: q for q in sets.all}
-    main, bare, product, seconds = {}, {}, {}, {arm: [] for arm in ARMS}
+    main, bare, product = {}, {}, {}
     for r in record["rows"]:
         q = known[r["question"]]
         cut = "product_passages" if r["form"] == "product" else "passages"
@@ -598,8 +608,6 @@ def read_rankings(folder: Path, sets: Sets, texts: Mapping) -> tuple[dict, dict,
         target = {"main": main, "bare": bare, "product": product}[r["form"]]
         if target.setdefault((r["question"], r["arm"]), r["ranking"]) is not r["ranking"]:
             raise SystemExit(f"stop: {r['question']} {r['arm']} was ranked twice")
-        if r["form"] == "main":
-            seconds[r["arm"]].append(r["seconds"])
     if set(main) != {(n, arm) for n in known for arm in ARMS} or set(bare) != {(q["id"], "H") for q in sets.a}:
         raise SystemExit("stop: a ranking is missing")
     # where the product cuts an edition into the same passages, its ranking is the measured one
@@ -609,13 +617,13 @@ def read_rankings(folder: Path, sets: Sets, texts: Mapping) -> tuple[dict, dict,
             product[n, arm] = ranking
     if set(product) != set(main):
         raise SystemExit("stop: a ranking on the product's cut is missing")
-    return main, bare, product, seconds
+    return main, bare, product, seconds(record["rows"], {q["id"] for q in sets.main})
 
 
 def results(folder: Path = FOLDER) -> dict:
     """Every number, from the committed files alone."""
     sets, texts = load_sets(folder), load(folder, "texts.json")["editions"]
-    main, bare, product, seconds = read_rankings(folder, sets, texts)
+    main, bare, product, clock = read_rankings(folder, sets, texts)
 
     def ranks(q: Mapping, given: Mapping, cut: str = "passages") -> list[dict]:
         return [
@@ -634,7 +642,7 @@ def results(folder: Path = FOLDER) -> dict:
             f"complete{k}": sum(complete(bare_places[q["id"]], bare[q["id"], "H"], k) for q in sets.a) for k in (5, 10)
         },
         "word_overlap": {"set_a": overlap(sets.a), "set_b": overlap(sets.b)},
-        "seconds": {arm: {"median": round(statistics.median(v), 3), "largest": round(max(v), 3)} for arm, v in seconds.items()},
+        "seconds": clock,
         "ranks": {q["id"]: ranks(q, main) for q in sets.all},
     }
 
