@@ -218,6 +218,10 @@ describe("on the product page", () => {
     const type = async (value: string) => act(async () => void fireEvent.change(screen.getByTestId("picker-search"), { target: { value } }));
     await type("1021.00");
     expect(screen.getByTestId("general-change")).toBeTruthy(); // nothing was learned of it
+    expect(text(screen.getByTestId("list-status"))).toBe("1021.00 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.");
+    reply = { body: { schema: "list-check/1" } }; // one that cannot be read
+    await type("1021.01");
+    expect(text(screen.getByTestId("list-status"))).toBe("1021.01 konnte gerade nicht nachgeschlagen werden. Bitte gib die Nummer nochmals ein.");
     reply = { body: { ...body(), general_change: null, status: [], positions: [{ position: "1999.00", state: "nicht verglichen", columns: [] }] } };
     await type("1999.00");
     expect(screen.queryByTestId("general-change")).toBeNull();
@@ -226,6 +230,18 @@ describe("on the product page", () => {
     await ask("1779.00");
     await done();
     expect(await screen.findByTestId("general-change")).toBeTruthy(); // and it is back with the file
+  });
+
+  it.each([
+    ["fails", { status: 503, body: {} }],
+    ["is not readable", { body: undefined }],
+  ])("keeps the general change a later request brought when the first request is slow and %s", async (_, late) => {
+    let release: (reply: Reply) => void = () => undefined;
+    page((positions) => (positions.length ? { body: { ...body(), positions: [{ position: positions[0], state: "nicht verglichen", columns: [] }] } } : new Promise((resolve) => (release = resolve))));
+    fireEvent.change(await screen.findByTestId("picker-search"), { target: { value: "1999.00" } });
+    const general = await screen.findByTestId("general-change");
+    await act(async () => release(late));
+    expect(screen.queryByTestId("general-change")).toBe(general);
   });
 
   it("drops the check of an earlier question", async () => {

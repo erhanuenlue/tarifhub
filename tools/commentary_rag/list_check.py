@@ -20,8 +20,9 @@ order, and the workbook holds its row with every column. Anything else is «nich
 two equal texts.
 
 ``status`` says of any position number what the four files of the two editions prove, by a stricter rule: «unverändert» needs every
-filled cell of the row and every word of the whole printed entry to be the same, not only what the rule above counts. A file that
-is not there or cannot be read proves nothing.
+filled cell of the row and every word of the whole printed entry to be the same, not only what the rule above counts. «Keine
+Position» needs a number that is a row and an entry of no file and that both editions print at the same places, all of one kind:
+the printed tax points of an entry, or a text column of the workbook. A file that is not there or cannot be read proves nothing.
 
 ``general_change`` is the one statement that changed between January and July 2026 and belongs to no position. It is given only
 while the PDFs of both editions and the commentary print the quoted sentences at the named pages, under the named headings.
@@ -41,6 +42,7 @@ from difflib import SequenceMatcher
 
 import evidence_answer as ea
 import evidence_cut
+from change_brief import bag_code
 from tarifhub_ingest.ingestion.edition_comparison import _decimal_text
 from tarifhub_ingest.mappers.tariff_mapper import _to_decimal
 
@@ -576,7 +578,8 @@ def check(position: str, printed: PrintedList | None, row: Row | None, files: tu
 
 UNCHANGED, PDF_ALONE, ABSENT = "unverändert", "nur im PDF geändert", "nicht in der Liste"
 UNREADABLE = "nicht prüfbar"  # one of the four files is not there or cannot be read
-OPEN = "offen"  # all four were read, and none of the other states is proven: a text alone names the number, or the files disagree
+NO_POSITION = "keine Position"  # all four were read, and what prints the number is no position, in both editions alike (_no_position)
+OPEN = "offen"  # all four were read, and none of the other states is proven
 #: what the stored comparison holds of a position; it calls «unchanged» one whose text alone changed, so every other word is a change
 STORED = {"added": "neu", "removed": "gestrichen"}
 CHANGED = "geändert"
@@ -591,15 +594,33 @@ class Edition:
     rows: Mapping[str, Row]
     printed: PrintedList
 
+    def cells(self, number: str) -> Iterator[tuple[str, str, str]]:
+        """Every cell of the workbook that holds the number: the position of its row, its column, and the cell. A row kept under two
+        spellings of its position (6225.60 and 6225.6) is one row."""
+        whole = _whole(number)
+        for code, row in self.rows.items():
+            for column, (cell, text) in row.items():
+                if whole.search(text or "") and (code == bag_code(code) or self.rows.get(bag_code(code)) != row):
+                    yield code, column, cell
+
+    def words(self, number: str) -> Iterator[tuple[int, Word]]:
+        """Every word of the PDF that holds the number, with its page."""
+        whole = _whole(number)
+        return ((n, w) for n, page in enumerate(self.printed.pages, start=1) for w in page if whole.search(w[0]))
+
     def names(self, position: str) -> bool:
-        """One of the two files holds the number anywhere, be it in the text of another position. A cell can store a number with a
-        rounding remainder (1024.0999999999999 for 1024.10): its first digits are not another number."""
-        whole = re.compile(rf"(?<![0-9]){re.escape(position)}(?![0-9])")
-        return (
-            position in self.rows
-            or any(whole.search(text or "") for row in self.rows.values() for _, text in row.values())
-            or any(whole.search(w[0]) for page in self.printed.pages for w in page)
-        )
+        """One of the two files holds the number anywhere, be it in the text of another position."""
+        return position in self.rows or any(True for _ in self.cells(position)) or any(True for _ in self.words(position))
+
+    def lists(self, position: str) -> bool:
+        """One of the two files holds the number as a position: a row, or an entry, also one that is not read whole."""
+        return position in self.rows or position in self.printed.entries or any(bag_code(code) == position for code in self.rows)
+
+
+def _whole(number: str) -> re.Pattern[str]:
+    """The number where it stands whole. A cell can store a number with a rounding remainder (1024.0999999999999 for 1024.10): its
+    first digits are not another number."""
+    return re.compile(rf"(?<![0-9]){re.escape(number)}(?![0-9])")
 
 
 def _filled(row: Row) -> dict[str, str]:
@@ -642,23 +663,75 @@ def _places(position: str, editions: Sequence[Edition | None], mark: Mark) -> li
     return out
 
 
+MOST_POSITIONS = 2  # the confirmed sentences name one position or two
+
+Standing = tuple[str, str, ea.SourceRef]  # a place that prints a number: at which position, in which column, and its link
+
+
+def _tax_points(number: str, edition: Edition, mark: Mark) -> list[Standing] | None:
+    """The entries whose printed tax points are the number, or None where the PDF prints it anywhere else as well."""
+    at = {
+        (w.page, w.word): entry.position
+        for entry in edition.printed.entries.values() if entry and entry.columns[TARIFF].text == number
+        for w in entry.columns[TARIFF].words
+    }
+    out = []
+    for page, word in edition.words(number):
+        hit = marked(edition.printed.pages[page - 1], [word], mark) if (page, word) in at else None
+        if hit is None:
+            return None
+        out.append((at[page, word], TARIFF, _on_page(edition.files[1], page, *hit)))
+    return out
+
+
+def _in_texts(number: str, edition: Edition) -> list[Standing] | None:
+    """The text columns of the workbook that hold the number, or None where another column holds it as well."""
+    held = list(edition.cells(number))
+    if any(column not in COLUMNS or code != bag_code(code) for code, column, _ in held):
+        return None
+    return [(code, column, _in_cells(edition.files[0], code, cell)) for code, column, cell in held]
+
+
+def _no_position(number: str, editions: tuple[Edition, Edition], mark: Mark) -> tuple[dict, list[ea.SourceRef]] | None:
+    """Of a number that is a position in none of the four files, where both editions print it: at which positions and in which
+    column, with a link per place, the earlier edition first. One kind of place alone: the printed tax points of the PDF, or one
+    text column of the workbook. None for everything else, and where a place cannot be opened."""
+    if any(e.lists(number) for e in editions):
+        return None
+    found = []
+    for edition in editions:
+        points, texts = _tax_points(number, edition, mark), _in_texts(number, edition)
+        if points is None or texts is None or bool(points) == bool(texts):
+            return None
+        found.append(sorted(points or texts, key=lambda place: place[0]))
+    before, after = ([(position, column) for position, column, _ in places] for places in found)
+    positions, columns = [p for p, _ in before], {c for _, c in before}
+    if before != after or len(columns) != 1 or len(positions) > MOST_POSITIONS:
+        return None
+    return {"positions": positions, "column": columns.pop()}, [source for places in found for _, _, source in places]
+
+
 def status(position: str, stored: str | None, editions: tuple[Edition | None, Edition | None], mark: Mark) -> dict:
     """What is proven of the number between the earlier and the later edition. ``stored`` is what the stored comparison holds of
     it: then that is its status, and its answer speaks. Otherwise the four files decide, and what they do not prove is «offen»
     or «nicht prüfbar». With it the name and the tax points as the later workbook has them, and its places, four where both
-    editions hold it."""
+    editions hold it. ``stands_at`` says of a number that is no position where both editions print it, and is null otherwise."""
     later = editions[1]
     row = later.rows.get(position) if later else None
     state = STORED.get(stored, CHANGED) if stored else _state(position, editions)
     sources = _places(position, editions, mark) if stored or state in (UNCHANGED, PDF_ALONE) else []
-    if not stored and sources and len(sources) < 4:
+    if state in (UNCHANGED, PDF_ALONE) and len(sources) < 4:
         state, sources = OPEN, []  # what is called unchanged opens with its mark in all four files
+    stands_at = None
+    if state == OPEN and (found := _no_position(position, editions, mark)):
+        state, (stands_at, sources) = NO_POSITION, found
     return {
         "position": position,
         "state": state,
         "designation": " ".join((row[NAME][1] or "").split()) if row else None,
         "tax_points": _decimal_text(_tariff(row[TARIFF][1])) if row else None,
         "sources": [s.model_dump(mode="json") for s in sources],
+        "stands_at": stands_at,
     }
 
 

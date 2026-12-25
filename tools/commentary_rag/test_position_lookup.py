@@ -1,4 +1,4 @@
-"""The status of a position number in the two editions: proven unchanged, in no file, or nothing claimed.
+"""The status of a position number in the two editions: proven unchanged, in no file, no position, or nothing claimed.
 
 The pages and rows are recorded from the originals of both editions (position_lookup_pages.json, public BAG material), so CI
 needs none. What CI cannot see, all 1280 positions and the real marks, docs/evidence/2026-12-25-position-lookup/scripts/check.py
@@ -88,19 +88,14 @@ def test_the_position_stands_on_another_page_and_in_another_row_and_is_still_unc
 def test_the_other_states() -> None:
     # 6299.50: of its row the date of the last change moved and nothing else, so the PDF alone says something else than before
     assert status("6299.50")["state"] == "nur im PDF geändert" and len(status("6299.50")["sources"]) == 4
-    assert status("1999.00") == {"position": "1999.00", "state": "nicht in der Liste", "designation": None, "tax_points": None, "sources": []}
+    assert status("1999.00") == {"position": "1999.00", "state": "nicht in der Liste", "designation": None, "tax_points": None, "sources": [], "stands_at": None}
+    assert {status(p)["stands_at"] for p in (SAME, "6299.50", "1762.00")} == {None}
     for stored, state in (("changed", "geändert"), ("unchanged", "geändert"), ("added", "neu"), ("removed", "gestrichen")):
         # the stored comparison decides, also without January. «unchanged» is its word for a position whose text alone changed
         for editions, places in ((BOTH, 4), ((None, BOTH[1]), 2), ((None, None), 0)):
             found = status("1762.00", editions=editions, stored=stored)
             assert (found["state"], len(found["sources"])) == (state, places)
     assert status("1762.00")["state"] == "offen"  # both rows differ, and no comparison holds it: nothing is claimed
-
-
-@pytest.mark.parametrize(("position", "where"), [("6225.56", "in a cell of 6225.60"), ("2610.00", "as the tax points of 6230.60")])
-def test_a_number_that_is_no_position_and_stands_in_a_file_is_not_said_to_be_in_no_file(position, where) -> None:
-    found = status(position)
-    assert (found["state"], found["designation"], found["sources"]) == ("offen", None, []), where
 
 
 def test_a_position_stored_with_a_rounding_remainder_names_no_other_number() -> None:
@@ -188,6 +183,158 @@ def test_without_all_four_files_nothing_is_called_unchanged_or_absent(editions) 
         assert (found["state"], found["sources"]) == ("nicht prüfbar", [])
 
 
+@pytest.mark.parametrize("held", [0, 1, 2, 3])
+@pytest.mark.parametrize(("position", "state"), [(SAME, "unverändert"), ("6299.50", "nur im PDF geändert")])
+def test_with_fewer_than_all_four_places_neither_state_is_claimed(monkeypatch, position, state, held) -> None:
+    places = lc._places
+    assert (status(position)["state"], len(status(position)["sources"])) == (state, 4)
+    monkeypatch.setattr(lc, "_places", lambda *of: places(*of)[:held])
+    assert (status(position)["state"], status(position)["sources"]) == ("offen", [])
+
+
+def test_a_number_the_viewer_can_mark_nowhere_is_not_called_unchanged() -> None:
+    def nothing(*_):
+        return False, []
+    for position in (SAME, "6299.50"):
+        assert lc.status(position, None, BOTH, nothing) == {**status(position), "state": "offen", "sources": []}
+    assert lc.status("1999.00", None, BOTH, nothing) == status("1999.00")  # a number of no file has no place to open
+
+
+# --- a number that is no position, and a file prints it ---------------------------------------------------------------
+
+# per number the column and in each edition its positions with the page or the cell, counted by other code than list_check.py
+PRINTED = {
+    "2520.00": ("TP", {START: {"6400.66": 909, "6401.66": 917}, END: {"6400.66": 916, "6401.66": 924}}),
+    "2610.00": ("TP", {START: {"6230.60": 715}, END: {"6230.60": 716}}),
+    "6225.56": ("Limitationen", {START: {"6225.60": "I1083"}, END: {"6225.60": "I1084"}}),
+    "6230.61": ("Kumulierbarkeit", {START: {"6232.56": "K1091"}, END: {"6232.56": "K1092"}}),
+}
+FREE = 70  # a page none of the recorded positions stands on
+OTHER = "1000.01"  # a number of no file
+
+
+@pytest.mark.parametrize("number", PRINTED)
+def test_a_number_that_is_no_position_says_where_both_editions_print_it_and_opens_each_place(number) -> None:
+    column, at = PRINTED[number]
+    found = status(number)
+    assert {k: v for k, v in found.items() if k != "sources"} == {
+        "position": number, "state": "keine Position", "designation": None, "tax_points": None,
+        "stands_at": {"positions": list(at[START]), "column": column}}
+    wanted = [(of, position, place) for of in (START, END) for position, place in at[of].items()]
+    for source, (of, position, place) in zip(found["sources"], wanted, strict=True):
+        held = edition(of)
+        assert (source["edition"], source["document_sha256"]) == (of, RECORDED["files"][of][source["kind"]]["sha256"])
+        if source["kind"] == "full_list_xlsx":
+            assert (source["mode"], source["position"], source["cells"]) == ("cells", position, [place]) and column != "TP"
+            assert held.rows[position][column][0] == place and number in held.rows[position][column][1]
+            continue
+        assert (source["mode"], source["page"], source["find"], column) == ("text", place, [number], "TP")
+        words = held.printed.pages[place - 1]
+        hit, boxes = analyst_api.mark_text(words, number, occurrence=source["occurrence"])
+        assert hit and [w for w in words if w[1:] in boxes] == [w.word for w in held.printed.entries[position].columns["TP"].words]
+
+
+def prints(of: str, number: str, instead: str) -> dict:
+    """The edition prints something else wherever it printed the number."""
+    if PRINTED[number][0] == "TP":
+        def page(held: dict) -> None:
+            for n in PRINTED[number][1][of].values():
+                held[n] = [(w[0].replace(number, instead), *w[1:]) for w in held[n]]
+        return {"page": page}
+
+    def row(rows: dict) -> None:
+        (position,), column = PRINTED[number][1][of], PRINTED[number][0]
+        ref, text = rows[position][column]
+        rows[position][column] = (ref, text.replace(number, instead))
+    return {"row": row}
+
+
+def one_more(number: str) -> dict[str, dict]:
+    """The number at one more place, or as a position, in one file of an edition."""
+    def text(column: str):
+        return {"row": lambda rows: rows[SAME].update({column: (rows[SAME][column][0], f"siehe {number}")})}
+
+    def alone(rows: dict) -> None:
+        rows[SAME]["TP"] = (rows[SAME]["TP"][0], number)
+    return {
+        "in a text of the workbook": text("Bemerkungen"),
+        "in a column that is no text": text("Chemie"),
+        "as the tax points of the workbook": {"row": alone},
+        "in a text of the PDF": {"page": lambda held: held[76].append((number, 300.0, 700.0, 330.0, 710.0))},
+        "on a page without an entry": {"page": lambda held: held.update({FREE: [(number, 60.0, 80.0, 90.0, 90.0)]})},
+        "as a second word of the tax points": {"page": lambda held: held[76].append((number, 137.0, 85.23, 157.0, 95.27))},
+        "as the tax points of one more entry": {"page": lambda held: held.update({76: [(number, *w[1:]) if w[0] == "2.3" else w for w in held[76]]})},
+        "a row": {"row": lambda rows: rows.update({number: {**rows[SAME], "Pos.-Nr.": ("B9", number)}})},
+        "a row under its stored spelling": {"row": lambda rows: rows.update({number.rstrip("0").rstrip("."): {**rows[SAME], "Pos.-Nr.": ("B9", "")}})},
+        "an entry": {"page": lambda held: held.update({FREE: [(number, *w[1:]) if w[0] == SAME else w for w in held[76]]})},
+        "an entry that is not read whole": {"page": lambda held: held.update({FREE: [(number, *w[1:]) if w[0] == SAME else w for w in held[76] if w[0] != "Bemerkungen"]})},
+    }
+
+
+@pytest.mark.parametrize("of", [START, END])
+@pytest.mark.parametrize("number", PRINTED)
+def test_what_is_not_alike_in_both_editions_or_is_a_position_of_one_file_claims_nothing(number, of) -> None:
+    def said(editions) -> tuple:
+        found = status(number, editions)
+        return found["state"], found["sources"], found["stands_at"]
+    nothing = ("offen", [], None)
+    assert said(with_(of, **prints(of, number, OTHER))) == nothing  # gone from its place
+    for what, changed in one_more(number).items():
+        assert said(with_(of, **changed)) == nothing, what
+    unread = tuple(None if e == of else held for e, held in zip((START, END), BOTH, strict=True))
+    assert said(unread) == ("nicht prüfbar", [], None)
+
+
+@pytest.mark.parametrize("number", PRINTED)
+def test_the_same_in_both_editions_claims_nothing_either_where_no_sentence_fits(number) -> None:
+    for what, changed in one_more(number).items():
+        found = status(number, tuple(edition(of, **changed) for of in (START, END)))
+        # one more entry with these tax points is a second position, and a third one is more than the sentence names
+        fits = what == "as the tax points of one more entry" and number == "2610.00"
+        assert found["state"] == ("keine Position" if fits else "offen"), what
+        assert (found["stands_at"] or {}).get("positions") == ([SAME, "6230.60"] if fits else None)
+    assert lc.status(number, None, BOTH, lambda *_: (False, []))["state"] == ("offen" if PRINTED[number][0] == "TP" else "keine Position")
+    assert status(number, tuple(edition(of, **prints(of, number, OTHER)) for of in (START, END)))["state"] == "nicht in der Liste"
+
+
+@pytest.mark.parametrize("number", PRINTED)
+def test_a_longer_number_that_only_contains_it_does_not_count(number) -> None:
+    for longer in (f"1{number}", f"{number}1", f"1{number}1"):
+        assert status(number, tuple(edition(of, **prints(of, number, longer)) for of in (START, END)))["state"] == "nicht in der Liste"
+        assert status(number, with_(END, **prints(END, number, longer)))["state"] == "offen"
+        for changed in one_more(longer).values():
+            assert status(number, with_(END, **changed)) == status(number)
+
+
+def test_a_row_kept_under_two_spellings_is_one_place_and_two_rows_are_two() -> None:
+    """The API keeps the row of 6225.60 under «6225.6» as well (analyst_api._sheet_rows)."""
+    def twice(rows: dict) -> None:
+        rows["6225.6"] = dict(rows["6225.60"])
+    assert status("6225.56", tuple(edition(of, row=twice) for of in (START, END))) == status("6225.56")
+
+    def apart(rows: dict) -> None:
+        rows["6225.6"] = {**rows["6225.60"], "Limitationen": ("I9", "siehe 6225.56")}
+    assert status("6225.56", tuple(edition(of, row=apart) for of in (START, END)))["state"] == "offen"
+
+
+def test_only_a_text_column_of_the_workbook_counts() -> None:
+    for column in ROW:
+        editions = tuple(edition(of, row=cell(column, lambda _: OTHER)) for of in (START, END))
+        found = status(OTHER, editions)
+        if column in lc.COLUMNS:
+            assert (found["state"], found["stands_at"]) == ("keine Position", {"positions": [SAME], "column": column})
+        else:
+            assert (found["state"], found["stands_at"]) == ("offen", None), column
+
+
+def test_two_columns_of_one_kind_have_no_sentence() -> None:
+    def other(rows: dict) -> None:
+        rows["6232.56"]["Limitationen"] = ("I9", "siehe 6225.56")
+        rows["1762.00"]["Bemerkungen"] = ("J9", "siehe 6230.61")
+    editions = tuple(edition(of, row=other) for of in (START, END))
+    assert (status("6225.56", editions)["stands_at"], status("6230.61", editions)["state"]) == ({"positions": ["6225.60", "6232.56"], "column": "Limitationen"}, "offen")
+
+
 # --- the route ---------------------------------------------------------------------------------------------------
 
 KEY = recorded_all.KEY
@@ -254,6 +401,8 @@ def test_the_route_gives_the_status_of_any_number_beside_the_comparison_of_the_t
     # where the two files of July differ, the notice of the comparison stands with it
     assert [[c["column"] for c in p["columns"]] for p in body["positions"][:2]] == [[], ["Anwendungen pro Primärprobe"]]
     assert lists.get(ADDRESS).json()["status"] == []
+    assert ask(lists, *PRINTED)["status"] == [status(p) for p in PRINTED]
+    assert [(p["state"], p["columns"]) for p in ask(lists, *PRINTED)["positions"]] == [("nicht verglichen", [])] * 4
 
 
 def test_a_changed_position_has_its_places_in_both_editions_and_a_new_one_in_the_later(lists) -> None:
@@ -266,7 +415,7 @@ def test_a_changed_position_has_its_places_in_both_editions_and_a_new_one_in_the
 
 @pytest.mark.parametrize("gone", FILES.values(), ids="/".join)
 def test_a_file_that_is_gone_or_exchanged_is_no_proof_also_after_it_was_read(lists, monkeypatch, gone) -> None:
-    assert [s["state"] for s in ask(lists, SAME, "1999.00")["status"]] == ["unverändert", "nicht in der Liste"]
+    assert [s["state"] for s in ask(lists, SAME, "1999.00", *PRINTED)["status"]] == ["unverändert", "nicht in der Liste", *["keine Position"] * 4]
 
     def verified(sha, approved=None):
         if FILES.get(sha) == gone:
@@ -274,7 +423,7 @@ def test_a_file_that_is_gone_or_exchanged_is_no_proof_also_after_it_was_read(lis
         return sha.encode(), None
 
     monkeypatch.setattr(analyst_api.DOCUMENTS, "verified", verified)
-    assert [s["state"] for s in ask(lists, SAME, "1999.00")["status"]] == ["nicht prüfbar", "nicht prüfbar"]
+    assert [s["state"] for s in ask(lists, SAME, "1999.00", *PRINTED)["status"]] == ["nicht prüfbar"] * 6
 
 
 def fails(data):
