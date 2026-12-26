@@ -139,7 +139,7 @@ Die Vermutung stammt aus denselben Zahlen, darum ist das kein unabhängiger Test
 
 ## Was daraus folgt
 
-- Die Zahlen der Prüfmodelle vom Dezember zeigen die Übereinstimmung mit einem bestimmten Leser, dem Autor. Mit einem anderen Leser fallen sie anders aus. Das gilt auch für die Werte je Variante, die sich auf astra stützen.
+- Die Zahlen der Prüfmodelle vom Dezember zeigen die Übereinstimmung mit einem bestimmten Leser, dem Autor. Mit einem anderen Leser fallen sie anders aus. Die Werte je Variante stützen sich auf astra, das die Kappa-Schwelle nur gemessen am Autor erfüllt.
 - E1 bleibt die registrierte Referenz. Keine der beiden Personen gilt als richtig, und kein Urteil wurde nachträglich angepasst.
 - Dieser Vergleich ist ein Zusatz mit Datum. Er ändert weder die Schwellen noch das Produkt.
 
