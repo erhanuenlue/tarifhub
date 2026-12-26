@@ -218,7 +218,7 @@ describe("a stored product run", () => {
     expect(screen.getByTestId("evidence-answer").textContent).not.toContain("steht weiter oben");
   });
 
-  it("pair B's text cards stand with both wordings, without the computed difference; no approvals line", () => {
+  it("pair B's text cards stand with both wordings, without the computed difference, and its approvals changed since", () => {
     render(<StoredRunView run={product(P05)} />);
     const texts = screen.getByTestId("evidence-answer").querySelectorAll('[data-kind="text"]');
     expect(texts.length).toBeGreaterThan(0);
@@ -226,7 +226,9 @@ describe("a stored product run", () => {
       expect(within(card as HTMLElement).getByTestId("text-from").textContent).toContain("01.02.2022");
       expect(within(card as HTMLElement).getByTestId("text-to").textContent).toContain("01.02.2026");
     }
-    expect(screen.queryByTestId("stored-approvals")).toBeNull();
+    // since 24 December its sentence is approved as a description, here it stands under the heading of its day
+    expect(screen.getByTestId("stored-approvals").textContent).toBe(APPROVALS_LINE);
+    expect(screen.getByTestId("evidence-answer").textContent).toContain("Grund der Änderung");
     expect(screen.getByTestId("stored-later")).toBeInTheDocument();
   });
 

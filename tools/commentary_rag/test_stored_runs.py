@@ -97,14 +97,17 @@ def api(tmp_path, monkeypatch):
 @pytest.fixture()
 def no_model(monkeypatch):
     """Every model, provider, judge and gate entry point the API imports fails the test, the e5
-    loader, the live evidence answer's model and the Anthropic and HTTP clients included."""
+    loader, the live evidence answer's model and the Anthropic and HTTP clients included. Exempt are
+    the two pure functions that join the approvals files, which the notice reads."""
+    joining = {evidence_answer.merged, evidence_answer.second_problem}
     modules = (
         answer_gate, claim_verifier, second_check, generation, product_evidence, evidence_agent,
         section_reader, local_provider, agent_search, evidence_order, evidence_answer,
     )
     for module in modules:
         for name, value in vars(module).items():
-            if (inspect.isfunction(value) or inspect.isclass(value)) and value.__module__ == module.__name__:
+            own = (inspect.isfunction(value) or inspect.isclass(value)) and value.__module__ == module.__name__
+            if own and value not in joining:
                 monkeypatch.setattr(module, name, _fail(f"{module.__name__}.{name}"))
     monkeypatch.setattr(run_question, "_e5", _fail("run_question._e5"))
     for name in ("_configured", "_provider", "_reader", "_agent_run", "_agent_search", "_evidence_order", "_store"):
@@ -317,9 +320,28 @@ def test_a_changed_list_or_manifest_shows_nothing(api, tmp_path, monkeypatch):
 def test_with_the_approvals_in_effect_all_eight_product_answers_are_shown(api):
     rows = {r["cell"]: r for r in api.get("/api/v1/stored-runs").json()["runs"]}
     assert {rows[c]["state"] for c in PRODUCT} == {"shown"}
-    # PR #229 approved Z05 (4700.00) after the runs: pair A was built with other approvals
-    assert {c: rows[c]["approvals_changed"] for c in PRODUCT} == {c: c in PAIR_A for c in PRODUCT}
+    # PR #229 approved Z05 (4700.00) after the runs, and since 24 December Erhan reads Z26 and Z28 (pair B) as a
+    # description: both pairs were built with other approvals
+    assert {c: rows[c]["approvals_changed"] for c in PRODUCT} == dict.fromkeys(PRODUCT, True)
     assert {rows[c]["approvals_changed"] for c in COMPARISON} == {False}
+
+
+def test_the_second_file_alone_announces_pair_b_and_withholds_nothing(api, tmp_path, monkeypatch):
+    """The notice reads both files as the evidence answer joins them; what is shown is still decided by the first. A named
+    file counts alone, and a second file that is not the pinned one is not read."""
+    pair_a_alone = {c: ("shown", c in PAIR_A) for c in PRODUCT}
+
+    def product_rows() -> dict:
+        rows = {r["cell"]: r for r in api.get("/api/v1/stored-runs").json()["runs"]}
+        return {c: (rows[c]["state"], rows[c]["approvals_changed"]) for c in PRODUCT}
+
+    with monkeypatch.context() as named:
+        named.setenv("TARIFHUB_EVIDENCE_APPROVALS", str(TODAY))
+        assert product_rows() == pair_a_alone
+    other = tmp_path / "second.json"
+    other.write_bytes(analyst_api._EVIDENCE_APPROVALS_CHANGED.read_bytes() + b"\n")
+    monkeypatch.setattr(analyst_api, "_EVIDENCE_APPROVALS_CHANGED", other)
+    assert product_rows() == pair_a_alone
 
 
 def test_with_the_approvals_of_the_day_nothing_has_changed(api, monkeypatch):

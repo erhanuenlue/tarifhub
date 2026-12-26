@@ -1,8 +1,11 @@
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
 import ChangeAnalystPage from "@/app/change-analyst/page";
 import { AgentSearchView } from "@/components/analyst/AgentSearchView";
-import { AGENT_UNREADABLE, type AgentFacts, OUTCOMES, parseAgentFacts, usd } from "@/lib/agent-search";
+import { AGENT_NOT_EVALUATED, AGENT_UNREADABLE, type AgentFacts, OUTCOMES, parseAgentFacts, usd } from "@/lib/agent-search";
 
 import { evidenceFixtures, type RecordedAnswer } from "../evidence-expect";
 
@@ -248,7 +251,7 @@ describe("the product page's search way", () => {
     await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2"));
     expect(screen.getByTestId("agent-facts").closest(".ai-content")).not.toBeNull();
     expect(screen.getByTestId("agent-not-evaluated").textContent).toBe(
-      "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
+      "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und mit dem damaligen lokalen Modell Qwen3-4B in 0 von 18 Läufen für mehr Sätze alle Belege. Das neue lokale Modell Qwen3.5-9B erreichte das am 24. Dezember 2026 in 6 von 18 Läufen, mit denselben Fragen und mehr freigegebenen Sätzen. Die Belegantwort blieb in allen Läufen gleich.",
     );
     expect(screen.getByTestId("agent-searched-again").textContent).toBe("ja, 1 Nachsuche ausgeführt");
     expect(all.filter((u) => /\/search$|agent-runs/.test(u))).toEqual([]);
@@ -278,5 +281,30 @@ describe("the product page's search way", () => {
     await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
     const link = within(screen.getByTestId("comparison-link")).getByRole("link", { name: "Modell schreibt (Vergleichsweg)" });
     expect(link.getAttribute("href")).toBe("/change-analyst/vergleichsarm");
+  });
+});
+
+describe("the numbers of the fixed sentence", () => {
+  type Run = { way: string; route?: string; arm?: string; stage?: string; agent: Pick<AgentFacts, "searches" | "after"> };
+  const EVIDENCE = path.join(process.cwd(), "..", "..", "docs", "evidence");
+  const read = (...file: string[]) => JSON.parse(readFileSync(path.join(EVIDENCE, ...file), "utf8"));
+  const complete = (rows: { approval: string; found: string }[]) => rows.filter((r) => r.found === "alle Teile").length;
+  /** Of the runs with the agent: those with more sentences complete after it than after search 0, and all of them. */
+  const found = (runs: Run[]) => {
+    const agents = runs.filter((r) => r.way === "agent");
+    return [agents.filter((r) => complete(r.agent.after) > complete(r.agent.searches[0].added)).length, agents.length];
+  };
+
+  it("are what the recorded runs of 21 and 24 December give", () => {
+    const answers = path.join("2026-12-21-search-ways", "answers");
+    const first: Run[] = readdirSync(path.join(EVIDENCE, answers)).map((name) => read(answers, name));
+    const second: Run[] = read("2026-12-24-local-model-switch", "runs-page.json").runs;
+    const counts = [
+      found(first.filter((r) => r.route === "claude")),
+      found(first.filter((r) => r.route === "local")),
+      found(second.filter((r) => r.arm === "new" && r.stage === "r3")),
+    ];
+    expect(counts).toEqual([[9, 18], [0, 18], [6, 18]]);
+    expect([...AGENT_NOT_EVALUATED.matchAll(/(\d+) von (\d+) Läufen/g)].map((m) => [Number(m[1]), Number(m[2])])).toEqual(counts);
   });
 });

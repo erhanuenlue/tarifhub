@@ -3646,7 +3646,7 @@ def _evidence_ranks(positions: list[str], inputs: dict) -> evidence_answer.Searc
 
 
 def _stored_approvals() -> Path:
-    """The approvals file in effect, as the evidence answer reads it (_evidence_approvals)."""
+    """The first approvals file, as the evidence answer reads it (_evidence_approvals): it decides what a stored run shows."""
     return Path(os.environ.get("TARIFHUB_EVIDENCE_APPROVALS") or _EVIDENCE_APPROVALS)
 
 
@@ -3661,7 +3661,7 @@ def stored_run_list() -> JSONResponse:
     shown, withheld (a commentary sentence no longer approved), changed (a file differs from its
     pin) or unreadable (not the shape of that day)."""
     try:
-        return JSONResponse(stored_runs.listing(_stored_approvals()))
+        return JSONResponse(stored_runs.listing(_stored_approvals(), _evidence_approvals))
     except stored_runs.Unreadable as exc:
         raise _Refusal(503, "Gespeicherte Läufe nicht lesbar", f"the list of pinned files: {exc}") from exc
 
@@ -3675,7 +3675,7 @@ def stored_run(cell: Annotated[str, PathParam(pattern=r"^[PV]\d{2}$")]) -> JSONR
     """The run's row and, when it is shown, its bodies: each evidence answer with mode "Wiedergabe",
     a comparison run with ``replay: true``, every other key and value as its file holds it."""
     try:
-        found = stored_runs.run(cell, _stored_approvals())
+        found = stored_runs.run(cell, _stored_approvals(), _evidence_approvals)
     except stored_runs.Unreadable as exc:
         raise _Refusal(503, "Gespeicherte Läufe nicht lesbar", f"the list of pinned files: {exc}") from exc
     if found is None:
