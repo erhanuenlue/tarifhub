@@ -5,7 +5,8 @@ Antworten keinen Mangel.»
 
 **Das gehört immer dazu:** Die Antworten sind bewusst ausgewählt. Beurteilt hat sie eine einzige Person, Erhan Ünlü. Er ist der Autor des Projekts, hat die gezeigten
 Sätze selbst freigegeben und kannte ab der zweiten Runde den Befund. Es geht um ein einziges Paar von Fassungen der Analysenliste. Über alle 174 Positionen
-sagen diese Zahlen nichts.
+sagen diese Zahlen nichts. Die sechs neu gezeigten sind zwei Gruppen mit eigenem Nenner: 5 von 5 und 1 von 1. Dort bekam jede der drei Fragen ein «ja». Zu einer dieser Antworten, 1314.00,
+schrieb er trotzdem eine Bemerkung zu einem fehlenden Bezug ([Runde 3](#runde-3)).
 
 ## Worum es geht
 
@@ -77,6 +78,8 @@ Der Hinweis zu 6299.50 ist keine Antwort. Er steht bei der Liste der Positionen 
 
 **Die Regel zum Aufhören** bestätigte Erhan am 25. Dezember 2026 um 00:45 Uhr, nach Runde 1, vor der ersten Korrektur und vor Runde 2: Was falsch oder irreführend ist, wird immer
 korrigiert und neu beurteilt. Fehlt eine wichtige Aussage, wird sie ergänzt. Was nur die Darstellung betrifft, wird eine dokumentierte Grenze. Runde 3 war die letzte geplante.
+Die Uhrzeit ist Erhans Angabe, keine Datei im Repository hält sie fest. Dasselbe gilt dafür, dass Ziehung, Gruppen und Auswertung vor der jeweiligen Korrektur feststanden: Die Ziehungen tragen nur
+ihr Datum.
 
 Die 15 Arten sind sehr verschieden gross. Die letzte Spalte zählt, wie viele der 170 Positionen zu jeder gehören:
 

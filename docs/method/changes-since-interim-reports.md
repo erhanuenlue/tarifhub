@@ -77,6 +77,8 @@ Against E1: Erhan's ratings of 20 answers, one per question (16 `ja`, 4 `teilwei
 | jev (`jev-1.14.0`) | typed | 12 of 20 (0.60) | 0.26 | 0 of 20 | 4 of 20 (5 of 20 when `pruefen` counts) | no: kappa |
 | luna (`gpt-6-luna`) | typed | 8 of 20 (0.40) | 0.13 | 0 of 20 | 4 of 20 | no: kappa |
 
+*Added on 26 December 2026:* the raw agreement with E1 is 0.90 for astra and 0.80 for carbon, which gave no judgement on two of the 20 answers, and a margin this small is not interpreted ([40 sentences, in German](../evidence/2026-12-26-forty-sentences/README.md)): only astra meets the threshold, that it is the better judge does not follow, and E1 rates whole answers, for which Erhan's own deviation was not measured.
+
 **When a judge accepts an unsupported answer.** No judge said `ja` to a planted error. With `teilweise` counted as acceptance, as ADR-036 counts it, astra accepted 2 of 20, jev and luna 4 of 20 each and carbon 0 of 17 (its three calls that hit the output allowance have no judgement). ADR-036 names ten cases in which a judge can accept an unsupported answer, for example a claim its citation supports but another passage or a later edition overrides, or an allowed open point filled with a reason no source gives; the control measures planted errors of such kinds, not each case on its own.
 
 ### Product judges

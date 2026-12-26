@@ -64,7 +64,7 @@ A judge meets the thresholds with kappa against E1 of at least 0.6 and false acc
 | jev | 0.26 | 0.00 | 0.20 | no: kappa | no: kappa |
 | luna | 0.13 | 0.00 | 0.20 | no: kappa | no: kappa |
 
-**Qualifying judge: astra, under both readings.** The other three fail on kappa alone; their control rates are within 0.2 (0.20 meets "at most 0.2"). astra's 0.69 rests on 20 answers rated by one person (section 8). *Added on 26 December 2026:* the raw agreement with the reference is 0.90 for astra and 0.80 for carbon, which gave no judgement on two of the 20 answers, and a margin this small is not interpreted since Erhan judged 32 statements a second time and 9 verdicts fell differently ([40 sentences, in German](2026-12-26-forty-sentences/README.md)): only astra meets the threshold, that it is the better judge does not follow, and the reference rates whole answers, for which his own deviation was not measured.
+**Qualifying judge: astra, under both readings.** The other three fail on kappa alone; their control rates are within 0.2 (0.20 meets "at most 0.2"). astra's 0.69 rests on 20 answers rated by one person (section 8).
 
 ## 4. Scores per variant
 
@@ -153,7 +153,7 @@ After E1 was registered, Erhan rechecked answer X58 of the main packet, which is
 ## 8. Limits
 
 - **n = 20 each.** One answer moves raw agreement against E1 by 5 points and a control false-acceptance rate by 5 points (more when judgements are missing). Kappa on 20 answers with 16 `ja` has a wide interval. The 20 questions come from five families that share their evidence, five independent units (ADR-036). The thresholds are a reporting flag (ADR-036), not a validation.
-- **One human rater.** E1 is one person, the project's author, who also wrote the control answers. This page reports no inter-rater agreement; a judge's agreement with E1 is agreement with one reading.
+- **One human rater.** E1 is one person, the project's author, who also wrote the control answers. There is no inter-rater agreement; a judge's agreement with E1 is agreement with one reading.
 - **Author-made errors.** The control answers were written by the author to be wrong in a known way. The rates measure how often a judge accepts these planted errors, not how often it accepts a wrong answer in ordinary operation; that needs an independent sample of ordinary answers. The control has no correct answers mixed in, so it measures false acceptance only, not false rejection.
 - **E1 holds no `nein`.** False acceptance against E1 is undefined; the control is the only measure of it, on different answers than E1.
 - **Variant C ran the regex arm.** A deviation from interim reports 1 and 3, which describe C as the agent with a LoRA adapter. C's verdicts describe the bounded agent with records that the deterministic regex arm wrote into its context: positions found by their written codes, TP values only from "von X auf Y" in a one-code sentence, no kind of change ([ADR-034](../adr/034-change-extractor.md)). They say nothing about the trained extractor, about H2 or about whether a LoRA adapter helps the agent: the variant C of interim reports 1 and 3, the agent with a LoRA adapter, was not run in Z4. C's last place in section 4 is a result of the agent with regex records.

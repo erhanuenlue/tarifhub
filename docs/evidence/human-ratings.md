@@ -68,7 +68,7 @@ Nachweis, und die feste Reihenfolge bleibt die Vorgabe. Das stand vor der ersten
 **Die Antworten des Produkts las Erhan an einer Stichprobe in drei Runden.** «In der zweiten Runde fehlten bei zehn Antworten zwei Sätze des BAG. Nach der
 Korrektur fand Erhan dort keine Lücke mehr, und auch an sechs neu gezeigten Antworten keinen Mangel.» (Einträge 39, 40 und 42, die sechs Antworten vom Vortag in Eintrag 38.)
 Die Antworten sind bewusst ausgewählt, und beurteilt hat sie der Autor, der die Sätze selbst freigab und ab der zweiten Runde den Befund kannte. Es geht um ein Paar von Fassungen.
-Über die 174 Positionen sagt das nichts. Jede Runde mit seinen Worten steht auf der [Evidenzseite](2026-12-26-product-answers/README.md).
+Über die 174 Positionen sagt das nichts. Die sechs sind zwei Gruppen mit eigenem Nenner, 5 von 5 und 1 von 1, jede Antwort mit dreimal «ja». Zu 1314.00 schrieb er trotzdem eine Bemerkung (Eintrag 42). Jede Runde mit seinen Worten steht auf der [Evidenzseite](2026-12-26-product-answers/README.md).
 
 **Kleine Abstände zwischen Prüfmodellen werden nicht gedeutet.** Am 26. Dezember beurteilte Erhan 32 Sätze aus Eintrag 14 ein zweites Mal (Eintrag 43). «Bei 32 wiederholten Sätzen
 fiel das Urteil 23-mal gleich aus und 9-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, werden nicht gedeutet.» So verlangt es die Regel, die vorher feststand.
@@ -1224,7 +1224,8 @@ Erhan.
 ### 41 · Freigabebogen zu den fehlenden Sätzen (25. Dezember 2026)
 
 - **Datei:** [die Fragen](2026-12-25-second-round-fixes/fragen-48b.json), [seine Antworten, unverändert](2026-12-25-second-round-fixes/antworten-48b.json),
-  [seine Nachricht im Wortlaut](2026-12-25-second-round-fixes/nachricht-48b.md) und die [Evidenzseite](2026-12-25-second-round-fixes.md). Bogen `ergaenzung-bd2b797d3054`.
+  [seine Nachricht im Wortlaut](2026-12-25-second-round-fixes/nachricht-48b.md) und die [Evidenzseite](2026-12-25-second-round-fixes.md). Bogen `ergaenzung-bd2b797d3054`. Die Dateien liegen dort seit dem 25. Dezember.
+  Die der Nachricht trägt zusätzlich eine Titelzeile, die nicht von ihm stammt, und eine Leerzeile weniger, der Wortlaut ist gleich.
 - **Umfang:** 17 Fragen zu 162 Positionen. 16 Fragen legten je einen Satz oder eine Fussnote des Kommentars vor, 1 eine Wahl der Darstellung.
 - **Kriterien:** Darf dieser Satz in dieser Rolle bei diesen Positionen erscheinen? Bei Frage Q5 wählte er zwischen zwei Fassungen.
 - **Ergebnis:** 4 ja, 12 nein, 1 Wahl der Darstellung. «ja» sind Q1, Q2, Q13 und Q16. Bei Q5 wählte er Fassung A: Jeder freigegebene Satz steht in einer eigenen Karte, in der Reihenfolge des Originals. 15 der 17 Antworten

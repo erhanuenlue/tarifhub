@@ -1140,6 +1140,7 @@ def entry_40():
     yield SECTION, f"von «nein» auf «ja» bei {module.listed(moved['nein_zu_ja'])}, und von «ja» auf «nein» bei {module.listed(moved['ja_zu_nein'])}"
     yield SECTION, f"bei genau {len(c['places']['two_sentences'])} Positionen"
     same("the opening: ten answers without two sentences", (len(no), module.lead_holds(c)), (10, True))
+    yield SECTION, f"aus den vier Arten mit zusammen {sum(c['of_kind'].values())} Positionen"
     yield OPENING, module.LEAD
     before = judged_answers("round-1")[0]
     same("entry 40: four answers with the words of round 1", sum(answers[n]["sha256"] == before[n]["sha256"] for n in before), 4)
@@ -1155,6 +1156,9 @@ def entry_41():
     yield SECTION, f"«ja» sind {', '.join(n for n, a in answers.items() if a['wahl'] == 'ja').replace(', Q16', ' und Q16')}"
     yield SECTION, f"{sum(bool(q['satz']) for q in questions.values())} Fragen legten je einen Satz"
     yield SECTION, f"{sum(bool(a['bemerkung']) for a in answers.values())} der {len(answers)} Antworten"
+    title = text(SECOND / "nachricht-48b.md").split("\n", 1)[0]
+    same("entry 41: the title line of the message file", title.startswith("# Nachricht von Erhan zum Bogen 48b"), True)
+    yield SECTION, "trägt zusätzlich eine Titelzeile, die nicht von ihm stammt"
     status = Counter(r["status"] for r in data(SECOND / "approvals.json")["rows"] if r["sheet"] == "ergaenzung-bd2b797d3054")
     yield SECTION, f"{status['approved']} Zeilen aus Satz und Position freigegeben, {status['nicht zeigen']} abgelehnt"
     yield SECTION, f"{data(SECOND / 'display.json')['differ']} der 174 Antworten änderten sich"
@@ -1184,6 +1188,8 @@ def entry_42():
     _, c = recount_of(ANSWERS / "scripts/recount.py")
     yield SECTION, f"{len(c['places']['notes'])} Positionen und am Paar 1368.00 mit 4700.00"
     yield SECTION, read_today("round-3")
+    five, one_more = (f"{groups[g]['korrekt']} von {groups[g]['of']}" for g in ("new", "lowered"))
+    yield OPENING, f"zwei Gruppen mit eigenem Nenner, {five} und {one_more}, jede Antwort mit dreimal «ja»"
     before = judged_answers("round-2")[0]
     again = [n for n in answers if n in before]
     same("entry 42: twelve answers of entry 40, all with new words", (len(again), sum(answers[n]["sha256"] == before[n]["sha256"] for n in again)), (12, 0))

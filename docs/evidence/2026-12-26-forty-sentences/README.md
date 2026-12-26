@@ -1,23 +1,17 @@
 # 40 Sätze, davon 32 zum zweiten Mal
 
+Erhans Urteile sind der Massstab, an dem das Projekt seine Prüfmodelle misst. Hier beurteilte er einen Teil derselben Sätze ein zweites Mal.
+
 **23 von 32 wiederholten Sätzen beurteilte Erhan am 26. Dezember 2026 gleich wie am 19. Dezember**, in der Unterscheidung «belegt» gegen «nicht voll belegt» (95-Prozent-Intervall
 nach Wilson: 55 bis 84 Prozent). Die Schwelle der Regel war 28. Sie ist nicht erreicht, darum gilt der zweite Entscheid der Regel:
 
 > «Bei 32 wiederholten Sätzen fiel das Urteil 23-mal gleich aus und 9-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, werden nicht
 > gedeutet.»
 
+**Direkt dazu gehört:** Der zweite Bogen zeigte mehr als der erste. Was das für die Zahl heisst, steht gleich nach der Tabelle unter
+[Abweichung vom Plan](#abweichung-vom-plan-der-zweite-bogen-zeigte-mehr-als-der-erste).
+
 Die ersten Urteile gelten weiter. Kein Bogen, keine Freigabe und keine Messung wird rückwirkend geändert.
-
-## Worum es geht
-
-Die Vergleichsseite des Produkts zeigt Sätze, die ein Sprachmodell geschrieben hat. Prüfmodelle entscheiden vorher, ob die zitierte Stelle im Kommentar des Bundesamts für Gesundheit (BAG)
-den Satz trägt. Wie gut sie das tun, misst das Projekt an Urteilen von Erhan. Diese Seite fragt: Kommt er bei demselben Satz und demselben Auszug später zum selben Urteil?
-
-32 der 40 Sätze hatte er am 19. Dezember schon beurteilt ([Eintrag 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). 14 waren dort «belegt», 14 «teilweise» und 4
-«nicht belegt». Die anderen 8 hatte das Produkt damals zurückgehalten, sie waren noch nie beurteilt. Er wusste, dass ein Teil schon beurteilt war, aber nicht, welche Sätze und wie viele. Frage, Auswahl,
-Auswertung und Entscheid standen in der [Regel](regel.md) fest, bevor die Sätze gezogen waren. Die Regel ist unverändert, jede Angabe darin hat den Stand vom 25. Dezember 2026.
-
-## Erstes gegen zweites Urteil
 
 <!-- recount: verdicts -->
 
@@ -62,6 +56,15 @@ etwas anderes: Das Zitat liess offen, wer eine Medienmitteilung herausgab. Auf d
 **Was das heisst:** In der Zahl 23 von 32 steckt beides, ein zweites Urteil über denselben Satz und das, was der zweite Bogen zusätzlich zeigte. Mit diesen Daten lässt es sich nicht trennen, denn der Bogen hielt nicht
 fest, bei welchen Sätzen die Seite aufgeklappt war. Der Entscheid nach der Regel bleibt darum unverändert.
 
+## Worum es geht
+
+Die Vergleichsseite des Produkts zeigt Sätze, die ein Sprachmodell geschrieben hat. Prüfmodelle entscheiden vorher, ob die zitierte Stelle im Kommentar des Bundesamts für Gesundheit (BAG)
+den Satz trägt. Wie gut sie das tun, misst das Projekt an Urteilen von Erhan. Diese Seite fragt: Kommt er bei demselben Satz und demselben Auszug später zum selben Urteil?
+
+32 der 40 Sätze hatte er am 19. Dezember schon beurteilt ([Eintrag 14](../human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)). 14 waren dort «belegt», 14 «teilweise» und 4
+«nicht belegt». Die anderen 8 hatte das Produkt damals zurückgehalten, sie waren noch nie beurteilt. Er wusste, dass ein Teil schon beurteilt war, aber nicht, welche Sätze und wie viele. Frage, Auswahl,
+Auswertung und Entscheid standen in der [Regel](regel.md) fest, bevor die Sätze gezogen waren. Die Regel ist unverändert, jede Angabe darin hat den Stand vom 25. Dezember 2026.
+
 ## Was für die Prüfmodelle folgt
 
 Der Entscheid betrifft vier Stellen, die Prüfmodelle auswählen oder nennen und bei denen die Abstände kleiner sind als 9 von 32. Jede Wahl folgte einer Regel oder Schwelle, die vor der Messung feststand. Nichts wird
@@ -69,7 +72,8 @@ zurückgenommen, und keine Zahl ändert sich. An jeder Stelle steht ein datierte
 
 - [die Wahl der Prüfmodelle vom 14. Dezember](../2026-12-14-claim-verifier-calibration.md#decision-left-to-erhan)
 - [die zweite Prüfung vom 17. Dezember](../2026-12-17-judge-v2-evaluation.md), dort in der Notiz ganz oben, weil die Seite darunter eingefroren ist
-- [die Schwellen im geschützten Test Z4](../2026-12-11-z4-primary-run.md#3-the-thresholds-of-adr-036)
+- [die vier Prüfmodelle im geschützten Test Z4](../../method/changes-since-interim-reports.md#the-four-z4-judges). Der Satz steht dort und nicht auf der [Z4-Seite](../2026-12-11-z4-primary-run.md), weil die Konsole deren Prüfsumme
+  festhält
 - [die Übersicht der Prüfmodelle gegen Erhan](../../method/changes-since-interim-reports.md#evaluators-against-erhan)
 
 ## Erhans fünf Empfehlungen und das Produkt heute

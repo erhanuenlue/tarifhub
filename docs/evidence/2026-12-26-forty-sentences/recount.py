@@ -100,6 +100,23 @@ def withheld_with_two_back(second: dict[str, str]) -> dict:
     return {"before": (count(without), len(without)), "after": (count([*without, "w06", "w17"]), len(without) + 2), "main": (count(rows), len(rows)), "w17": said["w17"], "w06": said["w06"]}
 
 
+def margins() -> dict[str, int]:
+    """The largest gap between the sets of 14 December in errors, and between V1a to V2b in any cell of the table by statement of 17 December."""
+
+    def rows(name: str, head: str) -> list[list[str]]:
+        """The rows of the one table with this heading."""
+        (table_,) = [part for part in (EVIDENCE / name).read_text(encoding="utf-8").split("\n\n") if part.startswith(head)]
+        return [[c.strip(" *") for c in ln.split("|")[1:-1]] for ln in table_.splitlines()[2:]]
+
+    errors = [int(r[1].split()[0]) for r in rows("2026-12-14-claim-verifier-calibration.md", "| Set | Errors | T confirmed | T unconfirmed |")]
+    cells: dict[tuple, list[int]] = {}
+    for sheet, route, variant, *found in rows("2026-12-17-judge-v2-evaluation.md", "| Set | Route | Variant | False releases | False withholdings |"):
+        for column, cell in enumerate(found[:2]) if variant != "V0" else ():
+            cells.setdefault((sheet, route, column), []).extend(int(n) for n in cell.split(" of ")[0].split(" / "))
+    same("the cells of the four variants", (len(errors), len(cells)), (7, 8))
+    return {"sets": max(errors) - min(errors), "variants": max(max(v) - min(v) for v in cells.values())}
+
+
 def counted() -> dict:
     r, texts = result(), {s["id"]: s["satz"] for s in load(HERE / "saetze.json")}
     first = {i: v["erstes"] for i, v in load(HERE / "schluessel.json")["saetze"].items()}
@@ -196,6 +213,16 @@ def differences() -> list[str]:
             out.append(f"README.md: the table «{name}» differs from the files")
     said = " ".join(page.replace("\n> ", " ").split())
     out += [f"README.md does not say «{p}»" for p in sentences if p not in said]
+    first = page.index("\n## ") + 1  # nothing but the table and its points stands between the decision and the deviation from the plan
+    if not page[first:].startswith("## Abweichung vom Plan: ") or "**Direkt dazu gehört:** Der zweite Bogen zeigte mehr als der erste." not in page[:first]:
+        out.append("README.md: the deviation from the plan does not follow the decision")
+    gap = margins()
+    for name, phrase in (
+        ("2026-12-14-claim-verifier-calibration.md", f"the sets are at most {gap['sets']} errors in 166 statements apart"),
+        ("2026-12-17-judge-v2-evaluation.md", f"S2 and S3 by itself, and on each route, the four variants V1a to V2b are at most {gap['variants']} statements apart in any cell of the table by statement"),
+    ):
+        if phrase not in " ".join((EVIDENCE / name).read_text(encoding="utf-8").split()):
+            out.append(f"{name} does not say «{phrase}»")
     other = " ".join((EVIDENCE / "2026-12-26-reversed-meaning.md").read_text(encoding="utf-8").split())
     out += [f"2026-12-26-reversed-meaning.md does not say «{p}»" for p in elsewhere if p not in other]
     if (HERE / "SHA256SUMS").read_text(encoding="utf-8") != sums():

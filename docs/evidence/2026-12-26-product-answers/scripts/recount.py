@@ -75,7 +75,8 @@ def answers_of(folder: Path, name: str, groups: dict[str, list[str]]) -> dict[st
     out = {}
     for n in expected:
         held = export["answers"][n]
-        if name != "24-december" and held["hash"] != hashes[n]:
+        # the six of 24 December carry no hash of their own: there the time of the mark has to lie before the export
+        if held.get("hash", hashes[n] if name == "24-december" else None) != hashes[n] or held["zeit"] > export["exported"]:
             raise Wrong(f"{name}: {n} is not the answer of this round")
         asked = MARKS[:1] if name == "24-december" and n in ELSEWHERE else MARKS
         said = {m: held.get(m) for m in MARKS}
@@ -179,6 +180,11 @@ def counted(folder: Path = FOLDER) -> dict:
     same("round-3: how many of these positions he had never been shown", third["nie_gezeigt"], len(set(where["two_sentences"]) - set(no)))
     kinds = load(folder, "round-1/draw.json")["picked"]
     same("round-1: every kind has one answer, and the kinds hold the 170 positions", (len(kinds), sum(k["group_size"] for k in kinds)), (15, 170))
+    unseen = load(folder, "round-2/draw.json")["unseen"]
+    of_kind = {p["kind_of"]: p["group_size"] for p in unseen}  # the kinds the five of round 2 were drawn from
+    same("round-2: the kinds of the draw are those of round 1", of_kind, {k["position"]: k["group_size"] for k in kinds if k["position"] in of_kind})
+    sheet = [json.loads((EVIDENCE / f"2026-12-25-second-round-fixes/{n}-48b.json").read_text(encoding="utf-8")) for n in ("fragen", "antworten")]
+    said = [a["wahl"] for a in sheet[1]["answers"].values()]
     today = load(folder, "same-today.json")
     seen = {}
     for name, held in rounds.items():
@@ -188,7 +194,8 @@ def counted(folder: Path = FOLDER) -> dict:
             for n in found[state]:
                 if seen.setdefault((n, held["answers"][n]["sha256"]), state) != state:
                     raise Wrong(f"same-today.json says both of {n}")
-    return {"rounds": rounds, "turned": turned, "kinds": kinds, "places": where, "today": today, "unseen": load(folder, "round-2/draw.json")["unseen"], "third": third["ziehung"]}
+    return {"rounds": rounds, "turned": turned, "kinds": kinds, "places": where, "today": today, "unseen": unseen, "of_kind": of_kind,
+            "sheet": {"sentences": sum(bool(q["satz"]) for q in sheet[0]["questions"]), "ja": said.count("ja"), "nein": said.count("nein")}}
 
 
 # --- the page -------------------------------------------------------------------------------------------
@@ -297,11 +304,32 @@ LEAD = "«In der zweiten Runde fehlten bei zehn Antworten zwei Sätze des BAG. N
 
 
 def lead_holds(c: dict) -> bool:
-    """The first sentence of the page: ten incomplete in round 2, none of them in round 3, and nothing amiss at the six new ones."""
+    """The first sentence of the page: ten incomplete in round 2, none of them in round 3, and «ja» three times at the five and at the one never shown."""
     two, three = c["rounds"]["round-2"], c["rounds"]["round-3"]
-    six = [three["answers"][n] for n in (*three["names"]["new"], *three["names"]["lowered"])]
     ten = [n for n, a in two["answers"].items() if a["vollstaendig"] == "nein"]
-    return (len(ten), len(six)) == (10, 6) and all(three["answers"][n]["vollstaendig"] == "ja" for n in ten) and all(a[m] == "ja" for a in six for m in MARKS)
+    sizes = [len(ten), *(three["groups"][g]["of"] for g in ("new", "lowered"))]
+    yes = all(three["groups"][g][m] == three["groups"][g]["of"] for g in ("new", "lowered") for m in MARKS)
+    return sizes == [10, 5, 1] and yes and all(three["answers"][n]["vollstaendig"] == "ja" for n in ten)
+
+
+def phrases(c: dict) -> list[str]:
+    """The counted sentences of README.md outside its tables."""
+    three, where = c["rounds"]["round-3"], c["places"]
+    word = {4: "vier", 12: "zwölf"}
+    kinds, sizes = c["kinds"], c["of_kind"]
+    new, lowered = (f"{three['groups'][g]['brauchbar']} von {three['groups'][g]['of']}" for g in ("new", "lowered"))
+    return [
+        f"zwei Gruppen mit eigenem Nenner: {new} und {lowered}",
+        f"Dazu kamen {len(kinds)} andere, je eine für jede Art der Änderung unter den übrigen {sum(k['group_size'] for k in kinds)} Positionen",
+        f"aus den {word[len(sizes)]} Arten mit zusammen {sum(sizes.values())} Positionen",
+        f"{len(three['answers'])} Antworten in {word[len(three['groups'])]} Gruppen",
+        f"aus denselben {len(where['two_sentences'])} Positionen wie die zehn",
+        f"Die {len(kinds)} Arten sind",
+        f"Eine Art mit {max(k['group_size'] for k in kinds)} Positionen",
+        f"bei genau den {len(where['two_sentences'])} Positionen, die Fussnote 1",
+        f"{c['sheet']['sentences']} Sätze und Fussnoten der zitierten Abschnitte vor",
+        f"Er gab {word[c['sheet']['ja']]} frei, lehnte {word[c['sheet']['nein']]} ab",
+    ]
 
 
 def sums(folder: Path) -> str:
@@ -325,6 +353,8 @@ def differences(folder: Path = FOLDER) -> list[str]:
             out.append(f"README.md: the part «{name}» differs from the exports")
     if not lead_holds(c) or LEAD not in " ".join(page.split()):
         out.append("README.md: the first sentence does not hold or is not there")
+    said = " ".join(page.split())
+    out += [f"README.md does not say «{p}»" for p in phrases(c) if p not in said]
     listed_sums = folder / "SHA256SUMS"
     if listed_sums.exists() and listed_sums.read_text(encoding="utf-8") != sums(folder):
         out.append("SHA256SUMS differs from the files")

@@ -98,6 +98,15 @@ class WhatTheFilesSay(Copy):
         self.change("round-3/export.json", lambda held: held["answers"].update({"1374.00": other}))
         self.refused("1374.00")
 
+    def test_an_answer_of_round_1_among_the_six_of_24_december(self):
+        """The six carry no hash in their export. An answer of a later round does, or was judged after that export."""
+        other = json.loads((self.folder / "round-1/export.json").read_text(encoding="utf-8"))["answers"]["1012.00"]
+        for name, entry in (("with its hash", other), ("without it", {k: v for k, v in other.items() if k != "hash"})):
+            with self.subTest(name):
+                self.setUp()
+                self.change("24-december/export.json", lambda held, entry=entry: held["answers"].update({"1012.00": entry}))
+                self.refused("1012.00")
+
     def test_an_answer_that_this_round_did_not_show(self):
         other = json.loads((self.folder / "round-2/export.json").read_text(encoding="utf-8"))["answers"]["1474.10"]
         self.change("round-3/export.json", lambda held: held["answers"].update({"1474.10": other}))
@@ -127,9 +136,18 @@ class TheEarlierCount(unittest.TestCase):
         self.assertEqual({n: a["bemerkung"] for n, a in rounds["round-2"]["answers"].items() if a["bemerkung"]}, {n: v["begruendung"] for n, v in second["nein"].items()})
 
 
-class ThePage(unittest.TestCase):
+class ThePage(Copy):
     def test_it_agrees_with_the_files(self):
         self.assertEqual(recount.differences(), [])
+
+    def test_a_changed_number_in_a_sentence(self):
+        page = self.folder / "README.md"
+        text = page.read_text(encoding="utf-8")
+        for right, wrong in (("131 Positionen", "132 Positionen"), ("5 von 5 und 1 von 1", "6 von 6")):
+            with self.subTest(right):
+                self.assertIn(right, text)
+                page.write_text(text.replace(right, wrong), encoding="utf-8")
+                self.assertNotEqual(recount.differences(self.folder), [])
 
     def test_no_percentage_stands_in_the_counted_parts(self):
         for name, part in recount.parts(recount.counted()).items():
