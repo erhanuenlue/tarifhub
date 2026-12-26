@@ -144,7 +144,7 @@ and restart the API. Any other tag is your own experiment.
 
 **Why this model.** Erhan decided on 24 December 2026 to change from `qwen3:4b-instruct-2507-q4_K_M` if the larger model held four limits fixed
 before the runs, and it did ([measurement](../evidence/2026-12-24-local-model-switch.md)). On a MacBook Pro with M1 Pro and 32 GB its 31
-answers on the comparison page took a median of 58.2 s and at most 110.5 s with the source check and without V1b, which comes on top; the agent step on the product page took a median of 12.8 s and at most 44.2 s. In the
+answers on the comparison page took a median of 58.2 s and at most 110.5 s with the source check and without V1b, which comes on top (added on 26 December 2026: with both checks on, one question took 83.1 s with the model not loaded and 51.1 s right after, one run each, [measurement](../evidence/2026-12-26-model-traces/README.md)); the agent step on the product page took a median of 12.8 s and at most 44.2 s. In the
 one run with «Modell ordnet» it returned no complete reordering, and the page kept the fixed order. Asked once each on 26 December, it gave a complete one for 4700.00 and
 none for 1368.00 and the pair ([comparison](../evidence/2026-12-26-model-order/README.md)).
 

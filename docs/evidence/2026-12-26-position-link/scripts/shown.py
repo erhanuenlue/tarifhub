@@ -1,12 +1,15 @@
-"""The table of the evidence page: of the statements as they were shown, how many have a line that names a link, only lines
-«findet der Code … nicht», or no line because no passage stands beside them. No model call.
+"""The table of the evidence page: statements by what their lines say, how many have a line that names a link, only lines
+«findet der Code … nicht», or no line because no passage stands beside them. The rows of 24 December hold only statements that were
+shown. The row of 15 to 20 December also holds statements that were withheld, and the last two rows hold the test statements of the
+measurement of reversed meanings. No model call.
 
     scripts/analyst python docs/evidence/2026-12-26-position-link/scripts/shown.py          # writes shown.json, prints the rows
     scripts/analyst python docs/evidence/2026-12-26-position-link/scripts/shown.py --check  # exit 1 when file or page differ
 
-recount.py counts lines over the citations the model gave. The page shows a line only for what the release gate left beside a
-statement: a statement the code confirmed at the amendment can lose its passage there. So the runs of 24 December are read
-here from what their response showed (``shown``).
+recount.py counts statements too and, under ``lines``, each position asked about separately. For the runs of 24 December it takes the
+passages the model itself cited and counts the withheld statements in rows of their own. The page shows a line only for what the release
+gate left beside a statement: a statement the code confirmed at the amendment can lose its passage there. So the runs of 24 December are
+read here from what their response showed (``shown``).
 """
 
 from __future__ import annotations

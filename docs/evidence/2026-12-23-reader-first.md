@@ -163,6 +163,9 @@ PR #261.
 | Der Hinweis auf Vorbehalte sagt nicht, ob wirklich einer in der Vorgeschichte steht. | nicht geändert, siehe Grenzen |
 | Nachprüfung: Die Vergütung wiederholt 21.6 und 16.6 ohne eigene Kennungen. | nicht geändert, siehe Grenzen |
 
+*Nachtrag vom 26. Dezember 2026, aus dem Pull Request:* Der erste Punkt galt als P1, die anderen als P2. `8d4a0710` ist der erste Commit mit dem neuen Aufbau, `2f6516ae` die Korrektur. Die zwei letzten Punkte ordnete Erhan am
+23. Dezember als dokumentierte Grenze ein. Danach kam nur diese Dokumentation mit seinem Urteil. Auf `main` steht alles als ein Commit, `a33395a7`.
+
 Diese Seite und Erhans neues Urteil waren nicht Teil der Prüfung.
 
 ## Wiederholen

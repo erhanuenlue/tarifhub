@@ -1,0 +1,59 @@
+[
+ {
+  "schema": "sample-174-round-3/1",
+  "gezogen": "2026-12-25",
+  "saat": "12de416cfec5b7e20a7fbb5cc25f6d01",
+  "nie_gezeigt": 122,
+  "ziehung": [
+   {
+    "position": "6286.60",
+    "regel": "Art mit 120, Verweis allgemein",
+    "gezogen_aus": 72,
+    "fassung": "allgemein"
+   },
+   {
+    "position": "6203.56",
+    "regel": "Art mit 120, Verweis HDS mit Ziffer",
+    "gezogen_aus": 1,
+    "fassung": "HDS mit Ziffer"
+   },
+   {
+    "position": "6285.56",
+    "regel": "Art mit 120, Verweis HDS ohne Ziffer",
+    "gezogen_aus": 44,
+    "fassung": "HDS ohne Ziffer"
+   },
+   {
+    "position": "6272.56",
+    "regel": "Art mit 7",
+    "gezogen_aus": 5,
+    "fassung": "HDS mit Ziffer"
+   },
+   {
+    "position": "6246.56",
+    "regel": "beliebig aus den übrigen",
+    "gezogen_aus": 118,
+    "fassung": "HDS ohne Ziffer"
+   }
+  ]
+ },
+ {
+  "schema": "sample-174-round-3-d/1",
+  "gezogen": "2026-12-25",
+  "saat": "85f7c1b8d7251255c068d5beeb32968d",
+  "ziehung": [
+   {
+    "ziffer": "2.4",
+    "position": "1314.00",
+    "gezogen_aus": 9,
+    "gilt_nur_wenn": "48b die Anzeige dieser Position ändert"
+   },
+   {
+    "ziffer": "4.1",
+    "position": "6107.35",
+    "gezogen_aus": 14,
+    "gilt_nur_wenn": "48b die Anzeige dieser Position ändert"
+   }
+  ]
+ }
+]

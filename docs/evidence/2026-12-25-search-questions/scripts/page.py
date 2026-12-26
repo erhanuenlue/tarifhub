@@ -203,7 +203,7 @@ class Page:
             "not_named": "Position für die Regel gar nicht genannt",
         }
         rows = [
-            (label, ", ".join(look["groups"][g]), len(look["groups"][g]), *(look["ways"][w][g]["complete"] for w in ("S5", "S10", "R5", "N")))
+            (label, ", ".join(look["groups"][g]), look["ways"]["S10"][g]["questions"], *(look["ways"][w][g]["complete"] for w in ("S5", "S10", "R5", "N")))
             for g, label in labels.items()
         ]
         bare = self.r["bare_question_H"]
@@ -270,7 +270,7 @@ class Page:
         """The first run beside the repeated one."""
         two = self.after["two_runs"]
         return (
-            f"Beide Läufe stellten dieselben {two['searches']} Suchen. Bei {two['same_order']} von {two['searches']} ist die Reihenfolge gleich, bei {two['same_scores']} von {two['searches']} sind es "
+            f"Auch das wurde erst nach dem Lauf verglichen und entscheidet nichts: Beide Läufe stellten dieselben {two['searches']} Suchen. Bei {two['same_order']} von {two['searches']} ist die Reihenfolge gleich, bei {two['same_scores']} von {two['searches']} sind es "
             "auch die Punkte. Der erste Lauf liegt als [rankings-first-run.json](rankings-first-run.json) daneben."
         )
 

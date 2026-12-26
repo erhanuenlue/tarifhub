@@ -79,3 +79,6 @@ Nach dem Commit `482968ef` und dem Merge von `main` (`39821915`, #225), lokal:
 Nicht gelaufen in dieser Runde: die volle Python-Suite. Kein Python-Modul unter `tools/` oder `services/` hat sich geändert;
 `proof/six_hashes.py` liegt unter `docs/` und gehört zu keiner Suite. Den CI-Lauf dieses Commits nennen der PR-Text und der
 Schlussbericht.
+
+*Nachtrag vom 26. Dezember 2026, aus dem PR-Text:* Der Commit dieser Runde ist `b06688db`. Sein CI-Lauf 50643623328 bestand alle acht Prüfungen: 4712 Tests der Kommentar-Suite, in der Konsole 320 Tests mit
+Vitest und 115 mit Playwright, dort 28 übersprungen.

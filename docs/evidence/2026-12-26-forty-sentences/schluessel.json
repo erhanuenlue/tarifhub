@@ -1,0 +1,170 @@
+{
+ "saat": "bogen-40-2026-12-25",
+ "frei": {
+  "teilweise": 27,
+  "belegt": 28,
+  "nicht belegt": 4
+ },
+ "saetze": {
+  "s01": {
+   "quelle": "Z17",
+   "erstes": "teilweise"
+  },
+  "s02": {
+   "quelle": "ca-20261219T000705Z-728c6828#1",
+   "erstes": null
+  },
+  "s03": {
+   "quelle": "Z62",
+   "erstes": "belegt"
+  },
+  "s04": {
+   "quelle": "Z23",
+   "erstes": "teilweise"
+  },
+  "s05": {
+   "quelle": "Z01",
+   "erstes": "teilweise"
+  },
+  "s06": {
+   "quelle": "Z27",
+   "erstes": "teilweise"
+  },
+  "s07": {
+   "quelle": "Z45",
+   "erstes": "teilweise"
+  },
+  "s08": {
+   "quelle": "Z04",
+   "erstes": "belegt"
+  },
+  "s09": {
+   "quelle": "Z16",
+   "erstes": "teilweise"
+  },
+  "s10": {
+   "quelle": "ca-20261219T000027Z-40d8e5a2#1",
+   "erstes": null
+  },
+  "s11": {
+   "quelle": "Z47",
+   "erstes": "belegt"
+  },
+  "s12": {
+   "quelle": "Z20",
+   "erstes": "teilweise"
+  },
+  "s13": {
+   "quelle": "ca-20261219T000116Z-dd1c6730#3",
+   "erstes": null
+  },
+  "s14": {
+   "quelle": "ca-20261218T235909Z-7474d764#2",
+   "erstes": null
+  },
+  "s15": {
+   "quelle": "Z65",
+   "erstes": "teilweise"
+  },
+  "s16": {
+   "quelle": "ca-20261219T000548Z-34ab0df0#1",
+   "erstes": null
+  },
+  "s17": {
+   "quelle": "Z41",
+   "erstes": "teilweise"
+  },
+  "s18": {
+   "quelle": "Z56",
+   "erstes": "belegt"
+  },
+  "s19": {
+   "quelle": "Z55",
+   "erstes": "belegt"
+  },
+  "s20": {
+   "quelle": "Z52",
+   "erstes": "belegt"
+  },
+  "s21": {
+   "quelle": "Z69",
+   "erstes": "belegt"
+  },
+  "s22": {
+   "quelle": "Z32",
+   "erstes": "belegt"
+  },
+  "s23": {
+   "quelle": "ca-20261219T000827Z-c5ea8c08#0",
+   "erstes": null
+  },
+  "s24": {
+   "quelle": "Z59",
+   "erstes": "belegt"
+  },
+  "s25": {
+   "quelle": "Z68",
+   "erstes": "nicht belegt"
+  },
+  "s26": {
+   "quelle": "Z50",
+   "erstes": "teilweise"
+  },
+  "s27": {
+   "quelle": "Z71",
+   "erstes": "belegt"
+  },
+  "s28": {
+   "quelle": "Z38",
+   "erstes": "belegt"
+  },
+  "s29": {
+   "quelle": "Z60",
+   "erstes": "belegt"
+  },
+  "s30": {
+   "quelle": "Z09",
+   "erstes": "belegt"
+  },
+  "s31": {
+   "quelle": "Z40",
+   "erstes": "nicht belegt"
+  },
+  "s32": {
+   "quelle": "ca-20261219T002213Z-db51bd81#14",
+   "erstes": null
+  },
+  "s33": {
+   "quelle": "Z13",
+   "erstes": "teilweise"
+  },
+  "s34": {
+   "quelle": "Z12",
+   "erstes": "nicht belegt"
+  },
+  "s35": {
+   "quelle": "Z24",
+   "erstes": "nicht belegt"
+  },
+  "s36": {
+   "quelle": "Z22",
+   "erstes": "teilweise"
+  },
+  "s37": {
+   "quelle": "Z48",
+   "erstes": "teilweise"
+  },
+  "s38": {
+   "quelle": "Z29",
+   "erstes": "teilweise"
+  },
+  "s39": {
+   "quelle": "Z39",
+   "erstes": "belegt"
+  },
+  "s40": {
+   "quelle": "ca-20261218T235948Z-20f75714#6",
+   "erstes": null
+  }
+ }
+}

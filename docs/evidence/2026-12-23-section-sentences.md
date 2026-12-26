@@ -153,6 +153,9 @@ Zählungen lesen ihre Kopien.
 | Die Anleitung sprach vom ganzen Abschnitt 2.4 statt von seinem Haupttext | P3 | korrigiert, nachgeprüft in `aa09fbdd..3d5f6881` |
 | «jeder Satz im Freigabebogen» konnte als der ganze Bogen gelesen werden | P2 | Wortlaut von Erhan entschieden, nachgeprüft in `3d5f6881..784c3c1a` |
 
+*Nachtrag vom 26. Dezember 2026, aus dem Pull Request:* `aa09fbdd` ist der erste Commit mit den sechs Sätzen, `3d5f6881` die Korrektur und `784c3c1a` der Stand mit Erhans Entscheiden. Beide Nachprüfungen
+fanden nichts Weiteres, kein P1 und kein P2 blieb offen. Diese Dokumentation war nicht Teil der Prüfung. Auf `main` steht alles als ein Commit, `d9a55dfc`.
+
 Die Nachprüfungen fanden nichts Weiteres. Diese Dokumentation und Erhans Urteil waren nicht Teil der Prüfung.
 
 ## Wiederholen

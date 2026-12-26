@@ -13,6 +13,8 @@ after these runs; the files under test did not change. These are local results: 
 of the pushed revision are recorded in its pull request, not here. The files under test, by
 git blob ID:
 
+*Added on 26 December 2026: the CI results stand under [Remaining limitations](#remaining-limitations).*
+
 | Blob | File |
 |---|---|
 | `6385b5bafa2f` | `services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py` |
@@ -208,6 +210,8 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
 ## Remaining limitations
 
 - These are local runs; the CI results of the pushed revision are in its pull request.
+  *Added on 26 December 2026, from pull request #52:* on its last revision, `0ba44f7c`, all eight CI jobs passed on
+  30 October 2026: python, python-parity, console, cockpit, security, docs, structure-floor and images.
 - Only the German sheet's 24 selected columns of positions listed in both editions are
   compared. The prescriber flags, `Anwendungen pro Primärprobe` and the other uncarried
   columns, the French and Italian sheets (whose texts change independently: 1778.01's French

@@ -1,0 +1,48 @@
+{
+ "schema": "product-answers-verdict/1",
+ "sheet": "answers-1e07be22487b",
+ "state": "dbc2b549",
+ "approvals_sha256": "4339ddef50e46195d795be8e7ba136113f4ed42495c6c656469178f1b8e46692",
+ "judge": "Erhan",
+ "exported": "2026-12-24T12:04:43.839Z",
+ "answers": {
+  "1012.00": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T11:55:59.504Z"
+  },
+  "1745.00": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T11:56:46.995Z"
+  },
+  "pair-b": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T11:57:34.440Z"
+  },
+  "4700.00": {
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T11:59:09.397Z"
+  },
+  "1368.00": {
+   "korrekt": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T11:59:54.644Z"
+  },
+  "pair-a": {
+   "korrekt": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T12:02:17.086Z"
+  }
+ }
+}

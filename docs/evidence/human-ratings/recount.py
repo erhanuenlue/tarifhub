@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 37 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 43 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -22,6 +22,8 @@ controls are looked for on the sheet of entry 12, by their words and their citat
 Entries 35 and 36 are counted from what he exported for the two sets of search questions, compared with the frozen sets.
 Entry 37 is counted from his pasted result with the script of the comparison, which was committed before the first request; the orders and the drawn
 sides are held to the hashes committed before the verdict.
+Entries 38 to 40 and 42 are counted by the recount of their evidence page, which holds each export to the draw, to the hashes of that round and to the numbers
+in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
 """
 
 from __future__ import annotations
@@ -33,6 +35,7 @@ import re
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from functools import cache
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -53,6 +56,9 @@ SHORT = EVIDENCE / "2026-12-25-short-answers"
 CAUSAL = EVIDENCE / "2026-12-25-causal-judges"
 SEARCH = EVIDENCE / "2026-12-25-search-questions"
 ORDER = EVIDENCE / "2026-12-26-model-order"
+SECOND = EVIDENCE / "2026-12-25-second-round-fixes"
+ANSWERS = EVIDENCE / "2026-12-26-product-answers"
+FORTY = EVIDENCE / "2026-12-26-forty-sentences"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -250,6 +256,10 @@ def entry_14():
         f"| Eintrag 14 | ganze Freigabe, mit V1b | {n} Aussagen | {n} von {n}, davon {flawed['judges']} durch die "
         f"Prüfmodelle und {flawed['brief']} durch den Code |"
     )
+    read_otherwise = ("Z48", "Z70")  # the two remarks that name something else than the tie to the position, by reading
+    same("entry 14: a remark at every statement not fully supported", remarks["teilweise"] + remarks["nicht belegt"], n)
+    same("entry 14: the two exceptions are among them", {marks[z] for z in read_otherwise}, {"teilweise"})
+    yield SECTION, f"{n - len(read_otherwise)} der {n} Bemerkungen zu nicht voll belegten Aussagen"
     yield SECTION, (
         f"{remarks.total()} Zeilen tragen eine Bemerkung ({remarks['teilweise']} teilweise, "
         f"{remarks['nicht belegt']} nicht belegt, {remarks['belegt']} belegt)"
@@ -907,10 +917,11 @@ def handed_over(folder: Path, *names: str) -> None:
         same(f"{name}: the file handed over", hashlib.sha256((folder / name).read_bytes()).hexdigest(), sums[name])
 
 
-def answered(sheet: str, folder: Path = CHANGED) -> tuple[dict, dict]:
+def answered(sheet: str, folder: Path = CHANGED, asks: str = "{}-fragen.json", says: str = "{}-urteil-erhan.json") -> tuple[dict, dict]:
     """The questions of one sheet and his answers, both as they were handed over."""
-    handed_over(folder, f"{sheet}-fragen.json", f"{sheet}-urteil-erhan.json")
-    asked, said = data(folder / f"{sheet}-fragen.json"), data(folder / f"{sheet}-urteil-erhan.json")
+    names = asks.format(sheet), says.format(sheet)
+    handed_over(folder, *names)
+    asked, said = (data(folder / name) for name in names)
     questions = {q["id"]: q for q in asked["questions"]}
     same(f"{sheet}: sheet and questions answered", (asked["sheet"], list(questions)), (said["sheet"], list(said["answers"])))
     return questions, said["answers"]
@@ -1060,7 +1071,152 @@ def entry_37():
         yield SECTION, f"| {number} | {names.get(drawn['answer'], drawn['answer'])} | {side} | {better} | {reasons[str(number)]} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 38))}
+@cache
+def recount_of(script: Path):
+    """The recount of an evidence page as a module, and what it counts. A file that contradicts another raises."""
+    spec = importlib.util.spec_from_file_location(f"recount_{script.parent.name}_{script.stat().st_ino}", script)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    same(f"{script.relative_to(EVIDENCE)}: the page and its files", module.differences(), [])
+    return module, module.counted()
+
+
+def judged_answers(name: str) -> tuple[dict, dict, dict]:
+    """One round of the product's answers: the marks per answer, the counts per group and the page's module."""
+    module, c = recount_of(ANSWERS / "scripts/recount.py")
+    return c["rounds"][name]["answers"], c["rounds"][name]["groups"], module
+
+
+def three_marks(group: dict) -> str:
+    return ", ".join(f"{word} {group[m]} von {group['asked'][m]}" for word, m in (("korrekt", "korrekt"), ("vollständig", "vollstaendig"), ("brauchbar", "brauchbar")))
+
+
+def answer_rows(module, answers: dict, names: list[str]):
+    """A row of the entry's table per answer, with his remark in a table of its own where he wrote one."""
+    for n in names:
+        yield SECTION, f"| {module.label(n)} | " + " | ".join(answers[n][m] or "Eintrag 28" for m in module.MARKS) + " |"
+        if answers[n]["bemerkung"]:
+            yield SECTION, f"| {module.label(n)} | {answers[n]['bemerkung']} |"
+
+
+def read_today(name: str) -> str:
+    _, c = recount_of(ANSWERS / "scripts/recount.py")
+    held = c["today"]["rounds"][name]
+    return f"Heute lauten {len(held['same'])} von {len(held['same']) + len(held['changed'])} Antworten noch gleich"
+
+
+def entry_38():
+    answers, groups, module = judged_answers("24-december")
+    marks = sum(a[m] is not None for a in answers.values() for m in module.MARKS)
+    yield BOTH, f"{len(answers)} Antworten, {marks} Urteile"
+    yield BOTH, three_marks(groups["all"])
+    yield from answer_rows(module, answers, list(answers))
+    yield SECTION, read_today("24-december")
+
+
+def entry_39():
+    answers, groups, module = judged_answers("round-1")
+    no = [n for n, a in answers.items() if "nein" in (a[m] for m in module.MARKS)]
+    yield BOTH, f"{len(answers)} Antworten"
+    yield BOTH, three_marks(groups["all"])
+    yield SECTION, f"{len(no)} Antworten hatten mindestens ein «nein»"
+    yield from answer_rows(module, answers, no)
+    before = judged_answers("24-december")[0]
+    again = [n for n in answers if n in before]
+    same("entry 39: four answers of entry 38, three of them with new words", (len(again), sum(answers[n]["sha256"] != before[n]["sha256"] for n in again)), (4, 3))
+    yield OVERLAP, "Eintrag 39 beurteilt vier der sechs Antworten aus Eintrag 38 noch einmal, drei davon mit neuem Wortlaut"
+
+
+def entry_40():
+    answers, groups, module = judged_answers("round-2")
+    _, c = recount_of(ANSWERS / "scripts/recount.py")
+    no = [n for n, a in answers.items() if a["vollstaendig"] == "nein"]
+    yield BOTH, f"dieselben {groups['again']['of']} Antworten und {groups['new']['of']} nie gezeigte"
+    yield BOTH, f"dieselben: {three_marks(groups['again'])}; nie gezeigte: {three_marks(groups['new'])}"
+    yield from ((where, phrase) for where, phrase in answer_rows(module, answers, no) if "Aus Ziff." not in phrase)
+    (reason,) = {answers[n]["bemerkung"] for n in no}
+    yield SECTION, f"Bei allen {len(no)} steht derselbe Grund: «{reason}»"
+    moved = c["turned"]["vollstaendig"]
+    yield SECTION, f"von «nein» auf «ja» bei {module.listed(moved['nein_zu_ja'])}, und von «ja» auf «nein» bei {module.listed(moved['ja_zu_nein'])}"
+    yield SECTION, f"bei genau {len(c['places']['two_sentences'])} Positionen"
+    same("the opening: ten answers without two sentences", (len(no), module.lead_holds(c)), (10, True))
+    yield SECTION, f"aus den vier Arten mit zusammen {sum(c['of_kind'].values())} Positionen"
+    yield OPENING, module.LEAD
+    before = judged_answers("round-1")[0]
+    same("entry 40: four answers with the words of round 1", sum(answers[n]["sha256"] == before[n]["sha256"] for n in before), 4)
+    yield OVERLAP, f"Eintrag 40 beurteilt alle {len(before)} aus Eintrag 39 noch einmal, vier davon mit demselben Wortlaut"
+
+
+def entry_41():
+    questions, answers = answered("48b", SECOND, "fragen-{}.json", "antworten-{}.json")
+    c = Counter(a["wahl"] for a in answers.values())
+    positions = {p for q in questions.values() for p in q["positionen"]}
+    yield BOTH, f"{len(questions)} Fragen zu {len(positions)} Positionen"
+    yield BOTH, f"{c['ja']} ja, {c['nein']} nein, {c['A']} Wahl der Darstellung"
+    yield SECTION, f"«ja» sind {', '.join(n for n, a in answers.items() if a['wahl'] == 'ja').replace(', Q16', ' und Q16')}"
+    yield SECTION, f"{sum(bool(q['satz']) for q in questions.values())} Fragen legten je einen Satz"
+    yield SECTION, f"{sum(bool(a['bemerkung']) for a in answers.values())} der {len(answers)} Antworten"
+    title = text(SECOND / "nachricht-48b.md").split("\n", 1)[0]
+    same("entry 41: the title line of the message file", title.startswith("# Nachricht von Erhan zum Bogen 48b"), True)
+    yield SECTION, "trägt zusätzlich eine Titelzeile, die nicht von ihm stammt"
+    status = Counter(r["status"] for r in data(SECOND / "approvals.json")["rows"] if r["sheet"] == "ergaenzung-bd2b797d3054")
+    yield SECTION, f"{status['approved']} Zeilen aus Satz und Position freigegeben, {status['nicht zeigen']} abgelehnt"
+    yield SECTION, f"{data(SECOND / 'display.json')['differ']} der 174 Antworten änderten sich"
+    # the sentences of this sheet that stood on an earlier one, by the hash of their words
+    held = {r["text_sha256"]: r["target"] for r in data(EVIDENCE / "2026-12-20-evidence-answer/approvals.json")["rows"]}
+    again = {n: held[h] for n, q in questions.items() for h in q["text_sha256"] if h in held}
+    same("entry 41: the sentences of entry 17", (list(again), {p for t in again.values() for p in t}), ([f"Q{n}" for n in range(10, 15)], {"4700.00"}))
+    yield OVERLAP, f"Eintrag 41 legt {len(again)} Sätze aus Eintrag 17 noch einmal vor, dort für 4700.00, hier für zwölf andere Positionen (Q10 bis Q14)"
+    earlier = [q for sheet, folder in (("freigabe", CHANGED), ("nachtrag", CHANGED), ("kurzfassung", SHORT)) for q in answered(sheet, folder)[0].values()]
+    cut = lambda q: {s["sha256"] for s in q["segmente"] or []}  # noqa: E731
+    same("entry 41: no sentence of entries 32 to 34", [n for n, q in questions.items() for e in earlier if cut(q) & cut(e)], [])
+
+
+def entry_42():
+    answers, groups, module = judged_answers("round-3")
+    sizes = [g["of"] for g in groups.values()]
+    same("entry 42: «ja» everywhere", {a[m] for a in answers.values() for m in module.MARKS}, {"ja"})
+    yield BOTH, "{} Antworten in vier Gruppen von {}, {}, {} und {}".format(len(answers), *sizes)
+    yield BOTH, "in jeder Gruppe überall «ja»: {0} von {0}, {1} von {1}, {2} von {2} und {3} von {3}".format(*sizes)
+    titles = ("die zehn, die in Eintrag 40 unvollständig waren (dort 0 von 10 vollständig)", "1374.00 und 4707.20, deren Anzeige sich geändert hatte",
+              "fünf nie gezeigte aus denselben 132 Positionen", "1314.00, nie gezeigt, aus den zehn gesenkten Analysen")
+    for title, group in zip(titles, groups.values(), strict=True):
+        yield SECTION, f"| {title} | " + " | ".join(f"{group[m]} von {group['of']}" for m in module.MARKS) + " |"
+    for n, a in answers.items():
+        if a["bemerkung"]:
+            yield SECTION, f"| {n} | {a['bemerkung']} |"
+    _, c = recount_of(ANSWERS / "scripts/recount.py")
+    yield SECTION, f"{len(c['places']['notes'])} Positionen und am Paar 1368.00 mit 4700.00"
+    yield SECTION, read_today("round-3")
+    five, one_more = (f"{groups[g]['korrekt']} von {groups[g]['of']}" for g in ("new", "lowered"))
+    yield OPENING, f"zwei Gruppen mit eigenem Nenner, {five} und {one_more}, jede Antwort mit dreimal «ja»"
+    before = judged_answers("round-2")[0]
+    again = [n for n in answers if n in before]
+    same("entry 42: twelve answers of entry 40, all with new words", (len(again), sum(answers[n]["sha256"] == before[n]["sha256"] for n in again)), (12, 0))
+    yield OVERLAP, f"Eintrag 42 zwölf der {len(before)} aus Eintrag 40, alle mit neuem Wortlaut"
+
+
+def entry_43():
+    _, c = recount_of(FORTY / "recount.py")
+    r, of = c["result"], c["result"]["erstes_gegen_zweites"]
+    n, equal, new = r["wiederholt"], r["gleich_belegt_oder_nicht"], r["neue_saetze"]
+    drawn = Counter(v for v in c["first"].values() if v)
+    decision = (f"«Bei {n} wiederholten Sätzen fiel das Urteil {equal}-mal gleich aus und {n - equal}-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, "
+                "werden nicht gedeutet.»")
+    yield ROW, f"{n} und {sum(new.values())} Aussagen"
+    yield BOTH, f"{equal} von {n} gleich in «belegt» gegen «nicht voll belegt»"
+    yield BOTH, f"ie {sum(new.values())} nie beurteilten: {new['belegt']} belegt, {new['teilweise']} teilweise, {new['nicht belegt']} nicht belegt"
+    yield SECTION, f"({three(drawn, 'nicht belegt')})"
+    yield SECTION, f"Die {len(c['turned'])} anderen waren alle zuerst «teilweise» und jetzt «belegt»"
+    for first, row in of.items():
+        yield SECTION, f"| {first} | " + " | ".join(str(row[k]) for k in ("belegt", "teilweise", "nicht belegt")) + " |"
+    yield (OPENING, SECTION), decision
+    yield (OPENING, SECTION), f"lle {len(c['turned'])} ander"
+    same("entry 43: the nine stand where the page to open names more", (sorted(c["groups"]["more"]), len(c["turned"])), (sorted(c["turned"]), len(c["groups"]["more"])))
+    yield OVERLAP, f"{n} der {len(c['second'])} Aussagen aus Eintrag 43 stammen aus Eintrag 14"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

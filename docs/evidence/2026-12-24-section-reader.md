@@ -288,6 +288,9 @@ repeated import finds the comparison stored and writes nothing, so the corrected
 The order of the commits in the pull request shows that the rule, the script and the roles came first, then the answers with the
 reasons, then the counts.
 
+*Added on 26 December 2026, from that pull request:* on 24 December, in UTC, `ff02c891` at 08:58:34 holds the rule, its script and the reader's roles, `0a6632fa` at 08:58:40 Erhan's answers and reasons,
+and `c10c6db4` at 08:58:55 the counts.
+
 ## Independent review
 
 Codex reviewed the pull request #262 on 24 December 2026, read only, with `gpt-6.3-astra`, effort `ultra`, codex-cli 0.180.0. It reproduced
@@ -301,6 +304,9 @@ and all three were corrected:
 | The positions in brackets count a position once for each of its changes. | The page says so and gives the number of different positions. |
 
 A second run checked only these corrections. Its result is in the pull request.
+
+*Added on 26 December 2026, from that pull request:* the second run read `1f9421cc..4a6f1d85` with the same model, effort and version. It confirmed all three corrections and reported no P1. Its one P2: no
+committed file proves the model, effort and version this section names. The pull request suggests a documented limit and records no decision.
 
 ## Run it again
 

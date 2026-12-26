@@ -6,6 +6,10 @@
 
 <!-- /recount -->
 
+*Added on 26 December 2026, after the run.* For w06 and w17 the stricter verdict concerns another part of a longer statement ([below](#the-true-sentences-that-were-withheld)).
+The count «0, 0 and 0 of 7» therefore leaves out w17, which V1b withheld in every pass. With these two back in, it is 1, 1 and 1 of 9 on the Claude route. This was seen
+after the run: the plan's count stays where it is, and the main count, 3, 3 and 5 of 17, does not change. The local route is not concerned.
+
 The false statements are true sentences of the product's own models with one edit that turns the meaning round. A true sentence is one
 that Erhan judged «belegt». No false statement shown is no proof: the bound is these 20 on each route.
 
@@ -194,6 +198,13 @@ The rows Z and s name the sheets with a stricter verdict on the same statement: 
 ([entry 14](human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)), s a sheet of 26 December that is not in the
 repository yet, so its three rows could not be checked here. Both sheets put a statement also beside the question. The models here saw
 the statement and its passages only.
+
+*Added on 26 December 2026.* The sheet with the rows s06, s14 and s36 is now in the repository ([40 sentences](2026-12-26-forty-sentences/README.md), in German). Checked against its
+`saetze.json` and `export.json`: each of the three is «teilweise», but not for what the control says.
+
+- **w06** is one part of s06 and of s36. The remark at s36 confirms the course of the project and the exception, the one at s06 the exception. What both miss is which positions «diese
+  Änderungen» or «nun beschlossenen Änderungen» mean, and w06 says nothing about that. At Z21, Z22 and Z27 too, the remark concerns another part than w06.
+- **w17** gives two dates. s14 states only the first, the version valid from 01.02.2026, and its remark confirms it. What it misses there is the column, the earlier version and the unchanged tax points.
 
 ## By kind of edit: accepted false statements
 

@@ -1,9 +1,9 @@
 # Erhans Bewertungen, Prüfungen und Freigaben
 
-Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
-hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
-Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
-menschlicher Bewerter. Stand: 26. Dezember 2026.
+Diese Seite zeigt die Bewertungen, Prüfungen und Freigaben von Erhan Ünlü, auf die sich das Produkt und seine Auswertung
+stützen. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
+Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts. Jedes Urteil in diesem
+Inventar ist von ihm. Stand: 26. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -64,6 +64,16 @@ An ihnen misst die [Suchmessung](2026-12-25-search-questions/README.md), welche 
 **Die Reihenfolge eines Modells las sich in 2 von 3 Vergleichen besser.** Am 26. Dezember verglich Erhan die feste Reihenfolge der BAG-Sätze mit der eines
 Sprachmodells, ohne zu sehen, welche Fassung vom Modell stammt (Eintrag 37). In einem Vergleich war die feste besser. Drei Vergleiche sind kein allgemeiner
 Nachweis, und die feste Reihenfolge bleibt die Vorgabe. Das stand vor der ersten Anfrage fest.
+
+**Die Antworten des Produkts las Erhan an einer Stichprobe in drei Runden.** «In der zweiten Runde fehlten bei zehn Antworten zwei Sätze des BAG. Nach der
+Korrektur fand Erhan dort keine Lücke mehr, und auch an sechs neu gezeigten Antworten keinen Mangel.» (Einträge 39, 40 und 42, die sechs Antworten vom Vortag in Eintrag 38.)
+Die Antworten sind bewusst ausgewählt, und beurteilt hat sie der Autor, der die Sätze selbst freigab und ab der zweiten Runde den Befund kannte. Es geht um ein Paar von Fassungen.
+Über die 174 Positionen sagt das nichts. Die sechs sind zwei Gruppen mit eigenem Nenner, 5 von 5 und 1 von 1, jede Antwort mit dreimal «ja». Zu 1314.00 schrieb er trotzdem eine Bemerkung (Eintrag 42). Jede Runde mit seinen Worten steht auf der [Evidenzseite](2026-12-26-product-answers/README.md).
+
+**Kleine Abstände zwischen Prüfmodellen werden nicht gedeutet.** Am 26. Dezember beurteilte Erhan 32 Sätze aus Eintrag 14 ein zweites Mal (Eintrag 43). «Bei 32 wiederholten Sätzen
+fiel das Urteil 23-mal gleich aus und 9-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, werden nicht gedeutet.» So verlangt es die Regel, die vorher feststand.
+Vom Plan wich der zweite Bogen ab: Er zeigte mehr als der erste, und alle 9 anderen Urteile liegen dort, wo die aufklappbare Seite zusätzliche Positionsnummern nennt. Das wurde erst nach der
+Auswertung gefunden und ist nicht bewiesen. Die ersten Urteile gelten weiter ([Evidenzseite](2026-12-26-forty-sentences/README.md)).
 
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
@@ -170,6 +180,12 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 35 | 24. Dez. | Suchfragen und ihre Belegsätze, Satz A | 40 Fragen mit 70 Belegsätzen | 28 Entwürfe: 14 übernommen, 14 präzisiert; bei 8 der 28 die Belegsätze korrigiert | Entwicklung |
 | 36 | 25. Dez. | Suchfragen und ihre Belegsätze, Satz B | 39 Fragen mit 73 Belegsätzen | 28 übernommen, 11 umformuliert, 0 gestrichen; 36 ganz beantwortet, 3 nicht ganz | Entwicklung |
 | 37 | 26. Dez. | feste Reihenfolge der BAG-Sätze gegen die eines Modells, verblindet | 3 Vergleiche aus 6 Anfragen | Modell besser lesbar in 2, feste besser in 1, kein Unterschied in 0, nicht entscheidbar in 0 | Entwicklung |
+| 38 | 24. Dez. | die sechs Antworten der vorbereiteten Fragen | 6 Antworten, 14 Urteile | korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4 | Produkt |
+| 39 | 25. Dez. | Stichprobe der geänderten Positionen, Runde 1 | 20 Antworten | korrekt 19 von 20, vollständig 16 von 20, brauchbar 14 von 20 | Produkt |
+| 40 | 25. Dez. | Stichprobe, Runde 2, nach der ersten Korrektur | dieselben 20 Antworten und 5 nie gezeigte | dieselben: korrekt 20 von 20, vollständig 15 von 20, brauchbar 20 von 20; nie gezeigte: korrekt 5 von 5, vollständig 0 von 5, brauchbar 5 von 5 | Produkt |
+| 41 | 25. Dez. | Sätze des Kommentars, nach denen er für diese Positionen nie gefragt worden war, Freigabebogen | 17 Fragen zu 162 Positionen | 4 ja, 12 nein, 1 Wahl der Darstellung | Produkt |
+| 42 | 25. Dez. | Stichprobe, Runde 3, nach der zweiten Korrektur | 18 Antworten in vier Gruppen von 10, 2, 5 und 1 | in jeder Gruppe überall «ja»: 10 von 10, 2 von 2, 5 von 5 und 1 von 1 | Produkt |
+| 43 | 26. Dez. | freigegebene Aussagen aus Eintrag 14 zum zweiten Mal, dazu nie beurteilte | 32 und 8 Aussagen | 23 von 32 gleich in «belegt» gegen «nicht voll belegt»; die 8 nie beurteilten: 3 belegt, 4 teilweise, 1 nicht belegt | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -420,6 +436,12 @@ Erhan.
   unter «Warum die Belegantwort».
 - **Grenzen:** Route, Modell und Lauf standen nur im Schlüssel. Zurückgehaltene Aussagen wurden nicht beurteilt, eine
   Durchlassquote lässt sich darum nicht angeben.
+- **Nachtrag vom 26. Dezember 2026:** 33 der 35 Bemerkungen zu nicht voll belegten Aussagen nennen einen fehlenden oder unklaren Bezug zur gefragten Position (Ausnahmen Z48 und Z70, durch Lesen
+  gezählt). Die Prüfmodelle erhielten damals nur die Aussage und die zitierten Passagen, nicht die gefragte Position. Erhan urteilte mit Frage und Position. Die Modelle konnten diesen Mangel nur
+  bemerken, wenn er schon aus Aussage und Passage hervorging. Die Zahl 35 von 35 in der Tabelle oben zeigt darum auch diesen Unterschied im Auftrag. Das ist bis heute so: Seit dem 26. Dezember nennt die
+  Vergleichsseite in neuen Läufen unter jeder gezeigten Aussage mit zitierter Kommentarstelle, wo der zitierte Abschnitt die gefragte Position nennt ([Nachweis](2026-12-26-position-link.md)). Diese
+  Zeile schreibt der Code, und sie betrifft nur die Quelle. Ob eine Aussage für die gefragte Position gilt, prüft weiterhin kein Modell. Das ist eine
+  [begründete Grenze](2026-12-26-position-link.md#limits).
 
 ### 15 · Zwölf Antworten des laufenden Produkts (20. Dezember 2026)
 
@@ -1018,6 +1040,7 @@ Erhan.
 - **Folge:** Zusammen sind 539 Paare aus Satz und Position freigegeben, dazu zwei Zeilen, die in Eintrag 17 die Rolle von Z26 und Z28 ablösen. Der
   Satz steht dort als Beschreibung, und unter «Grund der Änderung» steht, dass der Kommentar keinen Grund nennt.
 - **Grenzen:** wie Eintrag 32. Die Antworten zu 1012.00, 1745.00 und ihrem Paar beurteilt er nach dieser Änderung neu, das steht noch aus.
+- **Nachtrag vom 26. Dezember 2026:** Das ist geschehen. Er beurteilte die drei Antworten am 25. Dezember in Eintrag 39 und noch einmal in Eintrag 40.
 
 ### 34 · Kurzfassungen am Anfang der Antworten (25. Dezember 2026)
 
@@ -1108,17 +1131,172 @@ Erhan.
   eine wiedererkannte Fassung und schrieb dazu, er habe Passagen aus Vergleich 1 wiedererkannt. Vergleich 1 und 2 enthalten zum Teil dieselbe Umstellung. Über die 132 Positionen, an denen
   ein Modell nur die Beschreibungen aus Abschnitt 2.3 oder diese neben kleinen Gruppen ordnen dürfte, sagt der Vergleich nichts.
 
-## Was niemand beurteilt hat
+## Die Antworten des Produkts
 
-- **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
+### 38 · Die sechs Antworten der vorbereiteten Fragen (24. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-26-product-answers/24-december/export.json), [seine Nachricht im Wortlaut](2026-12-26-product-answers/24-december/message.md), je eine Prüfsumme der beurteilten Antwort und die
+  [Evidenzseite](2026-12-26-product-answers/README.md#24-dezember-sechs-antworten). Stand `dbc2b549`.
+- **Umfang:** 6 Antworten, 14 Urteile. Bei 1368.00 und dem Paar 4700.00 mit 1368.00 beurteilte er nur «korrekt», weil «vollständig» und «brauchbar» in Eintrag 28 stehen.
+- **Kriterien:** korrekt, vollständig und brauchbar, je für die ganze angezeigte Antwort. Den [Wortlaut der drei Fragen](2026-12-26-product-answers/README.md#die-drei-fragen) gibt die Evidenzseite, er war in allen Runden gleich.
+- **Ergebnis:** korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4.
+
+| Antwort | korrekt | vollständig | brauchbar |
+|---|---|---|---|
+| 1012.00 | ja | ja | ja |
+| 1745.00 | ja | ja | ja |
+| 1012.00 mit 1745.00 | ja | ja | ja |
+| 4700.00 | ja | ja | ja |
+| 1368.00 | ja | Eintrag 28 | Eintrag 28 |
+| 4700.00 mit 1368.00 | ja | Eintrag 28 | Eintrag 28 |
+
+  Seine Nachricht nennt drei Punkte zur Darstellung und keinen Fehler einer Antwort: Ein Satz des BAG steht im Paar 1012.00 mit 1745.00 dreimal, zwei Verweise auf Seite 6 des Kommentars tragen denselben Text,
+  und der dritte betrifft nur den Bogen.
+
+- **Folge:** Die ersten zwei Punkte wurden am selben Tag geändert ([Evidenzseite](2026-12-24-all-changed-positions.md)). Heute lauten 3 von 6 Antworten noch gleich. Die drei anderen, 1012.00, 1745.00 und ihr Paar,
+  beurteilte er mit dem neuen Wortlaut in Eintrag 39.
+- **Grenzen:** wie in Eintrag 22: ein Urteil derselben Person, die die Sätze selbst freigegeben hatte, keine unabhängige Messung.
+
+### 39 · Stichprobe der geänderten Positionen, Runde 1 (25. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-26-product-answers/round-1/export.json), [seine Nachricht im Wortlaut](2026-12-26-product-answers/round-1/message.md), [die Ziehung](2026-12-26-product-answers/round-1/draw.json), je eine Prüfsumme der beurteilten Antwort und die
+  [Evidenzseite](2026-12-26-product-answers/README.md#runde-1). Stand `cb954a80`.
+- **Umfang:** 20 Antworten: vier, die er kannte, 15 andere, je eine für jede Art der Änderung unter den übrigen 170 Positionen, und der Hinweis zu 6299.50, die nicht unter den 174 ist.
+- **Kriterien:** korrekt, vollständig und brauchbar, je für die ganze angezeigte Antwort. Den [Wortlaut der drei Fragen](2026-12-26-product-answers/README.md#die-drei-fragen) gibt die Evidenzseite, er war in allen Runden gleich.
+- **Ergebnis:** korrekt 19 von 20, vollständig 16 von 20, brauchbar 14 von 20. 8 Antworten hatten mindestens ein «nein»:
+
+| Antwort | korrekt | vollständig | brauchbar |
+|---|---|---|---|
+| 1474.10 | nein | nein | nein |
+| 1653.00 | ja | nein | ja |
+| 1779.00 | ja | nein | nein |
+| 6206.56 | ja | ja | nein |
+| 6217.60 | ja | ja | nein |
+| 6279.56 | ja | ja | nein |
+| 6299.61 | ja | ja | nein |
+| Hinweis zu 6299.50 | ja | nein | ja |
+
+  Seine Bemerkungen dazu im Wortlaut:
+
+| Antwort | Bemerkung |
+|---|---|
+| 1474.10 | K313 zeigt, dass 1525.00 und 1526.00 ausgeschlossen bleiben. Nur 1779.00 kommt hinzu. Der berechnete Pfeil «1526.00 → 1779.00» suggeriert einen Ersatz und zwingt mich zum Nachprüfen. Zudem fehlt der Hinweis des BAG zur PlGF-Verrechnung zulasten der OKP über 1474.10 (S. 3). Diesen im Screening-Kontext neben der präzisen Limitation aus I313 zeigen. |
+| 1653.00 | Der Wechsel des Referenzdokuments und die 24.3 TP stimmen. Zusätzlich nennt der BAG-Kommentar auf S. 8 in Ziff. 4.1 ausdrücklich 1653.00. In der deutschen und italienischen Fassung wurde die abweichende Bezeichnung im Inhaltsverzeichnis mit jener der Position vereinheitlicht. Diesen redaktionellen Hinweis separat ergänzen. |
+| 1779.00 | Aufnahme, 73.3 TP, Grund und Datum stimmen. Es fehlen wesentliche Grenzen (amtliche Änderung S. 22, Kommentar S. 3). Nur Präeklampsie-Screening im 1. Trimester bei asymptomatischen Schwangeren, kein Einsatz bei Verdacht oder zur Verlaufskontrolle, keine Kumulation mit 1777.00 oder 1474.10. Vorgaben zur Verordnung, Durchführung und externen Qualitätskontrolle ergänzen. Die Risikoberechnung ist nicht separat über die Analysenliste verrechenbar. |
+| 6206.56 | Beide Änderungen sind belegt. Die Kurzfassung nennt nur die Korrektur der SR-Nummer konkret. Für die fachlich wichtigere Änderung muss ich lange Textspalten abgleichen. Bei Hochdurchsatz-Sequenzierung gilt neu der Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, bisher Dezember 2014. Das gehört nach oben. |
+| 6217.60 | 2610 TP und der Verweis sind korrekt. «Der Text ändert sich» und «an mehreren Stellen» lassen offen, welche der sechs Bemerkungen betroffen ist. Ich muss beide Langtexte vergleichen. Ziffer 1 mit dem Wechsel von Dezember 2014 auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, direkt hervorheben. |
+| 6279.56 | Die SR-Korrektur in den Limitationen ist klar. In den Bemerkungen muss ich die materielle Änderung zwischen langen, fast gleichen Absätzen suchen. Den neuen Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, gleich in der Kurzantwort von der Korrektur der Schreibweise «Hochdurchsatz-sSequenzierung» trennen. |
+| 6299.61 | Der Hinweis zum Quellenkonflikt stimmt. Das Änderungsdokument S. 201 zeigt SR 11.11, das Juli-PDF S. 895 und I1235 zeigen SR 811.11. Den Hinweis direkt zur SR-Korrektur stellen. Die zweite Änderung ist nur im Langtext erkennbar. Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, in der Kurzfassung nennen. |
+| Hinweis zu 6299.50 | Die vier Belege stimmen. «Zusätzlich» lässt den entscheidenden Punkt nur indirekt erkennen. In beiden Excel-Fassungen steht bereits SR 811.11 (I1227 und I1228). Deshalb erscheint 6299.50 nicht unter den 174 Änderungen. Nur im PDF wechselte SR 11.11 auf SR 811.11 (S. 874 und 881). Das direkt im Suchhinweis sagen. |
+
+- **Folge:** Was er beanstandete, wurde korrigiert, zum Teil an allen Positionen mit derselben Stelle ([erste Korrektur](2026-12-25-short-answers.md)). Alle 20 beurteilte er danach noch einmal (Eintrag 40).
+- **Grenzen:** Eine bewusste Auswahl, je Art eine Antwort: Ein Anteil daran ist kein Anteil der 174. Ein Beurteiler, der das System baut und die Sätze selbst freigab. Ein Paar von Fassungen.
+
+### 40 · Stichprobe, Runde 2 (25. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-26-product-answers/round-2/export.json), [seine Nachricht im Wortlaut](2026-12-26-product-answers/round-2/message.md), [die Ziehung](2026-12-26-product-answers/round-2/draw.json), je eine Prüfsumme der beurteilten Antwort und die
+  [Evidenzseite](2026-12-26-product-answers/README.md#runde-2). Stand `594ae168`, nach der [ersten Korrektur](2026-12-25-short-answers.md).
+- **Umfang:** dieselben 20 Antworten und 5 nie gezeigte aus den vier Arten mit zusammen 131 Positionen, gezogen, bevor die Korrektur geschrieben war.
+- **Kriterien:** korrekt, vollständig und brauchbar, je für die ganze angezeigte Antwort. Den [Wortlaut der drei Fragen](2026-12-26-product-answers/README.md#die-drei-fragen) gibt die Evidenzseite, er war in allen Runden gleich.
+- **Ergebnis:** dieselben: korrekt 20 von 20, vollständig 15 von 20, brauchbar 20 von 20; nie gezeigte: korrekt 5 von 5, vollständig 0 von 5, brauchbar 5 von 5. Die «nein»:
+
+| Antwort | korrekt | vollständig | brauchbar |
+|---|---|---|---|
+| 6206.56 | ja | nein | ja |
+| 6217.60 | ja | nein | ja |
+| 6279.56 | ja | nein | ja |
+| 6299.61 | ja | nein | ja |
+| 6500.56 | ja | nein | ja |
+| 6284.60 | ja | nein | ja |
+| 6230.56 | ja | nein | ja |
+| 6287.56 | ja | nein | ja |
+| 6299.56 | ja | nein | ja |
+| 6299.62 | ja | nein | ja |
+
+  Bei allen 10 steht derselbe Grund: «Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.»
+
+  Zwischen Runde 1 und 2 ging «vollständig» von «nein» auf «ja» bei 1474.10, 1653.00, 1779.00 und Hinweis zu 6299.50, und von «ja» auf «nein» bei 6206.56, 6217.60, 6279.56, 6299.61 und 6500.56.
+  Er schreibt dazu: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische Verschlechterung.»
+
+- **Folge:** Die zwei Sätze fehlten bei genau 132 Positionen, ausgezählt und schon in Runde 1. Danach entschied er über 16 Sätze und Fussnoten der zitierten Abschnitte, nach denen er für diese Positionen nie gefragt worden war (Eintrag 41).
+- **Grenzen:** wie in Eintrag 39. Dazu kannte er ab dieser Runde den Befund. Die fünf nie gezeigten stammen aus denselben Arten wie vier der 20.
+
+### 41 · Freigabebogen zu den fehlenden Sätzen (25. Dezember 2026)
+
+- **Datei:** [die Fragen](2026-12-25-second-round-fixes/fragen-48b.json), [seine Antworten, unverändert](2026-12-25-second-round-fixes/antworten-48b.json),
+  [seine Nachricht im Wortlaut](2026-12-25-second-round-fixes/nachricht-48b.md) und die [Evidenzseite](2026-12-25-second-round-fixes.md). Bogen `ergaenzung-bd2b797d3054`. Die Dateien liegen dort seit dem 25. Dezember.
+  Die der Nachricht trägt zusätzlich eine Titelzeile, die nicht von ihm stammt, und eine Leerzeile weniger, der Wortlaut ist gleich.
+- **Umfang:** 17 Fragen zu 162 Positionen. 16 Fragen legten je einen Satz oder eine Fussnote des Kommentars vor, 1 eine Wahl der Darstellung.
+- **Kriterien:** Darf dieser Satz in dieser Rolle bei diesen Positionen erscheinen? Bei Frage Q5 wählte er zwischen zwei Fassungen.
+- **Ergebnis:** 4 ja, 12 nein, 1 Wahl der Darstellung. «ja» sind Q1, Q2, Q13 und Q16. Bei Q5 wählte er Fassung A: Jeder freigegebene Satz steht in einer eigenen Karte, in der Reihenfolge des Originals. 15 der 17 Antworten
+  tragen eine Bemerkung.
+- **Folge:** 286 Zeilen aus Satz und Position freigegeben, 355 abgelehnt. 144 der 174 Antworten änderten sich.
+- **Grenzen:** Ein Bewerter, der das System baut. Er entschied über Sätze und Gruppen von Positionen, nicht über jede Antwort einzeln.
+
+### 42 · Stichprobe, Runde 3 (25. Dezember 2026)
+
+- **Datei:** [sein Export, unverändert](2026-12-26-product-answers/round-3/export.json), [seine Nachricht im Wortlaut](2026-12-26-product-answers/round-3/message.md), [die Gruppen](2026-12-26-product-answers/round-3/parts.json), [die Ziehung](2026-12-26-product-answers/round-3/draw.json), je eine Prüfsumme der beurteilten
+  Antwort und die [Evidenzseite](2026-12-26-product-answers/README.md#runde-3). Stand `2e396729`, nach der [zweiten Korrektur](2026-12-25-second-round-fixes.md).
+- **Umfang:** 18 Antworten in vier Gruppen von 10, 2, 5 und 1. Umfang, Gruppen und Auswertung standen vor der Korrektur fest.
+- **Kriterien:** korrekt, vollständig und brauchbar, je für die ganze angezeigte Antwort. Den [Wortlaut der drei Fragen](2026-12-26-product-answers/README.md#die-drei-fragen) gibt die Evidenzseite, er war in allen Runden gleich.
+- **Ergebnis:** in jeder Gruppe überall «ja»: 10 von 10, 2 von 2, 5 von 5 und 1 von 1.
+
+| Gruppe | korrekt | vollständig | brauchbar |
+|---|---|---|---|
+| die zehn, die in Eintrag 40 unvollständig waren (dort 0 von 10 vollständig) | 10 von 10 | 10 von 10 | 10 von 10 |
+| 1374.00 und 4707.20, deren Anzeige sich geändert hatte | 2 von 2 | 2 von 2 | 2 von 2 |
+| fünf nie gezeigte aus denselben 132 Positionen | 5 von 5 | 5 von 5 | 5 von 5 |
+| 1314.00, nie gezeigt, aus den zehn gesenkten Analysen | 1 von 1 | 1 von 1 | 1 von 1 |
+
+  Vier Bemerkungen stehen bei Antworten mit dreimal «ja», im Wortlaut:
+
+| Antwort | Bemerkung |
+|---|---|
+| 6500.56 | «Der Fehler» bezieht sich auf das doppelte «und» in Ziff. 4. Die Zuordnung stimmt. Als Lesehilfe würde ich den Satz direkt beim Hinweis auf das doppelte «und» anzeigen. |
+| 1374.00 | «Den Vorschlag» hat hier keinen direkten Bezug. Kurz ergänzen, dass der Runde Tisch beispielhaft CHF 10 weniger bei der Auftragstaxe empfahl. Beschlossen wurden CHF 5 weniger dort und separate Kürzungen bei zehn Analysen. Die 10 % für 1374.00 und die Rundung stimmen. |
+| 4707.20 | 0,9 TP je Zuschlag und die gemeinsame Tagesgrenze von neu 13 statt 18 TP sind klar getrennt. «Ebenfalls» im letzten Satz verweist auf frühere Massnahmen. Das Monitoring betrifft das Gesamtpaket. Diesen Kontext bei der Überschrift ergänzen. |
+| 1314.00 | Die Kürzung um 10 % ergibt 6,39 TP, gerundet 6,4 TP. Bei «den Vorschlag» fehlt der Bezug zur Empfehlung des Runden Tisches zur Auftragstaxe. Empfehlung und EDI-Entscheid kurz trennen und das Monitoring als Aussage zum Gesamtpaket kennzeichnen. |
+
+- **Folge:** Zu den vier Bemerkungen aus Runde 3 kamen Lesehilfen neben der Antwort dazu, von Erhan vorher freigegeben, danach nicht nochmals beurteilt. Die Antworten selbst sind unverändert. Die Lesehilfen stehen an
+  14 Positionen und am Paar 1368.00 mit 4700.00 ([Evidenzseite](2026-12-25-position-lookup.md#the-reading-notes)). Heute lauten 18 von 18 Antworten noch gleich.
+- **Grenzen:** wie in Eintrag 40. Die Korrekturen gingen von diesen Antworten aus: Die zehn zeigen, dass die Lücke dort geschlossen ist, und nicht, wie gut das Produkt insgesamt ist. Die fünf nie gezeigten zeigen dieselben
+  Sätze des Kommentars wie die zehn und sind keine unabhängigen Fälle. Die Anleitung lud neu dazu ein, Sätze zu nennen, die auf etwas verweisen, das nicht dasteht. Das kann mehr Bemerkungen gebracht haben als vorher.
+
+## Aussagen zum zweiten Mal beurteilt
+
+### 43 · 40 Sätze, davon 32 zum zweiten Mal (26. Dezember 2026)
+
+- **Datei:** [die Regel](2026-12-26-forty-sentences/regel.md), [sein Export, unverändert](2026-12-26-forty-sentences/export.json), [seine Nachricht im Wortlaut](2026-12-26-forty-sentences/nachricht-erhan.md), Ziehung und Auswertung im selben
+  Ordner und die [Evidenzseite](2026-12-26-forty-sentences/README.md).
+- **Umfang:** 32 freigegebene Aussagen aus Eintrag 14, nach Stufen gezogen (14 belegt, 14 teilweise, 4 nicht belegt), dazu 8 nie beurteilte, die das Produkt damals zurückgehalten hatte. Er wusste, dass ein Teil schon beurteilt war, aber nicht,
+  welche und wie viele.
+- **Kriterien:** belegt, teilweise oder nicht belegt, wie in Eintrag 14. Anders waren zwei Dinge am Bogen: Die ganze Seite des Kommentars liess sich aufklappen, und die drei Stufen waren erklärt.
+- **Ergebnis:** 23 von 32 gleich in «belegt» gegen «nicht voll belegt». Die Regel verlangte 28. Die 9 anderen waren alle zuerst «teilweise» und jetzt «belegt». Die 8 nie beurteilten: 3 belegt, 4 teilweise, 1 nicht belegt.
+
+| Erstes Urteil, Eintrag 14 | jetzt belegt | jetzt teilweise | jetzt nicht belegt |
+|---|---|---|---|
+| belegt | 14 | 0 | 0 |
+| teilweise | 9 | 5 | 0 |
+| nicht belegt | 0 | 4 | 0 |
+
+- **Folge, nach der Regel:** «Bei 32 wiederholten Sätzen fiel das Urteil 23-mal gleich aus und 9-mal anders. Unterschiede zwischen Prüfmodellen, die kleiner sind als diese Abweichung, werden nicht gedeutet.» Die Urteile aus Eintrag 14
+  gelten weiter.
+- **Abweichung vom Plan:** Der zweite Bogen zeigte mehr als der erste. Alle 9 anders beurteilten Sätze liegen dort, wo die aufklappbare Seite Positionen nennt, die im Auszug ganz oder teilweise fehlen. Das wurde nach der Auswertung gefunden, gehört
+  nicht zur Regel und ist nicht bewiesen.
+- **Grenzen:** Dieselbe Person, sieben Tage Abstand. Übereinstimmung mit sich selbst belegt nicht, dass ein Urteil richtig ist. Die andere Wiederholung in diesem Inventar ist der zweite Durchgang zu Eintrag 12 am selben Tag, 44 von 45 gleich. Beide
+  stehen für sich.
+
+## Was in keinem Eintrag beurteilt ist
+
+- **39 der 60 Antworten aus Z4:** Die Einträge 6 und 8 umfassen 21.
 - **Die 174 Labels vom 13. Dezember** sind die Lesung der Sitzung, die den Code schrieb. Von Erhan stammt nur die
   Stichprobe in Eintrag 9.
-- **Was die Freigabe zurückhielt:** Bei Paar B hat niemand die zurückgehaltenen Aussagen beurteilt. Zu fünf neuen Fragen vom
+- **Was die Freigabe zurückhielt:** Bei Paar B sind 8 zurückgehaltene Aussagen im Eintrag zu den vierzig Sätzen beurteilt, die übrigen in keinem. Zu fünf neuen Fragen vom
   16. Dezember und zu drei vom 17. Dezember gibt es diese Urteile (Einträge 13 und 25), zum neuen lokalen Modell für 9 Aussagen (Eintrag 31).
 - **Zehn Trainingssätze des Änderungsextraktors mit mehr als drei Positionen:** Kein Lauf benutzt sie. Auch die Sätze seiner
-  Testfamilien hat niemand geprüft.
+  Testfamilien stehen in keinem Eintrag.
 
-Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen Menschen gibt es darum nirgends.
+Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen zwei Menschen weist dieses Inventar darum nicht aus.
 
 ## Überschneidungen
 
@@ -1151,13 +1329,20 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Die Einträge 35 und 36 haben keine Frage gemeinsam, aber 29 Abschnitte. Sie betreffen auch Abschnitte aus dem Kommentar vom Juli 2026, zu denen er in den Einträgen 17 und
   30 bis 34 Sätze beurteilte. Hier entschied er, welche Sätze eine Frage braucht, nicht, ob das Produkt sie zeigen darf.
 - Eintrag 37 zeigt Sätze, die er in Eintrag 17 freigegeben hat, aus Antworten der Einträge 26 bis 28. Hier entschied er allein über ihre Reihenfolge.
+- Eintrag 38 ergänzt für 1368.00 und das Paar 4700.00 mit 1368.00 das Urteil aus Eintrag 28 um «korrekt».
+- Eintrag 39 beurteilt vier der sechs Antworten aus Eintrag 38 noch einmal, drei davon mit neuem Wortlaut (Eintrag 33). Eintrag 40 beurteilt alle 20 aus Eintrag 39 noch einmal, vier davon mit demselben Wortlaut, Eintrag 42 zwölf der 25 aus
+  Eintrag 40, alle mit neuem Wortlaut.
+- In den Einträgen 38 bis 40 und 42 erscheinen Sätze, die er in den Einträgen 17, 32 bis 34 und 41 freigegeben hat.
+- Eintrag 41 legt 5 Sätze aus Eintrag 17 noch einmal vor, dort für 4700.00, hier für zwölf andere Positionen (Q10 bis Q14). Kein Satz des Bogens stand auf den Bögen der Einträge 32 bis 34. Q16 ergänzt einen in Eintrag 32 freigegebenen Satz um
+  seine Fussnote.
+- 32 der 40 Aussagen aus Eintrag 43 stammen aus Eintrag 14 und zählen kein zweites Mal.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
 
 **Ein Bewerter, der das System kennt.** Erhan arbeitet am System, hat die Quellen zugelassen und die Fragen und Fälle
-freigegeben. Jede Übereinstimmung eines Prüfmodells mit ihm ist Übereinstimmung mit einem informierten Leser. Ein unabhängiger
-Fachexperte hat nichts davon beurteilt.
+freigegeben. Jede Übereinstimmung eines Prüfmodells mit ihm ist Übereinstimmung mit einem informierten Leser. Das Urteil einer
+zweiten Person geht in keinen Eintrag ein.
 
 **Die Skalen unterscheiden sich.** Dasselbe Wort bedeutet nicht in jedem Bogen dasselbe:
 
@@ -1180,15 +1365,18 @@ Fachexperte hat nichts davon beurteilt.
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
 | 37 | A, B, kein Unterschied, nicht entscheidbar | der anderen Fassung mit denselben Sätzen |
+| 38 bis 40 und 42 | ja oder nein zu drei Fragen, für die ganze Antwort | der angezeigten Antwort und den Originalen des BAG |
+| 41 | ja, nein, oder eine von zwei Fassungen | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
+| 43 | dieselben Stufen wie 14, auf dem Bogen erklärt | den gezeigten Belegen, mit Frage, Position und aufklappbarer ganzer Seite |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34 und 37 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34 und 37 bis 43 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36 und das Ergebnis zu Eintrag 37, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41 und den Export zu Eintrag 43, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash
