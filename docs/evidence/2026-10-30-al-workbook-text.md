@@ -138,7 +138,7 @@ path, review: 7), intelligence (2) and serving (3).
 ### Postgres
 
 Against a disposable Postgres 16.14 with pgvector 0.8.2 (`pgvector/pgvector:pg16`, the tmpfs
-`db` service of `deploy/docker-compose.verify.yml` on 127.0.0.1:55432, started for this run and
+`db` service of a verification stack in `deploy/`, since removed, on 127.0.0.1:55432, started for this run and
 removed afterwards; each case uses its own scratch database, and none was left), counts from
 the junit files:
 
@@ -199,7 +199,7 @@ shasum -a 256 /tmp/al-text-1.json /tmp/al-text-2.json   # equal
 uv run --no-sync pytest -q tests/test_edition_comparison.py tests/test_bag_eal.py
 ```
 
-The Postgres cases need the disposable database of `deploy/docker-compose.verify.yml` (its
+The Postgres cases need the disposable database of that verification stack (its start file's
 header has the commands); then, from `services/ingestion`:
 
 ```bash
@@ -227,3 +227,5 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
   separate decision (ADR-021).
 
 Added on 22 December 2026: the two checklists named under "Review", `.claude/agents/determinism-auditor.md` and `.claude/agents/security-reviewer.md`, were removed on 7 December 2026 with #107 (31f4135); their text is in the Git history.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 2 lines of this page. Nothing measured changed. Commit `49531197` holds the page before the edit.

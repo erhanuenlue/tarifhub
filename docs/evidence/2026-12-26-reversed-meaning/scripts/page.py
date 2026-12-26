@@ -304,8 +304,8 @@ def rule(results: Mapping, cases: Mapping) -> str:
     return "\n".join(out)
 
 
-def instructor(results: Mapping, cases: Mapping) -> str:
-    """The sentence on the instructor's point."""
+def accepts(results: Mapping, cases: Mapping) -> str:
+    """The sentence on what a check accepts."""
     t = {route: results["tables"][route] for route in ROUTES}
     code = " and ".join(f"{t[r]['code']['false']['accepted'][0]} of {_of(results, r)[0]} on the {n}" for r, n in ROUTES.items()).replace("Local", "local")
     any_pass = [results["rows"][r["id"]] for r in cases["rows"] if r["group"] != "control"]
@@ -313,7 +313,7 @@ def instructor(results: Mapping, cases: Mapping) -> str:
     if alone:
         raise ValueError("a model accepted a false statement: this sentence has to be written anew")
     return (
-        "- **The instructor's point of 6 December 2026**, to show when an evaluator accepts unsupported answers: with these reversed sentences "
+        "- **When a check accepts what is not supported:** with these reversed sentences "
         f"no single model did so in any pass, while the code without the models lets {code} through, so here the release rests on the models."
     )
 
@@ -372,7 +372,7 @@ BLOCKS = {
     "picture": picture,
     "run": run,
     "originals": originals,
-    "instructor": instructor,
+    "accepts": accepts,
     "claim": claim,
     "rule": rule,
     **{f"{name} {route}": make(route) for route in ROUTES for name, make in (

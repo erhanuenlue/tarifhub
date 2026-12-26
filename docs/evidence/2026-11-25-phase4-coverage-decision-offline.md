@@ -11,7 +11,7 @@ limit for Phases 2 and 3. Decision record: [ADR-027](../adr/027-coverage-decisio
 - **Inherited** (the inherited base, commit `530f850`, 3 July 2026): AL import, frozen hashed
   records, REST and FHIR, pgvector search with multilingual-e5, read-only MCP tools, the console and
   TarifIQ. No commentary retrieval and no agent.
-- **Measured Phase 3 baseline** (this course; [evidence](2026-11-21-phase3-E-comparison.md),
+- **Measured Phase 3 baseline** (this project; [evidence](2026-11-21-phase3-E-comparison.md),
   [ADR-026](../adr/026-commentary-evidence-search.md)): fixed top 5, fixed top 10 and the bounded
   evidence-seeking agent on six frozen cases, one run per cell, rated blinded by one reviewer. On
   the primary set of five cases the overall verdict was `yes` for the agent on 5, for fixed top 10
@@ -102,5 +102,3 @@ depend on the private gold and the rankings of the frozen cases and are kept loc
   mirror T4, where a refused search at a search-needed point already counts as missed. Decided on
   2026-11-26, before any live result: T3 stays as frozen, and amendment A1 reports unnecessary search
   attempts beside it ([next step](2026-11-26-phase4-repetition-books-offline.md)).
-- Delivery items (presentation, demo, FFHS-Git copy with the README declaration and an executed
-  notebook) are unchanged: [project frame](../agents/cas-ai-engineering.md).

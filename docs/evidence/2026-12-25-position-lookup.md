@@ -8,7 +8,7 @@
 - **Below 14 answers stands a short reading note**, where a quoted sentence of the BAG points to something the answer does not show.
 - **No answer changed.** All 174 answers and both pairs are what they were, in JSON byte for byte and in the visible text character by character.
 
-Code reads and compares the files, no model. Script and results are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-25-position-lookup).
+Code reads and compares the files, no model. Script and results are in the [folder beside this page](2026-12-25-position-lookup/).
 
 ## What the page says
 
@@ -45,7 +45,7 @@ Whatever falls short of that is never called unchanged. A position the stored co
 | changed in the PDF alone (6299.50) | 1 |
 | **Together** | **1280** |
 
-At 46 of the 1105 the two files of July differ in their wording, and the notice stands there now as well. [`results.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-25-position-lookup/results.json) names them.
+At 46 of the 1105 the two files of July differ in their wording, and the notice stands there now as well. [`results.json`](2026-12-25-position-lookup/results.json) names them.
 
 ## How it was checked
 

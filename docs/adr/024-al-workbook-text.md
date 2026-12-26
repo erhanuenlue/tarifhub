@@ -9,7 +9,7 @@ The edition comparison ([ADR-023](023-al-edition-comparison.md)) classifies posi
 We read `Limitationen`, `Bemerkungen`, `Kumulierbarkeit` and the 21 laboratory flags of the German sheet (the ten columns for the laboratories of Article 54 KVV and the eleven practice-laboratory titles; not the prescriber flags), with their cell references, from each edition's SHA-256-verified full-list bytes at comparison time, compare their texts after Unicode NFC and whitespace folding only, and list each literal change once in a `workbook_text` section beside the unchanged classification, stating which columns could be compared.
 
 ## Alternatives weighed
-- **Carry the columns into the canonical record**: a canonical-field change ([ADR-003](003-canonical-record-model.md)) below the freeze line that moves every EAL `record_hash`.
+- **Carry the columns into the canonical record**: a canonical-field change (ADR-003 of the inherited base) below the freeze line that moves every EAL `record_hash`.
 - **Store the texts at import, beside the records**: a schema change and an import write path for values nothing serves.
 - **Count a text change as a changed position**: a position would be changed while its frozen records are identical.
 - **Interpret the values** (`Oui` read as `Ja`, an edit labelled editorial or substantive): a claim the workbook does not make.

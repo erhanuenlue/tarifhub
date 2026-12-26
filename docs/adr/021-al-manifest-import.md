@@ -21,7 +21,7 @@ We import AL editions only through the tracked `data/manifests/bag-al.json`, thr
 
 ## Consequences
 - (+) An edition's identity does not depend on local file names; a re-import is idempotent; a refused or failed batch writes no tariff or audit row.
-- (+) No change below the freeze line, no schema change, no new canonical field. The verification record is [2026-10-27 AL manifest import](../evidence/2026-10-27-al-manifest-import.md).
+- (+) No change below the freeze line, no schema change, no new canonical field. The import was verified on 2026-10-27.
 - (-) The import holds one write transaction for the whole batch (on SQLite other writers wait), and a caller must pass a connection without uncommitted writes of its own.
 - (-) Under Postgres READ COMMITTED, a non-colliding row from another writer can still land between the final re-check and the commit. Revisit with a table lock or SERIALIZABLE when concurrent AL imports become real.
 - (-) Postgres writes need the e5 embedder (`vector(1024)`). Stored codes stay as the workbook gives them (`4700`), so lookup aliases (`4700.00`), an edition-wide change list and RAG are separate decisions.

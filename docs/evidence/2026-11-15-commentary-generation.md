@@ -283,3 +283,5 @@ limitations, aggregate counts, unsettled fields, source hashes); local and git-i
 approved review `TarifHub_RAG_Bewertung_Erhan_2026-11-15.md` (SHA-256 `52efe0181811...`) and its
 structured transfer `2026-11-15-human-review.json`. The run record, ledger, cases, rubric,
 contexts, requests, responses and review sheet are unchanged.
+
+Added on 27 December 2026: the status line of `tools/commentary_rag/rubric.json` still says "Pending Erhan's review", because the file is pinned by its SHA-256 in the recorded run and stays as it was. Erhan reviewed the rubric on 15 November 2026 ([Human review](#human-review-completed-2026-11-15)).

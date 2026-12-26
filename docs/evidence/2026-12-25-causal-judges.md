@@ -171,7 +171,7 @@ not name who acts. For those 20 this run does not show that the false reason alo
 
 ## What this shows
 
-- **The instructor's point of 6 December 2026**, to show when an evaluator accepts unsupported answers: a single model accepted 3 of these 40
+- **When a check accepts what is not supported:** a single model accepted 3 of these 40
   false reasons at least once, and all checks together accepted 1 of the 42 statements that Erhan did not find fully supported.
 - **The product page `/change-analyst` is not concerned:** no model states a reason there, code builds the answer from official values and
   approved sentences.

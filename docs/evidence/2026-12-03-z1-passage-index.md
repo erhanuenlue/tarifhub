@@ -1,6 +1,6 @@
 # Z1 passage index: PostgreSQL/pgvector, incremental and revision-aware, measured on the dev cases
 
-Measurement record for the Z1 passage index ([ADR-031](../adr/031-passage-index.md), accepted on 2026-12-12; when this page was written it was only proposed): the BAG commentaries in a revision-aware index in PostgreSQL with pgvector, ranked by the pilot's BM25, multilingual-e5 and RRF code, optionally re-scored by a local cross-encoder. Captured on 2026-12-02 on the macOS host (Apple M1 Pro, Python 3.13.12), against a disposable PostgreSQL 16.14 with pgvector 0.8.2 (the tmpfs stack of `deploy/docker-compose.verify.yml`, removed afterwards), with the models from the local Hugging Face cache. No LLM call, no paid call (USD 0), no change to `db/` or `services/`. **Retrieval only: nothing here measures answers, extraction or citation faithfulness.**
+Measurement record for the Z1 passage index ([ADR-031](../adr/031-passage-index.md), accepted on 2026-12-12; when this page was written it was only proposed): the BAG commentaries in a revision-aware index in PostgreSQL with pgvector, ranked by the pilot's BM25, multilingual-e5 and RRF code, optionally re-scored by a local cross-encoder. Captured on 2026-12-02 on the macOS host (Apple M1 Pro, Python 3.13.12), against a disposable PostgreSQL 16.14 with pgvector 0.8.2 (a tmpfs database started for this run, removed afterwards), with the models from the local Hugging Face cache. No LLM call, no paid call (USD 0), no change to `db/` or `services/`. **Retrieval only: nothing here measures answers, extraction or citation faithfulness.**
 
 ## What was and was not done
 
@@ -133,3 +133,7 @@ HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT=<venv> uv run --project services/ingesti
 ```
 
 The exclusion list comes from the frozen split with `passage_index.exclusions_from_split`; the database URL is read from `TARIFHUB_PG_TEST_URL` (a disposable server only) and never recorded. Record: `results/2026-12-02-z1-passage-index.json` (`44734f889cb9...`, PostgreSQL run with the reranker, recorded 2026-12-02T16:33:58Z; settings hash `516ee11b08bc...`).
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 1 line of this page. Nothing measured changed. Commit `49531197` holds the page before the edit.
+
+Added on 27 December 2026, on parity with the in-memory pilot: two sentences of this page, "checked for every ranking" and "Every ranking without the reranker", leave out that the rankings over all editions were not part of that check. The 63 rankings compared are those with the edition filter, without a filter and at the reference date. No figure changes.

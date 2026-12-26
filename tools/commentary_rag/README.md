@@ -52,7 +52,7 @@ and run only on Erhan's explicit authorisation.
   [`docs/evidence/2026-12-23-z3-dataset-v2.md`](../../docs/evidence/2026-12-23-z3-dataset-v2.md) on V2, corrected by hand
   (0, 7 and 10 of 17; V2 against V1: not decidable).
 - The recorded evaluation in aggregate:
-  [arc42 §10](../../docs/arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
+  chapter 10 of the architecture documentation.
 
 ## Files
 

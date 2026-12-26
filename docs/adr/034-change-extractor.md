@@ -1,6 +1,6 @@
 # ADR-034: The change extractor is an experiment outside the value path, trained and served locally
 
-*Status: Proposed, implemented and measured on development data (state on 2026-12-20: the extractor, its frozen evaluation and the export are built; the dev comparison ran on 2 December 2026 and its repeat of 12 December 2026 gave the same recorded values; H2 is not decidable on the material so far; the test evaluation has not run; the hand check of the silver labels was done on 2026-12-20, 15 `richtig`, 13 `korrigieren`, 0 `verwerfen` of 28, every correction an evidence span, with the dataset kept as pinned; the usage rights of the BAG texts are assessed on the evidence page: by the author's assessment, not legal advice, Art. 5 para. 1 URG leaves the Analysenliste and the commentaries unprotected) · Date: 2026-12-02 · Decider: Erhan (+ analysis by a coding agent)*
+*Status: Accepted, with the limits below (2026-12-21: the extractor is an experiment outside the value path under the rules of the Decision; H2 is not decidable on the material so far, and the test evaluation has not run; see Decision status. Written down on 2026-12-27; until then the status read Proposed, implemented and measured on development data, state on 2026-12-20) · Date: 2026-12-02, status 2026-12-21 · Decider: Erhan (+ analysis by a coding agent)*
 
 Evidence: [Z3 change extractor, matched base-versus-LoRA comparison](../evidence/2026-12-03-z3-change-extractor.md)
 
@@ -18,7 +18,7 @@ We keep the extractor in `tools/commentary_rag/`, never on the value path: it co
 - **Variant C:** `extractor_context.py` runs the extractor on the code-bearing sentences of retrieved passages and hands the records to the generator as an escaped data block marked as model output, offsets into the passage text; an invalid answer drops that sentence's records and counts one extractor error. The tariff core's values stay authoritative.
 
 ## Alternatives weighed
-- **Inside a service:** widens the LLM allowlist of the boundary tests ([ADR-005](005-single-ai-seam.md)).
+- **Inside a service:** widens the LLM allowlist of the boundary tests (ADR-005 of the inherited base).
 - **Regex extraction only:** kept as the third arm; it finds every written code by construction but cannot tell a change from a mention, and it reads TP values only from "von X auf Y" in a one-code sentence.
 - **Teacher-synthesised records:** planned in Zwischenbericht 1; they add no independent evidence beyond the families of the split and need a paid budget.
 - **Copied evidence text instead of offsets:** P13 showed copied evidence dominating the training loss; offsets keep the target short (see Consequences for their cost).
@@ -29,6 +29,13 @@ We keep the extractor in `tools/commentary_rag/`, never on the value path: it co
 - (-) The dev families carry one kind (text) only, so the dev comparison cannot show a majority-kind collapse; under the frozen rule it is not decidable (fewer than 20 gold entries, three kinds without gold).
 - (-) H2 is not decidable on the pre-2026 test families alone (enumerations only); it needs the curated sealed-2027 material under frozen rules.
 - (-) Evidence and reason spans are deterministic silver labels until Erhan checks them by hand (at least 20 percent of the labels and every test gold span, ZB1); character offsets are hard for a small model to produce.
+
+## Decision status
+Accepted, with the limits below, set by Erhan on 21 December 2026 and written down on 27 December 2026. Accepted is that the extractor is an experiment outside the value path, under the rules of the Decision. That is a decision on how it is run and kept, not a result.
+
+The limits stand: H2 is not decidable on the material so far, and the test evaluation has not run. The addendum of 23 December 2026 below (data set V2, result «nicht entscheidbar») does not change the decision.
+
+Until then the status read: Proposed, implemented and measured on development data (state on 2026-12-20: the extractor, its frozen evaluation and the export are built; the dev comparison ran on 2 December 2026 and its repeat of 12 December 2026 gave the same recorded values; H2 is not decidable on the material so far; the test evaluation has not run; the hand check of the silver labels was done on 2026-12-20, 15 `richtig`, 13 `korrigieren`, 0 `verwerfen` of 28, every correction an evidence span, with the dataset kept as pinned; the usage rights of the BAG texts are assessed on the evidence page: by the author's assessment, not legal advice, Art. 5 para. 1 URG leaves the Analysenliste and the commentaries unprotected).
 
 ## Addendum of 23 December 2026: data set V2
 

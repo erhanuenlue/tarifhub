@@ -48,15 +48,15 @@ The run waited until the fresh-start review of #152 had finished (its closing co
 at 16:32:21 CET). Then the load average was 1.73, 13.45, 31.91 (1, 5, 15 minutes), the tail of
 that review. Ten containers of two idle analyst stacks stayed up for the whole run
 (`tarifhub-4700-*` and `tarifhub-change-analyst-*`: analyst console, api, db, ollama, phoenix
-each), together 6.6 percent CPU at the gate; the Docker VM held its memory throughout. No
+each), together 6.6 percent CPU at the gate; the containers' virtual machine held its memory throughout. No
 other heavy job ran; the top processes before each step were desktop apps and tools at under 9 percent CPU,
-except the Docker VM process at 33.6 percent before seed 1.
+except the containers' virtual machine process at 33.6 percent before seed 1.
 
 | Step (2026-12-12, CET) | Load average 1, 5, 15 min | Heaviest other process |
 |---|---|---|
 | base generation, 16:32:44 | 1.85, 12.54, 31.05 | language server 8.7 % |
-| training seed 0, 16:33:23 | 1.43, 11.10, 29.67 | Docker VM 6.6 % |
-| training seed 1, 16:41:34 | 1.46, 3.21, 17.22 | Docker VM 33.6 % |
+| training seed 0, 16:33:23 | 1.43, 11.10, 29.67 | the containers' virtual machine 6.6 % |
+| training seed 1, 16:41:34 | 1.46, 3.21, 17.22 | the containers' virtual machine 33.6 % |
 | training seed 2, 16:49:39 | 1.40, 1.73, 10.36 | window server 5.5 % |
 | after the last generation, 16:57:45 | 2.41, 2.34, 7.09 | PDF reader 2.2 % |
 
@@ -76,3 +76,5 @@ Not committed: the adapter weights, the dev answers (they hold model text about 
 the console logs. They stay in the runs folder outside the repository; `SHA256SUMS` pins them.
 `0000198_adapters.safetensors` is mlx-lm's checkpoint at the last iteration and equals
 `adapters.safetensors`.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 4 lines of this page. Nothing measured changed. Commit `49531197` holds the page before the edit.

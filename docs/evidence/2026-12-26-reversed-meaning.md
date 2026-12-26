@@ -287,9 +287,9 @@ nothing about the reversal. So here only the false statements count whose true s
 
 ## What this shows
 
-<!-- recount: instructor -->
+<!-- recount: accepts -->
 
-- **The instructor's point of 6 December 2026**, to show when an evaluator accepts unsupported answers: with these reversed sentences no single model did so in any pass, while the code without the models lets 17 of 20 on the Claude route and 19 of 20 on the local route through, so here the release rests on the models.
+- **When a check accepts what is not supported:** with these reversed sentences no single model did so in any pass, while the code without the models lets 17 of 20 on the Claude route and 19 of 20 on the local route through, so here the release rests on the models.
 
 <!-- /recount -->
 

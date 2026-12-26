@@ -98,7 +98,7 @@ write ("attempt to write a readonly database"); the write was then removed.
 ### Postgres
 
 Against a disposable Postgres 16.14 with pgvector 0.8.2 (`pgvector/pgvector:pg16`, the tmpfs
-`db` service of `deploy/docker-compose.verify.yml` on 127.0.0.1:55432; each case uses its own
+`db` service of a verification stack in `deploy/`, since removed, on 127.0.0.1:55432; each case uses its own
 scratch database, dropped afterwards), counts from the junit files:
 
 | Selection | Tests | Failures | Errors | Skipped |
@@ -173,7 +173,7 @@ shasum -a 256 /tmp/al-compare-1.json /tmp/al-compare-2.json   # equal
 uv run --no-sync pytest -q tests/test_edition_comparison.py
 ```
 
-The Postgres cases need the disposable database of `deploy/docker-compose.verify.yml` (its
+The Postgres cases need the disposable database of that verification stack (its start file's
 header has the commands); then, from `services/ingestion`:
 
 ```bash
@@ -197,3 +197,5 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
   separate decision (ADR-021).
 
 Added on 22 December 2026: the two checklists named under "Review", `.claude/agents/determinism-auditor.md` and `.claude/agents/security-reviewer.md`, were removed on 7 December 2026 with #107 (31f4135); their text is in the Git history.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 2 lines of this page. Nothing measured changed. Commit `49531197` holds the page before the edit.

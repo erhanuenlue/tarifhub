@@ -10,7 +10,7 @@ two long texts. Code fills these words from official values; no model writes or 
 - **No place of the BAG commentary that names a changed position is left out.** There are 178. Three were missing before.
 - No text, in the JSON or on the page, sets one position number against another.
 
-The files are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-25-short-answers).
+The files are in the [folder beside this page](2026-12-25-short-answers/).
 
 ## What Erhan found, and what changed
 
@@ -47,7 +47,7 @@ recorded separately. What he found:
 | rule 3 | two lists of position numbers as «Neu», «Unverändert», «Entfernt» | 2 |
 | rule 6 | the one changed numbered item first, the whole texts one click away | 104 |
 
-[`display.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-25-short-answers/display.json) names the positions of each row. Its script takes everything
+[`display.json`](2026-12-25-short-answers/display.json) names the positions of each row. Its script takes everything
 named there out of the new answer and gets the old one back, for all 176. So nothing else changed.
 
 ## Who approved what
@@ -89,7 +89,7 @@ longer holds and the general sentence of the day before comes back.
 ### Rules with one position each
 
 1474.10, 1779.00 and 1653.00 are the only ones of their kind here, so a rule that fits them alone would pass. They were tried on the rest of the originals
-([`proof-elsewhere.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-25-short-answers/proof-elsewhere.json)):
+([`proof-elsewhere.json`](2026-12-25-short-answers/proof-elsewhere.json)):
 
 - **Sets:** all 354 cells of both workbooks that are pure lists, with numbers added, removed, exchanged and reordered, another separator, and against an empty cell. The sets were
   always what had been done. The 182 other cells with numbers gave no set and no arrow.

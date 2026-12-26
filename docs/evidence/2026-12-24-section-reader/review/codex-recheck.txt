@@ -1,0 +1,6 @@
+Die drei Korrekturen sind fachlich bestätigt. Der isolierte SQLite-Test bestand, die Zahlen stimmen, die sechs geschützten Evidenzdateien sind unverändert und recount.py meldet 0 Differenzen. Offen bleibt ausschliesslich der unbelegte neue Reviewbericht.
+
+Review comment:
+
+- [P2] Beschränke den Reviewbericht auf belegte Aussagen — docs/evidence/2026-12-24-section-reader.md:293-295
+  Der neue Abschnitt nennt Modell, Effort und CLI-Version der Erstprüfung und behauptet in Zeile 303 bereits, das Ergebnis der Nachprüfung stehe im PR. Weder die versionierten Evidenzdateien noch der geprüfte Diff enthalten dafür einen Nachweis. Damit ist das Akzeptanzkriterium zu neuen, durch die Dateien belegten Aussagen verletzt. Beschränke den Abschnitt auf die drei überprüfbaren Korrekturen oder ergänze einen versionierten Nachweis.

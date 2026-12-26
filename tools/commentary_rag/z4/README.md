@@ -59,6 +59,10 @@ so variant C has seen them.
 
 ### The 2027 material: counted, no new family
 
+*2026-12-23: this section is about the pre-publication of 1 December 2026. The BAG has since published the
+final documents with other hashes; they are not admitted and were not counted
+([ADR-036](../../../docs/adr/036-evaluation-data-and-judges.md)).*
+
 The BAG pre-publication for 1 January 2027 is test material for Z4 and never development
 material (ADR-036, section of 9 December 2026). Its four documents are pinned by SHA-256 in
 `data/manifests/bag-al-2027.json`; the files are not in git. The product and the development

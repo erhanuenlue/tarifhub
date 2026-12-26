@@ -96,7 +96,7 @@ None of the seven is in the reading of the row.
 4. **The image check's sentence on a stage before the last**
    (`tools/commentary_rag/test_analyst_image.py`). Its docstring says that nothing of such a stage
    is in the image, and that what its instructions say is not read. Neither holds as written: a
-   RUN of the last stage can mount an earlier stage, as the committed Dockerfile does, and what a
+   RUN of the last stage can mount an earlier stage, as the committed build file does, and what a
    RUN does is not read; and a here-document in an earlier stage is refused. What the check holds
    to is what the last stage's COPY writes.
 5. **The image check's control of a file from another folder.** The file it copies has the same
