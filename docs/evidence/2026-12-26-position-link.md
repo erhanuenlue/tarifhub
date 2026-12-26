@@ -36,8 +36,9 @@ section 2.5 means the disease.
 
 ## The counts
 
-Two scripts read the stored statements of earlier evidence again. No model was asked. `scripts/shown.py` counts the statements as they were
-shown and compares this table with the data:
+Two scripts read the stored statements of earlier evidence again. No model was asked. `scripts/shown.py` counts statements by what their lines say and compares this table
+with the data. The rows of 24 December hold only statements that were shown. The row of 15 to 20 December also holds statements that were withheld, and the last two rows hold the test statements
+of the measurement of reversed meanings:
 
 | Statements | Count | A line names a link | Only «findet der Code … nicht» | No line: no passage beside it |
 |---|---:|---:|---:|---:|
@@ -57,8 +58,8 @@ shown and compares this table with the data:
 - **No line:** a statement that the code confirmed at the amendment can stand there without a passage of the commentary.
 - The 671 are combinations of question, wording and cited passages, each counted once. They hold 629 different wordings.
 
-`scripts/recount.py` counts lines instead of statements, over the passages the model itself cited and also for statements that were withheld
-(`results.json`).
+`scripts/recount.py` counts statements too and, under `lines`, each position asked about separately. For the runs of 24 December it takes the passages the model itself cited and
+counts the withheld statements in rows of their own (`results.json`).
 
 ## A second reading
 
@@ -70,7 +71,7 @@ original, the file is the same. Each of the 174 changed positions was then put b
 - They differ in 33 of the 5394 pairs. In 8 the code finds the name «Auftragstaxe» in section 2.4, which prints no 4700.00. In 25 it finds the
   correction of section 4.1, which names none of the 25 positions.
 
-## Twenty lines read by the session
+## Twenty statements read by the session
 
 After the code was committed, `scripts/draw.py` drew 20 of the 671 statements with the seed 20261226, and drew again until at least five had a
 line «findet der Code … nicht» (draw 34, seven statements). The session that built this, a model and not Erhan, held each of the 27 lines against the
@@ -79,7 +80,7 @@ text of the whole section in the BAG's PDF. **All 27 are right.**
 | Nr. | Asked | Cites | Line | What the section prints |
 |---:|---|---|---|---|
 | 1 | 4700.00, 1006.00 | 2.5, S. 7 | other heading; none for 1006.00 | 4700.00 on page 6 only; of the ten analyses it says how many, not which |
-| 2 | 1779.00 | 2.1, S. 3 | number | «Die Position 1779.00 ist nicht kumulierbar» |
+| 2 | 1779.00 | 2.1, S. 3 | number | «Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00» |
 | 3 | 4700.00 | 2.5, S. 6 | name | «die Auftragstaxe um CHF 10.- zu reduzieren» |
 | 4 | 4700.00 | 2.4, S. 4 | name | «den Tarif der Auftragstaxe zu überprüfen» |
 | 5 | 6203.56 | 2.3, S. 4 | footnote | the first number of footnote 1, none in the text |
@@ -111,6 +112,16 @@ take it for. That reader is more likely to skip it than to take it for a confirm
 ## Limits
 
 - The judges are still not told the position.
+
+    *Added on 26 December 2026: this stays a reasoned limit.* No model checks whether a statement holds for the position asked about. The line leaves that to the reader, who can open the page. Why the
+    judges are not simply told:
+
+    - The wording of both checks would change. Their thresholds and the choice of V1b were set with today's wording, and all rates reported for the two checks come from judges that were not told a position.
+    - The verdicts behind V1b ([entries 12, 13 and 31](human-ratings.md), 150 statements) weigh a statement against its passages alone. They could not serve as reference for the new question.
+    - Code finds where a section names a position, not whether «Diese Änderung» means it.
+
+    As an outlook, not as a plan: a check of its own for this question, which sees the statement, its passages, their section and the position. It would have to be measured on verdicts made for it before it
+    withholds anything.
 - «Findet der Code … nicht» does not mean that the statement is wrong. The other lines do not mean that it is right.
 - «Diese Änderung» can stand in a passage that names two positions. The line cannot say which is meant.
 - Of several cited passages only the nearest is named.

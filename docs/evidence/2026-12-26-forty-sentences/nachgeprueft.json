@@ -1,0 +1,612 @@
+{
+ "wiederholte": {
+  "Positionen im Auszug: alle, auf der ganzen Seite: alle | belegt -> belegt": {
+   "anzahl": 13,
+   "saetze": [
+    "s03",
+    "s08",
+    "s11",
+    "s18",
+    "s19",
+    "s20",
+    "s22",
+    "s24",
+    "s27",
+    "s28",
+    "s29",
+    "s30",
+    "s39"
+   ]
+  },
+  "Positionen im Auszug: ein Teil, auf der ganzen Seite: alle | teilweise -> belegt": {
+   "anzahl": 1,
+   "saetze": [
+    "s37"
+   ]
+  },
+  "Positionen im Auszug: ein Teil, auf der ganzen Seite: ein Teil | belegt -> belegt": {
+   "anzahl": 1,
+   "saetze": [
+    "s21"
+   ]
+  },
+  "Positionen im Auszug: keine, auf der ganzen Seite: alle | teilweise -> belegt": {
+   "anzahl": 8,
+   "saetze": [
+    "s01",
+    "s05",
+    "s07",
+    "s09",
+    "s15",
+    "s26",
+    "s33",
+    "s38"
+   ]
+  },
+  "Positionen im Auszug: keine, auf der ganzen Seite: keine | nicht belegt -> teilweise": {
+   "anzahl": 4,
+   "saetze": [
+    "s25",
+    "s31",
+    "s34",
+    "s35"
+   ]
+  },
+  "Positionen im Auszug: keine, auf der ganzen Seite: keine | teilweise -> teilweise": {
+   "anzahl": 5,
+   "saetze": [
+    "s04",
+    "s06",
+    "s12",
+    "s17",
+    "s36"
+   ]
+  }
+ },
+ "zeilen": [
+  {
+   "id": "s01",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s02",
+   "erstes": null,
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s03",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s04",
+   "erstes": "teilweise",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    5
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s05",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s06",
+   "erstes": "teilweise",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    5
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s07",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s08",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s09",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s10",
+   "erstes": null,
+   "zweites": "teilweise",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s11",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s12",
+   "erstes": "teilweise",
+   "zweites": "teilweise",
+   "positionen": [
+    "4700.00",
+    "1368.00"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s13",
+   "erstes": null,
+   "zweites": "nicht belegt",
+   "positionen": [
+    "1653.00",
+    "1744.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s14",
+   "erstes": null,
+   "zweites": "teilweise",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s15",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s16",
+   "erstes": null,
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s17",
+   "erstes": "teilweise",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    5
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s18",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s19",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s20",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s21",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "4700.00",
+    "1368.00"
+   ],
+   "seiten": [
+    7
+   ],
+   "im_auszug": "ein Teil",
+   "auf_der_seite": "ein Teil"
+  },
+  {
+   "id": "s22",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1653.00",
+    "1744.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s23",
+   "erstes": null,
+   "zweites": "teilweise",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s24",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s25",
+   "erstes": "nicht belegt",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    6
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s26",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s27",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s28",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1012.00",
+    "1745.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s29",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s30",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1474.10"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s31",
+   "erstes": "nicht belegt",
+   "zweites": "teilweise",
+   "positionen": [
+    "4700.00",
+    "1368.00"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s32",
+   "erstes": null,
+   "zweites": "teilweise",
+   "positionen": [
+    "4700.00",
+    "1368.00"
+   ],
+   "seiten": [
+    5
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s33",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s34",
+   "erstes": "nicht belegt",
+   "zweites": "teilweise",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    7
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s35",
+   "erstes": "nicht belegt",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    6
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s36",
+   "erstes": "teilweise",
+   "zweites": "teilweise",
+   "positionen": [
+    "4707.10",
+    "4707.20"
+   ],
+   "seiten": [
+    5
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "keine"
+  },
+  {
+   "id": "s37",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "4700.00",
+    "1368.00"
+   ],
+   "seiten": [
+    6
+   ],
+   "im_auszug": "ein Teil",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s38",
+   "erstes": "teilweise",
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s39",
+   "erstes": "belegt",
+   "zweites": "belegt",
+   "positionen": [
+    "1653.00",
+    "1744.00"
+   ],
+   "seiten": [
+    3
+   ],
+   "im_auszug": "alle",
+   "auf_der_seite": "alle"
+  },
+  {
+   "id": "s40",
+   "erstes": null,
+   "zweites": "belegt",
+   "positionen": [
+    "6203.56"
+   ],
+   "seiten": [
+    4
+   ],
+   "im_auszug": "keine",
+   "auf_der_seite": "alle"
+  }
+ ]
+}

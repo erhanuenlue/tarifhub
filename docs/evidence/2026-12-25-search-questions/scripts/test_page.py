@@ -32,6 +32,15 @@ class OnlyFormats(unittest.TestCase):
         self.page.main["against_H"]["K"]["differing"] = 4
         self.assertIn("Nur 4 Abschnitte unterscheiden sich", self.page.intervals())
 
+    def test_the_number_of_questions_in_a_group_comes_from_the_counts(self):
+        self.page.r["lookup"]["ways"]["S10"]["refused_application"]["questions"] = 17
+        (row,) = [line for line in self.page.lookup_groups().splitlines() if "abgelehnten Anträgen" in line]
+        self.assertEqual(row.split(" | ")[2], "17")
+
+    def test_the_comparison_of_the_two_runs_says_that_it_came_afterwards(self):
+        self.assertIn("erst nach dem Lauf", self.page.runs())
+        self.assertIn("entscheidet nichts", self.page.runs())
+
 
 if __name__ == "__main__":
     unittest.main()

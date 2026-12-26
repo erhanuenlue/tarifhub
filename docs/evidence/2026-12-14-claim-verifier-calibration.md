@@ -121,6 +121,10 @@ The rule's choice has the fewest errors but adds about 6 s and lists many true s
 The default stays the rule's choice until Erhan decides; `TARIFHUB_ANALYST_VERIFIER` selects any other set without a
 code change. The strict policy was not loosened.
 
+*Added on 26 December 2026:* the sets are at most 7 errors in 166 statements apart, against the labels of one reader who is not Erhan, and differences this small between judge models are not
+interpreted since he judged 32 statements a second time and 9 verdicts fell differently ([40 sentences, in German](2026-12-26-forty-sentences/README.md)): the rule, fixed before the measurement, chose luna and astra, and the margin does not show that
+they judge better.
+
 ## Wording
 
 The results were looked at before deciding on a revision: one probe answer (`314e50bb`, all three judges) before the
@@ -207,6 +211,8 @@ and 3 to 7 fixed. For correction 2 it reports one P2 with an offline reproductio
 timeout is no longer counted, but its run is replaced by a failed one, so the record loses that call's cost and
 latency (two stub judges: total cost 0.03 instead of 0.0301, the late judge 0 calls). The verdict is right; the
 recorded cost of a late call is too low. AGENTS.md allows no further round: the item is on Erhan's list in PR #177.
+
+*Added on 26 December 2026, from that pull request:* both runs used `gpt-6.3-astra` at effort `ultra`, read-only, with Codex CLI 0.177.1. The text lists this P2 as open, for Erhan to sort. It records no decision on it.
 
 ## Reproduce
 

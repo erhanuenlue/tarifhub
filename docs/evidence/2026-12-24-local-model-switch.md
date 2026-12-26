@@ -40,6 +40,8 @@ Four names in this page:
   the product it comes on top: one call took a median of 8.2 s here, and the calls of one answer run side by side.
 - **The cold half of the time limit was not tested.** The memory stage had loaded the new model directly before, so none of its counted runs
   was cold. The one figure there is comes from that stage: an agent run on the product page took 38.2 s with the model not loaded.
+- *Added on 26 December 2026, to the two points above:* with both checks on, the comparison page took 83.1 s from a start without the model in memory (allowed 600 s) and
+  51.1 s right after (allowed 300 s). That is one question with one run each: the limits hold there, no more ([measurement, in German](2026-12-26-model-traces/README.md)).
 - **The question without a valid answer** is 1727.10 with 1749.00. The model asked for several tool calls in one step, which the bounded loop
   refuses.
 

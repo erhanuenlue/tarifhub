@@ -1,0 +1,231 @@
+{
+ "round_2": {
+  "teil_a": {
+   "korrekt": [
+    19,
+    20
+   ],
+   "vollstaendig": [
+    16,
+    15
+   ],
+   "brauchbar": [
+    14,
+    20
+   ],
+   "alle_drei": [
+    12,
+    15
+   ]
+  },
+  "wechsel": {
+   "korrekt": {
+    "nein_zu_ja": [
+     "1474.10"
+    ],
+    "ja_zu_nein": [],
+    "bleibt_nein": []
+   },
+   "vollstaendig": {
+    "nein_zu_ja": [
+     "1474.10",
+     "1653.00",
+     "1779.00",
+     "suche-6299.50"
+    ],
+    "ja_zu_nein": [
+     "6206.56",
+     "6217.60",
+     "6279.56",
+     "6299.61",
+     "6500.56"
+    ],
+    "bleibt_nein": []
+   },
+   "brauchbar": {
+    "nein_zu_ja": [
+     "1474.10",
+     "1779.00",
+     "6206.56",
+     "6217.60",
+     "6279.56",
+     "6299.61"
+    ],
+    "ja_zu_nein": [],
+    "bleibt_nein": []
+   }
+  },
+  "anzeige_gleich": [
+   "1012.00",
+   "1745.00",
+   "pair-b",
+   "pair-a"
+  ],
+  "wechsel_bei_gleicher_anzeige": [],
+  "teil_b": {
+   "korrekt": 5,
+   "vollstaendig": 0,
+   "brauchbar": 5,
+   "alle_drei": 0,
+   "von": 5
+  },
+  "nein": {
+   "6206.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6217.60": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6279.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6299.61": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6500.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6284.60": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6230.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6287.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6299.56": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   },
+   "6299.62": {
+    "fragen": [
+     "vollstaendig"
+    ],
+    "begruendung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz."
+   }
+  },
+  "bemerkung_bei_drei_ja": []
+ },
+ "round_3": {
+  "stand": "2e396729",
+  "teil_a": {
+   "runde_2": {
+    "korrekt": 10,
+    "vollstaendig": 0,
+    "brauchbar": 10,
+    "alle_drei": 0,
+    "von": 10
+   },
+   "runde_3": {
+    "korrekt": 10,
+    "vollstaendig": 10,
+    "brauchbar": 10,
+    "alle_drei": 10,
+    "von": 10
+   },
+   "wechsel": {
+    "korrekt": {
+     "nein_zu_ja": [],
+     "ja_zu_nein": []
+    },
+    "vollstaendig": {
+     "nein_zu_ja": [
+      "6206.56",
+      "6217.60",
+      "6279.56",
+      "6299.61",
+      "6500.56",
+      "6284.60",
+      "6230.56",
+      "6287.56",
+      "6299.56",
+      "6299.62"
+     ],
+     "ja_zu_nein": []
+    },
+    "brauchbar": {
+     "nein_zu_ja": [],
+     "ja_zu_nein": []
+    }
+   }
+  },
+  "teil_b": {
+   "korrekt": 5,
+   "vollstaendig": 5,
+   "brauchbar": 5,
+   "alle_drei": 5,
+   "von": 5
+  },
+  "teil_c": {
+   "runde_2": {
+    "korrekt": 2,
+    "vollstaendig": 2,
+    "brauchbar": 2,
+    "alle_drei": 2,
+    "von": 2
+   },
+   "runde_3": {
+    "korrekt": 2,
+    "vollstaendig": 2,
+    "brauchbar": 2,
+    "alle_drei": 2,
+    "von": 2
+   },
+   "wechsel": {
+    "korrekt": {
+     "nein_zu_ja": [],
+     "ja_zu_nein": []
+    },
+    "vollstaendig": {
+     "nein_zu_ja": [],
+     "ja_zu_nein": []
+    },
+    "brauchbar": {
+     "nein_zu_ja": [],
+     "ja_zu_nein": []
+    }
+   }
+  },
+  "teil_d": {
+   "korrekt": 1,
+   "vollstaendig": 1,
+   "brauchbar": 1,
+   "alle_drei": 1,
+   "von": 1
+  },
+  "nein": {},
+  "bemerkung_bei_drei_ja": {
+   "6500.56": "«Der Fehler» bezieht sich auf das doppelte «und» in Ziff. 4. Die Zuordnung stimmt. Als Lesehilfe würde ich den Satz direkt beim Hinweis auf das doppelte «und» anzeigen.",
+   "1374.00": "«Den Vorschlag» hat hier keinen direkten Bezug. Kurz ergänzen, dass der Runde Tisch beispielhaft CHF 10 weniger bei der Auftragstaxe empfahl. Beschlossen wurden CHF 5 weniger dort und separate Kürzungen bei zehn Analysen. Die 10 % für 1374.00 und die Rundung stimmen.",
+   "4707.20": "0,9 TP je Zuschlag und die gemeinsame Tagesgrenze von neu 13 statt 18 TP sind klar getrennt. «Ebenfalls» im letzten Satz verweist auf frühere Massnahmen. Das Monitoring betrifft das Gesamtpaket. Diesen Kontext bei der Überschrift ergänzen.",
+   "1314.00": "Die Kürzung um 10 % ergibt 6,39 TP, gerundet 6,4 TP. Bei «den Vorschlag» fehlt der Bezug zur Empfehlung des Runden Tisches zur Auftragstaxe. Empfehlung und EDI-Entscheid kurz trennen und das Monitoring als Aussage zum Gesamtpaket kennzeichnen."
+  }
+ }
+}

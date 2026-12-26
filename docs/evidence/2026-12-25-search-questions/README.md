@@ -23,7 +23,9 @@ Passagen zerlegt, kurze Stücke von einem oder wenigen Absätzen. Die Suche ordn
 Verglichen sind drei Rangfolgen, mit denselben Fragen über dieselben Passagen der Ausgabe, um die es in der Frage geht:
 
 - **K** ordnet nur nach gemeinsamen Wörtern (Verfahren BM25).
-- **H** ist die heutige Suche. Sie verbindet K mit einem Sprachmodell, das ähnliche Bedeutungen erkennt (multilingual-e5).
+- **H** ist die heutige Suche. Sie verbindet K mit einem Sprachmodell, das ähnliche Bedeutungen erkennt (multilingual-e5). Gemessen ist sie auf den Passagen des Messindex. Das Produkt
+  schneidet Juli 2025, Januar 2026 und Juli 2026 etwas anders, dort liegen 34 der 76 Fragen. Eine [Gegenprobe](#gegenprobe-mit-den-passagen-des-produkts) auf seinen Passagen fand dieselben
+  Fragen vollständig.
 - **R** nimmt die ersten 20 Treffer von H und lässt sie von einem zweiten Modell neu ordnen, dem Reranker `BAAI/bge-reranker-v2-m3`.
 
 Eine Frage gilt als **vollständig** gefunden, wenn alle Sätze, die Erhan für die Antwort markiert hat, ganz in den ersten 5 Treffern stehen, jeder in seinem eigenen Abschnitt. Dieselbe
@@ -310,11 +312,15 @@ Die ersten zwei waren Fehler des Zählskripts. Der Plan verlangt dafür einen ei
 
 <!-- count: runs -->
 
-Beide Läufe stellten dieselben 382 Suchen. Bei 382 von 382 ist die Reihenfolge gleich, bei 382 von 382 sind es auch die Punkte. Der erste Lauf liegt als [rankings-first-run.json](rankings-first-run.json) daneben.
+Auch das wurde erst nach dem Lauf verglichen und entscheidet nichts: Beide Läufe stellten dieselben 382 Suchen. Bei 382 von 382 ist die Reihenfolge gleich, bei 382 von 382 sind es auch die Punkte. Der erste Lauf liegt als [rankings-first-run.json](rankings-first-run.json) daneben.
 
 <!-- /count -->
 
 Was die Nachprüfung der Korrekturen ergab, steht im Pull Request.
+
+*Nachtrag vom 26. Dezember 2026:* Dasselbe Modell auf derselben Stufe prüfte am Stand `a79d9116` nur die Korrekturen. Zwei der drei hielten, und alle 382 Suchen beider Läufe stimmten in Reihenfolge und
+Punkten überein. Am Skript der Seite blieben zwei Punkte offen, ohne eine falsche Zahl: Die Spalte «Anzahl» zählte es selbst, und beim Vergleich der zwei Läufe fehlte der Hinweis, dass er nachträglich ist.
+Beides ist mit diesem Nachtrag behoben, je mit einem Test.
 
 ## Grenzen
 
@@ -325,6 +331,8 @@ Was die Nachprüfung der Korrekturen ergab, steht im Pull Request.
 - **Das Nachschlagen ist begünstigt.** Jede Frage aus Satz A stammt aus einem Abschnitt über ihre eigene Position. Über Fragen, deren Antwort anderswo steht, sagt der Vergleich nichts.
 - **Die Abschnitte sind nicht ganz unabhängig.** Mehrere behandeln dieselbe Position in verschiedenen Ausgaben und gleichen sich, und Abschnitte eines Kommentars gehören zusammen.
 - **Gemessen ist nur das Finden,** nicht die geschriebene Antwort.
+- **Gemessen sind die Passagen des Messindex,** nicht die des Produkts. Für 34 der 76 Fragen, zu Juli 2025, Januar 2026 und Juli 2026, schneidet das Produkt etwas anders. Die Gegenprobe auf
+  seinen Passagen fand dieselben Fragen vollständig. Sie gehört nicht zu den Regeln und entscheidet nichts.
 - **Nur offene Ausgaben.** Mit den geschützten Fragen des Projekts ist nichts verglichen.
 - **Juli 2023 ist gröber zerlegt.** Der Kommentar druckt die Nummern 2.1 bis 2.3 in einer Form, die das Programm nicht liest. Alle Passagen des Kapitels 2 sind darum unter «2» abgelegt, und zwei der
   acht Passagen enthalten das Ende eines Unterabschnitts und den Anfang des nächsten. Beispiel ist `2023-07-01/p3/s2/3`: Der erste Satz setzt die neuen Positionen zur Bakterien-DNA in Kraft, danach

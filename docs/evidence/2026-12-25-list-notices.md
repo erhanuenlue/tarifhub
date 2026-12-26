@@ -88,6 +88,9 @@ positions, 81 cells and 30 notices, all tax points equal, also at page breaks an
 
 Six new tests failed before the correction. No count on this page and no answer changed with it. The recheck of the correction stands in the pull request.
 
+*Added on 26 December 2026, from that pull request:* the recheck read the correction alone (`804a0ab5..1bbeaeba`), with the same model and effort. It confirmed the first correction and all counts and
+reported no P1. Its one P2: the general change stayed on the page when one of its three PDFs was replaced or removed while the API ran. That was corrected later the same day, as the note above says.
+
 ## Limits
 
 - **Wording, not meaning.** The rule finds differences of wording, so most of the 76 are spelling. Nobody has judged which of them matter.

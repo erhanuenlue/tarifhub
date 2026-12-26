@@ -9,7 +9,7 @@ Measurement record for the Z1 passage index ([ADR-031](../adr/031-passage-index.
 | The 14 November baseline reproduced from the hash-verified PDFs, compared case by case | A held-out test: the eight cases are the public dev cases D1 to D6, U1, U2 |
 | A development snapshot of all 16 commentaries 2021 to 2026, ingested incrementally, under the frozen family split | Locked sources indexed: the path exists and is tested with a synthetic document only |
 | Every dev case ranked in four modes, by BM25, dense, hybrid and hybrid plus reranker; parity with the in-memory pilot checked for every ranking | Documents other than commentaries (amendments, lists, handbook): no parser for them in the index yet |
-| Coverage and omissions per document; latency per search | The reranker decision: the Z1 rule asks for the extended dev set, which does not exist yet |
+| Coverage and omissions per document; latency per search | The reranker decision: the Z1 rule asks for the extended dev set, which does not exist yet (25 December 2026: the set exists and the decision is made, see the addendum at «Reranker» in [step 4](#step-4-retrieval-on-the-dev-cases)) |
 
 ## Sources and the split
 

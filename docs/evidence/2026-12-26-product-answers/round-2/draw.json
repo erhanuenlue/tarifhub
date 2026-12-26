@@ -1,0 +1,42 @@
+{
+ "schema": "sample-174-round-2/1",
+ "drawn": "2026-12-25",
+ "seed": "e7d6b20de67c512b716eb12248edb4cf",
+ "unseen": [
+  {
+   "position": "6284.60",
+   "kind_of": "6217.60",
+   "group_size": 120,
+   "rule": "one drawn",
+   "chosen_from": 118
+  },
+  {
+   "position": "6230.56",
+   "kind_of": "6217.60",
+   "group_size": 120,
+   "rule": "the only one with another old wording",
+   "chosen_from": 1
+  },
+  {
+   "position": "6287.56",
+   "kind_of": "6279.56",
+   "group_size": 7,
+   "rule": "one drawn",
+   "chosen_from": 6
+  },
+  {
+   "position": "6299.56",
+   "kind_of": "6206.56",
+   "group_size": 2,
+   "rule": "the only other one",
+   "chosen_from": 1
+  },
+  {
+   "position": "6299.62",
+   "kind_of": "6299.61",
+   "group_size": 2,
+   "rule": "the only other one",
+   "chosen_from": 1
+  }
+ ]
+}

@@ -184,6 +184,8 @@ TARIFHUB_PG_TEST_URL=postgresql://tarifhub:tarifhub@localhost:55432/tarifhub \
 ## Remaining limitations
 
 - These are local runs; the CI runs of the pushed revision are recorded in its pull request.
+  *Added on 26 December 2026, from pull request #51:* on its last revision, `95b36509`, all eight CI jobs passed on
+  30 October 2026: python, python-parity, console, cockpit, security, docs, structure-floor and images.
 - Workbook columns the record does not carry (limitations, remarks, cumulability, laboratory
   and discipline flags) are not compared.
 - The missing-schema refusal covers a missing table only. A `tariff` table of another layout

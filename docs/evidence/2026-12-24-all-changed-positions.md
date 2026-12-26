@@ -210,6 +210,10 @@ same model and effort, and found nothing. In neither run did it execute the whol
 changed since the run. They still show their sentence under the heading of their day. «Measured on six questions» holds for the search decision alone. What is known about
 the order a model gives stands on the page [Modell ordnet, compared blind](2026-12-26-model-order/README.md).
 
+*Added on 26 December 2026, on two more limits.* «Nobody has judged whether the answers are complete or usable» no longer holds for the answers of a deliberate sample, and for these only: on 25 December Erhan judged 20
+answers in a first round, the same 20 and five more in a second and 18 in a third ([what he found, in German](2026-12-26-product-answers/README.md)). That says nothing about the others. Both pairs, 1012.00 and
+1745.00 were judged again that day, after the change this page describes.
+
 ## Repeat
 
 The checked originals and a copy of the stored comparison are needed, and no key.

@@ -1,0 +1,155 @@
+{
+ "schema": "sample-174-verdict/3",
+ "sheet": "sample3-adb5e2c8b13e",
+ "round": 3,
+ "state": "2e396729",
+ "approvals_sha256": "b4fa10d2e5c7f16f8bc78249c3070fd3dba036c35a76180514ede8a4bf810903",
+ "judge": "Erhan",
+ "exported": "2026-12-25T18:11:45.917Z",
+ "answers": {
+  "6206.56": {
+   "hash": "c983898ee4ac691965be6efc1007bc465348477895155e2dc7bcd77919c299e7",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:55:24.116Z"
+  },
+  "6217.60": {
+   "hash": "99ec492e21d18e6c1bb1fcdd06b6e6cb09e2177859f6ba77a44ea407d5a64f68",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:56:14.314Z"
+  },
+  "6279.56": {
+   "hash": "24c6a87484bdfdc80ca22773e68be9695a37db51ecda6cf91d3b336837f0e7d4",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:57:21.187Z"
+  },
+  "6299.61": {
+   "hash": "ce2bea7d300df9818d693b785558c4b4b41e52b0a4a0d7b74f76abd8e6ae3b4b",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:57:51.494Z"
+  },
+  "6500.56": {
+   "hash": "41ec9500da9596af9741843df25322ffc1f12762b3804aab2d1b0b1052b10d1e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "«Der Fehler» bezieht sich auf das doppelte «und» in Ziff. 4. Die Zuordnung stimmt. Als Lesehilfe würde ich den Satz direkt beim Hinweis auf das doppelte «und» anzeigen.",
+   "zeit": "2026-12-25T17:58:13.448Z"
+  },
+  "6284.60": {
+   "hash": "d492c01fb77c6f7879acd2486adbd5f63adc7a068646a1f341685e421572b7c5",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:58:35.313Z"
+  },
+  "6230.56": {
+   "hash": "584f093c6e0740ce6238c3c6ea12db606dc71ebdb2cb88a45df1d7e0114db0e2",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:58:56.126Z"
+  },
+  "6287.56": {
+   "hash": "cce6e173949d3858b60d4959d8b584dfef071211c081f5613d3a889990e4537f",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:59:22.474Z"
+  },
+  "6299.56": {
+   "hash": "8dbce6e69aa719150a80e701c8b9359d05c0fc06787e3aa3182d19264da9ed64",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T17:59:44.357Z"
+  },
+  "6299.62": {
+   "hash": "b7b8a72a87ca2458e5ad80a21e750e34253955a642797638b0d82815976ce2ad",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:00:04.641Z"
+  },
+  "1374.00": {
+   "hash": "b2847e4ff1d49fa9762d925779e704dc82011e6afa5f17531b6e658b573da5bb",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "«Den Vorschlag» hat hier keinen direkten Bezug. Kurz ergänzen, dass der Runde Tisch beispielhaft CHF 10 weniger bei der Auftragstaxe empfahl. Beschlossen wurden CHF 5 weniger dort und separate Kürzungen bei zehn Analysen. Die 10 % für 1374.00 und die Rundung stimmen.",
+   "zeit": "2026-12-25T18:00:47.640Z"
+  },
+  "4707.20": {
+   "hash": "9992655605a9aa3fff7583560bb27113c6cf47613f9c1d0e9ac144dfd5f6431f",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "0,9 TP je Zuschlag und die gemeinsame Tagesgrenze von neu 13 statt 18 TP sind klar getrennt. «Ebenfalls» im letzten Satz verweist auf frühere Massnahmen. Das Monitoring betrifft das Gesamtpaket. Diesen Kontext bei der Überschrift ergänzen.",
+   "zeit": "2026-12-25T18:01:13.369Z"
+  },
+  "6286.60": {
+   "hash": "fb71998fdde836788093dbd155fccf1976caed74db36b9eca1712bac7b170629",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:01:33.807Z"
+  },
+  "6203.56": {
+   "hash": "749cd57c200e0c293e9a691e355f9fde8929a49c19e565d5582f552cfb111527",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:01:46.615Z"
+  },
+  "6285.56": {
+   "hash": "66167f25b794464fbdbaf66ec70fd29488183151c42b3ee953d8066731f62adb",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:01:58.647Z"
+  },
+  "6272.56": {
+   "hash": "6d4a1b240e31587f32eb0ae354c9354994a2cb7be64a09f14c239fb633815183",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:02:21.189Z"
+  },
+  "6246.56": {
+   "hash": "e1f8d2b05d5ecb6f3bb58ace45eb92372799b66a5d5a186509774548502b3285",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T18:02:37.935Z"
+  },
+  "1314.00": {
+   "hash": "016aabedfa05e3c02c9baf6c0e009543acdc80dc311e56e4980bbcc1ff3de1ef",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die Kürzung um 10 % ergibt 6,39 TP, gerundet 6,4 TP. Bei «den Vorschlag» fehlt der Bezug zur Empfehlung des Runden Tisches zur Auftragstaxe. Empfehlung und EDI-Entscheid kurz trennen und das Monitoring als Aussage zum Gesamtpaket kennzeichnen.",
+   "zeit": "2026-12-25T18:03:03.363Z"
+  }
+ }
+}

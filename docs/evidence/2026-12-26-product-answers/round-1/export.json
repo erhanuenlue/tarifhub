@@ -1,0 +1,171 @@
+{
+ "schema": "sample-174-verdict/1",
+ "sheet": "sample-cdfae717ee64",
+ "state": "cb954a80",
+ "approvals_sha256": "4339ddef50e46195d795be8e7ba136113f4ed42495c6c656469178f1b8e46692",
+ "approvals_changed_sha256": "d98ea6459af43da08af6beb2c2bc789b3f5b1bde292ed056bfe7619652543c1f",
+ "judge": "Erhan",
+ "exported": "2026-12-24T23:32:44.926Z",
+ "answers": {
+  "1012.00": {
+   "hash": "4f06134c866c12b180a95c1d4bd1b7c22b287811e9b750dd1daf6ec95e51f94e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:22:30.447Z"
+  },
+  "1745.00": {
+   "hash": "0f5f3ec0f912162a1477ace9a38e185c153d34ead2eaf5cde871432dbdc2f22e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:22:48.397Z"
+  },
+  "pair-b": {
+   "hash": "31216c5b2bf5f23358da331004b4bb18d1251ccea8304e04f1f272b51e12db18",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:23:08.119Z"
+  },
+  "pair-a": {
+   "hash": "22ec9dead119be964201bdbf830165d52c6800bf833749ad0f966eae91955d21",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:23:33.401Z"
+  },
+  "1374.00": {
+   "hash": "d9e27a812570778039628778871650ac310eef92ace377ca73b493cf74b4d18c",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "13.1 auf 11.8 TP ist mit der im Kommentar genannten Kürzung um 10 % nach Rundung vereinbar. Im Tabellenauszug würde ich «1374.00» und «10 %» optisch trennen.",
+   "zeit": "2026-12-24T23:23:47.425Z"
+  },
+  "1474.10": {
+   "hash": "adad1aab0344bb71cd3a0c3fc305d56fa6f642e398deec2664ad6b07174a67f0",
+   "korrekt": "nein",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "K313 zeigt, dass 1525.00 und 1526.00 ausgeschlossen bleiben. Nur 1779.00 kommt hinzu. Der berechnete Pfeil «1526.00 → 1779.00» suggeriert einen Ersatz und zwingt mich zum Nachprüfen. Zudem fehlt der Hinweis des BAG zur PlGF-Verrechnung zulasten der OKP über 1474.10 (S. 3). Diesen im Screening-Kontext neben der präzisen Limitation aus I313 zeigen.",
+   "zeit": "2026-12-24T23:24:09.593Z"
+  },
+  "1653.00": {
+   "hash": "a2ac44ea030516c7e5bf291f634b362a1c7ce469e68e01cb568cb9d7e68e5fe7",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Der Wechsel des Referenzdokuments und die 24.3 TP stimmen. Zusätzlich nennt der BAG-Kommentar auf S. 8 in Ziff. 4.1 ausdrücklich 1653.00. In der deutschen und italienischen Fassung wurde die abweichende Bezeichnung im Inhaltsverzeichnis mit jener der Position vereinheitlicht. Diesen redaktionellen Hinweis separat ergänzen.",
+   "zeit": "2026-12-24T23:25:47.282Z"
+  },
+  "1762.00": {
+   "hash": "28cc5570c5b80ff4972f1110f8432d5663df088b3a7b989c18f5c47b4a1879de",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "«Oui» und «Ja» bedeuten in AG541 dasselbe. Ich würde den Wechsel als sprachliche Anpassung kennzeichnen, damit daraus keine neue Berechtigung abgeleitet wird.",
+   "zeit": "2026-12-24T23:24:33.098Z"
+  },
+  "1777.00": {
+   "hash": "f6066595a777a991b77003a5fd438c96dda5c13fbbe3e2882177e95bfa2b0069",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:24:41.021Z"
+  },
+  "1779.00": {
+   "hash": "b5c1123cecb7f0a37353e1339d4c0158de7e9a8755f53143b5afdf8241f3ca8d",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "nein",
+   "bemerkung": "Aufnahme, 73.3 TP, Grund und Datum stimmen. Es fehlen wesentliche Grenzen (amtliche Änderung S. 22, Kommentar S. 3). Nur Präeklampsie-Screening im 1. Trimester bei asymptomatischen Schwangeren, kein Einsatz bei Verdacht oder zur Verlaufskontrolle, keine Kumulation mit 1777.00 oder 1474.10. Vorgaben zur Verordnung, Durchführung und externen Qualitätskontrolle ergänzen. Die Risikoberechnung ist nicht separat über die Analysenliste verrechenbar.",
+   "zeit": "2026-12-24T23:25:49.958Z"
+  },
+  "4707.20": {
+   "hash": "e082ce936947535fabbc6aba41fa6a3506ef036167288265d9f1d0c7dcfd4a4c",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:25:13.791Z"
+  },
+  "6206.55": {
+   "hash": "e0edf5d640e8fba4296729683566cbe7bc29337848653034ed775470689a8b2e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:25:31.733Z"
+  },
+  "6206.56": {
+   "hash": "2ec7390bc8406a001c9b81599efcf6d36de6fe8f569983b3d0e8d28add450c21",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "nein",
+   "bemerkung": "Beide Änderungen sind belegt. Die Kurzfassung nennt nur die Korrektur der SR-Nummer konkret. Für die fachlich wichtigere Änderung muss ich lange Textspalten abgleichen. Bei Hochdurchsatz-Sequenzierung gilt neu der Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, bisher Dezember 2014. Das gehört nach oben.",
+   "zeit": "2026-12-24T23:26:15.505Z"
+  },
+  "6217.60": {
+   "hash": "71d7b4102e514217f14e278c4e448ddfe9aebf04180ef1f90299c39f9c1f29cd",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "nein",
+   "bemerkung": "2610 TP und der Verweis sind korrekt. «Der Text ändert sich» und «an mehreren Stellen» lassen offen, welche der sechs Bemerkungen betroffen ist. Ich muss beide Langtexte vergleichen. Ziffer 1 mit dem Wechsel von Dezember 2014 auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, direkt hervorheben.",
+   "zeit": "2026-12-24T23:26:40.501Z"
+  },
+  "6279.56": {
+   "hash": "f51a1e943557fae96fa301006300d4d3db751d00d93bb8d8ba64b073437769fe",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "nein",
+   "bemerkung": "Die SR-Korrektur in den Limitationen ist klar. In den Bemerkungen muss ich die materielle Änderung zwischen langen, fast gleichen Absätzen suchen. Den neuen Verweis auf Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, gleich in der Kurzantwort von der Korrektur der Schreibweise «Hochdurchsatz-sSequenzierung» trennen.",
+   "zeit": "2026-12-24T23:26:58.542Z"
+  },
+  "6299.59": {
+   "hash": "71d6ba915eee2f1486b10365308aa9014f6c176489bfc189d61ef5b6e93ed625",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-24T23:27:14.390Z"
+  },
+  "6299.61": {
+   "hash": "487de09bec5ec1eff686b85926f95040e179981f288eae0d83dd9a5d389f49b5",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "nein",
+   "bemerkung": "Der Hinweis zum Quellenkonflikt stimmt. Das Änderungsdokument S. 201 zeigt SR 11.11, das Juli-PDF S. 895 und I1235 zeigen SR 811.11. Den Hinweis direkt zur SR-Korrektur stellen. Die zweite Änderung ist nur im Langtext erkennbar. Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, in der Kurzfassung nennen.",
+   "zeit": "2026-12-24T23:27:36.991Z"
+  },
+  "6500.53": {
+   "hash": "e48e02940b016a451bc78a34d25b3f1c8af6a73c9f3c25df77a35e803cf5b206",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Der Kommentar löst das knappe «gestrichen: und» auf. In der Übersicht genügt «Doppeltes ‹und› in Ziffer 4 der Limitationen entfernt».",
+   "zeit": "2026-12-24T23:27:53.133Z"
+  },
+  "6500.56": {
+   "hash": "e70b31fc57d26bbd64b270b2b33da82d490c4cc3bca01bd9dc917ee12469852d",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "Die beiden Gründe sind den richtigen Spalten zugeordnet. Der kurze Absatz zu den «Bonnes Pratiques» lässt sich hier direkt vergleichen. In der Übersicht würde ich den Wechsel auf Version 2, Kapitel 4 bis 8, und die Entfernung des doppelten «und» einzeln nennen.",
+   "zeit": "2026-12-24T23:28:19.528Z"
+  },
+  "suche-6299.50": {
+   "hash": "74c1d5c95c4eef14f5f7875a9f52d0f856d165322292ef26195fb72add8ae6e2",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Die vier Belege stimmen. «Zusätzlich» lässt den entscheidenden Punkt nur indirekt erkennen. In beiden Excel-Fassungen steht bereits SR 811.11 (I1227 und I1228). Deshalb erscheint 6299.50 nicht unter den 174 Änderungen. Nur im PDF wechselte SR 11.11 auf SR 811.11 (S. 874 und 881). Das direkt im Suchhinweis sagen.",
+   "zeit": "2026-12-24T23:28:43.743Z"
+  }
+ }
+}

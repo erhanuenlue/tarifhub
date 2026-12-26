@@ -1,0 +1,212 @@
+{
+ "schema": "sample-174-verdict/2",
+ "sheet": "sample2-41067c4278a3",
+ "round": 2,
+ "state": "594ae168",
+ "approvals_sha256": "4339ddef50e46195d795be8e7ba136113f4ed42495c6c656469178f1b8e46692",
+ "approvals_changed_sha256": "f31b3e2603326728f86cac5e25a934de21b3f0684789612e63a2115da2e95bc1",
+ "judge": "Erhan",
+ "exported": "2026-12-25T15:17:17.048Z",
+ "answers": {
+  "1012.00": {
+   "hash": "4f06134c866c12b180a95c1d4bd1b7c22b287811e9b750dd1daf6ec95e51f94e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:50:00.955Z"
+  },
+  "1745.00": {
+   "hash": "0f5f3ec0f912162a1477ace9a38e185c153d34ead2eaf5cde871432dbdc2f22e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:50:46.486Z"
+  },
+  "pair-b": {
+   "hash": "31216c5b2bf5f23358da331004b4bb18d1251ccea8304e04f1f272b51e12db18",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:51:22.523Z"
+  },
+  "pair-a": {
+   "hash": "22ec9dead119be964201bdbf830165d52c6800bf833749ad0f966eae91955d21",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:56:37.491Z"
+  },
+  "1374.00": {
+   "hash": "e7551cc72433cc7d1fec089d85c100805a5bddf8abd08a621d6c2874bc1b2d13",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:57:11.451Z"
+  },
+  "1474.10": {
+   "hash": "82730517763921ac1e93ccb29554fa1133e95fec37729065bef25a4603c6c01b",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:57:44.803Z"
+  },
+  "1653.00": {
+   "hash": "3aaba1a42a98e915aecfed63135a3ae69bb02c592896e10320bec9fd8d15b85e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:58:14.088Z"
+  },
+  "1762.00": {
+   "hash": "f6faa9eb485f0ee28fd77a2c7908cf31ef9ed719df4a6902dbe0d602c39ce724",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:58:49.907Z"
+  },
+  "1777.00": {
+   "hash": "ff7ebb3b952be3ce1caaa1e296585226b1dc2de8576f0a0363ce30b5b503ea8e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T14:59:10.690Z"
+  },
+  "1779.00": {
+   "hash": "4c817027bb24adf9b14c4d6195a2604e5ba92d467b10a172a3d1b6cbba75bf55",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:00:45.139Z"
+  },
+  "4707.20": {
+   "hash": "0e610a28559a73e030ad036312d20d35744b5fca349b28a3481926bac4f6c431",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:01:08.411Z"
+  },
+  "6206.55": {
+   "hash": "232c2548389e8f3c0a86d0e5b8550bae97cc1c4098982dd1666a058a4af2c01a",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:01:42.920Z"
+  },
+  "6206.56": {
+   "hash": "3b24e9ff3384b6ff5a2c6b96ebcaeb6151eb222083998561c04348757bbcb8f8",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:03:49.950Z"
+  },
+  "6217.60": {
+   "hash": "5753c0d3ea950033df8011f005106b812764c88def8efad01fe31e299e893e91",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:04:36.817Z"
+  },
+  "6279.56": {
+   "hash": "aa558be31b3390667eb278650bb9ae11bd8c5f689f9b0c06a04e9537f4fe888c",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:05:35.001Z"
+  },
+  "6299.59": {
+   "hash": "bf881f7b4e2a111200ce2bd26d95687ab35b63e9cec6f12b8bf9565851bb4b4e",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:06:12.361Z"
+  },
+  "6299.61": {
+   "hash": "8dd680982580ec5494edcf72cb39f4f8aeac7256ff05ba6a5771327162634de9",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:06:59.070Z"
+  },
+  "6500.53": {
+   "hash": "275b0e6cfc020926b231236844fa5e278724e02ba03c08880d9313c77e6cacdd",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:07:32.134Z"
+  },
+  "6500.56": {
+   "hash": "e2b00128ede218f990b3c99c4065371b1325b40a21a9ca5085f1da26b899fcf0",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:09:45.136Z"
+  },
+  "suche-6299.50": {
+   "hash": "0910a9846530ffd73248266fbfa8d944c20503feeff2513d20644051300fb6c5",
+   "korrekt": "ja",
+   "vollstaendig": "ja",
+   "brauchbar": "ja",
+   "bemerkung": "",
+   "zeit": "2026-12-25T15:10:12.075Z"
+  },
+  "6284.60": {
+   "hash": "1b04beb34fde28fe9f0d95acff992187e9a458c39e4c0884df0d3fc24820f4f1",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:10:49.485Z"
+  },
+  "6230.56": {
+   "hash": "79d0ef288317a388d2e97d6f4bd3aeab728426ddff39acc1c7d0480fd3c8844a",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:11:23.512Z"
+  },
+  "6287.56": {
+   "hash": "f2803473c1db037b8af5d53607518c27c40265b1de4ff306d5d8e1e78fcaf7a7",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:12:12.530Z"
+  },
+  "6299.56": {
+   "hash": "00d86e2b74344651893fcd21a6737b7072fb214a4ec225049c9ec5df98b11f88",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:12:57.993Z"
+  },
+  "6299.62": {
+   "hash": "7eca0af7bc6e23c0f226f4b13ea5d03cb7a647bf81310e6e5a386144ecf9ff8b",
+   "korrekt": "ja",
+   "vollstaendig": "nein",
+   "brauchbar": "ja",
+   "bemerkung": "Aus Ziff. 2.3 des BAG-Kommentars (S. 4) fehlen die Befundeinsicht auf Wunsch im Umfang der Einwilligung, der Umgang mit Varianten unklarer klinischer Bedeutung und die präzisierten Vorgaben zu Datenspeicherung, Löschung und Schutz.",
+   "zeit": "2026-12-25T15:13:47.007Z"
+  }
+ }
+}

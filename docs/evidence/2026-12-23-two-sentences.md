@@ -152,6 +152,9 @@ weiterhin der gespeicherte Text. Kein früherer Entscheid und kein gespeicherter
 Codex prüfte offline, mit einem Ersatz für die Bibliothek Pydantic, und liess nicht die ganze Testsuite laufen. Diese Seite und Erhans
 neues Urteil waren nicht Teil der Prüfung.
 
+*Nachtrag vom 26. Dezember 2026, aus dem Pull Request:* Der geprüfte Stand `2738ca15` ist der dritte von vier Commits, der mit Erhans zwei Entscheiden. Danach kam nur diese Dokumentation mit seinem Urteil. Auf `main`
+stehen alle vier als ein Commit, `57e1e0a9`.
+
 ## Wiederholen
 
 Nötig sind die geprüften Originale vom 1. Januar und 1. Juli 2026 und eine Arbeitskopie des gespeicherten Vergleichs.

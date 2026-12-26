@@ -1,0 +1,43 @@
+{
+ "wiederholt": 32,
+ "beurteilt": 32,
+ "gleich_belegt_oder_nicht": 23,
+ "intervall_95": [
+  0.546,
+  0.844
+ ],
+ "gleich_drei_stufen": 19,
+ "erstes_gegen_zweites": {
+  "belegt": {
+   "belegt": 14,
+   "teilweise": 0,
+   "nicht belegt": 0
+  },
+  "teilweise": {
+   "belegt": 9,
+   "teilweise": 5,
+   "nicht belegt": 0
+  },
+  "nicht belegt": {
+   "belegt": 0,
+   "teilweise": 4,
+   "nicht belegt": 0
+  }
+ },
+ "strenger": 0,
+ "milder": 13,
+ "schaetzung_fuer_59": {
+  "uebereinstimmung": 0.706,
+  "kappa": 0.427
+ },
+ "neue_saetze": {
+  "belegt": 3,
+  "teilweise": 4,
+  "nicht belegt": 1
+ },
+ "stabil": false,
+ "gegenprobe_ohne_s04_s31": {
+  "beurteilt": 30,
+  "gleich_belegt_oder_nicht": 21
+ }
+}
