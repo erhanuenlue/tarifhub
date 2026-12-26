@@ -36,31 +36,37 @@ section 2.5 means the disease.
 
 ## The counts
 
-`scripts/recount.py` reads the stored statements of earlier evidence again. No model was asked.
+Two scripts read the stored statements of earlier evidence again. No model was asked. `scripts/shown.py` counts the statements as they were
+shown and compares this table with the data:
 
-| Statements | Count | A line names a link | Only «findet der Code … nicht» |
-|---|---:|---:|---:|
-| Approved commentary sentences on the product page | 1117 | 1117 | 0 |
-| Entry 14, judged «belegt» | 36 | 36 | 0 |
-| Entry 14, judged «teilweise» | 31 | 31 | 0 |
-| Entry 14, judged «nicht belegt» | 4 | 1 | 3 |
-| 24 December, today's local model, shown | 100 | 100 | 0 |
-| 24 December, the local model before it, shown | 122 | 105 | 17 |
-| Runs of 15 to 20 December, each wording once | 671 | 654 | 17 |
-| Reversed meaning, false | 40 | 39 | 1 |
-| Reversed meaning, true | 32 | 31 | 1 |
+| Statements | Count | A line names a link | Only «findet der Code … nicht» | No line: no passage beside it |
+|---|---:|---:|---:|---:|
+| Approved commentary sentences on the product page | 1117 | 1117 | 0 | 0 |
+| Entry 14, judged «belegt» | 36 | 36 | 0 | 0 |
+| Entry 14, judged «teilweise» | 31 | 30 | 0 | 1 |
+| Entry 14, judged «nicht belegt» | 4 | 1 | 3 | 0 |
+| 24 December, today's local model, shown | 100 | 87 | 0 | 13 |
+| 24 December, the local model before it, shown | 122 | 83 | 17 | 22 |
+| Runs of 15 to 20 December, with a passage | 671 | 654 | 17 | 0 |
+| Reversed meaning, false | 40 | 39 | 1 | 0 |
+| Reversed meaning, true | 32 | 31 | 1 | 0 |
 
 - **The approved sentences are one control:** a person tied each of them to its position, and the code finds a link for all of them.
 - **The 17 shown statements of the earlier local model are the other:** none of their cited sections names the position, and all 17 say so.
-- **The line cannot stand in for a judgement:** 32 of the 35 statements that Erhan did not judge «belegt» have a line that names a link.
+- **The line cannot stand in for a judgement:** 31 of the 35 statements that Erhan did not judge «belegt» have a line that names a link.
+- **No line:** a statement that the code confirmed at the amendment can stand there without a passage of the commentary.
+- The 671 are combinations of question, wording and cited passages, each counted once. They hold 629 different wordings.
+
+`scripts/recount.py` counts lines instead of statements, over the passages the model itself cited and also for statements that were withheld
+(`results.json`).
 
 ## A second reading
 
-The same script reads the BAG's PDF a second time without the stored passages and without `position_link.py`: it takes the words as `pdftotext`
+`scripts/recount.py` also reads the BAG's PDF a second time without the stored passages and without `position_link.py`: it takes the words as `pdftotext`
 26.02.0 prints them, cuts them at the section headings and notes each number of a position's form (`sections.json`). Made again from the
 original, the file is the same. Each of the 174 changed positions was then put beside each of the 31 passages, 5394 pairs.
 
-- **Wherever a number decides, both readings agree**, in these pairs and in all statements counted above.
+- **Wherever a number decides, both readings agree**, in these pairs and in all statements the script reads.
 - They differ in 33 of the 5394 pairs. In 8 the code finds the name «Auftragstaxe» in section 2.4, which prints no 4700.00. In 25 it finds the
   correction of section 4.1, which names none of the 25 positions.
 
@@ -120,9 +126,10 @@ Offline, without a key or a model, in under a minute:
 
 ```bash
 scripts/analyst python docs/evidence/2026-12-26-position-link/scripts/recount.py --check
+scripts/analyst python docs/evidence/2026-12-26-position-link/scripts/shown.py --check
 scripts/analyst python docs/evidence/2026-12-26-position-link/scripts/draw.py
 scripts/analyst python -m pytest tools/commentary_rag/test_position_link.py -q
 ```
 
 With the BAG's original at hand, `scripts/recount.py sections --pdf <file>` writes `sections.json` anew; the script checks the file's SHA-256 first.
-The counts stand in `docs/evidence/2026-12-26-position-link/results.json`.
+The counts stand in `results.json` and `shown.json` of `docs/evidence/2026-12-26-position-link/`.
