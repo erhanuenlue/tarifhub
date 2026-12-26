@@ -1,0 +1,220 @@
+{
+ "schema": "time-measurement/1",
+ "sheet": "82ce651a",
+ "person": "Erhan",
+ "exported": "2026-12-26T01:26:57.329Z",
+ "limit_ms": 600000,
+ "finished": true,
+ "tasks": {
+  "a01": {
+   "positionen": [
+    "1297.00",
+    "1442.00",
+    "3052.00",
+    "3117.00",
+    "3396.10",
+    "6233.60",
+    "6234.56",
+    "6268.60"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:07:09.330Z",
+   "dauer_ms": 120435,
+   "antwort": {
+    "positionen": [
+     "6233.60",
+     "6234.56",
+     "6268.60"
+    ]
+   }
+  },
+  "a02": {
+   "positionen": [
+    "1245.00"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:09:15.137Z",
+   "dauer_ms": 29841,
+   "antwort": {
+    "angaben": [
+     "Taxpunkte"
+    ],
+    "seite": 5,
+    "tarif": [
+     9,
+     8.1
+    ]
+   }
+  },
+  "a03": {
+   "positionen": [
+    "6234.60"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:09:48.396Z",
+   "dauer_ms": 35848,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  },
+  "a04": {
+   "positionen": [
+    "6212.56"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:10:29.545Z",
+   "dauer_ms": 26066,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  },
+  "a05": {
+   "positionen": [
+    "1226.00"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:10:59.539Z",
+   "dauer_ms": 25886,
+   "antwort": {
+    "angaben": []
+   }
+  },
+  "a06": {
+   "positionen": [
+    "1441.00",
+    "1490.00",
+    "3014.00",
+    "3098.00",
+    "3398.00",
+    "6237.60",
+    "6263.60",
+    "6299.51"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:11:32.094Z",
+   "dauer_ms": 80311,
+   "antwort": {
+    "positionen": [
+     "6237.60",
+     "6263.60",
+     "6299.51"
+    ]
+   }
+  },
+  "a07": {
+   "positionen": [
+    "1749.00"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:12:56.889Z",
+   "dauer_ms": 41170,
+   "antwort": {
+    "angaben": [
+     "Taxpunkte"
+    ],
+    "seite": 5,
+    "tarif": [
+     22.5,
+     18
+    ]
+   }
+  },
+  "a08": {
+   "positionen": [
+    "6283.61"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:13:42.521Z",
+   "dauer_ms": 41199,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  },
+  "a09": {
+   "positionen": [
+    "6213.61"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:14:27.497Z",
+   "dauer_ms": 32588,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  },
+  "a10": {
+   "positionen": [
+    "3442.00"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:15:05.557Z",
+   "dauer_ms": 19392,
+   "antwort": {
+    "angaben": []
+   }
+  },
+  "a11": {
+   "positionen": [
+    "6288.61"
+   ],
+   "weg": "tarifhub",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:15:28.170Z",
+   "dauer_ms": 31577,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  },
+  "a12": {
+   "positionen": [
+    "6231.60"
+   ],
+   "weg": "hand",
+   "fuer": null,
+   "status": "fertig",
+   "start": "2026-12-26T01:16:04.796Z",
+   "dauer_ms": 32735,
+   "antwort": {
+    "angaben": [
+     "Bemerkungen"
+    ],
+    "seite": 4
+   }
+  }
+ }
+}

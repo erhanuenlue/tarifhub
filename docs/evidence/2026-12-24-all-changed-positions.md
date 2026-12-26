@@ -218,6 +218,9 @@ answers in a first round, the same 20 and five more in a second and 18 in a thir
 
 The checked originals and a copy of the stored comparison are needed, and no key.
 
+*Added on 26 December 2026.* `build_approvals.py`, `ask_all.py`, `oracle.py` and `mutate.py` of this folder check the state of `cb954a80` and are run there. Later approvals changed the answers, so on a
+later state they stop with exit 1. The commands for today's answers stand under [Repeat of the second round's fixes](2026-12-25-second-round-fixes.md#repeat).
+
 ```bash
 export TARIFHUB_ANALYST_STORE_URL="sqlite:///$PWD/.scratch/comparison.db"
 export TARIFHUB_DB_URL="$TARIFHUB_ANALYST_STORE_URL"

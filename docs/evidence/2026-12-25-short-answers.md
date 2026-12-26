@@ -140,6 +140,9 @@ more, `d4241b91..872a1f45`, with the same model and effort, and found nothing.
 
 The checked originals and a copy of the stored comparison are needed, and no key. The first two recordings are independent, and so are the checks after them.
 
+*Added on 26 December 2026.* `oracle.py` checks the state of `594ae168` and is run there. The second round's fixes changed 144 of the 174 answers, so on a later state it stops with exit 1. The commands
+for today's answers stand under [Repeat of the second round's fixes](2026-12-25-second-round-fixes.md#repeat).
+
 ```bash
 export TARIFHUB_ANALYST_STORE_URL="sqlite:///$PWD/.scratch/comparison.db"
 export TARIFHUB_DB_URL="$TARIFHUB_ANALYST_STORE_URL"

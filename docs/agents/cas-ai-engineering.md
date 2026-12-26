@@ -122,7 +122,8 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
 - Z4 and Z5: [the protected run and the control](../evidence/2026-12-11-z4-primary-run.md). Only `gpt-6.2-astra`
   meets the thresholds of ADR-036 (kappa 0.69 against the human reference; no `ja` to 20 answers with a planted
   error). By its verdicts B 19, A 18, C 16 `ja` of 20: a description of this run, not a demonstrated difference.
-  Limits: one rater, 20 answers, five families. USD 22.74.
+  Limits: the judges are measured against one rater, 20 answers, five families; a second person gave the same verdict
+  on 14 of the 20 (kappa 0.45, [second rating](../evidence/2026-12-26-second-rating/README.md)). USD 22.74.
 - Release gate and checks: [calibration of the source check](../evidence/2026-12-14-claim-verifier-calibration.md),
   [what the console shows](../evidence/2026-12-15-verify-display.md),
   [the second judge](../evidence/2026-12-17-judge-v2-evaluation.md).
@@ -130,6 +131,8 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
   [the entry into force through a section bridge](../evidence/2026-12-20-in-force-bridge.md) and
   [the agent's live runs](../evidence/2026-12-20-agent-live/README.md): twelve answers on both routes on
   20 December 2026, judged line by line by Erhan (not blinded); the search decision is measured, not evaluated.
+- Time: [by hand and with TarifHub](../evidence/2026-12-26-lookup-time.md), twelve tasks of one person on 26 December
+  2026, single times only and no general claim.
 - Index: [the AL handbook](../evidence/2026-12-20-index-handbook.md) and
   [the dates of every indexed document](../evidence/2026-12-20-index-dates.md).
 - Z6: the executed [notebook](../../notebooks/z6-change-analyst/README.md) on cost, tokens, latency and traces, with
