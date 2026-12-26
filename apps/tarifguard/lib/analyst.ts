@@ -943,7 +943,25 @@ export interface AgentRunResponse {
   attempts?: AgentAttempt[];
   /** Why a run ends without an answer although it was asked again or said nothing, in German. */
   notice?: string | null;
+  /** Per released statement that cites a passage, by its place in the model's answer: where the cited
+   * section names each asked position, or that the code does not find it there
+   * (tools/commentary_rag/position_link.py). Read after the release gate and no part of it; a stored
+   * run has none. */
+  position_links?: { index: number; lines: PositionLinkLine[] }[];
 }
+
+/** One line about the source of a statement, never about the statement: the service's own words. */
+export interface PositionLinkLine {
+  positions: string[];
+  kind: "number" | "name" | "heading" | "footnote" | "section" | "other_heading" | "correction" | "none";
+  passage_id: string;
+  text: string;
+}
+
+/** Stands once below the statements when at least one of them has such a line. */
+export const POSITION_LINK_NOTE =
+  "Die Zeilen «Zur Quelle, nicht zur Aussage» stammen vom Code. Sie sagen nur, wo der zitierte Abschnitt die Position nennt. " +
+  "Ob die Aussage stimmt oder für diese Position gilt, sagen sie nicht.";
 
 /** One attempt of the Claude route (#179): the effort it asked at, how it ended, what it cost, how
  * many searches the model asked for in it (absent in a run recorded before 2026-12-23). */

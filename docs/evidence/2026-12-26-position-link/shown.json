@@ -1,0 +1,56 @@
+{
+ "Approved commentary sentences on the product page": {
+  "statements": 1117,
+  "names_a_link": 1117,
+  "only_not_found": 0,
+  "no_line": 0
+ },
+ "Entry 14, judged «belegt»": {
+  "statements": 36,
+  "names_a_link": 36,
+  "only_not_found": 0,
+  "no_line": 0
+ },
+ "Entry 14, judged «teilweise»": {
+  "statements": 31,
+  "names_a_link": 30,
+  "only_not_found": 0,
+  "no_line": 1
+ },
+ "Entry 14, judged «nicht belegt»": {
+  "statements": 4,
+  "names_a_link": 1,
+  "only_not_found": 3,
+  "no_line": 0
+ },
+ "24 December, today's local model, shown": {
+  "statements": 100,
+  "names_a_link": 87,
+  "only_not_found": 0,
+  "no_line": 13
+ },
+ "24 December, the local model before it, shown": {
+  "statements": 122,
+  "names_a_link": 83,
+  "only_not_found": 17,
+  "no_line": 22
+ },
+ "Runs of 15 to 20 December, with a passage": {
+  "statements": 671,
+  "names_a_link": 654,
+  "only_not_found": 17,
+  "no_line": 0
+ },
+ "Reversed meaning, false": {
+  "statements": 40,
+  "names_a_link": 39,
+  "only_not_found": 1,
+  "no_line": 0
+ },
+ "Reversed meaning, true": {
+  "statements": 32,
+  "names_a_link": 31,
+  "only_not_found": 1,
+  "no_line": 0
+ }
+}

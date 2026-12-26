@@ -54,6 +54,7 @@ import contextlib
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import shutil
@@ -101,6 +102,7 @@ import judged_reading
 import list_check
 import local_provider
 import passage_links
+import position_link
 import product_evidence
 import product_index
 import reading_notes
@@ -495,6 +497,7 @@ _BUILD_LOCK = (
 # ranking of an agent run takes this lock.
 _E5_LOCK = threading.RLock()
 _STATE = {"briefs": 0}
+_TERMINAL = logging.getLogger("uvicorn.error")  # the server's own log, in the terminal it was started in
 
 
 class _Serialized:
@@ -509,7 +512,31 @@ class _Serialized:
             return self._retriever.rank(*args, **kwargs)
 
 
+def _load_search_model() -> None:
+    """Load the e5 model and embed one word with it, so that no reader waits for either. A loading
+    that fails stops nothing: one line says so, and the next request that needs the model tries
+    again (run_eval._e5 keeps no stand-in)."""
+    try:
+        with _E5_LOCK:
+            product_index.embedder(_embedder()).embed_query("Analysenliste")
+    except Exception as exc:  # noqa: BLE001 - whatever failed, the API goes on without the model
+        why = getattr(exc, "title", type(exc).__name__)
+        _TERMINAL.warning("search model not loaded at start (%s); the next request that needs it tries again", why)
+    else:
+        _TERMINAL.info("search model loaded")
+
+
+@contextlib.asynccontextmanager
+async def _lifespan(_: FastAPI):
+    """The API answers at once and loads the search model beside that, in a thread of its own: 2.1 GB
+    that the first «Agent» run would otherwise wait for. A daemon thread, so that a stop in the middle
+    of the loading does not wait for its end."""
+    threading.Thread(target=_load_search_model, name="search-model", daemon=True).start()
+    yield
+
+
 app = FastAPI(
+    lifespan=_lifespan,
     title="TarifHub Change Analyst API",
     version=API_VERSION,
     summary="Change briefs over the BAG Analysenliste with drill-down to the originals, and the edition import.",
@@ -1482,6 +1509,14 @@ class AgentRunResponse(BaseModel):
     notice: str | None = None
 
 
+class FreshAgentRun(AgentRunResponse):
+    """A run made now. A stored run stays the response it was, without what came later."""
+
+    # per released statement that cites a passage: where the cited section names each asked position,
+    # or that the code does not find it there (position_link.py); read after the gate, no part of it
+    position_links: list[dict]
+
+
 # The failing checks of a refused answer, by kind (#163): a closed vocabulary, so the record and
 # the console never carry a string the model chose (a key it invented, its status word). The kinds
 # are read from the loop's own check (generation.validate) on the last response; schema_copied is
@@ -1725,7 +1760,7 @@ def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
 
 @app.post(
     "/api/v1/agent-runs",
-    response_model=AgentRunResponse,
+    response_model=FreshAgentRun,
     summary="A fresh answer of the bounded agent to one brief's question (product books)",
     responses={
         409: {"model": Problem},
@@ -1733,7 +1768,7 @@ def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
         503: {"model": Problem},
     },
 )
-def agent_run(body: AgentRunRequest) -> AgentRunResponse:
+def agent_run(body: AgentRunRequest) -> FreshAgentRun:
     """Rank the brief's question afresh (fixed top 5), let the agent search within its bounds and
     answer, book every call in the product books, record the run under its own run ID; one trace
     per run, its root span named by the run ID."""
@@ -1797,7 +1832,7 @@ def _stop_condition(response: AgentRunResponse) -> str:
 
 def _agent_run(
     body: AgentRunRequest, run_id: str
-) -> tuple[AgentRunResponse, evidence_agent.CaseResult]:
+) -> tuple[FreshAgentRun, evidence_agent.CaseResult]:
     """The response behind the release gate, and the loop's own result for the trace."""
     started = time.perf_counter()
     created = datetime.now(UTC).isoformat(timespec="seconds")
@@ -2182,7 +2217,7 @@ def _agent_run(
             "geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle "
             "Versuche sind verbucht."
         )
-    response = AgentRunResponse(
+    response = FreshAgentRun(
         run_id=run_id,
         brief_run_id=body.brief_run_id,
         created_at=created,
@@ -2192,6 +2227,7 @@ def _agent_run(
         outcome=result.outcome,
         detail=result.detail,
         answer=gated.answer,
+        position_links=position_link.of_answer(gated.answer, placed, records),
         passages=[passage(pid, how, n) for n, (pid, how) in enumerate(initial, start=1)]
         + [passage(pid, "search", None) for pid in found],
         searches=[{**s, "arguments": _search_terms(s["arguments"])} for s in searches],
@@ -3327,7 +3363,11 @@ def evidence_answer_agent(
         "AGENT",
         **{"tarifhub.run_id": run_id, "tarifhub.answer_id": answer_id},
     ) as root:
+        began = time.monotonic()
         facts = _agent_search(run_id, positions, inputs, answer)
+        # the whole step, as its trace's root span, whatever the outcome: the loop's own clock, and with
+        # it its time limit, starts only when the search model is loaded
+        facts = facts.model_copy(update={"elapsed_ms": round((time.monotonic() - began) * 1000)})
         trace.annotate(
             root,
             **{

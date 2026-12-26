@@ -200,6 +200,49 @@ Sie stammen aus dem Protokoll des Laufs. Die Aufrufe einer Prüfung laufen neben
 
 <!-- /recount -->
 
+## Nachtrag vom 26. Dezember 2026: Die Dauer enthält jetzt das Laden
+
+**Die Konsole nennt beim «Agent» jetzt die Dauer des ganzen Suchentscheids, und die API lädt ihr Suchmodell neben dem Start.** Die Sätze weiter oben bleiben
+stehen, wie sie beim Messen gefunden wurden. Dieser Teil ist von Hand geschrieben, seine Zahlen stehen in den Dateien, die er nennt.
+
+- **Was falsch war:** Die Uhr begann erst nach dem Laden des Suchmodells e5 (2.1 GB). Geladen wurde es erst, wenn eine Anfrage es brauchte. Der erste
+  Lauf nach einem Start dauerte darum viel länger, als die Konsole sagte.
+- **Was jetzt gilt:** Die Dauer ist die des ganzen Schritts, bei jedem Ausgang. Die Zeitgrenze des Laufs beginnt wie bisher erst nach dem Laden. Die API antwortet sofort
+  und lädt das Modell daneben. Ein Lauf, der in dieser Zeit beginnt, wartet darauf und lädt nichts ein zweites Mal.
+- **Wenn das Laden scheitert:** Im Terminal steht eine Zeile. Alles, was e5 nicht braucht, geht weiter, und die nächste Anfrage, die es braucht, versucht es neu.
+
+Drei Läufe zu 4700.00 mit 1368.00 über die lokale Route, je nach einem frischen Start der API. Ollama hielt das Sprachmodell in allen dreien schon bereit, und e5 lag
+im Zwischenspeicher des Systems. Die Belegantwort war in allen dreien dieselbe wie vor der Änderung.
+
+| Lauf | Dauer in der Konsole | ganzer Schritt in der Spur | davon bis zur ersten Frage an das Modell |
+|---|---:|---:|---:|
+| Code vor der Änderung, sofort gefragt ([Spur](runs/local-agent-before.json)) | 11.2 s | 23.8 s | 12.7 s |
+| mit der Änderung, sofort gefragt ([Spur](runs/local-agent-at-once.json)) | 22.7 s | 22.7 s | 11.6 s |
+| mit der Änderung, nach der Zeile «search model loaded» gefragt ([Spur](runs/local-agent-loaded.json)) | 11.1 s | 11.1 s | 0.1 s |
+
+**Wer sofort fragt, gewinnt hier nur rund 1 s, denn das Laden dauert gleich lang. Wer fragt, wenn das Modell steht, wartet nicht mehr darauf.**
+
+Die Starts, gemessen mit `scripts/start_probe.py`, jede Zeile in `starts.jsonl`:
+
+| Start | API antwortet nach | Suchmodell steht nach | langsamste Antwort dazwischen | Speicher laut `footprint` | residenter Speicher laut `ps` |
+|---|---:|---:|---:|---:|---:|
+| mit der Änderung, erster Start überhaupt (Datei von der Platte) | 2.6 s | 33.5 s | 3.3 s | 3818 MB | 694 MB |
+| mit der Änderung, 1 | 1.9 s | 11.2 s | 1.1 s | 3761 MB | 1051 MB |
+| mit der Änderung, 2 | 1.8 s | 11.2 s | 1.1 s | 3753 MB | 1041 MB |
+| mit der Änderung, 3 | 1.8 s | 11.0 s | 1.1 s | 3764 MB | 1059 MB |
+| vor der Änderung, 1 | 1.9 s | lädt nicht | 0.0 s | 98 MB | 114 MB |
+| vor der Änderung, 2 | 1.8 s | lädt nicht | 0.0 s | 100 MB | 115 MB |
+| vor der Änderung, 3 | 1.9 s | lädt nicht | 0.0 s | 110 MB | 125 MB |
+
+- **Speicher:** Die API hält auf diesem Mac nach dem Laden rund 3.8 GB. Das meiste davon liegt in Puffern der Grafikeinheit, die `ps` nicht mitzählt. Vor der Änderung hielt sie das Modell erst ab der ersten Anfrage,
+  die es braucht.
+- **Antworten während des Ladens:** Gefragt wurde nur, ob die API bereit ist. Die langsamste dieser Antworten brauchte 3.3 s, sonst rund 1.1 s.
+- **Anhalten mitten im Laden:** Sieben Mal Ctrl-C, 1 bis 9.5 s nach der ersten Antwort, das letzte Mal gleich nach dem Laden. Das Terminal war nach 0.4 bis 1.3 s wieder frei, ohne Fehlerbericht.
+- **Eine erste Fassung der Sonde** lief ohne Terminal. Dann reicht `uv` das eine Ctrl-C ein zweites Mal weiter, die API bricht hart ab und druckt manchmal einen Fehlerbericht. Diese
+  Zeilen stehen auch in der Datei. Der Start mit der Datei von der Platte stammt aus dieser Fassung; seine Zeiten betrifft das nicht.
+- **Zwei Läufe davor zählen nicht:** Die API wurde angehalten, bevor ihre Spur vollständig gesendet war. Die Konsole nannte 23.3 s und 11.3 s.
+- **Grenzen:** Ein Rechner, je ein Lauf. Ein Start gleich nach dem Einschalten des Rechners wurde nicht gemessen. Das Laden hat weiterhin keinen eigenen Schritt in der Spur.
+
 ## Grenzen
 
 - Ein Lauf je Fall, eine Frage, ein Rechner, derselbe wie am 24. Dezember. Ein anderer Lauf kann länger dauern.
