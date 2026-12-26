@@ -7,7 +7,7 @@
 - **The other 30 answers and both pairs are byte for byte what they were**, in JSON and on the page. The block «Auf einen Blick» is equal in all 174.
 - **From now on a check fails** when an answer quotes a section and one of its sentences was neither shown nor decided for that position.
 
-The files are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-25-second-round-fixes).
+The files are in the [folder beside this page](2026-12-25-second-round-fixes/).
 
 ## The finding, and why it happened
 
@@ -52,7 +52,7 @@ now stands. His answers are untouched.
 
 | Check | Result |
 |---|---|
-| Changed answers against `erwartet-48b.json`, made outside this repository | exactly the 144, each by exactly its cards; the rest equal ([`display.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-25-second-round-fixes/display.json) names each) |
+| Changed answers against `erwartet-48b.json`, made outside this repository | exactly the 144, each by exactly its cards; the rest equal ([`display.json`](2026-12-25-second-round-fixes/display.json) names each) |
 | Oracle without product code, which learnt the new rows from that file | 174 of 174 answers and both pairs agree |
 | Spoiled answers | 73 of 73 noticed, 10 of them new |
 | Changed inputs (a word, a hash, a number taken from footnote 1, a «nein») | 71 of 71 fail closed |

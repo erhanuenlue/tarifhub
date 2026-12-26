@@ -255,13 +255,14 @@ The rule fixed these consequences before the answers.
 - **One judge, who is also the author, one edition pair, one model.** The result describes this comparison and no other. Each sentence was
   judged once, so his own consistency is not measured.
 - **The judgement is not blinded.** Two sources told Erhan something about the reader, or could have:
-    - On 24 December 2026 at 01:36 (Swiss time), before he had seen the sheet, the coordinating assistant wrote to him: «In einem ersten
+    - On 24 December 2026 at 01:36 (Swiss time), before he had seen the sheet, a message in the project chat told him: «In einem ersten
       Vergleich fehlten fünf von neun Gründen, die du freigegeben hattest. Deine Produktseite ist davon nicht betroffen, nur die
       Vergleichsseite.»
     - From 01:42 to 09:52 the same day, so until after his answers, the project's working board showed the same first comparison in more
       detail: of the nine sentences he had approved as a reason for the four demo positions the reader shows none as a reason, and none
       of the four it shows is one of his. A file attached there gave sentence numbers of section 2.5 and named section 2.4. This became
       known after the answers, so the frozen rule.md does not mention it. Nobody recorded whether he read it.
+      *Added on 27 December 2026:* asked about it, Erhan answered on 24 December 2026 at 09:57 (Swiss time) that he had read nothing there between 01:42 and 09:52. This is his own statement, and it came after his answers. The message of 01:36 did reach him, so the judgement is still not blinded.
 - **What the two sources concern:** the positions of part B, none of the ten changes. Section 2.5 is not on the sheet. Section 2.4 is, for
   A06 and A07, and no sentence of it was named. That first comparison was a rough one. The valid count is part B above, and it differs: there, one of his nine rows is shown as a reason.
 - **The reader's roles were reachable all along**, on the comparison page, which he was asked to leave closed, and in the project's files.
@@ -307,6 +308,8 @@ A second run checked only these corrections. Its result is in the pull request.
 
 *Added on 26 December 2026, from that pull request:* the second run read `1f9421cc..4a6f1d85` with the same model, effort and version. It confirmed all three corrections and reported no P1. Its one P2: no
 committed file proves the model, effort and version this section names. The pull request suggests a documented limit and records no decision.
+
+*Added on 27 December 2026:* that file exists now. [runs.json](2026-12-24-section-reader/review/runs.json) holds both runs with range, model, effort, version and times, copied from Codex's own session logs, and the results stand beside it word for word ([review](2026-12-24-section-reader/review/codex-review.txt), [recheck](2026-12-24-section-reader/review/codex-recheck.txt)). The logs stay on the author's machine. Their SHA-256 are in the record.
 
 ## Run it again
 

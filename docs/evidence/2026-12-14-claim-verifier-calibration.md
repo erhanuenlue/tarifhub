@@ -156,7 +156,7 @@ seeing these cases, and the result could only be measured on the same statements
 - **luna is the cautious reader.** It leaves 68 true statements unconfirmed and confirms three of the six denials:
   alone it is not usable, beside astra it removes one D confirmation and costs 43 true confirmations.
 - **The 9 of 171 `uncited` interaction.** In the seven recorded Claude answers of 2 December
-  ([record of 2026-12-13](2026-12-13-change-analyst-control-answer.md)), today's code check withholds nine true
+  (record of 2026-12-13), today's code check withholds nine true
   statements as `uncited` (`1d997522` claims 2; `e8c8d6cb` claims 0 to 3; `0afa5498` claims 2 and 3; `f9db4e4d`
   claims 2 and 3). They are withheld before the source check, which skips them, so on the Claude route they stay
   withheld whatever a judge would say. Measured anyway against every supplied passage of their run (USD 0.11): no judge
@@ -167,7 +167,7 @@ seeing these cases, and the result could only be measured on the same statements
 ## Spend
 
 OpenAI USD 0.8297 (cap USD 5), TypeSafe USD 0.0064 (cap USD 1.5), counted in a local ledger before each call and
-including the probe and the nine uncited statements. No Anthropic or Gemini call, no model download, no Docker.
+including the probe and the nine uncited statements. No Anthropic or Gemini call, no model download, no container.
 
 ## What the numbers cannot show
 
@@ -225,3 +225,5 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   --results <results.json of PR #174> --runs <local run records> --raw .scratch/claim-verifier/raw \
   --write docs/evidence/2026-12-14-claim-verifier-calibration/results.json
 ```
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 1 line of this page, and one link to a run record of that installation became plain text. Nothing measured changed. Commit `49531197` holds the page before the edit.

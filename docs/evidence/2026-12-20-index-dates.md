@@ -14,7 +14,7 @@ Measurement record for checklist row Z-04 ([ADR-031](../adr/031-passage-index.md
 ## The source and how it was read
 
 - **The page:** `https://www.bag.admin.ch/de/analysenliste-al`, where the BAG lists the Analysenliste documents for download. Its links are the `source_url` of the manifests: the link of each of the 17 entries is byte for byte the manifest's URL.
-- **The capture:** `https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al`, captured 2026-07-28 13:16:04 UTC by the Internet Archive. The live page was not opened, and no other capture: the live listing also announces changes effective from 2027, the sealed material of the protected evaluation, and the coordinator's check found no such document listed in this capture.
+- **The capture:** `https://web.archive.org/web/20260728131604/https://www.bag.admin.ch/de/analysenliste-al`, captured 2026-07-28 13:16:04 UTC by the Internet Archive. The live page was not opened, and no other capture: the live listing also announces changes effective from 2027, the sealed material of the protected evaluation, and a check of this capture found no such document listed.
 - **The fetched form:** the archive's unmodified bytes of this capture (`id_` after the timestamp), retrieved on 2026-12-20. The answer: status 200, no redirect, `Memento-Datetime: Tue, 28 Jul 2026 13:16:04 GMT`, body gzip-encoded, 258 377 bytes, SHA-256 `23b9aa65467f...`; decoded HTML 1 241 738 bytes, SHA-256 `023f439691af...`. Three fetches gave identical bytes. The normal form, which by the archive's design carries its banner and rewritten links, was not fetched.
 - **Read by script only.** The document ids are the path segment after `/dam/de/sd-web/` in the manifests' URLs. For each id the script takes the one link that holds it and its four text parts: title, format, size, date. Nothing else of the page was printed or recorded. Of the rest only counts were taken: the page holds 115 links into `/dam/de/sd-web/`, 17 of them to the indexed documents; the string 2027 stands 15 times in the HTML, none of them in the 17 entries.
 - **The record:** `data/manifests/index-dates/bag-al-page-2026-07-28.json` (`ea8e2fea9e76...`) holds the page and capture URLs, the timestamp, how the capture was fetched with both hashes, the extraction rule, and the 17 entries (link, title, format, size and date as printed), in the order their links stand on the page. A reader who fetches the same form can repeat the extraction and compare.
@@ -43,14 +43,14 @@ Measurement record for checklist row Z-04 ([ADR-031](../adr/031-passage-index.md
 | 2026-07-01 | `4UyRNXXha5kI` | 24. Juni 2026 | 2026-06-24 | 206.60 kB | 206 596 | AS 2026 336 vom 24. Juni 2026 | same day |
 | handbuch-v2.0 | `OawJfMSeS6na` | 11. Juni 2026 | 2026-06-11 | 542.25 kB | 542 252 | none | its title page prints «Ausgabe vom 1. Juli 2026» |
 
-Compared in 17 of 17: the ids are those of the manifests; each link is the manifest's `source_url`; each date equals the one the coordinator read on 20 Dec 2026; each printed size is the byte length of the original divided by 1000 and rounded to two decimals. The one exact half, 208 825 bytes, is printed 208.82 kB, so the size check accepts either rounding at a half (`printed_size_fits`, `tools/commentary_rag/passage_index.py:345`).
+Compared in 17 of 17: the ids are those of the manifests; each link is the manifest's `source_url`; each date equals the one from a separate reading of this capture on 20 Dec 2026; each printed size is the byte length of the original divided by 1000 and rounded to two decimals. The one exact half, 208 825 bytes, is printed 208.82 kB, so the size check accepts either rounding at a half (`printed_size_fits`, `tools/commentary_rag/passage_index.py:345`).
 
 **What the title pages print.** The column «AS publication» is what each commentary's title page (page 1, read by script, only the lines naming the AS) gives as the publication of the amendment in the official compilation. Every date there belongs to the amendment, none to the commentary itself, as the record of the morning found. Each entry of the dates file keeps this in its `checked` text, so that earlier check is not lost.
 
 ## The five commentaries whose page date differs from the AS date
 
 - **Three to six days later (3):** 2022-01-01 (6 days), 2023-03-01 (3), 2023-07-01 (3). The page dates the commentary a few days after the AS publication of the amendment, still before the amendment took effect.
-- **After the amendment took effect (2):** 2021-02-01 (page 18 March 2021, in force 1 Feb 2021) and 2022-08-01 (page 24 Aug 2022, in force 1 Aug 2022). A file dated after its amendment took effect cannot be one published before it. By the coordinator's reading, these two are later versions the BAG put in place of an earlier one; one capture shows one file per link, so this record cannot show an earlier file.
+- **After the amendment took effect (2):** 2021-02-01 (page 18 March 2021, in force 1 Feb 2021) and 2022-08-01 (page 24 Aug 2022, in force 1 Aug 2022). A file dated after its amendment took effect cannot be one published before it. One reading is that these two are later versions the BAG put in place of an earlier one; one capture shows one file per link, so this record cannot show an earlier file.
 - The dates are recorded as the page shows them and not corrected toward the AS date. **The date means: when the BAG published this file,** the file whose bytes the index holds.
 
 ## The handbook's two dates
@@ -111,7 +111,7 @@ One read-only Codex review (model `gpt-6.3-astra`, reasoning effort `ultra`, cod
 
 ## Limits
 
-- **One capture.** Every date comes from one archived copy of the page, of 28 July 2026. The coordinator saw the same dates for 10 and 13 of the commentaries in two older captures of the former BAG page (2023-12-10 and 2025-02-11); those were not fetched here, because Erhan's admission covers this one capture.
+- **One capture.** Every date comes from one archived copy of the page, of 28 July 2026. The same dates were seen for 10 and 13 of the commentaries in two older captures of the former BAG page (2023-12-10 and 2025-02-11); those were not fetched here, because Erhan's admission covers this one capture.
 - **The BAG's date for this file, not proof of first publication.** Two commentaries carry a date after their amendment took effect: the date of the file in place, not of the first file.
 - **SQLite only** for this record; no PostgreSQL run.
 - **The handbook's validity is still assumed:** valid from its issue date, with no end, no source states when it takes effect.

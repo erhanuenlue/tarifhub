@@ -8,7 +8,7 @@
 - **Below the list of positions stands the one general change** that belongs to no position: a reference in chapter 1 of the list, on page 4.
 - **No answer changed.** All 174 answers and both pairs are what they were, in JSON and in the visible text.
 
-Code reads and compares both files, no model. The files are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-25-list-notices).
+Code reads and compares both files, no model. The files are in the [folder beside this page](2026-12-25-list-notices/).
 
 ## What it means for a reader
 
@@ -52,7 +52,7 @@ once and in order. Anything else gives the line «Excel-Datei und PDF der Positi
 | Probenmaterial | 1 |
 | **Together** | **81** |
 
-Five positions differ in two columns. [`results.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-25-list-notices/results.json) names every cell and page with the words that stand in one file only.
+Five positions differ in two columns. [`results.json`](2026-12-25-list-notices/results.json) names every cell and page with the words that stand in one file only.
 
 ## How it was checked
 

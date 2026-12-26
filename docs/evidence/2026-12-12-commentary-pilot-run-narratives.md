@@ -121,7 +121,7 @@ Phase 4 for this case set on
 2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
 rating tallies, the search-measure counts and the case-level results stay local. Details under
 "Phase 4" below and in
-[arc42 §10](../arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation).
+chapter 10 of the architecture documentation.
 
 ## Change Analyst API (ADR-030): the brief in the browser
 
@@ -141,7 +141,7 @@ cd apps/tarifguard && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=ht
 
 # Standalone: provisions the public originals, the database and e5 into volumes, no home folder
 # (the 2026 commentaries are admitted by their verified intake records since 2026-12-06: split/README.md):
-docker compose -f deploy/docker-compose.analyst.yml up --build   # http://127.0.0.1:3300/change-analyst
+# (one start command of the installation removed on 13 Dec 2026)   # http://127.0.0.1:3300/change-analyst
 
 # The live browser test against a running console (real API, real originals):
 cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test -c playwright.analyst.config.ts
@@ -265,6 +265,8 @@ cell aborted; every C and D cell made at most two calls and one search, and all 
 checks passed. The scorer found the repetition complete with no trace anomaly. Both outputs are
 committed (`676c7d3`), so the ledger in Git is the source to restore a lost working copy from. The
 blinded review and its outcome are summarised at the top of this README and in
-[arc42 §10](../arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation);
+chapter 10 of the architecture documentation;
 the review packet, the blinding key, the ratings and the case-level scoring stay local. No further
 Phase 4 run is authorised.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 1 line of this page, and two links to the documentation of the inherited base became plain text. Nothing measured changed. Commit `49531197` holds the page before the edit.

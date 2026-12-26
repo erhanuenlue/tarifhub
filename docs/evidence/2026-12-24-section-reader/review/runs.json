@@ -1,0 +1,37 @@
+{
+  "pull_request": 262,
+  "copied_from": "Codex's own session logs of the two runs (fields session_meta, turn_context and the time of the first and the last entry). The logs stay on the author's machine.",
+  "changed_in_the_texts": "Paths of the temporary checkout are shortened to the path in the repository. Nothing else.",
+  "runs": [
+    {
+      "run": "review",
+      "base": "dbc2b5497bb9224b535416d97b32e6732e5c3c6f",
+      "head": "1f9421cc2b72b68b6596544d806fac40702a1ec4",
+      "tool": "codex review",
+      "cli_version": "0.180.0",
+      "model": "gpt-6.3-astra",
+      "effort": "ultra",
+      "sandbox": "read-only",
+      "started_at": "2026-12-24T09:30:08.133Z",
+      "ended_at": "2026-12-24T09:37:29.078Z",
+      "log": "rollout-2026-12-24T10-30-08-01a2a762-ed66-7d70-b0bc-68d57d11f18a.jsonl",
+      "log_sha256": "e82361ca0c6de57e61c1cf6812b2cf1acdb3b4963876ebe6c91eef93f8ea3244",
+      "result": "codex-review.txt"
+    },
+    {
+      "run": "recheck",
+      "base": "1f9421cc2b72b68b6596544d806fac40702a1ec4",
+      "head": "4a6f1d855bcc22a049f6b9b3afed967fb6951400",
+      "tool": "codex review",
+      "cli_version": "0.180.0",
+      "model": "gpt-6.3-astra",
+      "effort": "ultra",
+      "sandbox": "read-only",
+      "started_at": "2026-12-24T09:40:41.754Z",
+      "ended_at": "2026-12-24T09:43:08.332Z",
+      "log": "rollout-2026-12-24T10-40-41-01a2a76c-986a-7923-bbe2-3aba24644815.jsonl",
+      "log_sha256": "e1840ba45cae513da50983838b45f279499647a390168028d0446abd1ecbe3f2",
+      "result": "codex-recheck.txt"
+    }
+  ]
+}

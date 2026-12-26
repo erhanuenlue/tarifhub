@@ -41,7 +41,7 @@ Each ADR's status stands in its first lines.
 | AI surfaces | the agent's withheld statements and its own search arguments on a labelled AI surface | ADR-030 | #110 `1c68eba`, #111 `f3dc22d` |
 | Z4 and Z5, evaluation | evaluation lock, A/B/C run with four judges, protected run, rating criteria and the frozen primary set, curated 2027 test material, scores per family, caps and resumable stop, the report of the protected run | ADR-036 | #112 `8ec8659`, #119 `c69cbd9`, #120 `6ff4aeb`, #121 `7bcd832`, #122 `5132d57`, #123 `8eee744`, #127 `c292909` (2026-12-12) |
 | Answer check | the console mock labelled as such; uncited and wrong statements withheld; follow-up searches that keep the seeded passages; the local agent answer for 4700.00; the three-position control | | #141 `8f84c6b`, #144 `4fed665`, #150 `b7dec53`, #167 `554be9c`, #171 `5068b45` (2026-12-12 to 2026-12-13) |
-| Native start | the native start from a fresh clone; Docker, Compose and Helm removed from the repository on 13 December 2026 | ADR-009, ADR-030 | #166 `26cdf1d`, #173 `cd4e94b` |
+| Native start | the native start from a fresh clone; the earlier container packaging removed from the repository on 13 December 2026 | ADR-009 of the inherited base, ADR-030 | #166 `26cdf1d`, #173 `cd4e94b` |
 | Local models | larger local models measured against Qwen3-4B (native, Ollama); a one-token count request | ADR-033 | #174 `1cb264d`, #181 `6488f1f` (2026-12-15) |
 | Local route's model | the agent, the model order and the comparison path ask `qwen3.5:9b-q4_K_M` since 2026-12-24; the section reader stays on Qwen3-4B; the second check read on 45 blind verdicts | ADR-033 | #263 (2026-12-24) |
 | Release gate | a source check of each statement against its passages; only confirmed statements shown; passages that match the original; facts the code confirms; a checked source place per statement; the edition date on the official line; no entry into force confirmed by code; explanations only beside their position; true reasons for a withheld statement; the decision regression; the demo core | | #177 `0f1c84d`, #183 `32b36b6`, #187 `3f9a835`, #190 `a6d4878`, #195 `19a7038`, #203 `4fa8eb1`, #206 `1b3e31a`, #210 `5f8424f`, #215 `352d7ce`, #217 `7bbc23b`, #218 `5e1f13b` (2026-12-14 to 2026-12-19) |
@@ -84,10 +84,10 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
 | `services/serving/`, `services/mcp/`, `services/intelligence/` | 1 | 9 | 3 | maintenance and small extensions |
 | `data/manifests/` | 8 | | | the dated BAG manifests with SHA-256 pins |
 | `db/` | | 2 | | `schema.sql` and the migrations README |
-| `deploy/` | | | 17 | removed on 13 December 2026 with the container, Compose and Helm files (#173, ADR-009 addendum) |
+| `deploy/` | | | 17 | removed on 13 December 2026 with the files of the container packaging (#173) |
 | `.github/workflows/` | | 1 | | CI jobs for the pilot and the Change Analyst |
 | `.claude/` | 38 | 6 | 17 | agent setup and skills (maintenance) |
-| repository root, `scripts/`, `tools/` (other), `vault/` | 4 | 17 | 1 | `README.md`, `AGENTS.md`, `CLAUDE.md`, the gitleaks files, `tools/submission_check.py` and helper scripts; the root Compose file removed on 13 December 2026 |
+| repository root, `scripts/`, `tools/` (other), `vault/` | 4 | 17 | 1 | `README.md`, `AGENTS.md`, `CLAUDE.md`, the gitleaks files, `tools/submission_check.py` and helper scripts; the root's start file of the container packaging removed on 13 December 2026 |
 
 ## Evidence
 
@@ -104,13 +104,13 @@ A static list, because `git diff 530f850..main` fails in a shallow clone and on 
   code ([offline evidence](../evidence/2026-11-25-phase4-coverage-decision-offline.md),
   [books](../evidence/2026-11-26-phase4-repetition-books-offline.md)). One live repetition on 2026-11-29 (19 cases,
   USD 11.78): B, C and D each solved 18 of 19, the primary outcome is not established, closed as exploratory
-  ([§10](../arc42/10-quality-requirements.md#commentary-rag-pilot-recorded-evaluation)).
+  (chapter 10 of the architecture documentation).
 - Change Analyst: [change brief](../evidence/2026-11-30-change-brief.md),
-  [API and console](../evidence/2026-12-02-change-analyst.md),
-  [edition import](../evidence/2026-12-03-change-analyst-import.md),
+  [both answer paths in the console, live](../evidence/2026-12-20-agent-live/README.md),
+  [edition import, natively](../evidence/2026-12-13-demo-claude-runs.md#environment),
   [Z1 passage index](../evidence/2026-12-03-z1-passage-index.md),
-  [4700.00 on a real installation](../evidence/2026-12-06-change-analyst-4700-real.md),
-  [the local agent answer for 4700.00](../evidence/2026-12-12-local-agent-answer-4700.md),
+  [4700.00 asked through the console](../evidence/2026-12-14-local-answer-input.md#live-two-real-questions-on-the-claude-route),
+  [the local model's answers with the documented link](../evidence/2026-12-14-local-answer-input.md),
   [Claude Opus 5.5 on the demo question](../evidence/2026-12-13-demo-claude-runs.md),
   [larger local models](../evidence/2026-12-13-local-model-comparison.md),
   [the local route's change of model](../evidence/2026-12-24-local-model-switch.md).

@@ -3,7 +3,6 @@
 Read this before you configure a run or a Postgres test leg. Both sections were moved from AGENTS.md on 2026-12-07,
 so that they load only when needed. They give variable names and defaults, never values: no agent reads or writes a
 `.env*` file. "Commands" in the text means the Commands section of AGENTS.md. Everything here starts natively.
-The Compose stack described here until 2026-12-13 was removed (ADR-009 addendum).
 
 ## Command gotchas
 

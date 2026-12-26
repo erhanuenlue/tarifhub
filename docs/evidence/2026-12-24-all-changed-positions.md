@@ -15,7 +15,7 @@ commentary that Erhan approved. No model writes or chooses anything in it.
 - Every statement names the page or cell where it can be checked, 1519 of them, except the notices that say something is absent, 177.
 - 20 of 20 negative controls took the sentence or value away.
 
-The files are in the [folder beside this page](https://github.com/erhanuenlue/tarifhub/tree/main/docs/evidence/2026-12-24-all-changed-positions).
+The files are in the [folder beside this page](2026-12-24-all-changed-positions/).
 
 ## What was approved, by whom
 
@@ -116,7 +116,7 @@ both against the originals, on a machine that has them.
 
 `scripts/ask_all.py` asks all 174 positions and both pairs through the API. `scripts/oracle.py` uses the Python standard library alone. It reads the two workbooks
 from their XML, both lists, the amendment and the commentary through `pdftotext`, and the sentences from the approvals files at their spans in the store. It writes
-[`results.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-24-all-changed-positions/results.json): every statement of every answer with its places.
+[`results.json`](2026-12-24-all-changed-positions/results.json): every statement of every answer with its places.
 
 - **The list of positions is right.** Comparing every row of both workbooks, the oracle finds the same 174 positions.
 - **The PDFs were compared as well**, 1279 positions. 6299.50 is the only one whose text changed in the PDF and not in the workbooks. 1762.00 and 6206.55 changed in the
@@ -136,7 +136,7 @@ space, and it counted the date column above as a change of content.
 ### The six earlier answers
 
 `scripts/six_answers.py` recorded each of them before and after in eight shapes: both revisions, «Agent» and «Modell ordnet» without a model and with a scripted stand-in, and
-twice from the committed test inputs. [`six-answers.json`](https://github.com/erhanuenlue/tarifhub/blob/main/docs/evidence/2026-12-24-all-changed-positions/six-answers.json) holds
+twice from the committed test inputs. [`six-answers.json`](2026-12-24-all-changed-positions/six-answers.json) holds
 every difference. 4700.00, 1368.00 and their pair: none. The other three: the row, its role, its heading and place, and the notice with its source.
 
 ### Negative controls

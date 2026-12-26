@@ -15,7 +15,7 @@ their USD 100, and no Phase 4 ledger exists yet. Decision records: amendments A1
 ## 1. Inherited platform and what this step adds
 
 - **Inherited** (the inherited base, commit `530f850`, 3 July 2026): no commentary retrieval
-  and no agent. This course added cited answers over the BAG commentaries (ADR-025), the bounded
+  and no agent. The project work added cited answers over the BAG commentaries (ADR-025), the bounded
   evidence-seeking agent with its per-call spending protection (ADR-026, measured in Phase 3) and,
   on 2026-11-25, condition D with its frozen evaluation (ADR-027).
 - **New in this step:** what a first live repetition of the frozen evaluation needs before it can
@@ -124,8 +124,7 @@ byte-identical with no Phase 4 ledger.
 ## 7. Not done
 
 No live repetition (it needs Erhan's separate decision), no blinded review, no Jev replay and no
-second or third repetition (each needs another decision on cap and code). The delivery items are
-unchanged: [project frame](../agents/cas-ai-engineering.md).
+second or third repetition (each needs another decision on cap and code).
 
 ## 8. The fixes of 2026-11-27
 

@@ -31,7 +31,7 @@ uvx ruff check --config services/ingestion/pyproject.toml tools/commentary_rag
 
 ## Start
 
-The API, the console and the local model run as native processes. Docker is not needed and not supported.
+The API, the console and the local model run as native processes.
 
 ### Before you start
 
@@ -136,9 +136,8 @@ models, each for its own work:
 Whether Ollama is up: `curl -fsS http://127.0.0.1:11434/api/version`.
 
 **The local model, natively.** On a Mac with Apple silicon Ollama runs the model on the GPU through Metal ("Ollama
-supports GPU acceleration on Apple devices via the Metal API", [Ollama: Hardware support](https://docs.ollama.com/gpu));
-a container on a Mac has no GPU, and Ollama's [Docker page](https://docs.ollama.com/docker) names GPU acceleration only
-for Nvidia and AMD. To choose another model for the agent, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_AGENT_MODEL=<tag>` (and
+supports GPU acceleration on Apple devices via the Metal API", [Ollama: Hardware support](https://docs.ollama.com/gpu)).
+To choose another model for the agent, run `ollama pull <tag>`, set `TARIFHUB_ANALYST_AGENT_MODEL=<tag>` (and
 `TARIFHUB_ANALYST_NUM_CTX` when the model needs another context size) in the environment of the API process of step 3,
 and restart the API. Any other tag is your own experiment.
 
@@ -318,7 +317,7 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
   console stands for both checks only in `enforced`, and the legend says so.
 - `second_check_replay.py --write <folder>` reads the measured answers back through the product (offline), against the tables in the same
   folder; `second_check_runs.py` exports and counts live runs. The order of all report commands is in
-  [the tool's README](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/README.md).
+  [the tool's README](../../tools/commentary_rag/README.md).
 
 ### The attribution (both routes, every mode)
 
@@ -681,4 +680,4 @@ ANALYST_E2E_ROUTE=claude ANALYST_E2E_RUNS_DIR="$TARIFHUB_ANALYST_RUNS" ANALYST_E
 - The Z6 notebook runs in place: `cd notebooks/z6-change-analyst`, then
   `uv run --no-project --with nbclient --with nbformat --with ipykernel python ausfuehren.py`.
 
-The standalone Compose installation was removed on 13 Dec 2026, see the ADR-030 addendum.
+The container packaging of the standalone installation was removed on 13 Dec 2026, see the ADR-030 addendum.

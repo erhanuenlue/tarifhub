@@ -30,7 +30,7 @@ passes the power gate there (otherwise it runs as exploratory); if the data step
 lopsided in-corpus split remains as an exploratory fallback only. Selective evidence
 search ([variant 1](#alternative-selective-evidence-search-variant-1)) needs no training data and
 could start sooner, but its live runs would cost more in API calls than the pilot (cost table
-below). The lecturer has confirmed in the module forum that the two variants are alternatives, so
+below). The two variants are alternatives, so
 either one completes Phase 4.
 
 **Update of 2026-11-23.** Data step 1 has run: the four public commentaries of 2024 and 2025 give
@@ -62,10 +62,9 @@ cases motivate a retrieval hypothesis; they do not establish retrieval as the bo
 questions, the Phase 2 review also found weak focus (21 of 48 claims only partly relevant or not
 relevant), and the Phase 3 conditions varied prompt, tool and context together, so they do not
 isolate the dense embedder as the cause. No change record has been labelled, and the extractor
-feeds no component that exists. In the module forum the lecturer confirmed that the two Phase 4
-variants are alternatives and that an evaluated fine-tuning of the embedding model, compared with
-the starting model, is acceptable (the lecturer's forum clarification, relayed by Erhan on
-2026-11-22). The agent recovered evidence missing from its initial hybrid context, so the
+feeds no component that exists. The two Phase 4
+variants are alternatives, and an evaluated fine-tuning of the embedding model, compared with
+the starting model, would be one of them. The agent recovered evidence missing from its initial hybrid context, so the
 candidate is the dense half of that ranking, `intfloat/multilingual-e5-large` inside the
 commentary retrieval of [ADR-025](../adr/025-commentary-retrieval.md). The primary hypothesis a
 pilot would test is that tuning improves the dense ranking; whether that carries into the hybrid
@@ -321,11 +320,11 @@ level, so the four-family minimum alone does not pass.
 1. **Data inventory of earlier commentaries (about 2 to 4 hours):** pin two to four earlier
    public BAG commentaries by SHA-256 in a separate manifest, run the existing corpus builder on
    them, and count passages, families and the passages that remain under the exclusion rule of
-   step 1 of the [proposed split](#proposed-split-and-freezing-procedure). Proposed threshold, a design choice of this project rather than a course or
+   step 1 of the [proposed split](#proposed-split-and-freezing-procedure). Proposed threshold, a design choice of this project rather than a
    statistical requirement: at least 100 remaining training passages from at least 10 families. Parser fit to older layouts is a risk this step reveals.
 2. **Fresh held-out questions (about 4 to 6 hours with Erhan's decisions):** draft, decide and
-   freeze the questions of step 3 above. Proposed threshold, a design choice of this project rather
-   than a course requirement: at least 30 answerable questions over at least 4 families. It is
+   freeze the questions of step 3 above. Proposed threshold, a design choice of this project:
+   at least 30 answerable questions over at least 4 families. It is
    descriptive, not a power target: 30 is the smallest set on which the sign test above could
    show a difference of 0.20 at all (six wins, no losses), and its power for a true gain of that
    size is only about 0.57. Both figures take the question as the unit; if the frozen design makes
@@ -336,7 +335,7 @@ If step 1 falls short, the remaining fine-tuning design is the lopsided in-corpu
 the large family, test fresh questions on the others, as counted in the frozen view), whose result would be exploratory: a null
 result from it would be reported as inconclusive, not as evidence that fine-tuning brings no
 benefit. Zwischenbericht 1 already counts a missing advantage of fine-tuning as a usable result. Variant 1
-is the other evaluated option; the lecturer has confirmed that the two variants are alternatives.
+is the other evaluated option; the two are alternatives.
 
 ## Alternative: selective evidence search (variant 1)
 

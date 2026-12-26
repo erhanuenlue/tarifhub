@@ -11,14 +11,14 @@ of the three-position control), then five free runs of the local offline option 
   in the configuration the evaluation used (`generation.Config()`, effort `max`; `evidence_agent.py` accepts
   only the model name as a deviation), and that the demo is not made faster. Local Qwen3-4B stays a
   documented offline option.
-- The lecturer's wish is a live question whose search decision is the agent's, with the original source,
+- The demo is meant to show a live question whose search decision is the agent's, with the original source,
   plus labelled stored comparison runs.
 - Nine Claude runs existed, all of 2026-12-02 on older code, on two or three positions and never on 4700.00
-  alone ([record of 2026-12-02](2026-12-02-change-analyst.md)): the model searched once in all nine, wall
+  alone (record of 2026-12-02): the model searched once in all nine, wall
   time 129 to 307 s (median 285 s), the check against the brief ended `contradicted` in three, and two runs
   ended at the 32,000-token cap with no answer (both in `search_only` mode, which the console cannot send).
 - Unknown until today: whether Claude searches on 4700.00 alone, how long it takes now, and whether the check
-  passes after the control-answer fix ([record of 2026-12-13](2026-12-13-change-analyst-control-answer.md)).
+  passes after the control-answer fix (record of 2026-12-13).
 - Erhan approved the paid calls of this measurement on 2026-12-13 without a fixed maximum of runs.
 
 **What this shows and what it does not.** It shows, for one question on one machine on one afternoon, how
@@ -329,3 +329,5 @@ to 81.0 s, each `answer`, seven statements), `MichelRosselli/apertus:latest` in 
 - The books and runs folders are in the machine's temporary folder (`tarifhub-demo-claude` with
   `books-claude`, `runs-claude`, `books-local`, `runs-local`), outside Git; only the one record above is
   committed.
+
+Added on 27 December 2026: two links to run records of an installation removed on 13 December 2026 became plain text. Nothing measured changed. Commit `49531197` holds the page before the edit.

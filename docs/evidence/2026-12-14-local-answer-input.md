@@ -119,7 +119,7 @@ and seed on port 8195, every model stopped before the first question, one reques
 | Model server | Ollama 0.40.10, native (Metal), every model `100% GPU` |
 | A0 | `qwen3:4b-instruct-2507-q4_K_M`, at most 2048 output tokens, `think` not sent |
 | A1 | `qwen3.5:9b-q4_K_M`, `think` false, at most 8192 output tokens |
-| Not running | Docker, a browser, a second model |
+| Not running | the container runtime, a browser, a second model |
 | Running beside | another session's Python job, an XProtect scan and Herdr; the 1-minute load at the start of an arm ranged from 1.39 to 6.60, and was 17.90 before seed 5 of A1 in V1 |
 | Swap used | 228.75M before and after every arm, 220.75M from seed 4 of A1 in V1 on (it fell, it never grew) |
 
@@ -826,3 +826,5 @@ The run settings, every statement first read here with its verdict and the reaso
 run are in the [results file](2026-12-14-local-answer-input/results.json) (one run per line, with the
 `line` each run had); the regression questions are in [questions.json](2026-12-14-local-answer-input/questions.json); statements of answers word for
 word as in PR #174 point to PR #174's results file.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 1 line of this page. Nothing measured changed. Commit `49531197` holds the page before the edit.

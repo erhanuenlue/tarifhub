@@ -1,6 +1,6 @@
 # Change Analyst, larger local models against Qwen3-4B: three development questions, natively under Ollama
 
-Record of 2026-12-13. The local model is the only offline path of the Change Analyst since Docker left the
+Record of 2026-12-13. The local model is the only offline path of the Change Analyst since the container tooling left the
 repository (#173). This page measures, on one Mac, whether a larger local model than
 `qwen3:4b-instruct-2507-q4_K_M` answers three development questions correctly, how fast it does so natively
 under Ollama (Metal), and whether it fits beside the API and the console. [ADR-033](../adr/033-local-models.md)
@@ -13,7 +13,7 @@ asks for exactly this revisit ("when a larger local model fits the M1 Pro").
 All three ask for the editions 2026-01-01 to 2026-07-01 on the persisted comparison of the July 2026 edition,
 through `POST /api/v1/agent-runs` with `evidence` `brief`, the same request body for every arm. They are the
 development selections of the two earlier records
-([control answer](2026-12-13-change-analyst-control-answer.md), [answer on 4700.00](2026-12-12-local-agent-answer-4700.md)).
+(the control answer of 2026-12-13 and the answer on 4700.00 of 2026-12-12).
 
 | Question | Positions | What a run must show |
 |---|---|---|
@@ -88,7 +88,7 @@ unchanged. Everything below was measured afterwards.
 | Machine | Apple M1 Pro (10 cores: 8 performance, 2 efficiency), 32 GB unified memory |
 | System | macOS 15.8.3 (24H241), on AC power, Low Power Mode off, no thermal or performance warning recorded |
 | Model server | Ollama 0.40.10, native, runner `llamacpp` on Metal (its log: 20.8 GiB available to the GPU); the service as installed, none of its settings changed |
-| Not running | Docker Desktop, a browser, any second model |
+| Not running | the container runtime, a browser, any second model |
 | Code | commit `dc575ca` of pull request #174 (the adapter settings), on `main` `cd4e94b` |
 | Embedder | `intfloat/multilingual-e5-small`, loaded before the first timed question of every arm |
 
@@ -285,7 +285,7 @@ The 22 statements that are not true:
 | `ed6dc3` | s2 seed1 | A1 | Q3 | shown | false in a detail | the reduction of the Auftragstaxe does apply to the laboratory; it is the arguments for it that do not apply |
 
 - **The relationship statement is not always withheld.** Qwen3-4B produced it, or a variant, in four of its
-  six answers, six times in all; the check showed every one of them. On the earlier Docker control the
+  six answers, six times in all; the check showed every one of them. On the control in the earlier installation the
   check withheld it (kind `relationship`).
 - **A1 is not free of error.** Its greedy answers to Q1 and Q2 show three statements that are false in a
   detail, and seed 1 shows a fourth. Its greedy control answer shows none, which is what condition 1 asks.
@@ -382,13 +382,13 @@ it sends with no setting is the one thing this change must not alter. So the tim
 bounds for a corrected adapter, the thinking arms are not judged on their answers, and A0's times are not
 affected.
 
-## What Docker measured (history, not like for like)
+## What the earlier installation measured (history, not like for like)
 
-The two earlier records ran Qwen3-4B on the CPU of the Docker VM, with `num_ctx` 8192 and an import of their
+The two earlier records ran Qwen3-4B on the CPU of a Linux virtual machine, with `num_ctx` 8192 and an import of their
 own (3318 and 3505 input tokens, here 3318 and 3349). They are quoted for scale only: other hardware path, other
-context size, other prompt, and since #173 there is no Docker installation to repeat them on.
+context size, other prompt, and since #173 there is no such installation to repeat them on.
 
-| | Docker, CPU (12 and 13 December) | Native, Metal (this page, A0) |
+| | Earlier installation, CPU (12 and 13 December) | Native, Metal (this page, A0) |
 |---|---|---|
 | Q1, warm | 156.0 and 163.3 s | not measured warm |
 | Q1, cold | 308.2 s | 29.9 s |
@@ -432,9 +432,11 @@ agent; the negative result above stands as measured.
   verdicts are unconfirmed.
   *Added 2026-12-22: the check is done. The author judged the twelve blind on 14 December; 6 of 12 agree exactly, in 4 of 12 the verdict here was too lenient ([human reference](2026-12-14-local-answer-input.md#human-reference-erhans-blind-sample)).*
 - Determinism beyond three identical greedy runs of A1 on the control.
-- Memory beside anything but the API and the console: no browser, no Docker and no second model was open in
+- Memory beside anything but the API and the console: no browser, no container runtime and no second model was open in
   stage 3.
 - Whether the console works with the answers of A1: it was running and answering, no question was asked
   through it.
 - The frozen evaluation is untouched: no primary set, no holdout and no 2027 material was opened, and this
   page says nothing about them.
+
+Added on 27 December 2026: words naming the tooling of an installation removed on 13 December 2026 were replaced in 8 lines of this page, and two links to run records of that installation became plain text. Nothing measured changed. Commit `49531197` holds the page before the edit.
