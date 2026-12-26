@@ -10,15 +10,21 @@ comparison arm's loop are refused: the agent way never reaches them.
 
 from __future__ import annotations
 
+import contextlib
 import inspect
 import json
 import sys
+import threading
+import time
 from dataclasses import replace
 from pathlib import Path
+from types import SimpleNamespace
 
 import anthropic
 import httpx
 import pytest
+from fastapi.testclient import TestClient
+from tarifhub_ingest.embeddings import embedder as ingest_embedder
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -28,10 +34,12 @@ import claim_verifier
 import evidence_agent
 import evidence_queries
 import generation
+import run_question
 import second_check
 from test_analyst_import_api import api, wait_for_job  # noqa: F401 - the shared fixtures
 from test_change_brief import (
     JUL,
+    StandInE5,
     env,  # noqa: F401 - the shared repository fixture
 )
 from test_evidence_route import _fail, recorded
@@ -410,3 +418,168 @@ def test_the_agent_and_the_model_order_ask_the_local_default_with_its_settings(
     limits = {r["options"]["num_predict"] for r in sent} - {1}  # 1: the count
     assert limits == {2048 if tag else 8192}
     assert {(r["options"]["num_ctx"], r["options"]["temperature"], r["options"]["seed"]) for r in sent} == {(16384, 0, 0)}
+
+
+# --- the first run after a start: the search model loads beside it, and the duration holds the loading ---
+
+REAL_E5 = run_question._e5  # the process's own loader, behind the stand-in the shared fixture sets
+
+
+def two_searches(monkeypatch, tmp_path) -> Provider:
+    """A model that searches twice, which ends the run without another request."""
+    provider = Provider(searching("Auftragstaxe", "toolu_1"), searching("Auftragstaxe Senkung", "toolu_2"))
+    monkeypatch.setattr(analyst_api, "_provider", provider.configured(tmp_path))
+    return provider
+
+
+@pytest.fixture()
+def e5_files(monkeypatch):
+    """The real way to the e5 model (run_question, run_eval, the ingestion's cache); only the building of the
+    SentenceTransformer is replaced. Each building waits for ``release``; the first ``failures`` end with a
+    RuntimeError, as a full GPU memory does."""
+    from huggingface_hub import constants  # noqa: PLC0415 - as the start script sets it
+
+    monkeypatch.setattr(run_question, "_e5", REAL_E5)
+    monkeypatch.setattr(constants, "HF_HUB_OFFLINE", True)
+    for name in ("HF_HUB_OFFLINE", "TRANSFORMERS_OFFLINE"):  # the loader sets them: teardown takes them back
+        monkeypatch.setenv(name, "1")
+    files = SimpleNamespace(started=threading.Event(), release=threading.Event(), built=0, failures=0)
+    stand_in = StandInE5()
+
+    class Model:
+        """What the loader reads of the embedder and the transformer behind it."""
+
+        dimension = ingest_embedder.E5_DIMENSION
+        embed, embed_query = staticmethod(stand_in.embed), staticmethod(stand_in.embed_query)
+        _model = SimpleNamespace(
+            device="cpu", max_seq_length=stand_in.limit,
+            # the loader counts with the prefix «passage: », the stand-in without
+            tokenizer=lambda text, **_: {"input_ids": range(stand_in.count(text, "") - 1)},
+        )
+
+    def build():
+        files.built += 1
+        files.started.set()
+        assert files.release.wait(20)
+        if files.built <= files.failures:
+            raise RuntimeError("MPS backend out of memory")
+        return Model()
+
+    monkeypatch.setattr(ingest_embedder, "_build_e5_embedder", build)
+    ingest_embedder._cached_embedder.cache_clear()  # no model or stand-in kept from elsewhere
+    yield files
+    files.release.set()
+    ingest_embedder._cached_embedder.cache_clear()  # nor one of these tests left for others
+
+
+def in_a_thread(client: TestClient, answer_id: str) -> tuple[threading.Thread, dict]:
+    """An «Agent» request beside the test: its thread, and what it got and how long it waited."""
+    out: dict = {}
+
+    def post():
+        began = time.monotonic()
+        out["body"] = client.post(f"/api/v1/evidence-answers/{answer_id}/agent").json()
+        out["waited_ms"] = (time.monotonic() - began) * 1000
+
+    thread = threading.Thread(target=post)
+    thread.start()
+    return thread, out
+
+
+@pytest.mark.parametrize("outcome", ["searches_used", "search_model_unavailable", "not_configured"])
+def test_the_agents_duration_is_the_whole_step_whatever_the_outcome(api, asked, monkeypatch, tmp_path, outcome):  # noqa: F811
+    """The first run after a start took 39.6 s and the console said 6.9 s (26 December 2026): the clock began after the loading."""
+    two_searches(monkeypatch, tmp_path)
+    slow = "_provider" if outcome == "not_configured" else "_embedder"
+    real = getattr(analyst_api, slow)
+
+    def slowly():
+        time.sleep(0.3)
+        if outcome != "searches_used":
+            raise analyst_api._Refusal(503, "nicht bereit", "a stand-in")
+        return real()
+
+    monkeypatch.setattr(analyst_api, slow, slowly)
+    spans = {}
+
+    @contextlib.contextmanager
+    def timed(name, kind, **_):
+        began = time.monotonic()
+        yield None
+        spans[name] = (time.monotonic() - began) * 1000
+
+    first = asked(["4700.00", "1368.00"])
+    monkeypatch.setattr(analyst_api.trace, "span", timed)
+    body = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()
+    assert body["outcome"] == outcome
+    assert 299 <= body["elapsed_ms"] <= spans["analyst.agent_search"] + 1  # whole milliseconds
+    assert spans["analyst.agent_search"] - body["elapsed_ms"] < 250  # less than what was slow
+
+
+def test_a_run_during_the_loading_waits_for_it_and_everything_else_answers(asked, monkeypatch, tmp_path, e5_files):
+    """The model is built once, by the start; no provider is asked before it stands; the duration holds the waiting."""
+    provider = two_searches(monkeypatch, tmp_path)
+    first = asked(["4700.00", "1368.00"])
+    entered, step = threading.Event(), analyst_api._agent_search
+    monkeypatch.setattr(analyst_api, "_agent_search", lambda *given: entered.set() or step(*given))
+    with TestClient(analyst_api.app) as client:
+        assert e5_files.started.wait(5)  # by the start alone: no request asked for the model
+        assert client.get("/api/v1/health").json()["status"] == "ok"
+        assert asked(["4700.00"])["schema"]
+        simple = client.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
+        assert simple["search"]["state"] == "ausgeführt"
+        thread, out = in_a_thread(client, first["answer_id"])
+        assert entered.wait(5)
+        since = time.monotonic()
+        thread.join(0.3)
+        assert thread.is_alive() and provider.bodies == provider.counted == []
+        held_ms = (time.monotonic() - since) * 1000
+        e5_files.release.set()
+        thread.join(20)
+    assert out["body"]["outcome"] == "searches_used"
+    assert held_ms - 1 <= out["body"]["elapsed_ms"] <= out["waited_ms"] + 1  # whole milliseconds
+    assert len(provider.bodies) == 2 and e5_files.built == 1
+
+
+@pytest.mark.parametrize("failures", [1, 2])
+def test_a_loading_that_fails_stops_nothing_and_the_next_run_tries_again(  # noqa: PLR0913 - five fixtures and the case
+        asked, monkeypatch, tmp_path, caplog, e5_files, failures):
+    """The start's own loading fails, and with two failures the first run's too: it says so, and the next one works."""
+    two_searches(monkeypatch, tmp_path)
+    first = asked(["4700.00", "1368.00"])
+    e5_files.failures = failures
+    e5_files.release.set()
+    with caplog.at_level("INFO", logger="uvicorn.error"), TestClient(analyst_api.app) as client:
+        for _ in range(500):  # the one line in the terminal
+            if caplog.records:
+                break
+            time.sleep(0.01)
+        assert client.get("/api/v1/health").json()["status"] == "ok"
+        assert client.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()["search"]["state"] == "ausgeführt"
+        runs = [client.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()["outcome"] for _ in range(failures)]
+    said = [r.getMessage() for r in caplog.records if r.name == "uvicorn.error"]
+    assert said == ["search model not loaded at start (Suchmodell nicht bereit); the next request that needs it tries again"]
+    assert runs == ["search_model_unavailable"] * (failures - 1) + ["searches_used"]
+    assert e5_files.built == failures + 1
+
+
+def test_every_way_to_the_model_tries_again_after_a_failed_loading(e5_files):
+    """A brief and the comparison page load the model without the agent's step (change_brief._load, run_question._load):
+    the ingestion's 16-dimension stand-in is kept after a failure for none of them."""
+    e5_files.failures = 1
+    e5_files.release.set()
+    with pytest.raises(run_question._Stop, match="16-dim stub"):
+        run_question._e5()
+    assert run_question._e5().embedder.dimension == ingest_embedder.E5_DIMENSION
+    assert run_question._e5().embedder.dimension == ingest_embedder.E5_DIMENSION
+    assert e5_files.built == 2  # the failed one and one more, then kept
+
+
+def test_the_start_says_in_one_line_that_the_model_is_loaded(asked, caplog, e5_files):
+    e5_files.release.set()
+    with caplog.at_level("INFO", logger="uvicorn.error"), TestClient(analyst_api.app):
+        for _ in range(500):
+            if caplog.records:
+                break
+            time.sleep(0.01)
+    assert [(r.levelname, r.getMessage()) for r in caplog.records if r.name == "uvicorn.error"] == [("INFO", "search model loaded")]

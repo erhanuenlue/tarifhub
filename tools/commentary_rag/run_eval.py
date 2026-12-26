@@ -51,10 +51,17 @@ def _e5():
     """The repository's own e5 embedder and the SentenceTransformer behind it, or a refusal."""
 
     from tarifhub_ingest.config import Settings  # noqa: PLC0415
-    from tarifhub_ingest.embeddings.embedder import E5_DIMENSION, get_embedder  # noqa: PLC0415
+    from tarifhub_ingest.embeddings.embedder import (  # noqa: PLC0415
+        E5_DIMENSION,
+        _cached_embedder,
+        get_embedder,
+    )
 
     embedder = get_embedder(Settings(embeddings_backend="e5"))
     if embedder.dimension != E5_DIMENSION:
+        # get_embedder keeps the stub for the life of the process, also after a passing failure such
+        # as a full GPU memory: dropped, so that the next call tries to load the model again
+        _cached_embedder.cache_clear()
         raise SystemExit(
             "refused: the e5 model did not load and get_embedder fell back to the 16-dim stub; "
             "run with --extra e5 and the model in the Hugging Face cache"

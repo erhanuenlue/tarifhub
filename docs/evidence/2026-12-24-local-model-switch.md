@@ -180,6 +180,10 @@ model. They are not Erhan's.
 - **New is not the same as useful.** Of 10 pairs of question and passage only the new agent found, Erhan had rated six on 21 December: 5 «nicht nötig»
   and 1 «fehlt in der Antwort»; 4 were not rated. No new rating was asked for.
 - **It can be shown live:** the agent step has a median of 12.8 s against 8.2 s. The plan's bound for a live demo was 60 s.
+  - *Added on 26 December 2026:* the first agent run of each model left the loading of the search model out of its duration, 7.9 s each, because the
+    clock started after it ([what was wrong and what holds now](2026-12-26-model-traces/README.md)). Counted again with the whole request
+    (`server_ms` beside `agent.elapsed_ms` in `runs-page.json`), the medians move by 0.1 s, to 12.9 s and 8.3 s. The slowest run of the old model is 25.8 s
+    instead of 23.1 s, that of the new one 44.3 s instead of 44.2 s. The bound of 60 s holds as before.
 - **The optional model order did not work in its one run.** With «Modell ordnet» on 4700.00 and 1368.00 the new model returned no complete
   reordering, and the page kept the fixed order and said so. Qwen3-4B ordered the same cards and moved one. One question says nothing about
   others, but whoever shows this step live must expect the fixed order.

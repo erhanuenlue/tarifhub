@@ -1,0 +1,75 @@
+{
+ "name": "local-agent-loaded",
+ "way": "agent",
+ "asked_at": "2026-12-26T14:51:17+00:00",
+ "loaded_before": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "loaded_after": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "run_id": "as-15305f91f2304b8c",
+ "outcome": "finished",
+ "route": "local",
+ "model": "qwen3.5:9b-q4_K_M",
+ "elapsed_ms": {
+  "api": 11083,
+  "browser": 12957
+ },
+ "calls": [
+  {
+   "input_tokens": 4331,
+   "output_tokens": 50,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cost_usd": 0,
+   "stop_reason": "tool_use"
+  },
+  {
+   "input_tokens": 6008,
+   "output_tokens": 4,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cost_usd": 0,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "model_searches": 1,
+ "model_cost_usd": 0,
+ "checks": null,
+ "trace": [
+  {
+   "span": 1,
+   "parent": null,
+   "name": "analyst.agent_search",
+   "status": "nicht gesetzt",
+   "start_ms": 0,
+   "duration_ms": 11083,
+   "run_id": "as-15305f91f2304b8c",
+   "model_searches": 1,
+   "cost_usd": 0.0
+  },
+  {
+   "span": 2,
+   "parent": 1,
+   "name": "llm.generate",
+   "status": "nicht gesetzt",
+   "start_ms": 104,
+   "duration_ms": 2931,
+   "model": "qwen3.5:9b-q4_K_M",
+   "tokens_input": 4331,
+   "tokens_output": 50
+  },
+  {
+   "span": 3,
+   "parent": 1,
+   "name": "llm.generate",
+   "status": "nicht gesetzt",
+   "start_ms": 3426,
+   "duration_ms": 7654,
+   "model": "qwen3.5:9b-q4_K_M",
+   "tokens_input": 6008,
+   "tokens_output": 4
+  }
+ ]
+}

@@ -54,6 +54,7 @@ import contextlib
 import hashlib
 import io
 import json
+import logging
 import os
 import re
 import shutil
@@ -496,6 +497,7 @@ _BUILD_LOCK = (
 # ranking of an agent run takes this lock.
 _E5_LOCK = threading.RLock()
 _STATE = {"briefs": 0}
+_TERMINAL = logging.getLogger("uvicorn.error")  # the server's own log, in the terminal it was started in
 
 
 class _Serialized:
@@ -510,7 +512,31 @@ class _Serialized:
             return self._retriever.rank(*args, **kwargs)
 
 
+def _load_search_model() -> None:
+    """Load the e5 model and embed one word with it, so that no reader waits for either. A loading
+    that fails stops nothing: one line says so, and the next request that needs the model tries
+    again (run_eval._e5 keeps no stand-in)."""
+    try:
+        with _E5_LOCK:
+            product_index.embedder(_embedder()).embed_query("Analysenliste")
+    except Exception as exc:  # noqa: BLE001 - whatever failed, the API goes on without the model
+        why = getattr(exc, "title", type(exc).__name__)
+        _TERMINAL.warning("search model not loaded at start (%s); the next request that needs it tries again", why)
+    else:
+        _TERMINAL.info("search model loaded")
+
+
+@contextlib.asynccontextmanager
+async def _lifespan(_: FastAPI):
+    """The API answers at once and loads the search model beside that, in a thread of its own: 2.1 GB
+    that the first «Agent» run would otherwise wait for. A daemon thread, so that a stop in the middle
+    of the loading does not wait for its end."""
+    threading.Thread(target=_load_search_model, name="search-model", daemon=True).start()
+    yield
+
+
 app = FastAPI(
+    lifespan=_lifespan,
     title="TarifHub Change Analyst API",
     version=API_VERSION,
     summary="Change briefs over the BAG Analysenliste with drill-down to the originals, and the edition import.",
@@ -3337,7 +3363,11 @@ def evidence_answer_agent(
         "AGENT",
         **{"tarifhub.run_id": run_id, "tarifhub.answer_id": answer_id},
     ) as root:
+        began = time.monotonic()
         facts = _agent_search(run_id, positions, inputs, answer)
+        # the whole step, as its trace's root span, whatever the outcome: the loop's own clock, and with
+        # it its time limit, starts only when the search model is loaded
+        facts = facts.model_copy(update={"elapsed_ms": round((time.monotonic() - began) * 1000)})
         trace.annotate(
             root,
             **{

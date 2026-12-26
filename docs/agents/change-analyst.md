@@ -82,13 +82,15 @@ scripts/analyst start
   the import of July. For any of the seven other files step 2 stops and prints its path, address, reason and SHA-256: put
   a copy of the file at that path and run step 2 again, a file with another SHA-256 is refused. A handbook file with
   other bytes that cannot be replaced stops step 2 as well: remove or replace it.
-- Step 3 is up in 2 to 6 s. Step 2 also creates the empty store on a fresh installation. If either SQLite file
+- Step 3 is up in 2 to 6 s. Beside its start the API loads the search model e5 (11 s, or 34 s when the file comes from the disk) and
+  answers meanwhile; from then on it holds about 3.8 GB of memory on a Mac ([measured](../evidence/2026-12-26-model-traces/README.md)). If the
+  loading fails, one line in the terminal says so, everything that needs no e5 works, and the next request that needs it tries again. Step 2 also creates the empty store on a fresh installation. If either SQLite file
   is missing at start, check both URLs and repeat step 2. Existing files stay in place.
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
   (506 packages, 511 MB), the console then answered in 3 to 8 s. The page lists both editions and offers
   "Fassung 1. Juli 2026 importieren". The import job reads the originals of step 2 and downloads nothing. Its section
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
-  index, briefs) took 35 s; the first import after a start waits about 30 s more while the API loads e5.
+  index, briefs) took 35 s; an import that begins while the API still loads e5 waits for it.
 
 ### After an update from before 24 December 2026
 
@@ -400,7 +402,7 @@ fixed notices) from the stored comparison, its index revision and the checked or
 passages for the question asked, a pair being one question; no follow-up search; it decides nothing shown). The
 question's vector is read from `tools/commentary_rag/evidence_queries.json` (the six prepared questions, pinned by a notebook: never
 record it again) or `evidence_queries_changed.json` (the other 170, float32 as base64), recorded once offline with the index's e5
-model for exactly that index revision and its settings: at serve time no embedding model is loaded, and a question,
+model for exactly that index revision and its settings: no embedding model runs for it, and a question,
 index revision or setting the file does not hold gives the search state `nicht ermittelt`. No provider, key, release
 gate, judge or language model is on this path. The old answer path (`agent-runs`) is the comparison arm on
 `/change-analyst/vergleichsarm`.
