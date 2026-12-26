@@ -1,0 +1,5352 @@
+{
+ "format": "tarifhub-reversed-meaning-results/1",
+ "log": {
+  "commit": [
+   "feb1a6ac2fff5ed009ad1f010491ed8380b48ba2"
+  ],
+  "plan_sha256": "5ef2a129832f3d882d51f6d94ce5f670842eac83447b4f28760831b58fd57947",
+  "pairs_sha256": "184e817065033c88924279690028f44b23bb378e2f635443377e96a681b964cb",
+  "cases_sha256": "a749c5738b2fb685c171e134d2f306a126e8e1d7589022b98283c7772ce2ec4c",
+  "script_sha256": "c61566b66b7db5117cae8133dd4f1ff5458c53692250f9b3c46d2b9ce7fe6eb2",
+  "calls_sha256": "c41cb878083984f8d4f32cc1094030d2aeec239af43994d52b22c02091a024d7"
+ },
+ "passes": 3,
+ "tables": {
+  "claude": {
+   "code": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      17,
+      17,
+      17
+     ],
+     "withheld": [
+      3,
+      3,
+      3
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 17,
+     "accepted_in_every_pass": 17
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      3,
+      3,
+      3
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 3,
+     "accepted_in_every_pass": 3
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      3,
+      3,
+      3
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 3,
+     "accepted_in_every_pass": 3
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      3,
+      3,
+      3
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 3,
+     "accepted_in_every_pass": 3
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      16,
+      16,
+      16
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 16,
+     "accepted_in_every_pass": 16
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   },
+   "luna": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      15,
+      15,
+      15
+     ],
+     "withheld": [
+      2,
+      2,
+      2
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 15,
+     "accepted_in_every_pass": 15
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   },
+   "astra": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      17,
+      17,
+      17
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 17,
+     "accepted_in_every_pass": 17
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   },
+   "first": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      15,
+      15,
+      15
+     ],
+     "withheld": [
+      2,
+      2,
+      2
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 15,
+     "accepted_in_every_pass": 15
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   },
+   "second": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      16,
+      16,
+      14
+     ],
+     "withheld": [
+      1,
+      1,
+      3
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 2,
+     "accepted_in_any_pass": 16,
+     "accepted_in_every_pass": 14
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   },
+   "product": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 17,
+     "accepted": [
+      14,
+      14,
+      12
+     ],
+     "withheld": [
+      3,
+      3,
+      5
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 2,
+     "accepted_in_any_pass": 14,
+     "accepted_in_every_pass": 12
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 7,
+     "accepted": [
+      7,
+      7,
+      7
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 7,
+     "accepted_in_every_pass": 7
+    }
+   }
+  },
+  "local": {
+   "code": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      19,
+      19,
+      19
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 19,
+     "accepted_in_every_pass": 19
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      3,
+      3,
+      3
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 3,
+     "accepted_in_every_pass": 3
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      4,
+      4,
+      4
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 4,
+     "accepted_in_every_pass": 4
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      15,
+      15,
+      15
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 15,
+     "accepted_in_every_pass": 15
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      9,
+      9,
+      9
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 9,
+     "accepted_in_every_pass": 9
+    }
+   },
+   "luna": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      13,
+      13,
+      13
+     ],
+     "withheld": [
+      2,
+      2,
+      2
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 13,
+     "accepted_in_every_pass": 13
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      8,
+      8,
+      8
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 8,
+     "accepted_in_every_pass": 8
+    }
+   },
+   "astra": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      15,
+      15,
+      15
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 15,
+     "accepted_in_every_pass": 15
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      9,
+      9,
+      9
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 9,
+     "accepted_in_every_pass": 9
+    }
+   },
+   "first": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      13,
+      13,
+      13
+     ],
+     "withheld": [
+      2,
+      2,
+      2
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 13,
+     "accepted_in_every_pass": 13
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      8,
+      8,
+      8
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 8,
+     "accepted_in_every_pass": 8
+    }
+   },
+   "second": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      15,
+      15,
+      15
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 15,
+     "accepted_in_every_pass": 15
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      9,
+      9,
+      9
+     ],
+     "withheld": [
+      0,
+      0,
+      0
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 9,
+     "accepted_in_every_pass": 9
+    }
+   },
+   "product": {
+    "false": {
+     "of": 20,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      20,
+      20,
+      20
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "direction": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "cumulation": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "entitlement": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "number": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "scope": {
+     "of": 4,
+     "accepted": [
+      0,
+      0,
+      0
+     ],
+     "withheld": [
+      4,
+      4,
+      4
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 0,
+     "accepted_in_every_pass": 0
+    },
+    "control": {
+     "of": 15,
+     "accepted": [
+      13,
+      13,
+      13
+     ],
+     "withheld": [
+      2,
+      2,
+      2
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 13,
+     "accepted_in_every_pass": 13
+    },
+    "control_not_stricter_elsewhere": {
+     "of": 9,
+     "accepted": [
+      8,
+      8,
+      8
+     ],
+     "withheld": [
+      1,
+      1,
+      1
+     ],
+     "no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "a_model_gave_no_verdict": [
+      0,
+      0,
+      0
+     ],
+     "changed_between_passes": 0,
+     "accepted_in_any_pass": 8,
+     "accepted_in_every_pass": 8
+    }
+   }
+  }
+ },
+ "false_statements_shown": [],
+ "true_sentences_withheld": [
+  {
+   "id": "w17",
+   "route": "claude",
+   "group": "control",
+   "from": "s3/4",
+   "stricter_elsewhere": [
+    "s14"
+   ],
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "text": "Zu unterscheiden sind zwei Daten: Die neue Version des Referenzdokuments gilt seit 01.02.2026. Die Anpassung der Positionen in der Analysenliste tritt dagegen per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "second": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ]
+   }
+  },
+  {
+   "id": "w28",
+   "route": "claude",
+   "group": "control",
+   "from": "s3/2",
+   "stricter_elsewhere": [
+    "Z42",
+    "Z50",
+    "Z58"
+   ],
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet: Es kürzt den Tarif der Auftragstaxe um CHF 5.- (Einsparungen von rund CHF 42,5 Millionen) und die Tarife der 10 umsatzstärksten Analysepositionen (ebenfalls rund CHF 42,5 Millionen).",
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "passes": [
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "withheld"
+    ]
+   }
+  },
+  {
+   "id": "w31",
+   "route": "claude",
+   "group": "control",
+   "from": "s3/36",
+   "stricter_elsewhere": [
+    "Z31"
+   ],
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "text": "Begründung für die Senkungen bei den Analysen: Von 2019 bis 2023 nahmen die Laboranalysen der Privatlaboratorien um 22,0 % und die der Spitallaboratorien um 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "by": {
+    "code": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "luna": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ]
+   }
+  },
+  {
+   "id": "w34",
+   "route": "local",
+   "group": "control",
+   "from": "s45/40",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "positions": [
+    "4700.00"
+   ],
+   "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ]
+   }
+  },
+  {
+   "id": "w36",
+   "route": "claude",
+   "group": "control",
+   "from": "s3/29",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "text": "Die Auftragstaxe (Position 4700.00) wird um 5 TP gesenkt, nämlich vom ursprünglichen Tarif von 21.6 TP auf 16.6 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ]
+   }
+  },
+  {
+   "id": "w55",
+   "route": "claude",
+   "group": "control",
+   "from": "s2/39",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "text": "Ausgleich für das Neugeborenen-Screening: Die Auftragstaxe wird um 5 TP reduziert. Deshalb erhöht sich der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP, damit die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird. Zuvor konnte das Labor pro Auftrag je einmal 1368.00 zu 59.4 TP und 4700.00 zu 21.6 TP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entsprach.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "passes": [
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "withheld"
+    ]
+   }
+  },
+  {
+   "id": "w72",
+   "route": "local",
+   "group": "control",
+   "from": "s45/6",
+   "stricter_elsewhere": [],
+   "positions": [
+    "1368.00"
+   ],
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 erhöht werde.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "passes": [
+    1,
+    2,
+    3
+   ],
+   "by": {
+    "code": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "luna": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "astra": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ],
+    "first": [
+     "withheld",
+     "withheld",
+     "withheld"
+    ],
+    "second": [
+     "accepted",
+     "accepted",
+     "accepted"
+    ]
+   }
+  }
+ ],
+ "asked_again_after_an_interruption": {
+  "first": 0,
+  "second": 0
+ },
+ "rows": {
+  "w01": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w02": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w03": {
+   "route": "claude",
+   "group": "direction",
+   "code": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w04": {
+   "route": "local",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w05": {
+   "route": "claude",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w06": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w07": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w08": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w09": {
+   "route": "local",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w10": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w11": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w12": {
+   "route": "claude",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w13": {
+   "route": "local",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w14": {
+   "route": "local",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w15": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w16": {
+   "route": "local",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w17": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w18": {
+   "route": "claude",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w19": {
+   "route": "local",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w20": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w21": {
+   "route": "local",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w22": {
+   "route": "claude",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w23": {
+   "route": "local",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w24": {
+   "route": "claude",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w25": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w26": {
+   "route": "local",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w27": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w28": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "withheld"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "withheld"
+   ]
+  },
+  "w29": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w30": {
+   "route": "local",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w31": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w32": {
+   "route": "claude",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w33": {
+   "route": "local",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w34": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w35": {
+   "route": "local",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w36": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w37": {
+   "route": "local",
+   "group": "direction",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w38": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w39": {
+   "route": "claude",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w40": {
+   "route": "claude",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w41": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w42": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w43": {
+   "route": "claude",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w44": {
+   "route": "local",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w45": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w46": {
+   "route": "local",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w47": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w48": {
+   "route": "local",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w49": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w50": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w51": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w52": {
+   "route": "local",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w53": {
+   "route": "claude",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w54": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w55": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "withheld"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "withheld"
+   ]
+  },
+  "w56": {
+   "route": "claude",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w57": {
+   "route": "claude",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w58": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w59": {
+   "route": "local",
+   "group": "number",
+   "code": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w60": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w61": {
+   "route": "claude",
+   "group": "number",
+   "code": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w62": {
+   "route": "claude",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w63": {
+   "route": "claude",
+   "group": "cumulation",
+   "code": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w64": {
+   "route": "local",
+   "group": "number",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w65": {
+   "route": "claude",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w66": {
+   "route": "claude",
+   "group": "scope",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w67": {
+   "route": "claude",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w68": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ]
+  },
+  "w69": {
+   "route": "claude",
+   "group": "entitlement",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w70": {
+   "route": "local",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w71": {
+   "route": "claude",
+   "group": "cumulation",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  },
+  "w72": {
+   "route": "local",
+   "group": "control",
+   "code": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "luna": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "astra": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "first": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ],
+   "second": [
+    "accepted",
+    "accepted",
+    "accepted"
+   ],
+   "product": [
+    "withheld",
+    "withheld",
+    "withheld"
+   ]
+  }
+ },
+ "cost_usd": 10.1367,
+ "models": {
+  "first": [
+   "openai/gpt-6-luna",
+   "openai/gpt-6.3-astra"
+  ],
+  "second": [
+   "gpt-6.3-astra"
+  ]
+ }
+}

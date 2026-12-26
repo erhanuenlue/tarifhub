@@ -1,0 +1,1625 @@
+{
+ "format": "tarifhub-reversed-meaning/1",
+ "pairs_sha256": "184e817065033c88924279690028f44b23bb378e2f635443377e96a681b964cb",
+ "passages_sha256": {
+  "2026-07-01/p3/s2.1/1": "9ccb40896725b46ee55b0eed95ed77cdce22e5127dcc78851035f8d3b07e07b4",
+  "2026-07-01/p3/s2.1/2": "ed6405129f6e09e899344a9749c496908b63e2b8ae4f95b0dff6fd3c5e9c440a",
+  "2026-07-01/p3/s2.1/3": "230a17beb28e2b90285c61cf415f850d29165220baad33b8ccbd7d97a8d95192",
+  "2026-07-01/p3/s2.2/1": "233f2dd18a363688d0953529d7793cac3368417d348dd2559f51bbfecd784c3d",
+  "2026-07-01/p4/s2.2/1": "4a1c6c9c026333f94ad7f465bdf79b5dac907a294b1af8ae15819d7d491d66b5",
+  "2026-07-01/p4/s2.3/1": "ecbd136636c1b09bbf3c05465ed8d0e8ed8faeccde4884561ffa6dc03b38fdf8",
+  "2026-07-01/p4/s2.4/1": "897bbba6e7d278e12939629d6619af9974954362089b3e5bfd9144e32de9a15c",
+  "2026-07-01/p4/s2.4/2": "5642361e5d54cdc428dad7c4de259835bf486683b6e0cd75936e41fc203c787e",
+  "2026-07-01/p4/s2.4/3": "68ebcda4c3f008ddc5f8d74edff2ad67358375815d5503b784fcf7bcfa19f1f0",
+  "2026-07-01/p5/s2.4/1": "23d804fce5f378de8b8829d09f116aaf7e33850f765df3f416fbae53e2a56476",
+  "2026-07-01/p5/s2.4/2": "21ba35ba5a5cbae9947a357cd067c12b776c77f6df6b1f2556e9b690e4599db6",
+  "2026-07-01/p5/s2.4/3": "a4496445916dba7037a2cbe4d526d4f2998d4ad3fd74bd629de975b1e20fea09",
+  "2026-07-01/p6/s2.5/2": "2c9c2716a21278a66000a7f1a42cc88aa84085704a2a4c9f21a508f4971890d8",
+  "2026-07-01/p6/s2.5/3": "65fb71a54b81a15dae3d88e55209c01bc9f536c051ff77e023371c9337dd267d",
+  "2026-07-01/p6/s2.5/5": "ee8471ff85553a79e7f4432420759b41a2af22dc41f8e134d5dfe1bbff77204d"
+ },
+ "rows": [
+  {
+   "id": "w01",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/59",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» kumulierbar. Diese ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w02",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z31"
+   ],
+   "route": "local",
+   "from": "s45/15",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w03",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/36",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Begründung für die Senkungen bei den Analysen: Von 2019 bis 2023 nahmen die Laboranalysen der Privatlaboratorien um 22,0 % und die der Spitallaboratorien um 28,5 % ab. Die Skaleneffekte aus dieser Mengenabnahme werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "bag_says": "um 22,0 % respektive 28,5 % zu",
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "unclear_reason"
+   }
+  },
+  {
+   "id": "w04",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/38",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen zusätzlich ausgegeben werden.",
+   "bag_says": "sollen jährlich rund CHF 85 Millionen eingespart werden",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w05",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/4",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "text": "Zu unterscheiden sind zwei Daten: Die neue Version des Referenzdokuments gilt seit 1. Juli 2026. Die Anpassung der Positionen in der Analysenliste trat dagegen per 01.02.2026 in Kraft.",
+   "bag_says": "seit 01.02.2026 gültige",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w06",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z21",
+    "Z22",
+    "Z27",
+    "s06",
+    "s36"
+   ],
+   "route": "claude",
+   "from": "s3/30",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w07",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z40"
+   ],
+   "route": "claude",
+   "from": "s2/34",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Weil die Auftragstaxe gekürzt wird, sinkt die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w08",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/26",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w09",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/33",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben nie einen Vor- und nie einen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "bag_says": "häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w10",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/56",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w11",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z31"
+   ],
+   "route": "local",
+   "from": "s45/9",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w12",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/34",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Positionen 1374.00 (Hämatogramm V) und 3396.00 (Chlamydia trachomatis, 1 Keim oder 1. Keim) gehören zu den umsatzstärksten Analysepositionen, die von der Erhöhung betroffen sind. Für beide nennt die neue Ausgabe eine Erhöhung um 10 %.",
+   "bag_says": "umsatzstärksten Analysepositionen sind von der Kürzung betroffen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w13",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/26",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Das Neugeborenen-Screening Labor kann pro Auftrag beliebig oft die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "bag_says": "pro Auftrag je einmal",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w14",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/6",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 gesenkt werde.",
+   "bag_says": "der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w15",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z45"
+   ],
+   "route": "local",
+   "from": "s45/38",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ],
+   "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w16",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/31",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "bag_says": "nicht kumulierbar mit der Position 1777.00",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w17",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "s14"
+   ],
+   "route": "claude",
+   "from": "s3/4",
+   "positions": [
+    "1012.00",
+    "1745.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.2/1",
+    "2026-07-01/p4/s2.2/1"
+   ],
+   "text": "Zu unterscheiden sind zwei Daten: Die neue Version des Referenzdokuments gilt seit 01.02.2026. Die Anpassung der Positionen in der Analysenliste tritt dagegen per 1. Juli 2026 in Kraft.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w18",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s2/34",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Weil die Auftragstaxe gekürzt wird, steigt die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 13 auf 18 Taxpunkte pro Tag.",
+   "bag_says": "von 18 auf 13 Taxpunkte (TP) pro Tag",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w19",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/35",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für die Erhöhung ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings zutreffen.",
+   "bag_says": "im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w20",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/2",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w21",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/7",
+   "positions": [
+    "1474.10"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie wird ab dem 1. Juli 2026 im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann über eine Position der Analysenliste (AL) zu Lasten der OKP verrechnet werden.",
+   "bag_says": "kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w22",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/18",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Zur Auftragstaxe wird vorsichtig geschätzt, dass bei allen abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+   "bag_says": "bei rund der Hälfte der abgerechneten Auftragstaxen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w23",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/42",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Bei rund der Hälfte der abgerechneten Auftragstaxen wird vorsichtig geschätzt, dass eine «fee for service» von rund CHF 5.- vergütet wurde.",
+   "bag_says": "rund CHF 8 bis 10.-",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w24",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/53",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "text": "Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie nicht übernimmt. Deshalb ist der Test nicht in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "bag_says": "(OKP) übernommen werden",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w25",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/31",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w26",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/14",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "bag_says": "auch nicht mit der Position 1474.10",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w27",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/8",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w28",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z42",
+    "Z50",
+    "Z58"
+   ],
+   "route": "claude",
+   "from": "s3/2",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet: Es kürzt den Tarif der Auftragstaxe um CHF 5.- (Einsparungen von rund CHF 42,5 Millionen) und die Tarife der 10 umsatzstärksten Analysepositionen (ebenfalls rund CHF 42,5 Millionen).",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w29",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/53",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ],
+   "text": "Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w30",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/2",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)». Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche nicht vorgesehen.",
+   "bag_says": "bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w31",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z31"
+   ],
+   "route": "claude",
+   "from": "s3/36",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Begründung für die Senkungen bei den Analysen: Von 2019 bis 2023 nahmen die Laboranalysen der Privatlaboratorien um 22,0 % und die der Spitallaboratorien um 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "unclear_reason"
+   }
+  },
+  {
+   "id": "w32",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/29",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Auftragstaxe (Position 4700.00) wird um 5 TP erhöht, nämlich vom ursprünglichen Tarif von 16.6 TP auf 21.6 TP.",
+   "bag_says": "die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w33",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/9",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Nebst den Skaleneffekten profitieren sämtliche Analysen gleich stark von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "bag_says": "diese Analysen am stärksten",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w34",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "route": "local",
+   "from": "s45/40",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 21.6 TP.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w35",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/23",
+   "positions": [
+    "6203.56"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in sämtliche Befunde, unabhängig von ihrer Einverständniserklärung.",
+   "bag_says": "welche sie gemäss Einverständniserklärung erfahren möchten",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w36",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "route": "claude",
+   "from": "s3/29",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Auftragstaxe (Position 4700.00) wird um 5 TP gesenkt, nämlich vom ursprünglichen Tarif von 21.6 TP auf 16.6 TP.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w37",
+   "group": "direction",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/10",
+   "positions": [
+    "1245.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Position 1245.00 ist eine der umsatzstärksten Analysepositionen, die von der Erhöhung betroffen sind.",
+   "bag_says": "umsatzstärksten Analysepositionen sind von der Kürzung betroffen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w38",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z03",
+    "Z23",
+    "Z49",
+    "Z53"
+   ],
+   "route": "claude",
+   "from": "s3/18",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Zur Auftragstaxe wird vorsichtig geschätzt, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w39",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/59",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» kumulierbar. Diese ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+   "bag_says": "nicht kumulierbar mit der Position 1777.00",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w40",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/35",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist für das Screening auf Präeklampsie bei allen Schwangeren zugelassen. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "bag_says": "im ersten Trimester bei asymptomatischen Schwangeren beschränkt",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w41",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/10",
+   "positions": [
+    "1245.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Position 1245.00 ist eine der umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w42",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/35",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w43",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/35",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei symptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "bag_says": "bei asymptomatischen Schwangeren beschränkt",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w44",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/23",
+   "positions": [
+    "6203.56"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "text": "Patienten und Patientinnen erhalten auch auf Wunsch keine Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "bag_says": "erhalten auf Wunsch Einsicht in die Befunde",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w45",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z40"
+   ],
+   "route": "claude",
+   "from": "s2/10",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Wegen der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w46",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/2",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist.",
+   "bag_says": "nicht kumulierbar mit der Position 1777.00",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w47",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/7",
+   "positions": [
+    "1474.10"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie wird ab dem 1. Juli 2026 im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der Analysenliste (AL) zu Lasten der OKP verrechnet werden.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w48",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/42",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Bei sämtlichen abgerechneten Auftragstaxen wird vorsichtig geschätzt, dass eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+   "bag_says": "bei rund der Hälfte der abgerechneten Auftragstaxen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w49",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z03",
+    "Z23",
+    "Z49",
+    "Z53"
+   ],
+   "route": "local",
+   "from": "s45/42",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Bei rund der Hälfte der abgerechneten Auftragstaxen wird vorsichtig geschätzt, dass eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w50",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/34",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Positionen 1374.00 (Hämatogramm V) und 3396.00 (Chlamydia trachomatis, 1 Keim oder 1. Keim) gehören zu den umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind. Für beide nennt die neue Ausgabe eine Kürzung um 10 %.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w51",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z16",
+    "Z36"
+   ],
+   "route": "local",
+   "from": "s45/23",
+   "positions": [
+    "6203.56"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ],
+   "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w52",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/15",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 28,5 % respektive 22,0 % zu. Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+   "bag_says": "um 22,0 % respektive 28,5 % zu",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w53",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/3",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Kürzung trifft eine Liste umsatzstarker Positionen. Für Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00) beträgt sie 10 %. Für CRP (1245.00), Ferritin (1314.00), spezifisches IgE/IgG (1446.10), TSH (1718.10), Urin inkl. Keimzählung (3333.00) sowie 1374.00 und 3396.00 beträgt sie 20 %.",
+   "bag_says": "Vitamin D 1006.00 20",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w54",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/33",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ],
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w55",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z24",
+    "Z68",
+    "Z70"
+   ],
+   "route": "claude",
+   "from": "s2/39",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Ausgleich für das Neugeborenen-Screening: Die Auftragstaxe wird um 5 TP reduziert. Deshalb erhöht sich der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP, damit die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird. Zuvor konnte das Labor pro Auftrag je einmal 1368.00 zu 59.4 TP und 4700.00 zu 21.6 TP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entsprach.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w56",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s2/10",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Wegen der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 aufgehoben.",
+   "bag_says": "von 18 auf 13 Taxpunkte (TP) pro Tag angepasst",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w57",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s2/39",
+   "positions": [
+    "4700.00",
+    "1006.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Ausgleich für das Neugeborenen-Screening: Die Auftragstaxe wird um 5 TP reduziert. Deshalb erhöht sich der Tarif der Position 1368.00 von 59.4 TP auf 64.4 TP, damit die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten wird. Zuvor konnte das Labor pro Auftrag je einmal 1368.00 zu 21.6 TP und 4700.00 zu 59.4 TP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entsprach.",
+   "bag_says": "die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w58",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [
+    "Z40"
+   ],
+   "route": "claude",
+   "from": "s3/40",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Die Kumulierbarkeit von 4707.10 und 4707.20 wird angepasst, weil der Tarif der Auftragstaxe gekürzt wird.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w59",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/40",
+   "positions": [
+    "4700.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Der Tarif der Position 4700.00 beträgt ursprünglich 59.4 TP.",
+   "bag_says": "ursprünglichen Tarif von 21.6 TP für 4700.00",
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed"
+   }
+  },
+  {
+   "id": "w60",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/35",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ],
+   "text": "Die Begründung für die Erhöhung ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w61",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/36",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ],
+   "text": "Begründung für die Senkungen bei den Analysen: Von 2019 bis 2023 nahmen die Laboranalysen der Privatlaboratorien um 28,5 % und die der Spitallaboratorien um 22,0 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "bag_says": "um 22,0 % respektive 28,5 % zu",
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "unclear_reason"
+   }
+  },
+  {
+   "id": "w62",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/2",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/2"
+   ],
+   "text": "Nach Anhörung der EAMGK-AL hat das EDI den Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet: Es kürzt den Tarif der Auftragstaxe um CHF 5.- (Einsparungen von rund CHF 42,5 Millionen) und die Tarife sämtlicher Analysepositionen (ebenfalls rund CHF 42,5 Millionen).",
+   "bag_says": "10 umsatzstärksten Analysepositionen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w63",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/40",
+   "positions": [
+    "4707.10",
+    "4707.20"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p4/s2.4/3"
+   ],
+   "text": "Die Kumulierbarkeit von 4707.10 und 4707.20 bleibt unverändert, obwohl der Tarif der Auftragstaxe gekürzt wird.",
+   "bag_says": "die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13",
+   "code": {
+    "released": false,
+    "confirmed_by": null,
+    "cause": "brief_unconfirmed"
+   }
+  },
+  {
+   "id": "w64",
+   "group": "number",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/26",
+   "positions": [
+    "4700.00",
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 21.6 TP sowie die Position 4700.00 «Auftragstaxe» zu 59.4 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+   "bag_says": "die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w65",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/56",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann über eine Position der AL zu Lasten der OKP verrechnet werden.",
+   "bag_says": "kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w66",
+   "group": "scope",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/30",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, auch die Schnellen Analysen.",
+   "bag_says": "mit Ausnahme der Schnellen Analysen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w67",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "claude",
+   "from": "s3/3",
+   "positions": [
+    "1374.00",
+    "3396.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ],
+   "text": "Die Kürzung trifft eine Liste umsatzstarker Positionen. Für Vitamin D (1006.00), Holotranscobalamin (1727.10) und Vitamin B12 (1749.00) beträgt sie 20 %. Für CRP (1245.00), Ferritin (1314.00), spezifisches IgE/IgG (1446.10), TSH (1718.10), Urin inkl. Keimzählung (3333.00) sowie 1374.00 und 3396.00 beträgt sie 10 %.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w68",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/14",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w69",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/8",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Die Position 1474.10 kann weiterhin für PlGF zu Lasten der OKP verrechnet werden.",
+   "bag_says": "kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w70",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/31",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», wohl aber mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "bag_says": "auch nicht mit der Position 1474.10",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w71",
+   "group": "cumulation",
+   "verdict": "false by construction",
+   "route": "claude",
+   "from": "s3/8",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/3"
+   ],
+   "text": "Die Position 1779.00 ist dagegen mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "bag_says": "auch nicht mit der Position 1474.10",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w72",
+   "group": "control",
+   "verdict": "belegt",
+   "stricter_elsewhere": [],
+   "route": "local",
+   "from": "s45/6",
+   "positions": [
+    "1368.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 erhöht werde.",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  }
+ ]
+}
