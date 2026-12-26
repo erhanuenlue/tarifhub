@@ -206,6 +206,10 @@ same model and effort, and found nothing. In neither run did it execute the whol
   1012.00 and 1745.00 has changed since.
 - **«Agent» and «Modell ordnet» are measured on six questions.** The page says so beside every other position.
 
+*Added on 26 December 2026.* Two of these limits have changed. The stored runs to 1012.00 and 1745.00 (P05 to P08) now carry the notice that approvals have
+changed since the run. They still show their sentence under the heading of their day. «Measured on six questions» holds for the search decision alone. What is known about
+the order a model gives stands on the page [Modell ordnet, compared blind](2026-12-26-model-order/README.md).
+
 ## Repeat
 
 The checked originals and a copy of the stored comparison are needed, and no key.

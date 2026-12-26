@@ -1,0 +1,236 @@
+{
+ "name": "claude-comparison",
+ "way": "comparison",
+ "asked_at": "2026-12-26T11:06:54+00:00",
+ "loaded_before": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "loaded_after": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "run_id": "ca-20261226T110655Z-d891819c",
+ "outcome": "answer",
+ "route": "claude",
+ "model": "claude-opus-5-5",
+ "elapsed_ms": {
+  "api": 63339,
+  "browser": 63374
+ },
+ "calls": [
+  {
+   "input_tokens": 6939,
+   "output_tokens": 436,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cost_usd": 0.036476,
+   "stop_reason": "tool_use"
+  },
+  {
+   "input_tokens": 10247,
+   "output_tokens": 4405,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cost_usd": 0.129088,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "model_searches": 1,
+ "model_cost_usd": 0.165564,
+ "statements": {
+  "written": 15,
+  "shown": 9
+ },
+ "checks": {
+  "source_check": {
+   "status": "ran",
+   "latency_s": 9.191,
+   "cost_usd": 0.082731,
+   "judges": [
+    {
+     "model": "openai/gpt-6-luna",
+     "calls": 13,
+     "failed": 0,
+     "latency_s": 2.362,
+     "cost_usd": 0.001891
+    },
+    {
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "latency_s": 9.191,
+     "cost_usd": 0.08084
+    }
+   ]
+  },
+  "second_check": {
+   "mode": "enforced",
+   "status": "ran",
+   "model": "gpt-6.3-astra",
+   "asked": 9,
+   "withheld": 1,
+   "unusable": 0,
+   "failed": 0,
+   "latency_s": 13.016,
+   "cost_usd": 0.376696,
+   "answered": 9,
+   "attempts": [
+    {
+     "input_tokens": 1730,
+     "output_tokens": 751,
+     "cost_usd": 0.04388,
+     "latency_s": 10.034,
+     "error": null
+    },
+    {
+     "input_tokens": 2203,
+     "output_tokens": 854,
+     "cost_usd": 0.051784,
+     "latency_s": 10.175,
+     "error": null
+    },
+    {
+     "input_tokens": 1685,
+     "output_tokens": 596,
+     "cost_usd": 0.03732,
+     "latency_s": 7.753,
+     "error": null
+    },
+    {
+     "input_tokens": 1495,
+     "output_tokens": 436,
+     "cost_usd": 0.0294,
+     "latency_s": 6.287,
+     "error": null
+    },
+    {
+     "input_tokens": 1852,
+     "output_tokens": 1066,
+     "cost_usd": 0.057456,
+     "latency_s": 13.013,
+     "error": null
+    },
+    {
+     "input_tokens": 1764,
+     "output_tokens": 671,
+     "cost_usd": 0.040952,
+     "latency_s": 8.349,
+     "error": null
+    },
+    {
+     "input_tokens": 1735,
+     "output_tokens": 721,
+     "cost_usd": 0.04272,
+     "latency_s": 8.646,
+     "error": null
+    },
+    {
+     "input_tokens": 2120,
+     "output_tokens": 573,
+     "cost_usd": 0.03988,
+     "latency_s": 6.832,
+     "error": null
+    },
+    {
+     "input_tokens": 1688,
+     "output_tokens": 495,
+     "cost_usd": 0.033304,
+     "latency_s": 6.236,
+     "error": null
+    }
+   ]
+  }
+ },
+ "trace": [
+  {
+   "span": 1,
+   "parent": null,
+   "name": "analyst.agent_run",
+   "status": "nicht gesetzt",
+   "start_ms": 0,
+   "duration_ms": 63342,
+   "run_id": "ca-20261226T110655Z-d891819c",
+   "model": "claude-opus-5-5"
+  },
+  {
+   "span": 2,
+   "parent": 1,
+   "name": "retrieval.initial",
+   "status": "nicht gesetzt",
+   "start_ms": 336,
+   "duration_ms": 172,
+   "run_id": "ca-20261226T110655Z-d891819c"
+  },
+  {
+   "span": 3,
+   "parent": 1,
+   "name": "analyst.follow_up",
+   "status": "nicht gesetzt",
+   "start_ms": 515,
+   "duration_ms": 0,
+   "run_id": "ca-20261226T110655Z-d891819c"
+  },
+  {
+   "span": 4,
+   "parent": 1,
+   "name": "llm.count_tokens",
+   "status": "nicht gesetzt",
+   "start_ms": 521,
+   "duration_ms": 213,
+   "model": "claude-opus-5-5",
+   "tokens_input": 6939
+  },
+  {
+   "span": 5,
+   "parent": 1,
+   "name": "llm.generate",
+   "status": "nicht gesetzt",
+   "start_ms": 736,
+   "duration_ms": 5964,
+   "model": "claude-opus-5-5",
+   "tokens_input": 6939,
+   "tokens_output": 436
+  },
+  {
+   "span": 6,
+   "parent": 1,
+   "name": "tool.search_commentary",
+   "status": "nicht gesetzt",
+   "start_ms": 6702,
+   "duration_ms": 152
+  },
+  {
+   "span": 7,
+   "parent": 1,
+   "name": "llm.count_tokens",
+   "status": "nicht gesetzt",
+   "start_ms": 6855,
+   "duration_ms": 198,
+   "model": "claude-opus-5-5",
+   "tokens_input": 10247
+  },
+  {
+   "span": 8,
+   "parent": 1,
+   "name": "llm.generate",
+   "status": "nicht gesetzt",
+   "start_ms": 7056,
+   "duration_ms": 33963,
+   "model": "claude-opus-5-5",
+   "tokens_input": 10247,
+   "tokens_output": 4405
+  },
+  {
+   "span": 9,
+   "parent": 1,
+   "name": "claim_verifier.check",
+   "status": "nicht gesetzt",
+   "start_ms": 41021,
+   "duration_ms": 22318,
+   "run_id": "ca-20261226T110655Z-d891819c",
+   "second_check_latency_s": 13.016,
+   "second_check_cost_usd": 0.376696,
+   "latency_s": 9.191,
+   "cost_usd": 0.082731
+  }
+ ]
+}

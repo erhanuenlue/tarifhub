@@ -1,0 +1,157 @@
+{
+ "name": "local-warm",
+ "way": "comparison",
+ "asked_at": "2026-12-26T11:09:49+00:00",
+ "loaded_before": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "loaded_after": [
+  "qwen3.5:9b-q4_K_M"
+ ],
+ "run_id": "ca-20261226T110949Z-d0b21466",
+ "outcome": "answer",
+ "route": "local",
+ "model": "qwen3.5:9b-q4_K_M",
+ "elapsed_ms": {
+  "api": 51055,
+  "browser": 51088
+ },
+ "calls": [
+  {
+   "input_tokens": 4421,
+   "output_tokens": 565,
+   "cache_creation_input_tokens": 0,
+   "cache_read_input_tokens": 0,
+   "cost_usd": 0.0,
+   "stop_reason": "end_turn"
+  }
+ ],
+ "model_searches": 0,
+ "model_cost_usd": 0.0,
+ "statements": {
+  "written": 7,
+  "shown": 4
+ },
+ "checks": {
+  "source_check": {
+   "status": "ran",
+   "latency_s": 4.63,
+   "cost_usd": 0.035651,
+   "judges": [
+    {
+     "model": "openai/gpt-6-luna",
+     "calls": 4,
+     "failed": 0,
+     "latency_s": 0.333,
+     "cost_usd": 0.000379
+    },
+    {
+     "model": "openai/gpt-6.3-astra",
+     "calls": 1,
+     "failed": 0,
+     "latency_s": 4.629,
+     "cost_usd": 0.035272
+    }
+   ]
+  },
+  "second_check": {
+   "mode": "enforced",
+   "status": "ran",
+   "model": "gpt-6.3-astra",
+   "asked": 3,
+   "withheld": 1,
+   "unusable": 0,
+   "failed": 0,
+   "latency_s": 12.988,
+   "cost_usd": 0.118368,
+   "answered": 3,
+   "attempts": [
+    {
+     "input_tokens": 1807,
+     "output_tokens": 845,
+     "cost_usd": 0.048256,
+     "latency_s": 12.987,
+     "error": null
+    },
+    {
+     "input_tokens": 1733,
+     "output_tokens": 653,
+     "cost_usd": 0.039984,
+     "latency_s": 8.169,
+     "error": null
+    },
+    {
+     "input_tokens": 1691,
+     "output_tokens": 415,
+     "cost_usd": 0.030128,
+     "latency_s": 5.652,
+     "error": null
+    }
+   ]
+  }
+ },
+ "trace": [
+  {
+   "span": 1,
+   "parent": null,
+   "name": "analyst.agent_run",
+   "status": "nicht gesetzt",
+   "start_ms": 0,
+   "duration_ms": 51057,
+   "run_id": "ca-20261226T110949Z-d0b21466",
+   "model": "qwen3.5:9b-q4_K_M"
+  },
+  {
+   "span": 2,
+   "parent": 1,
+   "name": "retrieval.initial",
+   "status": "nicht gesetzt",
+   "start_ms": 39,
+   "duration_ms": 634,
+   "run_id": "ca-20261226T110949Z-d0b21466"
+  },
+  {
+   "span": 3,
+   "parent": 1,
+   "name": "analyst.follow_up",
+   "status": "nicht gesetzt",
+   "start_ms": 679,
+   "duration_ms": 0,
+   "run_id": "ca-20261226T110949Z-d0b21466"
+  },
+  {
+   "span": 4,
+   "parent": 1,
+   "name": "llm.count_tokens",
+   "status": "nicht gesetzt",
+   "start_ms": 685,
+   "duration_ms": 165,
+   "model": "qwen3.5:9b-q4_K_M",
+   "tokens_input": 4421
+  },
+  {
+   "span": 5,
+   "parent": 1,
+   "name": "llm.generate",
+   "status": "nicht gesetzt",
+   "start_ms": 852,
+   "duration_ms": 32548,
+   "model": "qwen3.5:9b-q4_K_M",
+   "tokens_input": 4421,
+   "tokens_output": 565
+  },
+  {
+   "span": 6,
+   "parent": 1,
+   "name": "claim_verifier.check",
+   "status": "nicht gesetzt",
+   "start_ms": 33402,
+   "duration_ms": 17653,
+   "run_id": "ca-20261226T110949Z-d0b21466",
+   "second_check_latency_s": 12.988,
+   "second_check_cost_usd": 0.118368,
+   "latency_s": 4.63,
+   "cost_usd": 0.035651
+  }
+ ]
+}

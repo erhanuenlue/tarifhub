@@ -621,10 +621,12 @@ none; the originals only to open a source).
 - The product bodies are read with `stored_shape.py` and `apps/tarifguard/lib/stored-shape.ts`, the shape of that day frozen
   (their hashes stand in the list). Never pass a stored body through `evidence_answer.EvidenceAnswer`: it fills in the fields
   PR #229 added. A change to either reader changes its hash: run `python tools/commentary_rag/stored_runs.py pin` and say why.
-- A stored product answer is shown only while each of its commentary sentences is approved in the approvals file in effect
-  (`TARIFHUB_EVIDENCE_APPROVALS`) as on the day of the run: the same row ID, target, text hash, role, changes, segments and
-  bridges (the sheet ID does not count). Otherwise it is withheld with a fixed text. The second file of 24 December is not read here: a run to
-  1012.00 and 1745.00 keeps the heading «Grund der Änderung» of its day.
+- A stored product answer is shown only while each of its commentary sentences is approved in the first approvals file
+  (or the one `TARIFHUB_EVIDENCE_APPROVALS` names) as on the day of the run: the same row ID, target, text hash, role, changes, segments and
+  bridges (the sheet ID does not count). Otherwise it is withheld with a fixed text.
+- `approvals_changed` compares that day with the approvals in effect, both files joined as the evidence answer joins them. All eight product runs say so
+  today: 4700.00 gained a sentence, and the sentence at 1012.00 and 1745.00 is a description since 24 December, while the run keeps the heading
+  «Grund der Änderung» of its day. Never let the second file decide what is shown: it replaces Z26 and Z28, and P05 to P08 would be withheld.
 - The console's offline fixtures of these responses: `python tools/commentary_rag/stored_runs.py fixture`; the journey on a real
   stack: `e2e-live/stored-runs.live.spec.ts`.
 
