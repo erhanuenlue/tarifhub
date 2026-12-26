@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { AiContent } from "@/components/brand";
 import { OpenButton } from "@/components/analyst/PositionCard";
 import {
+  POSITION_LINK_NOTE,
   type AgentClaim,
   type AgentPassage,
   type AgentRunResponse,
@@ -465,6 +466,8 @@ function Answer({
     : verification;
   // a stored run shows what it showed on its day: the two explaining lines came later
   const affected = run.replay ? null : gateNoticeText(v);
+  // written by code after the release gate, about the cited section and never about the statement
+  const positionLinks = new Map((run.position_links ?? []).map((l) => [l.index, l.lines]));
   return (
     <>
       <div className="space-y-0.5">
@@ -508,6 +511,11 @@ function Answer({
                     ) : null; // an ID the run holds no passage for is no place to open
                   })}
                 </span>
+                {positionLinks.get(claim.index)?.map((line) => (
+                  <span key={line.text} className="mt-0.5 block text-xs text-muted" data-testid="agent-position-link">
+                    {line.text}
+                  </span>
+                ))}
               </li>
             ))}
           </ol>
@@ -515,6 +523,9 @@ function Answer({
           <p data-testid="agent-nothing">Keine Aussage wurde übernommen.</p>
         )}
       </AiContent>
+      {claims.some((c) => positionLinks.has(c.index)) ? (
+        <p className="text-xs text-muted" data-testid="agent-position-link-note">{POSITION_LINK_NOTE}</p>
+      ) : null}
       {claims.length || run.replay ? null : <p className="text-sm text-body" data-testid="agent-nothing-meaning">{nothingReleasedText(v)}</p>}
       <NotReleased verification={v} openPoints={openPoints} />
       <div className="space-y-1 rounded-md border border-line px-3 py-2 text-xs text-body" data-testid="agent-verification">

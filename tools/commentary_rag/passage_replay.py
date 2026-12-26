@@ -34,6 +34,7 @@ import gate_replay
 import generation
 import number_guard
 import passage_links
+import position_link
 import product_evidence
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -182,6 +183,10 @@ def console_run() -> dict:
         gate_replay.recorded(own["verdicts"]),
         records=inputs()["after"],
     )
+    # over the whole commentary, as the API reads it: over a part of a section, the line could say
+    # that a position is not there which stands in the other part
+    asked = [gate_replay.inputs()["positions"][code]["item"] for code in own["positions"]]
+    lines = position_link.of_answer(gated.answer, asked, inputs()["after"])
     # how long the replay took and what it cost are no facts of the run
     measured = {k: sent["verification"]["source_check"][k] for k in ("latency_s", "cost_usd")}
     source = {**gated.verification["source_check"], **measured}
@@ -189,6 +194,7 @@ def console_run() -> dict:
         **sent,
         "answer": gated.answer,
         "verification": {**gated.verification, "source_check": source},
+        "position_links": lines,
     }
 
 

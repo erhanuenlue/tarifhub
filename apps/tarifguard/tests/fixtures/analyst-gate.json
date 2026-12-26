@@ -1818,7 +1818,152 @@
     "cost_usd": 0.132916
    }
   ],
-  "notice": null
+  "notice": null,
+  "position_links": [
+   {
+    "index": 0,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "number",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "section",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "name",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     }
+    ]
+   },
+   {
+    "index": 3,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "name",
+      "passage_id": "2026-07-01/p4/s2.4/1",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     }
+    ]
+   },
+   {
+    "index": 4,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "name",
+      "passage_id": "2026-07-01/p4/s2.4/2",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     }
+    ]
+   },
+   {
+    "index": 5,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "name",
+      "passage_id": "2026-07-01/p5/s2.4/2",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 5) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     }
+    ]
+   },
+   {
+    "index": 6,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "name",
+      "passage_id": "2026-07-01/p4/s2.4/3",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+     }
+    ]
+   },
+   {
+    "index": 8,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "number",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     }
+    ]
+   },
+   {
+    "index": 9,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "number",
+      "passage_id": "2026-07-01/p6/s2.5/5",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle."
+     }
+    ]
+   },
+   {
+    "index": 11,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "other_heading",
+      "passage_id": "2026-07-01/p7/s2.5/1",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 nennt 4700.00 an einer anderen Stelle (S. 6), nicht an der zitierten (S. 7). Der Titel nennt 1368.00, nicht 4700.00."
+     }
+    ]
+   },
+   {
+    "index": 12,
+    "lines": [
+     {
+      "positions": [
+       "4700.00"
+      ],
+      "kind": "section",
+      "passage_id": "2026-07-01/p5/s2.4/3",
+      "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 nennt 4700.00 an einer anderen Stelle (S. 4, mit dem Namen «Auftragstaxe»), nicht an der zitierten (S. 5)."
+     }
+    ]
+   }
+  ]
  },
  "amendment_only": {
   "run_id": "mock-nur-aenderungsdokument",

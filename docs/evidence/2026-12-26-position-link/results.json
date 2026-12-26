@@ -1,0 +1,183 @@
+{
+ "every_position_beside_every_passage": {
+  "statements": 5394,
+  "lines": {
+   "correction": 25,
+   "footnote": 264,
+   "heading": 9,
+   "name": 7,
+   "none": 4827,
+   "number": 168,
+   "other_heading": 6,
+   "section": 88
+  },
+  "no_link_at_all": 4827,
+  "differs": {
+   "name": 8,
+   "correction": 25
+  }
+ },
+ "approved_sentences": {
+  "a": {
+   "number": 37
+  },
+  "b": {
+   "heading": 9,
+   "name": 4,
+   "number": 6
+  },
+  "c": {
+   "name": 5
+  },
+  "d": {
+   "name": 2,
+   "number": 6
+  },
+  "e": {
+   "correction": 25,
+   "name": 1,
+   "number": 4,
+   "section": 67
+  },
+  "f": {
+   "footnote": 924
+  },
+  "g": {
+   "correction": 25
+  },
+  "h": {
+   "number": 1,
+   "other_heading": 1
+  }
+ },
+ "entry_14": {
+  "belegt": {
+   "statements": 36,
+   "lines": {
+    "name": 6,
+    "none": 2,
+    "number": 51,
+    "other_heading": 3
+   },
+   "no_link_at_all": 0,
+   "differs": {}
+  },
+  "teilweise": {
+   "statements": 31,
+   "lines": {
+    "footnote": 8,
+    "name": 7,
+    "none": 8,
+    "number": 2,
+    "other_heading": 1,
+    "section": 26
+   },
+   "no_link_at_all": 0,
+   "differs": {
+    "name": 8
+   }
+  },
+  "nicht belegt": {
+   "statements": 4,
+   "lines": {
+    "name": 1,
+    "none": 6
+   },
+   "no_link_at_all": 3,
+   "differs": {
+    "name": 1
+   }
+  }
+ },
+ "runs_of_24_december": {
+  "new, shown": {
+   "statements": 100,
+   "lines": {
+    "footnote": 5,
+    "name": 3,
+    "none": 23,
+    "number": 84,
+    "other_heading": 8,
+    "section": 36
+   },
+   "no_link_at_all": 0,
+   "differs": {
+    "name": 5
+   }
+  },
+  "new, withheld": {
+   "statements": 126,
+   "lines": {
+    "correction": 14,
+    "footnote": 3,
+    "heading": 9,
+    "name": 9,
+    "none": 31,
+    "number": 83,
+    "other_heading": 1,
+    "section": 35
+   },
+   "no_link_at_all": 0,
+   "differs": {
+    "name": 5,
+    "correction": 14
+   }
+  },
+  "old, shown": {
+   "statements": 122,
+   "lines": {
+    "name": 13,
+    "none": 42,
+    "number": 80,
+    "other_heading": 6,
+    "section": 37
+   },
+   "no_link_at_all": 17,
+   "differs": {
+    "name": 5
+   }
+  },
+  "old, withheld": {
+   "statements": 104,
+   "lines": {
+    "correction": 9,
+    "footnote": 2,
+    "heading": 11,
+    "none": 41,
+    "number": 47,
+    "other_heading": 1,
+    "section": 36
+   },
+   "no_link_at_all": 21,
+   "differs": {
+    "correction": 9
+   }
+  }
+ },
+ "earlier_runs": {
+  "statements": 671,
+  "lines": {
+   "footnote": 19,
+   "heading": 17,
+   "name": 250,
+   "none": 57,
+   "number": 331,
+   "other_heading": 36,
+   "section": 169
+  },
+  "no_link_at_all": 17,
+  "differs": {
+   "name": 208
+  }
+ },
+ "reversed_meaning": {
+  "false": {
+   "statements": 40,
+   "with_a_link": 39
+  },
+  "true": {
+   "statements": 32,
+   "with_a_link": 31
+  }
+ }
+}

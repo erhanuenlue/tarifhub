@@ -1,5 +1,7 @@
 import { expect, type Locator, type Page, test } from "@playwright/test";
 
+import { sideways } from "../tests/page-checks";
+
 /**
  * MOCK API, real journey (issues #186, #189): the demo question on 4700.00 with the answer of live run
  * ca-20261215T232404Z-7a054e88 (Claude route) over the product's own passages. The answer and its
@@ -54,6 +56,29 @@ test.describe("passages that match the original (MOCK API, gated live run)", () 
     await expect(viewer.getByTestId("viewer-not-found")).toHaveCount(0);
     await page.screenshot({ path: test.info().outputPath("mock-passages-date-p5.png") });
   });
+
+  for (const width of [1440, 390, 320]) {
+    test(`at ${width} px the line on the source stands on its own below the buttons, in the small print's colour, and nothing runs out`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      const run = await ask(page);
+      const claims = run.getByTestId("agent-claim");
+      await expect(claims).toHaveCount(11);
+      await expect(run.getByTestId("agent-position-link")).toHaveCount(11);
+      await expect(run.getByTestId("agent-position-link-note")).toHaveCount(1);
+      const line = claims.nth(2).getByTestId("agent-position-link");
+      await expect(line).toHaveText(
+        "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe».",
+      );
+      const [below, above] = [await line.boundingBox(), await claims.nth(2).getByTestId("agent-citation").last().boundingBox()];
+      expect(below!.y).toBeGreaterThanOrEqual(above!.y + above!.height);
+      const colour = (el: Element) => getComputedStyle(el).color;
+      expect(await line.evaluate(colour)).toBe("rgb(148, 163, 184)"); // muted, as the note below the statements
+      expect(await claims.nth(2).getByTestId("agent-mark").evaluate(colour)).not.toBe("rgb(148, 163, 184)");
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(sideways)).toEqual([]);
+      await page.getByTestId("agent-panel").screenshot({ path: test.info().outputPath(`mock-passages-lines-${width}.png`) });
+    });
+  }
 
   test("the sentence on 4707.10 and 4707.20 opens without the list of 62xx positions", async ({ page }) => {
     const run = await ask(page);

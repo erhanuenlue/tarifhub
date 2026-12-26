@@ -244,6 +244,12 @@ only when a second, stronger judge finds it fully supported too.
 "Bestätigt" is not a proof: the judges can agree on a wrong statement, and a number that stands in the passages but is
 given to the wrong thing is caught by the judges only. The button beside each statement opens the original page.
 
+Below the mark and the buttons stands «Zur Quelle, nicht zur Aussage: …» (`position_link.py`, [evidence](../evidence/2026-12-26-position-link.md)):
+where the cited section names each position asked about, or that the code does not find it there. The judges are not told the position, so the
+reader is. The line is read after the gate from the passages of the whole commentary, never from the statement's text: a false statement gets the
+line of the true one that cites the same passage. Never use it as a check, give it a colour, a tick or an icon, or add it to a stored run (its
+response has no `position_links`). Its words are Erhan's.
+
 ### The source check (both routes, off without a key)
 
 After the code checks of `product_evidence.verify`, `claim_verifier.py` (#176) gives each statement the code checks
