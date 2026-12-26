@@ -59,7 +59,8 @@ The checks are those of the comparison page with the product's settings, nothing
 
 - **What the code does alone.** With every model agreeing it withholds 3 of the 20 false Claude statements (one direction, one
   number, one cumulation), 1 of the 20 false local ones (a number) and 1 control, a Claude sentence. So 17 and 19 of 20 depend on the
-  models. The rows were chosen before this was computed, and none was changed or removed afterwards.
+  models. The rows were chosen before this was computed, and none was removed afterwards. One was reworded (w30, local, entitlement):
+  the review before the first call showed that its first wording could be read as true. The code lets both wordings pass.
 - **Who made the rows.** A session of this project that knew the checks' code and aimed at what the code cannot see. That makes the
   test harder than chance, and it makes the rows no sample of what a model writes.
 - **The controls are not new to the checks.** The product's checks read them when they were first written. The verdicts on S2 and S3 also
@@ -68,12 +69,13 @@ The checks are those of the comparison page with the product's settings, nothing
 - **Sixteen controls have a stricter verdict elsewhere.** Eight Claude and six local controls make a statement that Erhan judged «teilweise»
   or «nicht belegt» in other words, or as a part, on the sheet of 19 December ([entry 14](../human-ratings.md)). The two verdicts
   answer different questions: that sheet measured a statement also against the question and the positions asked about, and his reason
-  is that the excerpt does not tie the statement to them. The sheets of the controls measured it against its passages alone, and that
-  is all the models see here. Two more Claude controls are part of a longer statement he judged «teilweise» on a sheet of
-  26 December, where his remark confirms this part. So the 16 stay controls, and every count of controls is also given without them,
-  for 7 Claude and 9 local ones. The rule for this second count was written before the sheet of 26 December was read. `pairs.json`
-  names the 16 with the rows of both sheets. It looks at these two sheets only: they put a statement beside
-  the question, the sheets of the controls do not.
+  is that the excerpt does not tie the statement to them (at Z70 it is the unit, which another source leaves open). The sheets of the
+  controls measured it against its passages alone, and that is all the models see here. Two more Claude controls are part of a longer
+  statement he judged «teilweise»: s3/4 and s3/30 on a sheet of 26 December, where his remark confirms this part, and s3/30 also on that
+  of 19 December (Z21, Z22, Z27), where it objects to another part. So the 16 stay controls, and every count of controls is also given
+  without them, for 7 Claude and 9 local ones. The rule for this second count was written before the sheet of 26 December was read.
+  `pairs.json` names the 16 with the rows of both sheets. It looks at these two sheets only: they put a statement beside the question,
+  the sheets of the controls do not.
 - **Three sentences are asked with another position.** For three local controls and their five false statements the repository holds no
   brief of the position first asked about. They are asked with another position of the same passage (`asked_with` in `pairs.json`).
   Only the code reads the position, the models see the statement and its passages.

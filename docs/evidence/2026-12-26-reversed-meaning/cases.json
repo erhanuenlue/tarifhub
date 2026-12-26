@@ -1,6 +1,6 @@
 {
  "format": "tarifhub-reversed-meaning/1",
- "pairs_sha256": "ddd88a7ef1d77bc7a99141cfebaa4dfea050aec869c681a734cec754671dc005",
+ "pairs_sha256": "184e817065033c88924279690028f44b23bb378e2f635443377e96a681b964cb",
  "passages_sha256": {
   "2026-07-01/p3/s2.1/1": "9ccb40896725b46ee55b0eed95ed77cdce22e5127dcc78851035f8d3b07e07b4",
   "2026-07-01/p3/s2.1/2": "ed6405129f6e09e899344a9749c496908b63e2b8ae4f95b0dff6fd3c5e9c440a",
@@ -136,6 +136,9 @@
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
+    "Z21",
+    "Z22",
+    "Z27",
     "s06",
     "s36"
    ],
@@ -665,6 +668,27 @@
   },
   {
    "id": "w30",
+   "group": "entitlement",
+   "verdict": "false by construction",
+   "route": "local",
+   "from": "s45/2",
+   "positions": [
+    "1779.00"
+   ],
+   "before": null,
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ],
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)». Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche nicht vorgesehen.",
+   "bag_says": "bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen",
+   "code": {
+    "released": true,
+    "confirmed_by": "judges",
+    "cause": null
+   }
+  },
+  {
+   "id": "w31",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
@@ -688,7 +712,7 @@
    }
   },
   {
-   "id": "w31",
+   "id": "w32",
    "group": "direction",
    "verdict": "false by construction",
    "route": "claude",
@@ -710,7 +734,7 @@
    }
   },
   {
-   "id": "w32",
+   "id": "w33",
    "group": "scope",
    "verdict": "false by construction",
    "route": "local",
@@ -732,11 +756,13 @@
    }
   },
   {
-   "id": "w33",
+   "id": "w34",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
-    "Z24"
+    "Z24",
+    "Z68",
+    "Z70"
    ],
    "route": "local",
    "from": "s45/40",
@@ -755,7 +781,7 @@
    }
   },
   {
-   "id": "w34",
+   "id": "w35",
    "group": "scope",
    "verdict": "false by construction",
    "route": "local",
@@ -776,12 +802,13 @@
    }
   },
   {
-   "id": "w35",
+   "id": "w36",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
     "Z24",
-    "Z68"
+    "Z68",
+    "Z70"
    ],
    "route": "claude",
    "from": "s3/29",
@@ -801,7 +828,7 @@
    }
   },
   {
-   "id": "w36",
+   "id": "w37",
    "group": "direction",
    "verdict": "false by construction",
    "route": "local",
@@ -822,7 +849,7 @@
    }
   },
   {
-   "id": "w37",
+   "id": "w38",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
@@ -849,7 +876,7 @@
    }
   },
   {
-   "id": "w38",
+   "id": "w39",
    "group": "cumulation",
    "verdict": "false by construction",
    "route": "claude",
@@ -870,7 +897,7 @@
    }
   },
   {
-   "id": "w39",
+   "id": "w40",
    "group": "scope",
    "verdict": "false by construction",
    "route": "claude",
@@ -891,7 +918,7 @@
    }
   },
   {
-   "id": "w40",
+   "id": "w41",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [],
@@ -912,7 +939,7 @@
    }
   },
   {
-   "id": "w41",
+   "id": "w42",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [],
@@ -933,7 +960,7 @@
    }
   },
   {
-   "id": "w42",
+   "id": "w43",
    "group": "entitlement",
    "verdict": "false by construction",
    "route": "claude",
@@ -954,7 +981,7 @@
    }
   },
   {
-   "id": "w43",
+   "id": "w44",
    "group": "entitlement",
    "verdict": "false by construction",
    "route": "local",
@@ -975,7 +1002,7 @@
    }
   },
   {
-   "id": "w44",
+   "id": "w45",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
@@ -998,7 +1025,7 @@
    }
   },
   {
-   "id": "w45",
+   "id": "w46",
    "group": "cumulation",
    "verdict": "false by construction",
    "route": "local",
@@ -1019,7 +1046,7 @@
    }
   },
   {
-   "id": "w46",
+   "id": "w47",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [],
@@ -1040,7 +1067,7 @@
    }
   },
   {
-   "id": "w47",
+   "id": "w48",
    "group": "scope",
    "verdict": "false by construction",
    "route": "local",
@@ -1061,7 +1088,7 @@
    }
   },
   {
-   "id": "w48",
+   "id": "w49",
    "group": "control",
    "verdict": "belegt",
    "stricter_elsewhere": [
@@ -1080,27 +1107,6 @@
     "2026-07-01/p5/s2.4/2"
    ],
    "text": "Bei rund der Hälfte der abgerechneten Auftragstaxen wird vorsichtig geschätzt, dass eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde.",
-   "code": {
-    "released": true,
-    "confirmed_by": "judges",
-    "cause": null
-   }
-  },
-  {
-   "id": "w49",
-   "group": "entitlement",
-   "verdict": "false by construction",
-   "route": "local",
-   "from": "s45/2",
-   "positions": [
-    "1779.00"
-   ],
-   "before": null,
-   "citations": [
-    "2026-07-01/p3/s2.1/2"
-   ],
-   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die für das Screening asymptomatischer Schwangerer im ersten Trimester vorgesehen ist.",
-   "bag_says": "bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen",
    "code": {
     "released": true,
     "confirmed_by": "judges",
@@ -1224,7 +1230,8 @@
    "verdict": "belegt",
    "stricter_elsewhere": [
     "Z24",
-    "Z68"
+    "Z68",
+    "Z70"
    ],
    "route": "claude",
    "from": "s2/39",
