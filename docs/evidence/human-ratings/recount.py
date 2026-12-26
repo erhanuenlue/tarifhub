@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 36 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17 and 21 to 37 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -20,6 +20,8 @@ log of the three passes over its 51 statements is counted here with code of its 
 results.json with the addendum, with the tables and the drawing of the evidence page and with that page's sentences. Its
 controls are looked for on the sheet of entry 12, by their words and their citations.
 Entries 35 and 36 are counted from what he exported for the two sets of search questions, compared with the frozen sets.
+Entry 37 is counted from his pasted result with the script of the comparison, which was committed before the first request; the orders and the drawn
+sides are held to the hashes committed before the verdict.
 """
 
 from __future__ import annotations
@@ -50,6 +52,7 @@ CHANGED = EVIDENCE / "2026-12-24-all-changed-positions"
 SHORT = EVIDENCE / "2026-12-25-short-answers"
 CAUSAL = EVIDENCE / "2026-12-25-causal-judges"
 SEARCH = EVIDENCE / "2026-12-25-search-questions"
+ORDER = EVIDENCE / "2026-12-26-model-order"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1035,7 +1038,29 @@ def entry_36():
             yield SECTION, f"| {n} | {a['bemerkung']} |"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 37))}
+def entry_37():
+    handed_over(ORDER, "orders.json", "sides.json")
+    orders, sides, said, kept = (data(ORDER / f"{n}.json") for n in ("orders", "sides", "verdict", "result"))
+    spec = importlib.util.spec_from_file_location("order_code", ORDER / "order_code.py")
+    script = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(script)
+    same("entry 37: result.json and the count", script.score(orders, sides, said), kept)
+    c, n = kept["total"], kept["total"]["comparisons"]
+    yield OPENING, f"in {c['model']} von {n} Vergleichen besser"
+    yield BOTH, f"{n} Vergleiche aus {kept['cells']} Anfragen"
+    yield BOTH, f"Modell besser lesbar in {c['model']}, feste besser in {c['fixed']}, kein Unterschied in {c['same']}, nicht entscheidbar in {c['undecided']}"
+    yield SECTION, f"{kept['ordered']} von {kept['cells']} Reihenfolgen waren brauchbar"
+    yield SECTION, f"In {c['recognised']} von {n} Vergleichen setzte er das Häkchen"
+    yield SECTION, f"Code `{said['code']}`"
+    reasons = dict(re.findall(r"^- Vergleich (\d), [AB]: (.+)$", text(ORDER / "message-erhan.md"), re.M))
+    names = {"pair-a": "Paar 4700.00 + 1368.00"}
+    for number, (key, drawn) in enumerate(sides["comparisons"].items(), start=1):
+        side = said["verdicts"][key]["urteil"]
+        better = {"model": "Modell", "fixed": "feste"}[drawn[side]]
+        yield SECTION, f"| {number} | {names.get(drawn['answer'], drawn['answer'])} | {side} | {better} | {reasons[str(number)]} |"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 38))}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

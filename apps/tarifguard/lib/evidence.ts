@@ -1027,7 +1027,7 @@ export const WHOLE_NAME = "Ganze Bezeichnung";
 
 /** Beside a question outside the six: what of the two model steps has been measured, and on what. */
 export const NOT_MEASURED =
-  "Suchentscheid und Reihenfolge des Modells sind an sechs Fragen gemessen, diese gehört nicht dazu.";
+  "Der Suchentscheid ist an sechs Fragen gemessen, die Reihenfolge des Modells an drei davon geprüft. Diese Frage gehört nicht dazu.";
 
 /** The six prepared questions of the product page. */
 export const SELECTIONS: Selection[] = [

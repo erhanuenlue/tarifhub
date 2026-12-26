@@ -1,9 +1,12 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import ChangeAnalystPage from "@/app/change-analyst/page";
 import { OrderView } from "@/components/analyst/OrderView";
 import type { EvidenceAnswer } from "@/lib/evidence";
-import { ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
+import { ORDER_EVALUATION, ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 
 import { evidenceFixtures, type RecordedAnswer } from "../evidence-expect";
 
@@ -207,8 +210,8 @@ describe("the product page's order", () => {
     await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("3"));
     expect(screen.getByTestId("order-origin").textContent).toBe("Reihenfolge vom Modell geordnet");
     expect(screen.getByTestId("order-facts").closest(".ai-content")).not.toBeNull();
-    expect(screen.getByTestId("order-not-evaluated").textContent).toBe(
-      "Nicht evaluiert: ob die Reihenfolge des Modells besser lesbar ist, ist nicht gemessen. Der Inhalt bleibt gleich.",
+    expect(screen.getByTestId("order-evaluation").textContent).toBe(
+      "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
     );
     expect(approvals()).not.toEqual(before);
     expect([...approvals()].sort()).toEqual([...before].sort());
@@ -229,5 +232,22 @@ describe("the product page's order", () => {
     expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("2");
     expect(document.body.textContent).not.toContain("99.9");
     expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
+  });
+});
+
+describe("the sentence on the comparison of both orders", () => {
+  const read = (name: string) =>
+    JSON.parse(readFileSync(path.join(process.cwd(), "..", "..", "docs", "evidence", "2026-12-26-model-order", name), "utf8"));
+
+  it("says what order_code.py counted from the author's verdicts, on the day he gave them", () => {
+    const { comparisons, model, fixed, same, undecided } = read("result.json").total;
+    const day = new Intl.DateTimeFormat("de-CH", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Zurich" });
+    expect(comparisons).toBe(model + fixed + same + undecided);
+    expect(ORDER_EVALUATION).toBe(
+      `Am ${day.format(new Date(read("verdict.json").exported))} vom Autor verglichen, ohne Angabe der Herkunft: ` +
+        `In ${model} von ${comparisons} Vergleichen war die Reihenfolge des Modells besser lesbar, in ${fixed} die feste, ` +
+        `in ${same} gab es keinen Unterschied${undecided ? `, ${undecided} nicht entscheidbar` : ""}. ` +
+        "Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
+    );
   });
 });

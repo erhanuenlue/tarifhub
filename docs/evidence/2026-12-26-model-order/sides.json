@@ -1,0 +1,30 @@
+{
+ "code": "ed0ea20a",
+ "comparisons": {
+  "K1": {
+   "answer": "pair-a",
+   "routes": [
+    "claude"
+   ],
+   "A": "fixed",
+   "B": "model"
+  },
+  "K2": {
+   "answer": "4700.00",
+   "routes": [
+    "claude",
+    "local"
+   ],
+   "A": "model",
+   "B": "fixed"
+  },
+  "K3": {
+   "answer": "1368.00",
+   "routes": [
+    "claude"
+   ],
+   "A": "fixed",
+   "B": "model"
+  }
+ }
+}

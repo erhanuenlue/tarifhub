@@ -3,7 +3,7 @@
 Diese Seite zeigt jede Bewertung, jede Prüfung und jede Freigabe, die Erhan Ünlü in diesem Projekt von Hand gemacht
 hat. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts und dessen einziger
-menschlicher Bewerter. Stand: 25. Dezember 2026.
+menschlicher Bewerter. Stand: 26. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -60,6 +60,10 @@ dieser erscheint.
 **Für die Messung der Suche markierte Erhan die Belege.** Am 24. und 25. Dezember bestimmte er zu 40 Fragen mit 70 Belegsätzen (Eintrag 35) und
 zu 39 Fragen mit 73 Belegsätzen (Eintrag 36), welche Sätze des Kommentars eine Antwort braucht. Beide Sätze waren eingefroren, bevor eine Suche sie sah.
 An ihnen misst die [Suchmessung](2026-12-25-search-questions/README.md), welche Rangfolge die Belege findet.
+
+**Die Reihenfolge eines Modells las sich in 2 von 3 Vergleichen besser.** Am 26. Dezember verglich Erhan die feste Reihenfolge der BAG-Sätze mit der eines
+Sprachmodells, ohne zu sehen, welche Fassung vom Modell stammt (Eintrag 37). In einem Vergleich war die feste besser. Drei Vergleiche sind kein allgemeiner
+Nachweis, und die feste Reihenfolge bleibt die Vorgabe. Das stand vor der ersten Anfrage fest.
 
 **Auch die Vorlage der Entwicklung war zu grosszügig.** Die Sitzung, die den Code schrieb, hatte Aussagen selbst beurteilt.
 Gegen Erhans Blindurteile war sie in 4 von 12 Fällen zu milde. Seither werden Inhalt und Zitat getrennt beurteilt
@@ -160,6 +164,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 34 | 25. Dez. | Bogen zu den Kurzfassungen am Anfang der Antworten, mit eigenen Formulierungen | 16 Fragen zu 167 Positionen | 12 ja, 1 Fassung B, 1 beide, 2 nein | Produkt |
 | 35 | 24. Dez. | Suchfragen und ihre Belegsätze, Satz A | 40 Fragen mit 70 Belegsätzen | 28 Entwürfe: 14 übernommen, 14 präzisiert; bei 8 der 28 die Belegsätze korrigiert | Entwicklung |
 | 36 | 25. Dez. | Suchfragen und ihre Belegsätze, Satz B | 39 Fragen mit 73 Belegsätzen | 28 übernommen, 11 umformuliert, 0 gestrichen; 36 ganz beantwortet, 3 nicht ganz | Entwicklung |
+| 37 | 26. Dez. | feste Reihenfolge der BAG-Sätze gegen die eines Modells, verblindet | 3 Vergleiche aus 6 Anfragen | Modell besser lesbar in 2, feste besser in 1, kein Unterschied in 0, nicht entscheidbar in 0 | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -1076,6 +1081,28 @@ Erhan.
 - **Folge:** Die 36 ganz beantworteten Fragen zählen in der Suchmessung mit, die drei anderen beschreibt sie nur in Worten.
 - **Grenzen:** wie in Eintrag 35. Jede Frage gehört zu einem der 39 Abschnitte, die auch die Messung als Einheit nimmt, und 29 davon kommen schon in Satz A vor.
 
+## Die Reihenfolge der Sätze
+
+### 37 · Feste Reihenfolge gegen die eines Modells (26. Dezember 2026)
+
+- **Datei:** [sein Ergebnis, unverändert](2026-12-26-model-order/verdict.json), [seine Begründungen im Wortlaut](2026-12-26-model-order/message-erhan.md) und die
+  [Evidenzseite](2026-12-26-model-order/README.md). Code `ed0ea20a`.
+- **Umfang:** 3 Vergleiche aus 6 Anfragen. Gefragt waren drei Antworten bei zwei Modellen, 4 von 6 Reihenfolgen waren brauchbar, alle vier wichen von der festen ab, und eine kam zweimal vor.
+- **Kriterien:** «Bei welcher Fassung verstehst du schneller, was sich ändert und warum?» Zur Wahl standen A, B, «Kein Unterschied» und «Kann ich nicht
+  entscheiden». Welche Fassung vom Modell stammt, war ausgelost und stand nicht auf der Seite.
+- **Ergebnis:** Modell besser lesbar in 2, feste besser in 1, kein Unterschied in 0, nicht entscheidbar in 0. Nach der vorab festgelegten Regel heisst das «häufiger besser lesbar».
+
+| Vergleich | Antwort | Sein Urteil | besser war | Seine Begründung |
+|---|---|---|---|---|
+| 1 | Paar 4700.00 + 1368.00 | B | Modell | Der Zusammenhang zwischen beiden Tarifänderungen wird schneller deutlich. |
+| 2 | 4700.00 | A | Modell | Der Entscheid und seine Begründung stehen direkt am Anfang. |
+| 3 | 1368.00 | A | feste | Die Begründung folgt unmittelbar auf die Änderung. Die Vorgeschichte ist chronologisch nachvollziehbar. |
+
+- **Folge:** Die feste Reihenfolge bleibt die Vorgabe. Die Konsole nennt bei jeder Reihenfolge, nach der ein Modell gefragt wurde, diese Zahlen statt «Nicht evaluiert».
+- **Grenzen:** Ein Bewerter, der das System baut und 1368.00 und das Paar in der festen Reihenfolge schon beurteilt hatte. In 2 von 3 Vergleichen setzte er das Häkchen für
+  eine wiedererkannte Fassung und schrieb dazu, er habe Passagen aus Vergleich 1 wiedererkannt. Vergleich 1 und 2 enthalten zum Teil dieselbe Umstellung. Über die 132 Positionen, an denen
+  ein Modell nur die Beschreibungen aus Abschnitt 2.3 oder diese neben kleinen Gruppen ordnen dürfte, sagt der Vergleich nichts.
+
 ## Was niemand beurteilt hat
 
 - **39 der 60 Antworten aus Z4:** Gelesen sind die 20 aus Eintrag 6 und die eine aus Eintrag 8.
@@ -1118,6 +1145,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Zu einem Teil der Sätze aus Eintrag 32 hatte er in Eintrag 30 schon geurteilt, ob sie ein Grund oder eine Beschreibung sind.
 - Die Einträge 35 und 36 haben keine Frage gemeinsam, aber 29 Abschnitte. Sie betreffen auch Abschnitte aus dem Kommentar vom Juli 2026, zu denen er in den Einträgen 17 und
   30 bis 34 Sätze beurteilte. Hier entschied er, welche Sätze eine Frage braucht, nicht, ob das Produkt sie zeigen darf.
+- Eintrag 37 zeigt Sätze, die er in Eintrag 17 freigegeben hat, aus Antworten der Einträge 26 bis 28. Hier entschied er allein über ihre Reihenfolge.
 - Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
@@ -1146,15 +1174,16 @@ Fachexperte hat nichts davon beurteilt.
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
+| 37 | A, B, kein Unterschied, nicht entscheidbar | der anderen Fassung mit denselben Sätzen |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28 und 30 bis 34 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34 und 37 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34 und die zwei Exporte der Einträge 35 und 36, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36 und das Ergebnis zu Eintrag 37, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

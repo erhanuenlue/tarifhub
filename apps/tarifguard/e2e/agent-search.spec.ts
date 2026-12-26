@@ -193,7 +193,9 @@ test("asked to order, the page shows the order's origin and facts on the labelle
   await expect(facts).toHaveAttribute("data-status", "nothing_to_order");
   await expect(facts.getByTestId("order-origin")).toHaveText("Feste Reihenfolge (Code)");
   await expect(facts.getByTestId("order-status")).toHaveText("Nichts zu ordnen: feste Reihenfolge");
-  await expect(facts.getByTestId("order-not-evaluated")).toHaveText(/^Nicht evaluiert: /);
+  await expect(facts.getByTestId("order-evaluation")).toHaveText(
+    "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
+  );
   const labelled = await facts.evaluate((el) => {
     const surface = el.closest(".ai-content");
     return !!surface && getComputedStyle(surface, "::before").content.includes("AI-generated");

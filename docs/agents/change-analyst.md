@@ -143,7 +143,8 @@ and restart the API. Any other tag is your own experiment.
 **Why this model.** Erhan decided on 24 December 2026 to change from `qwen3:4b-instruct-2507-q4_K_M` if the larger model held four limits fixed
 before the runs, and it did ([measurement](../evidence/2026-12-24-local-model-switch.md)). On a MacBook Pro with M1 Pro and 32 GB its 31
 answers on the comparison page took a median of 58.2 s and at most 110.5 s with the source check and without V1b, which comes on top; the agent step on the product page took a median of 12.8 s and at most 44.2 s. In the
-one run with «Modell ordnet» it returned no complete reordering, and the page kept the fixed order.
+one run with «Modell ordnet» it returned no complete reordering, and the page kept the fixed order. Asked once each on 26 December, it gave a complete one for 4700.00 and
+none for 1368.00 and the pair ([comparison](../evidence/2026-12-26-model-order/README.md)).
 
 When the model answers in text that does not fit the answer
 schema while a tool is offered, the local adapter (`local_provider.py`) sends the request once more with the schema as
@@ -471,6 +472,9 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   so an offer on every row would drop the ticks made on them. Without an approved sentence it gives no card and no notice.
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
   [section 2.5](../evidence/2026-12-23-section-2-5.md), [two of its rows decided again](../evidence/2026-12-23-two-sentences.md)).
+- The page says what was measured of the two model steps: `AGENT_NOT_EVALUATED` (`lib/agent-search.ts`) at every search decision, `ORDER_EVALUATION`
+  (`lib/evidence-order.ts`) at every order a model was asked for, `NOT_MEASURED` (`lib/evidence.ts`) beside every position outside the six questions. Unit tests hold the first two to the
+  recorded files. Erhan confirmed the wording: after a new measurement ask him, and never set a count of Claude beside one of another day.
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
   SHA-256 of the sentence as `evidence_cut` cuts it, reason), run `rebuild` and check that it carries every tick, then `read`,

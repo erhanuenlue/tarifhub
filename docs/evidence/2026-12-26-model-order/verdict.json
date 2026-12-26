@@ -1,0 +1,24 @@
+{
+ "schema": "order-verdict/1",
+ "code": "ed0ea20a",
+ "approvals_sha256": "4339ddef50e46195d795be8e7ba136113f4ed42495c6c656469178f1b8e46692",
+ "judge": "Erhan",
+ "exported": "2026-12-26T11:53:14.584Z",
+ "verdicts": {
+  "K1": {
+   "urteil": "B",
+   "erkannt": false,
+   "warum": ""
+  },
+  "K2": {
+   "urteil": "A",
+   "erkannt": true,
+   "warum": ""
+  },
+  "K3": {
+   "urteil": "A",
+   "erkannt": true,
+   "warum": ""
+  }
+ }
+}

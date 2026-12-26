@@ -1,4 +1,5 @@
-"""Every table and counted sentence of this page, from orders.json, sides.json, verdict.json and result.json. No model, no network.
+"""Every table and counted sentence of this page, from orders.json, sides.json, verdict.json and result.json, and the author's reasons from
+message-erhan.md. No model, no network.
 
     python3 docs/evidence/2026-12-26-model-order/recount.py            compare the page with the files, exit 1 at a difference
     python3 docs/evidence/2026-12-26-model-order/recount.py --write    write the counted parts into the page
@@ -72,7 +73,10 @@ def result(c: Counted) -> str:
     t, n = c.total, c.total["comparisons"]
     if not n:
         return "**Es gab nichts zu vergleichen.** Keine brauchbare Reihenfolge des Modells wich von der festen ab."
-    say = {"none": f"**Kein klarer Unterschied in {n} Vergleichen.**"}.get(c.result["reading"], f"**Die Reihenfolge des Modells war in {n} Vergleichen {READING[c.result['reading']]}.**")
+    if c.result["reading"] == "none":
+        say = f"**Kein klarer Unterschied in {n} Vergleichen.**"
+    else:
+        say = f"**Die Reihenfolge des Modells war {READING[c.result['reading']]}, in {t[c.result['reading']]} von {n} Vergleichen.**"
     return f"""{say}
 
 | Urteil von Erhan | Vergleiche |
@@ -82,20 +86,22 @@ def result(c: Counted) -> str:
 | kein Unterschied | {t['same']} von {n} |
 | nicht entscheidbar | {t['undecided']} von {n} |
 
-Eine Fassung wiedererkannt hat er in {t['recognised']} von {n} Vergleichen."""
+In {t['recognised']} von {n} Vergleichen setzte er das Häkchen, dass er eine Fassung wiedererkennt."""
 
 
 def denominators(c: Counted) -> str:
     """The four denominators, and when the cells were asked."""
     asked = sorted(local_time(x["date"]) for x in c.orders["cells"])
-    return f"""Gefragt am {written(asked[0])} zwischen {asked[0]:%H.%M} und {asked[-1]:%H.%M} Uhr, nach dem Commit des Plans.
+    unusable = [f"{ANSWER[x['answer']]} ({ROUTE[x['route']]})" for x in c.orders["cells"] if x["status"] != "ordered"]
+    rest = f"\n\nNicht brauchbar: {', '.join(unusable)}." if unusable else ""
+    return f"""Gefragt am {written(asked[0])} zwischen {asked[0]:%H.%M.%S} und {asked[-1]:%H.%M.%S} Uhr.
 
 | | Anzahl |
 |---|---:|
 | gefragt | {c.result['cells']} |
 | brauchbar | {c.result['ordered']} von {c.result['cells']} |
 | verschieden von der festen Reihenfolge | {c.different} von {c.result['ordered']} |
-| verglichen, gleiche Reihenfolgen beider Routen nur einmal | {c.total['comparisons']} |"""
+| verglichen, gleiche Reihenfolgen beider Routen nur einmal | {c.total['comparisons']} |{rest}"""
 
 
 def cells(c: Counted) -> str:
@@ -109,14 +115,16 @@ def cells(c: Counted) -> str:
 
 
 def verdicts(c: Counted) -> str:
-    """Each comparison with what stood behind A and B and what he said."""
+    """Each comparison with what stood behind A and B and what he said; his reasons came with the result, beside the page."""
+    message = HERE / "message-erhan.md"
+    beside = dict(re.findall(r"^- Vergleich (\d), \w+: (.+)$", message.read_text(encoding="utf-8"), re.M)) if message.exists() else {}
     side = {"model": "Modell", "fixed": "fest"}
-    rows = ["| Vergleich | Antwort | Route | A | B | Sein Urteil | besser war | wiedererkannt | Seine Worte |", "|---|---|---|---|---|---|---|---|---|"]
+    rows = ["| Vergleich | Antwort | Route | A | B | Sein Urteil | besser war | Häkchen «wiedererkannt» | Seine Begründung |", "|---|---|---|---|---|---|---|---|---|"]
     for name, k in c.sides["comparisons"].items():
         v = c.verdict["verdicts"][name]
         said = {"A": "A", "B": "B", "gleich": "Kein Unterschied", "offen": "Kann ich nicht entscheiden"}[v["urteil"]]
         better = {"A": side[k["A"]], "B": side[k["B"]], "gleich": "keine", "offen": "offen"}[v["urteil"]]
-        words = " ".join(v["warum"].split()).replace("|", "\\|") or "keine"
+        words = " ".join((v["warum"] or beside.get(name[1:], "keine")).split()).replace("|", "\\|")
         routes = " und ".join(ROUTE[r] for r in k["routes"])
         rows.append(f"| {name} | {ANSWER[k['answer']]} | {routes} | {side[k['A']]} | {side[k['B']]} | {said} | {better} | {'ja' if v['erkannt'] else 'nein'} | {words} |")
     return "\n".join(rows)
@@ -128,7 +136,7 @@ def orders(c: Counted) -> str:
     texts = dict(re.findall(r"^### (T\d+) .*\n\n> (.+)", sheet, re.M))
     begins = {z: " ".join(texts[s].split()[:9]) + " …" for z, s in re.findall(r"^#### (Z\d+) · Satz (T\d+) ", sheet, re.M)}
     found = {(x["answer"], x["route"]): x for x in c.orders["cells"]}
-    rows, used = ["| Vergleich | Teil der Antwort | feste Reihenfolge | Reihenfolge des Modells |", "|---|---|---|---|"], set()
+    rows, used, parts = ["| Vergleich | Teil der Antwort | feste Reihenfolge | Reihenfolge des Modells |", "|---|---|---|---|"], set(), []
     for name, k in c.sides["comparisons"].items():
         fixed = c.orders["fixed"][k["answer"]]
         for group, order in found[k["answer"], k["routes"][0]]["groups"].items():
@@ -136,6 +144,9 @@ def orders(c: Counted) -> str:
                 block, role = group.split("/")
                 rows.append(f"| {name} | {'' if block == 'pair' else block + ', '}{ROLE[role]} | {', '.join(fixed[group])} | {', '.join(order)} |")
                 used |= set(order)
+                parts.append((group, tuple(order)))
+    twice = sum(parts.count(p) > 1 for p in set(parts))
+    rows += ["", f"{twice} dieser Teile stehen mit derselben Umstellung in zwei Vergleichen. Die Vergleiche sind darum nicht unabhängig voneinander."] if twice else []
     return "\n".join([*rows, "", "| Satz | beginnt mit |", "|---|---|", *(f"| {z} | {begins[z]} |" for z in sorted(used))])
 
 

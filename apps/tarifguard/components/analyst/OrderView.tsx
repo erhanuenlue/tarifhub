@@ -1,6 +1,6 @@
 import { AiContent } from "@/components/brand";
 import { ROUTE_LABELS, usd } from "@/lib/agent-search";
-import { ORDER_NOT_EVALUATED, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
+import { ORDER_EVALUATION, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
 
 /**
  * Where the order of the answer's sentences comes from. Without facts (no ordering asked) the
@@ -38,7 +38,7 @@ export function OrderView({ facts }: { facts: OrderFacts | null }) {
             {step.cost_usd === null ? "nicht messbar" : usd(step.cost_usd)}
           </p>
         ) : null}
-        <p data-testid="order-not-evaluated">{ORDER_NOT_EVALUATED}</p>
+        <p data-testid="order-evaluation">{ORDER_EVALUATION}</p>
         <p className="font-mono" data-testid="order-content" title={facts.content_sha256}>
           Inhalt SHA-256 {facts.content_sha256.slice(0, 16)}…
         </p>
