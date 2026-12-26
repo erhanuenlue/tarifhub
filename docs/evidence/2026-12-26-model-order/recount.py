@@ -36,6 +36,16 @@ def load(name: str) -> dict:
     return json.loads((HERE / name).read_text(encoding="utf-8"))
 
 
+def local_time(at: str) -> datetime:
+    """A recorded time as it was in Switzerland."""
+    return datetime.fromisoformat(at.replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Zurich"))
+
+
+def written(at: datetime) -> str:
+    """A date in words."""
+    return f"{at.day}. {MONTH[at.month - 1]} {at.year}"
+
+
 class Counted:
     """The four files, held to one another."""
 
@@ -54,8 +64,7 @@ class Counted:
 
     def day(self) -> str:
         """The day of the verdict in Switzerland."""
-        at = datetime.fromisoformat(self.verdict["exported"].replace("Z", "+00:00")).astimezone(ZoneInfo("Europe/Zurich"))
-        return f"{at.day}. {MONTH[at.month - 1]} {at.year}"
+        return written(local_time(self.verdict["exported"]))
 
 
 def result(c: Counted) -> str:
@@ -77,8 +86,11 @@ Eine Fassung wiedererkannt hat er in {t['recognised']} von {n} Vergleichen."""
 
 
 def denominators(c: Counted) -> str:
-    """The four denominators."""
-    return f"""| | Anzahl |
+    """The four denominators, and when the cells were asked."""
+    asked = sorted(local_time(x["date"]) for x in c.orders["cells"])
+    return f"""Gefragt am {written(asked[0])} zwischen {asked[0]:%H.%M} und {asked[-1]:%H.%M} Uhr, nach dem Commit des Plans.
+
+| | Anzahl |
 |---|---:|
 | gefragt | {c.result['cells']} |
 | brauchbar | {c.result['ordered']} von {c.result['cells']} |

@@ -1,8 +1,8 @@
 # Was geschieht in einem Lauf des Modells, und wie lange dauert er mit beiden Prüfungen?
 
 **Die lokale Route hält ihre Zeitgrenzen auch mit der zweiten Prüfung ein, mit geladenem und mit nicht geladenem Modell.** Das zeigen zwei
-Läufe zur selben Frage. Dazu kommen zwei Läufe mit Claude. Zu jedem Lauf steht unten, welches Modell wann gefragt wurde, mit wie vielen
-Tokens, wie lange und zu welchen Kosten.
+Läufe zur selben Frage. Dazu kommen zwei Läufe mit Claude. Zu jedem Aufruf des antwortenden Modells und der zweiten Prüfung stehen unten Tokens, Dauer und
+Kosten. Von der ersten Prüfung hält das Produkt nur die Summe je Modell fest, ohne Tokens.
 
 <!-- recount: result -->
 
@@ -25,8 +25,14 @@ Sprachmodell. An zwei Stellen kann man trotzdem ein Modell dazunehmen:
 - **Die Vergleichsseite** (`/change-analyst/vergleichsarm`): Hier schreibt das Modell die Antwort. Danach prüfen andere Modelle jede Aussage. Die
   erste Prüfung heisst Quellenprüfung. Was sie freigibt, liest die zweite Prüfung, V1b (`gpt-6.3-astra`), noch einmal. Sie kann nur zurückhalten.
 
-Zwei Dinge waren nicht belegt. Erstens lag keine Spur im Repository, die zu jedem Modellaufruf Tokens, Kosten und Dauer nebeneinander zeigt. Zweitens liefen
-die 40 lokalen Läufe der [Messung vom 24. Dezember](../2026-12-24-local-model-switch.md) ohne V1b, und bei keinem war das Modell vorher entladen.
+Zwei Dinge waren nicht belegt. Erstens lag keine Spur im Repository, die Tokens, Kosten und Dauer eines Modellaufrufs nebeneinander zeigt. Zweitens fehlte die Zeit der
+lokalen Route mit beiden Prüfungen und mit entladenem Modell.
+
+<!-- recount: earlier -->
+
+Die [Messung vom 24. Dezember](../2026-12-24-local-model-switch.md) stoppte 40 lokale Läufe ohne V1b, und bei keinem war das Modell vorher entladen. Ihre Grenzen standen vorher fest: höchstens 300 Sekunden mit geladenem und 600 Sekunden mit nicht geladenem Modell.
+
+<!-- /recount -->
 
 ## Was gemessen wurde
 
@@ -45,11 +51,13 @@ lokalen Läufen wurde nichts anderes gestartet.
 
 <!-- /recount -->
 
-Die Dauer reicht von der Anfrage an der API bis zur fertigen Antwort. Kosten von 0 heissen: Das Modell lief auf dem eigenen Rechner.
+<!-- recount: measured -->
+
+In den Läufen 2 bis 4 reicht die Dauer von der Anfrage an der API bis zur fertigen Antwort. In Lauf 1 umfasst sie nur den Suchentscheid. Die Belegantwort und die einfache Suche davor sind nicht darin. Kosten von 0 heissen: Das Modell lief auf dem eigenen Rechner.
+
+<!-- /recount -->
 
 ## Die lokale Route mit beiden Prüfungen
-
-Die Grenzen stammen vom 24. Dezember 2026 und standen vor jener Messung fest: höchstens 300 Sekunden mit geladenem und 600 Sekunden mit nicht geladenem Modell.
 
 <!-- recount: local -->
 
@@ -147,11 +155,44 @@ Lauf-ID `ca-20261226T110949Z-d0b21466`, Spur in [runs/local-warm.json](runs/loca
 
 <!-- /recount -->
 
+### Die Aufrufe der Prüfmodelle
+
+Sie stammen aus dem Protokoll des Laufs. Die Aufrufe einer Prüfung laufen nebeneinander, ihre Dauern lassen sich darum nicht zusammenzählen.
+
+<!-- recount: judges -->
+
+| Lauf | Prüfung | Modell | Aufrufe | Tokens ein / aus | Dauer | Kosten, USD |
+|---:|---|---|---:|---:|---:|---:|
+| 2 | Quellenprüfung | `gpt-6-luna` | 13 zusammen | nicht aufgezeichnet | 2.4 s | 0.0019 |
+| 2 | Quellenprüfung | `gpt-6.3-astra` | 1 zusammen | nicht aufgezeichnet | 9.2 s | 0.0808 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1730 / 751 | 10.0 s | 0.0439 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 2203 / 854 | 10.2 s | 0.0518 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1685 / 596 | 7.8 s | 0.0373 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1495 / 436 | 6.3 s | 0.0294 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1852 / 1066 | 13.0 s | 0.0575 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1764 / 671 | 8.3 s | 0.0410 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1735 / 721 | 8.6 s | 0.0427 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 2120 / 573 | 6.8 s | 0.0399 |
+| 2 | V1b | `gpt-6.3-astra` | 1 | 1688 / 495 | 6.2 s | 0.0333 |
+| 3 | Quellenprüfung | `gpt-6-luna` | 4 zusammen | nicht aufgezeichnet | 0.3 s | 0.0004 |
+| 3 | Quellenprüfung | `gpt-6.3-astra` | 1 zusammen | nicht aufgezeichnet | 4.5 s | 0.0357 |
+| 3 | V1b | `gpt-6.3-astra` | 1 | 1807 / 821 | 14.5 s | 0.0473 |
+| 3 | V1b | `gpt-6.3-astra` | 1 | 1733 / 655 | 8.1 s | 0.0401 |
+| 3 | V1b | `gpt-6.3-astra` | 1 | 1691 / 371 | 5.0 s | 0.0284 |
+| 4 | Quellenprüfung | `gpt-6-luna` | 4 zusammen | nicht aufgezeichnet | 0.3 s | 0.0004 |
+| 4 | Quellenprüfung | `gpt-6.3-astra` | 1 zusammen | nicht aufgezeichnet | 4.6 s | 0.0353 |
+| 4 | V1b | `gpt-6.3-astra` | 1 | 1807 / 845 | 13.0 s | 0.0483 |
+| 4 | V1b | `gpt-6.3-astra` | 1 | 1733 / 653 | 8.2 s | 0.0400 |
+| 4 | V1b | `gpt-6.3-astra` | 1 | 1691 / 415 | 5.7 s | 0.0301 |
+
+<!-- /recount -->
+
 ## Was eine Spur nicht zeigt
 
 - **Beim «Agent» haben die Suchen keinen eigenen Schritt.** Die Spur nennt nur ihre Anzahl. Auf der Vergleichsseite haben sie einen.
-- **Die Prüfmodelle stehen in der Spur nur als Summe.** `claim_verifier.check` hält Dauer und Kosten je Prüfung, nicht je Aufruf. Die einzelnen Aufrufe
-  von V1b mit Tokens, Dauer und Kosten stehen in den Dateien unter `runs/`, aus dem Protokoll des Laufs.
+- **Die Prüfmodelle stehen in der Spur nur als Summe.** `claim_verifier.check` hält Dauer und Kosten je Prüfung, nicht je Aufruf. Für V1b ergänzt das Protokoll des Laufs die
+  einzelnen Aufrufe. Für die Quellenprüfung tut es das nicht: Dort sind je Modell nur Anzahl, Dauer und Kosten festgehalten und keine Tokens. Aus den Summen lässt sich ein einzelner
+  Aufruf nicht nachträglich bestimmen.
 <!-- recount: gaps -->
 
 - **Das Laden des Suchmodells hat keinen eigenen Schritt.** In Lauf 1 vergingen 32.8 s, bis das Modell zum ersten Mal gefragt wurde, in Lauf 3 10.0 s bis zur ersten Suche. Beide waren die ersten Läufe nach dem Start der API. Die Konsole nennt für Lauf 1 eine Dauer von 6.9 s, weil sie erst nach dem Laden zu zählen beginnt; der ganze Schritt dauerte 39.6 s.
@@ -161,7 +202,7 @@ Lauf-ID `ca-20261226T110949Z-d0b21466`, Spur in [runs/local-warm.json](runs/loca
 
 ## Grenzen
 
-- Ein Lauf je Fall, eine Frage, ein Rechner (MacBook Pro mit M1 Pro und 32 GB). Ein anderer Lauf kann länger dauern.
+- Ein Lauf je Fall, eine Frage, ein Rechner, derselbe wie am 24. Dezember. Ein anderer Lauf kann länger dauern.
 - Die Kosten sind aus den gemeldeten Tokens und den hinterlegten Preisen gerechnet, keine Rechnung eines Anbieters.
 - Die rohen Spuren enthalten die Frage und die ungeprüfte Antwort des Modells. Sie sind darum nicht veröffentlicht. Hier stehen nur Namen, Reihenfolge,
   Lauf-ID, Modell, Tokens, Kosten, Status und Dauer. Keine Spur hat den Rechner verlassen.
@@ -169,7 +210,8 @@ Lauf-ID `ca-20261226T110949Z-d0b21466`, Spur in [runs/local-warm.json](runs/loca
 
 ## Nachrechnen und wiederholen
 
-Jede Zahl dieser Seite kommt aus den vier Dateien unter `runs/`. Dieser Befehl vergleicht sie, ohne Modell und ohne Netz:
+Jede gemessene Zahl dieser Seite kommt aus den vier Dateien unter `runs/`, die Angaben zur früheren Messung aus deren eigenen Dateien. Dieser Befehl vergleicht sie, ohne Modell und
+ohne Netz:
 
 ```bash
 python3 docs/evidence/2026-12-26-model-traces/recount.py

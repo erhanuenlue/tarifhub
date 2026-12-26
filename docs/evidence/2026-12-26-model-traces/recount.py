@@ -1,4 +1,5 @@
-"""Every table and counted sentence of this page, from the four files in runs/. No model, no network, standard library only.
+"""Every measured number of this page, from the four files in runs/ and, for the earlier measurement, from its own files. No model, no
+network, standard library only.
 
     python3 docs/evidence/2026-12-26-model-traces/recount.py            compare the page with the files, exit 1 at a difference
     python3 docs/evidence/2026-12-26-model-traces/recount.py --write    write the counted parts into the page
@@ -15,7 +16,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 PAGE = HERE / "README.md"
 NAMES = ("claude-agent", "claude-comparison", "local-cold", "local-warm")
-LIMIT = {"local-cold": 600, "local-warm": 300}  # seconds, fixed on 24 December 2026 before that measurement (L2 of its plan)
+EARLIER = HERE.parent / "2026-12-24-local-model-switch"
+_WARM, _COLD = re.search(r"^WARM_S, COLD_S = (\d+), (\d+)", (EARLIER / "scripts" / "design.py").read_text(encoding="utf-8"), re.M).groups()
+LIMIT = {"local-cold": int(_COLD), "local-warm": int(_WARM)}  # seconds, fixed on 24 December 2026 (L2 of its plan)
 TITLE = {
     "claude-agent": "Lauf 1: Claude, Suchweg «Agent» auf der Produktseite",
     "claude-comparison": "Lauf 2: Claude, Vergleichsseite",
@@ -51,8 +54,40 @@ def cost(run: dict) -> float:
 
 
 def duration(run: dict) -> int:
-    """From the request at the API to its finished answer: the root span, in milliseconds."""
+    """The root span in milliseconds: on the comparison page the whole request, for «Agent» the search decision alone."""
     return run["trace"][0]["duration_ms"]
+
+
+def earlier() -> str:
+    """What the measurement of 24 December left open."""
+    timed = json.loads((EARLIER / "limits.json").read_text(encoding="utf-8"))["limits"]["L2"]
+    warm, cold = timed["warm"]["runs"], timed["cold"]["runs"]
+    none = "bei keinem" if cold == 0 else f"bei {cold}"
+    return (f"Die [Messung vom 24. Dezember](../2026-12-24-local-model-switch.md) stoppte {warm + cold} lokale Läufe ohne V1b, und {none} war das Modell vorher entladen. Ihre Grenzen standen "
+            f"vorher fest: höchstens {LIMIT['local-warm']} Sekunden mit geladenem und {LIMIT['local-cold']} Sekunden mit nicht geladenem Modell.")
+
+
+def measured() -> str:
+    """What the duration of a run covers, read from the name of its root span."""
+    starts = {"analyst.agent_run": "von der Anfrage an der API bis zur fertigen Antwort", "analyst.agent_search": "nur den Suchentscheid. Die Belegantwort und die einfache Suche davor sind nicht darin"}
+    said = [starts[r["trace"][0]["name"]] for r in RUNS.values()]
+    if said[1:] != [starts["analyst.agent_run"]] * 3:
+        raise SystemExit("another tree than the page describes")
+    return f"In den Läufen 2 bis 4 reicht die Dauer {said[1]}. In Lauf 1 umfasst sie {said[0]}. Kosten von 0 heissen: Das Modell lief auf dem eigenen Rechner."
+
+
+def judges() -> str:
+    """Each call of the check models as far as the run's own record holds it."""
+    rows = ["| Lauf | Prüfung | Modell | Aufrufe | Tokens ein / aus | Dauer | Kosten, USD |", "|---:|---|---|---:|---:|---:|---:|"]
+    for n, run in enumerate(RUNS.values(), start=1):
+        if not run["checks"]:
+            continue
+        source, second = checks(run)
+        for j in source["judges"]:
+            rows.append(f"| {n} | Quellenprüfung | `{j['model'].partition('/')[2]}` | {j['calls']} zusammen | nicht aufgezeichnet | {j['latency_s']:.1f} s | {usd(j['cost_usd'])} |")
+        for a in second["attempts"]:
+            rows.append(f"| {n} | V1b | `{second['model']}` | 1 | {a['input_tokens']} / {a['output_tokens']} | {a['latency_s']:.1f} s | {usd(a['cost_usd'])} |")
+    return "\n".join(rows)
 
 
 def result() -> str:
@@ -130,7 +165,7 @@ def gaps() -> str:
     ])
 
 
-PARTS = {"result": result, "overview": overview, "local": local, "gaps": gaps, **{n: (lambda n=n: spans(n)) for n in NAMES}}
+PARTS = {"result": result, "earlier": earlier, "overview": overview, "measured": measured, "local": local, "judges": judges, "gaps": gaps, **{n: (lambda n=n: spans(n)) for n in NAMES}}
 
 
 def main(write: bool) -> int:

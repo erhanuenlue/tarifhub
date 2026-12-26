@@ -18,8 +18,8 @@ Ob das beim Lesen hilft, war nicht gemessen. Die Frage an Erhan lautete: «Bei w
 
 ## Die Regel
 
-Der [Plan](plan.md) enthält die Regel Wort für Wort. Er und das Zählskript stehen seit dem 26. Dezember 2026, 12.03 Uhr, in der Git-Geschichte, die erste Anfrage an ein Modell folgte
-danach.
+Der [Plan](plan.md) enthält die Regel Wort für Wort. Er und das Zählskript stehen seit dem 26. Dezember 2026, 12.03 Uhr, in der Git-Geschichte
+([Commit 33678315](https://github.com/erhanuenlue/tarifhub/commit/33678315506ffb11acc8ab53964e617332d484a9)). Die erste Anfrage an ein Modell folgte danach.
 
 - Gefragt sind drei Antworten auf zwei Routen, also sechs Zellen: das Paar 4700.00 mit 1368.00, 4700.00 allein und 1368.00 allein, je mit Claude und mit dem lokalen Modell. Jede Zelle
   wird einmal gefragt, und die erste Antwort zählt. Nur ein technischer Fehler wird wiederholt, höchstens zweimal.
@@ -29,7 +29,7 @@ danach.
   «Kein Unterschied» und «nicht entscheidbar» zählen für keine Seite und bleiben im Nenner.
 
 Erhan sah je Vergleich zwei Fassungen, A und B, auf einer privaten Seite. Welche vom Modell stammt, war ausgelost und stand dort nicht. Die Prüfsummen der Reihenfolgen und der
-ausgelosten Seiten ([SHA256SUMS](SHA256SUMS)) waren committet, bevor er den Code zum Laden erhielt.
+ausgelosten Seiten ([SHA256SUMS](SHA256SUMS)) waren committet, bevor er den Code zum Laden erhielt ([Commit c75b570c](https://github.com/erhanuenlue/tarifhub/commit/c75b570c38822f896309106ed3e09a6914629a62)).
 
 ## Was gefragt und was verglichen wurde
 
