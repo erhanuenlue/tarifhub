@@ -174,7 +174,7 @@ Added on 27 December 2026. The text above stays as it was on 23 December 2026. F
 | The explicit check of connections (section 2) | Not built. On 25 December the existing checks of the comparison page read 40 constructed statements with a false reason. All of them together accepted none, single models accepted some. On 26 December they read 40 constructed sentences whose meaning was reversed and showed none, but they also withheld some true ones. Neither is a proof beyond these sentences ([false reasons](../evidence/2026-12-25-causal-judges.md), [reversed meaning](../evidence/2026-12-26-reversed-meaning.md)). |
 | A second person as judge and a balanced control set (section 3) | A second person exists since 26 December for the 20 rated answers of the frozen questions: a specialist with tariff experience rated them blind, 14 of 20 verdicts are the same, Cohen's kappa 0.45 ([second rating](../evidence/2026-12-26-second-rating/README.md)). A balanced control set does not exist: the constructed statements of 25 and 26 December hold more false ones than true ones, and no second person judged them. |
 
-The local model is another one since 24 December, Qwen3.5-9B. The local results above were measured with Qwen3-4B ([local model switch](../evidence/2026-12-24-local-model-switch.md)).
+The local model is another one since 24 December, Qwen3.5-9B. The local results in the text of 23 December were measured with Qwen3-4B ([local model switch](../evidence/2026-12-24-local-model-switch.md)).
 
 ## Limits of this research
 
