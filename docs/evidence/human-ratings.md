@@ -3,7 +3,7 @@
 Diese Seite zeigt die Bewertungen, Prüfungen und Freigaben von Erhan Ünlü, auf die sich das Produkt und seine Auswertung
 stützen. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts. Jedes Urteil in diesem
-Inventar ist von ihm. Stand: 26. Dezember 2026.
+Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 26. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -38,6 +38,11 @@ vollständig (Eintrag 28). Die Einträge 22, 23 und 26 bis 28 sind spätere Urte
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
+
+**Eine zweite Person urteilte strenger als Erhan.** Am 26. Dezember beurteilte eine Fachperson mit Tariferfahrung dieselben 20 Antworten blind
+(Eintrag 45). In 14 von 20 Fällen kamen beide zum gleichen Urteil, Cohens Kappa 0.45. Nach der vorher festgelegten Lesart hängt das Urteil bei diesen
+Antworten deutlich von der Person ab. Über alle 40 Antworten, die beide beurteilten, sind es 32 von 40 und 0.64. Das Prüfmodell, das gemessen an Erhan
+die Schwelle erfüllt, erfüllt sie gemessen an der Fachperson nicht ([Vergleich](2026-12-26-second-rating/README.md)).
 
 **Bei zehn geprüften Änderungen ordnete das lokale Modell mehr falsche als richtige Gründe zu.** Es verbindet beim Import Sätze des
 Kommentars mit den Änderungen. Am 24. Dezember bestätigte Erhan 3 von 8 als Grund gezeigten Sätzen, und von seinen Gründen zeigt der Leser
@@ -123,7 +128,7 @@ Angaben Ursache und Wirkung.
 
 ## Entwicklung und Test
 
-Nur die Einträge 5 bis 8 gehören zum abschliessenden Test Z4. Seine 20 Fragen waren vor dem ersten Lauf eingefroren. Zwei
+Nur die Einträge 5 bis 8, 44 und 45 gehören zum abschliessenden Test Z4. Seine 20 Fragen waren vor dem ersten Lauf eingefroren. Zwei
 Vorbehalte stehen in [Changes since the interim reports](../method/changes-since-interim-reports.md#what-the-exposure-and-the-reuse-forbid):
 Text aus zwei der fünf Testabschnitte stand schon vorher im Code, und die Kontrolle aus Eintrag 7 verwendet dieselben 20
 Fragen wie Eintrag 6.
@@ -186,6 +191,8 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 41 | 25. Dez. | Sätze des Kommentars, nach denen er für diese Positionen nie gefragt worden war, Freigabebogen | 17 Fragen zu 162 Positionen | 4 ja, 12 nein, 1 Wahl der Darstellung | Produkt |
 | 42 | 25. Dez. | Stichprobe, Runde 3, nach der zweiten Korrektur | 18 Antworten in vier Gruppen von 10, 2, 5 und 1 | in jeder Gruppe überall «ja»: 10 von 10, 2 von 2, 5 von 5 und 1 von 1 | Produkt |
 | 43 | 26. Dez. | freigegebene Aussagen aus Eintrag 14 zum zweiten Mal, dazu nie beurteilte | 32 und 8 Aussagen | 23 von 32 gleich in «belegt» gegen «nicht voll belegt»; die 8 nie beurteilten: 3 belegt, 4 teilweise, 1 nicht belegt | Entwicklung |
+| 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein | Test |
+| 45 | 26. Dez. | nicht Erhan, sondern eine Fachperson mit Tariferfahrung: die Antworten der Einträge 6, 7 und 44 | 60 Antworten | die 40 gewöhnlichen: 21 ja, 9 teilweise, 10 nein; die 20 mit eingebautem Fehler: 20 nein | Test |
 
 ## Antworten lesen während der Entwicklung
 
@@ -326,6 +333,41 @@ Erhan.
 - **Grenzen:** Nachträglich zugeordnet und nicht blind für die Variante. Dass bei den drei Fällen die Passage fehlte, ist aus
   dem Antworttext geschlossen. Die Laufdaten bestätigen es nicht und widerlegen es nicht. Fünf Antworten ergeben eine Liste,
   keine Quote.
+
+### 44 · 20 weitere Antworten aus Z4 (26. Dezember 2026)
+
+- **Datei:** [Vergleich](2026-12-26-second-rating/README.md) und `2026-12-26-second-rating/summen.json`. Die Einzelurteile liegen beim Autor.
+- **Umfang:** 20 Antworten des Laufs vom Dezember, eine je Frage, keine davon in E1. Ein Skript zog sie nach einer vorher festgelegten Regel.
+  Der Bogen zeigte die Variante nicht.
+- **Kriterien:** dieselben drei Stufen wie in Eintrag 6.
+- **Ergebnis:** 13 ja, 2 teilweise, 5 nein.
+- **Folge:** Sie dienen nur dem Vergleich mit der Fachperson in Eintrag 45. E1 bleibt die Referenz der Prüfmodelle.
+- **Grenzen:** Erhan kannte die veröffentlichten Summen des Laufs. Es sind dieselben Fragen wie in Eintrag 6, darum ist es kein unabhängiger zweiter
+  Satz. Wie die Prüfmodelle gegen diese 20 Urteile abschneiden, ist nicht ausgewertet, weil die Regel es nicht vorsah.
+
+### 45 · 60 Antworten, beurteilt von einer Fachperson (26. Dezember 2026)
+
+- **Datei:** [Vergleich](2026-12-26-second-rating/README.md) und `2026-12-26-second-rating/summen.json`. Die Einzelurteile liegen beim Autor.
+- **Fachperson:** Jonas David Fruet, Gründer der healthcare financial services AG, genannt mit seinem Einverständnis.
+- **Umfang:** die 20 Antworten aus Eintrag 6, die 20 aus Eintrag 44 und die 20 Kontrollantworten aus Eintrag 7, auf einem Bogen ohne Hinweis auf
+  die Gruppen.
+- **Kriterien:** dieselben drei Stufen. Weder die Variante noch andere Urteile waren zu sehen. Nach eigener Angabe hat die Fachperson ohne jegliche Hilfe
+  geurteilt.
+- **Ergebnis:** Die 40 gewöhnlichen Antworten: 21 ja, 9 teilweise, 10 nein. Die Kontrolle: 20 nein.
+
+| Gruppe | gleiches Urteil wie Erhan | Kappa |
+|---|---|---|
+| Antworten aus Eintrag 6 (Hauptzahl) | 14 von 20 | 0.45 |
+| Einträge 6 und 44 zusammen | 32 von 40 | 0.64 |
+| Antworten aus Eintrag 44 | 18 von 20 | 0.82 |
+
+- **Rückmeldung der Fachperson, nicht nachgezählt:** Alle zehn mit «nein» beurteilten Antworten des Programms hätten den fehlenden Beleg erkannt und
+  trotzdem zusätzliche Sachauskünfte gegeben.
+- **Nachträglich ausgezählt:** Verschiedene Urteile bei Fragen ohne Pflichtaussagen 5 von 5, bei den übrigen 1 von 15 (Antworten aus Eintrag 6);
+  0 von 5 und 2 von 15 (Antworten aus Eintrag 44).
+- **Folge:** Bei den Antworten aus Eintrag 6 hängt das Urteil deutlich von der Person ab. Keine Zahl des Laufs vom Dezember ändert sich.
+- **Grenzen:** Zwei Personen, 20 Fragen aus fünf Themen. Beide urteilen nach Pflichtaussagen, die Erhan freigegeben hat, und er kennt die
+  Fachperson persönlich und hat sie selbst angefragt. Weitere Grenzen stehen auf der Seite.
 
 ## Aussagen des Produkts am BAG-Original
 
@@ -1288,7 +1330,7 @@ Erhan.
 
 ## Was in keinem Eintrag beurteilt ist
 
-- **39 der 60 Antworten aus Z4:** Die Einträge 6 und 8 umfassen 21.
+- **19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41. Eintrag 45 betrifft 40 davon noch einmal.
 - **Die 174 Labels vom 13. Dezember** sind die Lesung der Sitzung, die den Code schrieb. Von Erhan stammt nur die
   Stichprobe in Eintrag 9.
 - **Was die Freigabe zurückhielt:** Bei Paar B sind 8 zurückgehaltene Aussagen im Eintrag zu den vierzig Sätzen beurteilt, die übrigen in keinem. Zu fünf neuen Fragen vom
@@ -1296,7 +1338,7 @@ Erhan.
 - **Zehn Trainingssätze des Änderungsextraktors mit mehr als drei Positionen:** Kein Lauf benutzt sie. Auch die Sätze seiner
   Testfamilien stehen in keinem Eintrag.
 
-Kein Eintrag hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen zwei Menschen weist dieses Inventar darum nicht aus.
+Nur Eintrag 45 hat eine zweite Person als Bewerter. Eine Übereinstimmung zwischen zwei Menschen gibt es darum nur für die 40 Antworten der Einträge 6 und 44.
 
 ## Überschneidungen
 
@@ -1336,13 +1378,13 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - Eintrag 41 legt 5 Sätze aus Eintrag 17 noch einmal vor, dort für 4700.00, hier für zwölf andere Positionen (Q10 bis Q14). Kein Satz des Bogens stand auf den Bögen der Einträge 32 bis 34. Q16 ergänzt einen in Eintrag 32 freigegebenen Satz um
   seine Fussnote.
 - 32 der 40 Aussagen aus Eintrag 43 stammen aus Eintrag 14 und zählen kein zweites Mal.
-- Die Einträge 6 und 7 verwenden dieselben 20 Fragen. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
+- Die Einträge 6, 7, 44 und 45 verwenden dieselben 20 Fragen. Eintrag 45 beurteilt die Antworten der Einträge 6, 7 und 44, keine zählt ein zweites Mal. Vier der fünf Antworten aus Eintrag 8 stammen aus Eintrag 6.
 
 ## Grenzen, die für alle Einträge gelten
 
 **Ein Bewerter, der das System kennt.** Erhan arbeitet am System, hat die Quellen zugelassen und die Fragen und Fälle
-freigegeben. Jede Übereinstimmung eines Prüfmodells mit ihm ist Übereinstimmung mit einem informierten Leser. Das Urteil einer
-zweiten Person geht in keinen Eintrag ein.
+freigegeben. Jede Übereinstimmung eines Prüfmodells mit ihm ist Übereinstimmung mit einem informierten Leser. Eine zweite Person
+hat nur die Antworten in Eintrag 45 beurteilt.
 
 **Die Skalen unterscheiden sich.** Dasselbe Wort bedeutet nicht in jedem Bogen dasselbe:
 
@@ -1350,7 +1392,7 @@ zweiten Person geht in keinen Eintrag ein.
 |---|---|---|
 | 1 und 2 | ja, teilweise, nein | den Passagen, die das Modell erhalten hatte |
 | 3 und 4 | ja, teilweise, nein; dazu Gesamturteil oder «gelöst» | den zitierten Passagen und der Rubrik |
-| 6 bis 8 | ja, teilweise, nein für die ganze Antwort | Pflichtaussagen und zitierten Quellen |
+| 6 bis 8, 44 und 45 | ja, teilweise, nein für die ganze Antwort | Pflichtaussagen und zitierten Quellen |
 | 9 | richtig, falsch, in einem Detail falsch | Fakten und Passagen der Aussage |
 | 10 | belegt, teilweise, unbelegt | dem ganzen Kommentar |
 | 11 bis 13, 16 und 31 | dieselben Stufen, strenge Linie | nur den zitierten Passagen |
@@ -1383,5 +1425,5 @@ diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodell
 python3 docs/evidence/human-ratings/recount.py
 ```
 
-Die Einträge 1 bis 8 lassen sich so nicht nachzählen, weil ihre Einzelurteile nicht im Repository liegen. Dort gelten die
-Zusammenfassungen der verlinkten Seiten.
+Die Einträge 1 bis 8, 44 und 45 lassen sich so nicht nachzählen, weil ihre Einzelurteile nicht im Repository liegen. Dort gelten die
+Zusammenfassungen der verlinkten Seiten. Zu 44 und 45 rechnet `2026-12-26-second-rating/zaehlen.py` Anzahlen und Kappa aus den Summen nach.

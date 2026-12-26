@@ -180,7 +180,7 @@ RULES = [
     (
         "z4-two-raters",
         re.compile(r"Bewertung durch zwei Personen"),
-        "Z4 was rated by one person (docs/evidence/2026-12-11-z4-primary-run.md)",
+        "the reference of Z4 is one person; docs/evidence/2026-12-26-second-rating/README.md compares a second one",
         set(),
     ),
     (

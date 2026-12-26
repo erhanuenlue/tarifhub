@@ -79,7 +79,7 @@ of all other cells are the ones of 21 Dec, except that section 0 now counts 138 
   section 14 takes the main run's five rows from it.
 - `daten/z4/2026-12-20-z4-primary-v1-causes.json`: a byte copy of the counts per cause in
   `tools/commentary_rag/results/`: Erhan's assignment of 20 Dec 2026, post hoc, of one cause each to the five answers
-  of the protected run a person did not rate `ja` (the four `teilweise` of E1 and X58), written by
+  of the protected run a person had rated other than `ja` by 20 December 2026 (the four `teilweise` of E1 and X58), written by
   `tools/commentary_rag/z4/z4_causes.py count` from his local sheet, with the definitions he used and the sheet's
   SHA-256; counts over the five together only. Since 21 Dec 2026 it also holds, over the three answers assigned to
   Retrieval together, how many lacked a passage their question's sources name, how many had every one and how many have

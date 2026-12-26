@@ -496,7 +496,11 @@ Thresholds: T1 met (D 18, C 18), T2 met, T3 met, T4 not assessable (D had fewer 
 
 > **Figure: The Z4 evaluation and its result.** Every number comes from the evidence page; no question, family or passage is shown. Drawn with the diagram-design plugin; editable source: [z4-evaluation.html](../diagrams/z4-evaluation.html).
 
-Z4 answers the 20 questions of the frozen primary set under three variants and lets four judges rate the 60 answers. A judge counts only if it agrees with the human reference E1 (kappa at least 0.6) and accepts few of the 20 planted errors of the control (at most 0.2), the thresholds of [ADR-036](../adr/036-evaluation-data-and-judges.md). Only astra meets both; the run, the cost and the limits are in the [evidence](../evidence/2026-12-11-z4-primary-run.md).
+Z4 answers the 20 questions of the frozen primary set under three variants and lets four judges rate the 60 answers. A judge counts only if it agrees with the human reference E1 (kappa at least 0.6) and accepts few of the 20 planted errors of the control (at most 0.2), the thresholds of [ADR-036](../adr/036-evaluation-data-and-judges.md). Only astra meets both; the run, the cost and the limits are in the [evidence](../evidence/2026-12-11-z4-primary-run.md). On 26 December 2026 a specialist with tariff experience rated the 20 answers of E1 blind: 14 of 20 verdicts equal the author's, Cohen's kappa 0.45, and against this second person astra's kappa is 0.36 ([second rating](../evidence/2026-12-26-second-rating/README.md)).
+
+### Looking up a change by hand and with TarifHub
+
+On 26 December 2026 the author solved twelve tasks on changes of the Analysenliste, six by hand with the files of the BAG and six with TarifHub, in pairs with the same question about different positions. In five of the six pairs TarifHub took less time, and all twelve answers were right. One person, who built the system, and twelve tasks: this does not show that TarifHub is faster in general ([evidence, with every single time](../evidence/2026-12-26-lookup-time.md)).
 
 ## Acceptance criteria
 

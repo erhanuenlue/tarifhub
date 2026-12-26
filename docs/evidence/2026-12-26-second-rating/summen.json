@@ -1,0 +1,30 @@
+{
+  "stand": "2026-12-26",
+  "lauf": "z4-primary-v1",
+  "stufen": ["ja", "teilweise", "nein"],
+  "tabellen_lesart": "Zeile: Urteil des Autors, Spalte: Urteil der Fachperson, beide in der Reihenfolge der Stufen",
+  "tabellen": {
+    "fruehere_20": [[10, 1, 5], [0, 4, 0], [0, 0, 0]],
+    "alle_40": [[21, 3, 5], [0, 6, 0], [0, 0, 5]],
+    "neue_20": [[11, 2, 0], [0, 2, 0], [0, 0, 5]]
+  },
+  "kontrolle_fachperson": {"ja": 0, "teilweise": 0, "nein": 20},
+  "offen": 0,
+  "kann_ich_nicht_beurteilen": 0,
+  "modelle_gegen_fachperson": {
+    "astra": {"fruehere_20": {"gleich": 13, "von": 20, "kappa": 0.36}, "alle_40": {"gleich": 24, "von": 40, "kappa": 0.21}},
+    "carbon": {"fruehere_20": {"gleich": 12, "von": 20, "kappa": 0.30}, "alle_40": {"gleich": 23, "von": 40, "kappa": 0.21}}
+  },
+  "nachtraeglich_lesart": "Verschiedene Urteile und Antworten, bei Fragen ohne und mit Pflichtaussagen",
+  "nachtraeglich": {
+    "fruehere_20": {"ohne": [5, 5], "mit": [1, 15]},
+    "neue_20": {"ohne": [0, 5], "mit": [2, 15]}
+  },
+  "schwelle_kappa": 0.6,
+  "sha256": {
+    "ergebnis_fachperson": "2ece4a530eaccec0908945687abd73f1472873ad476b5603c34594e9cab47e48",
+    "ergebnis_autor": "86dab2f3351a37a3659098bfee038ea79fced66ed538a5a899ea881717dcd0f3",
+    "auswahl": "2ae177cc1772f2a9d876578470df64a7d528014109a692bab8522455f77820e1",
+    "regel": "ad4dc9fdf41372cb143d829d20171ea1a8c1d76773c52b71f060fe514a9a93b9"
+  }
+}
