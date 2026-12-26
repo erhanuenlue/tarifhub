@@ -102,6 +102,11 @@ zurück. V1b wurde zu keiner von ihnen gefragt, der Nenner ist 0. Darum steht do
 Die Aussagen aus Eintrag 16 sind konstruiert und stammen nicht aus Antworten des Produkts. Ihre Zeilen stehen auf einer
 [eigenen Seite](2026-12-25-causal-judges.md) und lassen sich nicht mit den anderen vergleichen.
 
+Am 26. Dezember lasen die Prüfungen 40 Sätze mit umgedrehtem Sinn, je 20 aus belegten Sätzen einer Route gemacht: falsch durch ihre
+Bauweise, von niemandem beurteilt und darum ohne Eintrag. In drei Durchgängen zeigte das Produkt auf der Claude-Route 0, 0 und 0 von 20
+falschen und hielt 3, 3 und 5 von 17 wahren zurück, auf der lokalen Route zeigte es 0, 0 und 0 von 20 falschen und hielt 2, 2 und 2 von
+15 wahren zurück ([Evidenzseite](2026-12-26-reversed-meaning.md)).
+
 Die drei Aussagen aus Eintrag 10 zeigen das Muster: Die Zahlen stimmten, aber die Aussage ging über die Passage hinaus.
 Eine setzte zwei verschiedene Angaben gleich, eine liess eine Einschränkung weg, und eine machte aus zwei getrennten
 Angaben Ursache und Wirkung.
