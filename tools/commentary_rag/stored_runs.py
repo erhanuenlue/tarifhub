@@ -21,11 +21,13 @@ file says "LIVE" (it was live on 20 December), and a comparison run carries ``re
 other key and value is the file's. The date shown is the run's own.
 
 Approvals: a product answer is shown only while each of its commentary sentences is still approved
-in the approvals file in effect (``TARIFHUB_EVIDENCE_APPROVALS``, else the evidence folder's) as it was
+in the first approvals file (``TARIFHUB_EVIDENCE_APPROVALS``, else the evidence folder's) as it was
 that day: the same row ID, target, text (SHA-256), role, changes, segments and bridges. The sheet ID in
 the reference does not decide: it changed with PR #229 although no such row did. Otherwise the run is
-``withheld``. Where the approved rows of its question differ from those of that day in any of these,
-``approvals_changed`` says so.
+``withheld``. ``approvals_changed`` says where the approved rows of its question differ from those of
+that day in any of these. It reads the approvals in effect, both files joined as the evidence answer
+joins them (``analyst_api._evidence_approvals``; a file the variable names counts alone): since 24
+December Erhan reads the sentence of 1012.00 and 1745.00 as a description, no longer as a reason.
 
     python tools/commentary_rag/stored_runs.py pin       # writes stored-runs.json from the files
     python tools/commentary_rag/stored_runs.py fixture   # the console's offline fixtures
@@ -36,6 +38,7 @@ from __future__ import annotations
 import hashlib
 import json
 import sys
+from collections.abc import Callable, Mapping
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -46,7 +49,6 @@ import stored_shape
 
 REPO = Path(__file__).resolve().parents[2]
 FOLDER = REPO / "docs" / "evidence" / "2026-12-20-agent-live"
-APPROVALS = REPO / "docs" / "evidence" / "2026-12-20-evidence-answer" / "approvals.json"
 LIST = "stored-runs.json"
 SCHEMA = "stored-runs/1"
 RUN_SCHEMA = "stored-run/1"
@@ -57,6 +59,7 @@ ORIGIN = "GESPEICHERT"
 STEPS = ("answer", "search", "agent", "order")
 FIXTURE_CELLS = ("P04", "P05", "V01")  # what the console's offline journey opens
 CONSOLE = REPO / "apps" / "tarifguard" / "tests" / "fixtures" / "stored-runs"
+InEffect = Callable[[str], Mapping]  # from a comparison's key to the approvals in effect, all files joined
 
 
 class Unreadable(Exception):
@@ -268,7 +271,7 @@ def _comparison(files: _Files, cell: dict, manifest: dict, saved: dict) -> tuple
     return run, briefs
 
 
-def _row(files: _Files, manifest: dict | None, cell_id: str, approvals: Path) -> tuple[dict, dict | None]:
+def _row(files: _Files, manifest: dict | None, cell_id: str, approvals: Path, in_effect: InEffect) -> tuple[dict, dict | None]:
     """One run's row of the list and, when it is shown, what it serves."""
     row = {"cell": cell_id, "origin": ORIGIN, "state": "changed", "approvals_changed": False}
     cell = next((c for c in (manifest or {}).get("cells", []) if c["id"] == cell_id), None)
@@ -302,7 +305,8 @@ def _row(files: _Files, manifest: dict | None, cell_id: str, approvals: Path) ->
             day = _json(files.get(DAY))
             now = _in_effect(approvals)
             targets = _targets(answer["question"]["positions"])
-            row["approvals_changed"] = now is None or _approved(day["rows"], targets) != _approved(now["rows"], targets)
+            today = in_effect(answer["question"]["comparison_key"])["rows"]
+            row["approvals_changed"] = now is None or _approved(day["rows"], targets) != _approved(today, targets)
             if not _grants(bodies, day, now):
                 return row | {"state": "withheld"}, None
             served = {
@@ -341,20 +345,20 @@ def _manifest(files: _Files) -> dict | None:
     return None if data is None else _json(data)
 
 
-def listing(approvals: Path = APPROVALS) -> dict:
+def listing(approvals: Path, in_effect: InEffect) -> dict:
     """The twelve stored runs, each with its state and figures, in the manifest's order."""
     files = _Files()
     manifest = _manifest(files)
     order = [c["id"] for c in manifest["cells"]] if manifest else list(files.cells)
-    return {"schema": SCHEMA, "date": DATE, "runs": [_row(files, manifest, cell, approvals)[0] for cell in order]}
+    return {"schema": SCHEMA, "date": DATE, "runs": [_row(files, manifest, cell, approvals, in_effect)[0] for cell in order]}
 
 
-def run(cell: str, approvals: Path = APPROVALS) -> dict | None:
+def run(cell: str, approvals: Path, in_effect: InEffect) -> dict | None:
     """One stored run with what it serves, or None for a cell the list does not hold."""
     files = _Files()
     if cell not in files.cells:
         return None
-    row, served = _row(files, _manifest(files), cell, approvals)
+    row, served = _row(files, _manifest(files), cell, approvals, in_effect)
     return {"schema": RUN_SCHEMA, **row, "served": served}
 
 
@@ -366,10 +370,13 @@ def main(argv: list[str]) -> None:
     if argv == ["pin"]:
         (FOLDER / LIST).write_text(_dump(pinned()), encoding="utf-8")
     elif argv == ["fixture"]:
+        import analyst_api  # noqa: PLC0415 - the API imports this module
+
+        now = (analyst_api._stored_approvals(), analyst_api._evidence_approvals)
         CONSOLE.mkdir(parents=True, exist_ok=True)
-        (CONSOLE / "list.json").write_text(_dump(listing()), encoding="utf-8")
+        (CONSOLE / "list.json").write_text(_dump(listing(*now)), encoding="utf-8")
         for cell in FIXTURE_CELLS:
-            (CONSOLE / f"{cell}.json").write_text(_dump(run(cell)), encoding="utf-8")
+            (CONSOLE / f"{cell}.json").write_text(_dump(run(cell, *now)), encoding="utf-8")
     else:
         sys.exit(__doc__)
 

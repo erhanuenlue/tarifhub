@@ -127,8 +127,9 @@ export const ORDER_WAYS: { id: OrderWay; label: string }[] = [
   { id: "modell", label: "Modell ordnet" },
 ];
 
-/** Shown with every ordering the model was asked for: what the demo has not measured (checklist Z-39). */
-export const ORDER_NOT_EVALUATED =
-  "Nicht evaluiert: ob die Reihenfolge des Modells besser lesbar ist, ist nicht gemessen. Der Inhalt bleibt gleich.";
+/** Shown with every ordering the model was asked for: what the author's blind comparison found
+ * (docs/evidence/2026-12-26-model-order/result.json; a test holds the sentence to it). */
+export const ORDER_EVALUATION =
+  "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.";
 
 export const ORDER_UNREADABLE = "Reihenfolge nicht übernommen: die Antwort entspricht nicht dem Format evidence-order/1 oder ändert mehr als die Reihenfolge";

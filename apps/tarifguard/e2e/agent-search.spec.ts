@@ -100,7 +100,7 @@ test("the agent's search facts and cost fields, each cost its tokens at the rout
   await expect(facts.getByTestId("agent-searched-again")).toHaveText("ja, 2 Nachsuchen ausgeführt");
   await expect(facts.getByTestId("agent-requests")).toHaveText("2 von 2 erlaubten Suchaufträgen");
   await expect(facts.getByTestId("agent-not-evaluated")).toHaveText(
-    "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.",
+    "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und mit dem damaligen lokalen Modell Qwen3-4B in 0 von 18 Läufen für mehr Sätze alle Belege. Das neue lokale Modell Qwen3.5-9B erreichte das am 24. Dezember 2026 in 6 von 18 Läufen, mit denselben Fragen und mehr freigegebenen Sätzen. Die Belegantwort blieb in allen Läufen gleich.",
   );
   await expect(facts.getByTestId("agent-outcome")).toHaveText("Alle erlaubten Suchaufträge gebraucht");
   const searches = facts.getByTestId("agent-search");
@@ -193,7 +193,9 @@ test("asked to order, the page shows the order's origin and facts on the labelle
   await expect(facts).toHaveAttribute("data-status", "nothing_to_order");
   await expect(facts.getByTestId("order-origin")).toHaveText("Feste Reihenfolge (Code)");
   await expect(facts.getByTestId("order-status")).toHaveText("Nichts zu ordnen: feste Reihenfolge");
-  await expect(facts.getByTestId("order-not-evaluated")).toHaveText(/^Nicht evaluiert: /);
+  await expect(facts.getByTestId("order-evaluation")).toHaveText(
+    "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
+  );
   const labelled = await facts.evaluate((el) => {
     const surface = el.closest(".ai-content");
     return !!surface && getComputedStyle(surface, "::before").content.includes("AI-generated");

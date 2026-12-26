@@ -1,0 +1,31 @@
+{
+ "cells": 6,
+ "ordered": 4,
+ "total": {
+  "comparisons": 3,
+  "model": 2,
+  "same": 0,
+  "fixed": 1,
+  "undecided": 0,
+  "recognised": 2
+ },
+ "routes": {
+  "claude": {
+   "comparisons": 3,
+   "model": 2,
+   "same": 0,
+   "fixed": 1,
+   "undecided": 0,
+   "recognised": 2
+  },
+  "local": {
+   "comparisons": 1,
+   "model": 1,
+   "same": 0,
+   "fixed": 0,
+   "undecided": 0,
+   "recognised": 1
+  }
+ },
+ "reading": "model"
+}

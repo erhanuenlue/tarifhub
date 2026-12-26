@@ -251,9 +251,10 @@ export function usd(value: number): string {
   return "USD " + value.toFixed(6).replace(/0{1,4}$/, "");
 }
 
-/** Every search decision shows the fixed-order test result for six questions on both routes. */
+/** Every search decision shows the fixed-order test results for six questions: both routes on 21 December, the local
+ * route's new model on 24 December. Claude was not measured again. */
 export const AGENT_NOT_EVALUATED =
-  "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und lokal in 0 von 18 Läufen für mehr Sätze alle Belege, ohne die Belegantwort zu ändern.";
+  "Im Test vom 21. Dezember 2026 mit sechs Fragen und fester Reihenfolge fand der Agent mit Claude in 9 von 18 Läufen und mit dem damaligen lokalen Modell Qwen3-4B in 0 von 18 Läufen für mehr Sätze alle Belege. Das neue lokale Modell Qwen3.5-9B erreichte das am 24. Dezember 2026 in 6 von 18 Läufen, mit denselben Fragen und mehr freigegebenen Sätzen. Die Belegantwort blieb in allen Läufen gleich.";
 
 /** Shown in place of a response that is not of the schema "agent-search/1". */
 export const AGENT_UNREADABLE = "Suchentscheid nicht lesbar: er entspricht nicht dem Format agent-search/1 und wird nicht gezeigt";
