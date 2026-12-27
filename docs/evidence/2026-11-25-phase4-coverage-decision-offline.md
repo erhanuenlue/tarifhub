@@ -36,14 +36,14 @@ and verified the selected 19 mechanically at the freeze (311 checks, all passed)
 the cases or their gold before the freeze.
 
 Frozen with hashes, before any ranking of the selected cases and before D was implemented
-([freeze record](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/results/2026-11-25-phase4-freeze.json)):
+([freeze record](../../tools/commentary_rag/results/2026-11-25-phase4-freeze.json)):
 
 - the runner input, the private gold (expected statuses, required parts, equivalent evidence sets,
   gap definitions) and the decision record, all kept local;
-- the [condition contract](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/phase4/conditions.md):
+- the [condition contract](../../tools/commentary_rag/phase4/conditions.md):
   B fixed top 10 and C the Phase 3 agent unchanged; D's instruction, tool, answer format, checks and
   records verbatim, with synthetic examples;
-- the [rubric and thresholds](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/phase4/rubric-and-thresholds.md):
+- the [rubric and thresholds](../../tools/commentary_rag/phase4/rubric-and-thresholds.md):
   19 pairs; search opportunities counted from the evidence and the search capacity before each
   decision, the same way for C and D and never from D's own coverage record; justified gap checks
   kept apart; partly supported claims and incomplete repetitions defined in advance; thresholds T1

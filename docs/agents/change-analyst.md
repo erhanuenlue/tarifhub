@@ -413,7 +413,8 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
 - `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
   worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
   any model step it shows nothing of a model but keeps the place, and above an answer withheld whole it stands not at all. The block opts out of the browser's
-  scroll anchoring, so the answer stays where it is read when the order of a model arrives. Erhan approved the words: change none without asking him.
+  scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Known limit: someone who scrolled back up while the model
+  still orders sees it move down (101 px at 1280 px width), as before 27 December. Erhan approved the words: change none without asking him.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
   milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
 

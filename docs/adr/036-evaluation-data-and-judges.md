@@ -1,5 +1,11 @@
 # ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-037: The answer on the product page is built by code from checked evidence and approved sentences](037-evidence-answer.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted, with the limits below (2026-12-21: the scoring of Z4 by four model judges, measured against one human reference sample, as it was used in the protected run of 9 and 10 December 2026 and in the control of 11 December 2026; only astra meets the thresholds, against the author's ratings, and against the second person it has kappa 0.36; the points under Open for Erhan stay open; see Decision status. Written down on 2026-12-27; until then the status read Proposed, implemented and used, state on 2026-12-19) · Date: 2026-12-08, status 2026-12-21 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -138,3 +144,9 @@ Until then the status read: Proposed, implemented and used (state on 2026-12-19:
 - A retrieval score without a judge: whether the passages a variant was given contain the question's sources, by quote match in code. The run records hold the supplied passage keys; the match is not built.
 - Whether the freeze record's `shown_to` takes further readers of the material: the reviewing model session of `z4-primary-v1` is named in this ADR only, its record lists the author and the drafting model.
 - One sentence in `BEWERTUNGSANLEITUNG.md` for a question without required statements: whether supported context beside an abstention counts as an answer ("eine Auskunft").
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-037: The answer on the product page is built by code from checked evidence and approved sentences](037-evidence-answer.md)
+
+<!-- page-navigation-end:end -->
