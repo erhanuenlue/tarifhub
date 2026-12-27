@@ -66,13 +66,13 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `apps/` | erweitert | 267 | 52 | 31 | 184 | 143618 | 1125 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1034 | 4 | 2 | 1028 | 1242279 | 22 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `docs/` | erweitert | 1044 | 4 | 2 | 1038 | 1244186 | 22 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
 | `notebooks/` | neu | 149 | 0 | 0 | 149 | 113429 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
 | `tools/` | erweitert | 390 | 2 | 3 | 385 | 266188 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 11 | 1 | 6 | 4 | 607 | 143 |  |
-| **Summe** | | 2029 | 175 | 82 | 1772 | 1774013 | 1597 | |
+| Dateien im Wurzelverzeichnis | erweitert | 11 | 1 | 6 | 4 | 606 | 143 |  |
+| **Summe** | | 2039 | 175 | 82 | 1782 | 1775919 | 1597 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -97,7 +97,7 @@ Der Ablauf unter `.github/` läuft nur auf GitHub und ruft einige dieser Dateien
 
 | Gruppe | Dateien | Grund | Ort |
 |---|---:|---|---|
-| Dokumentation und Arbeitsmaterial der Basis | 159 | Gehört zur übernommenen Basis, nicht zur Projektarbeit. | `docs/` (3), `docs/adr/` (21), `docs/adr/legacy/` (9), `docs/arc42/` (14), `docs/brand/README.md`, `docs/cockpit/` (11), `docs/diagrams/` (9), `docs/evidence/` (5), `docs/img/diagrams/` (11), `docs/method/` (6), `docs/pitch/` (8), `docs/presentation/` (8), `knowledge/` (6), `prompts/` (21), `tools/` (3), `vault/` (19), ohne Namen (4) |
+| Dokumentation und Arbeitsmaterial der Basis | 159 | Gehört zur übernommenen Basis oder führt deren Unterlagen fort; die Projektarbeit steht in eigenen Seiten unter `docs/`. | `docs/` (3), `docs/adr/` (21), `docs/adr/legacy/` (9), `docs/arc42/` (14), `docs/brand/README.md`, `docs/cockpit/` (11), `docs/diagrams/` (9), `docs/evidence/` (5), `docs/img/diagrams/` (11), `docs/method/` (6), `docs/pitch/` (8), `docs/presentation/` (8), `knowledge/` (6), `prompts/` (21), `tools/` (3), `vault/` (19), ohne Namen (4) |
 | Skills, Einstellungen und Notizen der Programmieragenten | 46 | Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts. | `.claude/settings.json`, `.claude/skills/` (39), `LEARNINGS.md`, `apps/tarifguard/.claude/agent-memory/` (5) |
 | Nachweise früherer Läufe | 8 | Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde. | `docs/adr/022-locked-image-builds.md`, `docs/evidence/` (7) |
 | Hilfsskripte | 13 | Richten die Entwicklungsumgebung ein oder begleiten Sitzungen; weder das Produkt noch ein Test braucht sie. | `.graphifyignore`, `scripts/` (2), `tools/` (3), `tools/hooks/` (5), `tools/shipboard/` (2) |
