@@ -309,7 +309,7 @@ def test_the_brief_and_the_persisted_comparison_show_section_4_1_alike(medbg_api
 # The store's one setting: TARIFHUB_ANALYST_STORE_URL (a native start uses a SQLite file)
 # --------------------------------------------------------------------------- #
 
-FORMER_PARTS = (  # read by the removed Compose database only (until 2026-12-13)
+FORMER_PARTS = (  # read by the database of the removed standalone installation only (until 2026-12-13)
     "TARIFHUB_ANALYST_PG_HOST",
     "TARIFHUB_ANALYST_PG_USER",
     "TARIFHUB_ANALYST_PG_DB",

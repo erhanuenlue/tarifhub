@@ -1,6 +1,6 @@
 @AGENTS.md
 
-Claude Code only: reach for these project skills (`.claude/skills/`) by name.
+Claude Code only: reach for these project skills (`.claude/skills/`, on GitHub only) by name.
 
 - `grill-with-docs`: an open domain decision
 - `to-spec`, then `to-tickets`: larger work

@@ -15,9 +15,7 @@ The detectors are test_holdout's: its audit hook in this process and its sitecus
 child, here labelling the July folder ``july`` and the April folder ``april`` (the positive
 control: April's documents are seen read, in both processes).
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_edition_scope.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_edition_scope.py -q
 """
 
 from __future__ import annotations
