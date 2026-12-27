@@ -4,24 +4,29 @@
 Standard library only. External programs run where a file format needs one (git, gitleaks, tesseract,
 rsvg-convert, pdftotext, pdftoppm); a missing program is a finding, never a silent skip.
 
-    python3 tools/ffhs_copy.py build --commit origin/main --out ~/ffhs-abgabe/projektarbeit
+    python3 tools/ffhs_copy.py build --commit origin/main --out ~/ffhs-abgabe/projektarbeit [--originals <folder>]
     python3 tools/ffhs_copy.py check --dir ~/ffhs-abgabe/projektarbeit --commit origin/main
     python3 tools/ffhs_copy.py abgrenzung --check
     python3 tools/ffhs_copy.py abgrenzung --write
 
 `build` writes the tracked tree of the commit (git ls-tree and git cat-file: no export attribute and no
 ignored local file can change it) into a staging folder beside --out, runs every rule on it and renames
-it to --out only when no rule finds anything. `check` runs the same rules on a folder that already
+it to --out only when no rule finds anything. It adds the seven originals of the BAG that the product reads (ORIGINALS)
+and a notice on their source: from --originals, where they lie at the manifest's paths, or without it from the
+repository itself. It opens no other file there and fetches none. `check` runs the same rules on a folder that already
 exists. The report goes beside the folder, never into it, and names file, line and rule, never the text
 around a finding. Exit 0: no finding; 1: findings (build delivers nothing); 2: refused.
 
 Rules, by the id the report prints:
   excluded         the confirmed exclusions (EXCLUDE) are not in the copy, nor agent skills in any folder of it
+  originals        the seven originals are there with the SHA-256 that data/manifests/bag-al.json of the commit pins, and
+                   the notice beside them as this tool writes it; these eight files, by content, are all that the
+                   rules `protected` and `inventory` let pass under data/raw/
   protected        no environment file, local evaluation material, rater's sheet, ignored file, link or submodule
   inventory        path, content and executable bit of every file are the commit's, without the protected and excluded
                    paths; no file is missing and none is added
   secret-scan      the repository's own gitleaks scan (.gitleaks.toml, .gitleaksignore) over the folder and over the
-                   text of its notebook cells, PDF pages, archives and UTF-16 files
+                   text of its notebook cells, PDF pages, archives and UTF-16 files (of an original only the file itself)
   course-name      the earlier course's name, in any spelling, in no path, text, PDF, archive or picture
   container-tools  no word about the container tools the project left behind, in no path, text, PDF or picture
   inherited-docs   no documentation page or picture of the inherited base that the project did not rewrite or use
@@ -45,7 +50,10 @@ passing a folder it cannot compare.
 
 Limits: a GitHub address between ~~~ fences inside a notebook cell, or in an indented code block, is read as a
 link (no file of main holds one). OCR reads what tesseract reads, and the secret scan does not see that text.
-Compressed metadata inside a PDF is not read.
+Compressed metadata inside a PDF is not read. The pages of the seven originals are not searched, their bytes are compared.
+gitleaks skips some file names by its own default configuration (.svg, pictures, .bin, lock files, node_modules), so a
+key written as text in such a file passes here: search the finished folder once more under neutral file names (0.txt,
+1.txt ...) before the transfer.
 Accepted on 22 Dec 2026, each passes unseen: `from a import x_v2` counts for an x_v2.py beside the importing file.
 A bare file name counts in every folder the page links into. A link to a dated record folder covers a version mark
 directly inside it. A reference definition that only a picture or a link text names counts as a link to its page.
@@ -89,8 +97,10 @@ import urllib.parse
 import zipfile
 import zlib
 from pathlib import Path, PurePosixPath
+from typing import NamedTuple
 
 REPO = Path(__file__).resolve().parents[1]
+SKILLS = ".claude/skills"
 BASE = "530f850"
 BASE_FULL = "530f8501a288f8e99cb7480ace326d42bef9a9c8"
 SLIDES = "4_Uenlue_Erhan_Praesentation.pdf"
@@ -139,24 +149,85 @@ BASE_DOCS = (
         "freeze-line-boundary", "interface-contract-view", "loop-engineering", "model-effort-map", "quality-gates",
         "ship-pipeline")),
 )
+REMOVED_PAGES = ("docs/adr/022-locked-image-builds.md", "docs/evidence/2026-11-29-com" + "pose-loopback-smoke.md")
+RUN_RECORDS = tuple(f"docs/evidence/{page}.md" for page in (
+    "2026-10-27-al-manifest-import", "2026-12-02-change-analyst", "2026-12-03-change-analyst-import",
+    "2026-12-06-change-analyst-4700-real", "2026-12-12-local-agent-answer-4700", "2026-12-13-change-analyst-control-answer"))
+SESSION_FILES = (".claude/settings.json", "LEARNINGS.md", "apps/tarifguard/.claude/agent-memory")
+HELPERS = (
+    "tools/loop.sh", "tools/shipboard", "tools/hooks", ".graphifyignore", "tools/approval_telegram.py", "tools/switch_model.sh",
+    "scripts/setup-claude-code.sh", "scripts/bootstrap-github.sh",
+)
+COPY_TOOL = ("tools/ffhs_copy.py", "tools/test_ffhs_copy.py", "tools/submission_check.py")
+BASE_REMAINS = ("docs/adr/template.md", "docs/adr/.gitkeep", "docs/brand/README.md")
+LOGOS = tuple(f"docs/brand/assets/{name}.svg" for name in ("icon-app", "tarifguard-mark", "logo-mono", "logo-white"))
+# No page of the folder shows or links them (found by a script over the built folder, by path). Not here:
+# docs/img/change-analyst/, which the notebook's README links as a folder.
+PICTURES = (
+    *(f"docs/diagrams/{name}.svg" for name in (
+        "c4-component-ingestion", "c4-container", "c4-context", "er-data-model", "runtime-harmonise-freeze", "seq-review-freeze",
+        "seq-search-serving", "state-record-lifecycle", "use-cases")),
+    "docs/diagrams/c4-container.html", "docs/diagrams/four-layer-architecture.html",
+    *(f"docs/diagrams/{name}.{ending}" for name in ("agent-search-answer-loop", "commentary-pilot-components", "commentary-pilot-run")
+      for ending in ("html", "svg")),
+    "docs/img/com" + "pose-ps.png", "docs/img/eal_confidence_hist_2026-01-01.png", "docs/img/shipboard-overview.png",
+    "docs/img/sl_confidence_hist_2026-06-01.png",
+    "docs/img/console", "docs/img/diagrams",
+    "docs/img/change-analyst-4700", "docs/img/change-analyst-import", "docs/img/change-analyst-search-args",
+)
+VIEWER = "docs/diagrams/change-analyst-request-path.html"
 EXCLUDE = {
-    ".claude/skills": "agent skills of the inherited base, copied from a third party (Erhan, 12 Dec 2026)",
-    "docs/diagrams/change-analyst-request-path.html": "viewer page with embedded third-party code (issue #140, item 1)",
+    SKILLS: "agent skills of the inherited base, copied from a third party (Erhan, 12 Dec 2026)",
+    VIEWER: "viewer page with embedded third-party code (issue #140, item 1)",
     **dict.fromkeys(BASE_MATERIAL, _MATERIAL),
     **dict.fromkeys(BASE_DOCS, _BASE_DOCS),
-    "docs/adr/022-locked-image-builds.md": _REMOVED,
-    "docs/evidence/2026-11-29-com" + "pose-loopback-smoke.md": _REMOVED,
+    **dict.fromkeys(REMOVED_PAGES, _REMOVED),
+    **dict.fromkeys(RUN_RECORDS, "record of a run on the installation the project left behind (Erhan, 21 Dec 2026)"),
+    **dict.fromkeys(SESSION_FILES, "settings and notes of the development sessions (Erhan, 27 Dec 2026)"),
+    **dict.fromkeys(HELPERS, "helper script of the development, used by no product code and no test (Erhan, 27 Dec 2026)"),
+    **dict.fromkeys(COPY_TOOL, "builds and checks this folder from the repository's history (Erhan, 27 Dec 2026)"),
+    **dict.fromkeys(BASE_REMAINS, "remains of the base's documentation: a template, a placeholder, a brand guide (Erhan, 27 Dec 2026)"),
+    **dict.fromkeys(LOGOS, "a logo that no page, app or site of the folder loads from here (Erhan, 27 Dec 2026)"),
+    **dict.fromkeys(PICTURES, "a picture or drawing that no page of the folder shows or links (Erhan, 27 Dec 2026)"),
 }
+# The groups of "Nicht in diesem Ordner" in ABGRENZUNG.md: title, reason, entries. Every entry of EXCLUDE is in one.
+LEFT_BASE = "Dokumentation und Arbeitsmaterial der Basis"
+ABSENT = (
+    (LEFT_BASE, "Gehört zur übernommenen Basis, nicht zur Projektarbeit.", (*BASE_MATERIAL, *BASE_DOCS, *BASE_REMAINS)),
+    ("Skills, Einstellungen und Notizen der Programmieragenten", "Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts.",
+     (SKILLS, *SESSION_FILES)),
+    ("Nachweise früherer Läufe", "Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde.",
+     (*RUN_RECORDS, *REMOVED_PAGES)),
+    ("Hilfsskripte", "Richten die Entwicklungsumgebung ein oder begleiten Sitzungen; weder das Produkt noch ein Test braucht sie.", HELPERS),
+    ("Ungenutzte Bilder und Zeichnungen", "Keine Seite dieses Ordners zeigt oder verlinkt sie.", (*PICTURES, *LOGOS, VIEWER)),
+    ("Werkzeug, das diesen Ordner baut und prüft, mit Tests", "Arbeitet am Repository selbst: baut daraus diesen Ordner und prüft beide.", COPY_TOOL),
+)
+LEFT_LOCAL = ("Umgebungsdateien und lokale Dateien", "Können Zugangsdaten oder lokale Angaben enthalten; das Werkzeug öffnet sie nie.")
+LEFT_LINKS = ("Verweise und Untermodule", "Zeigen auf einen anderen Ort und tragen keinen eigenen Inhalt.")
 # D4: a version-marked name or an identical file stays while a file of the copy names it; the candidates rule
 # finds that use itself. An entry here covers what is used where it lies, without being named.
 KEEP = {
-    "tools/ffhs_copy.py": "the copy tool, named in Erhan's brief of 20 Dec 2026",
-    "tools/test_ffhs_copy.py": "the tests of the copy tool, same brief",
     "notebooks/z6-change-analyst/daten": "the notebook's inputs, read where they lie by the notebook and ausfuehren.py (D4, 21 Dec 2026)",
     "docs/evidence/*/measurement": "measurement snapshots inside a dated evidence folder (D4, 21 Dec 2026)",
+    "docs/evidence/2026-12-20-evidence-answer/rehearsal": "a numbered series of pictures, some of them identical (Erhan, 27 Dec 2026)",
+    "docs/img/change-analyst": "linked as a folder by the notebook's README, three of its pictures shown by the notebook from daten/bilder (rule of 27 Dec 2026: what a page links stays)",
     "apps/*/tsconfig.json": "compiler settings that each app's own `next build` reads (D4, 21 Dec 2026)",
     "apps/tarifguard/app/icon.svg": "the console's icon, which Next.js loads by this name (D4, 21 Dec 2026)",
 }
+
+# The seven documents of the BAG that the product reads (Erhan, 23 Dec 2026): copies for the university's GitLab only.
+# Their hashes, titles and addresses come from the manifest of the exported commit.
+MANIFEST = "data/manifests/bag-al.json"
+ORIGINALS = tuple(f"data/raw/bag/al/{name}" for name in (
+    "2026-01-01/Analysenliste per 1. Januar 2026_Excel-Format.xlsx",
+    "2026-01-01/Analysenliste per 1. Januar 2026.pdf",
+    "2026-01-01/Kommentar zu den \u00c4nderungen des Anh. 3 KLV per 01.01.26.pdf",
+    "2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+    "2026-07-01/Analysenliste per 1. Juli 2026.pdf",
+    "2026-07-01/Anhang 3 KLV AL \u00c4nderungen_01.07.2026.pdf",
+    "2026-07-01/Kommentar zu den \u00c4nderungen des Anh. 3 KLV per 01.07.26_final.pdf"))
+NOTICE = "data/raw/bag/al/QUELLE.md"
+RIGHTS = "docs/evidence/2026-12-03-z3-change-extractor.md"  # its section "Usage rights of the BAG texts"
 
 # --- the earlier course's name ---------------------------------------------------------------------
 # The name is never written out in this file: every pattern is joined from parts, so that no file of the
@@ -355,6 +426,8 @@ class Copy:
     commit: str
     _passages: dict = dataclasses.field(default_factory=dict)
     _base: dict[str, str] | None = None
+    _originals: list[Original] | None = None
+    _accepted: set[str] | None = None
 
     @classmethod
     def load(cls, root: Path, repo: Path, commit: str) -> Copy:
@@ -402,6 +475,18 @@ class Copy:
         if self._base is None:
             self._base = {path: sha for _, _, sha, path in tree(self.repo, BASE)}
         return self._base
+
+    def originals(self) -> list[Original]:
+        if self._originals is None:
+            self._originals = listed_originals(self.repo, self.commit) if self.commit else []
+        return self._originals
+
+    def accepted(self) -> set[str]:
+        """The originals and their notice, as far as the folder holds them with exactly the wanted bytes."""
+        if self._accepted is None:
+            wanted, here = original_digests(self.originals()), set(self.files)
+            self._accepted = {rel for rel, digest in wanted.items() if rel in here and hashlib.sha256(self.read(rel)).hexdigest() == digest}
+        return self._accepted
 
     def origin(self, rel: str) -> str:
         if rel not in self.base() or protected_reason(rel):
@@ -557,10 +642,102 @@ def export(repo: Path, commit: str, root: Path) -> tuple[list[Finding], dict[str
     return findings, excluded
 
 
+# --- the originals of the BAG -------------------------------------------------------------------------
+
+
+class Original(NamedTuple):
+    path: str
+    sha256: str
+    url: str
+    title: str
+    edition: str
+
+
+def listed_originals(repo: Path, commit: str) -> list[Original]:
+    """The documents of the editions in the commit's manifest; refused unless they are the seven of ORIGINALS. A commit
+    without the manifest has none (a finding of rule_originals)."""
+    stored = git(repo, "cat-file", "blob", f"{commit}:{MANIFEST}", check=False)
+    if not stored:
+        return []
+    try:
+        found = [Original(d["path"], d["sha256"], d["source_url"], d.get("title", ""), edition["effective_date"])
+                 for edition in json.loads(stored)["editions"] for d in edition["documents"]]
+    except (ValueError, KeyError, TypeError) as e:
+        raise Refused(f"{MANIFEST} of the commit cannot be read as a manifest ({type(e).__name__})") from e
+    if sorted(o.path for o in found) != sorted(ORIGINALS):
+        raise Refused(f"the editions of {MANIFEST} name other documents than the seven that Erhan decided on")
+    return found
+
+
+def original_digests(originals: list[Original]) -> dict[str, str]:
+    """Path -> SHA-256 of the originals and of the notice beside them."""
+    if not originals:
+        return {}
+    return {**{o.path: o.sha256 for o in originals}, NOTICE: hashlib.sha256(notice_text(originals).encode()).hexdigest()}
+
+
+MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
+
+
+def notice_text(originals: list[Original]) -> str:
+    up = "../" * NOTICE.count("/")
+    out = [
+        "# Quelle der Dateien in diesem Ordner",
+        "",
+        "Herausgeber der Dateien ist das Bundesamt für Gesundheit (BAG). Es sind unveränderte Kopien. Sie stehen nicht unter",
+        f"der MIT-Lizenz des Projekts ([LICENSE]({up}LICENSE)).",
+        "",
+        "Am 23. Dezember 2026 lieferten die Adressen unten genau diese Bytes. Massgebend ist die Fassung, die das BAG auf",
+        "seiner Website veröffentlicht.",
+        "",
+        "Die Beurteilung der Rechte an diesen Texten steht im Abschnitt «Usage rights of the BAG texts» von",
+        f"[{RIGHTS}]({up}{RIGHTS}#usage-rights-of-the-bag-texts).",
+    ]
+    for edition in sorted({o.edition for o in originals}):
+        day = datetime.date.fromisoformat(edition)
+        out += ["", f"## Ausgabe vom {day.day}. {MONTHS[day.month - 1]} {day.year}"]
+        for o in originals:
+            if o.edition == edition:
+                name = o.path.rsplit("/", 1)[-1]
+                out += ["", f"### {o.title or name}", "", f"- Datei: `{edition}/{name}`", f"- Adresse: <{o.url}>", f"- SHA-256: `{o.sha256}`"]
+    return "\n".join(out) + "\n"
+
+
+OTHER_BYTES = "other bytes than the manifest's SHA-256"
+
+
+def published(o: Original) -> str:
+    return f"the BAG publishes it at {o.url}"
+
+
+def take_originals(repo: Path, commit: str, source: Path, root: Path) -> list[Finding]:
+    """Copies the originals from the source folder into root and writes the notice. It opens the listed files only, and
+    copies no link and no other bytes than the pinned ones."""
+    found, originals = [], listed_originals(repo, commit)
+    for o in originals:
+        parts = PurePosixPath(o.path).parts
+        file, data = source.joinpath(*parts), b""
+        if any(source.joinpath(*parts[:n]).is_symlink() for n in range(1, len(parts) + 1)):
+            wrong = "a link, not a file"
+        elif not file.is_file():
+            wrong = "missing"
+        else:
+            data = file.read_bytes()
+            wrong = "" if hashlib.sha256(data).hexdigest() == o.sha256 else OTHER_BYTES
+        if wrong:
+            found.append(Finding("originals", o.path, 0, f"in the source folder: {wrong}; {published(o)}"))
+        else:
+            dest = safe_join(root, o.path)
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+    if originals:
+        dest = safe_join(root, NOTICE)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_bytes(notice_text(originals).encode())
+    return found
+
+
 # --- rules ------------------------------------------------------------------------------------------
-
-
-SKILLS = ".claude/skills"
 
 
 def rule_excluded(copy: Copy) -> list[Finding]:
@@ -572,14 +749,26 @@ def rule_excluded(copy: Copy) -> list[Finding]:
     ]
 
 
+def rule_originals(copy: Copy) -> list[Finding]:
+    """The originals and their notice, compared by SHA-256. A link in their place is no file of the folder: missing."""
+    originals = copy.originals()
+    if not originals:
+        return [Finding("originals", MANIFEST, 0, "not in the commit: the originals of the BAG cannot be compared")]
+    here, accepted = set(copy.files), copy.accepted()
+    found = [Finding("originals", o.path, 0, f"{OTHER_BYTES if o.path in here else 'missing'}; {published(o)}") for o in originals if o.path not in accepted]
+    if NOTICE not in accepted:
+        found.append(Finding("originals", NOTICE, 0, "not the notice this tool writes" if NOTICE in here else "missing: this tool writes it"))
+    return found
+
+
 def rule_inventory(copy: Copy) -> list[Finding]:
     """The folder holds the files of the commit and no other. Of a file's mode only the owner's executable bit counts:
-    a clone sets the others by the umask. The rules `excluded` and `protected` report what is left out here."""
+    a clone sets the others by the umask. The rules `excluded`, `protected` and `originals` report what is left out here."""
     def compared(rel: str) -> bool:
         return not protected_reason(rel) and not any(under(rel, prefix) for prefix in EXCLUDE)
 
     wanted = {path: (mode, sha) for mode, _, sha, path in tree(copy.repo, copy.commit) if compared(path)}
-    here = {rel for rel in copy.files if compared(rel)}
+    here = {rel for rel in copy.files if compared(rel)} - copy.accepted()
     found = [Finding("inventory", rel, 0, "missing in the folder") for rel in wanted.keys() - here]
     found += [Finding("inventory", rel, 0, "not in the commit") for rel in here - wanted.keys()]
     for rel in here & wanted.keys():
@@ -602,7 +791,8 @@ def rule_protected(copy: Copy) -> list[Finding]:
 
 
 def ignored(copy: Copy) -> list[str]:
-    """Files of the copy that its .gitignore files ignore, read by git in a scratch repository."""
+    """Files of the copy that its .gitignore files ignore, read by git in a scratch repository; the accepted originals
+    lie in an ignored folder on purpose."""
     if not copy.files:
         return []
     with tempfile.TemporaryDirectory() as scratch:
@@ -614,7 +804,7 @@ def ignored(copy: Copy) -> list[str]:
         )
     if proc.returncode not in (0, 1):
         raise Refused(f"git check-ignore: {proc.stderr.decode(errors='replace').strip()}")
-    return sorted(p for p in proc.stdout.decode().split("\0") if p)
+    return sorted(p for p in proc.stdout.decode().split("\0") if p and p not in copy.accepted())
 
 
 RASTER = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
@@ -644,13 +834,15 @@ class Passage:
 
 
 def passages(copy: Copy, programs: Programs) -> tuple[list[Passage], list[Finding]]:
-    """The texts of all files but the protected ones: paths, text, PDF pages, archives, notebooks, pictures."""
+    """The texts of all files but the protected ones and the accepted originals: paths, text, PDF pages, archives,
+    notebooks, pictures."""
     found: list[Passage] = []
     failed: list[Finding] = []
     pictures: list[Picture] = []
+    unsearched = copy.accepted() - {NOTICE}
     for rel in copy.files:
         found.append(Passage(rel, 0, "the path", rel, "path"))
-        if protected_reason(rel):
+        if protected_reason(rel) or rel in unsearched:
             continue
         data, ext = copy.read(rel), suffix(rel)
         text, archive = decode(data), archive_format(data)
@@ -1370,7 +1562,7 @@ def candidate_reason(segment: str) -> str:
     return ""
 
 
-OWN_FILES = {"tools/ffhs_copy.py", "tools/test_ffhs_copy.py", ABGRENZUNG}  # they name paths without using them
+OWN_FILES = {ABGRENZUNG}  # it names paths without using them
 IN_USE = "old-looking names and identical files that stay because the copy uses them (D4)"
 
 
@@ -1589,7 +1781,7 @@ def rule_abgrenzung(copy: Copy) -> list[Finding]:
 def run_rules(copy: Copy, programs: Programs, allow_missing_slides: bool) -> tuple[list[Finding], Notes]:
     notes = Notes()
     return (
-        rule_excluded(copy) + rule_protected(copy) + rule_inventory(copy) + rule_secret_scan(copy, programs) + rule_course_name(copy, programs)
+        rule_excluded(copy) + rule_originals(copy) + rule_protected(copy) + rule_inventory(copy) + rule_secret_scan(copy, programs) + rule_course_name(copy, programs)
         + rule_container_tools(copy, programs) + rule_inherited_docs(copy, notes) + rule_architecture(copy)
         + rule_file_view(copy, notes) + rule_links(copy, notes) + rule_readme(copy) + rule_candidates(copy, notes)
         + rule_slides(copy, allow_missing_slides) + rule_abgrenzung(copy)
@@ -1611,15 +1803,13 @@ DESCRIPTIONS = {
     "tools/": "Werkzeuge; darin der Change Analyst",
     "apps/tarifguard/": "Konsole; im Projekt die Seite `/change-analyst`",
     "services/ingestion/": "Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich",
-    "services/serving/": "Lese-API (REST, FHIR R4) mit der semantischen Suche",
+    "services/serving/": "Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an "
+                         "README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu",
     "services/mcp/": "MCP-Server mit lesenden Werkzeugen",
     "services/intelligence/": "TarifIQ, Regelprüfungen ohne Sprachmodell",
     "tools/bench/": "Messung der Antwortzeit der semantischen Suche",
     "tools/commentary_rag/": "Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung",
     "tools/search_eval/": "Auswertung der semantischen Suche",
-    "tools/ffhs_copy.py": "baut und prüft diese Kopie",
-    "tools/test_ffhs_copy.py": "Tests dazu",
-    "tools/submission_check.py": "prüft das Repository auf veraltete Aussagen",
 }
 # (folder, what the base brought) and (paths, text) of the project work. The links rule checks every path.
 TAKEN_OVER = (
@@ -1698,6 +1888,43 @@ def file_stats(repo: Path, commit: str, self_text: str | None) -> dict[str, tupl
     return stats
 
 
+def absent(repo: Path, commit: str) -> dict[str, list[str]]:
+    """Group of "Nicht in diesem Ordner" -> the tracked paths of the commit that the folder lacks; each is in one group."""
+    kept = copied(repo, commit)
+    groups: dict[str, list[str]] = {title: [] for title, *_ in (*ABSENT, LEFT_LOCAL, LEFT_LINKS)}
+    for _, _, _, path in tree(repo, commit):
+        if path not in kept:
+            named = next((title for title, _, entries in ABSENT if any(under(path, entry) for entry in entries)), LEFT_LINKS[0])
+            groups[LEFT_LOCAL[0] if protected_reason(path) else named].append(path)
+    return groups
+
+
+def places(paths: list[str]) -> str:
+    """Where the files of a group lie: the excluded folder, else the folder they stand in; a single file by its path. A
+    name that the rules refuse is counted, not spelled."""
+    by_place: dict[str, list[str]] = {}
+    for path in paths:
+        entry = next((e for e in EXCLUDE if under(path, e)), path)
+        folder = entry if entry != path else path.rpartition("/")[0]
+        by_place.setdefault(folder + "/" if folder else path, []).append(path)
+    shown, hidden = [], 0
+    for place, members in sorted(by_place.items()):
+        name = members[0] if len(members) == 1 else place
+        if names_course(name) or tool_hits(name):
+            hidden += len(members)
+        else:
+            shown.append(f"`{name}`" + (f" ({len(members)})" if len(members) > 1 else ""))
+    return ", ".join([*shown, *([f"ohne Namen ({hidden})"] if hidden else [])])
+
+
+def absent_table(repo: Path, commit: str) -> list[str]:
+    reasons = {title: reason for title, reason, *_ in (*ABSENT, LEFT_LOCAL, LEFT_LINKS)}
+    groups = {title: paths for title, paths in absent(repo, commit).items() if paths}
+    return ["| Gruppe | Dateien | Grund | Ort |", "|---|---:|---|---|",
+            *(f"| {title} | {len(paths)} | {reasons[title]} | {places(paths)} |" for title, paths in groups.items()),
+            f"| **Summe** | {sum(map(len, groups.values()))} | | |"]
+
+
 def top_key(path: str) -> str:
     return path.split("/", 1)[0] + "/" if "/" in path else ""
 
@@ -1747,7 +1974,8 @@ def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> st
         "# Abgrenzung: übernommene Basis und Projektarbeit",
         "",
         "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Die Zahlen sind aus git",
-        "abgeleitet; `python3 tools/ffhs_copy.py abgrenzung --check` prüft sie, `--write` schreibt die Datei neu.",
+        "abgeleitet; im Repository auf GitHub prüft `python3 tools/ffhs_copy.py abgrenzung --check` sie, `--write` schreibt",
+        "die Datei neu.",
         "",
         "## Die Grenze",
         "",
@@ -1774,16 +2002,27 @@ def abgrenzung_text(repo: Path, commit: str, self_text: str | None = None) -> st
         "Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile zählen nicht als Beitrag. Die Pull Requests und",
         "Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).",
         "",
+        "Im Ordner auf dem GitLab der Hochschule liegen zusätzlich acht Dateien unter `data/raw/bag/al/`: unveränderte Kopien",
+        "von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremdmaterial und hier nicht gezählt.",
+        "",
         *table("Ordner", rows(stats, top_key), total=True),
         "",
         "## Module unter `tools/`, `services/` und `apps/`",
         "",
         *table("Modul", rows(stats, module_key)),
         "",
+        "## Nicht in diesem Ordner",
+        "",
+        f"Das [Repository auf GitHub](https://github.com/{OWNER}/{PROJECT}), dessen Startseite hier [`README.md`](README.md) ist, enthält",
+        "auch Dateien, die dieser Ordner nicht enthält. «Ohne Namen» zählt Dateien, deren Namen hier nicht ausgeschrieben sind.",
+        "Der Ablauf unter `.github/` läuft nur auf GitHub und ruft einige dieser Dateien auf.",
+        "",
+        *absent_table(repo, commit),
+        "",
         "## Nachprüfen",
         "",
-        "Aus dem Wurzelverzeichnis eines vollständigen Klons; der zweite Befehl gibt die geänderten und neuen Dateien und",
-        "die Zeilen eines Ordners, hier von `services/mcp/`:",
+        "Aus dem Wurzelverzeichnis eines vollständigen Klons des Repositorys auf GitHub, wo das Werkzeug liegt; der zweite",
+        "Befehl gibt die geänderten und neuen Dateien und die Zeilen eines Ordners, hier von `services/mcp/`:",
         "",
         "```bash",
         "python3 tools/ffhs_copy.py abgrenzung --check --commit main",
@@ -1850,7 +2089,7 @@ def refuse_target(repo: Path, out: Path, report: Path) -> None:
 
 # The report is the work list: who has to act, then the rules in the order they are worked off.
 WORK = (
-    ("Stop: this must never leave the repository", ("excluded", "protected", "inventory", "secret-scan", "course-name")),
+    ("Stop: this must never leave the repository", ("excluded", "originals", "protected", "inventory", "secret-scan", "course-name")),
     ("For the document tickets", ("inherited-docs", "architecture", "file-view", "links", "readme", "container-tools")),
     ("For Erhan to decide", ("candidates",)),
     ("Shortly before the transfer", ("slides", "abgrenzung")),
@@ -1907,12 +2146,14 @@ def build(args: argparse.Namespace, programs: Programs) -> int:
     out = Path(args.out).expanduser().resolve()
     report = Path(args.report).expanduser().resolve() if args.report else out.with_name(out.name + ".findings.txt")
     refuse_target(repo, out, report)
+    source = Path(args.originals).expanduser().resolve() if args.originals else repo
     staging = Path(tempfile.mkdtemp(prefix=f".{out.name}.staging-", dir=out.parent))
     try:
         findings, excluded = export(repo, commit, staging)
+        findings += take_originals(repo, commit, source, staging)
         os.chmod(staging, 0o755)
         more, notes = run_rules(Copy.load(staging, repo, commit), programs, args.allow_missing_slides)
-        findings += more
+        findings += [f for f in more if f.rule != "originals" or f.path not in {g.path for g in findings if g.rule == "originals"}]
         text = render(findings, notes, header("build", commit, out, programs, excluded))
         report.write_text(text, encoding="utf-8")
         sys.stdout.write(text + f"report: {report}\n")
@@ -1976,6 +2217,7 @@ def main(argv: list[str] | None = None) -> int:
     b = sub.add_parser("build", help="export the commit into a new folder and check it")
     b.add_argument("--commit", required=True)
     b.add_argument("--out", required=True, help="the folder to create, outside the repository")
+    b.add_argument("--originals", help="the folder that holds the BAG's originals at the manifest's paths (default: the repository)")
     b.add_argument("--keep-rejected", action="store_true", help="keep a refused folder as <out>.rejected")
     c = sub.add_parser("check", help="check a folder that already exists")
     c.add_argument("--dir", required=True)
