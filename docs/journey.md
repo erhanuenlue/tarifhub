@@ -84,7 +84,7 @@ These are few answers and no series. One person judged them, who knew the change
 
 ### A larger local model, every changed position
 
-The local model runs on the author's own computer. On 15 December the project kept the small Qwen3-4B for a reason that was [already out of date](adr/033-local-models.md): the two points it held against the larger Qwen3.5-9B had been settled the day before. On 24 December the author decided to change to the larger one if it held [four limits fixed beforehand](evidence/2026-12-24-local-model-switch.md), on valid answers, time, memory and an unchanged product page. It held all four; a start with the model not yet loaded and the time with the second check were not tested there.
+The local model runs on the author's own computer. On 15 December the project kept the small Qwen3-4B for a reason that was [already out of date](adr/033-local-models.md): the two points it held against the larger Qwen3.5-9B had been settled the day before. On 24 December the author decided to change to the larger one if it held [four limits fixed beforehand](evidence/2026-12-24-local-model-switch.md), on valid answers, time, memory and unchanged answers on the product page. It held all four; a start with the model not yet loaded and the time with the second check were not tested there.
 
 That second check, on the comparison page, can only hold statements back. With the larger model it failed one of its rules: of 7 partly supported statements it let through 2, 1 and 2 in three passes, where one is allowed. It stays on, as he had fixed before. Which of the two models writes better supported statements was not compared.
 
