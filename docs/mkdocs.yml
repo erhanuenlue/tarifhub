@@ -9,8 +9,8 @@ docs_dir: .
 site_dir: ../site
 # The site shows the documentation of the project work. Out of it stay the documentation and the working material of the
 # inherited base (they remain in the repository), commands for agents, records of an installation that was removed on
-# 13 Dec 2026, sources of drawings, and raw data, which would make the site too large. A link to such a file leads to
-# the repository (tools/docs_hook.py).
+# 13 Dec 2026, sources of drawings, pictures and drawings that no page of the site shows or links, and raw data, which
+# would make the site too large. A link to such a file leads to the repository (tools/docs_hook.py).
 exclude_docs: |
   agents/
   arc42/
@@ -32,6 +32,7 @@ exclude_docs: |
   method/eigenstaendigkeit.md
   method/fazit.md
   method/journal.md
+  method/paired-run-preregistration.md
   evidence/2026-06-*.md
   evidence/2026-07-*.md
   evidence/2026-10-27-al-manifest-import.md
@@ -42,6 +43,32 @@ exclude_docs: |
   evidence/2026-12-12-local-agent-answer-4700.md
   evidence/2026-12-13-change-analyst-control-answer.md
   diagrams/change-analyst-request-path.html
+  diagrams/c4-component-ingestion.svg
+  diagrams/c4-container.svg
+  diagrams/c4-context.svg
+  diagrams/er-data-model.svg
+  diagrams/runtime-harmonise-freeze.svg
+  diagrams/seq-review-freeze.svg
+  diagrams/seq-search-serving.svg
+  diagrams/state-record-lifecycle.svg
+  diagrams/use-cases.svg
+  diagrams/c4-container.html
+  diagrams/four-layer-architecture.html
+  diagrams/agent-search-answer-loop.html
+  diagrams/agent-search-answer-loop.svg
+  diagrams/commentary-pilot-components.html
+  diagrams/commentary-pilot-components.svg
+  diagrams/commentary-pilot-run.html
+  diagrams/commentary-pilot-run.svg
+  img/*-ps.png
+  img/eal_confidence_hist_2026-01-01.png
+  img/shipboard-overview.png
+  img/sl_confidence_hist_2026-06-01.png
+  img/console/
+  img/diagrams/
+  img/change-analyst-4700/
+  img/change-analyst-import/
+  img/change-analyst-search-args/
   *.eraser
   *.json
   *.jsonl
@@ -89,6 +116,19 @@ markdown_extensions:
 # python3 tools/docs_navigation.py. A page without a title here shows its own heading.
 nav:
   - Contents: index.md
+  - Architecture:
+      - architecture/01-introduction-and-goals.md
+      - architecture/02-constraints-and-boundary.md
+      - architecture/03-context-and-scope.md
+      - architecture/04-solution-strategy.md
+      - architecture/05-building-block-view.md
+      - architecture/06-runtime-view.md
+      - architecture/07-deployment-view.md
+      - architecture/08-crosscutting-concepts.md
+      - architecture/09-architecture-decisions.md
+      - architecture/10-quality-and-evaluation.md
+      - architecture/11-risks-and-limits.md
+      - architecture/12-glossary.md
   - Decisions:
       - adr/README.md
       - adr/020-codex-seat-model-lifecycle.md
@@ -113,6 +153,7 @@ nav:
   - About the project work:
       - method/changes-since-interim-reports.md
       - method/research-on-open-problems.md
+      - journey.md
 
 hooks:
   - ../tools/docs_hook.py

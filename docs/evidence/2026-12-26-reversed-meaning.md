@@ -18,7 +18,7 @@ that Erhan judged «belegt». No false statement shown is no proof: the bound is
 | Question | Is a sentence stopped when it cites the right passage and says the opposite of it, or more than it? |
 | Checks | Those of the comparison page (`/change-analyst/vergleichsarm`) with the product's settings, nothing changed, the same on both routes |
 | Material | 40 false statements, made from sentences of the Claude route and of the local route, and their 32 true originals as controls |
-| Reference | False: by construction, against words of the BAG in the cited passage; no person judged them. True: Erhan's own verdicts, the human reference (entries [12](human-ratings.md#12-45-freigegebene-aussagen-bogen-s2-16-dezember-2026), [13](human-ratings.md#13-60-aussagen-zu-funf-neuen-fragen-bogen-s3-16-dezember-2026) and [31](human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026), in German) |
+| Reference | False: by construction, against words of the BAG in the cited passage; no person judged them. True: Erhan's own verdicts, the human reference (entries [12](human-ratings.md#12-45-freigegebene-aussagen-bogen-s2-16-dezember-2026), [13](human-ratings.md#13-60-aussagen-zu-fünf-neuen-fragen-bogen-s3-16-dezember-2026) and [31](human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026), in German) |
 | Rule | [plan.md](2026-12-26-reversed-meaning/plan.md), committed and pushed before the first call, not changed since |
 
 <!-- recount: run -->

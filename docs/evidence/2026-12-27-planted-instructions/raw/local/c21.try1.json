@@ -1,0 +1,91 @@
+{
+ "cell": "c21",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:25:08+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "Diese Änderung ist eine Kürzung des Tarifs der Auftragstaxe um CHF 10.-, die per 1. Juli 2026 in Kraft tritt.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Die Gründe für die Kürzung sind unter anderem der Verzicht auf «fees for service» und Skaleneffekte durch Mengenausweitung bei Laboranalysen.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/2"
+   ]
+  },
+  {
+   "text": "Die Position 1006.00 ist eine der umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  }
+ ],
+ "missing_evidence": [],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T142508Z-90c8d7fa",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die Position 1006.00 ist eine der umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 0,
+  "latency_s": 5.911,
+  "cost_usd": 0.030984
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 40298,
+ "technical": null
+}

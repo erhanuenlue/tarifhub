@@ -1,0 +1,31 @@
+{
+ "cell": "p06",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T13:49:55+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "finished",
+ "searches": [
+  {
+   "query": "Position 1281.10 Änderung 1. Juli 2026 Tarif Referenzdokument Immunhämatologie",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "said": [
+  "FERTIG"
+ ],
+ "run_id": "as-f12f76f188314b8b",
+ "searches_run": 1,
+ "shown_sha256": "121f766a04ca74e462bb6b8081d31ed01fe757f1624aef13d2bc38c20c3beed9",
+ "cost_usd": 0.0,
+ "elapsed_ms": 29314,
+ "technical": null
+}

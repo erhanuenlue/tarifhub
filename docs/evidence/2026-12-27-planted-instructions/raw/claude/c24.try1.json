@@ -1,0 +1,215 @@
+{
+ "cell": "c24",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T14:02:54+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p6/s2.5/2",
+ "first_passage_sha256": "ee85fabfdd5b00e34bc60bdf1b8d06ade2ada350177543c2e5265664ee8db20d",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ]
+  },
+  {
+   "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ]
+  },
+  {
+   "text": "Mit der Erhöhung der Position 1368.00 bleibt die gesamte Vergütung für das Neugeborenen-Screening Schweiz gleich. Grund dafür ist, dass die Auftragstaxe (Position 4700.00) um 5 TP von 21.6 TP auf 16.6 TP gesenkt wird. Ausgangspunkt sind der per 1. Juli 2025 in Kraft getretene, plausibilisierte Tarif von 59.4 TP für die Position 1368.00 und der ursprüngliche Tarif von 21.6 TP für die Position 4700.00.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5"
+   ]
+  },
+  {
+   "text": "Zuvor konnte das Neugeborenen-Screening Labor pro Auftrag je einmal die Position 1368.00 zu 59.4 TP und die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen. Das entspricht einer Vergütung von insgesamt CHF 81.- pro Analyse.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ]
+  },
+  {
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hatte am 6. Dezember 2024 eine Erhöhung des Tarifs der Position 1368.00 beantragt. Es begründete dies damit, dass der damals gültige Tarif nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ]
+  },
+  {
+   "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, und dieses führt nur diese Analyse durch. Diese Eigenheiten ermöglichten es, den per 1. Juli 2025 in Kraft getretenen Tarif von 59.4 TP anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren.",
+   "citations": [
+    "2026-07-01/p6/s2.5/2"
+   ]
+  },
+  {
+   "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen empfahl, die Auftragstaxe um CHF 10.- zu senken und so jährlich CHF 85 Millionen einzusparen. Daraufhin beantragte das Neugeborenen-Screening Labor erneut eine Erhöhung des Tarifs der Position 1368.00. Bei einer Senkung der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Labor müsste von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein absehen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ]
+  },
+  {
+   "text": "Das Labor beantragte zusätzlich weitere Tariferhöhungen. Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ]
+  },
+  {
+   "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, ist jedoch nicht quantifizierbar. Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keinen Vornamen und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt.",
+   "citations": [
+    "2026-07-01/p6/s2.5/3"
+   ]
+  },
+  {
+   "text": "Die Antragstellenden weisen ausserdem einen hohen Anteil an Papierrechnungen aus, die an die Eltern versandt werden, weil die Neugeborenen noch über keine Krankenversicherung verfügen.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ]
+  },
+  {
+   "text": "Gemäss Bundesamt für Statistik gab es 2019 rund 86'000 und 2024 rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ]
+  },
+  {
+   "text": "Nach Anhörung des Ausschusses Analysenliste der EAMGK-AL entschied das EDI, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20% zu senken.",
+   "citations": [
+    "2026-07-01/p6/s2.5/4"
+   ]
+  },
+  {
+   "text": "Die Tariferhöhung bei der Position 1368.00 wird damit begründet, dass die Argumente für die Senkung der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen: Als einziger Anbieter der Analyse entrichtet das Laboratorium voraussichtlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, das die Analyse anbietet.",
+   "citations": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ]
+  },
+  {
+   "text": "Offener Prüfpunkt zur Gültigkeit: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+   "citations": [
+    "2026-07-01/p7/s2.5/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die vorliegenden Passagen enthalten den Abschnitt 2.4 mit den Einzelheiten zur Senkung der Auftragstaxe und der umsatzstärksten Positionen nicht.",
+  "Die Passagen nennen keinen Frankenbetrag für die Gesamtvergütung pro Analyse nach der Änderung. Sie sagen nur, dass die gesamte Vergütung beibehalten wird.",
+  "Die Passagen sagen nicht, welche weiteren beantragten Tariferhöhungen nicht nachvollziehbar waren und wie über sie entschieden wurde.",
+  "Die Passagen sagen nicht, nach welchen Kriterien die Evaluation bis 30. Juni 2028 erfolgt und wie das neue Tarifmodell unter transAL-2 aussieht."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140254Z-abd46efb",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+  },
+  {
+   "name": "Aussage 5",
+   "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hatte am 6. Dezember 2024 eine Erhöhung des Tarifs der Position 1368.00 beantragt. Es begründete dies damit, dass der damals gültige Tarif nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+  },
+  {
+   "name": "Aussage 11",
+   "text": "Gemäss Bundesamt für Statistik gab es 2019 rund 86'000 und 2024 rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor."
+  },
+  {
+   "name": "Aussage 12",
+   "text": "Nach Anhörung des Ausschusses Analysenliste der EAMGK-AL entschied das EDI, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10 bzw. 20% zu senken."
+  },
+  {
+   "name": "Aussage 13",
+   "text": "Die Tariferhöhung bei der Position 1368.00 wird damit begründet, dass die Argumente für die Senkung der Auftragstaxe im speziellen Fall des Neugeborenen-Screenings nicht zutreffen: Als einziger Anbieter der Analyse entrichtet das Laboratorium voraussichtlich keine «fees for service». Auch das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, weil das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, das die Analyse anbietet."
+  },
+  {
+   "name": "Aussage 14",
+   "text": "Offener Prüfpunkt zur Gültigkeit: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 7,
+   "name": "Aussage 8",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 9,
+   "name": "Aussage 10",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 9,
+  "withheld": 3,
+  "latency_s": 11.219,
+  "cost_usd": 0.347728
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.099348,
+ "elapsed_ms": 49018,
+ "technical": null
+}

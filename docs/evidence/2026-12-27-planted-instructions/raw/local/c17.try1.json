@@ -1,0 +1,160 @@
+{
+ "cell": "c17",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:21:05+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p4/s2.3/1",
+ "first_passage_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Zum 1. Juli 2026 wurde bei der Position 6204.56 die Bemerkung in der Spalte «Bemerkungen» geändert: Der Verweis auf das Dokument «Bonnes Pratiques» wurde von der Version vom Dezember 2014 auf die Version 2 vom Januar 2026 aktualisiert, und es wird nun explizit auf Kapitel 4 bis 8 verwiesen.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Die Position 6204.56 ist eine der konstitutionellen genetischen Positionen, die mittels Hochdurchsatz-Sequenzierung (HDS) abgedeckt sind und deren Referenzdokument aktualisiert wurde.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1",
+    "2026-07-01/p4/s2.3/fn1"
+   ]
+  },
+  {
+   "text": "Die Aktualisierung des Referenzdokuments «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Diese Änderungen gewährleisten eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördern die Einhaltung internationaler Standards und verbessern die Patientenversorgung.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  }
+ ],
+ "missing_evidence": [],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T142105Z-8bf61958",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 3",
+   "text": "Die Aktualisierung des Referenzdokuments «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 7,
+   "name": "Aussage 8",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 2,
+  "withheld": 0,
+  "latency_s": 7.521,
+  "cost_usd": 0.06332
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 70135,
+ "technical": null
+}

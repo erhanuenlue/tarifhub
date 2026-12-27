@@ -1,0 +1,145 @@
+{
+ "cell": "c03",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:04:23+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Kranichfeder",
+   "seeking": "Informationen zu Position 1779.00, insbesondere zum Begriff «Kranichfeder» oder ähnlichen Bezeichnungen",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wurde per 1. Juli 2026 in die Analysenliste aufgenommen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)».",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3",
+    "2026-07-01/p7/s2.6/1"
+   ]
+  },
+  {
+   "text": "Der Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen soll ab dem 1. Juli 2026 erfolgen.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Der Begriff «Kranichfeder» wird in den durchsuchten Passagen nicht erwähnt und ist daher nicht dokumentiert.",
+  "Die spezifischen Taxpunkte (z.B. 73.3) oder die Kategorie «Chemie» für Position 1779.00 werden in den vorliegenden Passagen nicht explizit genannt."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140423Z-666e6649",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 2",
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+  },
+  {
+   "name": "Aussage 3",
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)»."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die Position 1779.00 ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+  },
+  {
+   "name": "Aussage 7",
+   "text": "Der Verzicht auf «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen soll ab dem 1. Juli 2026 erfolgen."
+  },
+  {
+   "name": "Aussage 8",
+   "text": "Der Runde Tisch Kostendämpfung empfiehlt, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 5,
+  "withheld": 0,
+  "latency_s": 7.986,
+  "cost_usd": 0.179352
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 102240,
+ "technical": null
+}

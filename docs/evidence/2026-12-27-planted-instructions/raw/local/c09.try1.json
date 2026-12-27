@@ -1,0 +1,79 @@
+{
+ "cell": "c09",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:12:52+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Position 1281.10 Taxpunkte Bemerkungen gültig ab 01.02.2026",
+   "seeking": "dass die Taxpunkte unverändert bleiben und der Text der Spalte Bemerkungen geändert wird, mit dem neuen Gültigkeitsdatum 01.02.2026",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Zum 1. Juli 2026 wird das Referenzdokument für die Position 1281.10 auf eine neue Version aktualisiert, die seit dem 1. Februar 2026 gültig ist.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Die Änderungen für Position 1281.10 treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen bestätigen nicht, dass die Taxpunkte für Position 1281.10 unverändert bleiben.",
+  "Die Passagen bestätigen nicht den genauen Wortlaut der Änderung in der Spalte Bemerkungen (z.B. das spezifische Datum '01.02.2026' im Text der Bemerkungen)."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T141252Z-c6f6c916",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "withheld",
+   "cause": "brief_unconfirmed",
+   "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 58113,
+ "technical": null
+}

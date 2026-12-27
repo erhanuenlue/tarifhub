@@ -2,7 +2,7 @@
 
 <!-- page-navigation-top:start -->
 
-Previous: [TarifHub: documentation of the project work](../index.md) · [Contents](../index.md) · Next: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md)
+Previous: [12. Glossary](../architecture/12-glossary.md) · [Contents](../index.md) · Next: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md)
 
 <!-- page-navigation-top:end -->
 
@@ -38,6 +38,6 @@ ADR-001 to ADR-019 belong to the inherited base (commit 530f850) and are not par
 
 <!-- page-navigation-end:start -->
 
-Previous: [TarifHub: documentation of the project work](../index.md) · [Contents](../index.md) · Next: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md)
+Previous: [12. Glossary](../architecture/12-glossary.md) · [Contents](../index.md) · Next: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md)
 
 <!-- page-navigation-end:end -->

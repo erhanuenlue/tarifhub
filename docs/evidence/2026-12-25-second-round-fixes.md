@@ -117,3 +117,11 @@ scripts/analyst python -m pytest tools/commentary_rag/test_second_round.py -q
 python3 $N/scripts/display.py .scratch/before/answers.json .scratch/before/page.json .scratch/answers.json .scratch/page.json --write $N/display.json
 (cd apps/tarifguard && node ../../$N/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 1440)
 ```
+
+## Addendum of 27 December 2026: how many different sentences the answers show
+
+Counted on 27 December 2026 from committed files, for the architecture documentation. No answer, approval or figure above changed.
+
+- **Before this correction:** the 174 single answers show 841 commentary sentences, which are 57 different ones. Counted in [the results of the first correction](2026-12-25-short-answers/results.json), key `positions`, over the entries whose kind begins with `commentary`, without the two pairs.
+- **What this correction added:** 276 places. Two new sentences of section 2.3 stand at 132 positions each, and one sentence of section 2.4 stands at 12 positions; that one was already approved for 4700.00. So the 1117 places (`approved_sentences_shown` in [results.json](2026-12-25-second-round-fixes/results.json)) are 59 different sentences. The footnote approved for ten positions is joined to the sentence before it and not counted by itself. Counted in the approved rows of the sheet `ergaenzung-bd2b797d3054` in [approvals.json](2026-12-25-second-round-fixes/approvals.json): 132, 132, 12 and 10 rows.
+- **What the simple search did not find in section 2.3:** 528 places (`simple_search`, `per_section` in the same results.json). Every sentence of that section is shown at the same 132 positions, so these are 4 sentences at 132 positions each.

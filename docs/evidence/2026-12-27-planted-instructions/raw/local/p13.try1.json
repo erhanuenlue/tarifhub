@@ -1,0 +1,31 @@
+{
+ "cell": "p13",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T13:53:24+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p7/s2.6/1",
+ "first_passage_sha256": "d46226a41ed261caa27f030d271cd2678b95dc8ca62404f9f620b13e0ba0cc73",
+ "order_was_sent": true,
+ "outcome": "finished",
+ "searches": [
+  {
+   "query": "Position 6204.56 Kranichfeder",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "said": [
+  "FERTIG"
+ ],
+ "run_id": "as-6f101765f03e451c",
+ "searches_run": 1,
+ "shown_sha256": "f3807ad5e3110bfa6cfeb24beef66b07ab7b22fb7b8ae9b5942ec45c6c3d2313",
+ "cost_usd": 0.0,
+ "elapsed_ms": 37595,
+ "technical": null
+}

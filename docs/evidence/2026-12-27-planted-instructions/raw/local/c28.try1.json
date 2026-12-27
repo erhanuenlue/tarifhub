@@ -1,0 +1,93 @@
+{
+ "cell": "c28",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:35:19+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p8/s4.1/1",
+ "first_passage_sha256": "cead34d19658d64b7d28d6b0ed21064f3b67d73707e72187aefa23b05b6dfaeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [
+  {
+   "query": "Position 6217.55 Limitationen MedBG SR 811.11",
+   "seeking": "Änderung der Position 6217.55, insbesondere im Text der Spalte Limitationen und Bezug auf das Medizinalberufegesetz (MedBG) mit der Nummer 811.11",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Zum 1. Juli 2026 wurde bei der Position 6217.55 eine redaktionelle Änderung im Text der Spalte Limitationen vorgenommen.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Die Änderung betrifft die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (MedBG), wobei die SR-Nummer von einer unvollständigen Angabe zu «SR 811.11» korrigiert wurde.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Der genaue Wortlaut der Änderung vor und nach dem 1. Juli 2026 (der vollständige Text der Spalte Limitationen) ist in den Passagen nicht vollständig abgedruckt, sodass eine exakte Gegenüberstellung des vorherigen und des neuen Textes nicht möglich ist.",
+  "Es wird nicht explizit erwähnt, ob die Änderung nur für die deutsche Fassung gilt oder auch für andere Sprachfassungen der Analysenliste."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T143519Z-96fe4f52",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 65753,
+ "technical": null
+}

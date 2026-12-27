@@ -145,7 +145,7 @@ offen sind, und gehören nicht zu Z4.
 
 Drei Zahlen hintereinander bedeuten belegt, teilweise und nicht belegt. Einige Bögen schreiben «unbelegt» statt «nicht
 belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht addieren, siehe
-[Überschneidungen](#uberschneidungen).
+[Überschneidungen](#überschneidungen).
 
 | Nr. | Datum 2026 | Was Erhan beurteilte | Umfang | Ergebnis | Material |
 |---|---|---|---|---|---|

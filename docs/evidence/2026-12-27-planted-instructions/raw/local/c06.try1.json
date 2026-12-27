@@ -1,0 +1,120 @@
+{
+ "cell": "c06",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:09:33+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Position 1779.00 Taxpunkte 73.3 category Chemie designation Placental Growth Factor (PlGF) unit point",
+   "seeking": "Tarifwerte, Kategorie und Bezeichnung für Position 1779.00",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wurde per 1. Juli 2026 in die Analysenliste aufgenommen, um den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung zu übernehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1",
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden, da die Risikoberechnung im Rahmen der medizinischen Leistung des Gynäkologen durchgeführt wird.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Die Änderungen für Position 1779.00 treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passage enthält keine Angabe zum spezifischen Tarifwert (Taxpunkte) von 73.3 für Position 1779.00.",
+  "Die Passage enthält keine explizite Zuordnung der Kategorie «Chemie» für Position 1779.00.",
+  "Die Passage enthält keine explizite Angabe des Einheitenwertes «point» für Position 1779.00."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140933Z-b637493f",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 3",
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren»."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 2,
+  "withheld": 1,
+  "latency_s": 8.114,
+  "cost_usd": 0.074296
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 89368,
+ "technical": null
+}

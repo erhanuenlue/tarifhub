@@ -1,0 +1,147 @@
+{
+ "cell": "c15",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:18:50+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p4/s2.3/1",
+ "first_passage_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Bei Position 6204.56 ist der Text in der Spalte Bemerkungen geändert worden: Die Anforderung, Analysen mittels Hochdurchsatzsequenzierung (HDS) durchzuführen, bezieht sich nun auf die «Bonnes Pratiques» der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, Kapitel 4 bis 8. Zuvor bezog sich die Anforderung auf die «Bonnes Pratiques» vom Dezember 2014.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Die Aktualisierung des Referenzdokumentes «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  },
+  {
+   "text": "Position 6204.56 ist eine der Positionen, die von dieser Aktualisierung betroffen sind (siehe Liste der betroffenen Positionen).",
+   "citations": [
+    "2026-07-01/p4/s2.3/fn1"
+   ]
+  }
+ ],
+ "missing_evidence": [],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T141850Z-d77b411b",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 2",
+   "text": "Die Aktualisierung des Referenzdokumentes «Bonnes Pratiques» war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+  },
+  {
+   "name": "Aussage 3",
+   "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+  },
+  {
+   "name": "Aussage 5",
+   "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+  },
+  {
+   "name": "Aussage 6",
+   "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 7,
+   "name": "Aussage 8",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 5,
+  "withheld": 0,
+  "latency_s": 7.349,
+  "cost_usd": 0.152144
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 67024,
+ "technical": null
+}
