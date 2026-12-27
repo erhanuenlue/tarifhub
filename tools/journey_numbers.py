@@ -283,8 +283,8 @@ def lines_chart(numbers: dict) -> str:
         "journey-lines", charts.claim(after["tests"] > .75 * after["code"], title),
         f"SIZE OF THE REPOSITORY · {day(numbers['until_time'], True)}".upper(),
         [charts.Panel("Lines in the repository", "blank lines and comments included", rows, [(t / top, f"{t:,}") for t in range(0, top + 1, 25_000)])],
-        "Code is the program with its services, the evaluation and the scripts beside the evidence pages. Documentation is every Markdown file, rating sheets included. "
-        "Data, notebooks, pictures and lock files are not counted. A line says nothing about quality.",
+        "Code is the program with its services, the evaluation and the scripts beside the evidence pages. Documentation is Markdown, rating sheets included. "
+        "Data, notebooks, pictures, lock files, third-party files and working material are not counted. A line says nothing about quality.",
         "tools/journey_numbers.json", ((charts.CONTEXT, "inherited base, 3 July 2026"), (charts.ACCENT, day(numbers["until_time"], True)))))
 
 

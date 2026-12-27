@@ -79,6 +79,12 @@ class JourneyNumbers(unittest.TestCase):
             with self.subTest(name):
                 self.assertEqual((journey.charts.OUT / f"{name}.svg").read_text(encoding="utf-8"), make(numbers))
 
+    def test_the_chart_of_the_lines_says_that_not_every_file_is_counted(self):
+        svg = journey.lines_chart(json.loads(journey.NUMBERS.read_text(encoding="utf-8")))
+        self.assertIsNone(journey.kind("docs/cockpit/README.md"))
+        self.assertNotIn("every Markdown file", svg)
+        self.assertIn("working material", svg)
+
     def test_without_transcripts_the_chart_shows_the_pull_requests_alone(self):
         numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8")) | {"sessions": None}
         self.assertNotIn("Coding sessions", journey.weeks_chart(numbers))
