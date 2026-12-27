@@ -1,12 +1,20 @@
 # Deployment view
 
+<!-- page-navigation-top:start -->
+
+Previous: [6. Runtime view](06-runtime-view.md) · [Contents](../index.md) · Next: [8. Crosscutting concepts](08-crosscutting-concepts.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says where the Change Analyst runs, which programs have to be started, where they keep their data and what they need from outside. It tells the three ways to start and what a first start does. The commands themselves stand in one place, [Change Analyst: commands, section Start](../agents/change-analyst.md#start).
 
 ## Processes on one Mac
 
 Everything runs on one computer, for one person, as ordinary programs started from a clone of the repository. There is no server elsewhere and no database service: the data lies in files. The drawing shows the programs, their ports and their files.
 
-<!-- drawing: native-deployment -->
+![After setup, only cloud models need a network](../diagrams/native-deployment.svg)
+
+*The native processes of the Change Analyst on one Mac with their ports on 127.0.0.1, their files and the two model services that are reached over the network. The console with mock data is a separate start without a model. State of 27 December 2026.*
 
 | Process | What it does | Started with | Port |
 |---|---|---|---|
@@ -43,7 +51,7 @@ There are three ways to start. They differ in which model answers when a step as
 | Needs Ollama | yes, with both models | yes, for the import | no |
 | Costs of the answering model | none | paid per call, held by a limit | none |
 
-**Default and demo are two different things.** The software starts on route A when nothing is set, because that route needs no key. The live demo uses route B, by Erhan's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026). Neither fact says that one route answers better. Results of the local models stand in chapter 10, "Local models".
+**Default and demo are two different things.** The software starts on route A when nothing is set, because that route needs no key. The live demo uses route B, by Erhan's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026). Neither fact says that one route answers better. Results of the local models stand in [chapter 10, "Local models"](10-quality-and-evaluation.md#local-models).
 
 **On the product page the answer is the same work of code on routes A and B.** No model writes it ([ADR-037](../adr/037-evidence-answer.md)). The route matters there only for «Agent» and «Modell ordnet».
 
@@ -176,3 +184,9 @@ The handbook is the exception because the product does not read it, and because 
 - [Run times and environment of 13 December 2026](../evidence/2026-12-13-demo-claude-runs.md)
 - [The switch of the local model, 24 December 2026](../evidence/2026-12-24-local-model-switch.md)
 - [Traces and the loading of the search model, 26 December 2026](../evidence/2026-12-26-model-traces/README.md)
+
+<!-- page-navigation-end:start -->
+
+Previous: [6. Runtime view](06-runtime-view.md) · [Contents](../index.md) · Next: [8. Crosscutting concepts](08-crosscutting-concepts.md)
+
+<!-- page-navigation-end:end -->

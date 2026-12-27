@@ -1,5 +1,11 @@
 # Context and scope
 
+<!-- page-navigation-top:start -->
+
+Previous: [2. Constraints and inherited base](02-constraints-and-boundary.md) · [Contents](../index.md) · Next: [4. Solution strategy](04-solution-strategy.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says who uses the Change Analyst, what it exchanges with whom, and where it stops. It names every neighbour outside the application and, for each step in which a model takes part, what leaves the machine. Where the parts run is told in the [deployment view](07-deployment-view.md).
 
 ## Users and neighbours
@@ -13,7 +19,9 @@ Two kinds of people use it:
 
 The drawing shows the Change Analyst between its users, the BAG, the model providers and the two parts of the inherited base it uses.
 
-<!-- drawing: context -->
+![The Change Analyst explains, it sets no tariff value](../diagrams/context.svg)
+
+*The Change Analyst between its reader, its author, the sources of the Swiss Federal Office of Public Health (BAG) and the model providers of both routes, on the records and the console of the inherited base. Two things stay outside: setting tariff values and legal advice. State of 27 December 2026.*
 
 | Neighbour | What the Change Analyst gets from it | What it gives to it |
 |---|---|---|
@@ -81,7 +89,7 @@ The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge
 
 **The search model stays local.** The model e5, which turns text into vectors for the search, runs inside the API and sends nothing.
 
-**The judges of the evaluation are not part of the application.** Four model judges scored the answers in the protected run of goal Z4: `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna` and `typesafe/jev-1.14.0` ([ADR-036](../adr/036-evaluation-data-and-judges.md)). They belong to the evaluation runs, which no page of the console starts. What they were measured against, and with what result, stands in chapter 10, "Frozen questions and model judges".
+**The judges of the evaluation are not part of the application.** Four model judges scored the answers in the protected run of goal Z4: `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna` and `typesafe/jev-1.14.0` ([ADR-036](../adr/036-evaluation-data-and-judges.md)). They belong to the evaluation runs, which no page of the console starts. What they were measured against, and with what result, stands in [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges).
 
 ## Interfaces
 
@@ -152,3 +160,9 @@ No page takes a question in free text. The fields take position numbers or filte
 - [Change Analyst: commands](../agents/change-analyst.md) and [environment variables](../agents/environment.md)
 - [Where the BAG's Excel file and its PDF differ](../evidence/2026-12-25-list-notices.md)
 - [Usage rights of the BAG texts](../evidence/2026-12-03-z3-change-extractor.md#usage-rights-of-the-bag-texts)
+
+<!-- page-navigation-end:start -->
+
+Previous: [2. Constraints and inherited base](02-constraints-and-boundary.md) · [Contents](../index.md) · Next: [4. Solution strategy](04-solution-strategy.md)
+
+<!-- page-navigation-end:end -->

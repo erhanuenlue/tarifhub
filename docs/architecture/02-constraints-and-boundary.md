@@ -1,5 +1,11 @@
 # Constraints and inherited base
 
+<!-- page-navigation-top:start -->
+
+Previous: [1. Introduction and goals](01-introduction-and-goals.md) · [Contents](../index.md) · Next: [3. Context and scope](03-context-and-scope.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter names the frame of the project work and the rules it had to keep. It then says what was taken over from an earlier platform, the inherited base, where the boundary to the project work lies, and how a reader checks that boundary. No other chapter describes the inherited base.
 
 ## Frame
@@ -88,3 +94,9 @@ git show 530f850:services/ingestion/src/tarifhub_ingest/ingestion/pipeline.py | 
 - The invariant, the freeze line and the hard rules: `AGENTS.md`
 - Steps of the project work with their pull requests and commits: [the project frame](../agents/cas-ai-engineering.md)
 - Decisions named in this chapter: [ADR-021](../adr/021-al-manifest-import.md), [ADR-026](../adr/026-commentary-evidence-search.md), [ADR-028](../adr/028-phase4-books.md), [ADR-030](../adr/030-change-analyst-api.md), [ADR-031](../adr/031-passage-index.md), [ADR-036](../adr/036-evaluation-data-and-judges.md)
+
+<!-- page-navigation-end:start -->
+
+Previous: [1. Introduction and goals](01-introduction-and-goals.md) · [Contents](../index.md) · Next: [3. Context and scope](03-context-and-scope.md)
+
+<!-- page-navigation-end:end -->

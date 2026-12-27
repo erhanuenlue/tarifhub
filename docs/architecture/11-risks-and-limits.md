@@ -1,5 +1,11 @@
 # Risks, limits and technical debt
 
+<!-- page-navigation-top:start -->
+
+Previous: [10. Quality requirements and evaluation](10-quality-and-evaluation.md) · [Contents](../index.md) · Next: [12. Glossary](12-glossary.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says what the results of [Quality requirements and evaluation](10-quality-and-evaluation.md) do not show, and what that means for somebody who uses TarifHub. Each entry names first what can go wrong for a user, then why, and links the record it rests on. The last section is an outlook, and nothing in it is planned.
 
 Two pages of the Change Analyst are kept apart throughout. On the product page code builds the answer from official values and from sentences of the BAG commentary that Erhan, the author of the project, approved. On the comparison arm a model writes the answer, and a release gate decides what is shown.
@@ -186,3 +192,9 @@ Evidence pages, by date:
 Method pages: [Changes since the interim reports](../method/changes-since-interim-reports.md), [Research on the open problems](../method/research-on-open-problems.md).
 
 Outside source, for the one sentence it stands beside and for nothing else: Sebastian Raschka, "Model Evaluation, Model Selection, and Algorithm Selection in Machine Learning", preprint, [arXiv 1811.12808v3](https://arxiv.org/abs/1811.12808), 2020. It is no measurement of this project.
+
+<!-- page-navigation-end:start -->
+
+Previous: [10. Quality requirements and evaluation](10-quality-and-evaluation.md) · [Contents](../index.md) · Next: [12. Glossary](12-glossary.md)
+
+<!-- page-navigation-end:end -->

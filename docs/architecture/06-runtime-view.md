@@ -1,5 +1,11 @@
 # Runtime view
 
+<!-- page-navigation-top:start -->
+
+Previous: [5. Building block view](05-building-block-view.md) · [Contents](../index.md) · Next: [7. Deployment view](07-deployment-view.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter follows the Change Analyst at work: how a change brief is built, how an answer comes about on each of its two pages, where a model may search and how often, how a new edition is imported from the browser, and how an evaluation run proceeds. The two answer paths are told apart in every section: on the product page code builds the answer, on the comparison arm a model writes it.
 
 ## Change brief for two editions
@@ -20,7 +26,9 @@ From an anchor the console opens the original: a page as an image with the marke
 
 On the product page `/change-analyst` the reader asks about one changed position, or a pair of positions, of one prepared comparison: the editions of 1 January and 1 July 2026. Code builds the answer, the evidence answer. No model writes, checks or releases anything in it ([ADR-037](../adr/037-evidence-answer.md)). The steps below show the path from the selection to the answer, with the two things a model may do beside it.
 
-<!-- drawing: answer-path -->
+![The answer is built by code, not written by a model](../diagrams/answer-path.svg)
+
+*On the product page /change-analyst, code builds the answer from the stored comparison, sentences the author approved and the official originals. The search record, the agent and the model order stand beside it and change no sentence. State of 27 December 2026.*
 
 ### From the selection to the answer
 
@@ -76,7 +84,9 @@ A position number that is not among the changed ones gets no evidence answer. Th
 
 On the comparison page `/change-analyst/vergleichsarm` the reader asks about one position of an imported comparison, or two together. Here a model writes the answer, and the release gate shows only the statements its checks confirm ([ADR-026](../adr/026-commentary-evidence-search.md), [ADR-030](../adr/030-change-analyst-api.md)). This is the earlier answer path, labelled «Modell schreibt (Vergleichsweg)».
 
-<!-- drawing: comparison-arm -->
+![A model writes, the gate shows only what is confirmed](../diagrams/comparison-arm.svg)
+
+*On the comparison page /change-analyst/vergleichsarm a model writes the answer from checked facts and the first passages. The release gate then checks each statement in up to five steps, shows what is confirmed and names the rest without its wording. State of 27 December 2026.*
 
 1. **Request.** The console starts a run (`POST /api/v1/agent-runs`). The provider is set on the server; the browser cannot choose it.
 2. **Lock and currency.** The holdout lock is checked as for a brief. A comparison of an earlier index is refused with "Vergleich veraltet", and passages that name a document the manifest no longer serves with "Passagen veraltet", both before any model call.
@@ -101,7 +111,9 @@ The gate fails closed: when a check is switched off, fails or does not answer, t
 
 A model may search in two places, and the limits differ. On the comparison arm they hold per attempt.
 
-<!-- drawing: search-loop -->
+![The agent may search again, but at most twice](../diagrams/search-loop.svg)
+
+*The agent reads the first passages, decides whether evidence is missing and may ask code for another search, at most twice. The table says how the loop ends and which limits hold on the comparison page and on the product page. State of 27 December 2026.*
 
 | | Product page, «Einfache Suche» | Product page, «Agent» | Comparison arm |
 |---|---|---|---|
@@ -139,7 +151,7 @@ After a complete import, a second import on unchanged files adds no record, pass
 
 **How good the reading is.** The reasons the section reader shows were compared with the author's judgement of ten changes on 24 December 2026, by a rule written before he judged. Of the 8 sentences the reader shows as a reason he confirmed 3, and of the 10 reasons he found it shows 3. This is a poor result. Its limits: ten changes judged by the author alone, one pair of editions, one model (`qwen3:4b-instruct-2507-q4_K_M` with the prompt `section-reader-4`), not blinded ([section reader](../evidence/2026-12-24-section-reader.md)). The reader is unchanged, because there is no second pair of editions to check a change on. On the comparison page the role is therefore called «Grund laut Modell», the status stays «Grund genannt», and one sentence gives the 3 of 8 beside the reading that was judged.
 
-What this means for a user: an error of the reader shows on the comparison page only, every sentence is verbatim and opens its place in the original, and no tariff value depends on it. The linked sentences also stand first among the passages the model of the comparison arm receives; what a wrong link changes there is not measured. The answers of the product page do not use this reader. chapter 10, "Section reader of the import" has the measurement.
+What this means for a user: an error of the reader shows on the comparison page only, every sentence is verbatim and opens its place in the original, and no tariff value depends on it. The linked sentences also stand first among the passages the model of the comparison arm receives; what a wrong link changes there is not measured. The answers of the product page do not use this reader. [Chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import) has the measurement.
 
 ## Evaluation run
 
@@ -154,7 +166,7 @@ The evaluation of the three variants of the Change Analyst (goal Z4) and of its 
 7. **Blind order.** The run itself returns counts and cost only. A packet for the human reference shows a question, its answer and the cited passages, and no variant, model or cost. The author rates a sample fixed by a seed, one answer per question, and his file is registered by SHA-256 before any comparison.
 8. **Report.** For a set that is not a development set, the report gives the verdicts, the scores per variant and each judge's agreement with the reference only with the registered reference file.
 
-The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. chapter 10, "Frozen questions and model judges" has the results, chapter 11, "Limits of the evidence" what they cannot show.
+The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. [Chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges) has the results, [chapter 11, "Limits of the evidence"](11-risks-and-limits.md#limits-of-the-evidence) what they cannot show.
 
 ## Sources
 
@@ -163,3 +175,9 @@ The judges are measured against the author's ratings. A specialist with tariff e
 - The comparison arm and its limits: [audit, in German](../evidence/2026-12-22-harness-audit.md), [position link](../evidence/2026-12-26-position-link.md)
 - The import: [demo runs](../evidence/2026-12-13-demo-claude-runs.md), [section reader](../evidence/2026-12-24-section-reader.md)
 - Commands, routes and the texts of the console: [Change Analyst: commands](../agents/change-analyst.md)
+
+<!-- page-navigation-end:start -->
+
+Previous: [5. Building block view](05-building-block-view.md) · [Contents](../index.md) · Next: [7. Deployment view](07-deployment-view.md)
+
+<!-- page-navigation-end:end -->

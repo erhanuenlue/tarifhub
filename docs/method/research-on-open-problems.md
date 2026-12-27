@@ -2,7 +2,7 @@
 
 <!-- page-navigation-top:start -->
 
-Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md)
+Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md) · Next: [Way of the project and lessons](../journey.md)
 
 <!-- page-navigation-top:end -->
 
@@ -216,6 +216,6 @@ The two software statements in section 1 were read in the source code: mlx-lm 0.
 
 <!-- page-navigation-end:start -->
 
-Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md)
+Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md) · Next: [Way of the project and lessons](../journey.md)
 
 <!-- page-navigation-end:end -->

@@ -1,12 +1,18 @@
 # Way of the project and lessons
 
+<!-- page-navigation-top:start -->
+
+Previous: [Research on the open problems](method/research-on-open-problems.md) · [Contents](index.md)
+
+<!-- page-navigation-top:end -->
+
 This page tells how the project got from a first search to an answer built by code. It gives numbers, turning points and lessons.
 
 ## What this page covers
 
 The Swiss Federal Office of Public Health (BAG) publishes a list of laboratory tests, each with a position number and a tariff, and a commentary on its changes. The project answers what changed for a position and why. On its product page code builds the answer; on a comparison page a model writes it.
 
-The project builds on the inherited base (commit 530f850), described in chapter 2, "Inherited base". This account ends with commit e493352e of 27 December 2026. The [project frame](agents/cas-ai-engineering.md) lists the pull requests, with its date.
+The project builds on the inherited base (commit 530f850), described in [chapter 2, "Inherited base"](architecture/02-constraints-and-boundary.md#inherited-base). This account ends with commit e493352e of 27 December 2026. The [project frame](agents/cas-ai-engineering.md) lists the pull requests, with its date.
 
 ## How the work was done
 
@@ -40,7 +46,7 @@ The sessions are counted from 27 November, because older transcripts are deleted
 
 Not counted are the tokens the models wrote, because the transcripts hold only a placeholder for them, the planning conversations and the independent reviewer's runs. The recorded runs leave out the evaluation of the frozen questions, the LoRA trainings, the model judges' calls and any unrecorded run.
 
-Many tokens, many lines and many tests prove no quality. What the product can do is measured in chapter 10.
+Many tokens, many lines and many tests prove no quality. What the product can do is measured in [chapter 10](architecture/10-quality-and-evaluation.md).
 
 ## Turning points
 
@@ -114,3 +120,9 @@ Code builds the line only between two positions named in the question (`tools/co
 - **Supported does not mean complete, and complete does not mean useful.** On 23 December [0 of 2 complete answers](evidence/human-ratings.md#nach-dem-zweiten-entscheid-zu-z48-und-z53) were useful.
 - **A verdict also depends on who reads.** Two people gave the same verdict on [14 of 20 answers](evidence/2026-12-26-second-rating/README.md).
 - **Check the reason for a decision against the measurements.** That of 15 December was out of date when written ([ADR-033](adr/033-local-models.md)).
+
+<!-- page-navigation-end:start -->
+
+Previous: [Research on the open problems](method/research-on-open-problems.md) · [Contents](index.md)
+
+<!-- page-navigation-end:end -->

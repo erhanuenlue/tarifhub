@@ -1,5 +1,11 @@
 # Crosscutting concepts
 
+<!-- page-navigation-top:start -->
+
+Previous: [7. Deployment view](07-deployment-view.md) · [Contents](../index.md) · Next: [9. Architecture decisions](09-architecture-decisions.md)
+
+<!-- page-navigation-top:end -->
+
 Some rules hold in more than one part of the Change Analyst. This chapter takes them one by one: what the rule is, where the code enforces it, and one example. Each rule says which of the two pages it is about: the product page, where code builds the answer, or the comparison page, where a model writes it (the comparison arm).
 
 ## Evidence model
@@ -96,7 +102,7 @@ Erhan approved sentences and forms for groups of positions, not each answer. The
 - «Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor»
 - «Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden»
 
-Whether an answer is complete is a separate judgement, made at the original. The page says so below the counts: «Das sagt nicht, ob die Antwort inhaltlich vollständig ist.» His judgements of whole answers stand in chapter 10, "Human ratings".
+Whether an answer is complete is a separate judgement, made at the original. The page says so below the counts: «Das sagt nicht, ob die Antwort inhaltlich vollständig ist.» His judgements of whole answers stand in [chapter 10, "Human ratings"](10-quality-and-evaluation.md#human-ratings).
 
 A **stored product answer** of 20 December 2026 is shown only while each of its sentences is approved as on the day of the run (`tools/commentary_rag/stored_runs.py`). Otherwise the list says «Zurückgehalten: ein Kommentarsatz dieses Laufs ist in der geltenden Freigabedatei nicht mehr so freigegeben wie am Tag des Laufs».
 
@@ -106,7 +112,7 @@ A **stored product answer** of 20 December 2026 is shown only while each of its 
 
 **The example that led to it.** Erhan judged ten answers as not complete, because sentences of section 2.3 of the commentary were missing. The omission was the project's, not his. The section has nine sentences, and four of them had never been offered to him for display, so he never refused them. The check of that day asked only for sentences that name a position number, and these name none: it reported nothing. A check that the author writes himself can be blind to what it does not ask.
 
-With the new rule the check walks through 1886 places, and none is open: 1146 are shown, 132 opened by a link, 367 decided and 241 listed with a reason ([second round](../evidence/2026-12-25-second-round-fixes.md)). It walks through quoted sections only, and that is a limit: chapter 11, "Limits of the evidence".
+With the new rule the check walks through 1886 places, and none is open: 1146 are shown, 132 opened by a link, 367 decided and 241 listed with a reason ([second round](../evidence/2026-12-25-second-round-fixes.md)). It walks through quoted sections only, and that is a limit: [chapter 11, "Limits of the evidence"](11-risks-and-limits.md#limits-of-the-evidence).
 
 ## What each check stops
 
@@ -126,12 +132,12 @@ The table follows the order in which the code decides:
 | Attribution | an explanation whose passages come from a section on another position, or whose subject is unclear | `tools/commentary_rag/attribution.py` | `foreign_reason` |
 
 - **A code-confirmed statement** needs no judge. The number guard reads it with the official line it was confirmed by, the second check is not asked about it, and the attribution leaves it as it is. If a judge reads it as contradicted, it is withheld all the same.
-- **The second check can only withhold.** It is switched on for both routes, and no request can change that. On the local route it stays on by Erhan's decision, which he fixed before the measurement of 24 December 2026. One of its rules failed there, so it is no passed measurement ([rules 4 and 5](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5)). The figures stand in chapter 10, "Release gate of the comparison arm".
+- **The second check can only withhold.** It is switched on for both routes, and no request can change that. On the local route it stays on by Erhan's decision, which he fixed before the measurement of 24 December 2026. One of its rules failed there, so it is no passed measurement ([rules 4 and 5](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5)). The figures stand in [chapter 10, "Release gate of the comparison arm"](10-quality-and-evaluation.md#release-gate-of-the-comparison-arm).
 - **The reason releases nothing.** Which reason a reader sees is chosen last. It says what a check could or could not confirm.
 
 **Example.** Both judges once confirmed a local model's statement that a passage "directly names" the date 1 July 2026. The date stands only in the title of the document, which the judges read with the passage. Since 15 December 2026 the number guard therefore accepts a number or a date only where the text of the cited passage prints it ([ADR-030](../adr/030-change-analyst-api.md), addendum of that day).
 
-The mark «bestätigt» (confirmed) is not a proof. The judges can agree on a wrong statement, and whether a cited passage really gives the asserted reason stays a documented limit: chapter 11, "Residual risks for a user".
+The mark «bestätigt» (confirmed) is not a proof. The judges can agree on a wrong statement, and whether a cited passage really gives the asserted reason stays a documented limit: [chapter 11, "Residual risks for a user"](11-risks-and-limits.md#residual-risks-for-a-user).
 
 **The line below a statement.** Under each shown statement of a new run that cites a passage, a grey line begins with «Zur Quelle, nicht zur Aussage: » and says where the cited section names the position asked about, or that the code does not find it there (`tools/commentary_rag/position_link.py`). The judges are not told that position, so the reader is. The line is about the source and confirms nothing: a false statement gets the line of the true one that cites the same passage ([position link](../evidence/2026-12-26-position-link.md)).
 
@@ -146,7 +152,7 @@ No model writes a sentence of the evidence answer, so there is no judge and no r
 | Coverage | a place of the commentary that names a changed position, or a sentence of a quoted section, that is neither shown nor accounted for | `tools/commentary_rag/evidence_coverage.py`, in the tests |
 | Independent script | an answer that does not agree with the official files | [oracle.py](../evidence/2026-12-25-second-round-fixes/scripts/oracle.py), by hand where the originals are |
 
-The independent script shares no code with the answer. It uses the Python standard library alone and reads the workbooks, the PDFs and the commentary itself. Its agreement shows that values, texts, places and approvals are right. It does not show that an answer is complete or useful. That was judged on a deliberate sample only, by the author alone, who builds the system. The results stand in chapter 10, "Answers of the product page".
+The independent script shares no code with the answer. It uses the Python standard library alone and reads the workbooks, the PDFs and the commentary itself. Its agreement shows that values, texts, places and approvals are right. It does not show that an answer is complete or useful. That was judged on a deliberate sample only, by the author alone, who builds the system. The results stand in [chapter 10, "Answers of the product page"](10-quality-and-evaluation.md#answers-of-the-product-page).
 
 ## Development, frozen and protected data
 
@@ -220,7 +226,7 @@ A trace shows one run step by step: which step ran when, for how long, and with 
 
 The spans of token counts and of generation calls hold the model, the tokens and the stop reason, but no text. When a step fails, the span keeps the kind of the error and leaves out its message, because a message can quote a question or a passage. **Where it is enforced:** `tools/commentary_rag/analyst_trace.py`, called from `tools/commentary_rag/analyst_api.py`. The decision text of [ADR-030](../adr/030-change-analyst-api.md) said that costs are never in a span; its addendum of 27 December 2026 corrects that, and the table above follows the addendum.
 
-**Example.** [Four runs of 26 December 2026](../evidence/2026-12-26-model-traces/README.md) are shown there call by call: one agent search on the product page and three answers on the comparison arm. That page says nothing about the quality of an answer and compares no routes. Its figures stand in chapter 10, "Cost, tokens and latency".
+**Example.** [Four runs of 26 December 2026](../evidence/2026-12-26-model-traces/README.md) are shown there call by call: one agent search on the product page and three answers on the comparison arm. That page says nothing about the quality of an answer and compares no routes. Its figures stand in [chapter 10, "Cost, tokens and latency"](10-quality-and-evaluation.md#cost-tokens-and-latency).
 
 ## Fail closed
 
@@ -270,7 +276,7 @@ The [invariant](02-constraints-and-boundary.md#constraints) says: no AI computes
 - **Values come from records.** Every official value of a change brief or an answer comes from the frozen records, and code compares the two editions. The position look-up beside an answer reads the tax points of a position from the workbook of the later edition, by code. Even where a model writes, on the comparison arm, the official change stands above its text as «Amtliche Änderung (aus dem Brief, nicht vom Modell)».
 - **The import runs without a key.** The browser starts an import, and the tariff values enter through the manifest import in a child process of their own. That process gets no `ANTHROPIC_API_KEY` and the stub embedder, which is no model, so no AI step can run there (`import_tariffs` in `tools/commentary_rag/edition_import.py`, [ADR-035](../adr/035-edition-import-section-reading.md)).
 - **The commentary tool lives outside the services.** Search, agent and answers stand in `tools/commentary_rag/` and not in `services/`, so the guard that keeps model clients out of the services did not have to be loosened ([ADR-025](../adr/025-commentary-retrieval.md)). The change brief reads the tariff records through a read-only connection.
-- **The section reader links sentences.** During the import a local model reads the commentary and answers with sentence numbers only. Code takes the quotes from the numbered sentences. No tariff value depends on this step, and the evidence answer does not use it: an error shows on the comparison page only. How often it is right was measured, with a poor result: chapter 10, "Section reader of the import".
+- **The section reader links sentences.** During the import a local model reads the commentary and answers with sentence numbers only. Code takes the quotes from the numbered sentences. No tariff value depends on this step, and the evidence answer does not use it: an error shows on the comparison page only. How often it is right was measured, with a poor result: [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
 - **On the product page no model writes, checks or releases anything.** With «Agent» a model decides whether to search again and with which words. With «Modell ordnet» it may reorder sentences of one position, or of the part on both positions, within one role. Neither changes which values, texts or sentences are shown ([ADR-037](../adr/037-evidence-answer.md)).
 
 **Example.** No commentary sentence names position 6107.35. Section 4.1 explains its change by content: a digit was missing, and SR 11.11 became SR 811.11. When the import's model links a sentence of that section to the change, code takes the quote, its page and its document from the numbered sentence. That the text changed comes from the two workbooks, and the tax points come from the frozen records.
@@ -302,3 +308,9 @@ Other pages:
 - [Change Analyst: start, routes, checks and stored runs](../agents/change-analyst.md)
 - [Environment variables](../agents/environment.md)
 - [Changes since the interim reports](../method/changes-since-interim-reports.md), row Z-24
+
+<!-- page-navigation-end:start -->
+
+Previous: [7. Deployment view](07-deployment-view.md) · [Contents](../index.md) · Next: [9. Architecture decisions](09-architecture-decisions.md)
+
+<!-- page-navigation-end:end -->

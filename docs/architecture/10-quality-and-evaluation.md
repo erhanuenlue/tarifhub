@@ -1,10 +1,16 @@
 # Quality requirements and evaluation
 
+<!-- page-navigation-top:start -->
+
+Previous: [9. Architecture decisions](09-architecture-decisions.md) · [Contents](../index.md) · Next: [11. Risks, limits and technical debt](11-risks-and-limits.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says how each part of the project work that uses a model was evaluated: what was asked, on which data, with which result and with which limit. Every figure is copied from the page linked beside it, with its denominator, its date and whether a model was really asked, and no figure is formed from two pages. What the results do not show, and what that means for a user, stands in [Risks, limits and technical debt](11-risks-and-limits.md).
 
 ## Quality goals and measures
 
-The project set itself seven goals, Z1 to Z7. This section says how each one is measured, on which data and by whom, and it gives the usual names of the measures. It holds a few figures to explain the measures; the results themselves stand in the sections that follow. The goals are defined in chapter 1, "Quality goals".
+The project set itself seven goals, Z1 to Z7. This section says how each one is measured, on which data and by whom, and it gives the usual names of the measures. It holds a few figures to explain the measures; the results themselves stand in the sections that follow. The goals are defined in [chapter 1, "Quality goals"](01-introduction-and-goals.md#quality-goals).
 
 Three names say where an answer comes from, and every result in this chapter belongs to one of them. On the **product page** (`/change-analyst`) code builds the answer, the evidence answer, from official values and from sentences of the BAG commentary that were approved one by one. On the **comparison arm** (`/change-analyst/vergleichsarm`) a model writes the answer, and a release gate decides which of its statements are shown. The **pilot** is the earlier program without a page (`tools/commentary_rag`), in which retrieval, cited answers and the agent were first built and measured. Erhan is Erhan Ünlü, the author of the project; where the text says "the author", the point is that the person who rates also builds the system.
 
@@ -26,7 +32,9 @@ What was planned for these goals and what was delivered instead is set side by s
 
 The drawing shows which part is judged on which data, and whether code, a model or a person judges it. It shows no result.
 
-<!-- drawing: evaluation -->
+![One of seven parts is judged on frozen test questions](../diagrams/evaluation.svg)
+
+*Seven parts of the project work, each with its data and with who judged it: code, a model, the author or a specialist with tariff experience. A ring marks whose labels, reasons or ratings the verdicts are compared with. Only the frozen questions are test data; the drawing shows the design and no result. State of 27 December 2026.*
 
 The same in words. "Development" means that the cases were open to the author while the system was built. "Frozen" means that a set was fixed before the first run on it.
 
@@ -41,7 +49,7 @@ The same in words. "Development" means that the cases were open to the author wh
 | LoRA experiment | development sentences, no test sentence | code, against labels; in the second data set Erhan checked every label |
 | Time, tokens and cost | the runs of the other parts | code, from the records |
 
-How the sets were kept apart is described in chapter 8, "Development, frozen and protected data", and the design of the evaluation in chapter 4, "Evaluation design". Who rated what, and how often, stands under [Human ratings](#human-ratings).
+How the sets were kept apart is described in [chapter 8, "Development, frozen and protected data"](08-crosscutting-concepts.md#development-frozen-and-protected-data), and the design of the evaluation in [chapter 4, "Evaluation design"](04-solution-strategy.md#evaluation-design). Who rated what, and how often, stands under [Human ratings](#human-ratings).
 
 ### The usual names of the measures
 
@@ -67,7 +75,7 @@ Notes to the table:
 
 ### Every place where a model works
 
-This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in chapter 4, "Model routes". On the product page no model writes, checks or releases a sentence.
+This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). On the product page no model writes, checks or releases a sentence.
 
 | Model step | Where it runs | Model | Evaluated | On what | Section |
 |---|---|---|---|---|---|
@@ -87,7 +95,7 @@ This table names each model step, where it runs and what it was evaluated on. Th
 | LoRA extractor | locally | adapters on `mlx-community/Qwen3-4B-Instruct-2507-4bit` | yes; not decidable | 17 development entries in 11 sentences, two data sets with three seeds each | [LoRA experiment](#lora-experiment) |
 | Reading of scanned pages | locally | Docling with RapidOCR (PP-OCRv6 German) and TableFormer; PaddleOCR-VL-1.6 beside it | measured, not implemented | four development pages, each also as an image without its text | none here; [ADR-032](../adr/032-intake-parser-routing.md) |
 
-A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: chapter 2, "Inherited base".
+A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: [chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base).
 
 ### Why there is no overall score
 
@@ -150,7 +158,7 @@ The reasons stand in the interim reports of the project, which are not in this r
 - **Passages of at most 256 tokens, one section on one page:** a citation is then exact to the page, and the embedding model reads at most 512 tokens (interim report 2 of 15 November 2026, Table 2).
 - **The fused ranking:** a position number such as 1368.00 has to be found by its characters, a paraphrase by its meaning, and interim report 1 had planned to join both. On the development cases the methods lay at most one case apart, so the choice was not switched afterwards to the best development result (interim report 2, Table 2).
 - **The first five passages:** this was the measure of interim report 1, and a short context stays checkable. The price was known: in development case D1 the evidence stood at ranks 6 and 7 (interim report 2, Table 2).
-- **The embedding model multilingual-e5:** interim report 1, section 4.2 (Table 4), planned it beside nomic-embed, and the inherited base already used it (chapter 2, "Inherited base"). No page compares it with another embedding model.
+- **The embedding model multilingual-e5:** interim report 1, section 4.2 (Table 4), planned it beside nomic-embed, and the inherited base already used it ([chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base)). No page compares it with another embedding model.
 
 What was changed against the plan stands on the page [Changes since the interim reports](../method/changes-since-interim-reports.md), row "PostgreSQL with pgvector (Supabase), BM25, multilingual-e5 or nomic-embed, a reranker".
 
@@ -195,7 +203,7 @@ This was a live run of the pilot over the Claude API, with `claude-opus-5-5`: on
 
 Source: [human review of 15 November](../evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15), also entry 1 of [the ratings page](../evidence/human-ratings.md). The run cost USD 1.930804, calculated from the reported usage and not compared with an invoice.
 
-All five missing facts belong to D1. Its two evidence passages stood at ranks 6 and 7, so the model never received them. It answered `insufficient_evidence`, which was justified and still left the question open. This case is the reason why [ADR-026](../adr/026-commentary-evidence-search.md) lets a model search again within fixed bounds (chapter 4, "Agent").
+All five missing facts belong to D1. Its two evidence passages stood at ranks 6 and 7, so the model never received them. It answered `insufficient_evidence`, which was justified and still left the question open. This case is the reason why [ADR-026](../adr/026-commentary-evidence-search.md) lets a model search again within fixed bounds ([chapter 4, "Agent"](04-solution-strategy.md#agent)).
 
 **What this does not show:** an accuracy. There was one rater, who builds the system and knew the cases, one run for each case and no unseen question. Supported does not mean relevant: 21 of the 48 statements were only partly relevant or not relevant, 10 of them in D1 ([limits](../evidence/2026-11-15-commentary-generation.md#remaining-limitations)).
 
@@ -262,7 +270,7 @@ The zero with the filter is by design, because other editions are not searched a
 
 The question was whether a model that may search a second time finds evidence that one fixed search misses. In the pilot, the agent got the overall verdict "yes" on all five cases of the main comparison, a fixed search with ten passages on four and one with five passages on three; five cases with one run each are an observation, not a success rate.
 
-This section covers the pilot in `tools/commentary_rag` in its third phase, November 2026, before there was a page for users. A passage is a piece of the commentary, at most 256 tokens long, that the search returns. With fixed retrieval, the program searches once and sends the best five or ten passages (top 5, top 10) to the model, which answers in one call. The agent starts from the same first five passages and may ask for more: in the pilot at most two further searches, three model calls and ten passages in one run, and all these bounds are set in code ([ADR-026](../adr/026-commentary-evidence-search.md)). How the agent works is described in chapter 4, "Agent".
+This section covers the pilot in `tools/commentary_rag` in its third phase, November 2026, before there was a page for users. A passage is a piece of the commentary, at most 256 tokens long, that the search returns. With fixed retrieval, the program searches once and sends the best five or ten passages (top 5, top 10) to the model, which answers in one call. The agent starts from the same first five passages and may ask for more: in the pilot at most two further searches, three model calls and ten passages in one run, and all these bounds are set in code ([ADR-026](../adr/026-commentary-evidence-search.md)). How the agent works is described in [chapter 4, "Agent"](04-solution-strategy.md#agent).
 
 All runs of this section are live, on the Claude API with `claude-opus-5-5` at effort `max`. The passages came from the pilot's hybrid ranking, which fuses a word search (BM25) with a search by meaning (vectors of `intfloat/multilingual-e5-large`); the run records name sentence-transformers 5.6.1 and transformers 5.11.0.
 
@@ -475,7 +483,7 @@ The 48 rankings of the first retrieval record were computed again and came out t
 
 Can a small language model on the author's own computer learn to turn a sentence of the BAG commentary into a structured change record? Two questions were asked about this, and neither is decidable on the material at hand: whether a trained adapter extracts more than the model without one (hypothesis H2 of goal Z3), and whether training on labels corrected by hand (data set V2) helps compared with labels derived by rules (data set V1).
 
-The experiment is separate from the product. The extractor computes no tariff value, writes no database and changes no frozen record ([ADR-034](../adr/034-change-extractor.md)); no answer of the product page or of the comparison arm uses it. Its place beside the product is described in chapter 4, "LoRA beside the product", and its parts in chapter 5, "Experiment outside the answer path".
+The experiment is separate from the product. The extractor computes no tariff value, writes no database and changes no frozen record ([ADR-034](../adr/034-change-extractor.md)); no answer of the product page or of the comparison arm uses it. Its place beside the product is described in [chapter 4, "LoRA beside the product"](04-solution-strategy.md#lora-beside-the-product), and its parts in [chapter 5, "Experiment outside the answer path"](05-building-block-view.md#experiment-outside-the-answer-path).
 
 ### Task, model and settings
 
@@ -827,7 +835,7 @@ On the product page, code builds the evidence answer from official values and fr
 - **«Agent»:** a model sees the same ten passages and may ask for up to two further searches of ten passages each, with words of its own choice.
 - **«Modell ordnet» (the model orders):** an option beside both. A model may reorder the sentences that stand under the same heading. It cannot change, drop or add one.
 
-What the page does with these passages is described in chapter 6, "A question on the product page".
+What the page does with these passages is described in [chapter 6, "A question on the product page"](06-runtime-view.md#a-question-on-the-product-page).
 
 Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two.
 
@@ -945,7 +953,7 @@ On the comparison arm a model writes the answer, and a release gate decides whic
 
 ### What the gate consists of
 
-One function decides, and one objection withholds a statement (chapter 4, "Comparison arm"; chapter 8, "What each check stops"):
+One function decides, and one objection withholds a statement ([chapter 4, "Comparison arm"](04-solution-strategy.md#comparison-arm); [chapter 8, "What each check stops"](08-crosscutting-concepts.md#what-each-check-stops)):
 
 - **Code** compares numbers, positions and sections with the official change. It cannot read what a sentence means.
 - **The source check** asks two models whether the cited passages state the statement: luna (`gpt-6-luna`) and astra (`gpt-6.3-astra`, low effort). Each gives a value, and both have to reach 0.9.
@@ -1049,7 +1057,7 @@ Since 26 December 2026 a new run of the comparison arm shows a grey line below e
 
 The question was whether the sentences that a local model links to a change as its reason are the reason a person finds. The result is poor: of the 8 sentences the section reader shows as a reason for ten changes, Erhan confirmed 3, and of the 10 reasons he found, the reader shows 3.
 
-**What the section reader is.** When an edition is imported, a local model reads the BAG commentary section by section and links its sentences to the official changes. It answers with sentence numbers only, and code copies the sentences and checks every link ([ADR-035](../adr/035-edition-import-section-reading.md)). The result appears on the comparison page. The product page does not use it. The import is described in chapter 5, "Edition comparison and import".
+**What the section reader is.** When an edition is imported, a local model reads the BAG commentary section by section and links its sentences to the official changes. It answers with sentence numbers only, and code copies the sentences and checks every link ([ADR-035](../adr/035-edition-import-section-reading.md)). The result appears on the comparison page. The product page does not use it. The import is described in [chapter 5, "Edition comparison and import"](05-building-block-view.md#edition-comparison-and-import).
 
 **Data.** Ten changes from one comparison, January to July 2026, and the commentary of 1 July 2026: 118 pairs of a sentence and a change, on 46 different sentences. This is development data. Erhan judged alone on 24 December 2026, by a [rule](../evidence/2026-12-24-section-reader/rule.md) written before his first answer. The sheet showed every numbered sentence of one section per change, and neither the reader's answers nor his earlier decisions. The reader's side is the reading stored with the comparison.
 
@@ -1090,7 +1098,7 @@ The labels are held in `apps/tarifguard/lib/analyst.ts`, the sentence in `apps/t
 
 The question was whether a larger local model may take the place of the first one, Qwen3-4B. In the comparison of 13 and 14 December 2026 it did not, and Qwen3-4B stayed. On 24 December 2026 the local route changed to Qwen3.5-9B, because that model held four limits fixed before the first counted run. The older rule would still not have let it pass.
 
-A local model runs on the project's own computer, through the model server Ollama, and costs no API fee. The Claude API with `claude-opus-5-5` is the main path of the live demo, as Erhan decided on 12 December 2026. The default of the software is the local route when nothing is set, because that route needs no key ([ADR-033](../adr/033-local-models.md)). The two routes are described in chapter 4, "Model routes". Nothing in this section compares a local model with Claude: the capped reference run with Claude that ADR-033 names is not recorded.
+A local model runs on the project's own computer, through the model server Ollama, and costs no API fee. The Claude API with `claude-opus-5-5` is the main path of the live demo, as Erhan decided on 12 December 2026. The default of the software is the local route when nothing is set, because that route needs no key ([ADR-033](../adr/033-local-models.md)). The two routes are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). Nothing in this section compares a local model with Claude: the capped reference run with Claude that ADR-033 names is not recorded.
 
 ### Which model each place asks
 
@@ -1265,7 +1273,7 @@ The pilot ran from the command line, with `claude-opus-5-5` at effort `max`.
 
 The cost figures come from the project's own ledgers, with one exception: the checks of the comparison page of 20 December 2026, USD 0.920151 for the four answers, stand in no ledger. That figure comes from the records of the runs.
 
-Not every answer has a trace. Each answer a model writes on the comparison page is one trace, and so is each ad-hoc brief, the summary of the official changes that code builds for chosen positions. The evidence answer of the product page has none, because no model writes it. The search decision of "Agent" and the ordering by a model beside it have one each. Traces are written only when a receiver for them is set. None was set for the runs of 20 and 21 December 2026, and the traces of the Z4 runs are not in the repository. How a trace is built is described in chapter 8, "Tracing", and how a spending limit works in chapter 8, "Books and spending protection".
+Not every answer has a trace. Each answer a model writes on the comparison page is one trace, and so is each ad-hoc brief, the summary of the official changes that code builds for chosen positions. The evidence answer of the product page has none, because no model writes it. The search decision of "Agent" and the ordering by a model beside it have one each. Traces are written only when a receiver for them is set. None was set for the runs of 20 and 21 December 2026, and the traces of the Z4 runs are not in the repository. How a trace is built is described in [chapter 8, "Tracing"](08-crosscutting-concepts.md#tracing), and how a spending limit works in [chapter 8, "Books and spending protection"](08-crosscutting-concepts.md#books-and-spending-protection).
 
 ### What these figures do not show
 
@@ -1430,7 +1438,7 @@ Three words say where an answer of a model comes from. Tests use the first two.
 | Replay | an answer that was recorded earlier is read again from a file, no model is called | the tests, and the stored runs, whose chip reads «gespeicherte Antwort (Wiedergabe)» (stored answer, replayed) |
 | Live | a real model is asked during the run | the measured runs on the evidence pages, never the offline tests |
 
-The API of the Change Analyst has no mock setting: it accepts only a local model or Claude. More on this is in chapter 8, "Mock, replay and live".
+The API of the Change Analyst has no mock setting: it accepts only a local model or Claude. More on this is in [chapter 8, "Mock, replay and live"](08-crosscutting-concepts.md#mock-replay-and-live).
 
 ### No model on the path of a tariff value
 
@@ -1565,3 +1573,9 @@ Outside sources. Each stands for the one sentence it is quoted beside and for no
 - Sebastian Raschka, "Practical Tips for Finetuning LLMs Using LoRA (Low-Rank Adaptation)", 19 November 2023, [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms), question 3.
 - Bharani Subramaniam and Martin Fowler, "Emerging Patterns in Building GenAI Products", 25 February 2025, [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/), a report of experience.
 - Nir Diamant, [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) on GitHub, notebook "End-to-End RAG Evaluation", file evaluation/end-2-end_rag_evaluation.ipynb at commit 2fd7bd0.
+
+<!-- page-navigation-end:start -->
+
+Previous: [9. Architecture decisions](09-architecture-decisions.md) · [Contents](../index.md) · Next: [11. Risks, limits and technical debt](11-risks-and-limits.md)
+
+<!-- page-navigation-end:end -->

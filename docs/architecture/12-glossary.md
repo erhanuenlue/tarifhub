@@ -1,5 +1,11 @@
 # Glossary
 
+<!-- page-navigation-top:start -->
+
+Previous: [11. Risks, limits and technical debt](11-risks-and-limits.md) · [Contents](../index.md) · Next: [Decision register](../adr/README.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter explains the words the other chapters use, for a reader who has never seen a tariff. The first table holds the words of the project, the second the words of the tariff; a reader new to the subject starts with five rows of the second: Analysenliste, position, tax point, edition and commentary. A German word in «guillemets» is the text the console or its code shows.
 
 ## Words of the project
@@ -37,7 +43,7 @@ This chapter explains the words the other chapters use, for a reader who has nev
 | holdout lock | «Fassung gesperrt» | Code that keeps test material out of the product. An edition that holds a test family, or that takes effect from 1 January 2027 on, is refused before one of its documents is opened. | [Development, frozen and protected data](08-crosscutting-concepts.md#development-frozen-and-protected-data), [ADR-030](../adr/030-change-analyst-api.md) |
 | human reference (E1) | | Erhan's ratings of 20 answers of Z4, one per question. The judges are measured against them. (Another E1 is a question of the comparison in ADR-026.) | [Evaluation design](04-solution-strategy.md#evaluation-design), [ADR-036](../adr/036-evaluation-data-and-judges.md) |
 | hybrid search | | The search by keywords (BM25) and by meaning (multilingual-e5) together, joined by the fused ranking. | [Retrieval](04-solution-strategy.md#retrieval), [ADR-025](../adr/025-commentary-retrieval.md) |
-| inherited base | | What the project work is built on (commit 530f850). Chapter 2 says what was taken over and where the boundary lies. | [Inherited base](02-constraints-and-boundary.md#inherited-base) |
+| inherited base | | What the project work is built on (commit 530f850). [Chapter 2](02-constraints-and-boundary.md) says what was taken over and where the boundary lies. | [Inherited base](02-constraints-and-boundary.md#inherited-base) |
 | interim report | | One of four reports, ZB1 to ZB4, that planned and reported the project. They are not in the repository; a page compares them with what was delivered. | [Changes since the interim reports](../method/changes-since-interim-reports.md) |
 | invariant | | The one rule above all: no AI computes or mutates a billing value at serve time. | [No model on the value path](08-crosscutting-concepts.md#no-model-on-the-value-path) |
 | judges | «Prüfmodelle» | Models that check or score what another model wrote. Four scored the protected run of Z4: two typed judges, luna (`openai/gpt-6-luna`) and jev (`typesafe/jev-1.14.0`), give probabilities for small questions; two reasoning judges, astra (`openai/gpt-6.2-astra`) and carbon (`gemini/gemini-4-carbon`), read a whole answer. The checks of the comparison arm use luna and another version of astra (`openai/gpt-6.3-astra`, set in `tools/commentary_rag/claim_verifier.json`). | [Evaluation design](04-solution-strategy.md#evaluation-design), [ADR-036](../adr/036-evaluation-data-and-judges.md) |
@@ -161,3 +167,9 @@ The headings are those of `ROLE_HEADINGS` in `tools/commentary_rag/evidence_answ
 - [Workbook and list PDF compared, 25 December 2026](../evidence/2026-12-25-list-notices.md)
 - [The second rating, 26 December 2026](../evidence/2026-12-26-second-rating/README.md), in German
 - In the repository: `data/manifests/bag-al.json`, `tools/commentary_rag/evidence_answer.py`, `tools/commentary_rag/claim_verifier.json`, `tools/commentary_rag/split/README.md`, `AGENTS.md`
+
+<!-- page-navigation-end:start -->
+
+Previous: [11. Risks, limits and technical debt](11-risks-and-limits.md) · [Contents](../index.md) · Next: [Decision register](../adr/README.md)
+
+<!-- page-navigation-end:end -->

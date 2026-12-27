@@ -32,6 +32,7 @@ exclude_docs: |
   method/eigenstaendigkeit.md
   method/fazit.md
   method/journal.md
+  method/paired-run-preregistration.md
   evidence/2026-06-*.md
   evidence/2026-07-*.md
   evidence/2026-10-27-al-manifest-import.md
@@ -89,6 +90,19 @@ markdown_extensions:
 # python3 tools/docs_navigation.py. A page without a title here shows its own heading.
 nav:
   - Contents: index.md
+  - Architecture:
+      - architecture/01-introduction-and-goals.md
+      - architecture/02-constraints-and-boundary.md
+      - architecture/03-context-and-scope.md
+      - architecture/04-solution-strategy.md
+      - architecture/05-building-block-view.md
+      - architecture/06-runtime-view.md
+      - architecture/07-deployment-view.md
+      - architecture/08-crosscutting-concepts.md
+      - architecture/09-architecture-decisions.md
+      - architecture/10-quality-and-evaluation.md
+      - architecture/11-risks-and-limits.md
+      - architecture/12-glossary.md
   - Decisions:
       - adr/README.md
       - adr/020-codex-seat-model-lifecycle.md
@@ -113,6 +127,7 @@ nav:
   - About the project work:
       - method/changes-since-interim-reports.md
       - method/research-on-open-problems.md
+      - journey.md
 
 hooks:
   - ../tools/docs_hook.py

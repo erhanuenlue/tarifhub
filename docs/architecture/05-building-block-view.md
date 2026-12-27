@@ -1,5 +1,11 @@
 # Building block view
 
+<!-- page-navigation-top:start -->
+
+Previous: [4. Solution strategy](04-solution-strategy.md) · [Contents](../index.md) · Next: [6. Runtime view](06-runtime-view.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter names the parts of the project work, says what each one does and where its code stands. It starts with the whole, then opens the two pages that answer a question, the import, the API, the stores and the experiments that stand apart, and ends with a map of every module of the commentary tool. How an answer comes about step by step stands in [chapter 6](06-runtime-view.md), the reasons for the decisions in [chapter 4](04-solution-strategy.md).
 
 ## Overview
@@ -16,7 +22,9 @@ The Swiss list of laboratory analyses, the Analysenliste, appears in dated editi
 
 The drawing shows these parts and the inherited base beside them.
 
-<!-- drawing: project-overview -->
+![Code builds the product page, models run where marked](../diagrams/project-overview.svg)
+
+*The parts of the project work from the sources of the Swiss Federal Office of Public Health (BAG) to the product page and the comparison page, with every place where a model runs in the application. The inherited base is one box, and the LoRA experiment stands outside both pages. State of 27 December 2026.*
 
 Two directions matter when you read the code:
 
@@ -134,7 +142,7 @@ Two modules of `services/ingestion/` bring dated editions in and compare them. T
 
 Without a setting of your own, the section reader asks `qwen3:4b-instruct-2507-q4_K_M`, on the local route and on the Claude route. The other model steps of the local route changed to `qwen3.5:9b-q4_K_M` on 24 December 2026. The section reader kept its model, because the model's name is part of the key of the stored comparison to which the approvals are bound ([ADR-035](../adr/035-edition-import-section-reading.md), last note).
 
-What the section reader links appears only on the comparison page. The evidence answer does not use it. Measured against Erhan's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in chapter 10, "Section reader of the import".
+What the section reader links appears only on the comparison page. The evidence answer does not use it. Measured against Erhan's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
 
 ## API and console
 
@@ -232,13 +240,13 @@ The change extractor asked whether a small local model, trained further with LoR
 - The modules `extractor_*.py` build the data, train the adapters, measure them and compare the two versions of the data.
 - `extractor_context.py` hands the records to variant C of the evaluation Z4, marked as model output.
 
-The results stand in chapter 10, "LoRA experiment".
+The results stand in [chapter 10, "LoRA experiment"](10-quality-and-evaluation.md#lora-experiment).
 
 ### The evaluation code of goals Z4 and Z5
 
 `tools/commentary_rag/z4/` answers a frozen set of questions in three variants (fixed retrieval, the agent, and the agent with records of the change extractor) and scores the answers ([ADR-036](../adr/036-evaluation-data-and-judges.md)). It is no part of an answer. One module has a second use: the source check of the comparison arm sends its requests with the transport classes of `z5_typed.py`.
 
-It has run three times with models: a smoke run on an invented development set on 8 December 2026, the protected run on 9 and 10 December 2026, and a control with planted errors on 11 December 2026 (`tools/commentary_rag/z4/README.md`; [record of the last two](../evidence/2026-12-11-z4-primary-run.md)). How such a run goes stands in [chapter 6](06-runtime-view.md#evaluation-run), its results in chapter 10, "Frozen questions and model judges".
+It has run three times with models: a smoke run on an invented development set on 8 December 2026, the protected run on 9 and 10 December 2026, and a control with planted errors on 11 December 2026 (`tools/commentary_rag/z4/README.md`; [record of the last two](../evidence/2026-12-11-z4-primary-run.md)). How such a run goes stands in [chapter 6](06-runtime-view.md#evaluation-run), its results in [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges).
 
 ## Map of the commentary tool
 
@@ -387,3 +395,9 @@ Evidence and working pages:
 - [Project frame: base, contribution, evidence](../agents/cas-ai-engineering.md)
 
 Code and data named here: `tools/commentary_rag/` with its `README.md`, `services/ingestion/src/tarifhub_ingest/ingestion/`, `apps/tarifguard/`, `data/manifests/`, `notebooks/z6-change-analyst/README.md` and `ABGRENZUNG.md`.
+
+<!-- page-navigation-end:start -->
+
+Previous: [4. Solution strategy](04-solution-strategy.md) · [Contents](../index.md) · Next: [6. Runtime view](06-runtime-view.md)
+
+<!-- page-navigation-end:end -->

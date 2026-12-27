@@ -21,11 +21,16 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-11-15 | [BAG commentary RAG: first generation run on eight dev cases](2026-11-15-commentary-generation.md) |
 | 2026-11-20 | [Evidence-seeking agent: first live run, development case D1](2026-11-20-phase3-d1-agent-run.md) |
 | 2026-11-21 | [Phase 3 comparison: fixed top 5, fixed top 10 and the evidence-seeking agent on E1 to E6](2026-11-21-phase3-E-comparison.md) |
+| 2026-11-22 | [Phase 4 feasibility: fine-tuning the multilingual-e5 embedder for the commentary retrieval](2026-11-22-phase4-finetuning-feasibility.md) |
+| 2026-11-23 | [Phase 4 data feasibility: the ten 2021 to 2023 BAG commentaries and the fourteen-document inventory](2026-11-23-phase4-older-commentaries-inventory.md) |
+| 2026-11-23 | [Phase 4 data feasibility: training material in the 2024 and 2025 BAG commentaries](2026-11-23-phase4-training-data-inventory.md) |
+| 2026-11-25 | [Phase 4, variant 1: the coverage decision, frozen and built offline (2026-11-25)](2026-11-25-phase4-coverage-decision-offline.md) |
 | 2026-11-26 | [Phase 4, variant 1: amendment A1 and the books of a first repetition, offline (2026-11-26)](2026-11-26-phase4-repetition-books-offline.md) |
 | 2026-11-30 | [Change brief (UC1): offline demonstration on the January and July 2026 editions](2026-11-30-change-brief.md) |
 | 2026-12-03 | [Z1 passage index: PostgreSQL/pgvector, incremental and revision-aware, measured on the dev cases](2026-12-03-z1-passage-index.md) |
 | 2026-12-03 | [Z3 change extractor: matched base-versus-LoRA comparison on the dev families (exploratory)](2026-12-03-z3-change-extractor.md) |
 | 2026-12-11 | [Z4 primary run: four judges against the human reference and against a control of planted errors](2026-12-11-z4-primary-run.md) |
+| 2026-12-12 | [Commentary RAG pilot: run narratives moved from the README](2026-12-12-commentary-pilot-run-narratives.md) |
 | 2026-12-13 | [Change Analyst, the demo question on Claude Opus 5.5: run times, the search decision and the check on 4700.00](2026-12-13-demo-claude-runs.md) |
 | 2026-12-13 | [Change Analyst, larger local models against Qwen3-4B: three development questions, natively under Ollama](2026-12-13-local-model-comparison.md) |
 | 2026-12-14 | [Change Analyst source check: calibration of three judges on the development set](2026-12-14-claim-verifier-calibration.md) |
@@ -63,11 +68,14 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-25 | [25 December 2026 · Every sentence of a quoted section is shown, or decided](2026-12-25-second-round-fixes.md) |
 | 2026-12-25 | [25 December 2026 · Each answer says first what changed](2026-12-25-short-answers.md) |
 | 2026-12-26 | [40 Sätze, davon 32 zum zweiten Mal](2026-12-26-forty-sentences/README.md) |
+| 2026-12-26 | [Wie lange dauert es von Hand, wie lange mit TarifHub?](2026-12-26-lookup-time.md) |
 | 2026-12-26 | [Liest sich die Reihenfolge des Modells besser als die feste?](2026-12-26-model-order/README.md) |
+| 2026-12-26 | [Was geschieht in einem Lauf des Modells, und wie lange dauert er mit beiden Prüfungen?](2026-12-26-model-traces/README.md) |
 | 2026-12-26 | [Where does the cited section name the position that was asked about?](2026-12-26-position-link.md) |
 | 2026-12-26 | [Was Erhan an den Antworten des Produkts fand](2026-12-26-product-answers/README.md) |
 | 2026-12-26 | [Do the product's checks accept a sentence whose meaning is reversed?](2026-12-26-reversed-meaning.md) |
 | 2026-12-26 | [Zweite Beurteilung: eine Fachperson und der Autor im Vergleich](2026-12-26-second-rating/README.md) |
+| 2026-12-27 | [27. Dezember 2026 · Nach «Fragen» steht das Ergebnis im Fenster](2026-12-27-plain-console.md) |
 
 <!-- evidence-records:end -->
 
