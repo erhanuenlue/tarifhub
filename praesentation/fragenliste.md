@@ -60,7 +60,7 @@ Quelle: [Bewertungen, Eintrag 14](../docs/evidence/human-ratings.md), [ADR-037](
 
 ## F9 · Wo ist die KI, wenn die Produktseite ihre Sätze ohne Modell schreibt?
 
-An vier Stellen. Beim Weg «Agent» entscheidet ein Sprachmodell, ob und wonach im Kommentar nachgesucht wird. Auf Wunsch ordnet es die Kommentarsätze («Modell ordnet»). Für die Vergleichsseite ordnet das lokale Modell beim Import Sätze des Kommentars den Änderungen zu. Und dort schreibt ein Modell die ganze Antwort. Dazu kommt die Suche selbst, die mit einem Einbettungsmodell nach Bedeutung sucht. Den Standardtext baut Code, weil von 71 Aussagen aus sechs Auswahlen, die ein Modell schrieb und die Freigabe durchliess, 35 nicht voll belegt waren.
+An fünf Stellen. Beim Weg «Agent» entscheidet ein Sprachmodell, ob und wonach im Kommentar nachgesucht wird. Auf Wunsch ordnet es die Kommentarsätze («Modell ordnet»). Für die Vergleichsseite ordnet das lokale Modell beim Import Sätze des Kommentars den Änderungen zu. Dort schreibt ein Modell die ganze Antwort, und andere Modelle prüfen sie. Dazu kommt die Suche selbst, die mit einem Einbettungsmodell nach Bedeutung sucht. Den Standardtext baut Code, weil von 71 Aussagen aus sechs Auswahlen, die ein Modell schrieb und die Freigabe durchliess, 35 nicht voll belegt waren.
 
 Quelle: [ADR-037](../docs/adr/037-evidence-answer.md), [README.md](../README.md), Tabelle der Modelle
 
@@ -68,7 +68,7 @@ Quelle: [ADR-037](../docs/adr/037-evidence-answer.md), [README.md](../README.md)
 
 Kein Modell berechnet oder ändert einen Tarifwert. Die Werte kommen aus den amtlichen Dateien und werden eingefroren: Jeder Datensatz hat eine Version und eine Prüfsumme, eine Änderung ergibt eine neue Version. Ein Test bricht ab, wenn auf dem Weg der Werte auch nur eine Bibliothek für Sprachmodelle eingebunden wird. Und jeder Wert auf der Seite öffnet seine amtliche Stelle.
 
-Quelle: [README.md](../README.md), Abschnitt «The one rule»
+Quelle: [README.md](../README.md), Abschnitte «What TarifHub does» und «Architecture»
 
 ## F11 · Stimmen die Antworten zu allen 174 Positionen?
 
@@ -282,15 +282,15 @@ Quelle: [Bewertungen, Eintrag 25](../docs/evidence/human-ratings.md)
 
 ## F41 · Welche Daten gehen an welchen Anbieter?
 
-Nur öffentliches Material des BAG: die Frage zur Position, Werte und Passagen, und für die Prüfungen die Sätze des Modells dazu. An Anthropic geht es, wenn Claude nachsucht oder auf der Vergleichsseite schreibt. An OpenAI, und auf Wunsch an TypeSafe, geht es für die Prüfungen der Vergleichsseite. Google bekam es nur in der Auswertung mit den 20 Fragen. Personendaten oder Patientendaten gibt es in TarifHub nicht.
+Nur öffentliches Material des BAG. An Anthropic gehen die Frage zur Position, Werte und Passagen, wenn Claude nachsucht oder auf der Vergleichsseite schreibt. An OpenAI, und auf Wunsch an TypeSafe, gehen für die Prüfungen der Vergleichsseite die Sätze des Modells und die Passagen dazu. Google bekam solches Material nur in Auswertungen, nie im Produkt. Personendaten oder Patientendaten gibt es in TarifHub nicht.
 
-Quelle: [README.md](../README.md), Abschnitt «Models used»
+Quelle: [README.md](../README.md), Abschnitt «Models used»; [Architektur, Kapitel 3](../docs/architecture/03-context-and-scope.md); [zweite Prüfung](../docs/evidence/2026-12-16-judge-v2.md)
 
 ## F42 · Läuft es ohne Cloud?
 
 Ja. Die Antwort der Produktseite braucht gar kein Sprachmodell. Für das Nachsuchen gibt es ein lokales Modell, Qwen3.5-9B, das über Ollama auf meinem Mac läuft. Ohne Schlüssel für die Prüfmodelle verlässt dann nichts den Rechner. Die Vergleichsseite zeigt in diesem Fall nur, was der Code selbst bestätigen kann.
 
-Quelle: [README.md](../README.md), Abschnitte «Models used» und «Research runs»
+Quelle: [README.md](../README.md), Abschnitte «Models used» und «Evaluation»
 
 ## F43 · Warum habt ihr das lokale Modell so spät gewechselt?
 
