@@ -14,7 +14,7 @@ Everything runs on one computer, for one person, as ordinary programs started fr
 
 ![After setup, only cloud models need a network](../diagrams/native-deployment.svg)
 
-*The native processes of the Change Analyst on one Mac with their ports on 127.0.0.1, their files and the two model services that are reached over the network. The console with mock data is a separate start without a model. State of 27 December 2026.*
+*The native processes of the Change Analyst on one Mac with their ports on 127.0.0.1, their files and the two model services that are reached over the network by default; a third judge at TypeSafe is asked only when a setting names it. The console with mock data is a separate start without a model. State of 27 December 2026.*
 
 | Process | What it does | Started with | Port |
 |---|---|---|---|
