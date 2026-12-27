@@ -1,6 +1,6 @@
 # Fragenliste für die Diskussion
 
-61 Fragen mit kurzen Antworten, je 20 bis 30 Sekunden gesprochen. Deck die Antwort ab und antworte selbst. Unter jeder Antwort steht die Quelle, die genaue Zeile dazu steht in `belege.json` unter derselben Nummer.
+62 Fragen mit kurzen Antworten, je 20 bis 30 Sekunden gesprochen. Deck die Antwort ab und antworte selbst. Unter jeder Antwort steht die Quelle, die genaue Zeile dazu steht in `belege.json` unter derselben Nummer.
 
 **Produktseite** heisst: Code baut die Antwort. **Vergleichsseite** heisst: Ein Modell schreibt sie, andere Modelle prüfen sie.
 
@@ -38,7 +38,7 @@ Quelle: [ADR-036](../docs/adr/036-evaluation-data-and-judges.md), Nachtrag vom 2
 
 ## F6 · Was ist übernommen, und was ist neu?
 
-Übernommen ist die Plattform, Commit 530f850 vom 3. Juli 2026: der Import, die eingefrorenen Datensätze, die Lese-API, die semantische Suche über Tarifdaten und der MCP-Server. Neu ist der Change Analyst: der Vergleich zweier Fassungen, die Suche in den Kommentaren, die Antwort aus Belegen, der Agent und die ganze Auswertung. Die Grenze lässt sich mit einem Git-Befehl nachprüfen, er steht auf Folie 3.
+Übernommen ist die Plattform, Commit 530f850 vom 3. Juli 2026: der Import, die eingefrorenen Datensätze, die Lese-API, die semantische Suche über Tarifdaten und der MCP-Server. Neu ist der Change Analyst: der Vergleich zweier Fassungen, die Suche in den Kommentaren, die Antwort aus Belegen, der Agent und die ganze Auswertung. Die Grenze lässt sich mit einem Git-Befehl nachprüfen, er steht auf Folie A6.
 
 Quelle: [ABGRENZUNG.md](../ABGRENZUNG.md), [README.md](../README.md)
 
@@ -110,7 +110,7 @@ Quelle: [Alle geänderten Positionen](../docs/evidence/2026-12-24-all-changed-po
 
 Das kommt vor, und TarifHub zeigt es. Bei der Liste vom Juli 2026 vergleicht Code alle 1280 Positionen in der Excel-Datei und im PDF. Die Taxpunkte sind überall gleich, der Wortlaut weicht bei 76 Positionen ab. Das meiste ist Schreibweise, aber nicht alles: Bei 3451.00 steht in der Excel-Datei «1 pro Antibiotikum, maximal 5», im PDF fehlt «maximal 5». Die Seite zeigt beide Stellen und entscheidet nicht, welche gilt. Der Schluss daraus: Zu jeder Aussage gehört die genaue Datei mit Seite oder Zelle.
 
-Wenn jemand nach Folie 14 fragt: Bei sechs Positionen stand in der einen Datei SR 11.11, in der anderen SR 811.11, die richtige Nummer des Medizinalberufegesetzes. Um einen Tarifwert ging es nicht.
+Wenn jemand nach dem Satz auf Folie 11 fragt, dass amtliche Dateien voneinander abweichen: Bei sechs Positionen stand in der einen Datei SR 11.11, in der anderen SR 811.11, die richtige Nummer des Medizinalberufegesetzes. Um einen Tarifwert ging es nicht.
 
 Quelle: [Hinweise zu den Dateien](../docs/evidence/2026-12-25-list-notices.md), [Alle geänderten Positionen](../docs/evidence/2026-12-24-all-changed-positions.md)
 
@@ -184,7 +184,7 @@ Quelle: [Läufe vom 20. Dezember](../docs/evidence/2026-12-20-agent-live/README.
 
 ## F26 · Hilft der Agent?
 
-Er findet mehr, aber die Antwort wird dadurch keine andere. Am 21. Dezember habe ich auf der Produktseite sechs Fragen je dreimal mit beiden Suchwegen gestellt. Mit Claude fand der Agent 112 von 114 Sätzen, die einfache Suche 87. Mit dem lokalen Modell von damals, Qwen3-4B, blieb es bei 87. Die Antwort war in 36 von 36 Läufen dieselbe, weil Code sie baut. Nach meiner vorher festgelegten Regel bleibt darum die einfache Suche die Vorgabe. Der Agent sucht auch dort nach, wo nichts fehlt.
+Er findet mehr, aber die Antwort wird dadurch keine andere. Am 21. Dezember habe ich auf der Produktseite sechs Fragen je dreimal mit beiden Suchwegen gestellt. Mit Claude fand der Agent 112 von 114 Sätzen, die einfache Suche 87. Mit dem lokalen Modell von damals, Qwen3-4B, blieb es bei 87. Die Antwort war in allen 72 Läufen dieselbe, in 36 von 36 einfachen und in 36 von 36 mit dem Agenten, weil Code sie baut. Nach meiner vorher festgelegten Regel bleibt darum die einfache Suche die Vorgabe. Der Agent sucht auch dort nach, wo nichts fehlt.
 
 Quelle: [Vergleich der Suchwege](../docs/evidence/2026-12-21-search-ways/README.md)
 
@@ -210,7 +210,7 @@ Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md
 
 ## F30 · Warum nur 14 von 20 gleich?
 
-Das habe ich erst nachträglich ausgezählt. Bei Fragen, die die Unterlagen beantworten, urteilten wir in 14 von 15 Fällen gleich. Die anderen fünf Abweichungen liegen alle bei Fragen, auf die es in den Unterlagen keine Antwort gibt. Zu ihren «nein» schrieb die Fachperson, das Programm habe den fehlenden Beleg erkannt und trotzdem zusätzliche Auskünfte gegeben. Nachgezählt habe ich das nicht. Warum wir verschieden urteilten, zeigen die Zahlen nicht. Bei 20 weiteren Antworten waren wir uns in diesen Fällen einig.
+Das habe ich erst nachträglich ausgezählt. Bei Fragen, die die Unterlagen beantworten, urteilten wir in 14 von 15 Fällen gleich. Die anderen fünf Abweichungen liegen alle bei Fragen, auf die es in den Unterlagen keine Antwort gibt. Warum wir verschieden urteilten, zeigen die Zahlen nicht. Bei 20 weiteren Antworten waren wir uns in diesen Fällen einig.
 
 Quelle: [Zweite Beurteilung](../docs/evidence/2026-12-26-second-rating/README.md), Abschnitt «Nachträgliche Auszählung»
 
@@ -222,7 +222,7 @@ Quelle: [40 Sätze, davon 32 zum zweiten Mal](../docs/evidence/2026-12-26-forty-
 
 ## F32 · Was hast du selbst beurteilt?
 
-Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 46 Einträge, jeder mit Datum, Umfang und Ergebnis, sie stehen alle auf Folie A2. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt.
+Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 46 Einträge, jeder mit Datum, Umfang und Ergebnis, sie stehen alle auf den Folien A2.8 und A2.9. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt.
 
 Quelle: [Bewertungen](../docs/evidence/human-ratings.md)
 
@@ -306,11 +306,17 @@ Quelle: [Vergleich lokaler Modelle](../docs/evidence/2026-12-13-local-model-comp
 
 ## F45 · Was kostet eine Frage?
 
-Auf der Produktseite mit der einfachen Suche nichts, Code baut die Antwort. Mit dem Agenten und Claude kostete die Frage der Demo in einem Lauf vom 26. Dezember 0.0733 Dollar. Auf der Vergleichsseite mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kostet das Nachsuchen nichts.
+Auf der Produktseite mit der einfachen Suche nichts, Code baut die Antwort. Mit dem Agenten und Claude kostete das Nachsuchen zur Frage der Demo in einem Lauf vom 26. Dezember 0.0733 Dollar. Auf der Vergleichsseite mit Claude waren es 0.1656 für das Modell und 0.4594 für die Prüfungen. Das sind einzelne Läufe, aus den Tokens gerechnet, keine Rechnung. Mit dem lokalen Modell kostet das Nachsuchen nichts.
 
 Quelle: [Spuren der Modelle](../docs/evidence/2026-12-26-model-traces/README.md)
 
-# Die Fallstudie auf Folie 11
+## F62 · Warum Claude in der Demo und nicht das lokale Modell?
+
+Für die Demo wollte ich das stärkere Modell, so habe ich es am 12. Dezember entschieden. Es geht auch lokal, ohne Schlüssel und ohne Kosten, und das ist sogar die Vorgabe der Software. An der Antwort ändert die Wahl nichts, die baut Code. Verschieden ist nur, was das Modell beim Nachsuchen findet.
+
+Quelle: [Architektur, Kapitel 4](../docs/architecture/04-solution-strategy.md), Tabelle der Entscheide; [ADR-033](../docs/adr/033-local-models.md)
+
+# Die Fallstudie auf Folie A3.3
 
 ## F46 · Lag der Fehler wirklich in der Eingabe? Warum nicht einfach ein grösseres Modell?
 
@@ -320,13 +326,13 @@ Quelle: [Eingabe des lokalen Modells](../docs/evidence/2026-12-14-local-answer-i
 
 ## F47 · Was war in der Eingabe sonst noch falsch?
 
-Zwei Dinge, gefunden am 15. Dezember in 9 aufgezeichneten Läufen der Vergleichsseite. Die Stelle mit dem Datum der Änderung fehlte in jedem dieser Läufe am Anfang, danach war sie in 9 von 9 dabei. Und Nummern von Fussnoten standen mitten im Text eines Abschnitts, in 5 von 9 Läufen, danach in keinem. Beides sind Fehler beim Zerlegen und Auswählen des Textes, nicht des Modells.
+Zwei Dinge, gefunden am 15. Dezember in 9 aufgezeichneten Läufen der Vergleichsseite. Die Stelle mit dem Datum der Änderung fehlte in jedem dieser Läufe am Anfang, danach war sie in 9 von 9 dabei. Und in 5 von 9 Läufen standen Positionsnummern aus einer Fussnote mitten im Text eines Abschnitts, danach in keinem. Beides sind Fehler beim Zerlegen und Auswählen des Textes, nicht des Modells.
 
 Quelle: [Passagen](../docs/evidence/2026-12-15-passages.md)
 
 ## F48 · Was hat die Korrektur gekostet?
 
-Neue Fehler und kürzere Antworten. An vier Fragen, für die ich die Zeile nicht gebaut hatte, verschwanden die falschen Lückenmeldungen, 3 auf 0. Aber Aussagen mit einem falschen Detail stiegen von 2 auf 6. Darum zitiert die Zeile jetzt nur ganze Sätze. Mit dieser Fassung gab es 5 auf 0 falsche Lückenmeldungen. Die gezeigten richtigen Aussagen sanken von 24 auf 16, weil die Antworten auch kürzer wurden, die falschen von 7 auf 0. Ohne die Prüfung an anderen Fragen hätte ich das nicht gesehen.
+Neue Fehler und kürzere Antworten. An vier Fragen, für die ich die Zeile nicht gebaut hatte, verschwanden die falschen Lückenmeldungen, 3 auf 0. Aber Aussagen mit einem falschen Detail stiegen von 2 auf 6. Darum zitiert die Zeile jetzt nur ganze Sätze. Diese Fassung habe ich an einem anderen Satz von Fragen gezählt: an den vier, bei denen die Zeile überhaupt wirkte. Zwei davon gehören zu den Fragen, an denen ich sie entwickelt hatte. Dort sanken die falschen Lückenmeldungen von 5 auf 0, die gezeigten richtigen Aussagen von 24 auf 16, weil die Antworten auch kürzer wurden, und die falschen von 7 auf 0. Ohne die Prüfung an anderen Fragen hätte ich das nicht gesehen.
 
 Quelle: [Eingabe des lokalen Modells](../docs/evidence/2026-12-14-local-answer-input.md)
 

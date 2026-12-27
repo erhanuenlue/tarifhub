@@ -1,119 +1,115 @@
-/* One <section class="slide"> is one page of 1280 x 720 CSS px. Three colours carry a meaning and nothing else does:
-   blue is what code does, rust is what a language model does, the yellow marker is the wording of the BAG. */
-:root {
-  --ink: #12283a;
-  --navy: #0c4a6e;
-  --soft: #4b6072;
-  --line: #cdd8e0;
-  --code: #1a6f9f;
-  --code-tint: #e6f1f7;
-  --model: #a8431d;
-  --model-tint: #fbece4;
-  --marker: #ffe88a;
-  --grey: #9fb0bc;
-}
+/* One <section class="slide"> is one page of 1280 x 720 CSS px. Colours, type and wordmark follow the TarifHub brand
+   (docs/brand/README.md) of the inherited base, commit 530f850. The fonts stand in schriften.css.
+   Navy, filled, is what code does and what counts; slate with a dashed outline is a language model; sky is the one
+   thing to look at and carries no text, except in the wordmark. */
+:root { --navy: #0C4A6E; --body: #475569; --sky: #0EA5E9; --muted: #94A3B8; --line: #E2E8F0; --f1: #F0F9FF; --f2: #E0F2FE; --f3: #BAE6FD; }
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; background: #fff; }
-body { font: 24px/1.32 "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.slide { position: relative; width: 1280px; height: 720px; padding: 34px 56px 0; overflow: hidden; break-after: page; break-inside: avoid; }
+body { font: 400 20px/1.35 "Inter", sans-serif; color: var(--body); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide { position: relative; width: 1280px; height: 720px; overflow: hidden; break-after: page; break-inside: avoid; background: #fff; }
 .slide:last-of-type { break-after: auto; }
-@media screen { body { background: #5b6b77; } .slide { margin: 16px auto; background: #fff; } }
+@media screen { body { background: var(--muted); } .slide { margin: 16px auto; } }
 
-.thema { margin: 0; font-size: 22px; color: var(--soft); }
-h1, h2 { margin: 0; font-weight: 600; color: var(--navy); letter-spacing: -0.01em; text-wrap: balance; }
-h2 { font-size: 38px; line-height: 1.16; margin: 0 0 20px; }
-h3 { margin: 0 0 6px; font-size: 24px; font-weight: 600; color: var(--navy); }
-p { margin: 0 0 12px; }
-ul, ol { margin: 0; padding: 0; list-style: none; }
-b, strong { font-weight: 600; }
-/* Close text and tables: the narrow cut of the same family, never below 22 px. */
-.klein, table, .begriffe, .werkzeuge, .inventar, figcaption, .weg, .zeit li, .drei .punkte li { font-family: "Avenir Next Condensed", "Arial Narrow", "Segoe UI", Arial, sans-serif; }
-.klein { font-size: 23px; line-height: 1.25; }
-.leise { color: var(--soft); }
-.gross { font-size: 28px; line-height: 1.3; }
-code, pre { font-family: Menlo, "SF Mono", Consolas, monospace; }
-code { font-size: 0.9em; }
-a { color: inherit; text-decoration-color: var(--grey); text-underline-offset: 3px; }
-footer { position: absolute; left: 56px; right: 56px; bottom: 15px; display: flex; gap: 28px; font-size: 16px; line-height: 20px; color: var(--soft); }
-footer .nr { margin-left: auto; font-variant-numeric: tabular-nums; }
+.kicker { position: absolute; left: 64px; top: 48px; margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+h1, h2 { margin: 0; font-weight: 700; letter-spacing: -.02em; color: var(--navy); white-space: nowrap; }
+h2 { position: absolute; left: 64px; top: 72px; font-size: 38px; line-height: 48px; }
+.rule { position: absolute; left: 64px; top: 130px; width: 64px; height: 4px; border-radius: 2px; background: var(--sky); }
+.bild { position: absolute; left: 0; top: 160px; width: 1280px; height: 456px; }
+.zeile { position: absolute; left: 64px; right: 64px; top: 626px; margin: 0; font-size: 20px; line-height: 28px; }
+a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 3px; }
 
-.spalten { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
-.marker { background: linear-gradient(transparent 8%, var(--marker) 8%, var(--marker) 92%, transparent 92%); font-family: Charter, "Iowan Old Style", Georgia, serif; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 0 3px; }
-.modelltext { color: var(--model); }
-.kasten { border: 2px solid var(--line); border-radius: 4px; padding: 14px 20px; }
-.kasten.code { border-color: var(--code); background: var(--code-tint); }
-.kasten.modell { border-color: var(--model); background: var(--model-tint); }
-.kasten p:last-child, .kasten ul:last-child { margin-bottom: 0; }
-.punkte li { margin-bottom: 9px; padding-left: 24px; position: relative; }
-.punkte li::before { content: ""; position: absolute; left: 2px; top: 0.52em; width: 9px; height: 9px; background: var(--code); }
+footer { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; font: 500 14px/20px "JetBrains Mono", monospace; color: var(--body); }
+footer > span { position: absolute; top: 6px; }
+footer .wort { left: 64px; }
+footer .wort i { font: 300 16px/20px "Inter"; color: var(--navy); }
+footer .wort b { font: 700 16px/20px "Inter"; color: var(--sky); }
+footer .name { left: 139px; }
+footer .kapitel { left: 300px; font: 400 14px/20px "Inter"; }
+footer .kapitel + .kapitel { left: 500px; }
+footer .nr { right: 64px; }
+footer .weg { left: 0; right: 0; top: auto; bottom: 0; height: 4px; background: var(--line); }
+footer .weg i { display: block; height: 100%; background: var(--sky); }
 
-table { border-collapse: collapse; width: 100%; font-size: 23px; line-height: 1.24; align-self: start; }
-th { text-align: left; font-weight: 600; color: var(--soft); padding: 5px 16px 5px 0; border-bottom: 2px solid var(--navy); vertical-align: bottom; }
-td { padding: 6px 16px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
-th:last-child, td:last-child { padding-right: 0; }
-table.eng th { padding-top: 2px; padding-bottom: 3px; }
-table.eng td { padding-top: 3px; padding-bottom: 3px; }
-.z { font-variant-numeric: tabular-nums; white-space: nowrap; }
-
-/* A bar is as long as its value says: check.py holds --wert and --max to the ledger. */
-.reihe { display: grid; align-items: center; gap: 0 16px; margin-bottom: 10px; }
-.bahn { box-shadow: -2px 0 0 var(--ink); position: relative; height: 28px; background: #eef2f5; }
-.balken { display: block; height: 100%; width: calc(var(--wert) / var(--max) * 100%); background: var(--grey); }
-.balken.unser { background: var(--code); }
-.balken.modell { background: var(--model); }
-.schwelle { position: absolute; top: -5px; bottom: -5px; left: calc(var(--wert) / var(--max) * 100%); border-left: 3px dashed var(--ink); }
-
-/* A slide with room to spare: the wide cut also for tables and small text. */
-.weit table, .weit .klein { font-family: inherit; font-size: 24px; line-height: 1.28; }
-.weit td { padding-top: 8px; padding-bottom: 8px; }
+/* three levels of type in a drawing: one hero, few main labels, quiet text */
+svg text { font-family: "Inter", sans-serif; font-size: 20px; fill: var(--body); }
+svg .held { font-size: 96px; font-weight: 700; letter-spacing: -.03em; fill: var(--navy); }
+svg .haupt { font-size: 28px; font-weight: 600; letter-spacing: -.01em; fill: var(--navy); }
+svg .wert { font-family: "JetBrains Mono", monospace; font-size: 36px; font-weight: 600; fill: var(--navy); }
+svg .m { text-anchor: middle; }
+svg .e { text-anchor: end; }
+/* surfaces */
+.f1 { fill: var(--f1); } .f2 { fill: var(--f2); } .f3 { fill: var(--f3); } .grund { fill: var(--line); } .weiss { fill: #fff; } .fest { fill: var(--navy); }
+/* the family of drawings: one way to draw a model, a path and the signal */
+.modell { fill: #fff; stroke: var(--body); stroke-width: 3; stroke-dasharray: 9 7; }
+.pfad { fill: none; stroke: var(--navy); stroke-width: 6; }
+.leicht { fill: none; stroke: var(--body); stroke-width: 3; stroke-dasharray: 9 7; }
+.sig { fill: var(--sky); stroke: var(--sky); }
+.achse { stroke: var(--muted); stroke-width: 2; }
+/* dots: check.py draws them from the ledger */
+.punkte .voll { fill: var(--navy); }
+.punkte .leer { fill: #fff; stroke: var(--navy); stroke-width: 2.5; }
+.punkte[data-form="strich"] .voll { fill: var(--sky); }
+.punkte[data-form="strich"] .leer { fill: var(--f3); stroke: none; }
 
 /* 1 */
-.titel h1 { font-size: 62px; line-height: 1.08; margin-top: 74px; }
-.titel .unter { font-size: 32px; color: var(--soft); margin: 14px 0 0; }
-.titel .paar { display: flex; gap: 72px; margin: 58px 0 56px; padding: 26px 0; border-top: 2px solid var(--navy); border-bottom: 2px solid var(--navy); }
-.titel .paar span { display: block; font-size: 22px; color: var(--soft); }
-.titel .paar b { font-size: 46px; font-variant-numeric: tabular-nums; color: var(--navy); }
-.titel .paar i { font-style: normal; color: var(--grey); padding: 0 10px; }
-/* 2 */
-.begriffe { display: grid; margin: 0; align-self: start; grid-template-columns: 158px 1fr; font-size: 24px; line-height: 1.24; }
-.begriffe dt, .begriffe dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.begriffe dt { font-weight: 600; color: var(--navy); }
-/* 5 */
-.zeit { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 22px; margin: 0 0 20px; }
-.zeit li { border-top: 4px solid var(--navy); padding-top: 9px; font-size: 24px; line-height: 1.24; }
-.zeit li.wende { border-color: var(--code); }
-.zeit b { display: block; color: var(--navy); }
-.weg { display: grid; grid-template-columns: 318px 44px 292px 44px 1fr; align-items: center; font-size: 24px; line-height: 1.22; }
-.weg .kasten { padding: 11px 16px; }
-.weg .pfeil { text-align: center; font-size: 34px; color: var(--code); line-height: 1; }
-.weg .pfeil.m { color: var(--model); }
-/* 7 */
-.schritte { counter-reset: s; }
-.schritte li { counter-increment: s; display: grid; grid-template-columns: 52px 1fr 430px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.schritte li::before { content: counter(s); font-size: 30px; font-weight: 600; color: var(--code); }
-.schritte li.m::before { color: var(--model); }
-.schritte b { font-size: 28px; font-weight: 600; }
-.schritte span { font-size: 24px; }
-/* 8 */
-.auszug { margin-bottom: 15px; }
-.auszug p { margin: 0 0 5px; white-space: nowrap; font-family: "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif; font-size: 25px; display: flex; align-items: baseline; gap: 20px; }
-.auszug .ort { margin-left: auto; white-space: nowrap; font-size: 16px; color: var(--soft); }
-.auszug pre { margin: 0; padding: 10px 18px; background: var(--code-tint); border-left: 5px solid var(--code); font-size: 22px; line-height: 1.3; }
-.auszug.m pre { background: var(--model-tint); border-color: var(--model); }
-/* 14 */
-.drei { display: grid; grid-template-columns: 296px 316px 1fr; gap: 0 28px; }
-.drei .punkte li { font-size: 24px; line-height: 1.24; }
-/* 15 */
-.werkzeuge li { font-size: 22px; line-height: 1.26; padding: 4px 0; border-bottom: 1px solid var(--line); }
-.werkzeuge span { color: var(--soft); }
-.werkzeuge code { font-size: 22px; letter-spacing: -0.03em; white-space: nowrap; margin-right: 10px; color: var(--navy); }
-.fragen { font-size: 64px; font-weight: 600; color: var(--navy); line-height: 1; margin: 0 0 22px; }
-/* appendix */
-.bild { margin: 0; }
-.bild img { display: block; width: 100%; border: 1px solid var(--line); }
-.bild figcaption { font-size: 22px; line-height: 1.25; margin-top: 8px; }
-.marke { display: inline-block; font-weight: 600; background: var(--model); color: #fff; padding: 0 9px; border-radius: 3px; }
-.inventar { columns: 2; column-gap: 40px; font-size: 22px; line-height: 1.2; }
-.inventar li { break-inside: avoid; padding: 4px 0 4px 44px; text-indent: -44px; border-bottom: 1px solid var(--line); }
-.inventar b { display: inline-block; width: 44px; text-indent: 0; color: var(--navy); }
+.titel h1 { position: absolute; left: 64px; top: 236px; font-size: 76px; line-height: 84px; letter-spacing: -.03em; }
+.titel .marke { position: absolute; left: 64px; top: 72px; margin: 0; font-size: 44px; line-height: 56px; letter-spacing: -.02em; }
+.titel .marke i { font-weight: 300; font-style: normal; color: var(--navy); }
+.titel .marke b { font-weight: 700; color: var(--sky); }
+.titel .rule { top: 336px; }
+.titel .unter { position: absolute; left: 64px; top: 362px; margin: 0; font-size: 28px; line-height: 40px; font-weight: 400; color: var(--body); }
+.titel .wer { position: absolute; left: 64px; top: 548px; margin: 0; font-size: 20px; line-height: 30px; }
+.titel .wer b { font-size: 28px; line-height: 40px; font-weight: 600; color: var(--navy); }
+.titel .bild { top: 0; height: 720px; }
+/* 6 */
+.auszug { position: absolute; padding: 18px 24px; border-radius: 12px; background: var(--f1); }
+.auszug.m { background: #fff; border: 3px dashed var(--body); padding: 15px 21px; }
+.auszug p { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; font-size: 24px; line-height: 40px; font-weight: 600; letter-spacing: -.01em; color: var(--navy); white-space: nowrap; }
+.auszug .zahl { flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--navy); color: #fff; font-weight: 700; text-align: center; letter-spacing: 0; }
+.auszug.m .zahl { background: var(--body); }
+.auszug pre { margin: 0 0 0 54px; font: 500 20px/28px "JetBrains Mono", monospace; letter-spacing: -.02em; color: var(--body); }
+.auszug pre b { font-weight: 600; color: var(--navy); background: var(--f3); border-radius: 4px; padding: 3px 8px; margin: 0 -8px; }
+.auszug.gross pre { margin-top: 44px; font-size: 32px; line-height: 48px; }
+.auszug .ort { position: absolute; right: 24px; bottom: 14px; font-size: 14px; line-height: 20px; }
+.auszug.m .ort { right: 21px; bottom: 11px; }
+/* 12 */
+.werkzeuge { position: absolute; left: 64px; top: 160px; width: 736px; margin: 0; padding: 0; list-style: none; }
+.werkzeuge li { padding: 6px 0 5px; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 24px; }
+.werkzeuge b { font-weight: 600; font-size: 20px; color: var(--navy); margin-right: 6px; }
+.werkzeuge code { font: 500 16px/24px "JetBrains Mono", monospace; letter-spacing: -.02em; white-space: nowrap; margin-right: 12px; color: var(--navy); }
+.quellen { position: absolute; left: 840px; top: 168px; width: 376px; padding: 20px; border-radius: 12px; background: var(--f1); font-size: 18px; line-height: 25px; }
+.quellen h3 { margin: 0 0 8px; font-size: 24px; line-height: 32px; }
+.quellen p { margin: 0 0 16px; overflow-wrap: anywhere; } .quellen p:last-child { margin: 0; }
+.quellen .adresse { display: block; font-size: 16px; white-space: nowrap; }
+
+/* the appendix: the same colours, type and grid, but dense */
+.anhang h2 { font-size: 32px; }
+.inhalt { position: absolute; left: 64px; right: 64px; top: 154px; font-size: 20px; line-height: 27px; }
+h3 { margin: 0 0 6px; font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; color: var(--navy); }
+.inhalt p { margin: 0 0 12px; } .inhalt p:last-child { margin-bottom: 0; }
+.inhalt b, .inhalt strong { font-weight: 600; color: var(--navy); }
+.inhalt ul, .inhalt ol { margin: 0; padding: 0; list-style: none; }
+.punktliste li { position: relative; margin-bottom: 5px; padding-left: 22px; }
+.punktliste li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 8px; height: 8px; border-radius: 50%; background: var(--navy); }
+code { font: 500 .94em/1.3 "JetBrains Mono", monospace; letter-spacing: -.03em; color: var(--navy); }
+.zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; align-items: start; }
+.feld { padding: 20px 24px; border-radius: 12px; background: var(--f1); }
+.feld.fest2 { background: var(--f2); }
+.inhalt table { border-collapse: collapse; width: 100%; font-size: 20px; line-height: 26px; }
+th { text-align: left; font-weight: 600; color: var(--navy); padding: 4px 16px 6px 0; border-bottom: 2px solid var(--navy); vertical-align: bottom; }
+td { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th:last-child, td:last-child { padding-right: 0; }
+.z { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.still { color: var(--body); }
+.inhalt svg { display: block; width: 100%; }
+.foto { margin: 0; }
+.foto img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
+.foto figcaption { margin-top: 8px; font-size: 20px; line-height: 26px; }
+.gespeichert { display: inline-block; padding: 0 9px; border-radius: 4px; font-weight: 600; color: #fff; background: var(--navy); }
+.inventar { columns: 2; column-gap: 40px; font-size: 20px; line-height: 25px; }
+.inventar li { break-inside: avoid; padding: 3px 0 3px 40px; text-indent: -40px; border-bottom: 1px solid var(--line); }
+.inventar b { display: inline-block; width: 40px; text-indent: 0; }
+.woerter { display: grid; grid-template-columns: 178px 1fr; gap: 0; margin: 0; }
+.woerter dt, .woerter dd { margin: 0; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.woerter dt { font-weight: 600; color: var(--navy); }
