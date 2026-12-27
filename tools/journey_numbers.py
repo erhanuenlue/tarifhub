@@ -20,6 +20,7 @@ Everything is counted from commit SINCE to commit UNTIL. The rules:
   Tokens are those the models read, once per answer: new ones and ones from the cache. The tokens they wrote are left out, because the transcripts hold
   only a placeholder for them. The assistant deletes old transcripts, so the count begins on the first day from which on they are complete: after the
   end of the oldest one kept, and after the last day on which a pull request landed and no session ran on that day or the day before.
+  ELSEWHERE more sessions ran in other copies of the repository or in folders Git no longer lists; they are not in the sums, so these are minimum numbers.
 The Git history gives the first three to anyone who has it. The last two need `gh` and the author's Mac, and the format of the transcripts is internal
 to the assistant and may change, so their sums stand in the file and are not counted again by --check.
 """
@@ -46,6 +47,9 @@ NUMBERS = Path(__file__).resolve().with_suffix(".json")
 SINCE, UNTIL = "530f8501a288f8e99cb7480ace326d42bef9a9c8", "e493352ee05cbb5111638d3767a9cf83bcb6f098"
 FIRST_WEEK = date(2026, 10, 26)  # the chart of the weeks begins here; the one pull request before, of 15 July 2026, stands only in the total
 ZURICH, PAUSE = ZoneInfo("Europe/Zurich"), timedelta(minutes=15)
+# Found on 27 December 2026 by running transcripts() over the start folders outside homes(): a model answered in 23 sessions there between the first day
+# counted and UNTIL. 10 ran in folders that still hold a copy of the repository; the folders of 13 are empty or gone and were told by their names.
+ELSEWHERE = 23
 
 ROOTS = ("apps", "db", "docs", "notebooks", "scripts", "services", "tools", "README.md", "AGENTS.md", "CLAUDE.md", "ABGRENZUNG.md")
 SKIP = re.compile(r"^docs/(pitch|presentation|cockpit)/|(^|/)(reveal|node_modules)/")
@@ -262,12 +266,13 @@ def weeks_chart(numbers: dict) -> str:
 
         figures = totals(numbers)
         read = figures["new_tokens"] + figures["cached_tokens"]
-        panels += [("Coding sessions begun", f"{figures['sessions']:,} since {day(sessions['from'])}", values("sessions")),
-                   ("Running time of the sessions", f"hours, {figures['hours']:,} since {day(sessions['from'])}", values("minutes", 60)),
+        panels += [("Coding sessions begun", f"at least {figures['sessions']:,} since {day(sessions['from'])}", values("sessions")),
+                   ("Running time of the sessions", f"hours, at least {figures['hours']:,} since {day(sessions['from'])}", values("minutes", 60)),
                    ("Tokens the models read", f"millions, {100 * figures['cached_tokens'] / read:.0f} % of them again from the cache",
                     [None if a is None else round((a + b) / 1e6) for a, b in zip(values("new_tokens"), values("cached_tokens"))])]
-        note += (f" The sessions are counted from {day(sessions['from'])}: earlier transcripts are not complete any more. Several sessions often ran side by side "
-                 "and a model works while nobody watches, so the hours are no working time of the author. None of these figures says how good the result is.")
+        note += (f" The sessions are counted from {day(sessions['from'])}: earlier transcripts are not complete any more, so the first column holds only the last "
+                 f"days of its week. {ELSEWHERE} more sessions are known and not counted, so these are minimum numbers. Sessions that ran side by side each count "
+                 "in full, and a model works while nobody watches: the hours are no working time of the author. None of these figures says how good the result is.")
     return columns("journey-weeks", charts.claim(len(names) >= 5 and names[-4] == "2026-11-30" and december > total / 2, title),
                    f"PROJECT WORK BY WEEK · {day(names[0])} TO {day(numbers['until_time'], True)}".upper(),
                    [f"{date.fromisoformat(w).day} {date.fromisoformat(w):%b}" for w in names], panels, note, "tools/journey_numbers.json")

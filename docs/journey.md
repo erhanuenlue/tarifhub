@@ -26,20 +26,27 @@ Counted from the inherited base (commit 530f850) to commit e493352e of 27 Decemb
 | Lines of documentation | 62,559 (base: 5,226) | The same for Markdown, rating sheets included. |
 | Recorded runs of the answer paths | 551: 450 of a change brief with its answer, 84 of the agent's search, 17 of a model's ordering | Different run numbers in evidence files and notebooks. |
 | Issues | 85 opened, 41 closed, 44 still open | Opened in this period; each holds a defect, a gap or a task. |
+| Coding sessions | at least 203 since 27 November | A session counts once a model has answered in it. |
+| Their running time | at least 297 hours since 27 November | The steps between two messages, added up. A step of more than 15 minutes counts as a pause; a shorter wait for the author is in it. |
+| Tokens (pieces of text) the models read in them | at least 206 million new ones and 10,366 million read again, since 27 November | Once per answer. At each step a model reads the conversation so far again, so the second number is that large. |
 
-![Pull requests per week: 142 in all, 119 from 30 November 2026 on](diagrams/journey-weeks.svg)
+A closed issue is not always a repaired defect: some end as a documented limit, such as [#214](adr/030-change-analyst-api.md). An open one is not always a defect either: it can be a task for later, and the number does not say how serious it is.
+
+![Work per week: 142 pull requests in all, 119 from 30 November 2026 on; since 27 November at least 203 coding sessions, 297 hours, 206 million new tokens and 10,366 million read again](diagrams/journey-weeks.svg)
 
 ![Lines, inherited base and 27 December 2026: code 14,821, 121,585; tests 10,057, 103,984; documentation 5,226, 62,559](diagrams/journey-lines.svg)
 
-Coding sessions, their running time and the text they read are left out: older transcripts are deleted, some sessions ran outside the counted folders. Also missing are the independent reviewer's runs, the evaluation of the frozen questions, the LoRA trainings, the model judges' calls and any unrecorded run.
+The sessions are counted from 27 November, because older transcripts are deleted. Another 23 ran in other copies of the repository or in folders Git no longer lists. They are missing, so by their rules these three numbers are minimum numbers. Sessions that ran side by side each count in full, and a model works while nobody watches, so the hours are no working time of the author.
 
-Many lines and many tests prove no quality. What the product can do is measured in chapter 10.
+Not counted are the tokens the models wrote, because the transcripts hold only a placeholder for them, the planning conversations and the independent reviewer's runs. The recorded runs leave out the evaluation of the frozen questions, the LoRA trainings, the model judges' calls and any unrecorded run.
+
+Many tokens, many lines and many tests prove no quality. What the product can do is measured in chapter 10.
 
 ## Turning points
 
 ### An agent may search again
 
-On 15 November [all 5 missing required statements](evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15) belonged to one development case; its evidence lay behind the five passages the model had received. So an agent, a model that may search again, was built, within limits set by code ([ADR-026](adr/026-commentary-evidence-search.md)). By 22 November it had a full yes in [5 of 5 main cases](evidence/human-ratings.md#3-drei-suchvarianten-in-phase-3-verblindet-21-und-22-november-2026), a plain search with ten passages in 4. With one run per case and one rater, plain search stayed the recommendation.
+On 15 November [all 5 missing required statements](evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15), of 19 in all, belonged to one development case; its evidence lay behind the five passages the model had received. So an agent, a model that may search again, was built, within limits set by code ([ADR-026](adr/026-commentary-evidence-search.md)). By 22 November it had a full yes in [5 of 5 main cases](evidence/human-ratings.md#3-drei-suchvarianten-in-phase-3-verblindet-21-und-22-november-2026), a plain search with ten passages in 4. With one run per case and one rater, plain search stayed the recommendation.
 
 ### An extension without a gain
 
@@ -63,11 +70,25 @@ On 21 December [the shown answer stayed the same](evidence/2026-12-21-search-way
 
 ### Supported, complete, useful
 
-On 21 December all 27 units with a source were supported and 6 of 6 answers useful, but [only 3 of 6 complete](evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026). On 23 December the page still called position 1368.00 «Vollständig geprüft» (completely checked), although 11 of the 20 whole sentences of the commentary's section 2.5 had [never been put before the author](evidence/2026-12-23-section-2-5.md) for it. After his decisions 2 of 2 answers were [complete and useful](evidence/human-ratings.md#nach-den-entscheiden-zu-abschnitt-25); with two more sentences 2 of 2 complete and [0 of 2 useful](evidence/human-ratings.md#nach-dem-zweiten-entscheid-zu-z48-und-z53); with the result put first [2 of 2 both](evidence/human-ratings.md#nach-dem-umbau-der-antwort). Six answers, then two of them, are no series. On 25 December ten answers of a sample chosen on purpose lacked two sentences of the BAG; after the correction he found [no gap there any more](evidence/human-ratings.md#die-antworten-des-produkts). He alone judged, knew the changes and had approved the sentences; nothing follows for all 174 answers.
+On 21 December the author judged six answers: all 27 units with a source were supported and 6 of 6 answers useful, but [only 3 of 6 complete](evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026). On 23 December the page still called position 1368.00 «Vollständig geprüft» (completely checked), although 11 of the 20 whole sentences of the commentary's section 2.5 had [never been put before him](evidence/2026-12-23-section-2-5.md) for it. After that he judged two of these answers three times the same day, the one on 1368.00 and the one on 4700.00 together with 1368.00:
+
+| What had changed before | Complete | Useful |
+|---|---|---|
+| He had decided on the missing sentences; six more were shown | [2 of 2](evidence/human-ratings.md#nach-den-entscheiden-zu-abschnitt-25) | 2 of 2 |
+| Two further sentences were shown | 2 of 2 | [0 of 2](evidence/human-ratings.md#nach-dem-zweiten-entscheid-zu-z48-und-z53) |
+| The same sentences, now with the result first | 2 of 2 | [2 of 2](evidence/human-ratings.md#nach-dem-umbau-der-antwort) |
+
+So an answer can say everything and still leave the reader to pick out the result. On 25 December ten answers of a sample chosen on purpose, 5 of 20 and 5 of 5 not shown before, lacked two sentences of the BAG; after the correction he found [no gap in these ten any more](evidence/human-ratings.md#die-antworten-des-produkts).
+
+These are few answers and no series. One person judged them, who knew the changes and had approved the sentences himself; nothing follows for all 174 answers.
 
 ### A larger local model, every changed position
 
-The reason recorded on 15 December for keeping the local model Qwen3-4B was already out of date ([ADR-033](adr/033-local-models.md)). On 24 December the author decided to change to Qwen3.5-9B if it held [four limits fixed beforehand](evidence/2026-12-24-local-model-switch.md), and it did, though these runs held no cold start and time was read without the second check. That check, on the comparison page, failed one of its rules and stays on, as fixed before; whose statements are better supported was not compared. The same day the built answers grew from 4 positions to [all 174](evidence/2026-12-24-all-changed-positions.md) that differ between the workbooks of 1 January and 1 July 2026.
+The local model runs on the author's own computer. On 15 December the project kept the small Qwen3-4B for a reason that was [already out of date](adr/033-local-models.md): the two points it held against the larger Qwen3.5-9B had been settled the day before. On 24 December the author decided to change to the larger one if it held [four limits fixed beforehand](evidence/2026-12-24-local-model-switch.md), on valid answers, time, memory and an unchanged product page. It held all four; a start with the model not yet loaded and the time with the second check were not tested there.
+
+That second check, on the comparison page, can only hold statements back. With the larger model it failed one of its rules: of 7 partly supported statements it let through 2, 1 and 2 in three passes, where one is allowed. It stays on, as he had fixed before. Which of the two models writes better supported statements was not compared.
+
+The same day the built answers grew from 4 positions to [all 174](evidence/2026-12-24-all-changed-positions.md) that differ between the workbooks of 1 January and 1 July 2026.
 
 ## Case study of an input error
 

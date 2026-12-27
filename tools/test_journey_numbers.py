@@ -2,6 +2,7 @@
 
 import copy
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -84,6 +85,14 @@ class JourneyNumbers(unittest.TestCase):
         self.assertIsNone(journey.kind("docs/cockpit/README.md"))
         self.assertNotIn("every Markdown file", svg)
         self.assertIn("working material", svg)
+
+    def test_the_sums_of_the_sessions_are_drawn_as_minimum_numbers(self):
+        numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8"))
+        figures, svg = journey.totals(numbers), journey.weeks_chart(numbers)
+        since = journey.day(numbers["sessions"]["from"])
+        self.assertIn(f"at least {figures['sessions']:,} since {since}", svg)
+        self.assertIn(f"hours, at least {figures['hours']:,} since {since}", svg)
+        self.assertIn(f"{journey.ELSEWHERE} more sessions", " ".join(re.sub("<[^>]*>", " ", svg).split()))
 
     def test_without_transcripts_the_chart_shows_the_pull_requests_alone(self):
         numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8")) | {"sessions": None}
