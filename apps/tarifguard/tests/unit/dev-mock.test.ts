@@ -4,6 +4,8 @@ import type { ChildProcess } from "node:child_process";
 import { once } from "node:events";
 import { createServer } from "node:net";
 import type { AddressInfo } from "node:net";
+import { connect } from "node:net";
+import { networkInterfaces } from "node:os";
 
 import { afterAll, beforeAll, expect, it } from "vitest";
 
@@ -24,14 +26,31 @@ const freePort = () =>
     });
   });
 
+/** The addresses under which other machines reach this one (a link-local one needs a zone, so it is left out). */
+const outside = Object.values(networkInterfaces())
+  .flatMap((entries) => entries ?? [])
+  .filter((entry) => !entry.internal && !entry.scopeid)
+  .map((entry) => entry.address);
+
+const answers = (host: string, port: number) =>
+  new Promise<boolean>((resolve) => {
+    const socket = connect({ host, port, timeout: 2_000 });
+    const done = (open: boolean) => {
+      socket.destroy();
+      resolve(open);
+    };
+    socket.once("connect", () => done(true)).once("error", () => done(false)).once("timeout", () => done(false));
+  });
+
 let started: ChildProcess;
+let web = 0;
 let base = "";
 
 beforeAll(async () => {
-  const web = await freePort();
+  web = await freePort();
   base = `http://127.0.0.1:${web}`;
   let output = "";
-  started = spawn("npm", ["run", "dev:mock", "--", "-p", String(web), "-H", "127.0.0.1"], {
+  started = spawn("npm", ["run", "dev:mock", "--", "-p", String(web)], {
     detached: true, // a process group of its own, so that afterAll stops all of it
     stdio: ["ignore", "pipe", "pipe"],
   });
@@ -66,3 +85,15 @@ it("reaches the mock Change Analyst API, which says it is the mock (the console'
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ status: "ok", api_version: "1", warm: true, mock: true });
 }, 60_000);
+
+it.skipIf(outside.length === 0)(
+  "answers on this machine only, the console and both mock APIs (skipped where the machine has no other address)",
+  async () => {
+    const ports = [web, Number(process.env.MOCK_PORT ?? 8789), Number(process.env.MOCK_ANALYST_PORT ?? 8788)];
+    for (const port of ports) {
+      expect(await answers("127.0.0.1", port), `127.0.0.1:${port}`).toBe(true);
+      for (const host of outside) expect(await answers(host, port), `${host}:${port}`).toBe(false);
+    }
+  },
+  60_000,
+);
