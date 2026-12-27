@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>The agent may search again, but at most twice</title>
+<style>
+body{margin:0;background:#f5f5f5;color:#2d3142;font-family:'Geist', system-ui, 'Segoe UI', sans-serif}
+svg{width:100%;min-width:960px;display:block}
+</style></head><body>
+<svg viewBox="0 0 960 666" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="search-loop-title search-loop-desc">
+<title id="search-loop-title">The agent may search again, but at most twice</title>
+<desc id="search-loop-desc">The agent reads the first passages, decides whether evidence is missing and may ask code for another search, at most twice. The table says how the loop ends and which limits hold on the comparison page and on the product page. State of 27 December 2026.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker></defs>
+<rect width="960" height="666" fill="#f5f5f5"/>
+<text x="40" y="52" fill="#2d3142" font-size="28" font-weight="400" font-family="'Instrument Serif', Georgia, 'Times New Roman', serif" text-anchor="start">The agent may search again, but at most twice</text>
+<text x="40" y="78" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.8">THE SEARCH OF THE AGENT ON BOTH PAGES</text>
+<text x="40" y="120" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">1 START</text>
+<text x="360" y="120" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">2 DECIDE</text>
+<text x="680" y="120" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">3 SEARCH AGAIN</text>
+<path d="M280 180H355" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M600 164H675" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M680 204H605" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<text x="638" y="154" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.6">missing</text>
+<text x="640" y="224" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.6">result</text>
+<path d="M480 224V275" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="492" y="254" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">enough, or no search left</text>
+<rect x="40" y="136" width="240" height="88" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/>
+<text x="56" y="164" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">First passages</text>
+<text x="268" y="162" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="0.6">CODE</text>
+<text x="56" y="184" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Chosen by code from the</text>
+<text x="56" y="202" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">BAG commentary</text>
+<rect x="360" y="136" width="240" height="88" rx="6" fill="#fbeee9" stroke="#bf4520" stroke-width="1.6"/>
+<text x="376" y="164" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Enough evidence?</text>
+<rect x="542" y="150" width="46" height="16" rx="2" fill="#4f5d75"/>
+<text x="565.0" y="162" fill="#ffffff" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="middle" letter-spacing="0.6">MODEL</text>
+<text x="376" y="184" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Reads the passages, decides</text>
+<text x="376" y="202" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">and picks the search words</text>
+<rect x="680" y="136" width="240" height="88" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/>
+<text x="696" y="164" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Search again</text>
+<text x="908" y="162" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="0.6">CODE</text>
+<text x="696" y="184" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">At most twice. Returns only</text>
+<text x="696" y="202" fill="#4f5d75" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">passages not seen before</text>
+<rect x="40" y="280" width="880" height="318" rx="6" fill="#ffffff" stroke="#4f5d75" stroke-width="1"/>
+<text x="192" y="308" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Comparison page</text>
+<text x="536" y="306" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="0.6">PAGE</text>
+<text x="560" y="308" fill="#2d3142" font-size="16" font-weight="600" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Product page, with «Agent»</text>
+<text x="908" y="306" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="end" letter-spacing="0.6">PAGE</text>
+<path d="M56 324H904" stroke="#4f5d75" stroke-opacity="0.35"/>
+<text x="56" y="347" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">THEN</text>
+<text x="192" y="347" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">The model writes the answer and names</text>
+<text x="192" y="365" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">what is still missing; the gate checks it</text>
+<text x="560" y="347" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">The model stops. Code had built the</text>
+<text x="560" y="365" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">answer before, and it stays the same</text>
+<path d="M56 380H904" stroke="#4f5d75" stroke-opacity="0.35"/>
+<text x="56" y="403" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">STARTS WITH</text>
+<text x="192" y="403" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">At most five passages</text>
+<text x="560" y="403" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">The ten passages of the simple search</text>
+<path d="M56 418H904" stroke="#4f5d75" stroke-opacity="0.35"/>
+<text x="56" y="441" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">SEARCHES</text>
+<text x="192" y="441" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">At most two per attempt, the searches</text>
+<text x="192" y="459" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">that code runs beforehand included</text>
+<text x="560" y="441" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">At most two for each question,</text>
+<text x="560" y="459" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">beside the simple search</text>
+<path d="M56 474H904" stroke="#4f5d75" stroke-opacity="0.35"/>
+<text x="56" y="497" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">TIME LIMIT</text>
+<text x="192" y="497" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">600 seconds per attempt. After that the</text>
+<text x="192" y="515" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">attempt ends without an answer</text>
+<text x="560" y="497" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">600 seconds for the run. The answer</text>
+<text x="560" y="515" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">does not depend on it</text>
+<path d="M56 530H904" stroke="#4f5d75" stroke-opacity="0.35"/>
+<text x="56" y="553" fill="#4f5d75" font-size="11" font-weight="500" font-family="'Geist Mono', ui-monospace, Menlo, Consolas, monospace" text-anchor="start" letter-spacing="0.6">SECOND TRY</text>
+<text x="192" y="553" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">Claude only, if thinking used up the output:</text>
+<text x="192" y="571" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">new time limit, new searches</text>
+<text x="560" y="553" fill="#2d3142" font-size="13" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">None</text>
+<path d="M548 296V582" stroke="#4f5d75" stroke-opacity="0.35"/>
+<path d="M40 622H920" stroke="#4f5d75" stroke-opacity="0.35"/>
+<path d="M40 644H72" stroke="#4f5d75" stroke-width="1.4"/>
+<text x="82" y="648" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">always</text>
+<path d="M180 644H212" stroke="#bf4520" stroke-width="1.8"/>
+<text x="222" y="648" fill="#4f5d75" font-size="12" font-weight="400" font-family="'Geist', system-ui, 'Segoe UI', sans-serif" text-anchor="start">the search loop, at most twice</text>
+</svg></body></html>
