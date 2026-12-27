@@ -184,7 +184,7 @@ Second terminal, the console:
 (cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1)
 ```
 
-1. Open <http://127.0.0.1:3000/change-analyst/vergleichsarm> and choose «Fassung 1. Juli 2026 importieren». @@IMPORT@@ An import begun right after the start of the API waits until the search model is loaded, 11 to 34 seconds.
+1. Open <http://127.0.0.1:3000/change-analyst/vergleichsarm> and choose «Fassung 1. Juli 2026 importieren». On the Mac named above this took one and a half to two minutes. An import begun right after the start of the API waits until the search model is loaded, 11 to 34 seconds.
 2. Open <http://127.0.0.1:3000/change-analyst>, choose a question and then «Fragen». No model runs for this answer.
 3. For a model choose «Agent» (it may search again), «Modell ordnet» (it may reorder sentences), or ask on the comparison arm.
 
