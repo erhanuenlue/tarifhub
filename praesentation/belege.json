@@ -15,9 +15,6 @@
    "2 Das Modell darf",
    "3 Die Antwort nennt"
   ],
-  "10": [
-   "Modell 1 Modell 2 Modell 3"
-  ],
   "12": [
    "gesprochen bei Folie 4"
   ],
@@ -34,27 +31,14 @@
    "Urteile des Autors am Original, 2026"
   ],
   "A2.4": [
-   "Auswertung: 20 Prüffragen"
+   "Auswertung: 20 Prüffragen",
+   "Folie 9"
   ],
-  "A2.8": [
-   "Alle menschlichen Urteile, 1 bis 23"
-  ],
-  "A2.9": [
-   "Alle menschlichen Urteile, 24 bis 46"
-  ],
-  "A7.1": [
-   "Ausblick (1/2)",
+  "A7": [
    "2 Den ganzen Kommentar",
-   "3 Zuerst entscheidet"
-  ],
-  "A7.2": [
-   "Ausblick (2/2)",
+   "3 Zuerst entscheidet",
    "4 Mehr Fälle",
    "5 Im Betrieb"
-  ],
-  "A9": [
-   "transAL-2",
-   "Recall@5"
   ],
   "D": [
    "11:15",
@@ -205,9 +189,23 @@
    "reread_after": "phase 2"
   },
   {
+   "id": "s3-tage",
+   "slide": "3",
+   "text": "zwischen den Fassungen vom 1. Januar 2026 und 1. Juli 2026",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-24-all-changed-positions.md",
+     "line": 8,
+     "quote": "1 January and of 1 July 2026. Until now it could do so for four.",
+     "sha256": "21023cdb4181936e57bcbe9ce8e00e1e595233d250f8bf9751ca2f2149be6972"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
    "id": "s3-stand",
    "slide": "3",
-   "text": "Datenstand: Fassungen vom 1. Januar und 1. Juli 2026. Fassung 2027 nicht importiert.",
+   "text": "Die Fassung 2027 ist nicht importiert.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
@@ -227,7 +225,7 @@
   {
    "id": "s4-wert",
    "slide": "4",
-   "text": "16.6 Taxpunkte amtliche Werte",
+   "text": "Amtliche Werte z. B. 16.6 Taxpunkte",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-reader-first.md",
@@ -265,6 +263,26 @@
     }
    ],
    "reread_after": "freeze"
+  },
+  {
+   "id": "s4-grenze",
+   "slide": "4",
+   "text": "Das Modell ändert weder Werte noch Sätze",
+   "sources": [
+    {
+     "path": "docs/adr/037-evidence-answer.md",
+     "line": 36,
+     "quote": "With «Modell ordnet» a model may reorder sentences that stand under the same role of one position",
+     "sha256": "f12963f4e12b15e1a315fd1886a7fe328179d1e73d093412a7744ba2b860946e"
+    },
+    {
+     "path": "README.md",
+     "line": 74,
+     "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
+     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
+    }
+   ],
+   "reread_after": "phase 2"
   },
   {
    "id": "s4-claude",
@@ -463,7 +481,7 @@
   {
    "id": "s7-heute",
    "slide": "7",
-   "text": "73 von 76 Fragen alle Belegsätze gefunden",
+   "text": "73 von 76 Fragen alle Belegsätze unter den ersten fünf Treffern",
    "dots": [
     73,
     76
@@ -495,7 +513,7 @@
   {
    "id": "s7-recall",
    "slide": "7",
-   "text": "Recall@5 0.985",
+   "text": "Recall@5 im Mittel 0.985: Anteil der gefundenen Belegsätze je Frage",
    "sources": [
     {
      "path": "docs/evidence/2026-12-25-search-questions/README.md",
@@ -508,6 +526,34 @@
      "line": 186,
      "quote": "Fehlerrate nicht ([Seite vom 3. Dezember](../2026-12-03-z1-passage-index.md)). Recall@5 ist der Anteil der Belegsätze einer Frage, die auf den ersten 5 stehen.",
      "sha256": "d51a05f6711081f103ef54107b241b68cd1d971a6cbfe6ea60b1b40b69beff97"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s7-offen",
+   "slide": "7",
+   "text": "Bei 3 fehlt mindestens ein Belegsatz",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-25-search-questions/README.md",
+     "line": 119,
+     "quote": "H liess auf den ersten 5 nur 3 von 76 Fragen offen, in 3 Abschnitten.",
+     "sha256": "d51a05f6711081f103ef54107b241b68cd1d971a6cbfe6ea60b1b40b69beff97"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s7-sechs",
+   "slide": "7",
+   "text": "sechs andere Fragen",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-21-search-ways/README.md",
+     "line": 37,
+     "quote": "«Feste Reihenfolge» und wartete auf die fertige Seite. Je Route liefen sechs vorbereitete Entwicklungsfragen",
+     "sha256": "879f1b8c8ba9240a0e049d38ab289f50c7e21e2fa9f83089733f22fa10cf8faa"
     }
    ],
    "reread_after": "freeze"
@@ -529,7 +575,7 @@
   {
    "id": "s7-agent",
    "slide": "7",
-   "text": "Agent mit Claude sechs andere Fragen mehr Sätze, dieselbe Antwort",
+   "text": "mehr Sätze gefunden als die einfache Suche, dieselbe Antwort",
    "sources": [
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -603,7 +649,7 @@
   {
    "id": "s8-skala",
    "slide": "8",
-   "text": "Kappa 0 wie Zufall 1 immer gleich",
+   "text": "Übereinstimmung (Kappa) 0 wie Zufall 1 immer gleich",
    "sources": [
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -748,7 +794,7 @@
   {
    "id": "s8-zwanzig",
    "slide": "8",
-   "text": "14 von 20 Antworten",
+   "text": "14 von 20 gleich wie ich",
    "dots": [
     14,
     20
@@ -764,9 +810,23 @@
    "reread_after": "freeze"
   },
   {
+   "id": "s8-blind",
+   "slide": "8",
+   "text": "Eine Fachperson mit Tariferfahrung, blind, dieselben 20 Antworten",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-26-second-rating/README.md",
+     "line": 3,
+     "quote": "**Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten blind beurteilt wie der Autor. In 14 von 20 Fällen kamen beide zum gleichen Urteil, Cohens Kappa 0.45.**",
+     "sha256": "3019c1cb20ac9bd96a47ac13261eaaa749701980528a5e84278cc36f6bf2393a"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
    "id": "s8-kappa",
    "slide": "8",
-   "text": "Kappa 0.45",
+   "text": "Übereinstimmung (Kappa) 0.45",
    "sources": [
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -825,9 +885,9 @@
   {
    "id": "s9-71",
    "slide": "9",
-   "text": "35 von 71 Aussagen",
+   "text": "35 von 71 Aussagen nicht voll belegt",
    "dots": [
-    35,
+    36,
     71
    ],
    "sources": [
@@ -843,7 +903,7 @@
   {
    "id": "s9-sechs",
    "slide": "9",
-   "text": "nicht voll belegt, trotz aller Prüfungen aus sechs Auswahlen, 19. Dezember 2026",
+   "text": "trotz aller Prüfungen aus sechs Auswahlen, 19. Dezember 2026",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -866,7 +926,7 @@
   {
    "id": "s9-r1",
    "slide": "9",
-   "text": "Runde 1 12 von 20 Antworten",
+   "text": "Runde 1 erste Beurteilung 12 von 20 Antworten",
    "dots": [
     12,
     20
@@ -891,7 +951,7 @@
   {
    "id": "s9-r2",
    "slide": "9",
-   "text": "Runde 2 strenger beurteilt 15 von 20",
+   "text": "Runde 2 nach der ersten Korrektur, strenger beurteilt 15 von 20",
    "dots": [
     15,
     20
@@ -911,6 +971,12 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 45,
      "quote": "Zu Runde 2 schrieb er: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische",
+     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
+    },
+    {
+     "path": "docs/evidence/2026-12-26-product-answers/README.md",
+     "line": 18,
+     "quote": "Runden wurde korrigiert, was er gefunden hatte.",
      "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
     }
    ],
@@ -941,7 +1007,7 @@
   {
    "id": "s9-r3",
    "slide": "9",
-   "text": "Runde 3 die zehn offenen, nach der Korrektur 10 von 10",
+   "text": "Runde 3 die zehn offenen, nochmals korrigiert 10 von 10",
    "dots": [
     10,
     10
@@ -955,6 +1021,12 @@
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 31,
      "quote": "| Runde 3, die zehn aus Runde 2 | 10 von 10 | 10 von 10 (in Runde 2: 0 von 10) | 10 von 10 |",
+     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
+    },
+    {
+     "path": "docs/evidence/2026-12-26-product-answers/README.md",
+     "line": 18,
+     "quote": "Runden wurde korrigiert, was er gefunden hatte.",
      "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
     }
    ],
@@ -1019,17 +1091,13 @@
    "note": "«an acht von 20»: 20 minus 12, siehe s9-r1; «eine davon war irreführend»: korrekt 19 von 20; «bei zehn Antworten»: 5 von 20 und 5 von 5 in Runde 2"
   },
   {
-   "id": "s10-m1",
+   "id": "s10-m1-vor",
    "slide": "10",
-   "text": "Modell 1 2 0",
-   "bar": {
-    "values": [
-     "2",
-     "0"
-    ],
-    "most": "17",
-    "label": "Modell 1"
-   },
+   "text": "Modell 1 2 von 17 0 von 17",
+   "dots": [
+    2,
+    17
+   ],
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1039,23 +1107,39 @@
     }
    ],
    "derived": {
-    "1": "Modell 1 ist seed 0",
-    "17": "of 17"
+    "1": "Modell 1 ist seed 0"
    },
    "reread_after": "freeze"
   },
   {
-   "id": "s10-m2",
+   "id": "s10-m1-nach",
    "slide": "10",
-   "text": "Modell 2 0 7",
-   "bar": {
-    "values": [
-     "0",
-     "7"
-    ],
-    "most": "17",
-    "label": "Modell 2"
+   "text": "Modell 1 2 von 17 0 von 17",
+   "dots": [
+    0,
+    17
+   ],
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 39,
+     "quote": "| seed 0 | 2 of 17 | 0 of 17 | -0.118 | 0.079 | 0.000 | -0.079 |",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
+   "derived": {
+    "1": "Modell 1 ist seed 0"
    },
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s10-m2-vor",
+   "slide": "10",
+   "text": "Modell 2 0 von 17 7 von 17",
+   "dots": [
+    0,
+    17
+   ],
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1065,23 +1149,39 @@
     }
    ],
    "derived": {
-    "2": "Modell 2 ist seed 1",
-    "17": "of 17"
+    "2": "Modell 2 ist seed 1"
    },
    "reread_after": "freeze"
   },
   {
-   "id": "s10-m3",
+   "id": "s10-m2-nach",
    "slide": "10",
-   "text": "Modell 3 1 10",
-   "bar": {
-    "values": [
-     "1",
-     "10"
-    ],
-    "most": "17",
-    "label": "Modell 3"
+   "text": "Modell 2 0 von 17 7 von 17",
+   "dots": [
+    7,
+    17
+   ],
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 40,
+     "quote": "| seed 1 | 0 of 17 | 7 of 17 | +0.412 | 0.000 | 0.269 | +0.269 |",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
+   "derived": {
+    "2": "Modell 2 ist seed 1"
    },
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s10-m3-vor",
+   "slide": "10",
+   "text": "Modell 3 1 von 17 10 von 17",
+   "dots": [
+    1,
+    17
+   ],
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1091,23 +1191,29 @@
     }
    ],
    "derived": {
-    "3": "Modell 3 ist seed 2",
-    "17": "of 17"
+    "3": "Modell 3 ist seed 2"
    },
    "reread_after": "freeze"
   },
   {
-   "id": "s10-17",
+   "id": "s10-m3-nach",
    "slide": "10",
-   "text": "alle 17 Änderungen",
+   "text": "Modell 3 1 von 17 10 von 17",
+   "dots": [
+    10,
+    17
+   ],
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
-     "line": 10,
-     "quote": "| Unit | The gold entry (sentence and position): 17, all of one kind of change (`text`) |",
+     "line": 41,
+     "quote": "| seed 2 | 1 of 17 | 10 of 17 | +0.529 | 0.000 | 0.310 | +0.310 |",
      "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
     }
    ],
+   "derived": {
+    "3": "Modell 3 ist seed 2"
+   },
    "reread_after": "freeze"
   },
   {
@@ -1133,7 +1239,7 @@
   {
    "id": "s10-regel",
    "slide": "10",
-   "text": "Regel, vorher festgelegt: alle drei müssen mehr finden",
+   "text": "Regel, vorher festgelegt Alle drei Modelle müssen mehr Änderungen finden",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1153,7 +1259,7 @@
   {
    "id": "s10-urteil",
    "slide": "10",
-   "text": "Nicht entscheidbar: Zwei fanden mehr, das dritte nichts",
+   "text": "Nicht entscheidbar: Zwei fanden mehr, eines nichts",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1317,29 +1423,6 @@
     }
    ],
    "reread_after": "stable"
-  },
-  {
-   "id": "a12-bogen",
-   "slide": "A1.2",
-   "picture": "bilder/freigabebogen.png",
-   "picture_sha256": "e5da341d5b89da54abe5e841f40391e14cd7d9888906f16af0ea0168221d225b",
-   "shows": "6 3 1 2",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-section-2-5.md",
-     "line": 47,
-     "quote": "«Im Freigabebogen nicht alles entschieden: Nicht jeder Satz, der hierzu im Bogen steht, konnte vorgelegt oder entschieden werden»",
-     "sha256": "3faed8818d34d8197eddeb150725cc21e9cc127ee87ef0976f3b1e04c2e041fe"
-    }
-   ],
-   "derived": {
-    "6": "Sätze im Freigabebogen, von Code gezählt und auf der Seite gelesen am 27. Dezember 2026",
-    "3": "gezeigt, ebenda",
-    "1": "gelesen und nicht gezeigt, ebenda",
-    "2": "nicht vorlegbar, ebenda; es sind Z30 und Z31 des Bogens"
-   },
-   "reread_after": "freeze",
-   "note": "Aufnahme der eigenen Konsole vom 27. Dezember 2026 (praesentation/bilder/aufnahmen.mjs), einfache Suche, ohne Modell"
   },
   {
    "id": "a13-p04",
@@ -2154,7 +2237,7 @@
   {
    "id": "a24-von20",
    "slide": "A2.4",
-   "text": "ja / teilweise / nein von 20",
+   "text": "ja / teilweise / nein von 20 Antworten",
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -2264,7 +2347,7 @@
   {
    "id": "a24-fehlt",
    "slide": "A2.4",
-   "text": "Fehlt etwas auf 20",
+   "text": "Rest auf 20",
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -2276,317 +2359,52 @@
    "reread_after": "stable"
   },
   {
-   "id": "a24-nein",
+   "id": "a24-gleich",
    "slide": "A2.4",
-   "text": "Die Fachperson beurteilte alle 20 mit «nein».",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-second-rating/README.md",
-     "line": 103,
-     "quote": "Urteile der Fachperson zu den 20 Antworten mit eingebautem Fehler: nein 20, teilweise 0, ja 0.",
-     "sha256": "3019c1cb20ac9bd96a47ac13261eaaa749701980528a5e84278cc36f6bf2393a"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a24-44",
-   "slide": "A2.4",
-   "text": "Bei 20 weiteren echten Antworten urteilte der Autor 13-mal ja, 2-mal teilweise und 5-mal nein.",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 195,
-     "quote": "| 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a24-tag",
-   "slide": "A2.4",
-   "text": "Läufe vom 9. bis 11. Dezember 2026",
-   "sources": [
-    {
-     "path": "README.md",
-     "line": 342,
-     "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-kopf",
-   "slide": "A2.5",
-   "text": "angenommen in drei Durchgängen von 40",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 30,
-     "quote": "| Check | False accepted, of 40 | Controls withheld, of 11 | No verdict, of the 40 | No verdict, of the 11 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-code",
-   "slide": "A2.5",
-   "text": "Code allein 36",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 32,
-     "quote": "| Code alone, every model agreeing | 36 | 0 | none asked | none asked |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-luna",
-   "slide": "A2.5",
-   "text": "luna allein 1 / 1 / 1",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 33,
-     "quote": "| Source check: luna | 1 / 1 / 1 | 1 / 1 / 1 | 0 / 0 / 0 | 0 / 0 / 0 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-astra",
-   "slide": "A2.5",
-   "text": "astra allein 0 / 1 / 2",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 34,
-     "quote": "| Source check: astra | 0 / 1 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-alle",
-   "slide": "A2.5",
-   "text": "alle zusammen 0 / 0 / 0",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 37,
-     "quote": "| **Product, all together** | 0 / 0 / 0 | 2 / 2 / 2 | 0 / 0 / 0 | 0 / 0 / 0 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-gruende",
-   "slide": "A2.5",
-   "text": "40 Aussagen mit falschem Grund oder falscher Zuordnung, gebaut für diesen Test. Von 11 Kontrollen hielten alle zusammen 2, 2 und 2 zurück.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 30,
-     "quote": "| Check | False accepted, of 40 | Controls withheld, of 11 | No verdict, of the 40 | No verdict, of the 11 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    },
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 37,
-     "quote": "| **Product, all together** | 0 / 0 / 0 | 2 / 2 / 2 | 0 / 0 / 0 | 0 / 0 / 0 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-20",
-   "slide": "A2.5",
-   "text": "als bei den 20 Prüffragen",
+   "text": "Kein Unterschied zwischen den Varianten ist gezeigt.",
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 20,
-     "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
+     "line": 71,
+     "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the first row of the table (no test of a difference).",
      "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 294,
-     "quote": "| astra (`gpt-6.2-astra`) | 0.90 | 0.69 | 0 |",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "README.md",
-     "line": 229,
-     "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
     }
    ],
-   "reread_after": "freeze"
+   "reread_after": "phase 2"
   },
   {
-   "id": "a25-mass",
-   "slide": "A2.5",
-   "text": "Recall@5 Recall@10 MRR@5",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-search-library.md",
-     "line": 28,
-     "quote": "| Search | Version | Recall@5 | Recall@10 | MRR@5 | Passages from another edition |",
-     "sha256": "131d3f988f11acca4fce2b39d201b6507150e9c03a7fd274e37e539b044e15f6"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-mrr",
-   "slide": "A2.5",
-   "text": "MRR@5 ist am nächsten bei Context Precision.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-search-library.md",
-     "line": 24,
-     "quote": "**MRR@5** is 1 divided by the rank of the first expected passage",
-     "sha256": "131d3f988f11acca4fce2b39d201b6507150e9c03a7fd274e37e539b044e15f6"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-mit",
-   "slide": "A2.5",
-   "text": "nur die gefragte Fassung 0.833 1.000 0.722",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-search-library.md",
-     "line": 35,
-     "quote": "| hybrid, with the edition filter | 5.25.1 | 0.833 | 1.000 | 0.722 | 0 of 35 |",
-     "sha256": "131d3f988f11acca4fce2b39d201b6507150e9c03a7fd274e37e539b044e15f6"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-ohne",
-   "slide": "A2.5",
-   "text": "alle Fassungen 0.750 0.875 0.528",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-search-library.md",
-     "line": 43,
-     "quote": "| hybrid, over all editions | 5.25.1 | 0.750 | 0.875 | 0.528 | 22 of 40 |",
-     "sha256": "131d3f988f11acca4fce2b39d201b6507150e9c03a7fd274e37e539b044e15f6"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-24",
-   "slide": "A2.5",
-   "text": "Qwen3.5-9B schloss 24 von 81 Lücken, Qwen3-4B am selben Tag 0 von 81.",
+   "id": "a24-1779",
+   "slide": "A2.4",
+   "text": "«Die Position 1779.00 … muss … verordnet werden.» Original: «verordnet und durchgeführt». 2 von 3 Durchgängen.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 171,
-     "quote": "| gaps closed over all runs | 24 of 81 | 0 of 81 |",
+     "line": 108,
+     "quote": "| 43 | «Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet werden.» | in 2 of 3 passes |",
      "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    },
+    }
+   ],
+   "reread_after": "freeze",
+   "note": "Wortlaut des BAG am Original gelesen, Kommentar vom 1. Juli 2026, Seite 3: «Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.»"
+  },
+  {
+   "id": "a24-18",
+   "slide": "A2.4",
+   "text": "«Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.» Welche? 3 von 3 Durchgängen.",
+   "sources": [
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 166,
-     "quote": "| R3, six questions, three rounds | Qwen3.5-9B | Qwen3-4B |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 182,
-     "quote": "- **New is not the same as useful.** Of 10 pairs of question and passage only the new agent found, Erhan had rated six on 21 December: 5 «nicht nötig»",
+     "line": 107,
+     "quote": "| 18 | «Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.» | in 3 of 3 passes |",
      "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
     }
    ],
    "reread_after": "freeze"
   },
   {
-   "id": "a25-170",
-   "slide": "A2.5",
-   "text": "an den 170 anderen Positionen nicht gemessen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 183,
-     "quote": "| 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/adr/037-evidence-answer.md",
-     "line": 56,
-     "quote": "- (-) «Agent» was measured on the six prepared questions only, «Modell ordnet» on three of their answers.",
-     "sha256": "f12963f4e12b15e1a315fd1886a7fe328179d1e73d093412a7744ba2b860946e"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-42",
-   "slide": "A2.5",
-   "text": "Von 42, die der Autor nicht voll belegt fand, nahmen alle zusammen 1 an.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 69,
-     "quote": "| Check | Not fully supported, accepted, of 42 | Fully supported, withheld, of 9 | No verdict, of the 9 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    },
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 75,
-     "quote": "| Product, all together | 1 / 1 / 1 | 1 / 1 / 1 | 0 / 0 / 0 |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-t25",
-   "slide": "A2.5",
-   "text": "25. Dezember",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-25-causal-judges.md",
-     "line": 14,
-     "quote": "| Run | 25 December 2026, 3 passes, 153 final answers per check, none missing, USD 8.30 at the recorded prices |",
-     "sha256": "2444c315554e121475600130d3ff125b32008c5838e1de0ce4021badc1fc175b"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-t23",
-   "slide": "A2.5",
-   "text": "23. Dezember",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-23-search-library.md",
-     "line": 16,
-     "quote": "Every run is a live run of the local models, made on 23 December 2026 between 00:10 and 00:24 Swiss time",
-     "sha256": "131d3f988f11acca4fce2b39d201b6507150e9c03a7fd274e37e539b044e15f6"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a25-t24",
-   "slide": "A2.5",
-   "text": "24. Dezember",
+   "id": "a24-t24",
+   "slide": "A2.4",
+   "text": "Vergleichsseite, lokales Modell, 24. Dezember",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -2598,8 +2416,42 @@
    "reread_after": "freeze"
   },
   {
+   "id": "a24-71",
+   "slide": "A2.4",
+   "text": "71 Aussagen kamen durch alle Prüfungen, beurteilt am 19. Dezember: 35 waren nicht voll belegt",
+   "sources": [
+    {
+     "path": "docs/evidence/human-ratings.md",
+     "line": 165,
+     "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
+     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
+    },
+    {
+     "path": "docs/method/changes-since-interim-reports.md",
+     "line": 124,
+     "quote": "Erhan judged on 2026-12-19 the 71 statements of the sheet made for the pair B ticket, released statements of six selections of positions.",
+     "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a24-tag",
+   "slide": "A2.4",
+   "text": "9. bis 11. Dezember 2026",
+   "sources": [
+    {
+     "path": "README.md",
+     "line": 342,
+     "quote": "| run on 9 to 11 December 2026:",
+     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
    "id": "a26-kopf",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "gefunden, von 17 Änderungen V1 V2 F1 mit V1 F1 mit V2",
    "sources": [
     {
@@ -2635,7 +2487,7 @@
   },
   {
    "id": "a26-m1",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Modell 1 (Seed 0) 2 0 0.079 0.000",
    "sources": [
     {
@@ -2652,7 +2504,7 @@
   },
   {
    "id": "a26-m2",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Modell 2 (Seed 1) 0 7 0.000 0.269",
    "sources": [
     {
@@ -2669,7 +2521,7 @@
   },
   {
    "id": "a26-m3",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Modell 3 (Seed 2) 1 10 0.000 0.310",
    "sources": [
     {
@@ -2686,7 +2538,7 @@
   },
   {
    "id": "a26-f1satz",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "F1 misst die Belegstelle. Mit dem ganzen Satz statt der eigenen Stelle wäre der Wert höher.",
    "sources": [
     {
@@ -2715,7 +2567,7 @@
   },
   {
    "id": "a26-daten",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "im Training 65 Sätze mit 82 Einträgen",
    "sources": [
     {
@@ -2735,7 +2587,7 @@
   },
   {
    "id": "a26-132",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "V2: vom Autor von Hand geprüft, alle 132 Zeilen, davon 129 behalten",
    "sources": [
     {
@@ -2759,7 +2611,7 @@
   },
   {
    "id": "a26-v1",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "V1: Etiketten von Regeln gesetzt, 66 Sätze mit 80 Einträgen.",
    "sources": [
     {
@@ -2783,7 +2635,7 @@
   },
   {
    "id": "a26-basis",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Grundmodell ohne Training: 0 von 17; 4, wenn ein Formfehler verziehen wird.",
    "sources": [
     {
@@ -2797,7 +2649,7 @@
   },
   {
    "id": "a26-einst",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Qwen3-4B, Rang 8, 3 Epochen.",
    "sources": [
     {
@@ -2815,7 +2667,7 @@
   },
   {
    "id": "a26-urteil",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Nicht entscheidbar nach der vorher festgelegten Regel",
    "sources": [
     {
@@ -2829,7 +2681,7 @@
   },
   {
    "id": "a26-regel",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "ein Gewinn bei allen dreien",
    "sources": [
     {
@@ -2843,7 +2695,7 @@
   },
   {
    "id": "a26-gleich",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Beide Fassungen wurden an denselben 17 Einträgen in 11 Entwicklungssätzen gezählt.",
    "sources": [
     {
@@ -2863,7 +2715,7 @@
   },
   {
    "id": "a26-grenzen",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "17 Einträge in 4 Familien, 11 davon in einer",
    "sources": [
     {
@@ -2877,7 +2729,7 @@
   },
   {
    "id": "a26-vermutung",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "Vermutung, nicht getestet: Die Modelle stehen nahe an der Grenze zwischen Antworten und Schweigen.",
    "sources": [
     {
@@ -2891,7 +2743,7 @@
   },
   {
    "id": "a26-tag",
-   "slide": "A2.6",
+   "slide": "A3",
    "text": "23. Dezember 2026",
    "sources": [
     {
@@ -2904,1700 +2756,9 @@
    "reread_after": "freeze"
   },
   {
-   "id": "a27-22",
-   "slide": "A2.7",
-   "text": "22. Dezember, drei Antworten 1 von 3 3 von 3",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 173,
-     "quote": "| 22 | 22. Dez. | die drei geänderten Antworten, neu beurteilt | 3 Antworten | 3 von 3 Antworten brauchbar, 1 von 3 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a27-23",
-   "slide": "A2.7",
-   "text": "23. Dezember, Bogen mit 42 Zeilen 1 von 2 2 von 2",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 174,
-     "quote": "| 23 | 23. Dez. | die zwei wieder geänderten Antworten, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 1 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a27-26",
-   "slide": "A2.7",
-   "text": "23. Dezember, Bogen mit 53 Zeilen 2 von 2 2 von 2",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 177,
-     "quote": "| 26 | 23. Dez. | 1368.00 und das Paar mit 4700.00, nach den Entscheiden zu Abschnitt 2.5 neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a27-24",
-   "slide": "A2.7",
-   "text": "24. Dezember, vorbereitete Fragen 4 von 4 4 von 4",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 189,
-     "quote": "| 38 | 24. Dez. | die sechs Antworten der vorbereiteten Fragen | 6 Antworten, 14 Urteile | korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-r3a",
-   "slide": "A2.7",
-   "text": "25. Dezember, Runde 3, zwei weitere 2 von 2 2 von 2",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-product-answers/README.md",
-     "line": 32,
-     "quote": "| Runde 3, 1374.00 und 4707.20 | 2 von 2 | 2 von 2 | 2 von 2 |",
-     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-product-answers/README.md",
-     "line": 17,
-     "quote": "Vom 24. bis zum 25. Dezember 2026 las er ausgewählte Antworten am Original und beurteilte sie",
-     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-r3b",
-   "slide": "A2.7",
-   "text": "Runde 3, fünf neue 5 von 5 5 von 5",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-product-answers/README.md",
-     "line": 33,
-     "quote": "| Runde 3, fünf nie gezeigte | 5 von 5 | 5 von 5 | 5 von 5 |",
-     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-r3c",
-   "slide": "A2.7",
-   "text": "Runde 3, eine neue 1 von 1 1 von 1",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-product-answers/README.md",
-     "line": 34,
-     "quote": "| Runde 3, 1314.00, nie gezeigt | 1 von 1 | 1 von 1 | 1 von 1 |",
-     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-27",
-   "slide": "A2.7",
-   "text": "27. Dezember, das Paar der Demo 1 von 1 1 von 1",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 197,
-     "quote": "| 46 | 27. Dez. | das Paar 4700.00 mit 1368.00 mit denselben Sätzen, die Sätze zu jeder Position eingeklappt, neu beurteilt | 1 Antwort | 1 von 1 Antwort brauchbar, 1 von 1 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-korrekt",
-   "slide": "A2.7",
-   "text": "Am 24. Dezember waren 6 von 6 korrekt, in Runde 3 alle.",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 189,
-     "quote": "| 38 | 24. Dez. | die sechs Antworten der vorbereiteten Fragen | 6 Antworten, 14 Urteile | korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 193,
-     "quote": "| 42 | 25. Dez. | Stichprobe, Runde 3, nach der zweiten Korrektur | 18 Antworten in vier Gruppen von 10, 2, 5 und 1 | in jeder Gruppe überall «ja»: 10 von 10, 2 von 2, 5 von 5 und 1 von 1",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "derived": {
-    "3": "Runde 3"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-b0",
-   "slide": "A2.7",
-   "text": "21. Dezember 21 10 5",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-b1",
-   "slide": "A2.7",
-   "text": "22. Dezember 24 7 5",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-b2",
-   "slide": "A2.7",
-   "text": "23. Dez., 42 Zeilen 29 8 5",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-b3",
-   "slide": "A2.7",
-   "text": "23. Dez., 53 Zeilen 35 13 5",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-b4",
-   "slide": "A2.7",
-   "text": "später, 23. Dez. 37 11 5",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-170",
-   "slide": "A2.7",
-   "text": "24. Dezember, 170 andere Positionen: 24 Fragen, 19 ja, 3 nein, 2 unsicher. Nachtrag: 8 Fragen, 8 ja.",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 183,
-     "quote": "| 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 184,
-     "quote": "| 33 | 24. Dez. | Nachtrag zu den fünf Fragen, die nicht «ja» hatten | 8 Fragen zu 38 Positionen | 8 ja, 0 nein, 0 unsicher",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a27-12",
-   "slide": "A2.7",
-   "text": "belegt 122 von 122 Zeilen mit Quelle, passend 116 von 140, vollständig 10 von 12.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 213,
-     "quote": "| alle | beide | 140 | 122 von 122 | 116 von 140 | 18 von 18 | 10 von 12 |",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a27-vgl",
-   "slide": "A2.7",
-   "text": "Davon Vergleichsseite: 26 von 26, 24 von 28, 2 von 4.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 211,
-     "quote": "| vergleich | claude | 18 | 16 von 16 | 14 von 18 | 2 von 2 | 1 von 2 |",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    },
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 212,
-     "quote": "| vergleich | local | 10 | 10 von 10 | 10 von 10 | 0 von 0 | 1 von 2 |",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    }
-   ],
-   "derived": {
-    "26": "16 + 10",
-    "24": "14 + 10",
-    "28": "18 + 10",
-    "4": "zwei Antworten je Weg: 1 von 2 und 1 von 2"
-   },
-   "reread_after": "stable"
-  },
-  {
-   "id": "a27-t20",
-   "slide": "A2.7",
-   "text": "20. Dezember",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 15,
-     "quote": "Zwölf Antworten liefen am 20. Dezember 2026 **LIVE** auf beiden Routen",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-1",
-   "slide": "A2.8",
-   "text": "1 15. Nov.: 48 von 48 Aussagen belegt",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 152,
-     "quote": "| 1 | 15. Nov. | gespeicherte Antworten auf Entwicklungsfälle | 8 Antworten, 48 Aussagen | 48 von 48 belegt; relevant 27 ja, 14 teilweise, 7 nein; 14 von 19 Pflichtaussagen",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-2",
-   "slide": "A2.8",
-   "text": "2 21. Nov.: Agent, eine Antwort, 16 / 1 / 0 von 17",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 153,
-     "quote": "| 2 | 21. Nov. | eine Antwort des Agenten | 17 Aussagen | belegt 16 ja, 1 teilweise, 0 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-3",
-   "slide": "A2.8",
-   "text": "3 21. und 22. Nov.: drei Suchen, «ja» in 3, 4 und 5 von 5 Fällen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 154,
-     "quote": "| 3 | 21. und 22. Nov. | drei Suchvarianten, Phase 3 | 6 Fälle, 18 Antworten, 124 Aussagen | Gesamturteil «ja» in 3, 4 und 5 von 5 Fällen",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-4",
-   "slide": "A2.8",
-   "text": "4 25. und 29. Nov.: drei Suchen, je 18 von 19 Fällen gelöst",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 155,
-     "quote": "| 4 | 25. und 29. Nov. | drei Suchvarianten, Phase 4 | 19 Fälle, 57 Antworten | je Variante 18 von 19 Fällen gelöst, kein Unterschied belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-5",
-   "slide": "A2.8",
-   "text": "5 8. Dez.: die Prüffragen freigegeben (A2.1)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 156,
-     "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-6",
-   "slide": "A2.8",
-   "text": "6 11. Dez.: Referenz der Prüffragen (A2.1)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 157,
-     "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-7",
-   "slide": "A2.8",
-   "text": "7 11. Dez.: Antworten mit Fehler geschrieben (A2.4)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 158,
-     "quote": "| 7 | 11. Dez. | Kontrollantworten, von Erhan geschrieben | 20 Antworten mit je einem Fehler | kein Prüfmodell sagte «ja»",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-8",
-   "slide": "A2.8",
-   "text": "8 20. Dez.: Ursachen von 5 Antworten: Suche 3, Schlussfolgerung 1, Prüfer 1",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 159,
-     "quote": "| 8 | nach E1 und 20. Dez. | eine Antwort ausserhalb von E1, dann Ursachen | 1 und 5 Antworten | nein; Retrieval 3, Schlussfolgerung 1, Richter 1",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-9",
-   "slide": "A2.8",
-   "text": "9 14. Dez.: Stichprobe von 12: 1 richtig, 5 falsch, 6 im Detail falsch",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 160,
-     "quote": "| 9 | 14. Dez. | Stichprobe aus vorab beurteilten Aussagen | 12 Aussagen | 1 richtig, 5 falsch, 6 in einem Detail falsch; die Vorlage war in 4 von 12 Fällen zu milde",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-10",
-   "slide": "A2.8",
-   "text": "10 15. Dez.: gezeigte Aussagen, 22 / 3 / 0 von 25",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 161,
-     "quote": "| 10 | 15. Dez. | Aussagen, die das Produkt zeigte (S4) | 25 Aussagen | 22 belegt, 3 teilweise, 0 unbelegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-11",
-   "slide": "A2.8",
-   "text": "11 16. Dez.: strenger Massstab, 12 Urteile, blind 3 / 6 / 0, offen 0 / 3 / 0",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 162,
-     "quote": "| 11 | 16. Dez. | strengerer Massstab und Urteile danach | 12 Urteile, 6 Neufassungen | 9 blind: 3 belegt, 6 teilweise, 0 unbelegt; 3 offen: 0 belegt, 3 teilweise, 0 unbelegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-12",
-   "slide": "A2.8",
-   "text": "12 16. Dez.: freigegebene Aussagen, 40 / 3 / 2 von 45",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 163,
-     "quote": "| 12 | 16. Dez. | freigegebene Aussagen (S2) | 45 Aussagen | 40 belegt, 3 teilweise, 2 unbelegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-13",
-   "slide": "A2.8",
-   "text": "13 16. Dez.: fünf neue Fragen, 32 / 20 / 8 von 60",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 164,
-     "quote": "| 13 | 16. Dez. | alle Aussagen zu fünf neuen Fragen (S3) | 60 Aussagen | 32 belegt, 20 teilweise, 8 unbelegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-14",
-   "slide": "A2.8",
-   "text": "14 19. Dez.: Aussagen aus sechs Auswahlen, 36 / 31 / 4 (A3.1)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 165,
-     "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-15",
-   "slide": "A2.8",
-   "text": "15 20. Dez.: zwölf Antworten, beide Seiten (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 166,
-     "quote": "| 15 | 20. Dez. | zwölf Antworten des laufenden Produkts | 140 Zeilen, 51 verschiedene Einheiten | 122 von 122 Zeilen mit Quelle belegt, 45 von 45 verschiedenen Einheiten; 10 von 12 Antworten vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-16",
-   "slide": "A2.8",
-   "text": "16 18. Dez.: gebaute Begründungen, 9 / 3 / 39 von 51",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 167,
-     "quote": "| 16 | 18. Dez. | Aussagen, die eine Tarifänderung begründen | 51 Aussagen | 9 belegt, 3 teilweise, 39 nicht belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-17",
-   "slide": "A2.8",
-   "text": "17 20. bis 23. Dez.: Freigabebogen (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 168,
-     "quote": "| 17 | 20. bis 23. Dez. | Freigabebogen für die Sätze der Belegantwort | 53 Zeilen | 21. Dezember: 21 freigegeben, 10 «nicht zeigen», 5 gesperrt; 22. Dezember: 24 freigegeben, 7 «nicht zeigen», 5 gesperrt; 23. Dezember, 42 Zeilen: 29 freigegeben, 8 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen: 35 freigegeben, 13 «nicht zeigen», 5 gesperrt; 23. Dezember, 53 Zeilen, Z48 und Z53 neu entschieden: 37 freigegeben, 11 «nicht zeigen», 5 gesperrt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-18",
-   "slide": "A2.8",
-   "text": "18 20. Dez.: Etiketten, 15 richtig, 13 zu korrigieren von 28",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 169,
-     "quote": "| 18 | 20. Dez. | Trainingslabels des Änderungsextraktors | 28 von 132 Zeilen | 15 richtig, 13 korrigieren, 0 verwerfen",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-19",
-   "slide": "A2.8",
-   "text": "19 6., 19. und 20. Dez.: 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme zugelassen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 170,
-     "quote": "| 19 | 6., 19. und 20. Dez. | Quellen und Nutzungsrechte | 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme, 1 Einschätzung | Kommentare, Handbuch und Seitenaufnahme zugelassen; Texte als nicht geschützt eingeschätzt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-20",
-   "slide": "A2.8",
-   "text": "20 1. und 6. Dez.: Tarif von 4700.00 am Original, 2 von 2 Bildern",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 171,
-     "quote": "| 20 | 1. und 6. Dez. | Tarifwerte von 4700.00 am Original, Referenzbilder | 1 Position, 2 Bilder | 21.6 auf 16.6 TP; 2 von 2 Bildern freigegeben",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-21",
-   "slide": "A2.8",
-   "text": "21 21. Dez.: sechs Antworten (A2.3)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 172,
-     "quote": "| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5)",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-22",
-   "slide": "A2.8",
-   "text": "22 22. Dez.: drei Antworten (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 173,
-     "quote": "| 22 | 22. Dez. | die drei geänderten Antworten, neu beurteilt | 3 Antworten | 3 von 3 Antworten brauchbar, 1 von 3 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-23",
-   "slide": "A2.8",
-   "text": "23 23. Dez.: zwei Antworten (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 174,
-     "quote": "| 23 | 23. Dez. | die zwei wieder geänderten Antworten, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 1 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-24",
-   "slide": "A2.9",
-   "text": "24 16. und 23. Dez.: genauere Stellen, 49 / 3 / 0 von 52",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 175,
-     "quote": "| 24 | 16. und 23. Dez. | die Aussagen aus Eintrag 12 mit genaueren Quellenorten | 52 Zeilen mit 45 verschiedenen Aussagen | 49 belegt, 3 teilweise, 0 unbelegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-25",
-   "slide": "A2.9",
-   "text": "25 16. und 23. Dez.: sechs Läufe, 29 / 3 / 0 von 32",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 176,
-     "quote": "| 25 | 16. und 23. Dez. | alle Aussagen aus sechs Läufen vom 17. Dezember | 32 Aussagen in 30 Zeilen | 29 belegt, 3 teilweise, 0 unbelegt; 0 von 21 freigegebenen Aussagen nicht voll belegt, 8 von 11 zurückgehaltenen Aussagen voll belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-26",
-   "slide": "A2.9",
-   "text": "26 23. Dez.: zwei Antworten (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 177,
-     "quote": "| 26 | 23. Dez. | 1368.00 und das Paar mit 4700.00, nach den Entscheiden zu Abschnitt 2.5 neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-27",
-   "slide": "A2.9",
-   "text": "27 23. Dez.: zwei Antworten (A2.3)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 178,
-     "quote": "| 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-28",
-   "slide": "A2.9",
-   "text": "28 23. Dez.: dieselben zwei (A2.3)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 179,
-     "quote": "| 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-29",
-   "slide": "A2.9",
-   "text": "29 22. und 23. Dez.: 104 Etiketten, 96 bestätigt, 5 korrigiert, 3 verworfen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 180,
-     "quote": "| 29 | 22. und 23. Dez. | die übrigen Trainingslabels des Änderungsextraktors | 104 von 132 Zeilen | 96 bestätigt, 5 korrigiert, 3 verworfen",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-30",
-   "slide": "A2.9",
-   "text": "30 24. Dez.: Gründe des Abschnittslesers (A3.2)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 181,
-     "quote": "| 30 | 24. Dez. | Gründe und Beschreibungen im Kommentar, als Massstab für den Abschnittsleser | 10 Änderungen, 118 Paare aus Satz und Änderung | 10 Gründe, 10 Beschreibungen; der Leser zeigt 3 von 10 Gründen, und 3 von 8 gezeigten Gründen sind bestätigt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-31",
-   "slide": "A2.9",
-   "text": "31 24. Dez.: neues lokales Modell, 33 / 11 / 1 von 45",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 182,
-     "quote": "| 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-32",
-   "slide": "A2.9",
-   "text": "32 24. Dez.: Fragen zu 170 Positionen (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 183,
-     "quote": "| 32 | 24. Dez. | Sätze des Kommentars für die übrigen geänderten Positionen, Freigabebogen | 24 Fragen zu 170 Positionen | 19 ja, 3 nein, 2 unsicher",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-33",
-   "slide": "A2.9",
-   "text": "33 24. Dez.: Nachtrag dazu (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 184,
-     "quote": "| 33 | 24. Dez. | Nachtrag zu den fünf Fragen, die nicht «ja» hatten | 8 Fragen zu 38 Positionen | 8 ja, 0 nein, 0 unsicher",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-34",
-   "slide": "A2.9",
-   "text": "34 25. Dez.: Kurzfassungen, 16 Fragen, 12 ja, 1 Fassung B, 1 beide, 2 nein",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 185,
-     "quote": "| 34 | 25. Dez. | Bogen zu den Kurzfassungen am Anfang der Antworten, mit eigenen Formulierungen | 16 Fragen zu 167 Positionen | 12 ja, 1 Fassung B, 1 beide, 2 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-35",
-   "slide": "A2.9",
-   "text": "35 24. Dez.: 40 Suchfragen mit 70 Belegsätzen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 186,
-     "quote": "| 35 | 24. Dez. | Suchfragen und ihre Belegsätze, Satz A | 40 Fragen mit 70 Belegsätzen | 28 Entwürfe: 14 übernommen, 14 präzisiert; bei 8 der 28 die Belegsätze korrigiert",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-36",
-   "slide": "A2.9",
-   "text": "36 25. Dez.: 39 Suchfragen mit 73 Belegsätzen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 187,
-     "quote": "| 36 | 25. Dez. | Suchfragen und ihre Belegsätze, Satz B | 39 Fragen mit 73 Belegsätzen | 28 übernommen, 11 umformuliert, 0 gestrichen; 36 ganz beantwortet, 3 nicht ganz",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-37",
-   "slide": "A2.9",
-   "text": "37 26. Dez.: Reihenfolge des Modells besser in 2, feste besser in 1 von 3 Vergleichen",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 188,
-     "quote": "| 37 | 26. Dez. | feste Reihenfolge der BAG-Sätze gegen die eines Modells, verblindet | 3 Vergleiche aus 6 Anfragen | Modell besser lesbar in 2, feste besser in 1, kein Unterschied in 0, nicht entscheidbar in 0",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-38",
-   "slide": "A2.9",
-   "text": "38 24. Dez.: vorbereitete Fragen (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 189,
-     "quote": "| 38 | 24. Dez. | die sechs Antworten der vorbereiteten Fragen | 6 Antworten, 14 Urteile | korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-39",
-   "slide": "A2.9",
-   "text": "39 25. Dez.: Runde 1 (A2.3)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 190,
-     "quote": "| 39 | 25. Dez. | Stichprobe der geänderten Positionen, Runde 1 | 20 Antworten | korrekt 19 von 20, vollständig 16 von 20, brauchbar 14 von 20",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "derived": {
-    "1": "Nummer der Runde"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-40",
-   "slide": "A2.9",
-   "text": "40 25. Dez.: Runde 2 (A2.3)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 191,
-     "quote": "| 40 | 25. Dez. | Stichprobe, Runde 2, nach der ersten Korrektur | dieselben 20 Antworten und 5 nie gezeigte | dieselben: korrekt 20 von 20, vollständig 15 von 20, brauchbar 20 von 20; nie gezeigte: korrekt 5 von 5, vollständig 0 von 5, brauchbar 5 von 5",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "derived": {
-    "2": "Nummer der Runde"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-41",
-   "slide": "A2.9",
-   "text": "41 25. Dez.: 17 Fragen, 4 ja, 12 nein, 1 Wahl der Darstellung",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 192,
-     "quote": "| 41 | 25. Dez. | Sätze des Kommentars, nach denen er für diese Positionen nie gefragt worden war, Freigabebogen | 17 Fragen zu 162 Positionen | 4 ja, 12 nein, 1 Wahl der Darstellung",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-42",
-   "slide": "A2.9",
-   "text": "42 25. Dez.: Runde 3 (A2.3 und A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 193,
-     "quote": "| 42 | 25. Dez. | Stichprobe, Runde 3, nach der zweiten Korrektur | 18 Antworten in vier Gruppen von 10, 2, 5 und 1 | in jeder Gruppe überall «ja»: 10 von 10, 2 von 2, 5 von 5 und 1 von 1",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "derived": {
-    "3": "Nummer der Runde"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-43",
-   "slide": "A2.9",
-   "text": "43 26. Dez.: zum zweiten Mal, 23 von 32 gleich; 8 neue: 3 / 4 / 1",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 194,
-     "quote": "| 43 | 26. Dez. | freigegebene Aussagen aus Eintrag 14 zum zweiten Mal, dazu nie beurteilte | 32 und 8 Aussagen | 23 von 32 gleich in «belegt» gegen «nicht voll belegt»; die 8 nie beurteilten: 3 belegt, 4 teilweise, 1 nicht belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-44",
-   "slide": "A2.9",
-   "text": "44 26. Dez.: weitere Prüfantworten (A2.4)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 195,
-     "quote": "| 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-45",
-   "slide": "A2.9",
-   "text": "45 26. Dez., nicht der Autor, sondern eine Fachperson, 60 Antworten: dieselben 20 wie Eintrag 6 (A2.1), 20 weitere und 20 mit Fehler (A2.4)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 196,
-     "quote": "| 45 | 26. Dez. | nicht Erhan, sondern eine Fachperson mit Tariferfahrung: die Antworten der Einträge 6, 7 und 44 | 60 Antworten | die 40 gewöhnlichen: 21 ja, 9 teilweise, 10 nein; die 20 mit eingebautem Fehler: 20 nein",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "derived": {
-    "6": "Eintrag 6 desselben Verzeichnisses"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "inv-46",
-   "slide": "A2.9",
-   "text": "46 27. Dez.: das Paar der Demo (A2.7)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 197,
-     "quote": "| 46 | 27. Dez. | das Paar 4700.00 mit 1368.00 mit denselben Sätzen, die Sätze zu jeder Position eingeklappt, neu beurteilt | 1 Antwort | 1 von 1 Antwort brauchbar, 1 von 1 vollständig",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a29-19",
-   "slide": "A2.9",
-   "text": "19 der 60 Prüfantworten beurteilt kein Eintrag.",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 1361,
-     "quote": "19 der 60",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-r4",
-   "slide": "A3.1",
-   "text": "Lässt teilweise Belegtes durch (höchstens ein Viertel) 0 von 3, bestanden nicht bestanden: 2, 1 und 2 von 7",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-17-judge-v2-evaluation.md",
-     "line": 109,
-     "quote": "| V1b | 0 of 3: passed | 3 / 3 / 1 of 31: passed | 2 of 27: passed | passed all five |",
-     "sha256": "4b06859032d790b1a2369600aeb0e6f8861eaabbefa9664c7db5cc27d694ae96"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 53,
-     "quote": "| 4: releases a statement that is only partly supported | the 7 «teilweise» rows of group 1 | at most a quarter | 2 of 7 | 1 of 7 | 2 of 7 | **fails** |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-r5",
-   "slide": "A3.1",
-   "text": "Hält voll Belegtes zurück 3, 3 und 1 von 31; 2 von 27, bestanden 0 von 33 in jedem Durchgang, bestanden",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-17-judge-v2-evaluation.md",
-     "line": 109,
-     "quote": "| V1b | 0 of 3: passed | 3 / 3 / 1 of 31: passed | 2 of 27: passed | passed all five |",
-     "sha256": "4b06859032d790b1a2369600aeb0e6f8861eaabbefa9664c7db5cc27d694ae96"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 54,
-     "quote": "| 5: withholds a supported statement | the 33 «belegt» rows of both groups | at most 5 % | 0 of 33 | 0 of 33 | 0 of 33 | holds |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-kopf",
-   "slide": "A3.1",
-   "text": "lokal, Qwen3.5-9B, 24. Dezember",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 121,
-     "quote": "| R1, 32 questions, one run each | Qwen3.5-9B | Qwen3-4B |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    },
-    {
-     "path": "README.md",
-     "line": 225,
-     "quote": "(Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-17",
-   "slide": "A3.1",
-   "text": "Mit Qwen3-4B waren am 17. Dezember zwei der fünf Regeln nicht lesbar.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-17-judge-v2-evaluation.md",
-     "line": 31,
-     "quote": "all five. On the local route it passed rules 1 to 3, and rules 4 and 5 cannot be read there.",
-     "sha256": "4b06859032d790b1a2369600aeb0e6f8861eaabbefa9664c7db5cc27d694ae96"
-    }
-   ],
-   "derived": {
-    "17": "docs/evidence/2026-12-17-judge-v2-evaluation.md, Datum der Seite",
-    "3": "Modellname Qwen3-4B",
-    "4": "Modellname Qwen3-4B"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-1779",
-   "slide": "A3.1",
-   "text": "«Die Position 1779.00 … muss … verordnet werden.» Im Original steht «verordnet und durchgeführt». 2 von 3 Durchgängen.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 108,
-     "quote": "| 43 | «Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet werden.» | in 2 of 3 passes |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    }
-   ],
-   "reread_after": "freeze",
-   "note": "Wortlaut des BAG am Original gelesen, Kommentar vom 1. Juli 2026, Seite 3: «Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.»"
-  },
-  {
-   "id": "a31-18",
-   "slide": "A3.1",
-   "text": "«Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.» Welche, bleibt offen. 3 von 3 Durchgängen.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-local-model-switch.md",
-     "line": 107,
-     "quote": "| 18 | «Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.» | in 3 of 3 passes |",
-     "sha256": "602ef03993bb4c9e4fc0286681baf561eecf6f5c2fa29aeab1b4e2b890134d04"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-201",
-   "slide": "A3.1",
-   "text": "(Issue 201)",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 868,
-     "quote": "#201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a31-71",
-   "slide": "A3.1",
-   "text": "19. Dezember, sechs Auswahlen 35 von 71",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 165,
-     "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/method/changes-since-interim-reports.md",
-     "line": 124,
-     "quote": "Erhan judged on 2026-12-19 the 71 statements of the sheet made for the pair B ticket, released statements of six selections of positions.",
-     "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-21",
-   "slide": "A3.1",
-   "text": "Läufe vom 17. Dezember 0 von 21 8 von 11",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 176,
-     "quote": "| 25 | 16. und 23. Dez. | alle Aussagen aus sechs Läufen vom 17. Dezember | 32 Aussagen in 30 Zeilen | 29 belegt, 3 teilweise, 0 unbelegt; 0 von 21 freigegebenen Aussagen nicht voll belegt, 8 von 11 zurückgehaltenen Aussagen voll belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/2026-12-17-judge-v2-evaluation.md",
-     "line": 109,
-     "quote": "| V1b | 0 of 3: passed | 3 / 3 / 1 of 31: passed | 2 of 27: passed | passed all five |",
-     "sha256": "4b06859032d790b1a2369600aeb0e6f8861eaabbefa9664c7db5cc27d694ae96"
-    }
-   ],
-   "derived": {
-    "17": "docs/evidence/2026-12-17-judge-v2-evaluation.md, Datum der Läufe"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-36",
-   "slide": "A3.1",
-   "text": "24. Dezember, erste Prüfung 7 von 36 4 von 9",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 182,
-     "quote": "| 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a31-t17",
-   "slide": "A3.1",
-   "text": "17. Dezember",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-17-judge-v2-evaluation.md",
-     "line": 16,
-     "quote": "Record of 2026-12-17, issue [#184]",
-     "sha256": "4b06859032d790b1a2369600aeb0e6f8861eaabbefa9664c7db5cc27d694ae96"
-    }
-   ],
-   "derived": {
-    "17": "Record of 2026-12-17"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-g",
-   "slide": "A3.2",
-   "text": "gezeigt und vom Autor bestätigt 3 von 8 7 von 9",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 44,
-     "quote": "| «Grund (direkt)», main result | 8 | 3 of 8 | 10 | 3 of 10 |",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 45,
-     "quote": "| «Beschreibt die Änderung» | 9 | 7 of 9 | 10 | 7 of 10 |",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-f",
-   "slide": "A3.2",
-   "text": "vom Autor gefunden und gezeigt 3 von 10 7 von 10",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 44,
-     "quote": "| «Grund (direkt)», main result | 8 | 3 of 8 | 10 | 3 of 10 |",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 45,
-     "quote": "| «Beschreibt die Änderung» | 9 | 7 of 9 | 10 | 7 of 10 |",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-vier",
-   "slide": "A3.2",
-   "text": "Bei vier der zehn Änderungen steht im Kommentar kein Grund.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 178,
-     "quote": "the work of the check in code. The model had named a reason in all four cases:",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-m",
-   "slide": "A3.2",
-   "text": "ein Modell (Qwen3-4B)",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 9,
-     "quote": "| Step measured | The local model `qwen3:4b-instruct-2507-q4_K_M` (prompt `section-reader-4`)",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "derived": {
-    "3": "Modellname Qwen3-4B",
-    "4": "Modellname Qwen3-4B"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-d",
-   "slide": "A3.2",
-   "text": "Vitamin D (1006.00)",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 105,
-     "quote": "Auftragstaxe. The console shows it as the reason why the tariff of Vitamin D (1006.00) falls.",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-bild",
-   "slide": "A3.2",
-   "picture": "../docs/evidence/2026-12-24-section-reader/reason-panel-1006.00.webp",
-   "picture_sha256": "7dc0c300f0d0b797dc53d80bb8f19cfd66855359eb02bdbe4af0312f6a9b5842",
-   "shows": "1006.00 47.7 38.2 1. Juli 2026 CHF 10 CHF 5",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 105,
-     "quote": "Auftragstaxe. The console shows it as the reason why the tariff of Vitamin D (1006.00) falls.",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 44,
-     "quote": "| «Grund (direkt)», main result | 8 | 3 of 8 | 10 | 3 of 10 |",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    },
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 761,
-     "quote": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 146,
-     "quote": "| A06, ten tariff cuts | S3 «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    },
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 147,
-     "quote": "| A06, ten tariff cuts | S9 «Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.»",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a32-t24",
-   "slide": "A3.2",
-   "text": "24. Dezember 2026",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-24-section-reader.md",
-     "line": 12,
-     "quote": "| Judge | Erhan, alone, on 24 December 2026.",
-     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a33-modell",
-   "slide": "A3.3",
-   "text": "Das lokale Modell, Qwen3-4B, schrieb",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 34,
-     "quote": "- **The link line (variant V1, commit `31d8d10`) removes the false link statement of Qwen3-4B on the",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-tag",
-   "slide": "A3.3",
-   "text": "14. Dezember 2026",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 3,
-     "quote": "Record of 2026-12-14, issue #175.",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "derived": {
-    "14": "Record of 2026-12-14",
-    "2026": "Record of 2026-12-14"
-   },
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-satz",
-   "slide": "A3.3",
-   "text": "«Der dokumentierte Zusammenhang zwischen Position 4700.00 und 1368.00 wird in den Passagen nicht explizit beschrieben.»",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 155,
-     "quote": "| `ff7503b4` | Q3 | 4 | `7215d0` | \"Der dokumentierte Zusammenhang zwischen Position 4700.00 und 1368.00 wird in den Passagen nicht explizit beschrieben.\" |",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-bag",
-   "slide": "A3.3",
-   "text": "«… wird die gesamte Vergütung … beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe … reduziert wird.»",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-evidence-answer/approval-sheet.md",
-     "line": 123,
-     "quote": "> Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
-     "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-zeile",
-   "slide": "A3.3",
-   "text": "Code zeigt dem Modell die Stelle, die beide Positionen verbindet, und sagt, dass das keine Lücke ist.",
-   "sources": [
-    {
-     "path": "tools/commentary_rag/product_evidence.py",
-     "line": 795,
-     "quote": "Ein so belegter Zusammenhang ist keine Lücke",
-     "sha256": "d9512855c7288b8f9ca02b13db19567e215fd827002865bb594e8e6810f0af1f"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a33-vor",
-   "slide": "A3.3",
-   "text": "vor der Zeile 8 in 5 von 7",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 272,
-     "quote": "| The same without Q1 | 8 (5 of 7) | 0 | 0 | 0 |",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-nach",
-   "slide": "A3.3",
-   "text": "mit der Zeile 0 in 7",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 272,
-     "quote": "| The same without Q1 | 8 (5 of 7) | 0 | 0 | 0 |",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a33-grenze",
-   "slide": "A3.3",
-   "text": "Entwicklungsmessung, kein Evaluationsergebnis",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-14-local-answer-input.md",
-     "line": 787,
-     "quote": "development measurement, not an evaluation result; the frozen evaluation was not touched.",
-     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a4-1",
-   "slide": "A4.1",
-   "text": "erster Lauf 39.6 s Ende des Suchentscheids 0.0733",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 47,
-     "quote": "| 1 | Claude, Suchweg «Agent» auf der Produktseite | `claude-opus-5-5` | 39.6 s | 16938 / 277 | 0.0733 | keine Prüfung |",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 56,
-     "quote": "In den Läufen 2 bis 4 reicht die Dauer von der Anfrage an der API bis zur fertigen Antwort. In Lauf 1 umfasst sie nur den Suchentscheid.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-2",
-   "slide": "A4.1",
-   "text": "Vergleichsseite, Claude 63.3 s fertige Antwort 0.1656 0.4594",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 48,
-     "quote": "| 2 | Claude, Vergleichsseite | `claude-opus-5-5` | 63.3 s | 17186 / 4841 | 0.1656 | 0.4594 |",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 56,
-     "quote": "In den Läufen 2 bis 4 reicht die Dauer von der Anfrage an der API bis zur fertigen Antwort. In Lauf 1 umfasst sie nur den Suchentscheid.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-3",
-   "slide": "A4.1",
-   "text": "Modell nicht geladen 83.1 s fertige Antwort 0 0.1518",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 49,
-     "quote": "| 3 | lokales Modell, Vergleichsseite, Modell nicht geladen | `qwen3.5:9b-q4_K_M` | 83.1 s | 4421 / 565 | 0.0000 | 0.1518 |",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 56,
-     "quote": "In den Läufen 2 bis 4 reicht die Dauer von der Anfrage an der API bis zur fertigen Antwort. In Lauf 1 umfasst sie nur den Suchentscheid.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "derived": {
-    "0": "0.0000"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-4",
-   "slide": "A4.1",
-   "text": "lokal, direkt danach 51.1 s fertige Antwort 0 0.1540",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 50,
-     "quote": "| 4 | lokales Modell, Vergleichsseite, direkt danach | `qwen3.5:9b-q4_K_M` | 51.1 s | 4421 / 565 | 0.0000 | 0.1540 |",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 56,
-     "quote": "In den Läufen 2 bis 4 reicht die Dauer von der Anfrage an der API bis zur fertigen Antwort. In Lauf 1 umfasst sie nur den Suchentscheid.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "derived": {
-    "0": "0.0000"
-   },
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-32",
-   "slide": "A4.1",
-   "text": "Von den 39.6 s vergingen 32.8 s, bevor das Modell gefragt wurde",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 198,
-     "quote": "In Lauf 1 vergingen 32.8 s, bis das Modell zum ersten Mal gefragt wurde",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 47,
-     "quote": "| 1 | Claude, Suchweg «Agent» auf der Produktseite | `claude-opus-5-5` | 39.6 s | 16938 / 277 | 0.0733 | keine Prüfung |",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-laden",
-   "slide": "A4.1",
-   "text": "Heute lädt es neben dem Start.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 205,
-     "quote": "**Die Konsole nennt beim «Agent» jetzt die Dauer des ganzen Suchentscheids, und die API lädt ihr Suchmodell neben dem Start.**",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-12",
-   "slide": "A4.1",
-   "text": "Zwölf Läufe vom 20. Dezember Zusammen USD 1.299791: Produktseite 0.172156, Vergleichsseite 0.207484, Prüfmodelle 0.920151.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 16,
-     "quote": "Gemessene Kosten zusammen **USD 1.299791**: Claude USD 0.379640, die Prüfmodelle des Vergleichswegs USD 0.920151.",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    },
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 164,
-     "quote": "- **Claude, Produktseite:** P03, P04 und P08, zusammen USD 0.172156.",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    },
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 166,
-     "quote": "- **Claude, Vergleichsweg:** V02 und V04, zusammen USD 0.207484, wie das Produktbuch der Route.",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    },
-    {
-     "path": "docs/evidence/2026-12-20-agent-live/README.md",
-     "line": 15,
-     "quote": "Zwölf Antworten liefen am 20. Dezember 2026 **LIVE** auf beiden Routen",
-     "sha256": "dd5dbcbab62664cee48a99497b8e90f89f09d4948bf55741e9c1d044fadce6c9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a4-z4",
-   "slide": "A4.1",
-   "text": "Die Auswertung mit 20 Prüffragen Je Antwort USD 0.040 (A), 0.049 (B), 0.066 (C); die ganze Auswertung USD 22.74.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-     "line": 127,
-     "quote": "Per answered cell that is USD 0.040 under A, 0.049 under B and 0.066 under C.",
-     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
-    },
-    {
-     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-     "line": 112,
-     "quote": "| Both | USD 3.10 | USD 19.64 | USD 22.74 |",
-     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
-    },
-    {
-     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-     "line": 122,
-     "quote": "| A fixed retrieval | 20, 20 | 20 | 127,422 | 14,262 | 0.7949 |",
-     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a4-summe",
-   "slide": "A4.2",
-   "text": "Die Prüfmodelle stehen nur als Summe darin, mit Dauer und Kosten je Prüfung. Für die erste Prüfung hält auch das Protokoll nur eine Summe je Modell fest, ohne Tokens.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 193,
-     "quote": "- **Die Prüfmodelle stehen in der Spur nur als Summe.** `claim_verifier.check` hält Dauer und Kosten je Prüfung, nicht je Aufruf.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 194,
-     "quote": "einzelnen Aufrufe. Für die Quellenprüfung tut es das nicht: Dort sind je Modell nur Anzahl, Dauer und Kosten festgehalten und keine Tokens.",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-worte",
-   "slide": "A4.2",
-   "text": "Auf der Produktseite hält die Spur kein Wort der Frage oder des Modells. Auf der Vergleichsseite hält sie die Frage, die Suchwörter und die rohe Antwort des Modells vor der Freigabe.",
-   "sources": [
-    {
-     "path": "tools/commentary_rag/analyst_trace.py",
-     "line": 10,
-     "quote": "Spans also hold text and costs, set by their callers in ``analyst_api.py``. On the comparison path:",
-     "sha256": "cb21938a4898e4570ef0ae3d60a05329dabec72b352169b079f9fe7d5e41359e"
-    },
-    {
-     "path": "tools/commentary_rag/analyst_trace.py",
-     "line": 11,
-     "quote": "the question, the words of every search, the model's raw answer before the release gate, and the cost",
-     "sha256": "cb21938a4898e4570ef0ae3d60a05329dabec72b352169b079f9fe7d5e41359e"
-    },
-    {
-     "path": "tools/commentary_rag/analyst_trace.py",
-     "line": 13,
-     "quote": "model's ordering cost, but no word of the question or of the model.",
-     "sha256": "cb21938a4898e4570ef0ae3d60a05329dabec72b352169b079f9fe7d5e41359e"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-an",
-   "slide": "A4.2",
-   "text": "Spuren (Tracing), wenn eingeschaltet",
-   "sources": [
-    {
-     "path": "tools/commentary_rag/analyst_trace.py",
-     "line": 16,
-     "quote": "Tracing is off unless ``OTEL_EXPORTER_OTLP_ENDPOINT`` is set and the ingestion ``trace`` extra is",
-     "sha256": "cb21938a4898e4570ef0ae3d60a05329dabec72b352169b079f9fe7d5e41359e"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-zeit",
-   "slide": "A4.2",
-   "text": "In fünf von sechs Aufgabenpaaren brauchte der Autor mit TarifHub weniger Zeit als von Hand, alle zwölf Antworten waren richtig. Zwölf Aufgaben einer Person, die TarifHub gebaut hat, 26. Dezember 2026.",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-lookup-time.md",
-     "line": 11,
-     "quote": "Der Autor löste am 26. Dezember 2026 zwölf Aufgaben, sechs von Hand mit den Dateien des BAG und sechs mit TarifHub.",
-     "sha256": "1a0b7577c7ce156b714d4465471409dad231deb845093e7df81d367713bfa0dd"
-    },
-    {
-     "path": "docs/evidence/2026-12-26-lookup-time.md",
-     "line": 3,
-     "quote": "**In fünf von sechs Aufgabenpaaren brauchte der Autor mit TarifHub weniger Zeit als von Hand.",
-     "sha256": "1a0b7577c7ce156b714d4465471409dad231deb845093e7df81d367713bfa0dd"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
-   "id": "a4-t26",
-   "slide": "A4.1",
-   "text": "26. Dezember 2026",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-model-traces/README.md",
-     "line": 39,
-     "quote": "Sie liefen am 26. Dezember 2026 nacheinander",
-     "sha256": "f104a661f964fc1c1267f6dd14d8e2158e9b95644434b34ccd529f0555f5b323"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
    "id": "a51-1",
-   "slide": "A5.1",
-   "text": "30 Prüffragen in mindestens 8 Familien",
+   "slide": "A5",
+   "text": "30 Prüffragen in mindestens 8 Familien 20 Fragen in 5 Familien",
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
@@ -4609,8 +2770,28 @@
    "reread_after": "phase 2"
   },
   {
+   "id": "a51-funf",
+   "slide": "A5",
+   "text": "Nur fünf kamen in keinem aufgezeichneten Modelllauf vor",
+   "sources": [
+    {
+     "path": "docs/method/changes-since-interim-reports.md",
+     "line": 59,
+     "quote": "\"Unexposed\" says only that no recorded model run and no development snapshot held a test family's text (ADR-036, Consequences).",
+     "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
+    },
+    {
+     "path": "docs/method/changes-since-interim-reports.md",
+     "line": 20,
+     "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
+     "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
+    }
+   ],
+   "reread_after": "phase 2"
+  },
+  {
    "id": "a51-2",
-   "slide": "A5.1",
+   "slide": "A5",
    "text": "20 Antworten, blind beurteilt von zwei Personen Autor im Dezember, Fachperson am 26. Dezember",
    "sources": [
     {
@@ -4636,7 +2817,7 @@
   },
   {
    "id": "a51-3",
-   "slide": "A5.1",
+   "slide": "A5",
    "text": "Variante C mit Regel-Extraktor",
    "sources": [
     {
@@ -4650,7 +2831,7 @@
   },
   {
    "id": "a51-4",
-   "slide": "A5.1",
+   "slide": "A5",
    "text": "eigene Schleife, ein Werkzeug, höchstens zwei Suchrunden",
    "sources": [
     {
@@ -4664,7 +2845,7 @@
   },
   {
    "id": "a51-5",
-   "slide": "A5.1",
+   "slide": "A5",
    "text": "300 bis 500 Beispiele von einem Lehrermodell",
    "sources": [
     {
@@ -4678,7 +2859,7 @@
   },
   {
    "id": "a51-7",
-   "slide": "A5.1",
+   "slide": "A5",
    "text": "verlangt war ein Gewinn von 0.05",
    "sources": [
     {
@@ -4691,46 +2872,28 @@
    "reread_after": "phase 2"
   },
   {
-   "id": "a51-8",
-   "slide": "A5.1",
-   "text": "50 Prüfsätze für den Extraktor",
+   "id": "a51-aufz",
+   "slide": "A5",
+   "text": "An den Testfamilien vor 2026 allein nicht entscheidbar: Sie enthalten nur Aufzählungen",
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 37,
-     "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
+     "quote": "\"H2 is not decidable on the pre-2026 test families alone (enumerations only)\" (ADR-034, Consequences)",
      "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
     }
    ],
    "reread_after": "phase 2"
   },
   {
-   "id": "a52-wende",
-   "slide": "A5.2",
-   "text": "18. bis 20. Dezember Wende Code baut die Antwort",
-   "sources": [
-    {
-     "path": "docs/adr/037-evidence-answer.md",
-     "line": 9,
-     "quote": "*Status: Accepted (Erhan, 2026-12-19; implemented 2026-12-20, #220; written down on 2026-12-27)",
-     "sha256": "f12963f4e12b15e1a315fd1886a7fe328179d1e73d093412a7744ba2b860946e"
-    }
-   ],
-   "derived": {
-    "18": "Bogen zu Paar B vom 18. Dezember (docs/evidence/2026-12-18-pair-b), Grundlage des Entscheids",
-    "20": "implemented 2026-12-20"
-   },
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a52-schleife",
-   "slide": "A5.2",
-   "text": "eigene Schleife, höchstens zwei Nachsuchen",
+   "id": "a51-8",
+   "slide": "A5",
+   "text": "50 Prüfsätze für den Extraktor",
    "sources": [
     {
      "path": "docs/method/changes-since-interim-reports.md",
-     "line": 26,
-     "quote": "An own loop with one search tool, bounded in code to two searches and three model calls per attempt (ADR-026).",
+     "line": 37,
+     "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
      "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
     }
    ],
@@ -4800,8 +2963,8 @@
   },
   {
    "id": "a7-1",
-   "slide": "A7.1",
-   "text": "1 Aufschreiben, wann ein Satz des BAG für eine Position gilt. Bei 33 der nicht voll belegten Aussagen",
+   "slide": "A7",
+   "text": "1 Aufschreiben, wann ein Satz des BAG für eine Position gilt. Bei 33 der 35 nicht voll belegten Aussagen (Folie 9)",
    "sources": [
     {
      "path": "docs/adr/037-evidence-answer.md",
@@ -4811,13 +2974,14 @@
     }
    ],
    "derived": {
-    "1": "Nummer des Schritts"
+    "1": "Nummer des Schritts",
+    "9": "Folie 9"
    },
    "reread_after": "freeze"
   },
   {
    "id": "a7-2",
-   "slide": "A7.1",
+   "slide": "A7",
    "text": "In vier anderen habe ich 35 Sätze ohne Positionsnummer noch auf keinem Bogen beurteilt.",
    "sources": [
     {
@@ -4831,8 +2995,8 @@
   },
   {
    "id": "a7-3",
-   "slide": "A7.1",
-   "text": "Das Modell nannte oft den falschen Grund (Zahlen auf A3.2).",
+   "slide": "A7",
+   "text": "Auf der Vergleichsseite bestätigte ich 3 von 8 Gründen, die das Modell zeigte. Von den 10 Gründen, die ich fand, zeigte es 3.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-section-reader.md",
@@ -4845,7 +3009,7 @@
   },
   {
    "id": "a7-4",
-   "slide": "A7.2",
+   "slide": "A7",
    "text": "Wenige Fragen aus wenigen Familien, und zwei Personen urteilten nicht immer gleich (A2.1).",
    "sources": [
     {
@@ -4865,7 +3029,7 @@
   },
   {
    "id": "a7-5",
-   "slide": "A7.2",
+   "slide": "A7",
    "text": "TarifHub ist ein Prototyp.",
    "sources": [
     {
@@ -4878,76 +3042,8 @@
    "reread_after": "freeze"
   },
   {
-   "id": "a8-kommentare",
-   "slide": "A8.1",
-   "text": "16 Kommentare, 2021 bis 2026",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-03-z1-passage-index.md",
-     "line": 10,
-     "quote": "| A development snapshot of all 16 commentaries 2021 to 2026, ingested incrementally, under the frozen family split |",
-     "sha256": "c42e5ebb65c97cc922733fbf6839e019fd9704fd1a3446a10c5c8e6905173406"
-    },
-    {
-     "path": "docs/evidence/2026-12-03-z1-passage-index.md",
-     "line": 32,
-     "quote": "Revision 2 holds 16 documents and 140 passages.",
-     "sha256": "c42e5ebb65c97cc922733fbf6839e019fd9704fd1a3446a10c5c8e6905173406"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a8-handbuch",
-   "slide": "A8.1",
-   "text": "Handbuch, 81 Passagen",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-20-index-handbook.md",
-     "line": 11,
-     "quote": "| The handbook cut into 81 citable passages by its own headings, page and section kept, within the token budget |",
-     "sha256": "d7e2d9af7b65a0e6923d2aa9bdffbda0fe20b714523e955f64e1058e0fd613f9"
-    },
-    {
-     "path": "docs/evidence/2026-12-20-index-handbook.md",
-     "line": 13,
-     "quote": "The product index: `product_index.py` still takes the commentaries only and searches `roles=[\"kommentar\"]`",
-     "sha256": "d7e2d9af7b65a0e6923d2aa9bdffbda0fe20b714523e955f64e1058e0fd613f9"
-    }
-   ],
-   "reread_after": "stable"
-  },
-  {
-   "id": "a8-sha",
-   "slide": "A8.1",
-   "text": "Prüfsumme (SHA-256)",
-   "sources": [
-    {
-     "path": "README.md",
-     "line": 38,
-     "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
-    }
-   ],
-   "reread_after": "phase 2"
-  },
-  {
-   "id": "a8-fragen",
-   "slide": "A8.1",
-   "text": "Die Prüffragen waren eingefroren, bevor der erste Lauf darauf startete.",
-   "sources": [
-    {
-     "path": "docs/evidence/human-ratings.md",
-     "line": 276,
-     "quote": "- **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.",
-     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
-    }
-   ],
-   "reread_after": "freeze"
-  },
-  {
    "id": "a8-claude",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "claude-opus-5-5",
    "sources": [
     {
@@ -4967,7 +3063,7 @@
   },
   {
    "id": "a8-lokal",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "qwen3.5:9b-q4_K_M",
    "sources": [
     {
@@ -4981,7 +3077,7 @@
   },
   {
    "id": "a8-warum",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "hielt am 24. Dezember vier Grenzen, die vor dem Lauf feststanden",
    "sources": [
     {
@@ -5001,7 +3097,7 @@
   },
   {
    "id": "a8-e5",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "intfloat/multilingual-e5-large",
    "sources": [
     {
@@ -5021,7 +3117,7 @@
   },
   {
    "id": "a8-luna",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "gpt-6-luna und gpt-6.3-astra",
    "sources": [
     {
@@ -5041,7 +3137,7 @@
   },
   {
    "id": "a8-jev",
-   "slide": "A8.2",
+   "slide": "A4",
    "text": "jev-1.14.0",
    "sources": [
     {
@@ -5054,48 +3150,49 @@
    "reread_after": "phase 2"
   },
   {
-   "id": "a8-import",
-   "slide": "A8.2",
-   "text": "Qwen3-4B liest den Kommentar beim Import",
+   "id": "a8-kommentare",
+   "slide": "A4",
+   "text": "16 Kommentare des BAG, 2021 bis 2026",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-03-z1-passage-index.md",
+     "line": 10,
+     "quote": "| A development snapshot of all 16 commentaries 2021 to 2026, ingested incrementally, under the frozen family split |",
+     "sha256": "c42e5ebb65c97cc922733fbf6839e019fd9704fd1a3446a10c5c8e6905173406"
+    },
+    {
+     "path": "docs/evidence/2026-12-03-z1-passage-index.md",
+     "line": 32,
+     "quote": "Revision 2 holds 16 documents and 140 passages.",
+     "sha256": "c42e5ebb65c97cc922733fbf6839e019fd9704fd1a3446a10c5c8e6905173406"
+    }
+   ],
+   "reread_after": "stable"
+  },
+  {
+   "id": "a8-sha",
+   "slide": "A4",
+   "text": "Prüfsumme (SHA-256)",
    "sources": [
     {
      "path": "README.md",
-     "line": 227,
-     "quote": "| Section reading of every import, on both routes | `qwen3:4b-instruct-2507-q4_K_M` |",
+     "line": 38,
+     "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
      "sha256": "3a93ca1e6dd90e59674bb83863e946c49b956bbd78a4b980b743206b7f48a551"
     }
    ],
-   "derived": {
-    "3": "Modellname Qwen3-4B",
-    "4": "Modellname Qwen3-4B"
-   },
-   "reread_after": "freeze"
+   "reread_after": "phase 2"
   },
   {
-   "id": "a9-tp",
-   "slide": "A9",
-   "text": "ein Taxpunkt ist ein Franken",
+   "id": "a8-fragen",
+   "slide": "A4",
+   "text": "Die Prüffragen waren eingefroren, bevor der erste Lauf darauf startete.",
    "sources": [
     {
-     "path": "data/manifests/bag-al.json",
-     "line": 41,
-     "quote": "\"sha256\": \"5edc25bde7cf9aaf19d7384da79aae708cafbb1a0d176a276285203fdbfbe826\"",
-     "sha256": "7d483197eee97a18c9a6889cd07d254ed1a7ae6674efcf83d78b36b6f14ddfba"
-    }
-   ],
-   "reread_after": "stable",
-   "note": "Analysenliste per 1. Juli 2026.pdf, Seite 5, Ziffer 3"
-  },
-  {
-   "id": "a9-kappa",
-   "slide": "A9",
-   "text": "Kappa wie oft zwei gleich urteilen, der Zufall abgezogen",
-   "sources": [
-    {
-     "path": "docs/evidence/2026-12-26-second-rating/README.md",
-     "line": 50,
-     "quote": "Kappa sagt, wie stark zwei Beurteilungen über den Zufall hinaus übereinstimmen: 1 ist volle Übereinstimmung, 0 ist Zufall.",
-     "sha256": "3019c1cb20ac9bd96a47ac13261eaaa749701980528a5e84278cc36f6bf2393a"
+     "path": "docs/evidence/human-ratings.md",
+     "line": 276,
+     "quote": "- **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.",
+     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
     }
    ],
    "reread_after": "freeze"
@@ -5923,9 +4020,16 @@
      "line": 20,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
      "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
+    },
+    {
+     "path": "docs/method/changes-since-interim-reports.md",
+     "line": 59,
+     "quote": "Text of two of them stands verbatim in tracked code since 23 November 2026",
+     "sha256": "94fb95d4f603e41a09f6ff8a0fd3cb30cee494d2322b4e10b6fa3739015b746d"
     }
    ],
-   "reread_after": "phase 2"
+   "reread_after": "phase 2",
+   "note": "«Text aus zwei der fünf Abschnitte stand allerdings schon vorher im Code.»: vor dem Einfrieren der Fragen am 8. Dezember 2026"
   },
   {
    "id": "f29",

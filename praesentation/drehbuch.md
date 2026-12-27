@@ -63,13 +63,13 @@ Die Demo braucht ein Fenster von 1280 mal 720 CSS-Pixeln. Das ist ein Bildschirm
 
 ## Folie 3 · 1:20 bis 2:05 · Woher kommen die Antworten?
 
-**Zeigen:** die drei Dokumente der Reihe nach, dann die Basis darunter, dann die 174.
+**Zeigen:** links die drei Arten von Dateien, dann in der Mitte unten die Basis, darüber die Projektarbeit, zuletzt rechts die 174.
 
 > Woher kommen die Antworten? Nur aus amtlichen Dateien des BAG. Die Liste gibt die Werte, das Änderungsdokument sagt, was amtlich geändert ist, und der Kommentar nennt die Gründe. Eine Basis habe ich übernommen. In dieser Projektarbeit kam dazu: vergleichen, die Gründe suchen, mit Beleg antworten, und messen, wie gut das gelingt. Das geht bei allen 174 Positionen, die sich zwischen den zwei Fassungen geändert haben.
 
 ## Folie 4 · 2:05 bis 3:10 · Wie entsteht eine Antwort?
 
-**Zeigen:** beim Satz «Darum baut heute Code die Antwort» den Weg oben von links nach rechts, beim Satz «Das Modell darf nur noch» die Spur unten.
+**Zeigen:** beim Satz «Darum baut heute Code die Antwort» den Weg oben von links nach rechts, beim Satz «Das Modell darf nur noch» die Spur unten und die Linie dazwischen.
 
 > Wie entsteht eine Antwort? Ein Sprachmodell ist wie eine junge Hilfskraft: belesen, aber viel zu selbstsicher. RAG gibt ihr eine Mappe mit den passenden Unterlagen. So habe ich begonnen, und als Agent durfte das Modell selbst nachsuchen. Aber auch mit der Mappe schrieb es zu oft mehr, als belegt war. Darum baut heute Code die Antwort, aus amtlichen Werten und aus Sätzen des BAG, die ich freigegeben habe. Das Modell darf nur noch nachsuchen und ordnen. In der Demo ist das Claude, in der Cloud. Es geht auch mit einem kleineren Modell auf meinem Mac. An die Anbieter geht nur öffentliches Material des BAG.
 
@@ -133,25 +133,25 @@ Steht dort ein **nein**:
 
 **Zeigen:** die Punkte, dann die drei offenen, dann rechts den Agenten.
 
-> Findet die Suche die richtigen Stellen? Das ist wichtig: Was sie nicht findet, kann ein Modell nicht belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Ein zweites Modell zum Ordnen brachte nach meiner Regel keinen klaren Unterschied, darum bleibt die Suche, wie sie ist. Die Fragen waren für sie allerdings leicht. Und der Agent? Mit Claude fand er mehr Sätze, die Antwort blieb gleich. Darum bleibt die einfache Suche der Standard.
+> Findet die Suche die richtigen Stellen? Das ist wichtig: Was sie nicht findet, kann ein Modell nicht belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Ein zweites Modell zum Ordnen brachte nach meiner Regel keinen klaren Unterschied, darum bleibt die Suche, wie sie ist. Die Fragen waren für sie allerdings leicht. Und der Agent? Mit Claude fand er an sechs anderen Fragen mehr Sätze, die Antwort blieb gleich. Darum bleibt die einfache Suche der Standard.
 
-## Folie 8 · 8:00 bis 9:00 · Stimmen die Antworten, und wer prüft das?
+## Folie 8 · 8:00 bis 9:00 · Kann ein Modell die Antworten prüfen?
 
 **Zeigen:** den oberen Balken von astra mit der Linie, dann rechts die 14 von 20, dann den zweiten Balken von astra.
 
-> Stimmen die Antworten, und wer prüft das? Vier Modelle sollten Antworten beurteilen, Massstab war mein Urteil. Nur eines urteilte ähnlich genug wie ich. Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten blind beurteilt. Bei 14 urteilten wir gleich, bei den anderen sechs war sie strenger. Gemessen an ihr genügt auch dieses eine Modell nicht. Für die Praxis heisst das: Ein Prüfmodell allein reicht nicht. Und 20 Fragen sind wenig. Geplant waren 30, aber nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen. Es sind Fallstudien, mehr nicht.
+> Kann ein Modell die Antworten prüfen? Vier Modelle sollten Antworten beurteilen, Massstab war mein Urteil. Nur eines urteilte ähnlich genug wie ich. Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten blind beurteilt. Bei 14 urteilten wir gleich, bei den anderen sechs war sie strenger. Gemessen an ihr genügt auch dieses eine Modell nicht. Für die Praxis heisst das: Ein Prüfmodell allein reicht nicht. Und 20 Fragen sind wenig. Geplant waren 30, aber nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen. Es sind Fallstudien, mehr nicht.
 
 ## Folie 9 · 9:00 bis 9:50 · Was kommt beim Nutzer an?
 
-**Zeigen:** links die 35 von 71, dann rechts die Runden von oben nach unten.
+**Zeigen:** links die 35 von 71, dann rechts die Runden von oben nach unten, bei «zehn Antworten» die Klammer unter den offenen Punkten.
 
 > Was kommt beim Nutzer an? Früher schrieb ein Modell die Antwort. Von 71 Aussagen aus sechs Auswahlen waren 35 nicht voll belegt, trotz aller Prüfungen. Heute baut Code die Antwort. Ich habe eine Stichprobe am Original beurteilt, in drei Runden. In der ersten hatte ich an acht von 20 etwas auszusetzen, eine davon war irreführend. In der zweiten fehlten bei zehn Antworten zwei Sätze. Nach der Korrektur fand ich bei diesen zehn keine Lücke mehr. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
 
 ## Folie 10 · 9:50 bis 10:25 · Hilft Nachtraining?
 
-**Zeigen:** die Pfeile, zuletzt den, der zurück geht, dann die Regel rechts.
+**Zeigen:** erst Modell 2 und 3, dann die leere Reihe bei Modell 1, zuletzt oben die Regel.
 
-> Ein getrenntes Experiment: Lernt ein kleines Modell mit etwas Nachtraining, Änderungen aus dem Kommentar herauszulesen? Nach meiner Korrektur der Trainingsdaten von Hand fanden zwei von drei Modellen deutlich mehr, das dritte fand keine einzige. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
+> Ein getrenntes Experiment: Lernt ein kleines Modell mit etwas Nachtraining, Änderungen aus dem Kommentar herauszulesen? Nach meiner Korrektur der Trainingsdaten von Hand fanden zwei von drei Modellen deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
 
 ## Folie 11 · 10:25 bis 11:05 · Herausforderungen, Erkenntnisse, Grenzen
 
@@ -170,7 +170,7 @@ Bleibt während der Diskussion stehen.
 | Der Suchentscheid braucht lange | Weiterreden. Die Antwort steht schon da und ändert sich nicht. Erst bei Schritt 4 kurz warten. |
 | Statt des Suchentscheids steht eine Fehlermeldung | Dritter Tab, der gespeicherte Lauf. Sagen: «Dieser Lauf ist gespeichert, vom 20. Dezember.» Taste Ende führt zum selben Block. Dort stehen Dauer und Kosten der Suchschritte: 9.4 s und USD 0.076388. |
 | Die Seite sagt «Suche nicht ausgeführt» | Weiterreden. Die Antwort hängt nicht an der Suche. |
-| Die Seite geht gar nicht auf | Folien A1.1 bis A1.3: die Bilder des Wegs. Die ersten drei Bilder sind vom 27. Dezember 2026, die zwei gespeicherten Läufe vom 20. Dezember. |
+| Die Seite geht gar nicht auf | Folien A1.1 bis A1.3: die Bilder des Wegs. Die ersten zwei Bilder sind vom 27. Dezember 2026, die zwei gespeicherten Läufe vom 20. Dezember. |
 | Etwas anderes als der Change Analyst wird verlangt | Das gehört nicht zu dieser Projektarbeit. Auf Folie 3 verweisen, die Einzelheiten stehen auf A6. |
 
 Der gespeicherte Lauf zeigt den Stand vom 20. Dezember: Die Freigaben haben sich seither geändert, und die kurzen Aussagen am Anfang gab es noch nicht. Die Seite sagt das selbst.

@@ -198,7 +198,7 @@ Quelle: [Audit der Agent-Schleifen](../docs/evidence/2026-12-22-harness-audit.md
 
 ## F28 · Warum 20 Fragen und nicht 30?
 
-Geplant waren 30 Fragen in mindestens 8 Familien. Eine Familie sind vier Fragen zum selben Abschnitt eines Kommentars. Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Für mehr hätte ich Text nehmen müssen, der in der Entwicklung schon vorkam. Die Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. Der Text der Kommentare ist öffentlich, ein Modell kann ihn aus dem Training kennen.
+Geplant waren 30 Fragen in mindestens 8 Familien. Eine Familie sind vier Fragen zum selben Abschnitt eines Kommentars. Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Text aus zwei der fünf Abschnitte stand allerdings schon vorher im Code. Für mehr hätte ich Text nehmen müssen, der in der Entwicklung schon vorkam. Die Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. Der Text der Kommentare ist öffentlich, ein Modell kann ihn aus dem Training kennen.
 
 Quelle: [Änderungen gegenüber den Zwischenberichten](../docs/method/changes-since-interim-reports.md), [ADR-036](../docs/adr/036-evaluation-data-and-judges.md)
 
@@ -222,7 +222,7 @@ Quelle: [40 Sätze, davon 32 zum zweiten Mal](../docs/evidence/2026-12-26-forty-
 
 ## F32 · Was hast du selbst beurteilt?
 
-Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 46 Einträge, jeder mit Datum, Umfang und Ergebnis, sie stehen alle auf den Folien A2.8 und A2.9. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt.
+Alles, was als menschliches Urteil gezählt wird, mit einer Ausnahme: der zweiten Beurteilung durch die Fachperson, sie stimmte bei 14 von 20 Antworten mit mir überein. Das Verzeichnis hat 46 Einträge, jeder mit Datum, Umfang und Ergebnis, alle in docs/evidence/human-ratings.md. Das sind Antworten, einzelne Aussagen, Trainingsdaten, Suchfragen und die Sätze, die das Produkt zeigen darf. Die Einträge überschneiden sich, darum zähle ich sie nie zusammen. 19 der 60 Antworten aus der Auswertung mit den 20 Fragen hat niemand beurteilt.
 
 Quelle: [Bewertungen](../docs/evidence/human-ratings.md)
 
@@ -316,7 +316,7 @@ Für die Demo wollte ich das stärkere Modell, so habe ich es am 12. Dezember en
 
 Quelle: [Architektur, Kapitel 4](../docs/architecture/04-solution-strategy.md), Tabelle der Entscheide; [ADR-033](../docs/adr/033-local-models.md)
 
-# Die Fallstudie auf Folie A3.3
+# Die Fallstudie zum lokalen Modell
 
 ## F46 · Lag der Fehler wirklich in der Eingabe? Warum nicht einfach ein grösseres Modell?
 

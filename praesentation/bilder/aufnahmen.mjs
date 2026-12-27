@@ -34,11 +34,6 @@ await page.waitForFunction(() => document.querySelector("[data-testid=answer-pha
 await page.waitForTimeout(500);
 await shot("antwort.png", exact("Auf einen Blick"), page.getByText("Verrechnet das Labor pro Auftrag").first(), 14, 36);
 
-await page.setViewportSize({ width: 680, height: 900 });
-const state = page.getByText("Stand des Freigabebogens", { exact: true }).first();
-await shot("freigabebogen.png", state, state.locator("xpath=.."), 0);
-
-await page.setViewportSize({ width: 900, height: 900 });
 const link = page.getByTestId("evidence-answer").locator("summary", { hasText: /^Beleg$/ }).first();
 await link.click();
 await link.locator("xpath=..").getByTestId("source").first().click();

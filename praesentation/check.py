@@ -536,59 +536,33 @@ def tools_html(root: Path) -> str:
     return "\n" + "\n".join(rows) + "\n"
 
 
-def rounds(root: Path, folder: str = ROUNDS) -> tuple[list[str], int, int, list[list[bool | None]]]:
-    """The answers of the three rounds as columns, in one order for all rounds: (positions, how many of them stood in
-    round 1, how many of those round 2 fills, per round and column filled / open / not judged). Filled is an answer
-    the author found correct, complete and useful. Round 3 counts only the answers that were incomplete in round 2."""
-    answers = [json.loads((root / folder / f"round-{n}/export.json").read_text(encoding="utf-8"))["answers"] for n in (1, 2, 3)]
-
-    def good(n: int, key: str) -> bool:
-        return all(answers[n][key][part] == "ja" for part in ("korrekt", "vollstaendig", "brauchbar"))
-
-    old = [k for k in answers[1] if k in answers[0]]
-    # what round 2 fills comes first, so that its open answers stand side by side next to the new ones
-    old.sort(key=lambda k: (not good(1, k), good(0, k) != good(1, k)))
-    columns = old + [k for k in answers[1] if k not in answers[0]]
-    again = {k for k in columns if answers[1][k]["vollstaendig"] != "ja"}
-
-    def state(n: int, key: str) -> bool | None:
-        return good(n, key) if key in answers[n] and (n < 2 or key in again) else None
-
-    return columns, len(old), sum(good(1, k) for k in old), [[state(n, k) for k in columns] for n in range(3)]
-
-
-def round_part(root: Path, number: int, part: str, folder: str = ROUNDS) -> list[tuple[int, bool]]:
-    """(column, filled) of one round: `alt` the answers of round 1, `neu` the new ones, `alle` both."""
-    _, old, _, states = rounds(root, folder)
-    first, last = {"alt": (0, old), "neu": (old, None), "alle": (0, None)}[part]
-    return [(i, v) for i, v in list(enumerate(states[number - 1]))[first:last] if v is not None]
-
-
 def round_counts(root: Path, number: int, part: str, folder: str = ROUNDS) -> list[int]:
-    drawn = round_part(root, number, part, folder)
-    return [sum(v for _, v in drawn), len(drawn)]
+    """[filled, all] of one of the three rounds: `alt` the answers that stood in round 1, `neu` the others, `alle` both.
+    Filled is an answer the author found correct, complete and useful. Round 3 counts only the answers that were
+    incomplete in round 2."""
+    answers = [json.loads((root / folder / f"round-{n}/export.json").read_text(encoding="utf-8"))["answers"] for n in (1, 2, 3)]
+    keys = [k for k in answers[number - 1] if number < 3 or answers[1].get(k, {}).get("vollstaendig", "ja") != "ja"]
+    keys = [k for k in keys if part == "alle" or (k in answers[0]) == (part == "alt")]
+    good = [all(answers[number - 1][k][q] == "ja" for q in ("korrekt", "vollstaendig", "brauchbar")) for k in keys]
+    return [sum(good), len(good)]
 
 
-def dots_svg(root: Path, entry: dict, group: dict) -> str:
-    """The dots of one entry. data-lage is, for `punkt`, x y per-row step-x step-y radius; for `strich`, x y per-row
-    step-x step-y width height; for `runde`, x step gap-before-the-open-ones gap-before-the-new-ones radius y."""
-    place, (full, most), shapes = [float(v) for v in group["place"].split()], entry["dots"], []
-
-    def look(on: bool) -> str:
-        return "voll" if on else "leer"
-
-    if group["form"] == "runde":
-        x, step, gap_open, gap_new, r, y = place
-        _, old, filled, _ = rounds(root, *entry["round"][2:])
-        for i, on in round_part(root, *entry["round"]):
-            at = x + r + i * step + gap_open * (i >= filled) + gap_new * (i >= old)
-            shapes.append(f'<circle class="{look(on)}" cx="{at:.1f}" cy="{y:g}" r="{r if on else r - 1.25:g}"/>')
-    for i in range(most if group["form"] in ("punkt", "strich") else 0):
-        x, y = place[0] + i % int(place[2]) * place[3], place[1] + i // int(place[2]) * place[4]
-        if group["form"] == "punkt":
-            shapes.append(f'<circle class="{look(i < full)}" cx="{x:.1f}" cy="{y:.1f}" r="{place[5] if i < full else place[5] - 1.25:g}"/>')
+def dots_svg(entry: dict, group: dict) -> str:
+    """The dots of one entry, the filled ones first. data-lage is, for `punkt`, x y per-row step-x step-y radius; for
+    `zehner`, x y step gap-between-blocks radius, ten to a block of two columns; for `strich`, x y per-row step-x
+    step-y width height."""
+    place, (full, most), form, shapes = [float(v) for v in group["place"].split()], entry["dots"], group["form"], []
+    for i in range(most):
+        look = "voll" if i < full else "leer"
+        if form == "zehner":
+            step, gap, r = place[2:]
+            x, y = place[0] + i // 10 * (2 * step + gap) + i % 2 * step, place[1] + i % 10 // 2 * step
         else:
-            shapes.append(f'<rect class="{look(i < full)}" x="{x:.1f}" y="{y:.1f}" width="{place[5]:g}" height="{place[6]:g}" rx="2"/>')
+            x, y, r = place[0] + i % int(place[2]) * place[3], place[1] + i // int(place[2]) * place[4], place[5]
+        if form == "strich":
+            shapes.append(f'<rect class="{look}" x="{x:.1f}" y="{y:.1f}" width="{r:g}" height="{place[6]:g}" rx="2"/>')
+        else:
+            shapes.append(f'<circle class="{look}" cx="{x:.1f}" cy="{y:.1f}" r="{r if i < full else r - 1.25:g}"/>')
     return "".join(shapes)
 
 
@@ -611,7 +585,7 @@ def generated(root: Path, name: str, slide: dict, ledger: dict) -> str:
         return tools_html(root)
     if name.startswith("punkte:"):
         entry = next(e for e in ledger["entries"] if e["id"] == name[7:])
-        return dots_svg(root, entry, next(g for g in slide["dots"] if g["entry"] == name[7:]))
+        return dots_svg(entry, next(g for g in slide["dots"] if g["entry"] == name[7:]))
     if name.startswith("code:"):
         source = next(e for e in ledger["entries"] if e["id"] == name[5:])["sources"][0]
         return html.escape(f"{source['path']}, Zeilen {source['line']} bis {source.get('end', source['line'])}".replace(

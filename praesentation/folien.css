@@ -46,11 +46,10 @@ svg .e { text-anchor: end; }
 .leicht { fill: none; stroke: var(--body); stroke-width: 3; stroke-dasharray: 9 7; }
 .sig { fill: var(--sky); stroke: var(--sky); }
 .achse { stroke: var(--muted); stroke-width: 2; }
-/* dots: check.py draws them from the ledger */
+/* dots: check.py draws them from the ledger. Filled is good or found, open is not */
 .punkte .voll { fill: var(--navy); }
 .punkte .leer { fill: #fff; stroke: var(--navy); stroke-width: 2.5; }
-.punkte[data-form="strich"] .voll { fill: var(--sky); }
-.punkte[data-form="strich"] .leer { fill: var(--f3); stroke: none; }
+.punkte[data-form="strich"] .leer { stroke-width: 2; }
 
 /* 1 */
 .titel h1 { position: absolute; left: 64px; top: 236px; font-size: 76px; line-height: 84px; letter-spacing: -.03em; }
@@ -101,15 +100,8 @@ th { text-align: left; font-weight: 600; color: var(--navy); padding: 4px 16px 6
 td { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 th:last-child, td:last-child { padding-right: 0; }
 .z { font-variant-numeric: tabular-nums; white-space: nowrap; }
-.still { color: var(--body); }
 .inhalt svg { display: block; width: 100%; }
 .foto { margin: 0; }
 .foto img { display: block; width: 100%; border: 1px solid var(--line); border-radius: 4px; }
 .foto figcaption { margin-top: 8px; font-size: 20px; line-height: 26px; }
 .gespeichert { display: inline-block; padding: 0 9px; border-radius: 4px; font-weight: 600; color: #fff; background: var(--navy); }
-.inventar { columns: 2; column-gap: 40px; font-size: 20px; line-height: 25px; }
-.inventar li { break-inside: avoid; padding: 3px 0 3px 40px; text-indent: -40px; border-bottom: 1px solid var(--line); }
-.inventar b { display: inline-block; width: 40px; text-indent: 0; }
-.woerter { display: grid; grid-template-columns: 178px 1fr; gap: 0; margin: 0; }
-.woerter dt, .woerter dd { margin: 0; padding: 5px 0; border-bottom: 1px solid var(--line); }
-.woerter dt { font-weight: 600; color: var(--navy); }

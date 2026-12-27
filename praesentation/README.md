@@ -4,7 +4,7 @@ The slides of the final presentation, with everything needed to check and rebuil
 
 | File | What it is |
 |---|---|
-| [`4_Uenlue_Erhan_Praesentation.pdf`](4_Uenlue_Erhan_Praesentation.pdf) | the slides: 12 for the talk, then the appendix A1 to A9. The talk takes 11:15 minutes and keeps 45 seconds in reserve |
+| [`4_Uenlue_Erhan_Praesentation.pdf`](4_Uenlue_Erhan_Praesentation.pdf) | the slides: 12 for the talk, then the appendix A1 to A7 on 12 pages. The talk takes 11:15 minutes and keeps 45 seconds in reserve |
 | [`folien.html`](folien.html), [`folien.css`](folien.css) | their source: one `<section class="slide">` per page, 1280 x 720 CSS px. The drawings are SVG inside the page |
 | [`schriften.css`](schriften.css), [`OFL-inter.txt`](OFL-inter.txt), [`OFL-jetbrainsmono.txt`](OFL-jetbrainsmono.txt) | the two fonts and their licences |
 | [`bilder/`](bilder/) | the pictures taken for the slides on 27 December 2026, and `aufnahmen.mjs`, the script that takes them from a running console |

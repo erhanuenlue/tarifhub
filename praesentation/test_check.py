@@ -18,8 +18,8 @@ SLIDES = """<!DOCTYPE html><html lang="de"><head><title>T</title><style>.a{width
 <text x="900" y="27">Suche eins</text><text x="900" y="207">Suche zwei 38</text>
 <rect class="balken" data-beleg="t1" data-wert="38" x="100" y="190" width="380" height="20"/></g>
 <g class="punkte" data-beleg="s1" data-form="punkt" data-lage="10 10 20 12 12 5"><!-- gen:punkte:s1 --><!-- /gen --></g>
-<g class="punkte" data-beleg="r1" data-form="runde" data-lage="10 20 8 40 8 100"><!-- gen:punkte:r1 --><!-- /gen --></g>
-<g class="punkte" data-beleg="r2" data-form="runde" data-lage="10 20 8 40 8 200"><!-- gen:punkte:r2 --><!-- /gen --></g>
+<g class="punkte" data-beleg="r1" data-form="zehner" data-lage="10 100 20 8 8"><!-- gen:punkte:r1 --><!-- /gen --></g>
+<g class="punkte" data-beleg="r2" data-form="strich" data-lage="10 200 2 20 20 16 8"><!-- gen:punkte:r2 --><!-- /gen --></g>
 </svg><p>Runde A: 1 von 2 und 1 von 1</p>
 <footer><span>TarifHub</span><!-- gen:arc42 --><!-- /gen --><span class="nr">1 / 2</span></footer></section>
 <section class="slide" id="folie-2" data-nr="2" data-zeit="2:00-11:15" data-arc42="">
@@ -244,26 +244,28 @@ def test_a_quote_ends_where_its_number_ends(deck, quote, source, stands):
     assert bool(check.reanchor(deck, {"entries": [entry]})) is not stands
 
 
-def test_the_rounds_put_the_open_answers_side_by_side(tmp_path):
+def test_the_rounds_are_counted_from_their_exports(tmp_path):
     good, bad = verdict(True), verdict(False)
     old = {f"o{i}": good if i != 3 else bad for i in range(5)}
     second = {k: bad if k in ("o0", "o2") else good for k in old} | {"n1": bad, "n2": bad}
-    for n, answers in enumerate([old, second, {k: good for k in ("o0", "o2", "n1", "n2")}], 1):
+    for n, answers in enumerate([old, second, {k: good for k in ("o0", "o1", "o2", "n1", "n2", "later")}], 1):
         write(tmp_path, f"r/round-{n}/export.json", json.dumps({"answers": answers}))
-    _, old_ones, filled, states = check.rounds(tmp_path, "r")
-    assert (old_ones, filled) == (5, 3)
-    assert states[1] == [True] * 3 + [False] * 4
-    assert states[0][5:] == [None, None] and states[2] == [None] * 3 + [True] * 4
-    assert sum(v is False for v in states[0]) == 1
+    asked = [(1, "alt"), (2, "alt"), (2, "neu"), (3, "alle")]
+    assert [check.round_counts(tmp_path, *a, "r") for a in asked] == [[4, 5], [3, 5], [0, 2], [4, 4]]
 
 
 def test_the_rounds_of_the_project_give_the_figures_of_the_slide():
     root = Path(__file__).resolve().parents[1]
     if not (root / check.ROUNDS).is_dir():
         pytest.skip("the exports are not here")
-    _, old, _, states = check.rounds(root, check.ROUNDS)
-    count = [(sum(v is True for v in part), sum(v is not None for v in part)) for row in states for part in (row[:old], row[old:])]
-    assert count == [(12, 20), (0, 0), (15, 20), (0, 5), (5, 5), (5, 5)]
+    asked = [(1, "alt"), (2, "alt"), (2, "neu"), (3, "alt"), (3, "neu"), (3, "alle")]
+    assert [check.round_counts(root, *a) for a in asked] == [[12, 20], [15, 20], [0, 5], [5, 5], [5, 5], [10, 10]]
+
+
+def test_the_dots_stand_in_blocks_of_ten():
+    drawn = check.dots_svg({"dots": [11, 12]}, {"form": "zehner", "place": "10 20 5 3 2"})
+    assert drawn.count('class="voll"') == 11 and drawn.count('class="leer"') == 1
+    assert 'cx="15.0" cy="40.0"' in drawn and 'cx="23.0" cy="20.0"' in drawn and 'cx="28.0" cy="20.0" r="0.75"' in drawn
 
 
 def test_final_asks_for_chapter_journey_and_the_declaration(deck, capsys):
