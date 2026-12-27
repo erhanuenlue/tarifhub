@@ -10,6 +10,12 @@
 # lowercase hex characters, and the pair must be the whole line. A secret under any other key name, of
 # another length or case, or on the same line as such a pair is still reported.
 #
+# `gitleaks dir` reads a large file in pieces and cuts a line in two; where, depends on the version and on how the
+# folder is read, so no line number holds for it. Two more allowlists take the two halves of such a pair: at the
+# end of a piece the name whole and the digest perhaps cut (10 to 64 hex characters), at the start of a piece the
+# name cut and the digest whole. One limit is left: a name cut down to "_key" or "key" no longer says which key it
+# was, so 64 lowercase hex characters behind it, alone on the first line of a piece, pass whatever their name.
+#
 # The allowlist sits on the rule, not in a global [allowlist]: in gitleaks 8.24.3 a global regexTarget
 # also applies to the default global regexes, and one of them, (?i)^true|false|null$, then drops every
 # finding on a line that contains "false" or ends in "null".
@@ -23,6 +29,21 @@ id = "generic-api-key"
   description = "SHA-256 identifiers of the Change Analyst (comparison_key, cache_key), not secrets"
   regexTarget = "line"
   regexes = ['''^\s*"(comparison_key|cache_key)": "[0-9a-f]{64}",?\s*$''']
+
+  [[rules.allowlists]]
+  description = "The same pair at the end of a piece: gitleaks dir reads a large file in pieces and cuts lines"
+  regexTarget = "match"
+  regexes = [
+    '''^(comparison_key|cache_key)": "[0-9a-f]{10,64}$''',
+    '''^(comparison_key|cache_key)": "[0-9a-f]{64}"$''',
+  ]
+
+  [[rules.allowlists]]
+  description = "The same pair at the start of a piece, its name cut off"
+  regexTarget = "line"
+  regexes = [
+    '''^(omparison|mparison|parison|arison|rison|ison|son|on|n|ache|che|he|e)?_?key": "[0-9a-f]{64}",?\s*$''',
+  ]
 
   # Freeze and evidence files record files under their name with their SHA-256: "<path>": "<64 hex>". The rule
   # reads "api" or "key" in the file name. The name must end in a file extension from this list, the value must

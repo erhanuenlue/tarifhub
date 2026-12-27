@@ -1308,6 +1308,25 @@ class SecretScan(Case):
         with_config = self.folder({"data/record.json": "{\n" + line + '  "n": 1\n}\n', ".gitleaks.toml": GITLEAKS_TOML}, "c")
         self.assertEqual(fc.rule_secret_scan(with_config, self.programs), [])
 
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_long_file_of_comparison_keys_gives_no_finding_wherever_the_scan_cuts_it(self):
+        digests = [hashlib.sha256(str(n).encode()).hexdigest() for n in range(2400)]
+        lines = "".join(f'  "{("comparison", "cache")[n % 2]}{KEY}": "{digest}",\n' for n, digest in enumerate(digests))
+        self.assertGreater(len(lines), 200_000)
+        files = {f"moved/{n}.json": " " * n + "\n" + lines for n in range(120)}
+        self.assertEqual(fc.rule_secret_scan(self.folder({**files, ".gitleaks.toml": GITLEAKS_TOML}), self.programs), [])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_allowlists_hide_nothing_else(self):
+        digest, pair = hashlib.sha256(b"x").hexdigest(), f'"comparison{KEY}": "{hashlib.sha256(b"y").hexdigest()}"'
+        controls = {
+            "api.json": f'  "api{KEY}": "{digest}",\n', "secret.json": f'  "secret{KEY}": "{digest}",\n', "code.py": f'api{KEY} = "{digest}"\n',
+            "short.json": f'  "comparison{KEY}": "{digest[:40]}",\n', "both.json": f'  {pair}, "api{KEY}": "{digest}",\n',
+            "both-turned.json": f'  "api{KEY}": "{digest}", {pair}\n',
+        }
+        findings = fc.rule_secret_scan(self.folder({**controls, ".gitleaks.toml": GITLEAKS_TOML}), self.programs)
+        self.assertEqual({f.path for f in findings}, set(controls))
+
     def test_no_scan_reads_a_protected_file(self):
         copy = self.folder({".env": "VALUE=1\n", ".gitleaks.toml": GITLEAKS_TOML})
         self.assertFinding(fc.rule_secret_scan(copy, self.programs), "secret-scan", "", 0, "not run")
