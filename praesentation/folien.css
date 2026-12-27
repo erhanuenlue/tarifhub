@@ -58,7 +58,7 @@ table.eng td { padding-top: 3px; padding-bottom: 3px; }
 
 /* A bar is as long as its value says: check.py holds --wert and --max to the ledger. */
 .reihe { display: grid; align-items: center; gap: 0 16px; margin-bottom: 10px; }
-.bahn { position: relative; height: 28px; background: #eef2f5; }
+.bahn { box-shadow: -2px 0 0 var(--ink); position: relative; height: 28px; background: #eef2f5; }
 .balken { display: block; height: 100%; width: calc(var(--wert) / var(--max) * 100%); background: var(--grey); }
 .balken.unser { background: var(--code); }
 .balken.modell { background: var(--model); }
@@ -102,7 +102,7 @@ table.eng td { padding-top: 3px; padding-bottom: 3px; }
 .auszug pre { margin: 0; padding: 10px 18px; background: var(--code-tint); border-left: 5px solid var(--code); font-size: 22px; line-height: 1.3; }
 .auszug.m pre { background: var(--model-tint); border-color: var(--model); }
 /* 14 */
-.drei { display: grid; grid-template-columns: 320px 330px 1fr; gap: 0 34px; }
+.drei { display: grid; grid-template-columns: 296px 316px 1fr; gap: 0 28px; }
 .drei .punkte li { font-size: 24px; line-height: 1.24; }
 /* 15 */
 .werkzeuge li { font-size: 22px; line-height: 1.26; padding: 4px 0; border-bottom: 1px solid var(--line); }

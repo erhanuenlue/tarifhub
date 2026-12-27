@@ -622,7 +622,7 @@
      "path": "tools/commentary_rag/agent_search.py",
      "line": 547,
      "end": 569,
-     "quote": "\"name\": TOOL_NAME,\n…\n\"strict\": True,\n…\n\"query\": {\n…\n\"required\": [\"query\"],\n\"additionalProperties\": False,",
+     "quote": "\"name\": TOOL_NAME,\n…\n\"strict\": True,\n…\n\"required\": [\"query\"],\n\"additionalProperties\": False,",
      "sha256": "8a9298a5992c70827bb8526ac9e1b8a144bd6b5a96174a9773be4817cfc8234a"
     }
    ],
@@ -1124,7 +1124,7 @@
   {
    "id": "s11-vorher",
    "slide": "11",
-   "text": "8 falsche Lückenmeldungen in 5 von 7 Antworten",
+   "text": "8 mal meldete das Modell eine Lücke, die keine war, in 5 von 7 Antworten",
    "sources": [
     {
      "path": "docs/evidence/2026-12-14-local-answer-input.md",
@@ -1138,7 +1138,7 @@
   {
    "id": "s11-nachher",
    "slide": "11",
-   "text": "0 in 7 Antworten danach",
+   "text": "0 mal in 7 Antworten danach",
    "sources": [
     {
      "path": "docs/evidence/2026-12-14-local-answer-input.md",
@@ -1386,6 +1386,24 @@
    "id": "s13-v1kopf",
    "slide": "13",
    "text": "V1 V2 Etiketten",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 4,
+     "quote": "counterparts, but the third finds none, and the rule fixed before the training asks for a gain in every seed.",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
+   "derived": {
+    "1": "Name des Datensatzes V1",
+    "2": "Name des Datensatzes V2"
+   },
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s13-legende",
+   "slide": "13",
+   "text": "V1: Etiketten von Regeln. V2: von Hand geprüft.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",

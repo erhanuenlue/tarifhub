@@ -28,14 +28,14 @@
 <div>
 <p><b>Diese Frage konnte TarifHub vor dieser Arbeit nicht beantworten:</b></p>
 <div class="kasten code gross" style="margin-bottom:22px"><p>Was hat sich bei 4700.00, der Auftragstaxe, zwischen dem 1. Januar und dem 1. Juli 2026 geändert, ab wann und warum?</p></div>
-<p>Wer eine Änderung übersieht, rechnet mit falschen Werten ab.</p>
-<p>Jetzt steht die Antwort da, und die Originalstelle steht daneben.</p>
+<p>Wer Tarife pflegt, in Labor, Spital oder Versicherung, und eine Änderung übersieht, rechnet mit falschen Werten ab.</p>
+<p>Jetzt gibt TarifHub die Antwort, die Originalstelle steht daneben.</p>
 <p class="klein leise" style="margin-top:20px">Woran ich die Antwort messe: korrekt, belegt, vollständig, brauchbar.</p>
 </div>
 <dl class="begriffe">
 <dt>TarifHub</dt><dd>ein Programm, das diese Liste Fassung für Fassung speichert</dd>
 <dt>Analysenliste</dt><dd>die amtliche Liste, was ein Labor der Krankenkasse verrechnen darf</dd>
-<dt>Position</dt><dd>die Nummer einer Untersuchung in dieser Liste</dd>
+<dt>Position</dt><dd>die Nummer eines Eintrags in dieser Liste, zum Beispiel einer Untersuchung</dd>
 <dt>Taxpunkt</dt><dd>ein Taxpunkt ist ein Franken</dd>
 <dt>Fassung</dt><dd>die Liste, wie sie ab einem bestimmten Tag gilt</dd>
 <dt>Kommentar</dt><dd>das PDF, in dem das Bundesamt für Gesundheit (BAG) die Änderungen begründet</dd>
@@ -97,7 +97,7 @@
 <div class="pfeil m">→</div>
 <div class="kasten modell">sucht im Kommentar nach, ordnet die Sätze</div>
 <div class="pfeil m">→</div>
-<div class="kasten modell"><b>Zusatz neben der Antwort:</b> kein Satz und kein Wert ändert sich</div>
+<div class="kasten modell"><b>Zusatz neben der Antwort:</b> weitere Fundstellen, kein Satz und kein Wert ändert sich</div>
 </div>
 <p style="margin:22px 0 24px"><b>Kein Modell berechnet einen Tarifwert.</b></p>
 <ol class="zeit">
@@ -118,7 +118,7 @@
 <tr><td><b>Nachsuchen</b>, in der Demo</td><td><code>claude-opus-5-5</code></td><td>Anthropic, der Hauptweg</td></tr>
 <tr><td><b>Nachsuchen</b>, ohne Cloud</td><td><code>qwen3.5:9b-q4_K_M</code></td><td>eigener Mac, über Ollama</td></tr>
 <tr><td><b>Suchen</b> nach Bedeutung</td><td><code>intfloat/multilingual-e5-large</code></td><td>eigener Mac</td></tr>
-<tr><td><b>Prüfen</b>, nur Vergleichsseite</td><td><code>gpt-6-luna</code>, <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td></tr>
+<tr><td><b>Prüfen</b>, was ein Modell auf der Vergleichsseite schreibt</td><td><code>gpt-6-luna</code>, <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td></tr>
 </tbody></table>
 <div class="spalten" style="margin-top:20px">
 <div><h3>Warum das lokale Modell?</h3><p class="klein">Seit 24.12. Qwen3.5-9B: hielt vier Grenzen, die vor dem Lauf feststanden (gültige Antworten, Zeit, Speicher, Produktseite unverändert).</p>
@@ -156,8 +156,6 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 …
 "strict": True,
 …
-"query": {
-…
 "required": ["query"],
 "additionalProperties": False,</pre></div>
 <div class="auszug"><p><b>Der Bau der Antwort nennt sein Modell: keines.</b><span class="ort"><!-- gen:code:s8-ohne -->tools/commentary_rag/evidence_answer.py, Zeile 67<!-- /gen --></span></p>
@@ -188,7 +186,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <div class="spalten klein" style="grid-template-columns:556px 1fr;gap:0 40px">
 <div>
 <p style="margin-bottom:10px"><b style="font-size:26px;color:var(--navy)">16 ja, 4 teilweise, 0 nein:</b> so beurteilte der Autor 20 Antworten, die ein Modell schrieb, 11.12.2026.</p>
-<h3>Urteilt ein Prüfmodell wie der Autor?</h3>
+<h3>Urteilen vier Prüfmodelle wie der Autor?</h3>
 <p style="margin-bottom:10px">Kappa: wie oft zwei gleich urteilen, den Zufall abgezogen. 1 ist volle Übereinstimmung. Es misst die Prüfer, nicht die Antworten.</p>
 <div style="margin-bottom:12px">
 <div class="reihe" style="grid-template-columns:86px 1fr 52px;margin-bottom:5px"><b>astra</b><span class="bahn"><i class="balken unser" data-beleg="s10-astra" data-wert="0.69" data-max="1" style="--wert:0.69;--max:1"></i><i class="schwelle" data-beleg="s10-schwelle" data-wert="0.6" data-max="1" style="--wert:0.6;--max:1"></i></span><b>0.69</b></div>
@@ -223,8 +221,8 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <div class="kasten code" style="margin:16px 0 18px"><h3>Geändert habe ich eine Zeile in der Eingabe, nicht das Modell</h3><p class="klein">«Belegter Zusammenhang: Passage … nennt … und … zusammen»: Code zeigt dem Modell die Stelle, die beide Positionen verbindet, und sagt, dass das keine Lücke ist.</p></div>
 <div class="spalten" style="grid-template-columns:440px 1fr;gap:0 40px">
 <div>
-<div style="display:flex;gap:26px;align-items:center"><b style="font-size:58px;line-height:1;color:var(--model)">8</b><span class="klein">falsche Lückenmeldungen<br>in 5 von 7 Antworten</span></div>
-<div style="display:flex;gap:26px;align-items:center;margin-top:16px"><b style="font-size:58px;line-height:1;color:var(--code)">0</b><span class="klein">in 7 Antworten danach: dasselbe Modell, dieselben zwei Fragen</span></div>
+<div style="display:flex;gap:26px;align-items:center"><b style="font-size:58px;line-height:1;color:var(--model)">8</b><span class="klein">mal meldete das Modell eine Lücke, die keine war, in 5 von 7 Antworten</span></div>
+<div style="display:flex;gap:26px;align-items:center;margin-top:16px"><b style="font-size:58px;line-height:1;color:var(--code)">0</b><span class="klein">mal in 7 Antworten danach: dasselbe Modell, dieselben zwei Fragen</span></div>
 </div>
 <div class="klein">
 <p style="margin-bottom:8px"><b>Erklärung, kein Beweis:</b> Die Eingabe liess das kleine Modell eine Lücke melden, wo keine war. Grössere Modelle machten den Fehler auch ohne die Zeile nicht.</p>
@@ -239,7 +237,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <h2 style="margin-bottom:14px">Was beim Nutzer ankommt</h2>
 <div class="spalten klein" style="grid-template-columns:480px 1fr;gap:0 20px">
 <div class="kasten modell"><p><b>Früher schrieb ein Modell</b> (heute Vergleichsseite): <b>35 von 71</b> freigegebenen Aussagen aus sechs Auswahlen von Positionen <b>nicht</b> voll belegt, 19. Dezember.</p></div>
-<div class="kasten code"><p><b>Heute baut Code</b>, 20. Dezember, zwei Fragen, je viermal gezeigt: 24 von 24 Einheiten mit Quelle belegt (entspricht Faithfulness), 23 von 28 passen zur Frage (entspricht Answer Relevance), 8 von 8 Antworten vollständig. <span class="leise">Andere Fragen und andere Zählung als links.</span></p></div>
+<div class="kasten code"><p><b>Heute baut Code</b>, 20. Dezember, zwei Fragen, je viermal gezeigt: 24 von 24 Einheiten mit Quelle belegt (entspricht Faithfulness), 23 von 28 passen zur Frage (entspricht Answer Relevance), 8 von 8 Antworten vollständig. <b>Andere Fragen, andere Zählung als links.</b></p></div>
 </div>
 <table class="eng" style="margin:10px 0 8px">
 <thead><tr><th>Urteile des Autors am Original, 2026</th><th style="width:200px">korrekt</th><th style="width:200px">vollständig</th><th style="width:200px">brauchbar</th></tr></thead>
@@ -263,7 +261,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <h2 style="font-size:34px;margin-bottom:12px">Nicht entscheidbar: Die Korrektur von Hand half zwei von drei trainierten Modellen, das dritte fand nichts</h2>
 <div class="spalten" style="grid-template-columns:620px 1fr;gap:0 40px;align-items:start">
 <div>
-<p class="klein" style="margin-bottom:10px"><b>Gefundene Änderungen von 17</b>, je trainiertes Modell</p>
+<p class="klein" style="margin-bottom:10px"><b>Gefundene Änderungen von 17</b>, je trainiertes Modell. <span class="leise">V1: Etiketten von Regeln. V2: von Hand geprüft.</span></p>
 <div class="klein">
 <div class="reihe" style="grid-template-columns:100px 1fr 92px;margin-bottom:5px"><span>Seed 0, V1</span><span class="bahn"><i class="balken" data-beleg="s13-0v1" data-wert="2" data-max="17" style="--wert:2;--max:17"></i></span><span>2 von 17</span></div>
 <div class="reihe" style="grid-template-columns:100px 1fr 92px;margin-bottom:11px"><b>Seed 0, V2</b><span class="bahn"><i class="balken unser" data-beleg="s13-0v2" data-wert="0" data-max="17" style="--wert:0;--max:17"></i></span><b>0 von 17</b></div>
@@ -283,7 +281,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <div class="klein" style="margin-top:16px">
 <p style="margin-bottom:7px"><b>Regel, vor dem Training festgelegt:</b> ein Gewinn bei allen dreien. Beide Fassungen wurden an denselben 17 Einträgen in 11 Entwicklungssätzen gezählt. Ein unentschiedenes Ergebnis ist auch eines.</p>
 <p style="margin-bottom:7px"><b>Grenzen:</b> 17 Einträge in 4 Familien, 11 davon in einer; eine Art der Änderung; kein Prüfsatz; ein Beurteiler, der Autor. <b>Vermutung, nicht getestet:</b> Die Modelle stehen nahe an der Grenze zwischen Antworten und Schweigen.</p>
-<p class="leise" style="margin-bottom:0">Qwen3-4B, Rang 8, 3 Epochen, 23.12.2026. Seed: der Startwert eines Trainings. Das Produkt verwendet kein nachtrainiertes Modell.</p>
+<p class="leise" style="margin-bottom:0">Qwen3-4B, Rang 8, 3 Epochen, 23.12.2026. Seed: Startwert des Trainings. Das Produkt verwendet kein nachtrainiertes Modell.</p>
 <p class="leise" style="margin:0">Ausblick, nicht ausprobiert: ein grösseres Modell auf einer Cloud-GPU, zum Beispiel Google Colab. Zuerst braucht es mehr geprüfte Beispiele.</p>
 </div>
 <footer><!-- gen:arc42 -->arc42, Kapitel 4 und 11<!-- /gen --><span class="nr">13</span></footer>
@@ -365,7 +363,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <figure class="bild"><img src="bilder/suchentscheid-p04.png" alt="Der Suchentscheid des Agenten mit Kosten und Dauer">
 <figcaption><span class="marke">GESPEICHERT</span> Lauf vom 20. Dezember 2026, Claude, Agent. Freigaben seither geändert.</figcaption></figure>
 <figure class="bild"><img src="bilder/modellantwort-v02.png" alt="Die ersten Aussagen, die ein Modell schrieb, mit dem Ergebnis der Prüfung">
-<figcaption><span class="marke">GESPEICHERT</span> Lauf vom 20. Dezember 2026, Claude, Vergleichsseite: Diese Antwort schrieb ein Modell.</figcaption></figure>
+<figcaption><span class="marke">GESPEICHERT</span> Lauf vom 20. Dezember 2026, Claude, Vergleichsseite: Diese Antwort schrieb ein Modell. Zurückgehaltene Aussagen fehlen in der Liste.</figcaption></figure>
 </div>
 <p class="klein leise" style="margin-top:18px">Die gespeicherten Läufe zeigen die Anordnung vom 20. Dezember, ohne die kurzen Aussagen am Anfang.</p>
 <footer><!-- gen:arc42 -->arc42, Kapitel 6<!-- /gen --><span class="nr">A1.3</span></footer>
@@ -403,7 +401,7 @@ facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
 <table class="eng"><thead><tr><th>heutige Suche, ohne Reranker</th><th>Recall@5</th><th>Recall@10</th><th>MRR@5</th></tr></thead>
 <tbody><tr><td>nur die gefragte Ausgabe</td><td class="z">0.833</td><td class="z">1.000</td><td class="z">0.722</td></tr>
 <tr><td>alle Ausgaben</td><td class="z">0.750</td><td class="z">0.875</td><td class="z">0.528</td></tr></tbody></table>
-<p class="klein leise" style="margin:6px 0 16px">An diesen Fällen wurde die Suche gebaut. MRR@5 ist am nächsten bei Context Precision.</p>
+<p class="klein leise" style="margin:6px 0 16px">An acht Fällen wurde die Suche gebaut, sechs haben erwartete Stellen. MRR@5 ist am nächsten bei Context Precision.</p>
 <h3>Agent, sechs Fragen, je drei Läufe, 21. Dezember</h3>
 <table class="eng"><thead><tr><th></th><th>gefundene Sätze</th><th>Zeit, Median</th></tr></thead>
 <tbody><tr><td>einfache Suche</td><td class="z">87 von 114</td><td class="z">0.3 s</td></tr>

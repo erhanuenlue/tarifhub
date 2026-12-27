@@ -115,7 +115,7 @@ Schritte 1 bis 5 laufen auf der Produktseite, Schritt 6 auf der Vergleichsseite.
 
 **Lesen:** die drei Werte bei «Nachgesucht», «Dauer» und «Kosten» von der Seite ablesen, nie von diesem Blatt. Jeder Lauf ist anders.
 
-> Wo arbeitet hier die KI? Das Modell hat selbst entschieden, ob es im Kommentar noch weitersucht. Hier steht, wie oft es gesucht hat, wie lange das dauerte und was es kostete.
+> Wo arbeitet hier die KI? Das Modell hat selbst entschieden, ob es im Kommentar noch nach weiteren Fundstellen sucht. Hier steht, wie oft es gesucht hat, wie lange das dauerte und was es kostete.
 
 Steht bei «Nachgesucht» ein **ja**:
 
@@ -129,7 +129,7 @@ Steht dort ein **nein**:
 
 **Klicken:** zweiter Tab, die Vergleichsseite. Zuerst das Etikett GESPEICHERT mit dem Datum zeigen, dann einmal kurz scrollen, bis der erste Satz des Modells zu sehen ist.
 
-> Warum lasse ich das Modell die Antwort nicht selbst schreiben? Das habe ich probiert, auf einer eigenen Seite, der Vergleichsseite. Dieser Lauf vom 20. Dezember ist gespeichert, nicht live, zu denselben zwei Positionen.
+> Warum lasse ich das Modell die Antwort nicht selbst schreiben? Das habe ich probiert, hier auf der Vergleichsseite. Dieser Lauf vom 20. Dezember ist gespeichert, nicht live, zu denselben zwei Positionen.
 
 Nach dem Scrollen:
 
