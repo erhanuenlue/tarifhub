@@ -48,7 +48,7 @@ are in `change-analyst.md`.
   approvals file read in place of both files in effect; unset, the API reads both, `docs/evidence/2026-12-20-evidence-answer/approvals.json` and
   `docs/evidence/2026-12-25-second-round-fixes/approvals.json`.
 - The source check of the agent's answer (`tools/commentary_rag/claim_verifier.py`, added 2026-12-14, #176):
-  `TARIFHUB_ANALYST_VERIFIER` (`auto` when unset: the calibrated default judges whose key is set; `off`; or a comma
+  `TARIFHUB_ANALYST_VERIFIER` (`auto` when unset: the default judges whose key is set; `off`; or a comma
   list of judge names from `claim_verifier.json`), and the judges' keys `OPENAI_API_KEY` (luna, astra) and
   `TYPESAFE_API_KEY` (jev). Without a key the check is off, only code-confirmed facts are shown, and the console says so. The commentary test suite deletes
   all three and `GEMINI_API_KEY` in `tools/commentary_rag/conftest.py`, so a key in the shell never reaches a test.

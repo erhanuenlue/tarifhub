@@ -1,5 +1,11 @@
 # ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-024: Compare selected uncarried AL columns as published text, read from the verified workbooks](024-al-workbook-text.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-026: Bound the planned evidence-seeking agent's commentary search in code: one read-only tool](026-commentary-evidence-search.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (by Erhan's explicit decision on 2026-11-14; proposed the same day) · Date: 2026-11-14 · Decider: Erhan (+ analysis by a coding agent)*
 
 > **Update 2026-12-01:** [ADR-029](029-change-brief.md) (accepted) makes one exception to the rule below that the pilot has no access to the tariff database: the change brief CLI, `change_brief.py`, reads the frozen tariff comparison through a read-only connection and calls no generative model. Retrieval, generation and the evidence-seeking agent keep this ADR's boundary.
@@ -22,3 +28,9 @@ Retrieval and cloud-generated explanations both live in `tools/commentary_rag/`,
 - (+) Every passage keeps its provenance: edition, document SHA-256, BAG URL, PDF page with the printed page label checked, and section; every generated claim cites passage IDs that are checked against its own request's context (first run: eight schema-valid answers, all 54 citations in context, $1.93 calculated; [generation evidence](../evidence/2026-11-15-commentary-generation.md)).
 - (-) The tool reuses private helpers of the manifest module and the e5 embedder (`_load`, `_verify`, `_e5_input`, the model handle); a change there breaks the tool, not the services. Sections are inferred from numbered headings, and footnotes join the last section on their page. Update 2026-11-15: the pilot's offline suite now runs in its own CI job (`commentary-rag`), so such a change fails CI before it breaks a run.
 - (-) Citation-ID checks are not semantic validation: whether a passage supports a claim needs human review. Update 2026-11-15: Erhan Ünlü's review of the first run, confirmed on 15 November 2026, judged the eight AI-drafted dev cases and their reference expectations appropriate and all 48 structured claims supported by what they cite (27 fully relevant), with 14 of 19 required rubric claims covered (D1's five missing after its retrieval miss). It is one non-blinded reviewer's judgement on eight dev cases with no held-out test, not an accuracy figure ([generation evidence, human review](../evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15); `tools/commentary_rag/results/2026-11-15-human-review-summary.json`).
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-024: Compare selected uncarried AL columns as published text, read from the verified workbooks](024-al-workbook-text.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-026: Bound the planned evidence-seeking agent's commentary search in code: one read-only tool](026-commentary-evidence-search.md)
+
+<!-- page-navigation-end:end -->

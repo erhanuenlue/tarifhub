@@ -1,5 +1,11 @@
 # ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-034: The change extractor is an experiment outside the value path, trained and served locally](034-change-extractor.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample](036-evaluation-data-and-judges.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (Erhan, 2026-12-12; three of its decisions were accepted on 2026-12-03 and are part of it, see the note below) · Date: 2026-12-03 · Decider: Erhan (+ draft by a coding agent) · Extends [ADR-030](030-change-analyst-api.md) (the API now also starts an import), [ADR-029](029-change-brief.md) (a brief for every affected position), [ADR-031](031-passage-index.md) (a product schema of the passage index) and [ADR-033](033-local-models.md) (Qwen3-4B reads the commentary); keeps ADR-005 of the inherited base, [ADR-021](021-al-manifest-import.md) and [ADR-023](023-al-edition-comparison.md)*
 
 *Amended 2026-12-27: the parts on the standalone installation describe its native form since 13 Dec 2026, with the store in a SQLite file; the earlier packaging was removed that day (#173).*
@@ -59,3 +65,9 @@ What the code does since then (`change_evidence.py` holds the shared rules):
 *2026-12-24 (measured, and the consequence): the reasons the reader shows were compared with Erhan's judgement for the first time, by a rule written before his answers. For ten changes he confirmed 3 of the 8 sentences shown as a reason, and of the 10 reasons he found the reader shows 3 ([section reader](../evidence/2026-12-24-section-reader.md)). One judge, one edition pair, not blinded. As the rule fixed it, the role is now called «Grund laut Modell» in the console and the status stays «Grund genannt»: he found a reason for each of the 5 changes of the ten that carry it. The comparison page and the reason panel give the 3 of 8 only beside the reading that was judged, recognised by its content and not by the comparison key. The reader, its prompt, its rules and its checks are unchanged, because there is no second edition pair to check a change on. The line «172 of 174 positions documented» above stays: it counts what the reader says, not whether its sentences are right.*
 
 *2026-12-24 (model of the local route): the section reader keeps `qwen3:4b-instruct-2507-q4_K_M` although the local route's agent changed to `qwen3.5:9b-q4_K_M` the same day ([ADR-033](033-local-models.md)), because the reader's name is part of the comparison key under which Erhan's 37 approvals for the product page hold.*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-034: The change extractor is an experiment outside the value path, trained and served locally](034-change-extractor.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample](036-evaluation-data-and-judges.md)
+
+<!-- page-navigation-end:end -->

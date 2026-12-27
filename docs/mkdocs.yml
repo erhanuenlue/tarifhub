@@ -3,17 +3,49 @@
 # Build:  mkdocs build -f docs/mkdocs.yml --strict
 
 site_name: tarifhub
-site_description: Tariff harmonisation with model-proposed fields above a deterministic freeze line. Inherited base (commit 530f850) and the FFHS CAS AI Engineering project.
+site_description: Documentation of the Change Analyst, which says what changed in the Swiss Analysenliste, why, and where it stands. The project work, on an inherited base (commit 530f850).
 site_author: Erhan Ünlü
 docs_dir: .
 site_dir: ../site
-# cas/ is the course-internal rubric working copy (gitignored); cockpit/ is the
-# post-submission design package (C-04); agents/ is the agent-skills configuration
-# (tracked in the repo, not site content). None of them is rendered into the site.
+# The site shows the documentation of the project work. Out of it stay the documentation and the working material of the
+# inherited base (they remain in the repository), commands for agents, records of an installation that was removed on
+# 13 Dec 2026, sources of drawings, and raw data, which would make the site too large. A link to such a file leads to
+# the repository (tools/docs_hook.py).
 exclude_docs: |
+  agents/
+  arc42/
   cas/
   cockpit/
-  agents/
+  pitch/
+  presentation/
+  summary.md
+  criterion-map.md
+  report-structure.md
+  adr/legacy/
+  adr/00*.md
+  adr/01*.md
+  adr/022-*.md
+  adr/template.md
+  brand/README.md
+  method/ai-*.md
+  method/decision-matrix.md
+  method/eigenstaendigkeit.md
+  method/fazit.md
+  method/journal.md
+  evidence/2026-06-*.md
+  evidence/2026-07-*.md
+  evidence/2026-10-27-al-manifest-import.md
+  evidence/2026-11-29-*.md
+  evidence/2026-12-02-change-analyst.md
+  evidence/2026-12-03-change-analyst-import.md
+  evidence/2026-12-06-change-analyst-4700-real.md
+  evidence/2026-12-12-local-agent-answer-4700.md
+  evidence/2026-12-13-change-analyst-control-answer.md
+  diagrams/change-analyst-request-path.html
+  *.eraser
+  *.json
+  *.jsonl
+  *.mp4
 repo_url: https://github.com/erhanuenlue/tarifhub
 repo_name: erhanuenlue/tarifhub
 edit_uri: ""
@@ -53,60 +85,37 @@ markdown_extensions:
           class: mermaid
           format: !!python/name:pymdownx.superfences.fence_code_format
 
+# The one source for which pages belong to the documentation and in which order. After a change run
+# python3 tools/docs_navigation.py. A page without a title here shows its own heading.
 nav:
-  - Table of Contents: index.md
-  - Summary: summary.md
-  - Architecture:
-      - 1 · Introduction & Goals: arc42/01-introduction-goals.md
-      - 2 · Constraints: arc42/02-constraints.md
-      - 3 · Context & Scope: arc42/03-context-scope.md
-      - 4 · Solution Strategy: arc42/04-solution-strategy.md
-      - 5 · Building Blocks: arc42/05-building-block-view.md
-      - 6 · Runtime View: arc42/06-runtime-view.md
-      - 7 · Deployment View: arc42/07-deployment-view.md
-      - 8 · Crosscutting Concepts: arc42/08-crosscutting-concepts.md
-      - 9 · Architecture Decisions:
-          - Decision register: arc42/09-architecture-decisions.md
-          - "ADR-001 · Python-first core; Next.js only at L3": adr/001-python-first-core.md
-          - "ADR-002 · Service decomposition along the freeze line": adr/002-freeze-line-decomposition.md
-          - "ADR-003 · Canonical, versioned, immutable record model": adr/003-canonical-record-model.md
-          - "ADR-004 · Freeze, content-hash and lineage as the determinism anchor": adr/004-freeze-content-hash-lineage.md
-          - "ADR-005 · Single AI seam (ai_map) with human-in-the-loop": adr/005-single-ai-seam.md
-          - "ADR-006 · PostgreSQL 16 + pgvector as the single store": adr/006-postgres-pgvector.md
-          - "ADR-007 · S3-compatible object store for raw source artifacts": adr/007-object-store-raw-artifacts.md
-          - "ADR-008 · API styles: REST primary, plus GraphQL, FHIR R4, XML and MCP": adr/008-api-styles.md
-          - "ADR-009 · Docker images + Kubernetes via Helm; compose for local (Docker part superseded 13 Dec 2026)": adr/009-docker-kubernetes-helm.md
-          - "ADR-010 · GitHub Actions CI/CD with DevSecOps gates": adr/010-github-actions-devsecops.md
-          - "ADR-011 · OpenTelemetry-based observability": adr/011-opentelemetry-observability.md
-          - "ADR-012 · Data residency in Switzerland; LLM region boundary for patient data": adr/012-data-residency-llm-region.md
-          - "ADR-013 · TarifGuard console demo scope: master-detail, review form, explain panel": adr/013-demo-scope.md
-          - "ADR-014 · arc42-light retained as the documentation framework": adr/014-arc42-light.md
-          - "ADR-015 · BAG ePL Spezialitätenliste (FHIR R5) ingestion": adr/015-epl-sl-fhir-ingestion.md
-          - "ADR-016 · Canonical Decimal scale contract (stored bytes == hashed bytes)": adr/016-decimal-scale-contract.md
-          - "ADR-017 · Deterministic search fallback; record-grounded explain endpoint": adr/017-deterministic-search-fallback-explain.md
-          - "ADR-018 · Orchestrator model lifecycle (Fable 5, then Opus 4.8)": adr/018-orchestrator-model-lifecycle.md
-          - "ADR-019 · Centralised RFC 7807 error handling in the serving API": adr/019-rfc7807-error-handling.md
-          - "ADR-020 · Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol)": adr/020-codex-seat-model-lifecycle.md
-          - "ADR-021 · Dated BAG AL editions from a hash-checked manifest, one transaction": adr/021-al-manifest-import.md
-          - "ADR-022 · Python images from their lockfiles, every image built before merge (Docker part superseded 13 Dec 2026)": adr/022-locked-image-builds.md
-          - "ADR-023 · AL edition comparison against the hash-verified full lists": adr/023-al-edition-comparison.md
-          - "ADR-024 · AL workbook texts compared as published, from the verified workbooks": adr/024-al-workbook-text.md
-          - "ADR-025 · BAG commentary retrieval and cited explanations outside the services": adr/025-commentary-retrieval.md
-          - "ADR-026 · Commentary evidence search bounded in code (proposed)": adr/026-commentary-evidence-search.md
-          - "ADR-027 · Explicit coverage decision of the evidence-seeking agent (proposed)": adr/027-coverage-decision.md
-          - "ADR-028 · Phase 4 books: a separate cap, the repetition in the identity, admission by case": adr/028-phase4-books.md
-          - "ADR-029 · Change brief from the edition comparison and verified BAG sources (accepted)": adr/029-change-brief.md
-          - "ADR-030 · Read-only Change Analyst API for the console and a standalone installation (accepted) (Docker part superseded 13 Dec 2026)": adr/030-change-analyst-api.md
-          - "ADR-031 · A passage index in PostgreSQL/pgvector, published by revision (accepted)": adr/031-passage-index.md
-          - "ADR-032 · Intake parser routing, every reading checked against the workbook (proposed)": adr/032-intake-parser-routing.md
-          - "ADR-033 · Local models for the Change Analyst: Qwen3.5-9B for the agent, Qwen3-4B for the section reader (accepted)": adr/033-local-models.md
-          - "ADR-034 · The change extractor, an experiment outside the value path (proposed)": adr/034-change-extractor.md
-          - "ADR-035 · Edition import from the browser, the commentary read by section (accepted)": adr/035-edition-import-section-reading.md
-          - "ADR-036 · Z4 scored by four model judges, measured against one human reference sample (proposed)": adr/036-evaluation-data-and-judges.md
-      - 10 · Quality Requirements: arc42/10-quality-requirements.md
-      - 11 · Risks & Technical Debt: arc42/11-risks-technical-debt.md
-      - 12 · Test Strategy: arc42/13-test-strategy.md
-      - 13 · Glossary: arc42/12-glossary.md
+  - Contents: index.md
+  - Decisions:
+      - adr/README.md
+      - adr/020-codex-seat-model-lifecycle.md
+      - adr/021-al-manifest-import.md
+      - adr/023-al-edition-comparison.md
+      - adr/024-al-workbook-text.md
+      - adr/025-commentary-retrieval.md
+      - adr/026-commentary-evidence-search.md
+      - adr/027-coverage-decision.md
+      - adr/028-phase4-books.md
+      - adr/029-change-brief.md
+      - adr/030-change-analyst-api.md
+      - adr/031-passage-index.md
+      - adr/032-intake-parser-routing.md
+      - adr/033-local-models.md
+      - adr/034-change-extractor.md
+      - adr/035-edition-import-section-reading.md
+      - adr/036-evaluation-data-and-judges.md
+      - adr/037-evidence-answer.md
+  - Evidence:
+      - evidence/README.md
+  - About the project work:
+      - method/changes-since-interim-reports.md
+      - method/research-on-open-problems.md
+
+hooks:
+  - ../tools/docs_hook.py
 
 plugins:
   - search
@@ -114,8 +123,6 @@ plugins:
       toc_depth: 3
       strict: false
       increment_across_pages: true
-      exclude:
-        - index.md
-        - summary.md
-        - adr/*.md
-        - method/*.md
+      # the chapters of the architecture and nothing else
+      include:
+        - "architecture/[0-9]*.md"
