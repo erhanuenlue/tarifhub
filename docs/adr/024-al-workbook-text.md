@@ -1,5 +1,11 @@
 # ADR-024: Compare selected uncarried AL columns as published text, read from the verified workbooks
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-023: Compare AL editions in ingestion, against their hash-verified full lists](023-al-edition-comparison.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted · Date: 2026-10-30 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -21,3 +27,9 @@ We read `Limitationen`, `Bemerkungen`, `Kumulierbarkeit` and the 21 laboratory f
 - (+) Coverage is explicit: the requested and the compared columns, each column an edition does not let the comparison read (missing, named by two headers, or holding a value that is not text), and no count at all when no column could be compared.
 - (-) One cell holding a value that is not text excludes its column from the comparison in both editions, and a position number written as a formula refuses the comparison, although the import reads the cell's cached value. With no readable column the comparison still succeeds for the compared fields (exit 0), its text section marked unavailable and nothing counted.
 - (-) The texts are published, not frozen: they carry no `record_hash` and need the local workbooks, as the comparison already does. Only the German sheet's selected columns of positions listed in both editions are read: the other uncarried columns (the prescriber flags and BAG's change dates among them), the French and Italian texts, the texts of added and removed positions, cell formatting and the PDFs stay outside, so the result is still not every change BAG published. On the 2026 editions the JSON grows from 33 KB to 417 KB. Revisit when these columns enter the record or a serving surface needs them.
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-023: Compare AL editions in ingestion, against their hash-verified full lists](023-al-edition-comparison.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md)
+
+<!-- page-navigation-end:end -->

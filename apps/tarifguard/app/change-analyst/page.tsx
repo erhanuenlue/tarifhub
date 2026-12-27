@@ -469,7 +469,7 @@ export default function ChangeAnalystPage() {
       ) : null}
 
       {answer ? (
-        // what arrives later up here (the order of a model) never moves the answer someone reads: the browser holds on to the answer
+        // after the jump the order of a model, which arrives later up here, does not move the answer; for someone who scrolled back up it does
         <div ref={result} className="scroll-mt-1 space-y-2 [overflow-anchor:none]">
           <WhoWrites answer={answer} agent={asked !== "agent" ? null : (facts ?? (phase === "searching" ? "waiting" : "none"))} />
           <OrderView facts={order} />

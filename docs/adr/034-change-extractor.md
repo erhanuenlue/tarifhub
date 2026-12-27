@@ -1,5 +1,11 @@
 # ADR-034: The change extractor is an experiment outside the value path, trained and served locally
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference](033-local-models.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted, with the limits below (2026-12-21: the extractor is an experiment outside the value path under the rules of the Decision; H2 is not decidable on the material so far, and the test evaluation has not run; see Decision status. Written down on 2026-12-27; until then the status read Proposed, implemented and measured on development data, state on 2026-12-20) · Date: 2026-12-02, status 2026-12-21 · Decider: Erhan (+ analysis by a coding agent)*
 
 Evidence: [Z3 change extractor, matched base-versus-LoRA comparison](../evidence/2026-12-03-z3-change-extractor.md)
@@ -44,3 +50,9 @@ Erhan has now checked all 132 labels in use, 28 on 20 December and 104 on 22 and
 Three adapters were trained on V2 and compared with three V1 adapters, trained again as the control, on the 17 development entries. The rule was frozen before the first training. The result is «nicht entscheidbar»: V2's seeds find 0, 7 and 10 entries, V1's 2, 0 and 1, and the rule asks for a gain in every seed. The adapters do not place the evidence better than the whole sentence would. Rule H2 stays as it is and stays not decidable on this material.
 
 The decision above does not change: the extractor remains an experiment outside the value path. The causes of the wrong labels are corrected by hand in V2 and not in the code ([issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). Evidence: [data set V2](../evidence/2026-12-23-z3-dataset-v2.md).
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference](033-local-models.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md)
+
+<!-- page-navigation-end:end -->

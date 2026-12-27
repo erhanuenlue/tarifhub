@@ -1,5 +1,11 @@
 # ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-026: Bound the planned evidence-seeking agent's commentary search in code: one read-only tool](026-commentary-evidence-search.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-028: Phase 4 books: a separate cap, the repetition in the identity, admission by case](028-phase4-books.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Closed as exploratory, kept as record (2026-12-19: implemented, tested offline and run live once on 2026-11-29; Erhan closed Phase 4 for this case set as exploratory that day; condition D is not adopted and the product does not use it) · Date: 2026-11-25, status 2026-12-19 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -27,3 +33,9 @@ Proposed: a fourth comparison condition, D (`coverage`), is the Phase 3 agent wi
 Closed as exploratory, kept as record (2026-12-19), set by Erhan. The status states the record below: condition D is implemented and was evaluated once, its primary outcome is not established, and it is not adopted; the Change Analyst's agent runs condition C (`agent`). The limits above stand.
 
 Until 2026-12-19 the status read: Proposed. Erhan authorised one live repetition, which ran on 2026-11-29: 19 of 19 cases complete, 57 cells, 76 calls, USD 11.77676 booked in Phase 4's books (ADR-028). In the blinded review B, C and D each solved 18 of 19 cases; T1, T2, T3 and T5 are met, T4 and R1 are not assessable in this run, R2 is met, so the primary outcome is not established and reported as exploratory, and the reference outcome keeps the fixed top 10 as the single-call default, a recommendation the one-question runner (`run_question.py`) now follows as its default condition, `fixed10` (the Phase 2 pipeline still sends the top 5, ADR-025) (chapter 10 of the architecture documentation). On 2026-11-29 Erhan closed Phase 4 for this case set as exploratory: the fixed top 10 is retained as that single-call default, no further runs or budget go to D, and this ADR stayed Proposed until 2026-12-19.
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-026: Bound the planned evidence-seeking agent's commentary search in code: one read-only tool](026-commentary-evidence-search.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-028: Phase 4 books: a separate cap, the repetition in the identity, admission by case](028-phase4-books.md)
+
+<!-- page-navigation-end:end -->

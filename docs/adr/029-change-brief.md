@@ -1,5 +1,11 @@
 # ADR-029: A change brief joins the deterministic edition comparison with verified BAG sources, without a model
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-028: Phase 4 books: a separate cap, the repetition in the identity, admission by case](028-phase4-books.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-030: A read-only Change Analyst API serves the change brief to the console and to a standalone installation](030-change-analyst-api.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (by Erhan's explicit decision on 2026-12-01; proposed on 2026-11-30) · Date: 2026-11-30 · Decider: Erhan (+ draft by a coding agent)*
 
 ## Context
@@ -37,3 +43,9 @@ It writes nothing to the repository (no bytecode cache either), the database or 
 *2026-12-04, later: a recorded answer is shown only when the documents its run read, as its run record names them (SHA-256, edition, stated effective date), are permitted by the frozen holdout (`holdout.Lock.provenance`); otherwise it is withheld unread, with the reason, and a run record that names no documents is withheld as well. Offline regressions only.*
 
 *2026-12-15 (issue #186): the brief still reads the evaluation corpus, so a footnote can stand in a quote and the 132 genetic positions of July's footnote 1 are anchored to section 2.4; the agent's evidence moves such an anchor to the footnote's own passage (`passage_links.resolved`), the brief itself is unchanged.*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-028: Phase 4 books: a separate cap, the repetition in the identity, admission by case](028-phase4-books.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-030: A read-only Change Analyst API serves the change brief to the console and to a standalone installation](030-change-analyst-api.md)
+
+<!-- page-navigation-end:end -->
