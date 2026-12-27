@@ -158,6 +158,7 @@ def judges() -> Chart:
     path = "docs/evidence/2026-12-11-z4-primary-run.md"
     second = page("docs/evidence/2026-12-26-second-rating/README.md")
     other = {j: found[0] for j in ("astra", "carbon") if len(found := re.findall(rf"(?m)^\| {j} \| \d+ von 20 \| ([\d.]+) \|", second)) == 1}
+    same = re.findall(r"(?m)^\| Frühere 20 \| (\d+) von (\d+) \| ([\d.]+) \|", second)[0]
     kappa = {r["Judge"]: r["Kappa against E1"] for r in table(path, "Judge", "Kappa against E1")}
     control = {r["Judge"]: r["With `teilweise`"] for r in table(path, "Judge", "With `teilweise`")}
     models = {"astra": "gpt-6.2-astra", "carbon": "gemini-4-carbon", "jev": "jev-1.14.0", "luna": "gpt-6-luna"}
@@ -173,8 +174,9 @@ def judges() -> Chart:
                [(0, "0"), (.25, "0.25"), (.5, "0.50"), (.75, "0.75"), (1, "1.00")], (.6, "limit: at least 0.6")),
          Panel("B · Answers with a planted error that the judge accepted", "«ja» or «teilweise», 20 answers, lower is better",
                [(name, [of(*wrong[j], colour[j])]) for j, name in models.items()], SHARE, (.2, "limit: at most 20 %"))],
-        "The bars of panel A are agreement with one reader, the author. Measured against a specialist with tariff experience who rated the same 20 answers "
-        f"blind, gpt-6.2-astra reaches {other['astra']} and gemini-4-carbon {other['carbon']}, so neither meets the limit there. Differences this small between "
+        "The bars of panel A are agreement with one reader, the author. A specialist with tariff experience rated the same 20 answers blind: "
+        f"{same[0]} of {same[1]} verdicts are the same as the author's, Cohen's kappa {same[2]}. Measured against the specialist, gpt-6.2-astra reaches "
+        f"{other['astra']} and gemini-4-carbon {other['carbon']}, so neither meets the limit there. Differences this small between "
         "judges are not interpreted. The author rejected none of the 20, so how often a judge accepts a rejected answer can only be read from panel B, where each answer holds one planted error. No "
         "judge said «ja» to one of these. Three judgements of gemini-4-carbon are missing.",
         f"{path} and 2026-12-26-second-rating", ((ACCENT, "meets both limits"), (CONTEXT, "misses the limit of panel A")))
@@ -329,7 +331,8 @@ def product_answers() -> Chart:
          Panel("C · Useful", "easy to find, to understand and to work with", bars("brauchbar"), SHARE)],
         "The answers were chosen by the kind of change, so the shares do not hold for all 174 positions. One person judged them: the author, who builds the system, "
         "had approved the sentences shown and knew the findings from round 2 on. He judged completeness more strictly in round 2 than in round 1. Groups are "
-        "not added, because many answers come back. Round 3 also held two answers shown before and one new one, too few for a bar: all three «ja» in every question.",
+        "not added, because many answers come back. Round 3 also held two answers shown before and one new one, too few for a bar: all three «ja» in every question, "
+        "and on the new one he still noted a reference that points to nothing.",
         path, ((ACCENT, "first judgement in this sample"), (CONTEXT, "same answers again, after a correction")))
 
 
