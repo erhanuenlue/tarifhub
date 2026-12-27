@@ -24,10 +24,7 @@ Phoenix.
 The latencies are declared synthetic delays (``SYNTHETIC_DELAY_S``), not measurements of a
 provider.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" env -u ANTHROPIC_API_KEY \\
-        uv run --project services/ingestion --frozen --extra ai --extra dev \\
-        --with opentelemetry-sdk --with opentelemetry-exporter-otlp-proto-http \\
-        python tools/commentary_rag/trace_demo.py
+    env -u ANTHROPIC_API_KEY scripts/analyst python tools/commentary_rag/trace_demo.py
 
 Exit codes: 0 the trace was exported, 1 the run, a check or the export failed, 3 refused (a
 provider credential in the environment, or a package missing).

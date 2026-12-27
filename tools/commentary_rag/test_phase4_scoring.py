@@ -12,9 +12,7 @@ trace read as C and as D, with D's coverage record present, absent or contradict
 run against one uninterrupted run; and the command line's file and stdout against ``score`` and
 ``summary``.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --offline --extra ai --extra dev \\
-        python -m pytest tools/commentary_rag/test_phase4_scoring.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_phase4_scoring.py -q
 """
 
 from __future__ import annotations

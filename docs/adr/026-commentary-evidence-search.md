@@ -1,5 +1,11 @@
 # ADR-026: Bound the planned evidence-seeking agent's commentary search in code: one read-only tool
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted, with the limits below (2026-12-19: implemented, evaluated once and in use for the Change Analyst's agent answers, [ADR-030](030-change-analyst-api.md); see Decision status) · Date: 2026-11-15, spending protection 2026-11-16, one-question runner 2026-11-18, first live run recorded 2026-11-20, comparison conditions 2026-11-21 (offline), comparison run 2026-11-21, blinded review confirmed 2026-11-22, status 2026-12-19 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -48,3 +54,9 @@ Until 2026-12-19 the status read: Proposed, evaluated once. The bounds, the book
 *2026-12-27, update: the comparison on the product page ([pull request #239](https://github.com/erhanuenlue/tarifhub/pull/239)). On 21 December 2026 the simple search and the agent's follow-up search were compared LIVE on `/change-analyst`, with the loop of that page (`agent_search.py`), not the loop of this ADR: the six prepared development questions of one comparison, both search ways, three rounds, two routes. All 72 of 72 planned runs succeeded, 18 per route and search way. **The shown answers did not differ:** 36 of 36 agent runs showed the same evidence answer as the simple search. **What the follow-up search found** concerns approved sentences that were shown anyway: in the first ten hits 27 of 114 sentence occurrences per route were not found whole. On the Claude API route (`claude-opus-5-5`, effort `high`) the agent closed 25 of these 27, on the local route (`qwen3:4b-instruct-2507-q4_K_M`) 0 of 27. Where nothing was missing, the agent still searched again in 9 of 9 runs on each route. By the rule registered before the first counted run the simple search stays the default. Measured with the approvals of 21 December 2026; more sentences have been approved since. The three rounds repeat the same questions and say nothing about others ([search ways, in German](../evidence/2026-12-21-search-ways/README.md)).*
 
 *2026-12-27: this ADR describes the loop of the comparison arm. The answer on the product page `/change-analyst` is built by code; [ADR-037](037-evidence-answer.md) records that decision.*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md)
+
+<!-- page-navigation-end:end -->

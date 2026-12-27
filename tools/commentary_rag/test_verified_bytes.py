@@ -12,9 +12,7 @@ or between two requests) with bytes that carry the sentinel, and looks at what t
 job let out. The synthetic split of test_holdout is in force; the replaced document belongs to a
 permitted edition, so only the byte check stands between the request and the replacement.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_verified_bytes.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_verified_bytes.py -q
 """
 
 from __future__ import annotations

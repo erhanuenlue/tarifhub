@@ -12,8 +12,8 @@ Conventions:
   (`.claude/rules/python-services.md`); fixing a mistake costs a new migration.
   Comment-only clarifications must keep the non-comment SQL byte-identical.
 - **Filename order is application order.** `scripts/init_db.sh` applies
-  `db/migrations/*.sql` in glob order against a running Postgres (until 13 Dec 2026 the
-  compose files also mounted each migration into `/docker-entrypoint-initdb.d/`).
+  `db/migrations/*.sql` in glob order against a running Postgres (the
+  installation removed on 13 Dec 2026 also ran each migration at its database's first start).
 - **Idempotent DDL.** Every statement guards with `IF NOT EXISTS`, because a
   database may receive the `db/schema.sql` snapshot first and the migrations
   afterwards, and `init_db.sh` may re-run against an existing database.

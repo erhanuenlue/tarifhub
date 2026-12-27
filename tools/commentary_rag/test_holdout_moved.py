@@ -11,9 +11,7 @@ so an open of X under the corrected manifest is seen too (test_holdout's detecto
 positive control). Nothing here is real data: the repository, the split and both manifests are
 synthetic (test_holdout.installation).
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout_moved.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout_moved.py -q
 """
 
 from __future__ import annotations

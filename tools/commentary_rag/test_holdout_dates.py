@@ -11,9 +11,7 @@ Every commentary here is synthetic and lies in a folder of its own, watched (``d
 open of it is seen; the commentaries stating only permitted dates show the watch sees an open. The
 real sealed slot is never read: its dates are the synthetic split's (test_holdout.installation).
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout_dates.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout_dates.py -q
 """
 
 from __future__ import annotations

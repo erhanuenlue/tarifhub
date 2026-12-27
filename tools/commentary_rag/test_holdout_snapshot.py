@@ -23,9 +23,7 @@ The detectors are test_holdout's: its audit hook in this process and its sitecus
 import's child process, each with a positive control seen opened. The tariff database, the store
 and the runs folder are searched for what was written.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout_snapshot.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout_snapshot.py -q
 """
 
 from __future__ import annotations
