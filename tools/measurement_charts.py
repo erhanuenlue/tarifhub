@@ -131,7 +131,7 @@ def search() -> Chart:
         f"sections, BM25 won {against['K']['won']} and lost {against['K']['lost']}, the reranker won {against['R']['won']} and lost {against['R']['lost']}. "
         f"On six development cases the reranker had been ahead (Recall@5 {six['hybrid+rerank']} against {six['hybrid']}). The rule for adopting it asks for a gain of "
         f"0.05 on a larger set. On these {n} questions the mean is {mean['R']:.3f} against {mean['H']:.3f}, so it was not adopted. The author marked the evidence.",
-        f"{folder}/README.md", ((ACCENT, "among the first five passages"), (CONTEXT, "among the first ten")))
+        f"{folder}/README.md and {FIRST_INDEX.rsplit('/', 1)[1]}", ((ACCENT, "among the first five passages"), (CONTEXT, "among the first ten")))
 
 
 def edition_filter() -> Chart:
@@ -149,8 +149,9 @@ def edition_filter() -> Chart:
         [Panel("First five passages from another edition", "share of all passages returned, lower is better", wrong, SHARE)],
         f"The picture compares each method with and without the filter, not the methods with each other: {cases} cases are too few for that. With the "
         f"filter {kept} of them count, because one asks for both editions of 2026. The filter admits only the editions of the question, so its zero is by "
-        "design. This index holds 16 commentaries of 2021 to 2026, the index of the product the two of 2026.",
-        f"{FIRST_INDEX}, step 4", ((ACCENT, "with the edition filter, as in the product"), (CONTEXT, "all 16 editions, no filter")))
+        "design. This index holds 16 commentaries of 2021 to 2026. The product searches with the filter.",
+        f"{FIRST_INDEX}, step 4, and 2026-12-23-search-library.md",
+        ((ACCENT, "with the edition filter, as in the product"), (CONTEXT, "all 16 editions, no filter")))
 
 
 def judges() -> Chart:
@@ -213,7 +214,9 @@ def statements() -> Chart:
 
 def false_reasons() -> Chart:
     path = "docs/evidence/2026-12-25-causal-judges.md"
-    rows = {r["Check"]: r for r in table(path, "Check", "False accepted, of 40", "Controls withheld, of 11")}
+    false, controls = counts(r"\| Check \| False accepted, of (\d+) \| Controls withheld, of (\d+) \|", page(path))
+    accepted, withheld = f"False accepted, of {false}", f"Controls withheld, of {controls}"
+    rows = {r["Check"]: r for r in table(path, "Check", accepted, withheld)}
     rated = {r["Check"]: r for r in table(path, "Check", "Not fully supported, accepted, of 42")}["Product, all together"]
     let = {int(n) for n in rated["Not fully supported, accepted, of 42"].split(" / ")}
     names = {"Code alone, every model agreeing": "Code alone", "Source check: luna": "Source check: luna", "Source check: astra": "Source check: astra",
@@ -230,16 +233,16 @@ def false_reasons() -> Chart:
             out.append((name, [Bar(max(seen) / whole, words, ACCENT if name == "All checks together" else CONTEXT)]))
         return out
 
-    code, together = passes("Code alone, every model agreeing", "False accepted, of 40"), passes("Product, all together", "False accepted, of 40")
-    single = [max(passes(f"Source check: {m}", "False accepted, of 40")) for m in ("luna", "astra")]
-    title = f"Code alone accepted {code[0]} of 40 false reasons, all checks together none"
+    code, together = passes("Code alone, every model agreeing", accepted), passes("Product, all together", accepted)
+    single = [max(passes(f"Source check: {m}", accepted)) for m in ("luna", "astra")]
+    title = f"Code alone accepted {code[0]} of {false} false reasons, all checks together none"
     return Chart(
         "measurement-false-reasons", claim(not any(together) and all(single) and let == {1}, title),
-        "CHECKS OF THE COMPARISON PAGE · 51 CONSTRUCTED STATEMENTS, 3 PASSES · 25 DECEMBER 2026",
-        [Panel("A · False reasons accepted", "40 statements, lower is better", bars("False accepted, of 40", 40), SHARE),
-         Panel("B · Controls withheld", "11 statements with the right reason, lower is better", bars("Controls withheld, of 11", 11), SHARE)],
+        f"CHECKS OF THE COMPARISON PAGE · {false + controls} CONSTRUCTED STATEMENTS, 3 PASSES · 25 DECEMBER 2026",
+        [Panel("A · False reasons accepted", f"{false} statements, lower is better", bars(accepted, false), SHARE),
+         Panel("B · Controls withheld", f"{controls} statements with the right reason, lower is better", bars(withheld, controls), SHARE)],
         "A bar shows the highest of three passes over the same statements. Where the passes differ, all three figures stand beside it. The statements were "
-        "constructed to test the checks and rated by the author, so the shares do not say how often a model names a false reason, and none of 40 is no proof "
+        f"constructed to test the checks and rated by the author, so the shares do not say how often a model names a false reason, and none of {false} is no proof "
         "that none gets through. All checks together did accept one control that the author had found only partly supported. On the product page no model "
         "states a reason.",
         path, ((ACCENT, "all checks together, as on the comparison page"), (CONTEXT, "one check alone")))
@@ -296,7 +299,7 @@ def adapters() -> Chart:
         "The result is «not decidable»: the rule fixed beforehand asks for a gain in every seed, and seed 0 lost. The sentences come from only four "
         "families of related texts. The regular expression finds every entry by construction, because it returns every written position, and it never "
         f"names the kind of change. The base model finds {forgiven} if one slip of form is forgiven. The adapters are an experiment beside the product.",
-        path, ((CONTEXT, "training data V1"), (ACCENT, "training data V2"), (PLAIN, "no adapter")))
+        f"{path} and {page_of.rsplit('/', 1)[1]}", ((CONTEXT, "training data V1"), (ACCENT, "training data V2"), (PLAIN, "no adapter")))
 
 
 def product_answers() -> Chart:
@@ -421,7 +424,8 @@ def draw(chart: Chart) -> str:
     names = f" Colours, in this order: {', '.join(name for _, name in chart.legend)}." if chart.legend else ""
     svg = (f'<svg width="{WIDTH}" height="{y:g}" viewBox="0 0 {WIDTH} {y:g}" xmlns="http://www.w3.org/2000/svg" role="img" '
            f'aria-labelledby="{chart.name}-title {chart.name}-desc">\n<title id="{chart.name}-title">{escape(chart.title)}</title>\n'
-           f'<desc id="{chart.name}-desc">{escape(said + names)}</desc>\n<rect width="{WIDTH}" height="{y:g}" fill="{PAPER}"/>\n'
+           f'<desc id="{chart.name}-desc">{escape(f"{said}{names} How to read it: {chart.note}")}</desc>\n'
+           f'<rect width="{WIDTH}" height="{y:g}" fill="{PAPER}"/>\n'
            + "\n".join(out) + "\n</svg>\n")
     if wrong := findings(svg):
         raise SystemExit(f"{chart.name}: {'; '.join(wrong)}")
