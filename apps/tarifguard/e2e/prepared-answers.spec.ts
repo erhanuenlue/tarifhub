@@ -1,7 +1,8 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import { expect, request, test } from "@playwright/test";
+import { expect, type Page, request, test } from "@playwright/test";
 
 import { SELECTIONS } from "../lib/evidence";
 import { openAll } from "../tests/evidence-expect";
@@ -43,24 +44,65 @@ test.afterAll(async () => {
   await api.dispose();
 });
 
-test("the six prepared answers read as recorded, character by character", async ({ page }) => {
+/** The page, with the comparison chosen in which the recording was made: an earlier spec may have imported again, and the mock
+ * then lists a newer one. */
+async function open(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/change-analyst");
-  expect(SELECTIONS).toHaveLength(6);
-  // the comparison the recording was made in: an earlier spec may have imported again, and the mock then lists a newer one
   const comparison = /\nVergleich\n([0-9a-f]{64})\n/.exec(RECORDED["4700.00"])![1];
   await page.getByLabel("Vorbereiteter Vergleich").selectOption(comparison);
+}
+
+/** The text a reader sees of the answer to one of the six, every closed part opened. */
+async function read(page: Page, id: string, positions: string[]): Promise<string> {
+  await page.getByLabel("Frage").selectOption(id);
+  await page.getByTestId("ask").click();
+  const view = page.getByTestId("evidence-answer");
+  await expect(view).toHaveAttribute("data-revision", "2");
+  await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+  await expect(page.getByTestId("answer-positions")).toContainText([...positions].sort()[0]);
+  await view.evaluate(openAll);
+  return (await view.innerText()).replaceAll((await view.getAttribute("data-answer-id"))!, "<ID>");
+}
+
+test("the six prepared answers read as recorded, character by character", async ({ page }) => {
+  await open(page);
+  expect(SELECTIONS).toHaveLength(6);
   for (const { id, positions } of SELECTIONS) {
-    await page.getByLabel("Frage").selectOption(id);
-    await page.getByTestId("ask").click();
-    const view = page.getByTestId("evidence-answer");
-    await expect(view).toHaveAttribute("data-revision", "2");
-    await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
-    await expect(page.getByTestId("answer-positions")).toContainText([...positions].sort()[0]);
-    await view.evaluate(openAll);
-    const shown = (await view.innerText()).replaceAll((await view.getAttribute("data-answer-id"))!, "<ID>");
-    expect(firstDifference(RECORDED[[...positions].sort().join("+")], shown), id).toBeNull();
+    expect.soft(firstDifference(RECORDED[[...positions].sort().join("+")], await read(page, id, positions)), id).toBeNull();
   }
+});
+
+/* The pair 4700.00 with 1368.00 closes the sentences on each position under six more headings. The line that opens each and the note
+ * under it are all that may differ from what Erhan judged on 23 December 2026. */
+const PAIR = "1368.00+4700.00";
+/** SHA-256 of the pair's recorded text before those lines. */
+const PAIR_BEFORE = "e88baf5e37dc5030a2f4d3bfaeef71da80d2458486d6ffb6f6ce8b10de809f86";
+const NOTE = "Auch Vorbehalte des BAG können hier stehen.";
+const HEADINGS = [
+  "Grund der Änderung (3 Sätze)", "Inkrafttreten (1 Satz)", "Folge und weiteres Vorgehen laut Kommentar (1 Satz)", // 1368.00
+  "Grund der Änderung (4 Sätze)", "Inkrafttreten (1 Satz)", "Folge und weiteres Vorgehen laut Kommentar (4 Sätze)", // 4700.00
+];
+
+/** The text without the six headings, in their order, and the note under each: what is left, and how many lines went. */
+function withoutHeadings(text: string): { rest: string; gone: number } {
+  const lines = text.split("\n");
+  let [from, gone] = [0, 0];
+  for (const heading of HEADINGS) {
+    const at = lines.indexOf(heading, from);
+    if (at < 0 || lines[at + 1] !== NOTE) continue;
+    lines.splice(at, 2);
+    [from, gone] = [at, gone + 2];
+  }
+  return { rest: lines.join("\n"), gone };
+}
+
+test("the pair 4700.00 with 1368.00 differs from its text before by the twelve lines that open its closed parts, and by nothing else", async ({ page }) => {
+  await open(page);
+  const shown = withoutHeadings(await read(page, "pair-a", ["4700.00", "1368.00"]));
+  expect(shown.gone).toBe(12);
+  expect(firstDifference(withoutHeadings(RECORDED[PAIR]).rest, shown.rest)).toBeNull();
+  expect(createHash("sha256").update(shown.rest).digest("hex")).toBe(PAIR_BEFORE);
 });
 
 test("a single changed character is noticed and its place named", () => {

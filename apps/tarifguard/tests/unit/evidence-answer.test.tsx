@@ -547,6 +547,63 @@ describe("the view of the evidence answer", () => {
       }
     });
 
+    describe("closes the headings of a position that quotes more than three sentences below a joint part that quotes the BAG", () => {
+      const ROLES = ["grund", "inkrafttreten", "folge", "vorgeschichte"];
+      const lines = (container: HTMLElement, block: string) =>
+        Array.from(container.querySelectorAll<HTMLElement>(`[data-block="${block}"] details[data-testid="closed-role"], [data-block="${block}"] details[data-testid="history"]`))
+          .map((d) => d.querySelector("summary")!.textContent);
+      const NOTE = "Eingeklappt. Auch Vorbehalte des BAG können hier stehen.";
+      /** The recorded pair, drawn as it is given: a position's quotes cut down to some, or the joint part without any. */
+      const drawn = (change: (answer: RecordedAnswer) => void) => {
+        const answer = clone(FIXTURES["real-pair-a"][1]);
+        change(answer);
+        const { container } = render(<EvidenceAnswerView answer={answer as unknown as EvidenceAnswer} onOpen={() => undefined} />);
+        check(container, answer); // the rule as tests/evidence-expect.ts states it for itself
+        return container;
+      };
+      /** One quote of each of these roles, in the server's order; everything that is no quote stays. */
+      const keep = (answer: RecordedAnswer, position: string, roles: string[]) => {
+        const block = answer.positions.find((b) => b.position === position)!;
+        block.elements = block.elements.filter((e, i, all) => e.kind !== "commentary" || (roles.includes(String(e.role)) && all.findIndex((x) => x.role === e.role) === i));
+      };
+
+      it("4700.00 with 1368.00: four lines for each, the joint part, values, notices and the state of the sheet open", () => {
+        const container = drawn(() => undefined);
+        expect(lines(container, "1368.00")).toEqual([
+          `Grund der Änderung (3 Sätze)${NOTE}`, `Inkrafttreten (1 Satz)${NOTE}`,
+          `Folge und weiteres Vorgehen laut Kommentar (1 Satz)${NOTE}`, `Vorgeschichte laut Kommentar, kein aktueller Entscheid (11 Sätze)${NOTE}`,
+        ]);
+        expect(lines(container, "4700.00")).toEqual([
+          `Grund der Änderung (4 Sätze)${NOTE}`, `Inkrafttreten (1 Satz)${NOTE}`,
+          `Folge und weiteres Vorgehen laut Kommentar (4 Sätze)${NOTE}`, `Vorgeschichte laut Kommentar, kein aktueller Entscheid (4 Sätze)${NOTE}`,
+        ]);
+        expect(lines(container, "pair")).toEqual([`Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)${NOTE}`]);
+        expect(Array.from(container.querySelectorAll("details")).filter((d) => d.open)).toEqual([]);
+        for (const part of container.querySelectorAll('[data-testid="closed-role"], [data-testid="history"]')) {
+          expect(part.parentElement?.closest("details")).toBeNull();
+          expect(new Set(Array.from(part.querySelectorAll('[data-testid="card"]')).map((c) => c.getAttribute("data-kind")))).toEqual(new Set(["commentary"]));
+        }
+      });
+
+      it("three sentences stay open, four are closed, the history closed either way", () => {
+        const three = drawn((a) => keep(a, "4700.00", ROLES.slice(0, 3)));
+        expect(lines(three, "4700.00")).toEqual([]);
+        expect(lines(three, "1368.00")).toHaveLength(4); // each position for itself
+        const withHistory = drawn((a) => keep(a, "4700.00", ["grund", "folge", "vorgeschichte"]));
+        expect(lines(withHistory, "4700.00")).toEqual([`Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)${NOTE}`]);
+        expect(lines(drawn((a) => keep(a, "4700.00", ROLES)), "4700.00")).toHaveLength(4);
+      });
+
+      it("nothing but the history where the joint part quotes nothing, in a single answer, and nothing at all in a stored one", () => {
+        const bare = drawn((a) => (a.pair!.elements = a.pair!.elements.filter((e) => e.kind !== "commentary")));
+        expect([lines(bare, "1368.00").length, lines(bare, "4700.00").length]).toEqual([1, 1]);
+        for (const [name, answers] of Object.entries(FIXTURES)) {
+          const closed = show(answers[answers.length - 1]).querySelectorAll('[data-testid="closed-role"]').length;
+          expect(closed, name).toBe(name === "real-pair-a" ? 6 : 0);
+        }
+      });
+    });
+
     it("says of the shared sentence of 1012.00 and 1745.00 where it stands", () => {
       const lines = within(show(FIXTURES["real-pair-b"][1])).getAllByTestId("commentary-line").map((l) => l.textContent);
       expect(lines).toEqual(

@@ -448,8 +448,12 @@ own cards, the console draws them and computes nothing. A stored answer has no `
   sentence. For one asked position the other's brief is read (`_evidence_companion`, the same check of currency); stale or missing,
   both stay away.
 - Drawn in this order: overview with the value cards, the pair's block, each position's block. Closed by default: the history of a
-  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. The original of each sentence
-  and the version and `record_hash` chips are never closed. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md).
+  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. In a pair whose part «Beide Positionen» quotes the
+  BAG, a position that quotes more than three sentences (`SHORT_PART`) closes its other roles as well, each under its own heading with the number of its
+  sentences: what joins the two stands above, and the page of that pair was 6278 px high instead of 4177. Of the prepared questions that is
+  4700.00 with 1368.00 alone. Values, texts, notices, the state of the sheet and the version and `record_hash` chips are never closed, and the original of a
+  sentence always stands with it. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
+  [2026-12-27](../evidence/2026-12-27-plain-console.md).
 
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
 «Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
