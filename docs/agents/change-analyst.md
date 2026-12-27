@@ -391,8 +391,8 @@ know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence:
 
 ### The evidence answer (Belegantwort): no model, no judge
 
-The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first; below them the reader picks any
-changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
+The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first, the search way and «Fragen» directly
+under them; below the button the reader picks any changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
 (`evidence_questions.py`: groups by what changed, read from the stored briefs, and the note on 6299.50, whose correction stands in the
 PDF alone; it names its cells, its pages and the number of changes, and stands only while all of them hold). `POST /api/v1/evidence-answers` with
 `{"comparison": "<key>", "positions": ["4700.00", "1368.00"]}` builds revision 1 (values, texts, approved sentences,
@@ -405,6 +405,16 @@ model for exactly that index revision and its settings: no embedding model runs 
 index revision or setting the file does not hold gives the search state `nicht ermittelt`. No provider, key, release
 gate, judge or language model is on this path. The old answer path (`agent-runs`) is the comparison arm on
 `/change-analyst/vergleichsarm`.
+
+Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-console.md)):
+
+- Once per question the page brings what came of it into view, the answer or the reason why there is none (`came` in `page.tsx`). Revision 2, the order, the notes
+  and the check of the list arrive later and never scroll. No smooth scrolling, and the focus stays on the button. Never hang another state on that effect.
+- `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
+  worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
+  any model step it says nothing of a model. Erhan approved the words: change none without asking him.
+- In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
+  milliseconds). Result, further searches, cost and run ID are never closed.
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's
@@ -624,6 +634,8 @@ product run under `/change-analyst/gespeichert/P0x`, a comparison run under `/ch
 the fallback when Claude or Ollama fails in the room: it needs the API of step 3 and nothing else (no key, no Ollama, any store or
 none; the originals only to open a source).
 
+- A comparison run says at its head that a model wrote its answer. The answer stands before the run's cost and attempts and before «Offene Punkte»; the live
+  panel of the comparison page keeps its own order (`stored` in `AgentPanel.tsx`).
 - `GET /api/v1/stored-runs` and `/api/v1/stored-runs/<cell>` (`stored_runs.py`) read committed files only, each pinned by its
   SHA-256 in `docs/evidence/2026-12-20-agent-live/stored-runs.json`; a file whose hash differs is not shown. No model, provider,
   judge, store or book is on this path (`test_stored_runs.py` runs all twelve with every model entry point failing).
