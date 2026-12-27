@@ -50,7 +50,8 @@ The author set the goals and constraints, took the decisions in `docs/adr/` and 
 │  └─ intelligence/           INHERITED  rule checks without a language model
 ├─ tools/
 │  ├─ commentary_rag/         NEW        the Change Analyst: answer, search, agent, checks, API, evaluation
-│  └─ search_eval/, bench/    INHERITED  measurements of the semantic search
+│  ├─ search_eval/, bench/    INHERITED  measurements of the semantic search
+│  └─ *.py                    NEW        write the navigation and the charts of docs/
 ├─ .github/workflows/         EXTENDED   tests and website on GitHub
 ├─ .gitlab-ci.yml             NEW        website on GitLab: needs a runner and, below a repository root, its path in the CI settings
 └─ AGENTS.md, CLAUDE.md, .claude/        working rules of the coding agents
