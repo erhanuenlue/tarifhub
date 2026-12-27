@@ -1,5 +1,11 @@
 # ADR-031: A passage index in PostgreSQL/pgvector, published by revision, beside the tariff records
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-030: A read-only Change Analyst API serves the change brief to the console and to a standalone installation](030-change-analyst-api.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-032: Intake parser routing: text layer and geometry rule for native pages, Docling with RapidOCR for raster pages, every reading checked against the workbook](032-intake-parser-routing.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (Erhan, 2026-12-12) · Date: 2026-12-02 · Decider: Erhan (+ draft by a coding agent)*
 
 ## Context
@@ -43,3 +49,9 @@
 *2026-12-27 (review of a32f8e8, corrected in #247): an ingest now judges a document by the dates it brings and by the dates the index stores, and withdraws one that a new date seals. One limit remains. A document row is written once, so the new date itself is not stored: if a later ingest of the same bytes states only the earlier dates, the document returns. Reproduced on SQLite. The locks of the frozen family split go by content hash and are not affected; only the seal for sources effective on or after 2027-01-01 is. The dates come from files committed in this repository, so the case needs two versions of them that contradict each other. Storing dates apart from the document row would close it and would change the schema of the measured index.*
 
 *2026-12-27: the parity check is narrower than "every dev ranking". It compared 63 rankings, each by its first ten passages: BM25, dense and hybrid over the dev cases with the edition filter, without a filter and at the reference date. The rankings with the reranker and those over all editions were not compared with `retrieval.Retriever`. PostgreSQL and SQLite agreed in the first ten of 87 rankings. No figure changes.*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-030: A read-only Change Analyst API serves the change brief to the console and to a standalone installation](030-change-analyst-api.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-032: Intake parser routing: text layer and geometry rule for native pages, Docling with RapidOCR for raster pages, every reading checked against the workbook](032-intake-parser-routing.md)
+
+<!-- page-navigation-end:end -->

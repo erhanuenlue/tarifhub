@@ -69,14 +69,16 @@ npm run dev:mock
 ```
 
 The console is then at <http://localhost:3000>. `dev:mock` (`tests/dev-mock.mjs`) runs the two mock APIs of the browser tests in one process
-(on `MOCK_PORT` or 8789 and `MOCK_ANALYST_PORT` or 8788) and `next dev` pointed at both; Ctrl-C stops all three. The records
+(on `MOCK_PORT` or 8789 and `MOCK_ANALYST_PORT` or 8788) and `next dev` pointed at both; Ctrl-C stops all three. All
+three answer on this machine only; `npm run dev:mock -- -H 0.0.0.0` opens the console to the network. The records
 are hand-written examples, and the Change Analyst page shows recorded answers: no model is called.
 
-With the real serving API (the repository README, section "Real data", seeds and starts it offline on :8000):
+With the real serving API: `services/serving` (`tarifhub_serving.main:app`) has to run on port 8000 with a database that
+holds frozen records ([`services/serving/README.md`](../../services/serving/README.md)):
 
 ```bash
 cd apps/tarifguard
-SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev
+SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1
 ```
 
 `npm run lint`, `npm run build` and `npm test` (Vitest tests, one of which starts `npm run dev:mock`,

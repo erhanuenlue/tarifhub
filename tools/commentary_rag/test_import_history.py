@@ -16,9 +16,7 @@ seen in the import child's stderr and in the exception a direct call of import_t
 job's own call passes on its code and facts alone), the planted row keeps it, and a permitted
 import still shows its steps, counts and report as the store holds them.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_import_history.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_import_history.py -q
 """
 
 from __future__ import annotations

@@ -162,7 +162,7 @@ const server = createServer((req, res) => {
   return send(res, 404, { detail: "not found" });
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, "127.0.0.1", () => {
   // eslint-disable-next-line no-console
   console.log(`mock-serving listening on http://localhost:${PORT}`);
 });

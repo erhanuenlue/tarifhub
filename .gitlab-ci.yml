@@ -1,0 +1,16 @@
+# Documentation of the project work as a website on GitLab Pages.
+# Where this file is not at the repository root, set
+# Settings > CI/CD > General pipelines > CI/CD configuration file
+# to its path, for example projektarbeit/.gitlab-ci.yml.
+pages:
+  image: python:3.12-slim
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - DOCS_ROOT="$(dirname "$CI_CONFIG_PATH")"
+    - python -m pip install --no-cache-dir "mkdocs==1.6.1" "mkdocs-material==9.8.3" "mkdocs-enumerate-headings-plugin==0.7.0"
+    - mkdocs build -f "$DOCS_ROOT/docs/mkdocs.yml" --strict --site-dir "$CI_PROJECT_DIR/public"
+  artifacts:
+    paths:
+      - public

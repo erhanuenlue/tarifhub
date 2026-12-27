@@ -2,7 +2,7 @@
 """Measure serving search (and point-read) latency against a running base URL.
 
 Stdlib only (urllib, time, statistics, argparse, json) so the NFR-4 measurement method
-is reproducible and grader-visible with zero extra dependencies. It hits a live serving
+can be reproduced by anyone with zero extra dependencies. It hits a live serving
 instance over HTTP; it never imports the app or an embedder.
 
 Usage (search p95 over the 12 labelled eval queries):

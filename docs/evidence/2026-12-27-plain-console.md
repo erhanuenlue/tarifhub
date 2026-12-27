@@ -87,7 +87,11 @@ keinen der Stufe P1. Alle drei sind im Commit `60861928` behoben, bevor Erhan ur
 | --- | --- |
 | Über einer Antwort, die ganz zurückgehalten wurde, stand trotzdem, wer sie gebaut hat. | Dort steht die Angabe nicht mehr. |
 | Im Suchentscheid stand «Hier arbeitet ein Sprachmodell (KI)», auch wenn keines gefragt wurde. | Der Satz steht nur, wo ein Modell gefragt wurde. |
-| Mit «Agent» verschob sich der Text der Antwort, wenn die Zeile zum Modell verschwand oder ihr Link dazukam. | Die Zeile behält ihren Platz. Dasselbe gilt jetzt für die Angabe zur Reihenfolge eines Modells. |
+| Mit «Agent» verschob sich der Text der Antwort, wenn die Zeile zum Modell verschwand oder ihr Link dazukam. | Die Zeile behält ihren Platz. Die Angabe zur Reihenfolge eines Modells verschiebt die Antwort nur noch nach dem Hochscrollen ([Grenzen](#grenzen)). |
+
+Danach prüfte Codex nur die Korrektur, den Diff `1c687753..d332115a`, mit demselben Modell und Aufwand: kein Punkt der Stufe P1, zwei weitere. Beide bleiben offen,
+weil eine Korrekturrunde vorgesehen war. P2: das Rutschen mit «Modell ordnet» ([Grenzen](#grenzen)). P3: Ein Unit-Test findet den fertigen Link «Zum Suchentscheid»
+nur über seinen Text, nicht mehr über seine Rolle.
 
 ## Grenzen
 
@@ -95,8 +99,9 @@ keinen der Stufe P1. Alle drei sind im Commit `60861928` behoben, bevor Erhan ur
 - **Warum die Auftragstaxe sinkt, steht beim Paar jetzt hinter einem Klick,** unter «Grund der Änderung» bei 4700.00. Offen steht nur, warum 1368.00 steigt.
 - **Eine Lesehilfe unter dem Paar erklärt Wörter eines Satzes, der jetzt eingeklappt ist** («nun beschlossenen Änderungen», bei 4700.00).
 - **Fachwörter bleiben.** «Auftragstaxe», «Evaluation», «transAL-2», «Freigabebogen» und die Kennungen erklärt die Seite nicht.
-- **Was später eintrifft, verschiebt die Antwort in Chrome nicht.** Kommt die Angabe zur Reihenfolge eines Modells dazu, hält der Browser die Antwort fest. Andere
-  Browser wurden nicht geprüft.
+- **Mit «Modell ordnet» kann die Antwort beim Lesen rutschen.** Wer nach dem Sprung rund 100 Pixel oder mehr nach oben scrollt, bevor die Angabe zur Reihenfolge
+  eintrifft, sieht die Antwort nach unten rutschen: um 101 Pixel bei 1280 Pixel Breite, um 181 bei 320. Vor dem Umbau war es gleich. Ohne Hochscrollen bleibt sie
+  stehen, mit «Agent» auch nach dem Hochscrollen. Geprüft nur in Chrome. *Berichtigt am 27. Dezember 2026:* Hier stand, dass nichts, was später eintrifft, die Antwort verschiebt.
 - **Mit «Agent» wurde am echten Stand nicht gefragt,** weil dafür ein Modell laufen müsste. Geprüft sind die Test-API und der gespeicherte Lauf P04.
 - **In V04 gab die Prüfung keinen Satz des Modells frei.** Auch dort steht am Anfang, dass ein Sprachmodell die Antwort geschrieben hat.
 - **Die Pixel gelten für ein Fenster von 1280 x 720.** In einem kleineren passt weniger hinein.

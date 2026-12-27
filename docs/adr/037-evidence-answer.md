@@ -1,5 +1,11 @@
 # ADR-037: The answer on the product page is built by code from checked evidence and approved sentences
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample](036-evaluation-data-and-judges.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [Evidence records](../evidence/README.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (Erhan, 2026-12-19; implemented 2026-12-20, #220; written down on 2026-12-27) · Date: 2026-12-19 · Decider: Erhan (+ draft by a coding agent)*
 
 ## Context
@@ -49,3 +55,9 @@ What was added since:
 - (-) The sheets are not the whole commentary: 35 sentences without a number are on none, all in sections no answer quotes ([second round](../evidence/2026-12-25-second-round-fixes.md#limits)). For one changed position, 1762.00, the commentary says nothing.
 - (-) «Agent» was measured on the six prepared questions only, «Modell ordnet» on three of their answers.
 - Revisit when a second pair of editions is to be answered.
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample](036-evaluation-data-and-judges.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [Evidence records](../evidence/README.md)
+
+<!-- page-navigation-end:end -->

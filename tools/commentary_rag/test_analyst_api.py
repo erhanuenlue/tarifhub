@@ -7,9 +7,7 @@ The API runs in-process (FastAPI's TestClient, no socket) against the temporary 
 by the real poppler tools (pdftotext, pdfinfo, pdftoppm). Only e5 is a stand-in. Expected values are
 the fixture figures and the generated documents, never recomputed by the code under test.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_analyst_api.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_analyst_api.py -q
 """
 
 from __future__ import annotations

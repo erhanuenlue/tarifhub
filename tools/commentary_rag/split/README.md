@@ -229,8 +229,7 @@ section of a test family. Only a new split version may change a role.
 
 ```bash
 python3 -I tools/commentary_rag/split/freeze_split.py verify
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag/split -q
+scripts/analyst python -m pytest tools/commentary_rag/split -q
 ```
 
 `vendor` needs the probe records and the P01 ledger from outside the repository and was run once;
