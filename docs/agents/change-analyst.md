@@ -35,12 +35,12 @@ The API, the console and the local model run as native processes.
 
 ### Before you start
 
-- poppler: `brew install poppler`. The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
+- poppler: tested is 26.02.0, and the [README](../../README.md#before-a-real-start) says how to get it and what a newer one from `brew install poppler` changes. The API calls `pdfinfo`, `pdftotext -bbox` and `pdftoppm` and does not check for
   them before it calls them. Without `pdftotext` a brief answers 409 "Brief verweigert" ("pdftotext not found: install
   poppler") and the test suite does not start; without `pdftoppm` a page image answers 503 "Darstellung nicht
   verfügbar"; without `pdfinfo` a page request fails with a server error.
 - [uv](https://docs.astral.sh/uv/getting-started/installation/) 0.11 or newer, and Node.js 22 with npm 10.
-- Ollama (`brew install ollama`, or the app from ollama.com) and two models, each pulled once. For the section reading of
+- Ollama, running (`brew install ollama` and `brew services start ollama`, or the app from ollama.com), and two models, each pulled once. For the section reading of
   every import, on both routes (2.5 GB): `ollama pull qwen3:4b-instruct-2507-q4_K_M`. For the agent, the model order and the
   comparison page of route A below (6.6 GB): `ollama pull qwen3.5:9b-q4_K_M`; `ollama list` shows it with the ID
   `56671c2ab938`. Optional integrity check of the first: `ls ~/.ollama/models/blobs | grep 85e4a5b7` shows the blob
@@ -54,25 +54,38 @@ The API, the console and the local model run as native processes.
 From a fresh clone: run the steps in this order, the first three in one terminal from the repository root. The times
 were measured on two fresh clones on 2026-12-12 (macOS, Apple silicon, uv and npm caches warm, a fast connection).
 
+Step 1, both databases as SQLite files: the tariff records and the store (comparisons, briefs, import jobs, passage index).
+Without these lines `scripts/analyst` takes the same two files.
+
 ```bash
-# 1. Both databases as SQLite files: the tariff records and the store (comparisons, briefs, import jobs, passage index).
 export TARIFHUB_DB_URL="${TARIFHUB_DB_URL-sqlite:///$HOME/.local/share/tarifhub/tarifhub-al.db}"
 export TARIFHUB_ANALYST_STORE_URL="${TARIFHUB_ANALYST_STORE_URL-sqlite:///$HOME/.local/share/tarifhub/tarifhub-analyst-store.db}"
+```
 
-# 2. Once, without a key or a model call.
+Step 2, once, without a key or a model call:
+
+```bash
 env -u ANTHROPIC_API_KEY scripts/analyst provision --start-manifest data/manifests/bag-al-start.json
+```
 
-# 3. Start the API.
+Step 3, start the API:
+
+```bash
 scripts/analyst start
+```
 
-# 4. A second terminal, from the repository root: the console on loopback, then http://127.0.0.1:3000/change-analyst
+Step 4, in a second terminal from the repository root, the console on loopback. Then open
+<http://127.0.0.1:3000/change-analyst/vergleichsarm> for the first import:
+
+```bash
 (cd apps/tarifguard && npm ci && ANALYST_BASE_URL=http://127.0.0.1:8090 SERVING_BASE_URL=http://127.0.0.1:8000 npm run dev -- -H 127.0.0.1)
 ```
 
 - Step 2 downloads exactly the documents `data/manifests/bag-al.json` pins (https on bag.admin.ch, no redirect, each
   kept only with its SHA-256) into `data/raw/`, which Git ignores; an edition the frozen holdout locks is neither
   fetched nor opened. It then fetches the pinned e5 revision into the Hugging Face cache (`HF_HOME`) and imports the
-  January edition. Measured: 27 to 28 s, 8 originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing.
+  January edition. Measured: 27 to 28 s, 8 originals (24 MB) and 9 e5 files (2.1 GB). A second run downloads nothing. The folder handed in already
+  holds seven of the eight originals, so only the handbook is fetched there.
   Its record goes to `tarifhub-analyst-provision.json` in the system temp directory (`$TMPDIR` on macOS); `--record
   <file>` or `TARIFHUB_ANALYST_PROVISION_RECORD` names another file, and a target that cannot be written stops the run
   before anything is fetched.
@@ -87,8 +100,9 @@ scripts/analyst start
   loading fails, one line in the terminal says so, everything that needs no e5 works, and the next request that needs it tries again. Step 2 also creates the empty store on a fresh installation. If either SQLite file
   is missing at start, check both URLs and repeat step 2. Existing files stay in place.
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
-  (506 packages, 511 MB), the console then answered in 3 to 8 s. The page lists both editions and offers
-  "Fassung 1. Juli 2026 importieren". The import job reads the originals of step 2 and downloads nothing. Its section
+  (506 packages, 511 MB), the console then answered in 3 to 8 s. The page
+  `/change-analyst/vergleichsarm` lists both editions and offers "Fassung 1. Juli 2026 importieren"; the product page `/change-analyst` has no
+  such button and says «Noch kein vorbereiteter Vergleich gespeichert.» until the import is done. The import job reads the originals of step 2 and downloads nothing. Its section
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; an import that begins while the API still loads e5 waits for it.
 
@@ -105,7 +119,7 @@ carried on with the next page's words. Import the edition once more:
 
 1. Stop the API, update the code and start it again (steps 3 and 4) with the same `TARIFHUB_DB_URL` and
    `TARIFHUB_ANALYST_STORE_URL` as before.
-2. On the page, choose "Erneut importieren" for July 2026, or with the API running:
+2. On `/change-analyst/vergleichsarm`, choose «Fassung 1. Juli 2026 erneut importieren (Prüfung: nichts doppelt)», or with the API running:
 
 ```bash
 curl -sS -X POST -H 'content-type: application/json' -d '{"edition": "2026-07-01"}' http://127.0.0.1:8090/api/v1/imports
@@ -154,7 +168,7 @@ ends the run with the outcome `invalid_answer` and its failing checks by kind (`
 
 ### Route B: Claude through the API (your key, a dollar limit)
 
-Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD` above 0 and
+Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD=25` and
 `ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). Without the
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
 were opened with: when the setting differs from it, no model is called, the product page says «Kostengrenze geändert, die
