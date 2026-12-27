@@ -18,8 +18,10 @@ import bz2
 import contextlib
 import datetime
 import gzip
+import hashlib
 import importlib
 import io
+import json
 import lzma
 import os
 import re
@@ -46,19 +48,14 @@ SHORT = "A" + "I" + "S" + "E"
 WORD = "Dock" + "er"
 STACK = "Com" + "pose"
 GITLEAKS = shutil.which("gitleaks")
+KEY = "_" + "key"
+DIGEST = "0123456789abcdef" * 4
+ORIGINALS = fc.ORIGINALS
+ABSENT = "## Nicht in diesem Ordner"
 REAL = all(shutil.which(p) for p in ("tesseract", "rsvg-convert", "pdftotext", "pdftoppm"))
 HISTORY = subprocess.run(["git", "-C", str(fc.REPO), "cat-file", "-e", f"{fc.BASE}^{{commit}}"], capture_output=True, check=False).returncode == 0
 AWS_SHAPE = "AKIA" + "QYLPMN5HHHFPZAM2"
 GITLEAKS_TOML = (fc.REPO / ".gitleaks.toml").read_text(encoding="utf-8")
-
-CLEAN = {
-    "README.md": "# Declaration of AI use and third-party material\n\nTools.\n\n## Folder structure\n\n- [docs](docs/architecture/01-intro.md)\n",
-    "docs/architecture/01-intro.md": "# Intro\n\nSee the [README](../../README.md).\n",
-    "docs/agents/cas-ai-engineering.md": "# Project frame\n",
-    "docs/mkdocs.yml": "site_name: x\ndocs_dir: .\nnav:\n  - Intro: architecture/01-intro.md\n",
-    "praesentation/" + fc.SLIDES: b"%PDF-1.4\nthe slides of the project, with a text layer\n",
-    ".gitleaks.toml": GITLEAKS_TOML,
-}
 
 
 def fake_pdf(text: str, *pages: bytes) -> bytes:
@@ -100,6 +97,35 @@ def tarred(name: str, content: bytes) -> bytes:
         info.size = len(content)
         archive.addfile(info, io.BytesIO(content))
     return buf.getvalue()
+
+
+# Two made-up originals stand in for the seven of the BAG; Case puts their paths in the tool's list. Both name the earlier
+# course, so a rule that searches them finds it.
+RAW = {"data/raw/bag/al/2026-01-01/Liste per 1. J\u00e4nner.pdf": fake_pdf("Liste", shot(LONG)),
+       "data/raw/bag/al/2026-07-01/Liste_final.xlsx": zipped({"a.xml": LONG})}
+SOURCES = {rel: f"https://www.bag.admin.ch/{n}/file" for n, rel in enumerate(RAW)}
+
+
+def manifest(files: dict[str, bytes]) -> str:
+    """A manifest with one edition per file; the first has a title."""
+    editions = [{"effective_date": rel.split("/")[4], "documents": [
+        {"kind": "x", "path": rel, "sha256": hashlib.sha256(data).hexdigest(), "source_url": SOURCES.get(rel, "https://example.invalid/x"),
+         **({} if n else {"title": "Die Liste"})}]} for n, (rel, data) in enumerate(files.items())]
+    handbook = {"kind": "handbook_pdf", "path": "data/raw/bag/al/Handbuch.pdf", "sha256": "0" * 64, "source_url": "https://www.bag.admin.ch/h"}
+    return json.dumps({"manifest_version": 1, "editions": editions, "supporting_documents": [handbook]}, ensure_ascii=False)
+
+
+CLEAN = {
+    ".gitignore": "data/raw/\n",
+    fc.MANIFEST: manifest(RAW),
+    fc.RIGHTS: "# Extractor\n\n## Usage rights of the BAG texts\n\nAn assessment.\n",
+    "README.md": "# Declaration of AI use and third-party material\n\nTools.\n\n## Folder structure\n\n- [docs](docs/architecture/01-intro.md)\n",
+    "docs/architecture/01-intro.md": "# Intro\n\nSee the [README](../../README.md).\n",
+    "docs/agents/cas-ai-engineering.md": "# Project frame\n",
+    "docs/mkdocs.yml": "site_name: x\ndocs_dir: .\nnav:\n  - Intro: architecture/01-intro.md\n",
+    "praesentation/" + fc.SLIDES: b"%PDF-1.4\nthe slides of the project, with a text layer\n",
+    ".gitleaks.toml": GITLEAKS_TOML,
+}
 
 
 def write(root: Path, files: dict[str, str | bytes]) -> None:
@@ -173,6 +199,9 @@ class Case(unittest.TestCase):
                                     fake("pdftotext", FAKE_PDFTOTEXT), fake("pdftoppm", FAKE_PDFTOPPM))
         self.blind = fake("tesseract-blind", FAKE_BLIND_TESSERACT)
         self.notes = fc.Notes()
+        listed = mock.patch.object(fc, "ORIGINALS", tuple(RAW))
+        listed.start()
+        self.addCleanup(listed.stop)
 
     def folder(self, files: dict[str, str | bytes], name: str = "copy") -> fc.Copy:
         root = self.tmp / name
@@ -220,7 +249,24 @@ class Excluded(Case):
 
     def test_every_entry_names_the_decision_it_rests_on(self):
         for path, why in {**fc.EXCLUDE, **fc.KEEP}.items():
-            self.assertRegex(why, r"Dec 2026|issue #\d+|same brief", path)
+            self.assertRegex(why, r"Dec 2026|issue #\d+", path)
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_every_entry_names_a_path_of_the_repository_and_one_group(self):
+        paths = [path for _, _, _, path in fc.tree(fc.REPO, "HEAD")]
+        for entry in fc.EXCLUDE:
+            self.assertTrue(any(fc.under(path, entry) for path in paths), entry)
+            self.assertEqual(sum(entry in entries for _, _, entries in fc.ABSENT), 1, entry)
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_what_a_page_shows_and_todays_new_files_stay(self):
+        new = [f"docs/diagrams/{name}.{ending}" for ending in ("svg", "html") for name in (
+            "project-overview", "answer-path", "comparison-arm", "search-loop", "context", "native-deployment", "evaluation",
+            "measurement-search", "architecture-overview", "z4-evaluation")]
+        new += ["docs/architecture/09-architecture-decisions.md", "docs/journey.md", "docs/diagrams/fonts/a.woff2", "tools/docs_navigation.py",
+                "tools/docs_hook.py", "tools/measurement_charts.py", "tools/embed_diagram_fonts.py", "docs/diagrams/change-analyst-request-path.png",
+                "docs/img/change-analyst/02-brief.png", "docs/brand/tokens.css", "docs/brand/assets/logo-header.svg", "docs/brand/assets/logo-primary.svg"]
+        self.assertEqual([path for path in new if any(fc.under(path, entry) for entry in fc.EXCLUDE)], [])
 
     @unittest.skipUnless(HISTORY, "the history of the repository is not here")
     def test_the_lists_of_the_base_are_complete(self):
@@ -323,6 +369,130 @@ class Inventory(Case):
         of_git = [c for c in calls if c[0] == "git"]
         self.assertLess({"ls-tree", "cat-file", "merge-base", "rev-parse", "check-ignore"}, {word for c in of_git for word in c})
         self.assertEqual([c for c in of_git if c[1] != "--no-replace-objects"], [])
+
+
+class Originals(Case):
+    """The unchanged copies of the BAG's documents and the notice beside them."""
+
+    ONE, TWO = RAW
+
+    def delivered(self) -> fc.Copy:
+        repo, _ = make_repo(self.tmp, CLEAN)
+        out = self.tmp / "out"
+        out.mkdir()
+        fc.export(repo, "HEAD", out)
+        write(self.tmp / "bag", RAW)
+        self.assertEqual(fc.take_originals(repo, "HEAD", self.tmp / "bag", out), [])
+        return self.again(fc.Copy.load(out, repo, run_git(repo, "rev-parse", "HEAD")))
+
+    def again(self, copy: fc.Copy) -> fc.Copy:
+        return fc.Copy.load(copy.root, copy.repo, copy.commit)
+
+    def rules(self, copy: fc.Copy) -> dict[str, set[str]]:
+        found: dict[str, set[str]] = {}
+        for f in (*fc.rule_originals(copy), *fc.rule_protected(copy), *fc.rule_inventory(copy), *fc.rule_course_name(copy, self.programs)):
+            found.setdefault(f.path, set()).add(f.rule)
+        return found
+
+    def test_the_originals_and_the_notice_pass_and_are_not_searched(self):
+        copy = self.delivered()
+        self.assertEqual([rel for rel in copy.files if fc.under(rel, "data/raw")], sorted([*RAW, fc.NOTICE]))
+        self.assertEqual({rel: (copy.root / rel).read_bytes() for rel in RAW}, RAW)
+        self.assertEqual(self.rules(copy), {})
+        self.assertEqual({p.kind for p in copy.shown(self.programs)[0] if p.path in RAW}, {"path"})
+        self.assertEqual([p.kind for p in copy.shown(self.programs)[0] if p.path == fc.NOTICE], ["path", "text"])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_secret_scan_runs_beside_them_and_not_beside_another_ignored_file(self):
+        copy = self.delivered()
+        self.assertEqual(fc.rule_secret_scan(copy, self.programs), [])
+        write(copy.root, {"data/raw/bag/al/more.pdf": b"%PDF-1.4\n"})
+        self.assertFinding(fc.rule_secret_scan(self.again(copy), self.programs), "secret-scan", "", 0, "not run")
+
+    def test_one_byte_changed_is_no_original_any_more(self):
+        copy = self.delivered()
+        write(copy.root, {self.ONE: RAW[self.ONE] + b"\n"})
+        copy = self.again(copy)
+        self.assertFinding(fc.rule_originals(copy), "originals", self.ONE, 0, f"other bytes than the manifest's SHA-256; the BAG publishes it at {SOURCES[self.ONE]}")
+        self.assertEqual(self.rules(copy), {self.ONE: {"originals", "protected", "inventory", "course-name"}})
+
+    def test_a_missing_or_exchanged_file_is_a_finding(self):
+        copy = self.delivered()
+        (copy.root / self.ONE).unlink()
+        self.assertFinding(fc.rule_originals(self.again(copy)), "originals", self.ONE, 0, f"missing; the BAG publishes it at {SOURCES[self.ONE]}")
+        write(copy.root, {self.ONE: RAW[self.TWO]})  # the bytes of an original under the name of another one
+        self.assertIn("originals", self.rules(self.again(copy))[self.ONE])
+
+    def test_a_ninth_file_is_refused_even_with_the_bytes_of_an_original(self):
+        copy = self.delivered()
+        more = {"data/raw/bag/al/2026-07-01/copy.pdf": RAW[self.ONE], "data/raw/QUELLE.md": (copy.root / fc.NOTICE).read_bytes()}
+        write(copy.root, more)
+        found = self.rules(self.again(copy))
+        self.assertEqual(set(found), set(more))
+        for rules in found.values():
+            self.assertLessEqual({"protected", "inventory"}, rules)
+
+    def test_a_changed_or_missing_notice_is_a_finding(self):
+        copy = self.delivered()
+        write(copy.root, {fc.NOTICE: (copy.root / fc.NOTICE).read_text(encoding="utf-8") + "more\n"})
+        self.assertEqual(self.rules(self.again(copy)), {fc.NOTICE: {"originals", "protected", "inventory"}})
+        (copy.root / fc.NOTICE).unlink()
+        self.assertFinding(fc.rule_originals(self.again(copy)), "originals", fc.NOTICE, 0, "missing")
+
+    def test_a_manifest_that_names_other_documents_is_refused(self):
+        other = {**RAW, "data/raw/bag/al/2026-07-01/third.pdf": b"3"}
+        for n, files in enumerate((other, {self.ONE: RAW[self.ONE]}, {self.ONE: RAW[self.ONE], "data/raw/bag/al/2026-07-01/x.xlsx": b"x"})):
+            home = self.tmp / f"case{n}"
+            home.mkdir()
+            repo, _ = make_repo(home, {**CLEAN, fc.MANIFEST: manifest(files)})
+            with self.assertRaisesRegex(fc.Refused, "other documents"):
+                fc.listed_originals(repo, "HEAD")
+
+    def test_a_commit_without_the_manifest_has_no_originals_and_is_a_finding(self):
+        repo, _ = make_repo(self.tmp, {"a.md": "a\n"})
+        copy = fc.Copy(self.tmp, [], set(), [], [], repo, "HEAD")
+        self.assertFinding(fc.rule_originals(copy), "originals", fc.MANIFEST, 0, "not in the commit")
+
+    def test_the_source_folder_gives_only_the_listed_files_with_the_pinned_bytes(self):
+        repo, _ = make_repo(self.tmp, CLEAN)
+        out, bag = self.tmp / "out", self.tmp / "bag"
+        out.mkdir()
+        write(bag, {self.ONE: b"other bytes", "data/raw/bag/al/2027-01-01/other.pdf": b"another edition"})
+        (bag / self.TWO).parent.mkdir(parents=True)
+        write(self.tmp, {"elsewhere": RAW[self.TWO]})
+        (bag / self.TWO).symlink_to(self.tmp / "elsewhere")
+        read, opened = Path.read_bytes, []
+        with mock.patch.object(Path, "read_bytes", lambda path: opened.append(path) or read(path)), \
+                mock.patch.object(os, "walk", side_effect=AssertionError("the folder is not listed")):
+            findings = fc.take_originals(repo, "HEAD", bag, out)
+        self.assertEqual(opened, [bag / self.ONE])
+        self.assertFinding(findings, "originals", self.ONE, 0, f"other bytes than the manifest's SHA-256; the BAG publishes it at {SOURCES[self.ONE]}")
+        self.assertFinding(findings, "originals", self.TWO, 0, f"a link, not a file; the BAG publishes it at {SOURCES[self.TWO]}")
+        self.assertFalse((out / self.ONE).exists() or (out / self.TWO).exists())
+        (bag / self.TWO).unlink()
+        self.assertFinding(fc.take_originals(repo, "HEAD", bag, out), "originals", self.TWO, 0, "missing")
+
+    def test_a_linked_folder_above_an_original_is_a_link_too(self):
+        repo, _ = make_repo(self.tmp, CLEAN)
+        write(self.tmp / "real", RAW)
+        (self.tmp / "bag").mkdir()
+        (self.tmp / "bag/data").symlink_to(self.tmp / "real/data")
+        self.assertEqual({f.message.split(";")[0] for f in fc.take_originals(repo, "HEAD", self.tmp / "bag", self.tmp)}, {"in the source folder: a link, not a file"})
+
+    def test_the_notice_says_what_the_files_are(self):
+        text = fc.notice_text([fc.Original(rel, hashlib.sha256(data).hexdigest(), SOURCES[rel], "Die Liste" if rel == self.ONE else "", rel.split("/")[4])
+                               for rel, data in RAW.items()])
+        for part in ("Bundesamt f\u00fcr Gesundheit (BAG)", "### Die Liste", "### Liste_final.xlsx", "Ausgabe vom 1. Januar 2026", "Ausgabe vom 1. Juli 2026",
+                     *SOURCES.values(), *(hashlib.sha256(data).hexdigest() for data in RAW.values()), "Am 23. Dezember 2026", "Massgebend",
+                     "unver\u00e4nderte Kopien", "nicht unter der MIT-Lizenz", fc.RIGHTS):
+            self.assertIn(part, text.replace("\n", " "))
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_the_seven_paths_are_those_of_the_repositorys_manifest(self):
+        with mock.patch.object(fc, "ORIGINALS", ORIGINALS):
+            listed = fc.listed_originals(fc.REPO, "HEAD")
+        self.assertEqual((len(listed), len({o.sha256 for o in listed})), (7, 7))
+        self.assertEqual([path for _, _, _, path in fc.tree(fc.REPO, "HEAD") if fc.under(path, "data/raw")], [])
 
 
 class Protected(Case):
@@ -1030,14 +1200,16 @@ class Candidates(Case):
             f"{SHORT.lower()}-harness/x.md": "d\n",
             "data/one.json": "x" * 600,
             "data/two.json": "x" * 600,
-            "tools/ffhs_copy.py": "kept by Erhan's brief\n",
+            "docs/evidence/x/rehearsal/one.json": "y" * 600,
+            "docs/evidence/2026-12-20-evidence-answer/rehearsal/1.json": "z" * 600,
+            "docs/evidence/2026-12-20-evidence-answer/rehearsal/2.json": "z" * 600,
             "small/a.txt": "same\n",
             "small/b.txt": "same\n",
         })
         findings = fc.rule_candidates(copy, self.notes)
         for path in ("notes-old.md", "docs/plan_backup.txt", "docs/plan-v2.md", "kursunterlagen/", f"{SHORT.lower()}-harness/", "data/one.json"):
             self.assertFinding(findings, "candidates", path)
-        self.assertFalse([f for f in findings if f.path.startswith(("tools/", "small/"))])
+        self.assertFalse([f for f in findings if f.path.startswith(("docs/evidence/", "small/"))])
 
     def test_a_version_mark_stays_while_another_file_uses_it(self):
         used = {"t/judge_v2.py": "x = 1\n", "t/run.py": "from judge_v2 import x\n", "t/v1/rules-v3.md": "r\n", "t/v1/readme.md": "[r](rules-v3.md)\n",
@@ -1045,7 +1217,7 @@ class Candidates(Case):
         self.assertEqual(fc.rule_candidates(self.folder(used), self.notes), [])
         self.assertIn("t/judge_v2.py: named by t/run.py", self.notes[fc.IN_USE])
         alone = {"t/judge_v2.py": "import judge_v2\n", "t/run.py": "judge_v20 = my_judge_v2 = 1\n", "docs/b-v1/x.md": "b-v1\n",
-                 "tools/ffhs_copy.py": "docs/b-v1\n", "ABGRENZUNG.md": "`t/judge_v2.py`\n"}
+                 "ABGRENZUNG.md": "`t/judge_v2.py` docs/b-v1\n"}
         findings = fc.rule_candidates(self.folder(alone, "alone"), self.notes)
         self.assertEqual([f.path for f in findings], ["docs/b-v1/", "t/judge_v2.py"])
         self.assertFinding(findings, "candidates", "t/judge_v2.py", 0, "no file of the copy names it")
@@ -1136,6 +1308,28 @@ class SecretScan(Case):
         with_config = self.folder({"data/record.json": "{\n" + line + '  "n": 1\n}\n', ".gitleaks.toml": GITLEAKS_TOML}, "c")
         self.assertEqual(fc.rule_secret_scan(with_config, self.programs), [])
 
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_a_long_file_of_comparison_keys_gives_no_finding_wherever_the_scan_cuts_it(self):
+        digests = [hashlib.sha256(str(n).encode()).hexdigest() for n in range(2400)]
+        lines = "".join(f'  "{("comparison", "cache")[n % 2]}{KEY}": "{digest}",\n' for n, digest in enumerate(digests))
+        self.assertGreater(len(lines), 200_000)
+        files = {f"moved/{n}.json": " " * n + "\n" + lines for n in range(120)}
+        self.assertEqual(fc.rule_secret_scan(self.folder({**files, ".gitleaks.toml": GITLEAKS_TOML}), self.programs), [])
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_the_allowlists_hide_nothing_else(self):
+        digest, pair = hashlib.sha256(b"x").hexdigest(), f'"comparison{KEY}": "{hashlib.sha256(b"y").hexdigest()}"'
+        controls = {
+            "api.json": f'  "api{KEY}": "{digest}",\n', "secret.json": f'  "secret{KEY}": "{digest}",\n', "code.py": f'api{KEY} = "{digest}"\n',
+            "short.json": f'  "comparison{KEY}": "{digest[:40]}",\n', "both.json": f'  {pair}, "api{KEY}": "{digest}",\n',
+            "both-turned.json": f'  "api{KEY}": "{digest}", {pair}\n',
+            "path.json": f'  "service/cache{KEY}": "{digest}",\n', "words.json": f'  "my comparison{KEY}": "{digest}"\n',  # a longer name ends in ours
+            "path-cut.json": f'  "service/cache{KEY}": "{digest[:50]}', "short-cut.json": f'  "comparison{KEY}": "{digest[:40]}"',
+            "other-tail.json": f'on{KEY[1:]}": "{digest}",\n', "longer-tail.json": f'token{KEY}": "{digest}",\n',  # no tail of our two names
+        }
+        findings = fc.rule_secret_scan(self.folder({**controls, ".gitleaks.toml": GITLEAKS_TOML}), self.programs)
+        self.assertEqual({f.path for f in findings}, set(controls))
+
     def test_no_scan_reads_a_protected_file(self):
         copy = self.folder({".env": "VALUE=1\n", ".gitleaks.toml": GITLEAKS_TOML})
         self.assertFinding(fc.rule_secret_scan(copy, self.programs), "secret-scan", "", 0, "not run")
@@ -1181,16 +1375,50 @@ class Abgrenzung(Case):
         self.assertIn("| `services/s/` | erweitert | 3 | 1 | 1 | 1 | 2 | 1 |", text)
         self.assertIn("| `tools/x/` | neu | 1 | 0 | 0 | 1 | 2 | 0 |", text)
         self.assertRegex(text, r"\| \*\*Summe\*\* \| \| 8 \| 2 \| 1 \| 5 \|")  # LICENSE, k.py; m.py; four new files and this one
+        inside, _, rest = text.partition(ABSENT)
         for outside in ("vault", "arc42", ".env"):
-            self.assertNotIn(outside, text)
+            self.assertNotIn(outside, inside + rest.partition("## Nachpr\u00fcfen")[2])
         self.assertIn("ist kein Commit dieses Repositorys", text)
 
     def test_the_text_names_the_boundary_and_no_path_outside_the_copy(self):
         text = (fc.REPO / fc.ABGRENZUNG).read_text(encoding="utf-8")
         self.assertIn(fc.BASE_FULL, text)
         self.assertIn("Dokumentation und Arbeitsmaterial der Basis sind nicht Teil dieser Kopie.", text)
-        for path in fc.EXCLUDE:
-            self.assertFalse(fc.mentions(text, path), path)
+        head, _, rest = text.partition(ABSENT)
+        section, _, commands = rest.partition("## Nachpr\u00fcfen")
+        for path in fc.EXCLUDE:  # the tool itself is named where its commands stand, and only there
+            tool = path == "tools/ffhs_copy.py"
+            self.assertEqual((fc.mentions(head, path), fc.mentions(commands, path)), (tool, tool), path)
+        self.assertFalse(fc.names_course(section) or fc.tool_hits(section))
+
+    def test_what_the_folder_lacks_is_counted_whole_in_its_groups(self):
+        repo, base = make_repo(self.tmp, {"tools/ffhs_copy.py": "x\n", "tools/loop.sh": "x\n", "README.md": "r\n", "LEARNINGS.md": "x\n", ".env": "KEY=1\n",
+                                          "docs/adr/template.md": "t\n", "docs/img/" + STACK.lower() + "-ps.png": "p\n", f"{SHORT.lower()}-harness/a.md": "h\n"},
+                               force=(".env",), base={"vault/a/x.md": "v\n", "vault/y.md": "v\n", "docs/summary.md": "s\n"})
+        (repo / "link").symlink_to("README.md")
+        run_git(repo, "add", "-A")
+        run_git(repo, "commit", "-q", "-m", "link")
+        groups = fc.absent(repo, "HEAD")
+        tracked = {path for _, _, _, path in fc.tree(repo, "HEAD")}
+        self.assertEqual(sorted(path for paths in groups.values() for path in paths), sorted(tracked - set(fc.copied(repo, "HEAD"))))
+        with mock.patch.object(fc, "BASE", base):
+            section = fc.abgrenzung_text(repo, run_git(repo, "rev-parse", "HEAD")).partition(ABSENT)[2].partition("\n## ")[0]
+        rows = dict(re.findall(r"^\| ([^|]+?) \| (\d+) \|", section, re.MULTILINE))
+        self.assertEqual(sum(map(int, rows.values())), 2 * len(tracked - set(fc.copied(repo, "HEAD"))))  # the groups and their sum
+        self.assertEqual(rows[fc.LEFT_BASE], "5")
+        self.assertIn("`docs/summary.md`, `docs/adr/template.md`, `vault/` (2), ohne Namen (1)", section)
+        self.assertNotIn(STACK.lower(), section)
+        self.assertNotIn(SHORT.lower(), section)
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_the_groups_of_this_repository_add_up_to_what_the_folder_lacks(self):
+        lacking = {path for _, _, _, path in fc.tree(fc.REPO, "HEAD")} - set(fc.copied(fc.REPO, "HEAD"))
+        counted = [path for paths in fc.absent(fc.REPO, "HEAD").values() for path in paths]
+        self.assertEqual((len(counted), set(counted)), (len(lacking), lacking))
+
+    @unittest.skipUnless(HISTORY, "the history of the repository is not here")
+    def test_the_code_of_the_reading_api_is_the_bases(self):
+        self.assertEqual(run_git(fc.REPO, "diff", "--name-only", fc.BASE, "HEAD", "--", "services/serving/src"), "")
 
     @unittest.skipUnless(HISTORY, "the history of the repository is not here")
     def test_the_date_of_the_base_is_gits(self):
@@ -1215,9 +1443,10 @@ class Build(Case):
         run_git(repo, "commit", "-q", "-m", "abgrenzung")
         out = self.tmp / "out" / "projektarbeit"
         out.parent.mkdir()
+        write(self.tmp / "bag", RAW)
         with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
                 mock.patch("sys.stdout", io.StringIO()):
-            code = fc.main(["--repo", str(repo), "build", "--commit", "HEAD", "--out", str(out), *extra])
+            code = fc.main(["--repo", str(repo), "build", "--commit", "HEAD", "--out", str(out), "--originals", str(self.tmp / "bag"), *extra])
         return code, out, out.with_name("projektarbeit.findings.txt")
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
@@ -1226,6 +1455,20 @@ class Build(Case):
         self.assertEqual(code, 0, report.read_text())
         self.assertTrue((out / "README.md").exists())
         self.assertIn("no finding", report.read_text())
+
+    @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
+    def test_without_the_option_the_originals_come_from_the_repository_itself(self):
+        repo, base = make_repo(self.tmp, CLEAN)
+        write(repo, RAW)
+        out, report = self.tmp / "delivered", self.tmp / "report.txt"
+        with mock.patch.object(fc, "BASE", base), mock.patch.object(fc.Programs, "find", return_value=self.programs), \
+                mock.patch("sys.stdout", io.StringIO()):
+            args = ["--repo", str(repo), "build", "--commit", "HEAD", "--out", str(out), "--report", str(report)]
+            fc.main(args)
+            self.assertNotIn("[originals]", report.read_text())
+            (repo / next(iter(RAW))).unlink()
+            self.assertEqual(fc.main(args), 1)
+        self.assertEqual(report.read_text().count("[originals]"), 1)  # once, though neither the source nor the folder has it
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_one_finding_refuses_the_folder(self):
@@ -1255,7 +1498,7 @@ class Build(Case):
         page = InheritedDocs.PAGE
         files = {
             "README.md": f"# Start\n\n{WORD}\n\n[gone](docs/gone.md)\n",  # readme, container-tools, links, slides (none), abgrenzung (none)
-            ".claude/skills/a.md": "x\n",  # excluded
+            ".claude/skills/a.md": "x\n",  # excluded; no manifest: originals
             "daten/a.csv": "answer_id;urteil\n",  # protected, by a header that does not stop the secret scan
             ".gitleaks.toml": GITLEAKS_TOML, "conf.txt": f"aws_access_key_id = {AWS_SHAPE}\n",  # secret-scan
             "a.txt": f"{LONG}\n",  # course-name
@@ -1272,7 +1515,7 @@ class Build(Case):
                 mock.patch("sys.stdout", io.StringIO()):
             self.assertEqual(fc.main(["--repo", str(repo), "check", "--dir", str(out), "--commit", "HEAD", "--report", str(report)]), 1)
         rules = re.findall(r"^  ([a-z]+(?:-[a-z]+)*) {2,}\S", fc.__doc__, re.MULTILINE)
-        self.assertEqual(len(rules), 14)
+        self.assertEqual(len(rules), 15)
         self.assertEqual({rule for rule in rules if f"[{rule}]" not in report.read_text()}, set())
         self.assertEqual({rule for _, group in fc.WORK for rule in group}, set(rules))  # and the report prints every one
 
@@ -1290,7 +1533,8 @@ class Build(Case):
             self.assertEqual(fc.main(["--repo", str(repo), "check", "--dir", str(out), "--commit", "HEAD", "--report", str(report)]), 1)
         self.assertEqual([line.strip() for line in report.read_text().splitlines() if line.startswith("  ") and "[" in line], [
             "LICENSE: [inventory] missing in the folder", "README.md: [inventory] its executable bit differs from the commit's",
-            "docs/agents/cas-ai-engineering.md: [inventory] its content differs from the commit's", "docs/agents/more.md: [inventory] not in the commit"])
+            "docs/agents/cas-ai-engineering.md: [inventory] its content differs from the commit's", "docs/agents/more.md: [inventory] not in the commit",
+            f"{fc.NOTICE}:4: [links] relative link ../../../../LICENSE does not resolve in the copy"])
 
     @unittest.skipUnless(GITLEAKS, "gitleaks is not installed")
     def test_the_report_sorts_the_work_by_who_has_to_act(self):

@@ -19,7 +19,7 @@ import { expectComparisonOf, importOnThePage, openAfterTheImport } from "./repor
  * hand from the originals on 2026-12-01 (probe P02), page 25 of 210 from the amendment itself, the
  * picture of the row from reference screenshots a curator compared with the original (reference/,
  * original-page.ts) and the SHA-256 from data/manifests/bag-al.json. The import took about 20
- * minutes on the CPU of a Docker VM (the Compose installation, removed on 2026-12-13). The visual
+ * minutes on the CPU of a virtual machine (the standalone installation, removed on 2026-12-13). The visual
  * check's controls and the control of which comparison the page opens run without a live stack
  * (e2e/original-page-control.spec.ts, e2e/reported-comparison-control.spec.ts).
  *
@@ -35,7 +35,7 @@ import { expectComparisonOf, importOnThePage, openAfterTheImport } from "./repor
  *     e2e-live/change-analyst-4700.live.spec.ts
  *
  * <port> is the console's: 3000 for the native start (the run of 2026-12-06 used 3301 of the
- * Compose installation, removed on 2026-12-13). The test imports July
+ * standalone installation, removed on 2026-12-13). The test imports July
  * 2026 into the installation it is pointed at, where that edition is not imported yet.
  *
  * ANALYST_E2E_SHOTS names a folder for the screenshots, ANALYST_E2E_REPORT_4700 a file for the
@@ -57,7 +57,7 @@ function record(part: Record<string, unknown>, fresh = false): void {
   fs.writeFileSync(REPORT, JSON.stringify({ ...before, ...part }, null, 1) + "\n");
 }
 
-// how long an import may take: it took about 20 minutes on the CPU of a Docker VM (2026-12)
+// how long an import may take: it took about 20 minutes on the CPU of a virtual machine (2026-12)
 const IMPORT_MS = 3_500_000;
 
 /** The SHA-256 the manifest pins for the amendment of 1 July 2026: the file the reference

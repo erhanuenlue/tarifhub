@@ -8,9 +8,7 @@ commentaries, read by the real ``pdftotext``. Only the e5 model is a stand-in (a
 tokens, a vector per text). Expected values are the BAG figures of the fixture workbooks and the
 texts of the generated PDFs, never recomputed by the code under test.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev \\
-        python -m pytest tools/commentary_rag/test_change_brief.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_change_brief.py -q
 """
 
 from __future__ import annotations

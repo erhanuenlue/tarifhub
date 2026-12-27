@@ -3,7 +3,8 @@
  * offline browser tests in this process (mock-serving.mjs: hand-written fixture records, not BAG
  * data; mock-analyst.mjs: a brief recorded from the real Change Analyst API) and starts `next dev`
  * pointed at both. The mocks listen on MOCK_PORT or 8789 and on MOCK_ANALYST_PORT or 8788.
- * Arguments go on to `next dev` (`npm run dev:mock -- -p 3001`). Stop it before a test run: two
+ * All three answer on this machine only (127.0.0.1). Arguments go on to `next dev`
+ * (`npm run dev:mock -- -p 3001`); `-- -H 0.0.0.0` opens the console to the network. Stop it before a test run: two
  * `next dev` in one directory share `.next` and break each other.
  */
 import { spawn } from "node:child_process";
@@ -16,7 +17,7 @@ await import("./mock-analyst.mjs");
 
 const next = spawn(
   process.execPath,
-  [createRequire(import.meta.url).resolve("next/dist/bin/next"), "dev", "-p", "3000", ...process.argv.slice(2)],
+  [createRequire(import.meta.url).resolve("next/dist/bin/next"), "dev", "-p", "3000", "-H", "127.0.0.1", ...process.argv.slice(2)],
   {
     stdio: "inherit",
     env: {
