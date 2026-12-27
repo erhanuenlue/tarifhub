@@ -237,7 +237,9 @@ The providers called are Anthropic (the Claude API route and the Z4 answers), Op
 
 ## Architecture
 
-[![Overview of the project: the BAG's files are imported and frozen as records; the Change Analyst compares two editions, searches the commentary and builds the answer; the console shows it](docs/diagrams/project-overview.png)](docs/diagrams/project-overview.svg)
+[![Architecture overview: BAG sources feed the inherited base, which freezes records in PostgreSQL; the Change Analyst built in the project work imports, compares, retrieves and explains](docs/diagrams/architecture-overview.png)](docs/diagrams/architecture-overview.svg)
+
+This drawing is older than the answer that code builds, which is therefore missing in it; the next section describes that answer.
 
 | Layer | What it does | Where | Origin |
 |---|---|---|---|
@@ -252,8 +254,6 @@ A frozen record carries a SHA-256 hash over its content, and each change adds a 
 
 ### How the Change Analyst answers
 
-[![The path of an answer on the product page: the two frozen editions are compared, the change is joined with its official places and the approved commentary sentences, and code builds the answer; the search and a model stand beside it and change nothing in it](docs/diagrams/answer-path.png)](docs/diagrams/answer-path.svg)
-
 On the product page ([ADR-037](docs/adr/037-evidence-answer.md)):
 
 1. **Compare.** Code compares the frozen records and the texts of both editions.
@@ -261,7 +261,7 @@ On the product page ([ADR-037](docs/adr/037-evidence-answer.md)):
 3. **Build.** Code puts the answer together from the values, the texts and the approved sentences, in short statements of fixed forms. For the prepared questions the author approved the sentences one by one. For the other 170 positions the author approved sentences and forms for groups of positions, and code proves for each answer again why a sentence belongs to the position. Where evidence or an approval is missing, a fixed notice stands ([evidence, in German](docs/evidence/2026-12-20-evidence-answer.md)).
 4. **Search beside it.** The simple search ranks ten passages of the commentary by keywords and by meaning, and the page says which of the shown sentences were among them. With «Agent» a model decides whether to search again, at most twice; it writes no sentence. With «Modell ordnet» a model may reorder sentences of the same position and role; code refuses anything but the same sentences in another order. At 135 of the 174 positions there is something to order, and at the ten lowered analyses no model is asked. Both were measured on the prepared questions only.
 
-[![Request path of the comparison arm: a model writes the answer from verified facts and passages and may search again; code and two model checks then decide statement by statement what is shown](docs/diagrams/comparison-arm.svg)](docs/diagrams/comparison-arm.svg)
+[![Request path of the comparison arm: a selection of positions and two editions is compared and turned into a change brief; the evidence agent gets the verified facts and the top 5 passages, may search twice, and its draft is checked against the brief](docs/diagrams/change-analyst-request-path.png)](docs/diagrams/change-analyst-request-path.png)
 
 *The comparison arm, where a model writes the answer.* The model gets the verified facts and the first passages. One attempt has at most two searches and three model calls, each booked before it is sent. On the Claude API route a question whose answer was lost to the output limit is asked a second time. Code then holds each statement against the brief. The source check reads the remaining ones against their passages, and the second check reads only what the source check released. What one of them does not confirm is withheld. The limits from which a model's score counts as support were chosen on judged development examples, one per model; whether a score of 0.9 is right in nine of ten cases was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)). Below each shown statement that cites a passage, code says where the cited section names the position asked about, or that it does not find it there; that line is about the source and confirms nothing ([evidence](docs/evidence/2026-12-26-position-link.md)).
 
@@ -287,7 +287,7 @@ scripts/analyst python -m pytest tools/commentary_rag -n 4 --dist loadfile -q
 (cd apps/tarifguard && npm ci && npx playwright install chromium && npm test)
 ```
 
-On Linux the browser needs `npx playwright install --with-deps chromium`. Results of CI run 52091500061 on `main`, commit `e493352e`, 27 December 2026 (Ubuntu 26.04, Python 3.14, Node.js 22.24):
+On Linux the browser needs `npx playwright install --with-deps chromium`. Results of CI run 52113809779 on `main`, commit `65c709c2`, 27 December 2026 (Ubuntu 26.04, Python 3.14, Node.js 22.24):
 
 | Suite | Result |
 |---|---|
@@ -296,7 +296,7 @@ On Linux the browser needs `npx playwright install --with-deps chromium`. Result
 | `services/mcp` | 17 passed |
 | `services/intelligence` | 63 passed |
 | `tools/commentary_rag` (Change Analyst), in three parts | 6447 passed, none skipped |
-| `apps/tarifguard`, unit tests (Vitest) | 759 passed in 41 files |
+| `apps/tarifguard`, unit tests (Vitest) | 760 passed in 41 files |
 | `apps/tarifguard`, browser tests (Playwright), in four parts | 221 passed, 28 skipped |
 | the same database code against PostgreSQL 16 with pgvector | 130 passed, none skipped |
 
@@ -348,11 +348,11 @@ These are observations on a few cases checked by one person, 40 answers of Z4 al
 ## Documentation
 
 - **Start here:** [`docs/index.md`](docs/index.md), the page to open in the file view of a repository; it leads to every other page
-- **Architecture** in twelve chapters, from the [introduction and goals](docs/architecture/01-introduction-and-goals.md) to the [glossary](docs/architecture/12-glossary.md); which concepts of the module the project uses stands in [chapter 1](docs/architecture/01-introduction-and-goals.md#concepts-of-the-module-in-this-project)
+- **[Architecture](docs/architecture/README.md)** in twelve chapters, from the [introduction and goals](docs/architecture/01-introduction-and-goals.md) to the [glossary](docs/architecture/12-glossary.md); which concepts of the module the project uses stands in [chapter 1](docs/architecture/01-introduction-and-goals.md#concepts-of-the-module-in-this-project)
 - **The way here:** [journey](docs/journey.md), the course of the project
 - **Research:** [open problems](docs/method/research-on-open-problems.md), what the literature and two other models say about the weak points, and what was decided
-- **Decisions:** [chapter 9](docs/architecture/09-architecture-decisions.md) leads to ADR-020, ADR-021 and ADR-023 to ADR-037 of the project work; ADR-001 to ADR-019 of the inherited base and ADR-022 are only on GitHub
-- **Evidence:** [`docs/evidence/`](docs/evidence/), one page per run or check. Dated records keep the commands of their day, so some no longer run on today's state
+- **Decisions:** the [register](docs/adr/README.md) lists ADR-020, ADR-021 and ADR-023 to ADR-037 of the project work, and [chapter 9](docs/architecture/09-architecture-decisions.md) tells them by step; ADR-001 to ADR-019 of the inherited base and ADR-022 are only on GitHub
+- **Evidence:** the [records](docs/evidence/README.md), one page per run or check. Dated records keep the commands of their day, so some no longer run on today's state
 - **Commands and reference:** [`docs/agents/change-analyst.md`](docs/agents/change-analyst.md) and [`tools/commentary_rag/README.md`](tools/commentary_rag/README.md); [`AGENTS.md`](AGENTS.md) holds the working rules
 - **Website:** <https://erhanuenlue.github.io/tarifhub/>, built from `docs/` on GitHub
 
