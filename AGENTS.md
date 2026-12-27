@@ -1,7 +1,7 @@
 # TarifHub
 
 - Swiss ambulatory tariff data platform: sources are harmonised into frozen, versioned records and served deterministically.
-- Current work: the CAS AI Engineering project, submission 8 Jan 2027, graded on demo, evaluation and readable code.
+- Current work: the CAS AI Engineering project, the Change Analyst with its evaluation.
 - Inherited base: the platform submitted on 3 Jul 2026 (tip `530f850`). Its records are history, left as they are.
 
 ## Invariant
@@ -28,7 +28,7 @@ cd services/<svc> && uv run --no-sync pytest -q     # offline suite: SQLite mirr
 cd services/<svc> && uvx ruff check .               # the CI lint gate; fix with `--fix <touched paths>`
 scripts/analyst python -m pytest tools/commentary_rag -n 4 --dist loadfile -q   # commentary tool: own venv, needs pdftotext
 cd apps/tarifguard && npm ci && npm run lint && npm run build && npm test   # console: all three are CI gates
-mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # when docs/ changed
+mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # when docs/ changed (cas_check.py: on GitHub only)
 ```
 
 ## Hard rules
@@ -40,7 +40,7 @@ mkdocs build -f docs/mkdocs.yml --strict && python3 tools/cas_check.py --ci # wh
 - Every paid model call needs Erhan's budget decision first.
 - Report to Erhan in German with Swiss spelling (ss, no ß); code, commits, PR and issue text stay English. Documentation and report text carries no em-dash: use a comma, a colon, a period or parentheses.
 
-`.claude/settings.json` denies `Read` and `Edit` (so also Write and NotebookEdit) on `.env*` and `tools/commentary_rag/local/**`. It also denies force, delete and `main` pushes, `gh pr merge --admin` and any `gh api` call on branch protection or rulesets,
+`.claude/settings.json` (on GitHub only) denies `Read` and `Edit` (so also Write and NotebookEdit) on `.env*` and `tools/commentary_rag/local/**`. It also denies force, delete and `main` pushes, `gh pr merge --admin` and any `gh api` call on branch protection or rulesets,
 and asks Erhan only before `gh pr close` and `reopen`. A shell command can still reach those paths: the rules bind in every tool and harness.
 
 ## Workflow
@@ -68,6 +68,8 @@ passed on the last push, no P1 with a reproduction is open (Review) and the diff
 without Erhan's yes for this ticket. Paid runs, FFHS submissions and source approvals stay Erhan's: leave the PR a draft and report.
 If main moved and the merge is rejected, repeat `update-branch` and the check watch, at most three rounds, then stop and report.
 Never pass a PR number, `--admin` or `--repo`; never merge, close or approve another PR; never touch branch protection.
+A pull request that lands on its own rewrites `ABGRENZUNG.md` with the command named at its head as its last commit; of several that
+run side by side, only the last one does.
 
 ## Definition of done
 
@@ -82,6 +84,12 @@ Never pass a PR number, `--admin` or `--repo`; never merge, close or approve ano
 ## Pointers
 
 - `docs/adr/`: the decided architecture (register `NNN-slug.md`). Read the ADR before changing a design it decided.
-- `docs/arc42/`: the architecture chapters; `12-glossary.md` is the vocabulary, read wherever a skill says `GLOSSARY.md`.
-- `docs/agents/*.md`: environment variables, development tools, the course frame, and the domain and tracker rules skills follow.
+- `docs/architecture/`: the architecture of the project work in twelve chapters; `12-glossary.md` is the vocabulary,
+  read wherever a skill says `GLOSSARY.md`. `docs/arc42/` holds the chapters of the inherited base, unchanged; what
+  they say about the project work is an older state that nobody keeps up.
+- A change that adds a measured result or a rating updates in the same pull request its section in
+  `docs/architecture/10-quality-and-evaluation.md` and the limit it touches in `11-risks-and-limits.md`, keeps the
+  earlier result with its date, and runs `python3 tools/docs_navigation.py` and
+  `python3 tools/measurement_charts.py`; a chart is drawn from its evidence file, never by hand.
+- `docs/agents/*.md`: environment variables, development tools, the project frame, and the domain and tracker rules skills follow.
 - Issue tracker: GitHub Issues in `erhanuenlue/tarifhub` through `gh`, as `docs/agents/issue-tracker.md` describes.

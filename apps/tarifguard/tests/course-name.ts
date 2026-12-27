@@ -1,7 +1,7 @@
 /**
  * The name of the course the inherited base came from, as patterns: no page and no source file of
  * the console may name it, in any spelling. Every pattern and probe is joined from parts, so that no
- * line of any file spells the name, this one included (tools/ffhs_copy.py does the same).
+ * line of any file spells the name, this one included (tools/ffhs_copy.py, on GitHub only, does the same).
  */
 const ASSISTED = "assis" + "ted";
 const SOFTWARE = "soft" + "ware";

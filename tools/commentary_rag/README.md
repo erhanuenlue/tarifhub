@@ -52,7 +52,7 @@ and run only on Erhan's explicit authorisation.
   [`docs/evidence/2026-12-23-z3-dataset-v2.md`](../../docs/evidence/2026-12-23-z3-dataset-v2.md) on V2, corrected by hand
   (0, 7 and 10 of 17; V2 against V1: not decidable).
 - The recorded evaluation in aggregate:
-  chapter 10 of the architecture documentation.
+  [chapter 10 of the architecture documentation](../../docs/architecture/10-quality-and-evaluation.md).
 
 ## Files
 
