@@ -463,13 +463,13 @@ export default function ChangeAnalystPage() {
       ) : null}
 
       {failure ? (
-        <div ref={result} className="blocked scroll-mt-4 rounded-md px-4 py-3 text-sm" data-testid="answer-failure" role="alert">
+        <div ref={result} className="blocked scroll-mt-1 rounded-md px-4 py-3 text-sm" data-testid="answer-failure" role="alert">
           <p className="font-semibold">{failure}</p>
         </div>
       ) : null}
 
       {answer ? (
-        <div ref={result} className="scroll-mt-4 space-y-2">
+        <div ref={result} className="scroll-mt-1 space-y-2">
           <WhoWrites agent={facts ?? (asked === "agent" && phase === "searching" ? "waiting" : null)} />
           <OrderView facts={order} />
         </div>
