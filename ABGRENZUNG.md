@@ -1,7 +1,8 @@
 # Abgrenzung: übernommene Basis und Projektarbeit
 
 Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**. Die Zahlen sind aus git
-abgeleitet; `python3 tools/ffhs_copy.py abgrenzung --check` prüft sie, `--write` schreibt die Datei neu.
+abgeleitet; im Repository auf GitHub prüft `python3 tools/ffhs_copy.py abgrenzung --check` sie, `--write` schreibt
+die Datei neu.
 
 ## Die Grenze
 
@@ -55,48 +56,59 @@ Gezählt sind die Dateien dieser Kopie: **neu** (nicht in 530f850), **erweitert*
 Wartung ein (Agenten-Einrichtung, CI, Abhängigkeiten); diese Teile zählen nicht als Beitrag. Die Pull Requests und
 Nachweise je Schritt stehen in [`docs/agents/cas-ai-engineering.md`](docs/agents/cas-ai-engineering.md).
 
+Im Ordner auf dem GitLab der Hochschule liegen zusätzlich acht Dateien unter `data/raw/bag/al/`: unveränderte Kopien
+von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremdmaterial und hier nicht gezählt.
+
 | Ordner | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `.claude/` | übernommen, angepasst | 5 | 0 | 5 | 0 | 161 | 169 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
-| `.github/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 99 | 17 | CI |
-| `apps/` | erweitert | 215 | 62 | 26 | 127 | 77567 | 674 | Konsole TarifGuard und zwei Platzhalter |
+| `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 63 | 21 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
+| `.github/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 217 | 30 | CI |
+| `apps/` | erweitert | 267 | 52 | 31 | 184 | 143618 | 1125 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
-| `db/` | übernommen, angepasst | 3 | 1 | 2 | 0 | 7 | 9 | Datenbankschema |
-| `docs/` | erweitert | 818 | 38 | 6 | 774 | 766193 | 27 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
-| `notebooks/` | neu | 154 | 0 | 0 | 154 | 111156 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
-| `scripts/` | erweitert | 6 | 3 | 2 | 1 | 105 | 6 | Startskripte |
-| `services/` | erweitert | 156 | 117 | 27 | 12 | 6076 | 167 | Dienste der Plattform |
-| `tools/` | erweitert | 321 | 10 | 5 | 306 | 205984 | 21 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 13 | 3 | 6 | 4 | 542 | 143 |  |
-| **Summe** | | 1701 | 235 | 80 | 1386 | 1168695 | 1233 | |
+| `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
+| `docs/` | erweitert | 1034 | 4 | 2 | 1028 | 1242279 | 22 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `notebooks/` | neu | 149 | 0 | 0 | 149 | 113429 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
+| `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
+| `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
+| `tools/` | erweitert | 390 | 2 | 3 | 385 | 266188 | 3 | Werkzeuge; darin der Change Analyst |
+| Dateien im Wurzelverzeichnis | erweitert | 11 | 1 | 6 | 4 | 607 | 143 |  |
+| **Summe** | | 2029 | 175 | 82 | 1772 | 1774013 | 1597 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
 | Modul | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `apps/kassenflow/` | übernommen, angepasst | 16 | 12 | 4 | 0 | 236 | 192 |  |
-| `apps/meldepilot/` | übernommen, angepasst | 16 | 12 | 4 | 0 | 236 | 192 |  |
-| `apps/tarifguard/` | erweitert | 183 | 38 | 18 | 127 | 77095 | 290 | Konsole; im Projekt die Seite `/change-analyst` |
-| `services/ingestion/` | erweitert | 83 | 54 | 18 | 11 | 4939 | 66 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
-| `services/intelligence/` | übernommen, angepasst | 29 | 26 | 3 | 0 | 10 | 10 | TarifIQ, Regelprüfungen ohne Sprachmodell |
-| `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 86 | 71 | MCP-Server mit lesenden Werkzeugen |
-| `services/serving/` | erweitert | 34 | 30 | 3 | 1 | 1041 | 20 | Lese-API (REST, FHIR R4) mit der semantischen Suche |
-| `tools/approval_telegram.py` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 |  |
-| `tools/bench/` | übernommen | 1 | 1 | 0 | 0 | 0 | 0 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 303 | 0 | 0 | 303 | 202760 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
-| `tools/ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1829 | 0 | baut und prüft diese Kopie |
-| `tools/hooks/` | übernommen | 5 | 5 | 0 | 0 | 0 | 0 |  |
-| `tools/loop.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 |  |
+| `apps/kassenflow/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
+| `apps/meldepilot/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
+| `apps/tarifguard/` | erweitert | 235 | 30 | 21 | 184 | 142874 | 477 | Konsole; im Projekt die Seite `/change-analyst` |
+| `services/ingestion/` | erweitert | 84 | 53 | 19 | 12 | 5430 | 127 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
+| `services/intelligence/` | übernommen, angepasst | 29 | 25 | 4 | 0 | 11 | 11 | TarifIQ, Regelprüfungen ohne Sprachmodell |
+| `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
+| `services/serving/` | erweitert | 34 | 29 | 4 | 1 | 1166 | 28 | Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu |
+| `tools/bench/` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 | Messung der Antwortzeit der semantischen Suche |
+| `tools/commentary_rag/` | neu | 385 | 0 | 0 | 385 | 266185 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
 | `tools/search_eval/` | übernommen, angepasst | 4 | 2 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
-| `tools/shipboard/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 4 | 4 |  |
-| `tools/submission_check.py` | neu | 1 | 0 | 0 | 1 | 241 | 0 | prüft das Repository auf veraltete Aussagen |
-| `tools/switch_model.sh` | übernommen, angepasst | 1 | 0 | 1 | 0 | 15 | 14 |  |
-| `tools/test_ffhs_copy.py` | neu | 1 | 0 | 0 | 1 | 1132 | 0 | Tests dazu |
+
+## Nicht in diesem Ordner
+
+Das [Repository auf GitHub](https://github.com/erhanuenlue/tarifhub), dessen Startseite hier [`README.md`](README.md) ist, enthält
+auch Dateien, die dieser Ordner nicht enthält. «Ohne Namen» zählt Dateien, deren Namen hier nicht ausgeschrieben sind.
+Der Ablauf unter `.github/` läuft nur auf GitHub und ruft einige dieser Dateien auf.
+
+| Gruppe | Dateien | Grund | Ort |
+|---|---:|---|---|
+| Dokumentation und Arbeitsmaterial der Basis | 159 | Gehört zur übernommenen Basis, nicht zur Projektarbeit. | `docs/` (3), `docs/adr/` (21), `docs/adr/legacy/` (9), `docs/arc42/` (14), `docs/brand/README.md`, `docs/cockpit/` (11), `docs/diagrams/` (9), `docs/evidence/` (5), `docs/img/diagrams/` (11), `docs/method/` (6), `docs/pitch/` (8), `docs/presentation/` (8), `knowledge/` (6), `prompts/` (21), `tools/` (3), `vault/` (19), ohne Namen (4) |
+| Skills, Einstellungen und Notizen der Programmieragenten | 46 | Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts. | `.claude/settings.json`, `.claude/skills/` (39), `LEARNINGS.md`, `apps/tarifguard/.claude/agent-memory/` (5) |
+| Nachweise früherer Läufe | 8 | Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde. | `docs/adr/022-locked-image-builds.md`, `docs/evidence/` (7) |
+| Hilfsskripte | 13 | Richten die Entwicklungsumgebung ein oder begleiten Sitzungen; weder das Produkt noch ein Test braucht sie. | `.graphifyignore`, `scripts/` (2), `tools/` (3), `tools/hooks/` (5), `tools/shipboard/` (2) |
+| Ungenutzte Bilder und Zeichnungen | 71 | Keine Seite dieses Ordners zeigt oder verlinkt sie. | `docs/brand/assets/` (4), `docs/diagrams/` (18), `docs/img/` (4), `docs/img/change-analyst-4700/` (14), `docs/img/change-analyst-import/` (10), `docs/img/change-analyst-search-args/` (3), `docs/img/console/` (7), `docs/img/diagrams/` (11) |
+| Werkzeug, das diesen Ordner baut und prüft, mit Tests | 3 | Arbeitet am Repository selbst: baut daraus diesen Ordner und prüft beide. | `tools/` (3) |
+| **Summe** | 300 | | |
 
 ## Nachprüfen
 
-Aus dem Wurzelverzeichnis eines vollständigen Klons; der zweite Befehl gibt die geänderten und neuen Dateien und
-die Zeilen eines Ordners, hier von `services/mcp/`:
+Aus dem Wurzelverzeichnis eines vollständigen Klons des Repositorys auf GitHub, wo das Werkzeug liegt; der zweite
+Befehl gibt die geänderten und neuen Dateien und die Zeilen eines Ordners, hier von `services/mcp/`:
 
 ```bash
 python3 tools/ffhs_copy.py abgrenzung --check --commit main
