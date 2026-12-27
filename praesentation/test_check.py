@@ -13,14 +13,19 @@ import check
 SLIDES = """<!DOCTYPE html><html lang="de"><head><title>T</title><style>.a{width:12px}</style></head><body>
 <section class="slide" id="folie-1" data-nr="1" data-zeit="0:00-2:00" data-arc42="10">
 <h2>Suche</h2><p>Bei 73 von 76 Fragen, am 25.&nbsp;Dezember.</p>
-<i class="balken" data-beleg="s1" data-wert="73" data-max="76"></i>
-<footer><span>Folie 1</span><!-- gen:arc42 --><!-- /gen --></footer></section>
-<section class="slide" id="folie-2" data-nr="2" data-zeit="2:00-12:00" data-arc42="">
-<h2>Code</h2><pre data-beleg="c2">a = 1
+<svg viewBox="0 0 1280 456" role="img" aria-label="73 von 76"><g class="skala" data-null="100" data-voll="860" data-max="76">
+<rect class="balken" data-beleg="s1" data-wert="73" x="100" y="10" width="730" height="20"/><line data-beleg="s1" data-wert="38" x1="480" x2="480" y1="0" y2="40"/><circle data-beleg="s1" data-wert="76" cx="860" cy="5" r="3"/></g>
+<g class="punkte" data-beleg="s1" data-form="punkt" data-lage="10 10 20 12 12 5"><!-- gen:punkte:s1 --><!-- /gen --></g>
+<g class="punkte" data-beleg="r1" data-form="runde" data-lage="10 20 8 40 8 100"><!-- gen:punkte:r1 --><!-- /gen --></g>
+<g class="punkte" data-beleg="r2" data-form="runde" data-lage="10 20 8 40 8 200"><!-- gen:punkte:r2 --><!-- /gen --></g>
+</svg><p>Runde A: 1 von 2 und 1 von 1</p>
+<footer><span>TarifHub</span><!-- gen:arc42 --><!-- /gen --><span class="nr">1 / 2</span></footer></section>
+<section class="slide" id="folie-2" data-nr="2" data-zeit="2:00-11:15" data-arc42="">
+<h2>Code</h2><img src="bilder/a.png" alt="Bild"><pre data-beleg="c2">a = 1
 …
-c = 3</pre><p class="ort"><!-- gen:code:c2 --><!-- /gen --></p><footer>Folie 2 <!-- gen:journey --><!-- /gen --></footer></section>
-<section class="slide" id="folie-15" data-nr="A1" data-zeit="" data-arc42=""><h2>Hilfsmittel</h2>
-<div><!-- gen:tools --><!-- /gen --></div><footer>A1</footer></section>
+c = 3</pre><p class="ort"><!-- gen:code:c2 --><!-- /gen --></p><footer><!-- gen:journey --><!-- /gen --><span class="nr">2 / 2</span></footer></section>
+<section class="slide" id="folie-A1" data-nr="A1" data-zeit="" data-arc42=""><h2>Hilfsmittel</h2>
+<div><!-- gen:tools --><!-- /gen --></div><footer><span class="nr">A1</span></footer></section>
 </body></html>
 """
 SCRIPT = """# Drehbuch
@@ -29,11 +34,11 @@ SCRIPT = """# Drehbuch
 
 > Bei 73 Fragen war alles da.
 
-## Folie 2 · 2:00 bis 12:00 · Code
+## Folie 2 · 2:00 bis 11:15 · Code
 
 ### Schritt 1 · 2:00 bis 5:00 · Anfang
 
-### Schritt 2 · 5:00 bis 12:00 · Schluss
+### Schritt 2 · 5:00 bis 11:15 · Schluss
 
 > Das zeige ich.
 """
@@ -61,6 +66,13 @@ README = """## Declaration of AI use
 WORDS = "def names_course(t):\n    return 'oldname' in t\n\ndef tool_hits(t):\n    return [i for i in [t.find('boxtool')] if i >= 0]\n"
 
 
+def verdict(ok):
+    return {"korrekt": "ja", "vollstaendig": "ja" if ok else "teilweise", "brauchbar": "ja"}
+
+
+ROUNDS = [{"a": verdict(True), "b": verdict(False)}, {"a": verdict(True), "b": verdict(True), "c": verdict(True)}, {"c": verdict(True)}]
+
+
 def write(root: Path, rel: str, text: str) -> None:
     (root / rel).parent.mkdir(parents=True, exist_ok=True)
     (root / rel).write_text(text, encoding="utf-8")
@@ -76,11 +88,17 @@ def deck(tmp_path):
     write(tmp_path, "praesentation/drehbuch.md", SCRIPT)
     write(tmp_path, "praesentation/fragenliste.md", QUESTIONS)
     source = {"path": "docs/e.md", "line": 2, "quote": "73 of 76 questions", "sha256": check.sha(tmp_path / "docs/e.md")}
+    for n, answers in enumerate(ROUNDS, 1):
+        write(tmp_path, f"docs/r/round-{n}/export.json", json.dumps({"answers": answers}))
+    write(tmp_path, "praesentation/bilder/a.png", "a picture")
     code = {"path": "tools/a.py", "line": 1, "end": 3, "quote": "a = 1\n…\nc = 3", "sha256": check.sha(tmp_path / "tools/a.py")}
     ledger = {
         "allow": {"1": ["25. Dezember"]},
         "entries": [
-            {"id": "s1", "slide": "1", "text": "73 von 76 Fragen", "sources": [source], "reread_after": "freeze"},
+            {"id": "s1", "slide": "1", "text": "73 von 76 Fragen", "dots": [73, 76], "derived": {"38": "the half of 76"}, "sources": [source], "reread_after": "freeze"},
+            {"id": "r1", "slide": "1", "text": "1 von 2", "dots": [1, 2], "round": [1, "alt", "docs/r"], "derived": {"1": "x", "2": "x"}, "sources": [dict(source)], "reread_after": "freeze"},
+            {"id": "r2", "slide": "1", "text": "1 von 1", "dots": [1, 1], "round": [2, "neu", "docs/r"], "derived": {"1": "x"}, "sources": [dict(source)], "reread_after": "freeze"},
+            {"id": "b2", "slide": "2", "picture": "bilder/a.png", "picture_sha256": check.sha(tmp_path / "praesentation/bilder/a.png"), "shows": "73", "sources": [dict(source)], "reread_after": "freeze"},
             {"id": "c2", "slide": "2", "kind": "code", "sources": [code], "reread_after": "freeze"},
             {"id": "f1", "slide": "F1", "sources": [dict(source)], "reread_after": "freeze"},
         ],
@@ -120,13 +138,33 @@ def test_a_sound_deck_passes_and_prints_the_allow_list(deck, capsys):
         ("praesentation/folien.html", "Bei 73 von 76", "Bei 173 von 76", "173"),
         ("praesentation/folien.html", 'data-wert="73"', 'data-wert="75"', "75"),
         ("praesentation/folien.html", 'data-max="76"', 'data-max="70"', "70"),
+        ("praesentation/folien.html", 'width="730"', 'width="700"', "s1"),
+        ("praesentation/folien.html", 'x="100" y="10"', 'x="120" y="10"', "s1"),
+        ("praesentation/folien.html", 'x1="480" x2="480"', 'x1="500" x2="500"', "s1"),
+        ("praesentation/folien.html", 'cx="860"', 'cx="800"', "s1"),
+        ("praesentation/folien.html", '<rect class="balken" data-beleg="s1"', '<rect class="balken" transform="scale(2)" data-beleg="s1"', "s1"),
+        ("praesentation/folien.html", '<rect class="balken" data-beleg="s1" data-wert="73"', '<rect class="balken"', "bar"),
+        ("praesentation/folien.html", '<circle class="voll"', '<circle class="leer"', "s1"),
+        ("praesentation/folien.html", '<circle class="leer"', '<g class="x"', "s1"),
+        ("praesentation/belege.json", '"dots": [73, 76]', '"dots": [72, 76]', "s1"),
+        ("praesentation/belege.json", '"dots": [73, 76]', '"dots": [38, 76]', "s1"),
+        ("docs/r/round-1/export.json", '"brauchbar": "ja"', '"brauchbar": "nein"', "r1"),
+        ("praesentation/folien.html", 'aria-label="73 von 76"', 'aria-label="92 von 76"', "92"),
+        ("praesentation/folien.html", "<span>TarifHub</span>", "<span>TarifHub 92 von 100</span>", "92"),
+        ("praesentation/folien.html", "1 / 2</span>", "3 / 2</span>", "3 / 2"),
+        ("praesentation/folien.html", '<pre data-beleg="c2">', '<pre data-beleg="neu">b = 92</pre><pre data-beleg="c2">', "neu"),
+        ("praesentation/folien.html", "<h2>Code</h2>", "<h2>Code</h2><pre>b = 92</pre>", "pre"),
+        ("praesentation/folien.html", "bilder/a.png", "bilder/b.png", "b.png"),
+        ("praesentation/drehbuch.md", "# Drehbuch", "# Drehbuch\n\nDas dauert 34 s.", "34"),
         ("praesentation/folien.html", "c = 3</pre>", "c = 4</pre>", "c2"),
         ("tools/a.py", "c  =  3", "c = 5", "tools/a.py"),
-        ("praesentation/drehbuch.md", "2:00 bis 12:00", "2:00 bis 12:10", "12:10"),
-        ("praesentation/drehbuch.md", "5:00 bis 12:00", "6:00 bis 12:00", "Schritt"),
+        ("praesentation/drehbuch.md", "2:00 bis 11:15", "2:00 bis 11:25", "11:25"),
+        ("praesentation/drehbuch.md", "5:00 bis 11:15", "6:00 bis 11:15", "Schritt"),
         ("praesentation/drehbuch.md", "## Folie 2", "## Folie 3", "Folie"),
         ("praesentation/drehbuch.md", "Bei 73 Fragen", "Bei 99 Fragen", "99"),
         ("praesentation/fragenliste.md", "Bei 73 von 76", "Bei 73 von 80", "80"),
+        ("praesentation/fragenliste.md", "Bei 73 von 76.", "Bei 73 von 76, siehe Folie 7.", "slide 7"),
+        ("praesentation/folien.html", "<h2>Hilfsmittel</h2>", "<h2>Hilfsmittel, siehe A2.1</h2>", "A2.1"),
         ("praesentation/fragenliste.md", "Wie gut?", "Wie gut ist oldname?", "fragenliste.md"),
         ("praesentation/drehbuch.md", "Das zeige ich.", "Das zeige ich im boxtool.", "drehbuch.md"),
         ("praesentation/drehbuch.md", "Das zeige ich.", "Das zeige ich \u2014 gleich.", "drehbuch.md"),
@@ -143,7 +181,7 @@ def test_a_number_the_source_does_not_hold_needs_a_reason(deck, capsys):
     change(deck, "praesentation/belege.json", "73 von 76 Fragen", "73 von 76 Fragen in 39 Abschnitten")
     assert run(deck) == 1
     assert "39" in capsys.readouterr().out
-    change(deck, "praesentation/belege.json", '"reread_after"', '"derived": {"39": "counted"}, "reread_after"')
+    change(deck, "praesentation/belege.json", '"derived": {"38"', '"derived": {"39": "counted", "38"')
     assert run(deck) == 0
 
 
@@ -171,6 +209,51 @@ def test_reanchor_repairs_a_moved_line_and_leaves_the_rest_to_a_person(deck, cap
     assert "s1" in capsys.readouterr().out and ledger(deck) == before
 
 
+@pytest.mark.parametrize(
+    ("quote", "source", "stands"),
+    [
+        ("521", "all parts: 5210", False),
+        ("521", "all parts: 1521", False),
+        ("0.45", "kappa 0.451", False),
+        ("5", "17.5 percent", False),
+        ("45", "0.45", False),
+        ("521 parts", "1521 parts", False),
+        ("521", "It counted 521.", True),
+        ("521", '"all": 521,', True),
+        ("0.45", "kappa 0.45, and more", True),
+        ("5", "5 of 5210", True),
+    ],
+)
+def test_a_quote_ends_where_its_number_ends(deck, quote, source, stands):
+    write(deck, "docs/q.md", f"x\n{source}\n")
+    assert check.places((deck / "docs/q.md").read_text().split("\n"), quote) == ([(2, 2)] if stands else [])
+    entry = {"id": "q", "slide": "1", "sources": [{"path": "docs/q.md", "line": 2, "quote": quote, "sha256": ""}]}
+    assert bool(check.check_sources(deck, [entry])[0]) is not stands
+    assert bool(check.reanchor(deck, {"entries": [entry]})) is not stands
+
+
+def test_the_rounds_put_the_open_answers_side_by_side(tmp_path):
+    good, bad = verdict(True), verdict(False)
+    old = {f"o{i}": good if i != 3 else bad for i in range(5)}
+    second = {k: bad if k in ("o0", "o2") else good for k in old} | {"n1": bad, "n2": bad}
+    for n, answers in enumerate([old, second, {k: good for k in ("o0", "o2", "n1", "n2")}], 1):
+        write(tmp_path, f"r/round-{n}/export.json", json.dumps({"answers": answers}))
+    _, old_ones, filled, states = check.rounds(tmp_path, "r")
+    assert (old_ones, filled) == (5, 3)
+    assert states[1] == [True] * 3 + [False] * 4
+    assert states[0][5:] == [None, None] and states[2] == [None] * 3 + [True] * 4
+    assert sum(v is False for v in states[0]) == 1
+
+
+def test_the_rounds_of_the_project_give_the_figures_of_the_slide():
+    root = Path(__file__).resolve().parents[1]
+    if not (root / check.ROUNDS).is_dir():
+        pytest.skip("the exports are not here")
+    _, old, _, states = check.rounds(root, check.ROUNDS)
+    count = [(sum(v is True for v in part), sum(v is not None for v in part)) for row in states for part in (row[:old], row[old:])]
+    assert count == [(12, 20), (0, 0), (15, 20), (0, 5), (5, 5), (5, 5)]
+
+
 def test_final_asks_for_chapter_journey_and_the_declaration(deck, capsys):
     assert run(deck) == 0
     out = capsys.readouterr().out
@@ -186,7 +269,7 @@ def test_final_asks_for_chapter_journey_and_the_declaration(deck, capsys):
     assert run(deck, "--final") == 1
 
 
-def test_slide_15_holds_the_ids_of_the_declaration_and_no_other(deck, capsys):
+def test_the_last_slide_holds_the_ids_of_the_declaration_and_no_other(deck, capsys):
     text = (deck / "praesentation/folien.html").read_text()
     assert "claude-x-1" in text and "claude-x-2" in text and "not-1" not in text and "settings" not in text
     change(deck, "README.md", "`claude-x-2` since", "`claude-x-2` then `gem-9` since")

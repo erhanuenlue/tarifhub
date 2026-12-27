@@ -1,18 +1,18 @@
-#!/usr/bin/env python3
 """check: does every number of the talk still stand at the line of the source it names?
 
 Standard library only. From the repository root:
 
     python3 praesentation/check.py                 check slides, script and question list against belege.json
-    python3 praesentation/check.py --final         stricter: chapter links, journey link and slide 15 have to be there
+    python3 praesentation/check.py --final         stricter: chapter links, journey link and the tools of the last slide have to be there
     python3 praesentation/check.py --reanchor      find every quoted substring again, write its line and SHA-256
     python3 praesentation/check.py --renew         renew the generated parts of folien.html (the export calls it)
     python3 praesentation/check.py --pages <old>   name the pages whose picture differs from an older PDF
 
 belege.json holds one entry per figure: the slide, the text as it stands there, and per source the file, the line
 and the exact words. A number of a slide has to lie inside the text of an entry of that slide, and a number of that
-text has to stand in the quoted words, or `derived` says where it comes from. The script and the question list are
-held to the same entries. Exit 0: all holds; 1: findings.
+text has to stand in the quoted words, or `derived` says where it comes from. A bar, a line or a point in a drawing
+has to sit where its value says, a group of dots has to hold the count of its entry, and a picture has to be the one
+its entry was read from. The script and the question list are held to the same entries. Exit 0: all holds; 1: findings.
 """
 import argparse
 import hashlib
@@ -29,12 +29,15 @@ from pathlib import Path
 
 PDF = "4_Uenlue_Erhan_Praesentation.pdf"
 FOLDER = "praesentation"
-TALK_SECONDS = 12 * 60
+TALK_SECONDS = 11 * 60 + 15
+ROUNDS = "docs/evidence/2026-12-26-product-answers"  # the three rounds in which the author judged answers of the product
 CUT = "…"
 NUMBER = re.compile(r"\d+(?:[.,:]\d+)*")
-GENERATED = re.compile(r"<!-- gen:([\w:-]+) -->(.*?)<!-- /gen -->", re.DOTALL)
+SLIDE_NAME = re.compile(r"\bFolien? (\d+)")
+PAGE_NAME = re.compile(r"\bA\d(?:\.\d)?\b")
+GENERATED = re.compile(r"<!-- gen:([\w:.-]+) -->(.*?)<!-- /gen -->", re.DOTALL)
 TIMES = r"(\d+:\d\d) bis (\d+:\d\d)"
-PART = re.compile(rf"^## Folie (\w+) · {TIMES} · (.+)$", re.MULTILINE)
+PART = re.compile(rf"^## Folie ([\w.]+) · {TIMES} · (.+)$", re.MULTILINE)
 STEP = re.compile(rf"^### Schritt (\d+) · {TIMES} · (.+)$", re.MULTILINE)
 QUESTION = re.compile(r"^## (F\d+) · (.+)$", re.MULTILINE)
 MODEL_ID = re.compile(r"`([A-Za-z][\w.:/-]*)`")
@@ -65,7 +68,8 @@ def squeeze(text: str) -> str:
 
 
 def numbers(text: str) -> set[str]:
-    return set(NUMBER.findall(text))
+    """The numbers of a text. The name of an appendix page, A2 or A2.1, is none; check_references looks after it."""
+    return set(NUMBER.findall(PAGE_NAME.sub(" ", text)))
 
 
 def seconds(clock: str) -> int:
@@ -81,9 +85,9 @@ def clock(value: int) -> str:
 
 
 class Deck(HTMLParser):
-    """Text, bars and code of every <section class="slide">. Footers and generated parts stay apart."""
+    """Text, drawings, pictures and code of every <section class="slide">. Footers and generated parts stay apart."""
 
-    VOID = {"img", "br", "hr", "meta", "link", "input", "source", "wbr", "col"}
+    VOID = frozenset({"img", "br", "hr", "meta", "link", "input", "source", "wbr", "col"})
 
     def __init__(self, text: str):
         super().__init__(convert_charrefs=True)
@@ -92,6 +96,7 @@ class Deck(HTMLParser):
         self.slide: dict | None = None
         self.generated = False
         self.code = ""
+        self.groups: list[dict | None] = []  # the <g> around the element that is read: a scale, a group of dots, or neither
         self.feed(text)
 
     def handle_starttag(self, tag, attributes):
@@ -99,22 +104,50 @@ class Deck(HTMLParser):
         if tag == "section" and "slide" in (a.get("class") or "").split():
             self.slide = {
                 "nr": a.get("data-nr", ""), "time": a.get("data-zeit", ""), "arc42": a.get("data-arc42", ""),
-                "text": "", "footer": "", "generated": "", "bars": [], "code": {},
+                "text": "", "footer": "", "generated": "", "code": {}, "marks": [], "dots": [], "labels": [], "images": [], "wrong": [],
             }
             self.slides.append(self.slide)
         if self.slide is not None:
-            if "data-wert" in a:
-                self.slide["bars"].append((a.get("data-beleg", ""), a["data-wert"], a.get("data-max", "")))
-            if tag == "pre" and a.get("data-beleg"):
-                self.code = a["data-beleg"]
-                self.slide["code"][self.code] = ""
+            self.drawing(tag, a)
+            if tag == "pre":
+                self.code = a.get("data-beleg") or ""
+                if self.code:
+                    self.slide["code"][self.code] = ""
+                else:
+                    self.slide["wrong"].append("a <pre> names no entry of the ledger")
+            if tag == "img":
+                self.slide["images"].append(a.get("src", ""))
+            if a.get("aria-label"):
+                self.slide["labels"].append(a["aria-label"])
             if a.get("alt"):
                 self.add(" " + a["alt"] + " ")
         self.add(" ")
         if tag not in self.VOID:
             self.stack.append(tag)
 
+    def drawing(self, tag, a):
+        """A scale is <g class="skala" data-null="x of 0" data-voll="x of the most" data-max="the most">, a group of dots
+        <g class="punkte" data-beleg="entry">. Everything drawn in one of the two belongs to an entry."""
+        kinds = (a.get("class") or "").split()
+        scale = next((g for g in reversed(self.groups) if g and "most" in g), None)
+        dots = next((g for g in reversed(self.groups) if g and "full" in g), None)
+        if tag == "g":
+            group = None
+            if "skala" in kinds:
+                group = {"zero": float(a["data-null"]), "full_at": float(a["data-voll"]), "most": a["data-max"]}
+            elif "punkte" in kinds:
+                group = {"entry": a.get("data-beleg", ""), "form": a.get("data-form", ""), "place": a.get("data-lage", ""), "full": 0, "empty": 0}
+                self.slide["dots"].append(group)
+            self.groups.append(group)
+        elif dots is not None and tag in ("circle", "rect"):
+            dots["full"] += "voll" in kinds
+            dots["empty"] += "leer" in kinds
+        elif tag in ("rect", "line", "circle") and (scale is not None or "data-wert" in a):
+            self.slide["marks"].append({"tag": tag, "scale": scale, **a})
+
     def handle_endtag(self, tag):
+        if tag == "g" and self.groups:
+            self.groups.pop()
         if tag in self.stack:
             while self.stack.pop() != tag:
                 pass
@@ -154,7 +187,10 @@ def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
     """Every (first, last) line where the quote stands. A quote of one line is a substring; one of several lines
     is an excerpt: whole lines without regard to white space, `…` for lines left out."""
     if "\n" not in quote:
-        return [(n, n) for n, line in enumerate(lines, 1) if quote in line]
+        # a number at an edge of the quote has to begin or end there in the source too: 521 is not a part of 5210
+        edge = r"(?<!\d)(?<!\d[.,:])" if quote[:1].isdigit() else ""
+        whole = re.compile(edge + re.escape(quote) + (r"(?!\d)(?![.,:]\d)" if quote[-1:].isdigit() else ""))
+        return [(n, n) for n, line in enumerate(lines, 1) if whole.search(line)]
     chunks: list[list[str]] = [[]]
     for line in quote.split("\n"):
         if line.strip().strip("# ") == CUT:
@@ -224,11 +260,41 @@ def pattern(text: str) -> re.Pattern:
     return re.compile(rf"(?<![\d])(?<!\d[.,:]){re.escape(squeeze(text))}(?!\d)(?![.,:]\d)")
 
 
-def check_slides(slides: list[dict], ledger: dict) -> list[str]:
+def check_drawings(slide: dict, own: dict[str, dict]) -> list[str]:
+    """Bars, lines and points sit where their value says, and every group of dots holds the count of its entry."""
+    found, nr = list(slide["wrong"]), slide["nr"]
+    for mark in slide["marks"]:
+        name, scale = mark.get("data-beleg", ""), mark["scale"]
+        if name not in own or "data-wert" not in mark or scale is None:
+            found.append(f"a bar, line or point without entry, value or scale: {name or mark['tag']!r}")
+            continue
+        for n in {mark["data-wert"], scale["most"]} - known(own[name]) - {"1"}:
+            found.append(f"the bar {name} is drawn with {n}, which its entry does not hold")
+        if "transform" in mark or "style" in mark:
+            found.append(f"the bar {name} is moved by a transform or a style")
+        at = scale["zero"] + float(mark["data-wert"]) / float(scale["most"]) * (scale["full_at"] - scale["zero"])
+        if mark["tag"] == "rect":
+            spots = {scale["zero"]: float(mark["x"]), at: float(mark["x"]) + float(mark["width"])}
+        else:
+            spots = {at: float(mark["cx"])} if mark["tag"] == "circle" else {at: (float(mark["x1"]) + float(mark["x2"])) / 2}
+        if any(abs(want - have) > 0.6 for want, have in spots.items()):
+            found.append(f"{name}: drawn at {', '.join(f'{v:g}' for v in spots.values())}, its value {mark['data-wert']} belongs to {', '.join(f'{v:g}' for v in spots)}")
+    for group in slide["dots"]:
+        entry = own.get(group["entry"], {})
+        if [group["full"], group["full"] + group["empty"]] != entry.get("dots"):
+            found.append(f"{group['entry']!r}: {group['full']} filled of {group['full'] + group['empty']} dots, the ledger says {entry.get('dots')}")
+    return [f"slide {nr}: {f}" for f in found]
+
+
+def check_slides(root: Path, slides: list[dict], ledger: dict) -> list[str]:
     found = []
     entries = ledger["entries"]
+    talk = sum(bool(s["time"]) for s in slides)
     for slide in slides:
         nr, text = slide["nr"], squeeze(slide["text"])
+        foot = re.sub(rf"(?<!\S){re.escape(f'{nr} / {talk}' if slide['time'] else nr)}$", "", squeeze(slide["footer"]))
+        if foot == squeeze(slide["footer"]) or numbers(foot):
+            found.append(f"slide {nr}: the foot line may hold no number but its own: {squeeze(slide['footer'])!r}")
         own = [e for e in entries if e["slide"] == nr]
         texts = []
         for entry in own:
@@ -246,31 +312,71 @@ def check_slides(slides: list[dict], ledger: dict) -> list[str]:
             if missing := numbers(entry["text"]) - known(entry):
                 found.append(f"{entry['id']}: {', '.join(sorted(missing))} is in no quoted source and not derived")
             texts.append(entry["text"])
+        names = {e["id"]: e for e in own}
+        found += check_drawings(slide, names)
+        found += [f"slide {nr}: the excerpt {c} is no code entry of the slide" for c in slide["code"] if names.get(c, {}).get("kind") != "code"]
+        for entry in own:
+            if "dots" in entry:
+                if missing := {str(n) for n in entry["dots"]} - known(entry):
+                    found.append(f"{entry['id']}: its dots show {', '.join(sorted(missing))}, which its sources do not hold")
+                if not any(g["entry"] == entry["id"] for g in slide["dots"]):
+                    found.append(f"{entry['id']}: slide {nr} draws no dots for it")
+            if "round" in entry and round_counts(root, *entry["round"]) != entry["dots"]:
+                found.append(f"{entry['id']}: the export of the round counts {round_counts(root, *entry['round'])}, the ledger says {entry['dots']}")
+        for src in slide["images"]:
+            entry = next((e for e in own if e.get("picture") == src), None)
+            picture = root / FOLDER / src
+            if entry is None:
+                found.append(f"slide {nr}: the picture {src} has no entry")
+            elif not picture.is_file() or sha(picture) != entry["picture_sha256"]:
+                found.append(f"{entry['id']}: {src} is not the picture its entry was read from")
+            elif missing := numbers(entry.get("shows", "")) - known(entry):
+                found.append(f"{entry['id']}: the picture shows {', '.join(sorted(missing))}, which no source of it holds")
+        spoken_of = set().union(*(known(e) for e in own), *(numbers(a) for a in ledger["allow"].get(nr, [])))
+        for label in slide["labels"]:
+            found += [f"slide {nr}: {n} stands in a description and in no entry: {label[:70]!r}" for n in sorted(numbers(label) - spoken_of)]
         for allowed in ledger["allow"].get(nr, []):
             if not pattern(allowed).search(text):
                 found.append(f"slide {nr}: allowed but not there: {allowed!r}")
             texts.append(allowed)
         for covered in sorted(texts, key=len, reverse=True):
             text = pattern(covered).sub(" ", text)
+        text = PAGE_NAME.sub(" ", text)
         for m in NUMBER.finditer(text):
             found.append(f"slide {nr}: {m.group()} is in no entry of the ledger: ...{text[max(0, m.start() - 40) : m.end() + 25]}...")
-        for beleg, value, most in slide["bars"]:
-            entry = next((e for e in own if e["id"] == beleg), None)
-            if entry is None:
-                found.append(f"slide {nr}: a bar names no entry of the slide: {beleg!r}")
-            else:
-                for n in {value, most} - known(entry) - {"1"}:
-                    found.append(f"slide {nr}: the bar {beleg} is drawn with {n}, which its entry does not hold")
     for entry in entries:
-        if entry["slide"] not in {s["nr"] for s in slides} and not re.fullmatch(r"[DF]\d+", entry["slide"]):
+        if entry["slide"] not in {s["nr"] for s in slides} and not re.fullmatch(r"D\d*|F\d+", entry["slide"]):
             found.append(f"{entry['id']}: there is no slide {entry['slide']}")
     return found
+
+
+def check_references(name: str, text: str, slides: list[dict]) -> list[str]:
+    """«Folie 9» and «A2.1» have to exist; A2 stands for A2.1 and what follows it."""
+    pages = {s["nr"] for s in slides}
+    known_names = pages | {nr.split(".")[0] for nr in pages}
+    asked = SLIDE_NAME.findall(text) + PAGE_NAME.findall(text)
+    return [f"{name}: there is no slide {nr}" for nr in sorted(set(asked) - known_names)]
 
 
 def sections(text: str, heading: re.Pattern) -> list[tuple[re.Match, str]]:
     marks = list(heading.finditer(text))
     ends = [m.start() for m in re.finditer(r"^##? ", text, re.MULTILINE)] + [len(text)]
     return [(m, text[m.end() : next(e for e in ends if e > m.start())]) for m in marks]
+
+
+NOT_A_FIGURE = re.compile(
+    r"```.*?```|`[^`]*`|<https?:[^>]*>|\]\([^)]*\)|^#+ [^\n]*$|^\s*\d+\. |\bFolien? A?\d+(?:\.\d+)?(?: bis A?\d+(?:\.\d+)?)?"
+    r"|\bSchritte? \d+(?: bis \d+)?|\bA\d(?:\.\d)?(?: bis A\d(?:\.\d)?)?",
+    re.MULTILINE | re.DOTALL,
+)
+
+
+def check_script_rest(text: str, ledger: dict) -> list[str]:
+    """Instructions, tables and the glossary: every number in them stands in an entry with the slide D, or is allowed there."""
+    rest = NOT_A_FIGURE.sub(" ", "\n".join(line for line in text.split("\n") if not line.lstrip().startswith(">")))
+    own = [e for e in ledger["entries"] if e["slide"].startswith("D")]
+    allowed = set().union(*(known(e) for e in own), *(numbers(a) for k, v in ledger["allow"].items() if k.startswith("D") for a in v))
+    return [f"drehbuch.md: {n} stands outside the spoken text and in no entry of the script" for n in sorted(numbers(rest) - allowed)]
 
 
 def check_script(text: str, slides: list[dict], ledger: dict) -> list[str]:
@@ -295,11 +401,12 @@ def check_script(text: str, slides: list[dict], ledger: dict) -> list[str]:
                 step_at = seconds(s.group(3))
             if step_at != end:
                 found.append(f"drehbuch.md: the Schritte of Folie {nr} end at {clock(step_at)}, not at {m.group(3)}")
-        spoken = " ".join(line[1:] for line in body.split("\n") if line.startswith(">"))
+        spoken = SLIDE_NAME.sub(" ", " ".join(line[1:] for line in body.split("\n") if line.startswith(">")))
         own = [e for e in ledger["entries"] if e["slide"] in (nr, f"D{nr}")]
         allowed = set().union(*(known(e) for e in own), *(numbers(a) for k in (nr, f"D{nr}") for a in ledger["allow"].get(k, [])))
         for n in sorted(numbers(spoken) - allowed):
             found.append(f"drehbuch.md: {n} is spoken at Folie {nr} and stands in no entry of it")
+    found += check_script_rest(text, ledger)
     if at != TALK_SECONDS:
         found.append(f"drehbuch.md: the talk ends at {clock(at)}, not at {clock(TALK_SECONDS)}")
     return found
@@ -312,7 +419,7 @@ def check_questions(text: str, ledger: dict) -> list[str]:
         own = [e for e in ledger["entries"] if e["slide"] == nr]
         answer = m.group(2) + "\n" + "\n".join(line for line in body.split("\n") if not line.startswith("Quelle"))
         allowed = set().union(*(known(e) for e in own), *(numbers(a) for a in ledger["allow"].get(nr, [])))
-        for n in sorted(numbers(answer) - allowed):
+        for n in sorted(numbers(SLIDE_NAME.sub(" ", answer)) - allowed):
             found.append(f"fragenliste.md: {n} in {nr} stands in no entry of it")
         if not own:
             found.append(f"fragenliste.md: {nr} has no entry in the ledger")
@@ -396,6 +503,62 @@ def tools_html(root: Path) -> str:
     return "\n" + "\n".join(rows) + "\n"
 
 
+def rounds(root: Path, folder: str = ROUNDS) -> tuple[list[str], int, int, list[list[bool | None]]]:
+    """The answers of the three rounds as columns, in one order for all rounds: (positions, how many of them stood in
+    round 1, how many of those round 2 fills, per round and column filled / open / not judged). Filled is an answer
+    the author found correct, complete and useful. Round 3 counts only the answers that were incomplete in round 2."""
+    answers = [json.loads((root / folder / f"round-{n}/export.json").read_text(encoding="utf-8"))["answers"] for n in (1, 2, 3)]
+
+    def good(n: int, key: str) -> bool:
+        return all(answers[n][key][part] == "ja" for part in ("korrekt", "vollstaendig", "brauchbar"))
+
+    old = [k for k in answers[1] if k in answers[0]]
+    # what round 2 fills comes first, so that its open answers stand side by side next to the new ones
+    old.sort(key=lambda k: (not good(1, k), good(0, k) != good(1, k)))
+    columns = old + [k for k in answers[1] if k not in answers[0]]
+    again = {k for k in columns if answers[1][k]["vollstaendig"] != "ja"}
+
+    def state(n: int, key: str) -> bool | None:
+        return good(n, key) if key in answers[n] and (n < 2 or key in again) else None
+
+    return columns, len(old), sum(good(1, k) for k in old), [[state(n, k) for k in columns] for n in range(3)]
+
+
+def round_part(root: Path, number: int, part: str, folder: str = ROUNDS) -> list[tuple[int, bool]]:
+    """(column, filled) of one round: `alt` the answers of round 1, `neu` the new ones, `alle` both."""
+    _, old, _, states = rounds(root, folder)
+    first, last = {"alt": (0, old), "neu": (old, None), "alle": (0, None)}[part]
+    return [(i, v) for i, v in list(enumerate(states[number - 1]))[first:last] if v is not None]
+
+
+def round_counts(root: Path, number: int, part: str, folder: str = ROUNDS) -> list[int]:
+    drawn = round_part(root, number, part, folder)
+    return [sum(v for _, v in drawn), len(drawn)]
+
+
+def dots_svg(root: Path, entry: dict, group: dict) -> str:
+    """The dots of one entry. data-lage is, for `punkt`, x y per-row step-x step-y radius; for `strich`, x y per-row
+    step-x step-y width height; for `runde`, x step gap-before-the-open-ones gap-before-the-new-ones radius y."""
+    place, (full, most), shapes = [float(v) for v in group["place"].split()], entry["dots"], []
+
+    def look(on: bool) -> str:
+        return "voll" if on else "leer"
+
+    if group["form"] == "runde":
+        x, step, gap_open, gap_new, r, y = place
+        _, old, filled, _ = rounds(root, *entry["round"][2:])
+        for i, on in round_part(root, *entry["round"]):
+            at = x + r + i * step + gap_open * (i >= filled) + gap_new * (i >= old)
+            shapes.append(f'<circle class="{look(on)}" cx="{at:.1f}" cy="{y:g}" r="{r if on else r - 1.25:g}"/>')
+    for i in range(most if group["form"] in ("punkt", "strich") else 0):
+        x, y = place[0] + i % int(place[2]) * place[3], place[1] + i // int(place[2]) * place[4]
+        if group["form"] == "punkt":
+            shapes.append(f'<circle class="{look(i < full)}" cx="{x:.1f}" cy="{y:.1f}" r="{place[5] if i < full else place[5] - 1.25:g}"/>')
+        else:
+            shapes.append(f'<rect class="{look(i < full)}" x="{x:.1f}" y="{y:.1f}" width="{place[5]:g}" height="{place[6]:g}" rx="2"/>')
+    return "".join(shapes)
+
+
 def chapter(root: Path, nr: str) -> Path | None:
     return next(iter(sorted((root / "docs/architecture").glob(f"{int(nr):02d}-*.md"))), None)
 
@@ -413,6 +576,9 @@ def generated(root: Path, name: str, slide: dict, ledger: dict) -> str:
         return f'<a href="../{file}">{file}</a>' if (root / file).is_file() else file
     if name == "tools":
         return tools_html(root)
+    if name.startswith("punkte:"):
+        entry = next(e for e in ledger["entries"] if e["id"] == name[7:])
+        return dots_svg(root, entry, next(g for g in slide["dots"] if g["entry"] == name[7:]))
     if name.startswith("code:"):
         source = next(e for e in ledger["entries"] if e["id"] == name[5:])["sources"][0]
         return html.escape(f"{source['path']}, Zeilen {source['line']} bis {source.get('end', source['line'])}".replace(
@@ -427,7 +593,7 @@ def renewed(root: Path) -> tuple[str, str]:
     slides = {s["nr"]: s for s in Deck(text).slides}
     nr = ""
     out, at = [], 0
-    for m in re.finditer(rf'<section[^>]*\bdata-nr="(\w+)"|{GENERATED.pattern}', text, re.DOTALL):
+    for m in re.finditer(rf'<section[^>]*\bdata-nr="([\w.]+)"|{GENERATED.pattern}', text, re.DOTALL):
         if m.group(1):
             nr = m.group(1)
             continue
@@ -513,9 +679,13 @@ def main(arguments: list[str] | None = None) -> int:
         return 0
     slides = Deck((folder / "folien.html").read_text(encoding="utf-8")).slides
     found, changed = check_sources(root, ledger["entries"])
-    found += check_slides(slides, ledger)
+    found += check_slides(root, slides, ledger)
     found += check_script((folder / "drehbuch.md").read_text(encoding="utf-8"), slides, ledger)
     found += check_questions((folder / "fragenliste.md").read_text(encoding="utf-8"), ledger)
+    for name in ("drehbuch.md", "fragenliste.md"):
+        found += check_references(name, (folder / name).read_text(encoding="utf-8"), slides)
+    for slide in slides:
+        found += check_references(f"slide {slide['nr']}", slide["text"], slides)
     words, notes = check_words(root)
     found += words
     parts = check_generated(root, slides)

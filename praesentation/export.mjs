@@ -40,14 +40,26 @@ try {
     for (const slide of document.querySelectorAll("section.slide")) {
       const box = slide.getBoundingClientRect();
       const footer = slide.querySelector("footer")?.getBoundingClientRect().top ?? box.bottom - 15;
+      const name = (text) => text.trim().replace(/\s+/g, " ").slice(0, 50);
+      // text in a drawing: it stays inside the margins of its page and never lies on another text
+      const texts = [...slide.querySelectorAll("svg text")].map((t) => ({ says: name(t.textContent), at: t.getBoundingClientRect() }));
+      texts.forEach(({ says, at }, i) => {
+        if (at.left < box.left + 60 || at.right > box.right - 60 || at.top < box.top || at.bottom > footer) found.push(`Folie ${slide.dataset.nr}: «${says}» leaves the page`);
+        for (const other of texts.slice(i + 1)) {
+          const wide = Math.min(at.right, other.at.right) - Math.max(at.left, other.at.left);
+          const high = Math.min(at.bottom, other.at.bottom) - Math.max(at.top, other.at.top);
+          // a line box is about a fifth higher than its letters, above and below
+          if (wide > 1 && high > 0.4 * Math.min(at.height, other.at.height)) found.push(`Folie ${slide.dataset.nr}: «${says}» lies on «${other.says}»`);
+        }
+      });
       for (const element of slide.querySelectorAll("*")) {
-        if (element.closest("footer")) continue;
+        if (element.closest("footer") || element.closest("svg")) continue;
         const r = element.getBoundingClientRect();
         if (!r.width || !r.height) continue;
         const out = r.bottom > footer + 1 || r.right > box.right - 40 || r.left < box.left + 40 || r.top < box.top;
         const inside = element.scrollWidth > element.clientWidth + 1 && getComputedStyle(element).display !== "inline";
         if (out || inside) {
-          found.push(`Folie ${slide.dataset.nr}: <${element.tagName.toLowerCase()}> ${element.textContent.trim().slice(0, 50)} (bottom ${Math.round(r.bottom - box.top)}, right ${Math.round(r.right - box.left)})`);
+          found.push(`Folie ${slide.dataset.nr}: <${element.tagName.toLowerCase()}> ${name(element.textContent)} (bottom ${Math.round(r.bottom - box.top)}, right ${Math.round(r.right - box.left)})`);
           break;
         }
       }
