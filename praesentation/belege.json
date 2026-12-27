@@ -529,7 +529,7 @@
   {
    "id": "s7-agent",
    "slide": "7",
-   "text": "mehr Sätze, dieselbe Antwort",
+   "text": "Agent mit Claude sechs andere Fragen mehr Sätze, dieselbe Antwort",
    "sources": [
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -618,6 +618,12 @@
    "id": "s8-schwelle",
    "slide": "8",
    "text": "verlangt 0.6",
+   "bar": {
+    "values": [
+     "0.6"
+    ],
+    "most": "1"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -632,6 +638,13 @@
    "id": "s8-astra",
    "slide": "8",
    "text": "gemessen an mir 0.69",
+   "bar": {
+    "values": [
+     "0.69"
+    ],
+    "most": "1",
+    "label": "0.69"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -646,6 +659,13 @@
    "id": "s8-astra-fach",
    "slide": "8",
    "text": "gemessen an der Fachperson 0.36",
+   "bar": {
+    "values": [
+     "0.36"
+    ],
+    "most": "1",
+    "label": "0.36"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -666,6 +686,13 @@
    "id": "s8-carbon",
    "slide": "8",
    "text": "carbon 0.41",
+   "bar": {
+    "values": [
+     "0.41"
+    ],
+    "most": "1",
+    "label": "carbon"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -680,6 +707,13 @@
    "id": "s8-jev",
    "slide": "8",
    "text": "jev 0.26",
+   "bar": {
+    "values": [
+     "0.26"
+    ],
+    "most": "1",
+    "label": "jev"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -694,6 +728,13 @@
    "id": "s8-luna",
    "slide": "8",
    "text": "luna 0.13",
+   "bar": {
+    "values": [
+     "0.13"
+    ],
+    "most": "1",
+    "label": "luna"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -945,6 +986,12 @@
    "sources": [
     {
      "path": "docs/evidence/2026-12-26-product-answers/README.md",
+     "line": 3,
+     "quote": "«In der zweiten Runde fehlten bei zehn Antworten zwei Sätze des BAG.",
+     "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
+    },
+    {
+     "path": "docs/evidence/2026-12-26-product-answers/README.md",
      "line": 28,
      "quote": "| Runde 1, 20 Antworten | 19 von 20 | 16 von 20 | 14 von 20 |",
      "sha256": "b7477f13f16cb64fda3afb1dba773f7d774a617bc6bfa525d721f50e73a39301"
@@ -975,6 +1022,14 @@
    "id": "s10-m1",
    "slide": "10",
    "text": "Modell 1 2 0",
+   "bar": {
+    "values": [
+     "2",
+     "0"
+    ],
+    "most": "17",
+    "label": "Modell 1"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -993,6 +1048,14 @@
    "id": "s10-m2",
    "slide": "10",
    "text": "Modell 2 0 7",
+   "bar": {
+    "values": [
+     "0",
+     "7"
+    ],
+    "most": "17",
+    "label": "Modell 2"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1011,6 +1074,14 @@
    "id": "s10-m3",
    "slide": "10",
    "text": "Modell 3 1 10",
+   "bar": {
+    "values": [
+     "1",
+     "10"
+    ],
+    "most": "17",
+    "label": "Modell 3"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1074,6 +1145,20 @@
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 4,
      "quote": "counterparts, but the third finds none, and the rule fixed before the training asks for a gain in every seed.",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
+   "id": "s10-urteil",
+   "slide": "10",
+   "text": "Nicht entscheidbar: Zwei fanden mehr, das dritte nichts",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 3,
+     "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
      "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
     }
    ],
@@ -1148,7 +1233,7 @@
    "slide": "A1.1",
    "picture": "bilder/antwort.png",
    "picture_sha256": "e77c1146677967b3db4dad0cefd706c5dd0bdb74c17dfd29ed7707f90c5018f8",
-   "shows": "1368.00 4700.00 59.4 64.4 21.6 16.6 5.0 CHF 81 1. Juli 2026",
+   "shows": "1368.00 4700.00 59.4 64.4 21.6 16.6 5.0 CHF 81 1. Januar 2026 1. Juli 2026",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-reader-first.md",
@@ -1167,6 +1252,18 @@
      "line": 36,
      "quote": "| 1368.00 | Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF 81 pro Analyse: vorher 59.4 + 21.6, neu 64.4 + 16.6 Taxpunkte.",
      "sha256": "abb2567e1ecbb68a9d900f37f6d220ecb1dbae85d1705bd7a17329009c5cf61b"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-evidence-answer/approval-sheet.md",
+     "line": 285,
+     "quote": "- Karte: Taxpunkte 21.6 → 16.6 TP (Differenz -5.0 TP, berechnet). Quellen: Amtliche Änderung (PDF) vom 1. Juli 2026 S. 25, Analysenliste (PDF) vom 1. Januar 2026 S. 1377",
+     "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-evidence-answer/approval-sheet.md",
+     "line": 746,
+     "quote": "- Karte: Taxpunkte 59.4 → 64.4 TP (Differenz +5.0 TP, berechnet). Quellen: Amtliche Änderung (PDF) vom 1. Juli 2026 S. 11, Analysenliste (PDF) vom 1. Januar 2026 S. 320, Analysenliste (PDF) vom 1. Juli 2026 S. 320.",
+     "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
     }
    ],
    "reread_after": "freeze",
@@ -1332,7 +1429,7 @@
    "slide": "A1.3",
    "picture": "bilder/modellantwort-v02.png",
    "picture_sha256": "8b6b12c039189993ca6ffb73bb0b8ff28da09adb45b1d0a56fd3778bb6bedd1c",
-   "shows": "12 15 4700.00 1368.00 21.6 16.6 59.4 64.4 25 11 6",
+   "shows": "12 15 1 von 12 S. 7 1. Juli 2026 4700.00 1368.00 21.6 16.6 59.4 64.4 25 11 6",
    "sources": [
     {
      "path": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json",
@@ -1369,10 +1466,30 @@
      "line": 121,
      "quote": "### T14 · S. 6, Abschnitt 2.5",
      "sha256": "f594cf0644f0c7c63f83a9c07fd1c5dd08e4445ce9fdedd5b1217e2551f5680b"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json",
+     "line": 503,
+     "quote": "\"notice\": \"Die zweite Prüfung lieferte für 1 von 12 Aussagen kein verwertbares Ergebnis",
+     "sha256": "1e1d2a20e0326e322e2cc2988fedea5137c53c507615ae8960e8f2a73df8d0c9"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json",
+     "line": 234,
+     "end": 237,
+     "quote": "  {\n   \"passage_id\": \"2026-07-01/p7/s2.5/1\",\n   \"edition\": \"2026-07-01\",\n   \"page\": 7,",
+     "sha256": "1e1d2a20e0326e322e2cc2988fedea5137c53c507615ae8960e8f2a73df8d0c9"
+    },
+    {
+     "path": "docs/evidence/2026-12-20-agent-live/stored/runs/V02.json",
+     "line": 87,
+     "end": 89,
+     "quote": "\"text\": \"Die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.\",\n    \"citations\": [\n     \"2026-07-01/p7/s2.5/1\"",
+     "sha256": "1e1d2a20e0326e322e2cc2988fedea5137c53c507615ae8960e8f2a73df8d0c9"
     }
    ],
    "reread_after": "stable",
-   "note": "Die Aufnahme zeigt nur den Anfang der Antwort; Ziffern der Aufzählung und «Kommentar S. 7» stehen auf der Seite des gespeicherten Laufs."
+   "note": "Die Aufnahme zeigt nur den Anfang der Antwort; Die Ziffern der Aufzählung sind die der Seite."
   },
   {
    "id": "a21-zweite",
@@ -1561,6 +1678,13 @@
    "id": "a22-stichwort",
    "slide": "A2.2",
    "text": "nur Stichwörter 68 von 76",
+   "bar": {
+    "values": [
+     "68"
+    ],
+    "most": "76",
+    "label": "nur Stichwörter"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-25-search-questions/README.md",
@@ -1575,6 +1699,13 @@
    "id": "a22-heute",
    "slide": "A2.2",
    "text": "heutige Suche 73 von 76",
+   "bar": {
+    "values": [
+     "73"
+    ],
+    "most": "76",
+    "label": "heutige Suche"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-25-search-questions/README.md",
@@ -1589,6 +1720,13 @@
    "id": "a22-reranker",
    "slide": "A2.2",
    "text": "mit Reranker 74 von 76",
+   "bar": {
+    "values": [
+     "74"
+    ],
+    "most": "76",
+    "label": "mit Reranker"
+   },
    "sources": [
     {
      "path": "docs/evidence/2026-12-25-search-questions/README.md",
@@ -2673,6 +2811,20 @@
     "3": "Modellname Qwen3-4B",
     "4": "Modellname Qwen3-4B"
    },
+   "reread_after": "freeze"
+  },
+  {
+   "id": "a26-urteil",
+   "slide": "A2.6",
+   "text": "Nicht entscheidbar nach der vorher festgelegten Regel",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 3,
+     "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
    "reread_after": "freeze"
   },
   {
@@ -4005,7 +4157,7 @@
    "slide": "A3.2",
    "picture": "../docs/evidence/2026-12-24-section-reader/reason-panel-1006.00.webp",
    "picture_sha256": "7dc0c300f0d0b797dc53d80bb8f19cfd66855359eb02bdbe4af0312f6a9b5842",
-   "shows": "1006.00",
+   "shows": "1006.00 47.7 38.2 1. Juli 2026 CHF 10 CHF 5",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-section-reader.md",
@@ -4017,6 +4169,24 @@
      "path": "docs/evidence/2026-12-24-section-reader.md",
      "line": 44,
      "quote": "| «Grund (direkt)», main result | 8 | 3 of 8 | 10 | 3 of 10 |",
+     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
+    },
+    {
+     "path": "docs/evidence/human-ratings.md",
+     "line": 761,
+     "quote": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+     "sha256": "139877e05512d44fefaa80b6706fa401a9b3c871cbb91f82fb17f6ad949dfae9"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 146,
+     "quote": "| A06, ten tariff cuts | S3 «In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-",
+     "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
+    },
+    {
+     "path": "docs/evidence/2026-12-24-section-reader.md",
+     "line": 147,
+     "quote": "| A06, ten tariff cuts | S9 «Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht.»",
      "sha256": "991dba013075f8cdb07c6fc81a0667eb9fa9e40b7ff76f5e0258af7196ffc213"
     }
    ],
@@ -6356,6 +6526,12 @@
     },
     {
      "path": "docs/evidence/2026-12-14-local-answer-input.md",
+     "line": 772,
+     "quote": "Q3. It was then checked on four questions it was not built on, written down and committed before their",
+     "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
+    },
+    {
+     "path": "docs/evidence/2026-12-14-local-answer-input.md",
      "line": 774,
      "quote": "denials too (3 to 0), but added statements false in a detail (2 to 6): the separate check found what the",
      "sha256": "b5ff58b2b3abf591e48a9605d3e1410ffbd81021fca71c96fc98d9d5a085241f"
@@ -6398,6 +6574,12 @@
    "id": "f50",
    "slide": "F50",
    "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 3,
+     "quote": "**The result is «nicht entscheidbar» (not decidable):** two of the three V2 adapters find far more changes than their V1",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    },
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
      "line": 39,

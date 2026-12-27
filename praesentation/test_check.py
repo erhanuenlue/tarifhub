@@ -14,7 +14,9 @@ SLIDES = """<!DOCTYPE html><html lang="de"><head><title>T</title><style>.a{width
 <section class="slide" id="folie-1" data-nr="1" data-zeit="0:00-2:00" data-arc42="10">
 <h2>Suche</h2><p>Bei 73 von 76 Fragen, am 25.&nbsp;Dezember.</p>
 <svg viewBox="0 0 1280 456" role="img" aria-label="73 von 76"><g class="skala" data-null="100" data-voll="860" data-max="76">
-<rect class="balken" data-beleg="s1" data-wert="73" x="100" y="10" width="730" height="20"/><line data-beleg="s1" data-wert="38" x1="480" x2="480" y1="0" y2="40"/><circle data-beleg="s1" data-wert="76" cx="860" cy="5" r="3"/></g>
+<rect class="balken" data-beleg="s1" data-wert="73" x="100" y="10" width="730" height="20"/><line data-beleg="s1" data-wert="38" x1="480" x2="480" y1="0" y2="40"/><circle data-beleg="s1" data-wert="76" cx="860" cy="15" r="3"/>
+<text x="900" y="27">Suche eins</text><text x="900" y="207">Suche zwei 38</text>
+<rect class="balken" data-beleg="t1" data-wert="38" x="100" y="190" width="380" height="20"/></g>
 <g class="punkte" data-beleg="s1" data-form="punkt" data-lage="10 10 20 12 12 5"><!-- gen:punkte:s1 --><!-- /gen --></g>
 <g class="punkte" data-beleg="r1" data-form="runde" data-lage="10 20 8 40 8 100"><!-- gen:punkte:r1 --><!-- /gen --></g>
 <g class="punkte" data-beleg="r2" data-form="runde" data-lage="10 20 8 40 8 200"><!-- gen:punkte:r2 --><!-- /gen --></g>
@@ -95,7 +97,8 @@ def deck(tmp_path):
     ledger = {
         "allow": {"1": ["25. Dezember"]},
         "entries": [
-            {"id": "s1", "slide": "1", "text": "73 von 76 Fragen", "dots": [73, 76], "derived": {"38": "the half of 76"}, "sources": [source], "reread_after": "freeze"},
+            {"id": "s1", "slide": "1", "text": "73 von 76 Fragen", "dots": [73, 76], "bar": {"values": ["73", "38", "76"], "most": "76", "label": "Suche eins"}, "derived": {"38": "the half of 76"}, "sources": [source], "reread_after": "freeze"},
+            {"id": "t1", "slide": "1", "text": "Suche zwei 38", "bar": {"values": ["38"], "most": "76", "label": "Suche zwei"}, "derived": {"38": "the half of 76"}, "sources": [dict(source)], "reread_after": "freeze"},
             {"id": "r1", "slide": "1", "text": "1 von 2", "dots": [1, 2], "round": [1, "alt", "docs/r"], "derived": {"1": "x", "2": "x"}, "sources": [dict(source)], "reread_after": "freeze"},
             {"id": "r2", "slide": "1", "text": "1 von 1", "dots": [1, 1], "round": [2, "neu", "docs/r"], "derived": {"1": "x"}, "sources": [dict(source)], "reread_after": "freeze"},
             {"id": "b2", "slide": "2", "picture": "bilder/a.png", "picture_sha256": check.sha(tmp_path / "praesentation/bilder/a.png"), "shows": "73", "sources": [dict(source)], "reread_after": "freeze"},
@@ -142,8 +145,17 @@ def test_a_sound_deck_passes_and_prints_the_allow_list(deck, capsys):
         ("praesentation/folien.html", 'x="100" y="10"', 'x="120" y="10"', "s1"),
         ("praesentation/folien.html", 'x1="480" x2="480"', 'x1="500" x2="500"', "s1"),
         ("praesentation/folien.html", 'cx="860"', 'cx="800"', "s1"),
-        ("praesentation/folien.html", '<rect class="balken" data-beleg="s1"', '<rect class="balken" transform="scale(2)" data-beleg="s1"', "s1"),
+        ("praesentation/folien.html", '<rect class="balken" data-beleg="s1"', '<rect class="balken" transform="scale(2)" data-beleg="s1"', "transform"),
         ("praesentation/folien.html", '<rect class="balken" data-beleg="s1" data-wert="73"', '<rect class="balken"', "bar"),
+        # another number of the same source line, drawn at the right length for it
+        ("praesentation/folien.html", 'data-wert="73" x="100" y="10" width="730"', 'data-wert="76" x="100" y="10" width="760"', "s1"),
+        ("praesentation/folien.html", 'data-wert="38" x="100" y="190"', 'data-wert="38" x="100" y="40"', "t1"),
+        ("praesentation/folien.html", '<g class="skala"', '<g class="skala" transform="translate(70 0)"', "transform"),
+        ("praesentation/folien.html", '<svg viewBox', '<svg style="transform: scale(2)" viewBox', "transform"),
+        ("praesentation/folien.html", '<!-- gen:punkte:s1 -->', '<circle cx="1" cy="1" r="5"/><!-- gen:punkte:s1 -->', "s1"),
+        ("praesentation/folien.html", '<!-- gen:punkte:s1 -->', '<path d="M0 0h9"/><!-- gen:punkte:s1 -->', "s1"),
+        ("praesentation/folien.html", '<pre data-beleg="c2">', '<pre data-beleg="c2">b = 92</pre><pre data-beleg="c2">', "c2"),
+        ("praesentation/folien.html", 'aria-label="73 von 76"', 'aria-label="38 von 76"', "38 von 76"),
         ("praesentation/folien.html", '<circle class="voll"', '<circle class="leer"', "s1"),
         ("praesentation/folien.html", '<circle class="leer"', '<g class="x"', "s1"),
         ("praesentation/belege.json", '"dots": [73, 76]', '"dots": [72, 76]', "s1"),

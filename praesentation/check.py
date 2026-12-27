@@ -35,6 +35,7 @@ CUT = "…"
 NUMBER = re.compile(r"\d+(?:[.,:]\d+)*")
 SLIDE_NAME = re.compile(r"\bFolien? (\d+)")
 PAGE_NAME = re.compile(r"\bA\d(?:\.\d)?\b")
+PAIR = re.compile(r"\d+(?:\.\d+)? von \d+")
 GENERATED = re.compile(r"<!-- gen:([\w:.-]+) -->(.*?)<!-- /gen -->", re.DOTALL)
 TIMES = r"(\d+:\d\d) bis (\d+:\d\d)"
 PART = re.compile(rf"^## Folie ([\w.]+) · {TIMES} · (.+)$", re.MULTILINE)
@@ -104,13 +105,19 @@ class Deck(HTMLParser):
         if tag == "section" and "slide" in (a.get("class") or "").split():
             self.slide = {
                 "nr": a.get("data-nr", ""), "time": a.get("data-zeit", ""), "arc42": a.get("data-arc42", ""),
-                "text": "", "footer": "", "generated": "", "code": {}, "marks": [], "dots": [], "labels": [], "images": [], "wrong": [],
+                "text": "", "footer": "", "generated": "", "code": {}, "marks": [], "dots": [], "labels": [], "images": [], "wrong": [], "says": [],
             }
             self.slides.append(self.slide)
         if self.slide is not None:
             self.drawing(tag, a)
+            if "svg" in [*self.stack, tag] and ("transform" in a or "transform" in (a.get("style") or "")):
+                self.slide["wrong"].append(f"a transform moves <{tag}> of a drawing, the check of the places does not see that")
+            if tag == "text":
+                self.slide["says"].append([float(a.get("y", 0)), ""])
             if tag == "pre":
                 self.code = a.get("data-beleg") or ""
+                if self.code in self.slide["code"]:
+                    self.slide["wrong"].append(f"two excerpts name the entry {self.code}")
                 if self.code:
                     self.slide["code"][self.code] = ""
                 else:
@@ -139,7 +146,9 @@ class Deck(HTMLParser):
                 group = {"entry": a.get("data-beleg", ""), "form": a.get("data-form", ""), "place": a.get("data-lage", ""), "full": 0, "empty": 0}
                 self.slide["dots"].append(group)
             self.groups.append(group)
-        elif dots is not None and tag in ("circle", "rect"):
+        elif dots is not None:
+            if tag not in ("circle", "rect") or ("voll" in kinds) == ("leer" in kinds):
+                self.slide["wrong"].append(f"{dots['entry']}: a <{tag}> among its dots is neither full nor empty")
             dots["full"] += "voll" in kinds
             dots["empty"] += "leer" in kinds
         elif tag in ("rect", "line", "circle") and (scale is not None or "data-wert" in a):
@@ -166,6 +175,8 @@ class Deck(HTMLParser):
     def add(self, data):
         if self.slide is None or "style" in self.stack or "script" in self.stack:
             return
+        if "text" in self.stack:
+            self.slide["says"][-1][1] += data
         if self.code:
             self.slide["code"][self.code] += data
         elif self.generated:
@@ -263,6 +274,19 @@ def pattern(text: str) -> re.Pattern:
 def check_drawings(slide: dict, own: dict[str, dict]) -> list[str]:
     """Bars, lines and points sit where their value says, and every group of dots holds the count of its entry."""
     found, nr = list(slide["wrong"]), slide["nr"]
+    bars = {name: entry["bar"] for name, entry in own.items() if "bar" in entry}
+    drawn = {name: [m.get("data-wert") for m in slide["marks"] if m.get("data-beleg") == name] for name in own}
+
+    def away(centre: float, name: str) -> float:
+        """How far a bar or a point is from the label of an entry; the letters of a label stand above its base line."""
+        rows = [y - 8 for y, says in slide["says"] if bars[name].get("label") and bars[name]["label"] in squeeze(says)]
+        return min((abs(centre - y) for y in rows), default=float("inf"))
+
+    for name, bar in bars.items():
+        if sorted(drawn[name]) != sorted(bar["values"]):
+            found.append(f"{name}: drawn with {drawn[name]}, the ledger says {bar['values']}")
+        if missing := set(bar["values"]) - numbers(own[name].get("text", "")) - set(own[name].get("derived", {})):
+            found.append(f"{name}: its bar shows {', '.join(sorted(missing))}, its text does not")
     for mark in slide["marks"]:
         name, scale = mark.get("data-beleg", ""), mark["scale"]
         if name not in own or "data-wert" not in mark or scale is None:
@@ -270,8 +294,14 @@ def check_drawings(slide: dict, own: dict[str, dict]) -> list[str]:
             continue
         for n in {mark["data-wert"], scale["most"]} - known(own[name]) - {"1"}:
             found.append(f"the bar {name} is drawn with {n}, which its entry does not hold")
-        if "transform" in mark or "style" in mark:
-            found.append(f"the bar {name} is moved by a transform or a style")
+        if name not in bars or scale["most"] != bars[name]["most"]:
+            found.append(f"{name}: drawn on a scale up to {scale['most']}, the ledger says {bars.get(name, {}).get('most')}")
+            continue
+        if mark["tag"] != "line":
+            centre = float(mark["cy"]) if mark["tag"] == "circle" else float(mark["y"]) + float(mark["height"]) / 2
+            nearest = min((n for n in bars if bars[n].get("label")), key=lambda n: away(centre, n), default=name)
+            if away(centre, name) > away(centre, nearest) or away(centre, name) == float("inf"):
+                found.append(f"{name}: drawn in the row of {nearest}")
         at = scale["zero"] + float(mark["data-wert"]) / float(scale["most"]) * (scale["full_at"] - scale["zero"])
         if mark["tag"] == "rect":
             spots = {scale["zero"]: float(mark["x"]), at: float(mark["x"]) + float(mark["width"])}
@@ -332,9 +362,12 @@ def check_slides(root: Path, slides: list[dict], ledger: dict) -> list[str]:
                 found.append(f"{entry['id']}: {src} is not the picture its entry was read from")
             elif missing := numbers(entry.get("shows", "")) - known(entry):
                 found.append(f"{entry['id']}: the picture shows {', '.join(sorted(missing))}, which no source of it holds")
-        spoken_of = set().union(*(known(e) for e in own), *(numbers(a) for a in ledger["allow"].get(nr, [])))
+        shown = [squeeze(t) for t in [*(e.get("text") or "" for e in own), *ledger["allow"].get(nr, [])]]
         for label in slide["labels"]:
-            found += [f"slide {nr}: {n} stands in a description and in no entry: {label[:70]!r}" for n in sorted(numbers(label) - spoken_of)]
+            # a description says what the slide shows, not another number of the same source
+            strange = numbers(label) - set().union(*map(numbers, shown))
+            strange |= {pair for pair in PAIR.findall(squeeze(label)) if not any(pattern(pair).search(t) for t in shown)}
+            found += [f"slide {nr}: {n} stands in a description and in no text of the slide: {label[:70]!r}" for n in sorted(strange)]
         for allowed in ledger["allow"].get(nr, []):
             if not pattern(allowed).search(text):
                 found.append(f"slide {nr}: allowed but not there: {allowed!r}")
