@@ -42,7 +42,7 @@ The author set the goals and constraints, took the decisions in `docs/adr/` and 
 │                                        diagrams/, img/, agents/, brand/
 ├─ notebooks/z6-change-analyst/  NEW     the executed notebook: cost, tokens, latency, traces, Z4 and Z5
 ├─ praesentation/             NEW        slides of the final presentation (PDF), their source, speaking notes, questions
-├─ scripts/                   EXTENDED   analyst starts the Change Analyst (new); three helpers for the tariff database
+├─ scripts/                   INHERITED  three helpers for the tariff database; NEW: analyst, which starts the Change Analyst
 ├─ services/
 │  ├─ ingestion/              EXTENDED   import and freeze; new: import of dated editions, comparison of two editions
 │  ├─ serving/                INHERITED  read API (REST, FHIR R4) and semantic search over the tariff records
@@ -138,7 +138,7 @@ Both real routes need this once:
    brew services start ollama
    ```
 
-   This check has to print a version. Without a running Ollama the models cannot be fetched, and an import ends as partial.
+   This check has to print a version. Without a running Ollama the models cannot be fetched, and an import ends as «teilweise».
 
    ```bash
    curl -fsS http://127.0.0.1:11434/api/version
@@ -165,7 +165,7 @@ Both real routes need this once:
 
 **Memory and download.** Measured on a MacBook Pro with M1 Pro and 32 GB; a smaller machine was not tested. The API holds about 3.8 GB for its search model, and the local language model needs its own memory beside it. To download are 2.5 GB and 6.6 GB for the two Ollama models, 2.1 GB for the search model (multilingual-e5-large), and the packages of Python and Node.js (about 0.8 GB and 0.5 GB on the disk). The BAG originals are 24 MB. The folder handed in already holds the seven files the product reads, so only a handbook of 0.5 MB is fetched; a clone from GitHub fetches all eight.
 
-**Other systems.** On Ubuntu 24.04 (x86_64) these parts ran: mock mode, the download, the import of January, the API with the stored runs, and the notebook. The search model, the import of July and the answers of a model were not tried there; for poppler replace `osx-arm64` by `linux-64`. On Windows nothing was tried: mock mode needs only Node.js, and the API needs WSL 2 with this folder inside its Linux file system. The LoRA experiment needs a Mac with Apple silicon.
+**Other systems.** On Ubuntu 24.04 (x86_64) these parts ran: mock mode, the download, the import of January, the API with the stored runs, and the notebook. The search model, the import of July and the answers of a model were not tried there; for poppler replace `osx-arm64` by `linux-64`. On Windows nothing was tried: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` first), and the API needs WSL 2 with this folder inside its Linux file system. The LoRA experiment needs a Mac with Apple silicon.
 
 ### Local route: no key, no cost
 
@@ -212,7 +212,7 @@ TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=25 scripts/analyst -
 - **Do not set it much lower.** Before it asks, the comparison arm sets aside the worst case of one attempt, USD 4.4352. With less left it refuses every question.
 - **Keep the value.** The cost books remember the first limit. With another one no model is asked, and the page says «Kostengrenze geändert, die Kostenbücher gelten noch für die alte». For another limit name a new folder as well: `TARIFHUB_ANALYST_BOOKS=$HOME/.local/share/tarifhub/books-2`.
 
-The checks by OpenAI are paid too and are not under this limit. Without a key, or with a limit of 0, a question to the model ends with «Claude nicht freigegeben», and the answer built by code still works.
+The checks by OpenAI are paid too and are not under this limit. To use them on the local route, start with `scripts/analyst --env-file .env start`. Without the key for Claude, or with a limit of 0, the comparison arm answers «Claude nicht freigegeben»; the answer built by code still works.
 
 Every step with its measured times, updates, other local models and all settings: [commands of the Change Analyst](docs/agents/change-analyst.md#start) and [environment variables](docs/agents/environment.md).
 
@@ -269,7 +269,7 @@ On the product page ([ADR-037](docs/adr/037-evidence-answer.md)):
 
 [![Two panels for four judge models. Agreement with the author's ratings of 20 answers, Cohen's kappa: 0.69 for gpt-6.2-astra, 0.41, 0.26 and 0.13 for the others, with the limit at 0.6. Answers with a planted error that a judge accepted at least in part: 2 of 20, 0 of 17, 4 of 20 and 4 of 20](docs/diagrams/measurement-judges.svg)](docs/evidence/2026-12-11-z4-primary-run.md)
 
-In the evaluation Z4 a model answered 20 frozen questions in three variants, and four other models judged the answers. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. More charts stand in [chapter 10](docs/architecture/10-quality-and-evaluation.md).
+In the evaluation Z4 a model answered 20 frozen questions in three variants, and four other models judged the answers. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45 (agreement beyond chance; 1 is full agreement). More charts stand in [chapter 10](docs/architecture/10-quality-and-evaluation.md).
 
 A LoRA fine-tuning experiment on the local model (ADR-034, evidence on data set [V1](docs/evidence/2026-12-03-z3-change-extractor.md) and on the hand-corrected [V2](docs/evidence/2026-12-23-z3-dataset-v2.md)) and an OCR diagnostic are not part of the product path.
 
@@ -306,7 +306,7 @@ The skipped Python tests need a PostgreSQL server; the skipped browser tests com
 
 **What the results mean for using the page.** On the product page a second program checked the values, the wording and the places of all 174 answers. Whether an answer is complete and useful was judged on a chosen sample only, by the author, so read the original where it matters. On the comparison arm a shown statement can go further than its source. The weakest results are the reasons the import links to a change (3 of 8 confirmed), the second check on the local route, which misses one of its rules, and the agent, which found more passages but changed no answer.
 
-Each row has its own cases and is not added to another. Most evidence pages of the product are in German.
+Each row has its own cases and is not added to another. luna, astra, jev and carbon are short for the judge models named under [Models used](#models-used). Many evidence pages are in German.
 
 | What, and where it runs | Measured on | Result | Limit | Page |
 |---|---|---|---|---|
@@ -321,7 +321,7 @@ Each row has its own cases and is not added to another. Most evidence pages of t
 | «Modell ordnet» | three blind comparisons with the fixed order | the model's order read better in 2 of 3, the fixed one in 1; a usable order came in 4 of 6 requests, with Claude in 3 of 3 and with the local model in 1 of 3 | one rater, who ticked in 2 of the 3 that one version looked familiar; the fixed order stays the default | [evidence](docs/evidence/2026-12-26-model-order/README.md) |
 | Time of a look-up | twelve tasks, six by hand and six on the product page, one person, who built it | less time with TarifHub in five of six pairs; all twelve answers right | single times only; a first run was discarded after its times were seen | [evidence](docs/evidence/2026-12-26-lookup-time.md) |
 | **Search and import** | | | | |
-| Phase 2, retrieval | Recall@5 and MRR@5 of BM25, dense (e5) and hybrid, on 8 development cases; Recall@5 counts the six with evidence | hybrid with edition filter: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 after one correction | the same cases had led to the correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
+| Phase 2, retrieval | Recall@5 and MRR@5 of BM25, dense (e5) and hybrid, on 8 development cases; Recall@5, the share of the evidence among the first five hits, counts the six with evidence; MRR@5 says how far up the first hit stands | hybrid with edition filter: Recall@5 0.667 → 0.833, MRR@5 0.667 → 0.722 after one correction | the same cases had led to the correction | [retrieval](docs/evidence/2026-11-14-commentary-retrieval.md), [generation](docs/evidence/2026-11-15-commentary-generation.md) |
 | Search, second measurement | 76 questions in 39 sections of six commentaries, frozen before the first search; a question counts only when every sentence the author marked is found | among the first five and the first ten hits: keywords alone 68 and 73, today's search 73 and 74, with a reranker 74 and 74. By the rule fixed before, none is clearly better, so the search stays | today's search left only three questions open, so none could have become clearly better; every question began as a model's text; one rater; measures the finding, not the answer | [evidence](docs/evidence/2026-12-25-search-questions/README.md) |
 | What the simple search alone would show | the 1117 approved sentences of the 174 answers | 521 were among its first ten passages, 596 were not; that is why approvals and not the search decide what is shown | 528 of the 596 are the same four sentences at 132 positions, no independent cases | [evidence](docs/evidence/2026-12-25-second-round-fixes.md) |
 | Section reader of the import, local model | ten changes, judged by the author | as a reason it shows 8 sentences, 3 confirmed, and 3 of the 10 reasons the author found; as a description 7 of 9 and 7 of 10 | one rater, not blinded; shown on the comparison arm as «Grund laut Modell», not used by the product page | [evidence](docs/evidence/2026-12-24-section-reader.md) |
@@ -337,8 +337,8 @@ Each row has its own cases and is not added to another. Most evidence pages of t
 | **Research runs, not the product** | | | | |
 | Phase 3, agent | fixed top 5, fixed top 10 and the evidence agent on 6 frozen cases, rated blind | overall "yes": agent 5 of 5, top 10 4 of 5, top 5 3 of 5 | one run per cell, one rater; the sixth case is reported apart | [comparison](docs/evidence/2026-11-21-phase3-E-comparison.md), ADR-026 |
 | Phase 4, coverage | an explicit coverage decision of the agent, one live repetition over 19 cases | three conditions solve 18 of 19 each | the planned main result was not demonstrated, closed as exploratory | [offline](docs/evidence/2026-11-25-phase4-coverage-decision-offline.md), [books](docs/evidence/2026-11-26-phase4-repetition-books-offline.md), ADR-027, ADR-028 |
-| Z3, LoRA extractor | base model against three LoRA seeds (exploratory), 17 development gold entries; data set V1 with 132 derived labels, V2 with the 129 the author kept after checking them all | V1: the three seeds find 2, 0 and 1 of 17; V2: 0, 7 and 10 of 17; the base model 0 under the frozen contract. V2 against V1 by the rule frozen before the training: not decidable, because one seed got worse. H2 is not decidable on this material | development sentences only | [V1](docs/evidence/2026-12-03-z3-change-extractor.md), [V2](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034 |
-| Z4 and Z5, judges | three answer variants on unseen material, scored by four judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, 0.36 against the second person, no `ja` to 20 planted errors); by its verdicts B 19, A 18, C 16 `ja` of 20 | no demonstrated difference (judges measured against one rater, 20 answers, five families; a second person gave the same verdict on 14 of the 20, kappa 0.45) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
+| Z3, LoRA extractor | base model against three LoRA seeds (exploratory), 17 development gold entries; data set V1 with 132 derived labels, V2 with the 129 the author kept after checking them all | V1: the three seeds find 2, 0 and 1 of 17; V2: 0, 7 and 10 of 17; the base model 0 under the frozen contract. V2 against V1 by the rule frozen before the training: not decidable, because one seed got worse. H2 is not decidable on this material | development sentences only; H2 is the hypothesis that a trained adapter extracts better than the base model | [V1](docs/evidence/2026-12-03-z3-change-extractor.md), [V2](docs/evidence/2026-12-23-z3-dataset-v2.md), ADR-034 |
+| Z4 and Z5, judges | three answer variants on 20 frozen questions, scored by four judges against a human reference | run on 9 to 11 December 2026: only `gpt-6.2-astra` meets the thresholds (kappa 0.69 against the human reference, 0.36 against the second person, no `ja` to 20 planted errors); by its verdicts B 19, A 18, C 16 `ja` of 20 | no demonstrated difference (judges measured against one rater, 20 answers, five families; a second person gave the same verdict on 14 of the 20, kappa 0.45) | [evidence](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md), [plan](tools/commentary_rag/z4/README.md), ADR-036 |
 | Z6, operation | cost, tokens, latency and traces of the Change Analyst, with Z4 and Z5; four runs of 26 December call by call | executed notebook with its data; every output names its origin and exact model | the four runs compare no routes | [notebook](notebooks/z6-change-analyst/README.md), [four runs](docs/evidence/2026-12-26-model-traces/README.md) |
 
 These are observations on a few cases checked by one person, 40 answers of Z4 also by a second, not estimates for other questions. The author's own ratings, with one entry by the specialist, stand in the [inventory of ratings](docs/evidence/human-ratings.md) (German).
