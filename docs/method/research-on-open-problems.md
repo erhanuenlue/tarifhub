@@ -1,5 +1,11 @@
 # Research on the open problems
 
+<!-- page-navigation-top:start -->
+
+Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md)
+
+<!-- page-navigation-top:end -->
+
 **The research gave no reason to change the product.** Both models confirm three decisions already taken. The research also found one training setting that the documentation had not named, and showed which limits a reader should know. This page says which problems were researched, who said what, which sources were checked in the original, what was decided and what stays open. State on 23 December 2026. What has happened since stands under [Since then](#since-then).
 
 Five labels keep the kinds of statement apart:
@@ -53,7 +59,7 @@ The prompts asked for research and proposals. They contained no protected or fro
 **Checked source.**
 
 - The weighting was recomputed from the training targets. At the deciding position of version 1, the 11 empty answers together pull 1.84 times as hard as the 55 others. In version 2, 8 empty answers pull 1.28 times as hard as 57 others. This is a calculation, not a training run.
-- Gemini's three sentences were not removed. Their labels were corrected and now carry a change. More than that changed: 44 of the 65 sentences that both versions share have another target, so the jump cannot be traced to one of these changes.
+- Gemini's three sentences were not removed. Their labels were corrected and now carry a change. More than that changed: 43 of the 64 training sentences whose text is the same in both versions have another target, so the jump cannot be traced to one of these changes.
 - The missing correction is real, and it concerns both versions. `tools/commentary_rag/extractor_mlx.py` calls the Adam optimiser with the learning rate only, and MLX 0.32.5 leaves the bias correction off unless it is asked for. By the formula and with the same gradients, the updates are up to about 6.6 times larger than with it (step 12) and still about 2.4 times larger at the end of the training. A study on BERT found that short training without the correction often fails [1]. That was another model and another task, and in its failed runs the training error stood still, while ours fell.
 - Quotes do work better than character positions in two recent studies, one of them after LoRA training of small models [2, 3].
 - One study sees LoRA ahead of examples in the prompt from about 50 training sentences on average, and reliably from 100 for a model of our size [4]. That speaks partly against Gemini's proposal.
@@ -141,7 +147,7 @@ Both causes fit the results. Neither has been tested, so neither is a finding.
 
 **The problem.** The product shows only approved sentences. If an important sentence never reaches the approval list, nothing in the product points to it. The approved explanations cover four positions, while the edition of July 2026 affects 174 ([complete passages](../evidence/2026-12-15-passages.md)).
 
-**Measured.** On 21 December Erhan found 6 of 6 answers useful but only 3 of 6 complete ([search ways](../evidence/2026-12-21-search-ways/README.md)). Two causes came to light. For three sentences the approval list offered no fitting role ([missing sentences](../evidence/2026-12-22-missing-sentences.md)). And six full sentences of one section and eleven of twenty of another had never been put before him. The figures are those of 21 December. Later ratings of the changed answers are in the [human ratings](../evidence/human-ratings.md), entries 22, 23 and 26 to 28. On 23 December he found the answers on 1368.00 and on the pair 4700.00 and 1368.00 complete but not useful (entry 27). After the page had been rearranged so that the result comes first, he found both complete and useful (entry 28, [reader first](../evidence/2026-12-23-reader-first.md)). He knew the change when he judged, so this is no independent measurement.
+**Measured.** On 21 December Erhan found 6 of 6 answers useful but only 3 of 6 complete ([search ways](../evidence/2026-12-21-search-ways/README.md)). Two causes came to light. For three sentences the approval list offered no fitting role ([missing sentences](../evidence/2026-12-22-missing-sentences.md)). And six full sentences of section 2.4 had never been put before him. Of the twenty full sentences of section 2.5, eleven had never been put before him for 1368.00; three of the eleven were already on the sheet for 4700.00. The figures are those of 21 December. Later ratings of the changed answers are in the [human ratings](../evidence/human-ratings.md), entries 22, 23 and 26 to 28. On 23 December he found the answers on 1368.00 and on the pair 4700.00 and 1368.00 complete but not useful (entry 27). After the page had been rearranged so that the result comes first, he found both complete and useful (entry 28, [reader first](../evidence/2026-12-23-reader-first.md)). He knew the change when he judged, so this is no independent measurement.
 
 **Models say.** Both draw the same conclusion: go through the whole section, not through a list of suggestions, and say in the product what was read. Both reject a statistical estimate of what is missing, because almost everything would have to be read for it. For 174 positions GPT estimates about 25 hours of approval work and Gemini 3 to 5.5 hours. Both figures are estimates by the models, not measurements.
 
@@ -207,3 +213,9 @@ The local model is another one since 24 December, Qwen3.5-9B. The local results 
 | 15 | Anthony, Salehzadeh Nobari (2026), [Finite-Sample Coverage Audits for High-Recall Candidate Generation](https://arxiv.org/abs/2607.21480) | what a list cannot show | arXiv check |
 
 The two software statements in section 1 were read in the source code: mlx-lm 0.32.2 for the averaging over the answer and MLX 0.32.5 for the default of the bias correction.
+
+<!-- page-navigation-end:start -->
+
+Previous: [Changes since the interim reports](changes-since-interim-reports.md) · [Contents](../index.md)
+
+<!-- page-navigation-end:end -->

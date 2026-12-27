@@ -16,9 +16,7 @@ order is worked out by hand from the construction below, never by calling the ra
 * January: a(7) b(3) c(0) d(0), dense in the same order, so hybrid a b c d. January's best
   passage would rank first in any search that let it in, so a missing edition filter shows.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev \\
-        python -m pytest tools/commentary_rag -q
+    scripts/analyst python -m pytest tools/commentary_rag -q
 """
 
 from __future__ import annotations

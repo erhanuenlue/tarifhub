@@ -5,7 +5,7 @@ arc42 §10) would otherwise erode one undocumented route at a time. New routes f
 here until they carry both fields.
 
 This file also pins the committed static schema (``services/serving/openapi.json``,
-referenced from arc42 §5/§8) against the freshly generated one, so the grader-visible
+referenced from arc42 §5/§8) against the freshly generated one, so the committed
 export cannot drift from the code.
 """
 
@@ -74,7 +74,7 @@ def test_every_route_has_response_model():
 def test_committed_openapi_matches_generated():
     """The committed static schema must equal ``app.openapi()``.
 
-    ``services/serving/openapi.json`` is the grader-visible API contract. FastAPI
+    ``services/serving/openapi.json`` is the published API contract. FastAPI
     generates the schema deterministically from the routes and response models, so any
     real API change (or a FastAPI/Pydantic bump that reshapes the document) makes this
     test fail until the file is regenerated. Regenerate from ``services/serving`` with::

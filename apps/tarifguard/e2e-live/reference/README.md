@@ -108,7 +108,7 @@ None of the seven is in the reading of the row.
    sources of the last stage's COPY, the lock's module, the pinned manifests), not among the
    other files of a copied folder (narrowed, and asserted by a test).
 
-The evidence page (`docs/evidence/2026-12-06-change-analyst-4700-real.md`, «The limits this round
+The evidence page (`docs/evidence/2026-12-06-change-analyst-4700-real.md`, on GitHub only, «The limits this round
 leaves stated» and «The correction of T1 to T3») holds the findings as the reviewer wrote them
 and what the tests of the correction show.
 

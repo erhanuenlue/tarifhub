@@ -1,5 +1,11 @@
 # ADR-028: Phase 4 books: a separate cap, the repetition in the identity, admission by case
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-029: A change brief joins the deterministic edition comparison with verified BAG sources, without a model](029-change-brief.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted (decided by Erhan on 2026-11-26; its operational fixes approved by him on 2026-11-27 and 2026-11-28; implemented and tested offline, rehearsed with a simulated provider; used live once for repetition 1 on 2026-11-29, on his separate authorisation of that run) · Date: 2026-11-26, amended 2026-11-27 and 2026-11-28 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -24,3 +30,9 @@ Phase 4 gets its own books: `results/phase4-ledger.jsonl` beside the Phase 2 and
 
 ## Decision status
 Accepted by Erhan on 2026-11-26 for one exploratory repetition; implemented and tested offline and rehearsed with a simulated provider. On 2026-11-27 Erhan approved the operational fixes for the open points of the third independent review round: the time-budget pin and the first reservation written as one event after the request is saved, the output tag claimed exclusively by both comparison designs before the model loads (with an unused claim given back only by its owner), and the confirmed sends of an aborted Phase 4 cell kept at the runner and scored as run and unsuccessful. On 2026-11-28 he confirmed the parts of that fix beyond the runner layer, narrowly for recovering what an aborted cell observed: the cell's record carried on the unchanged error of the shared `evidence_agent.run_case`, raised where it was before, and the scorer's reading of aborted records; the error, B's and C's requests and behaviour, D's frozen contract and the scoring rules stay unchanged. The same day he had the three points the sixth review round left open fixed test-first: D's coverage decision for a call an interruption cut off during ranking is kept and counted in its diagnostics only, a send counts only when the saved response is the complete one, and a deadline ending stays the cell's ending after its last booking was released unsent, when readable books hold that release. The same day he had the ninth review round's points fixed as well, test-first: a send the run proves survives a Phase 4 ledger missing when the run recovers (accounting unknown), while a missing ledger alone proves nothing, and three statements were corrected (a call can itself prove its send; the uncertainty and an overage can arise on different calls; the scorer's aborted subtotal counts only cells with a proven send). After the tenth review the books' recovery reader reports a ledger that is not there in the same read, so the recovery observes the ledger once, and two more statements were qualified (a restart cannot send or book a cell twice while the books hold its booking; a deadline ending after the cell's last booking was released unsent is kept only when readable books hold that release, while a cell whose every recorded call is proven keeps its recorded ending). The USD 40 limit is a technical cap of the books: approving it, or these fixes, authorizes no expenditure. A live run needs his separate decision. He took that decision on 2026-11-29 for repetition 1 only: it ran once (19 of 19 cases, 76 calls, each settled from usage within its reservation, USD 11.77676 booked, nothing outstanding), and its ledger and public record are committed (`676c7d3`). The same day he closed Phase 4 for this case set; no further run is authorised.
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-029: A change brief joins the deterministic edition comparison with verified BAG sources, without a model](029-change-brief.md)
+
+<!-- page-navigation-end:end -->

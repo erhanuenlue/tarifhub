@@ -18,9 +18,7 @@ Every document here is synthetic, the synthetic split of test_holdout is in forc
 refusal is checked through the product's own paths (the original-file route, the brief, the
 agent run, provisioning) with the watch of test_holdout and a permitted control seen opened.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout_trust.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout_trust.py -q
 """
 
 from __future__ import annotations

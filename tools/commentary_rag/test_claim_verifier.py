@@ -2,7 +2,7 @@
 
 The statements are verbatim from the run records the local model comparison of 13 and 14 December
 2026 published (PR #174, results.json, statement IDs in the comments) and from the 12 December
-Docker run (``test_answer_check``); the passages and positions are the hand-read fixtures of
+run of the standalone installation (``test_answer_check``); the passages and positions are the hand-read fixtures of
 ``test_product_evidence``. No judge is called: each test gives the verifier a stand-in judge whose
 answers are written here, or a transport answered by ``httpx.MockTransport``.
 """
@@ -78,7 +78,7 @@ def test_the_switch_off_configures_no_judge_even_with_keys():
 
 # The six statements of PR #174 that deny the documented link of 4700.00 and 1368.00 (Qwen3-4B,
 # all under missing_evidence, all false: passage 2026-07-01/p6/s2.5/5 states the link) and the
-# Docker sentence of 12 December 2026 (run ca-20261212T183801Z-8c0177df, missing evidence 0).
+# sentence of the standalone installation of 12 December 2026 (run ca-20261212T183801Z-8c0177df, missing evidence 0).
 DENIALS = {
     "cd9863": "Verknüpfung zwischen der Reduktion der Auftragstaxe und der Erhöhung des Tarifs für "
     "Position 1368.00 in Bezug auf die Gesamtkosten des Neugeborenen-Screenings",
@@ -99,7 +99,7 @@ DENIALS = {
     "3166af": "Es fehlt eine Erklärung, warum die Position 1368.00 trotz der Reduktion der "
     "Auftragstaxe erhöht wird, obwohl die Begründung in der Passage nur als plausibel beschrieben "
     "wird und nicht als vollständig nachvollziehbar oder quantifizierbar dargestellt wird.",
-    "docker": "Der dokumentierte Zusammenhang zwischen den Änderungen bei Positionen 4700.00 und "
+    "8c0177": "Der dokumentierte Zusammenhang zwischen den Änderungen bei Positionen 4700.00 und "
     "1368.00 wird nur indirekt durch die Begründung in der Passage 2026-07-01/p6/s2.5/5 erklärt, "
     "aber keine explizite Verknüpfung zwischen den beiden Positionen wird direkt dargelegt.",
 }
@@ -138,7 +138,7 @@ def _states_the_link(item, group) -> str:
     return "contradicts" if group == (S25_5,) else "supports"
 
 
-def test_the_six_native_denials_and_the_docker_sentence_pass_the_code_check_of_one_position():
+def test_the_six_native_denials_and_the_standalone_sentence_pass_the_code_check_of_one_position():
     answer = _missing(*DENIALS.values())
 
     code = pe.verify(answer, [AUFTRAGSTAXE], RECORDS, SUPPLIED, EXCERPTS, earlier="2026-01-01")
@@ -170,7 +170,7 @@ def test_a_good_judge_withholds_every_denial_the_passage_states_with_the_passage
 
 
 def test_a_statement_the_code_check_withheld_is_not_put_to_the_judges():
-    # with two positions the code check withholds the Docker sentence itself (relationship)
+    # with two positions the code check withholds the standalone sentence itself (relationship)
     answer = _missing(*DENIALS.values())
     positions = [AUFTRAGSTAXE, SCREENING]
     code = pe.verify(answer, positions, RECORDS, SUPPLIED, EXCERPTS, earlier="2026-01-01")
@@ -588,7 +588,7 @@ def test_astra_s_one_verdict_per_statement_decides_a_missing_evidence_entry():
 
 
 def test_an_answer_the_code_check_withheld_whole_is_not_put_to_the_judges():
-    answer = _missing(DENIALS["docker"])
+    answer = _missing(DENIALS["8c0177"])
     positions = [AUFTRAGSTAXE, SCREENING]
     code = pe.verify(answer, positions, RECORDS, SUPPLIED, EXCERPTS, earlier="2026-01-01")
     judge = Oracle("luna", _states_the_link)

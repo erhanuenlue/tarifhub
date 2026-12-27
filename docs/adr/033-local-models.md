@@ -1,5 +1,11 @@
 # ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-032: Intake parser routing: text layer and geometry rule for native pages, Docling with RapidOCR for raster pages, every reading checked against the workbook](032-intake-parser-routing.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-034: The change extractor is an experiment outside the value path, trained and served locally](034-change-extractor.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted, with the limits below (2026-12-24: the local route's agent, model order and comparison path ask `qwen3.5:9b-q4_K_M`; Qwen3-4B-Instruct-2507 stays the section reader of every import and the base of the LoRA experiment, see the last addendum. 2026-12-19: Qwen3-4B-Instruct-2507 is in use as the local route's default model and as the section reader of every import; its evidence is eight development sentences, the comparison of larger tags is a development measurement, and the capped Claude reference run of the Decision is not recorded; until 2026-12-19 the status read Proposed) · Date: 2026-12-02, status 2026-12-24 · Decider: Erhan (+ analysis by a coding agent)*
 
 *Amended 2026-12-27: the parts on the standalone installation describe its native form since 13 Dec 2026, with the store in a SQLite file; the earlier packaging was removed that day (#173).*
@@ -40,3 +46,9 @@ We do not pursue Apertus-8B-Instruct-2509.
 *2026-12-27: The two model routes. Erhan decided on 2026-12-12 that the agent's live and main path is the Claude API with `claude-opus-5-5` and that the local model, then Qwen3-4B, stays a documented offline option ([record of 2026-12-13](../evidence/2026-12-13-demo-claude-runs.md)). The live demo therefore uses the Claude API route, and the local model is the second route. The software starts on the local route when nothing is set, because that route needs no key. Since 2026-12-20 no model writes the answer on the product page, on either route ([ADR-037](037-evidence-answer.md)). The limits above stand: the capped Claude reference run is not recorded, and this note does not claim that one route answers better than the other.*
 
 *2026-12-27: one correction. The freeze record `extractor_h2_freeze.json` pins the metric and test scripts, the prompt, the template and the family split, but no hash of the model: a changed prompt or template shows there, a changed model does not. Since 2026-12-23 `extractor_v2_freeze.json` pins the base model by revision and SHA-256. Three of the 45 statements judged on 2026-12-24 also stand, word for word and with the same citations, in answers of Qwen3-4B; that is no comparison of the two models ([evidence](../evidence/2026-12-24-local-model-switch.md)).*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-032: Intake parser routing: text layer and geometry rule for native pages, Docling with RapidOCR for raster pages, every reading checked against the workbook](032-intake-parser-routing.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-034: The change extractor is an experiment outside the value path, trained and served locally](034-change-extractor.md)
+
+<!-- page-navigation-end:end -->
