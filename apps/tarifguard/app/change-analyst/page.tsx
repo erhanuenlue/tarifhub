@@ -12,6 +12,7 @@ import { ListNotices } from "@/components/analyst/ListNotices";
 import { OrderView } from "@/components/analyst/OrderView";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
 import { ReadingNotesView } from "@/components/analyst/ReadingNotesView";
+import { WhoWrites } from "@/components/analyst/WhoWrites";
 import { type ComparisonInfo, longDate } from "@/lib/analyst";
 import { type GeneralChange, type ListCheck, notComparedAll, parseListCheck } from "@/lib/list-check";
 import { parseReadingNotes, type ReadingNotes } from "@/lib/reading-notes";
@@ -469,6 +470,7 @@ export default function ChangeAnalystPage() {
 
       {answer ? (
         <div ref={result} className="scroll-mt-4 space-y-2">
+          <WhoWrites agent={facts ?? (asked === "agent" && phase === "searching" ? "waiting" : null)} />
           <OrderView facts={order} />
         </div>
       ) : null}

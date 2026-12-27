@@ -242,6 +242,72 @@ async function ask(pending: Pending[], selection: string, first: RecordedAnswer)
   await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
 }
 
+const CODE =
+  "Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG. Ein Taxpunkt (TP) ist ein Franken." +
+  "Warum Code? Früher schrieb ein Modell die Antwort. Von 71 Aussagen, die unsere Prüfung durchliess, waren 35 nicht voll belegt " +
+  "(sechs Auswahlen von Positionen, Urteil des Autors, 19. Dezember 2026). Zur Messung";
+const DECIDES = "Danach entscheidet ein Sprachmodell, ob und womit im Kommentar des BAG nachgesucht wird. Diese Antwort bleibt gleich.";
+
+describe("who works, above the answer", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const said = () => screen.getByTestId("who-writes").textContent;
+
+  async function asked(way: "einfach" | "agent") {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("way-" + way));
+    const [first, second] = FIXTURES["test-pair-a"];
+    expect(screen.queryByTestId("who-writes")).toBeNull();
+    await ask(pending, "pair-a", first);
+    const reply = await next(pending, way === "agent" ? /\/agent$/ : /\/search$/);
+    const done = async (r: Reply) => {
+      await act(async () => reply.resolve(r));
+      await waitFor(() => expect(screen.getByTestId("answer-phase").getAttribute("data-phase")).toBe("done"));
+    };
+    return { second, done };
+  }
+
+  it("«Einfache Suche»: code alone, before and after the search, above the answer and not in it", async () => {
+    const { second, done } = await asked("einfach");
+    expect(said()).toBe(CODE);
+    await done({ ok: true, status: 200, body: { ...clone(second), mode: "Mock" } });
+    expect(said()).toBe(CODE);
+    const lines = screen.getByTestId("who-writes");
+    const answer = screen.getByTestId("evidence-answer");
+    expect(answer.contains(lines)).toBe(false);
+    expect(lines.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(lines).getByRole("link", { name: "Zur Messung" }).getAttribute("href")).toBe("/change-analyst/vergleichsarm");
+  });
+
+  it("«Agent»: what the model decides while it searches, and the link once its decision stands", async () => {
+    const { second, done } = await asked("agent");
+    expect(said()).toBe(CODE + DECIDES);
+    expect(screen.queryByRole("link", { name: "Zum Suchentscheid" })).toBeNull();
+    await done({ ok: true, status: 200, body: factsFor(second) });
+    expect(said()).toBe(CODE + DECIDES + " Zum Suchentscheid");
+    const target = screen.getByRole("link", { name: "Zum Suchentscheid" }).getAttribute("href");
+    expect(document.querySelector(target!)).toBe(screen.getByTestId("agent-facts"));
+  });
+
+  it("«Agent» without a decision of a model does not say that one decides", async () => {
+    const { second, done } = await asked("agent");
+    await done({ ok: true, status: 200, body: {
+      ...factsFor(second), route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
+      searches: [factsFor(second).searches[0]], steps: [], outcome: "not_configured", outcome_text: OUTCOMES.not_configured, technical: true, cost_usd: 0,
+    } });
+    expect(screen.getByTestId("agent-outcome")).toBeInTheDocument();
+    expect(said()).toBe(CODE);
+  });
+
+  it("«Agent» whose request fails: code alone, and the reason below", async () => {
+    const { done } = await asked("agent");
+    await done({ ok: false, status: 503, body: null });
+    expect(screen.getByTestId("search-failure")).toBeInTheDocument();
+    expect(said()).toBe(CODE);
+  });
+});
+
 describe("the product page's search way", () => {
   afterEach(() => vi.unstubAllGlobals());
 

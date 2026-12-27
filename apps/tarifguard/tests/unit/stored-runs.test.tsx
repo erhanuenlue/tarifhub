@@ -303,6 +303,30 @@ describe("the open points beside a stored comparison run (A-07)", () => {
   });
 });
 
+describe("who wrote the answer of a stored run", () => {
+  it.each([
+    ["P04", P04, true],
+    ["P05", P05, false],
+  ])("%s: code, and only the run of «Agent» names the model that decided about the search", (_cell, raw, agent) => {
+    render(<StoredRunView run={product(raw)} />);
+    const lines = screen.getByTestId("who-writes");
+    expect(lines.textContent).toContain("Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG.");
+    expect(within(lines).queryAllByTestId("model-part")).toHaveLength(agent ? 1 : 0);
+    expect(within(lines).queryAllByRole("link", { name: "Zum Suchentscheid" })).toHaveLength(agent ? 1 : 0);
+    expect(screen.getByTestId("evidence-answer").contains(lines)).toBe(false);
+  });
+
+  it.each(["V01", "V02", "V03", "V04"])("%s: a model, said above everything the run shows", (cell) => {
+    render(<StoredRunView run={storedComparison(cell)} />);
+    const line = screen.getByTestId("who-writes");
+    expect(line.textContent).toBe(
+      "Diese Antwort hat ein Sprachmodell (KI) geschrieben. Auch eine bestätigte Aussage kann falsch oder unvollständig belegt sein.",
+    );
+    expect(screen.getByTestId("stored-head").contains(line)).toBe(true);
+    expect(document.body.textContent).not.toContain("baut Code");
+  });
+});
+
 describe("a stored comparison run", () => {
   it("is the agent's panel with the label GESPEICHERT, the replay chip, no button and no request", () => {
     const fetch = vi.spyOn(globalThis, "fetch");

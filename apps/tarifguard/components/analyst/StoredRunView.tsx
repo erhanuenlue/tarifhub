@@ -12,6 +12,7 @@ import { OrderView } from "@/components/analyst/OrderView";
 import { OpenPoints } from "@/components/analyst/PositionCard";
 import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
+import { WhoWrites } from "@/components/analyst/WhoWrites";
 import { ROUTE_LABELS } from "@/lib/agent-search";
 import { type Anchor, longDate } from "@/lib/analyst";
 import { problemTitle, type SourceRef } from "@/lib/evidence";
@@ -127,6 +128,12 @@ export function StoredRunView({ run }: { run: StoredProductRun | StoredCompariso
         <p className="text-body" data-testid="stored-notice">
           {STORED_NOTICE}
         </p>
+        {run.path === "vergleich" ? (
+          <p className="text-body" data-testid="who-writes">
+            <span className="font-semibold text-navy">Diese Antwort hat ein Sprachmodell (KI) geschrieben.</span> Auch eine
+            bestätigte Aussage kann falsch oder unvollständig belegt sein.
+          </p>
+        ) : null}
         {run.path === "produkt" ? (
           <p className="text-body" data-testid="stored-later">
             {LATER_LINE}
@@ -148,7 +155,10 @@ function StoredProduct({ run }: { run: StoredProductRun }) {
   const view = finalView(run.served);
   return (
     <div className="space-y-5">
-      <OrderView facts={view.order ? orderForView(view.order) : null} />
+      <div className="space-y-2">
+        <WhoWrites agent={view.agent ? agentForView(view.agent) : null} />
+        <OrderView facts={view.order ? orderForView(view.order) : null} />
+      </div>
       <EvidenceAnswerView answer={view.answer} onOpen={setOpen} />
       {view.agent ? <AgentSearchView facts={agentForView(view.agent)} /> : null}
       {open ? <EvidenceSourceViewer source={open} onClose={() => setOpen(null)} /> : null}
