@@ -37,8 +37,9 @@ import {
  * answer (Belegantwort) that the Analyst API builds by code from stored, checked evidence. No model
  * writes any text of this page.
  *
- * The journey: the reader picks the prepared comparison and one of six questions, or below them any changed
- * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". A position number that is not among
+ * The journey: the reader picks the prepared comparison and one of six questions, or below the button any changed
+ * position of that comparison (QuestionPicker, the list from the API), and clicks "Fragen". The page goes to what came of it by
+ * itself, once per question. A position number that is not among
  * them is looked up in the official files, no question is asked and no answer built (NumberLookup). The page asks for revision 1 (the base cards: values, texts, approved sentences) and
  * shows it at once, then asks for the simple search and shows revision 2 in its place, only if it
  * is the same answer with a higher revision. A new question discards the answer on screen, closes
@@ -102,6 +103,12 @@ async function readNotes(comparison: string, positions: string[]): Promise<Readi
   const outcome = await call("/api/analyst/comparisons/" + comparison + "/reading-notes?" + query);
   return (outcome.kind === "body" ? parseReadingNotes(outcome.body, comparison, positions) : null) ?? "none";
 }
+
+const editions = (c: ComparisonInfo) => `${longDate(c.from_edition)} → ${longDate(c.to_edition)}`;
+
+/** A comparison by its two editions; its short code follows only where another one in the list has the same two. */
+const comparisonName = (c: ComparisonInfo, all: ComparisonInfo[]) =>
+  editions(c) + (all.some((other) => other !== c && editions(other) === editions(c)) ? ` · ${c.comparison_key.slice(0, 8)}` : "");
 
 type Phase = "idle" | "building" | "searching" | "ordering" | "done";
 
@@ -182,6 +189,14 @@ export default function ChangeAnalystPage() {
     if (found.edition && comparison === chosenKey.current) setGeneral(found.general_change);
     return found;
   }
+
+  // Once per question: what came of it, the answer or why there is none, is brought into view. The later revisions keep the
+  // answer's ID, and the notes and the check of the list are other states, so none of them scrolls. The focus stays where it was.
+  const result = useRef<HTMLDivElement>(null);
+  const came = answer?.answer_id ?? failure;
+  useEffect(() => {
+    if (came) result.current?.scrollIntoView({ block: "start" });
+  }, [came]);
 
   /** A listed position that is one of the six questions is that question. */
   function pick(position: string) {
@@ -294,15 +309,15 @@ export default function ChangeAnalystPage() {
       <header className="space-y-1">
         <h1 className="text-xl font-semibold text-navy">Change Analyst</h1>
         <p className="max-w-3xl text-sm leading-relaxed text-body">
-          Was hat sich zwischen zwei Fassungen der Analysenliste geändert, und was sagt der Kommentar des BAG dazu?
-          Die Belegantwort wird ohne Sprachmodell aus gespeicherten, geprüften Belegen gebaut: die amtlichen Werte,
-          die Texte beider Listenfassungen und freigegebene Sätze des Kommentars. Jeder Beleg öffnet sein Original an
-          der markierten Stelle.
+          Die Analysenliste sagt, welche Laboranalysen die Grundversicherung bezahlt und wie viel ein Labor dafür
+          höchstens verrechnen darf. Was hat sich zwischen zwei Fassungen geändert, und was sagt der Kommentar des
+          Bundesamts für Gesundheit (BAG) dazu? Die Antwort zeigt die amtlichen Werte, die Texte beider Fassungen und
+          freigegebene Sätze des Kommentars. Jeder Beleg öffnet sein Original an der markierten Stelle.
         </p>
       </header>
 
       <form
-        className="grid gap-3 rounded-lg border border-line bg-card p-4 sm:grid-cols-[1fr_auto_auto] sm:items-end"
+        className="grid gap-3 rounded-lg border border-line bg-card p-4 sm:grid-cols-[auto_1fr] sm:items-end"
         onSubmit={(event) => {
           event.preventDefault();
           void ask();
@@ -320,13 +335,15 @@ export default function ChangeAnalystPage() {
           >
             {(comparisons ?? []).map((c) => (
               <option key={c.comparison_key} value={c.comparison_key}>
-                {longDate(c.from_edition)} → {longDate(c.to_edition)} · {c.comparison_key.slice(0, 8)}
+                {comparisonName(c, comparisons ?? [])}
               </option>
             ))}
           </select>
         </label>
-        <label className="space-y-1 text-sm">
-          <span className="block text-xs font-medium text-muted">Frage</span>
+        <label className="min-w-0 space-y-1 text-sm">
+          <span className="block text-xs font-medium text-muted">
+            Frage: <span id="question-asks">Was hat sich geändert, und warum?</span>
+          </span>
           <select
             value={picked ?? choice}
             onChange={(e) => {
@@ -335,7 +352,8 @@ export default function ChangeAnalystPage() {
               setChoice(e.target.value);
             }}
             aria-label="Frage"
-            className="rounded-md border border-line bg-card px-2 py-1.5 font-mono text-navy"
+            aria-describedby="question-asks"
+            className="w-full rounded-md border border-line bg-card px-2 py-1.5 text-navy"
           >
             {picked ? <option value={picked}>{picked} (aus der Liste)</option> : null}
             {SELECTIONS.map((s) => (
@@ -345,21 +363,7 @@ export default function ChangeAnalystPage() {
             ))}
           </select>
         </label>
-        <div className="min-w-0 sm:col-span-3">
-          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkPositions(key, [position])} /> : null}
-          {key && !list && !listTitle ? (
-            <p className="text-sm text-muted" role="status" data-testid="picker-loading">
-              Die Liste der geänderten Positionen wird geladen…
-            </p>
-          ) : null}
-          {listTitle ? (
-            <p className="text-sm text-body" data-testid="picker-failure" role="alert">
-              Liste der geänderten Positionen: {listTitle}
-            </p>
-          ) : null}
-          {general ? <GeneralChangeView key={"general-" + key} change={general} onOpen={setOpen} /> : null}
-        </div>
-        <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="search-way">
+        <fieldset className="space-y-1 text-sm sm:col-span-2" data-testid="search-way">
           <legend className="block text-xs font-medium text-muted">Suchweg</legend>
           <div className="flex flex-wrap gap-4">
             {SEARCH_WAYS.map((w) => (
@@ -380,8 +384,35 @@ export default function ChangeAnalystPage() {
             Einfache Suche: ohne Modell. Agent: ein Sprachmodell entscheidet, ob und mit welchen Suchwörtern im Kommentar
             nachgesucht wird; die Belegantwort bleibt dieselbe.
           </p>
+          {picked ? (
+            <p className="text-xs text-body" data-testid="not-measured">
+              {NOT_MEASURED}
+            </p>
+          ) : null}
         </fieldset>
-        <fieldset className="space-y-1 text-sm sm:col-span-3" data-testid="order-way">
+        <button
+          type="submit"
+          disabled={!key}
+          data-testid="ask"
+          className="sm:col-span-2 sm:justify-self-start rounded-md bg-blue px-8 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
+        >
+          Fragen
+        </button>
+        <div className="min-w-0 sm:col-span-2">
+          {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkPositions(key, [position])} /> : null}
+          {key && !list && !listTitle ? (
+            <p className="text-sm text-muted" role="status" data-testid="picker-loading">
+              Die Liste der geänderten Positionen wird geladen…
+            </p>
+          ) : null}
+          {listTitle ? (
+            <p className="text-sm text-body" data-testid="picker-failure" role="alert">
+              Liste der geänderten Positionen: {listTitle}
+            </p>
+          ) : null}
+          {general ? <GeneralChangeView key={"general-" + key} change={general} onOpen={setOpen} /> : null}
+        </div>
+        <fieldset className="space-y-1 text-sm sm:col-span-2" data-testid="order-way">
           <legend className="block text-xs font-medium text-muted">Reihenfolge</legend>
           <div className="flex flex-wrap gap-4">
             {ORDER_WAYS.map((w) => (
@@ -402,20 +433,7 @@ export default function ChangeAnalystPage() {
             Modell ordnet: ein Sprachmodell darf nur die Reihenfolge der Kommentarsätze gleicher Position und Rolle ändern;
             jeder Inhalt bleibt Byte für Byte gleich.
           </p>
-          {picked ? (
-            <p className="text-xs text-body" data-testid="not-measured">
-              {NOT_MEASURED}
-            </p>
-          ) : null}
         </fieldset>
-        <button
-          type="submit"
-          disabled={!key}
-          data-testid="ask"
-          className="rounded-md bg-blue px-4 py-2 text-sm font-medium text-white transition hover:bg-navy disabled:opacity-50"
-        >
-          Fragen
-        </button>
       </form>
 
       <p className="text-sm text-body" data-testid="comparison-link">
@@ -444,12 +462,16 @@ export default function ChangeAnalystPage() {
       ) : null}
 
       {failure ? (
-        <div className="blocked rounded-md px-4 py-3 text-sm" data-testid="answer-failure" role="alert">
+        <div ref={result} className="blocked scroll-mt-4 rounded-md px-4 py-3 text-sm" data-testid="answer-failure" role="alert">
           <p className="font-semibold">{failure}</p>
         </div>
       ) : null}
 
-      {answer ? <OrderView facts={order} /> : null}
+      {answer ? (
+        <div ref={result} className="scroll-mt-4 space-y-2">
+          <OrderView facts={order} />
+        </div>
+      ) : null}
       {answer ? <EvidenceAnswerView answer={answer} onOpen={setOpen} /> : null}
       {answer && notes && notes !== "none" ? <ReadingNotesView notes={notes} answer={answer} onOpen={setOpen} /> : null}
       {answer && listCheck ? <ListNotices check={listCheck} onOpen={setOpen} /> : null}

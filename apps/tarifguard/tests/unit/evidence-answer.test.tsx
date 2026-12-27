@@ -932,6 +932,71 @@ describe("the product page", () => {
     expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1");
   });
 
+  describe("goes to what came of a question by itself", () => {
+    const into = vi.fn();
+    const scrolled = Element.prototype.scrollIntoView;
+    beforeEach(() => {
+      into.mockClear();
+      Element.prototype.scrollIntoView = function (this: Element, options) {
+        into(this, options);
+      };
+    });
+    afterEach(() => {
+      Element.prototype.scrollIntoView = scrolled;
+    });
+
+    it("once per question, with the first revision; the search, the order, the notes and the check of the list never scroll", async () => {
+      const { pending } = api();
+      const [first, second] = FIXTURES["test-pair-a"];
+      render(<ChangeAnalystPage />);
+      await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+      fireEvent.change(screen.getByLabelText("Frage"), { target: { value: "4700.00" } });
+      fireEvent.click(screen.getByTestId("way-agent"));
+      fireEvent.click(screen.getByTestId("way-einfach"));
+      fireEvent.click(screen.getByTestId("order-modell"));
+      expect(into).not.toHaveBeenCalled(); // choosing is not asking
+      for (let question = 1; question <= 2; question++) {
+        screen.getByTestId("ask").focus();
+        await askFor("pair-a"); // the second time the same question, and so an answer of the same ID
+        expect(into).toHaveBeenCalledTimes(question - 1); // nothing came of it yet
+        await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: asMock(first) }));
+        const answer = await screen.findByTestId("evidence-answer");
+        expect(into).toHaveBeenCalledTimes(question);
+        const [target, options] = into.mock.calls[question - 1];
+        expect(options).toEqual({ block: "start" }); // no smooth scrolling
+        // the lines above the answer come into view with it
+        expect(target.contains(screen.getByTestId("order-origin"))).toBe(true);
+        expect(target.nextElementSibling).toBe(answer);
+        expect(document.activeElement).toBe(screen.getByTestId("ask"));
+
+        await act(async () => (await next(pending, /\/search$/)).resolve({ ok: true, status: 200, body: asMock(second) }));
+        await waitFor(() => expect(answer.getAttribute("data-revision")).toBe("2"));
+        for (const late of [/\/order$/, /\/reading-notes\?/, /\/list-check\?/]) {
+          await act(async () => (await next(pending, late)).resolve({ ok: false, status: 503, body: null }));
+        }
+        await waitFor(() => expect(screen.getByTestId("answer-phase").getAttribute("data-phase")).toBe("done"));
+        expect(screen.getByTestId("order-failure")).toBeInTheDocument();
+        expect(into).toHaveBeenCalledTimes(question);
+      }
+      fireEvent.change(screen.getByLabelText("Frage"), { target: { value: "pair-b" } });
+      fireEvent.click(screen.getByTestId("way-agent"));
+      expect(into).toHaveBeenCalledTimes(2);
+    });
+
+    it("to the reason where there is no answer, each time it is asked", async () => {
+      const { pending } = api();
+      render(<ChangeAnalystPage />);
+      await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+      for (let question = 1; question <= 2; question++) {
+        await askFor("1368.00");
+        await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: false, status: 503, body: null }));
+        const failure = await screen.findByTestId("answer-failure");
+        expect(into).toHaveBeenCalledTimes(question);
+        expect(into).toHaveBeenLastCalledWith(failure, { block: "start" });
+      }
+    });
+  });
+
   it("shows only the fixed title of a failed request, never the service's own text", async () => {
     const { pending } = api();
     render(<ChangeAnalystPage />);

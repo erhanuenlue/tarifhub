@@ -1031,12 +1031,12 @@ export const NOT_MEASURED =
 
 /** The six prepared questions of the product page. */
 export const SELECTIONS: Selection[] = [
-  { id: "pair-a", label: "Paar 4700.00 + 1368.00", positions: ["4700.00", "1368.00"] },
-  { id: "pair-b", label: "Paar 1012.00 + 1745.00", positions: ["1012.00", "1745.00"] },
-  { id: "4700.00", label: "4700.00", positions: ["4700.00"] },
-  { id: "1368.00", label: "1368.00", positions: ["1368.00"] },
-  { id: "1012.00", label: "1012.00", positions: ["1012.00"] },
-  { id: "1745.00", label: "1745.00", positions: ["1745.00"] },
+  { id: "pair-a", label: "4700.00 Auftragstaxe + 1368.00 Neugeborenen-Screening", positions: ["4700.00", "1368.00"] },
+  { id: "pair-b", label: "1012.00 ABO/RH1 (D)-Antigen, Kontrolle + 1745.00 Verträglichkeitsprobe nach Type and Screen", positions: ["1012.00", "1745.00"] },
+  { id: "4700.00", label: "4700.00 Auftragstaxe", positions: ["4700.00"] },
+  { id: "1368.00", label: "1368.00 Neugeborenen-Screening", positions: ["1368.00"] },
+  { id: "1012.00", label: "1012.00 ABO/RH1 (D)-Antigen, Kontrolle", positions: ["1012.00"] },
+  { id: "1745.00", label: "1745.00 Verträglichkeitsprobe nach Type and Screen", positions: ["1745.00"] },
 ];
 
 /** The fixed title of a failed request, by its status: an upstream problem's own title or detail

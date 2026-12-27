@@ -117,7 +117,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
       data-answer-id={answer.answer_id}
       data-revision={answer.revision}
     >
-      <header className="space-y-2 rounded-lg border border-line bg-card p-5" data-testid="answer-header">
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg border border-line bg-card px-5 py-2" data-testid="answer-header">
         <h2 className="text-base font-semibold text-navy">Belegantwort</h2>
         <p className="text-sm text-body">
           <span data-testid="answer-positions">
@@ -129,7 +129,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
             Fassung {longDate(question.from_edition)} → Fassung {longDate(question.to_edition)}
           </span>
         </p>
-        <p className="flex flex-wrap gap-2 text-xs">
+        <p className="flex w-full flex-wrap gap-2 text-xs">
           <span className="chip-version max-sm:whitespace-normal" data-testid="answer-search-way">
             {search.way}
           </span>
