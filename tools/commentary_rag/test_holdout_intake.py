@@ -21,9 +21,7 @@ never be opened, ``permitted`` must be seen opened), in this process and in the 
 process; the synthetic split of test_holdout is in force. Each refusal has a permitted control
 that shows the watch sees an open.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout_intake.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout_intake.py -q
 """
 
 from __future__ import annotations

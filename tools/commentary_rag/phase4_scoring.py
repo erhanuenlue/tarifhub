@@ -61,9 +61,7 @@ No model, provider, network or books: it reads JSON files and writes one new fil
 which must be a real folder, not a symbolic link; stdout carries the counts, T3, A1 and T4 and
 the label only.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --offline --extra ai --extra dev \\
-        python tools/commentary_rag/phase4_scoring.py --result <local result.json> \\
+    scripts/analyst python tools/commentary_rag/phase4_scoring.py --result <local result.json> \\
         [--result <the result.json of a resumed run> ...] --gold <the frozen gold file> \\
         --out <a new file under local/ or outside the repository> [--label SIMULATED]
 

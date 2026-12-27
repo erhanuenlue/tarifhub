@@ -363,13 +363,15 @@ The corrections followed the baseline's D2 and D6 misses, so they are informed b
 
 Offline tests, every one of them (no model, no key, no network; pytest-socket blocks Python sockets in each
 test): poppler's `pdftotext`, the ingestion `ai` extra (the locked `anthropic` client) and the
-`dev` extra's `pytest-socket` are required, and the suite refuses to start without them. A
-separate environment keeps the `ai` extra out of the ingestion venv (CI runs the same suite in its
-own job `commentary-tests`):
+`dev` extra's `pytest-socket` are required, and the suite refuses to start without them.
+`scripts/analyst python ...` runs a command from the repository root in an environment of its own, which keeps
+the `ai` extra out of the ingestion venv: the first call builds it from the lockfile (online, under
+`~/.local/share/tarifhub/venvs` or `TARIFHUB_VENV_ROOT`), every later one runs `uv` offline. It sets no other
+variable, so a command that must not reach Hugging Face names `HF_HUB_OFFLINE=1` itself. CI runs the same suite
+in its own job `commentary-tests`:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --extra ai --extra dev --extra trace python -m pytest tools/commentary_rag -q
+scripts/analyst python -m pytest tools/commentary_rag -q
 ```
 
 Recorded run (the model must already be in the Hugging Face cache; `--offline` and
@@ -407,11 +409,9 @@ the local cache, which it reads with Hugging Face offline mode forced; neither c
 existing file, so give each a new name):
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --offline --extra ai --extra dev python tools/commentary_rag/training_inventory.py \
+scripts/analyst python tools/commentary_rag/training_inventory.py \
   --out tools/commentary_rag/results/<new inventory record>.json
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion \
-  --frozen --offline --extra ai --extra dev python tools/commentary_rag/training_inventory.py \
+scripts/analyst python tools/commentary_rag/training_inventory.py \
   --older-commentaries data/manifests/bag-al-commentaries-2021-2023.json \
   --out tools/commentary_rag/results/<new three-view record>.json
 python3 tools/commentary_rag/sign_test_power.py --out tools/commentary_rag/results/<new power report>.json
@@ -445,9 +445,7 @@ written, no ledger created; it prints the top 10 by ID and score and the paths a
 write):
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/run_question.py prepare --case-id <ID> \
+HF_HUB_OFFLINE=1 scripts/analyst python tools/commentary_rag/run_question.py prepare --case-id <ID> \
   --edition <YYYY-MM-DD> [--edition <YYYY-MM-DD>] --time-budget-s <seconds> \
   --question "<question>" [--tag <date>]
 ```
@@ -457,9 +455,7 @@ and the key from the root `.env` (presence checked before the model loads, never
 workspace-header note under Generation applies):
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_question.py run --case-id <ID> \
+HF_HUB_OFFLINE=1 scripts/analyst --env-file .env python tools/commentary_rag/run_question.py run --case-id <ID> \
   --edition <YYYY-MM-DD> --time-budget-s <seconds> --question "<question>" [--tag <date>]
 ```
 
@@ -467,9 +463,7 @@ The agent instead of `fixed10`: add `--condition agent` to both steps; it prepar
 from the top 5. The live step, again only when a live run is explicitly authorised:
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_question.py run --condition agent --case-id <ID> \
+HF_HUB_OFFLINE=1 scripts/analyst --env-file .env python tools/commentary_rag/run_question.py run --condition agent --case-id <ID> \
   --edition <YYYY-MM-DD> --time-budget-s <seconds> --question "<question>" [--tag <date>]
 ```
 
@@ -559,19 +553,15 @@ prepare` does; the model loader uses the temporary folder.
 # Once: import the dated editions into a scratch SQLite database (offline: no key, stub embedder).
 # The key is unset so that the import's AI step cannot run.
 export TARIFHUB_DB_URL="sqlite:///${TMPDIR:-/tmp}/tarifhub-al.db"
-env -u ANTHROPIC_API_KEY UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python -m tarifhub_ingest.cli --manifest data/manifests/bag-al.json
+env -u ANTHROPIC_API_KEY scripts/analyst python -m tarifhub_ingest.cli --manifest data/manifests/bag-al.json
 
 # The brief: Markdown on stdout (--format json for the machine-readable form).
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/change_brief.py \
+HF_HUB_OFFLINE=1 scripts/analyst python tools/commentary_rag/change_brief.py \
   --position 4700.00 --position 1368.00 --from 2026-01-01 --to 2026-07-01
 ```
 
-`uv run` may bring the environment in `UV_PROJECT_ENVIRONMENT` up to the lockfile; `--offline`
-keeps it to the local cache.
+`scripts/analyst` changes nothing in an environment it finds healthy and builds a missing or damaged one anew,
+which needs the network (see Commands).
 
 Per position the brief shows the following. Each value, document check, quote, ranking and recorded
 answer carries the label of its kind; the commentary title's dates, the open points and the
@@ -1015,13 +1005,9 @@ so nothing that scores an answer can reach a request.
 # Offline plan: no corpus, model, client or key; nothing counted, sent or written; the books read
 # without the lock. Prints the matrix, the bounds and the assumptions behind them, each case's
 # pairing with cells already in the books, the admission headroom and labelled estimates.
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/run_comparison.py plan --cases <cases.json>
+scripts/analyst python tools/commentary_rag/run_comparison.py plan --cases <cases.json>
 # The live step, only when a paid comparison run is explicitly authorised:
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_comparison.py run --cases <cases.json> \
+HF_HUB_OFFLINE=1 scripts/analyst --env-file .env python tools/commentary_rag/run_comparison.py run --cases <cases.json> \
   --time-budget-s <seconds per cell> [--tag <date>]
 ```
 
@@ -1189,14 +1175,10 @@ must not be a symbolic link, and prints counts with T3, A1 and T4.
 
 ```bash
 # Offline plan of the Phase 4 matrix (nothing loaded, counted, sent or written):
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/run_comparison.py plan --design phase4 \
+scripts/analyst python tools/commentary_rag/run_comparison.py plan --design phase4 \
   --cases tools/commentary_rag/local/2026-11-25-phase4-freeze/runner/cases.json
 # Scoring a run's local record against the private frozen cases (counts printed, cases kept local):
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  uv run --project services/ingestion --frozen --offline --extra ai --extra dev \
-  python tools/commentary_rag/phase4_scoring.py --result <local result.json> \
+scripts/analyst python tools/commentary_rag/phase4_scoring.py --result <local result.json> \
   --gold tools/commentary_rag/local/2026-11-25-phase4-freeze/private/cases.json \
   --out <new file under tools/commentary_rag/local/> --label <text>
 ```
@@ -1207,10 +1189,7 @@ The dry run (2026-11-25), the rehearsals of Phase 4's books (2026-11-26 and 2026
 Repetition 1 ran this command; no further Phase 4 run is authorised:
 
 ```bash
-HF_HUB_OFFLINE=1 UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" \
-  env ANTHROPIC_WORKSPACE_ID= uv run --project services/ingestion --frozen --offline \
-  --extra ai --extra dev --env-file .env \
-  python tools/commentary_rag/run_comparison.py run --design phase4 \
+HF_HUB_OFFLINE=1 env ANTHROPIC_WORKSPACE_ID= scripts/analyst --env-file .env python tools/commentary_rag/run_comparison.py run --design phase4 \
   --cases tools/commentary_rag/local/2026-11-25-phase4-freeze/runner/cases.json \
   --time-budget-s 600 --tag 2026-11-29-phase4-r1
 ```
@@ -1238,14 +1217,11 @@ repository root:
 
 ```bash
 PHOENIX_PYTHON=<python of a Phoenix 20.26 installation> tools/commentary_rag/phoenix_serve.sh &
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" env -u ANTHROPIC_API_KEY \
-    uv run --project services/ingestion --frozen --extra ai --extra dev \
-    --with opentelemetry-sdk --with opentelemetry-exporter-otlp-proto-http \
-    python tools/commentary_rag/trace_demo.py
+env -u ANTHROPIC_API_KEY scripts/analyst python tools/commentary_rag/trace_demo.py
 ```
 
-The `--with` packages form an ephemeral overlay: `uv.lock` and the pilot venv stay unchanged, and
-the pilot tests never import the file. The UI is http://127.0.0.1:6016 (project
+The OpenTelemetry packages come from the `trace` extra of the lockfile, which that environment holds; the pilot
+tests never import the file. The UI is http://127.0.0.1:6016 (project
 `tarifhub-evidence-agent`); the spans read back with `GET /v1/projects` and
 `GET /v1/projects/tarifhub-evidence-agent/spans?trace_id=<id>`.
 

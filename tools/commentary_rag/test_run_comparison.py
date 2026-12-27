@@ -15,9 +15,7 @@ by section (2.1 to 2.12) are 3, 9, 0, 11, 6, 1, 10, 4, 8, 2, 7 and 5: the July r
 2.7, 2.2, 2.9, 2.11, 2.5, 2.12, 2.8, 2.1, 2.10 (the top 10), then 2.6 and 2.3. January's one
 passage has 12 and would lead any ranking that let it in.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev \\
-        python -m pytest tools/commentary_rag -q
+    scripts/analyst python -m pytest tools/commentary_rag -q
 """
 
 from __future__ import annotations

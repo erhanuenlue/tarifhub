@@ -25,9 +25,7 @@ What would count as an exposure is observed, not inferred:
 Each detector has a positive control: the July 2026 folder is watched too and must be seen opened,
 in this process and in the child.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev --extra trace \\
-        python -m pytest tools/commentary_rag/test_holdout.py -q
+    scripts/analyst python -m pytest tools/commentary_rag/test_holdout.py -q
 """
 
 from __future__ import annotations
