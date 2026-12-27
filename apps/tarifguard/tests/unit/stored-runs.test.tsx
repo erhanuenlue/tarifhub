@@ -328,6 +328,25 @@ describe("who wrote the answer of a stored run", () => {
 });
 
 describe("a stored comparison run", () => {
+  it("V02: the model's answer stands before «Offene Punkte», and before what the run was and cost", () => {
+    render(<StoredRunView run={storedComparison("V02")} />);
+    const inOrder = [
+      screen.getByTestId("run-label"),
+      screen.getAllByTestId("agent-claim")[0],
+      screen.getByTestId("agent-run-id"),
+      screen.getByTestId("agent-attempts"),
+      screen.getByTestId("agent-tools"),
+      screen.getByRole("article", { name: "Position 4700.00" }),
+      screen.getByRole("article", { name: "Position 1368.00" }),
+    ];
+    for (const [i, element] of inOrder.slice(1).entries()) {
+      expect(inOrder[i].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING, String(i)).toBeTruthy();
+    }
+    for (const id of ["agent-run-id", "agent-origin", "agent-provider", "agent-cost", "agent-searches"]) {
+      expect(screen.getByTestId(id).closest("details"), id).toBeNull();
+    }
+  });
+
   it("is the agent's panel with the label GESPEICHERT, the replay chip, no button and no request", () => {
     const fetch = vi.spyOn(globalThis, "fetch");
     render(<StoredRunView run={comparison(V01)} />);

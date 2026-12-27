@@ -46,9 +46,9 @@ import {
  * A product run (P01 to P08, under /change-analyst/gespeichert/) shows the page's end state of that
  * run: the model's order, the evidence answer and, for the way "Agent", the search decision. A
  * comparison run (V01 to V04, under /change-analyst/vergleichsarm/gespeichert/, the comparison
- * page's subtree, because a model wrote its statements) shows the question's evidence and the open
- * points from the stored briefs and the agent's panel with the stored run, its statements on the
- * panel's AI surface.
+ * page's subtree, because a model wrote its statements) shows the question's evidence from the stored
+ * briefs, the agent's panel with the stored run, its statements on the panel's AI surface, and last the
+ * open points of the briefs.
  */
 export function StoredRunPage({ path }: { path: StoredPath }) {
   const params = useParams<{ cell: string }>();
@@ -175,6 +175,18 @@ function StoredComparison({ run }: { run: StoredComparisonRun }) {
   return (
     <div className="space-y-5">
       <QuestionEvidence items={items} anchors={anchors} from={from} to={to} onOpen={setOpen} />
+      <AgentPanel
+        positions={briefs.map((b) => b.code)}
+        from={from}
+        to={to}
+        comparison={comparison}
+        recorded={0}
+        items={items}
+        anchors={anchors}
+        onOpen={setOpen}
+        wordingInQuestion={briefs.length > 1}
+        stored={run.served.run}
+      />
       {items
         .filter((item) => item.open_points.length)
         .map((item) => (
@@ -190,18 +202,6 @@ function StoredComparison({ run }: { run: StoredComparisonRun }) {
             <OpenPoints points={item.open_points} />
           </article>
         ))}
-      <AgentPanel
-        positions={briefs.map((b) => b.code)}
-        from={from}
-        to={to}
-        comparison={comparison}
-        recorded={0}
-        items={items}
-        anchors={anchors}
-        onOpen={setOpen}
-        wordingInQuestion={briefs.length > 1}
-        stored={run.served.run}
-      />
       {open ? <SourceViewer anchor={open} onClose={() => setOpen(null)} /> : null}
     </div>
   );
