@@ -71,8 +71,23 @@ Mit der Tastatur allein lässt sich fragen, ein Teil aufklappen, eine Quelle öf
 
 ## Erhans Urteil
 
-Offen. Die eingeklappten Sätze landen erst mit seinem neuen Urteil zu dieser einen Antwort. Sein Urteil vom
+Die eingeklappten Sätze brauchten sein neues Urteil zu dieser einen Antwort. Am 27. Dezember fand er sie **vollständig und brauchbar**. Es fehlt ihm nichts, und er hat
+alle eingeklappten Teile geöffnet und gelesen ([Wortlaut](2026-12-27-plain-console/urteil-erhan.md), [Eintrag 46](human-ratings.md#nach-dem-umbau-der-antwort)). Erst danach
+wurden die zwölf neuen Zeilen in die Aufnahme übernommen, gegen die der Browsertest die Anzeige prüft.
+
+Es ist ein späteres Urteil derselben Person. Erhan kannte die Änderung, hatte vorher ein Bild davon gesehen und hatte die Sätze selbst freigegeben. Sein Urteil vom
 [23. Dezember](2026-12-23-reader-first.md#erhans-neues-urteil) galt der früheren Anzeige und bleibt stehen.
+
+## Unabhängige Prüfung
+
+Codex prüfte vor Erhans Urteil den Diff `b1190db9..1c687753`, mit `gpt-6.3-astra`, Aufwand `ultra`, codex-cli 0.180.0, nur lesend. Es meldete drei Punkte der Stufe P2 und
+keinen der Stufe P1. Alle drei sind im Commit `60861928` behoben, bevor Erhan urteilte. Die Commits stehen in PR #279.
+
+| Befund | Was daraus wurde |
+| --- | --- |
+| Über einer Antwort, die ganz zurückgehalten wurde, stand trotzdem, wer sie gebaut hat. | Dort steht die Angabe nicht mehr. |
+| Im Suchentscheid stand «Hier arbeitet ein Sprachmodell (KI)», auch wenn keines gefragt wurde. | Der Satz steht nur, wo ein Modell gefragt wurde. |
+| Mit «Agent» verschob sich der Text der Antwort, wenn die Zeile zum Modell verschwand oder ihr Link dazukam. | Die Zeile behält ihren Platz. Dasselbe gilt jetzt für die Angabe zur Reihenfolge eines Modells. |
 
 ## Grenzen
 

@@ -563,7 +563,7 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
   or listed with a written reason in `docs/evidence/2026-12-25-second-round-fixes/not-asked.json`; anything else exits 1. It tells a sentence by its place, never by
   its words. A reason says why nobody asked Erhan. It is no approval, and only a new sheet turns it into a decision.
 - The six prepared answers are recorded in `evidence_prepared.json` and `apps/tarifguard/tests/fixtures/prepared-answers.json`. Only a new judgement of Erhan's changes
-  them. A rule that would change one of the six gives way.
+  them. A rule that would change one of the six gives way. His of 27 December added twelve lines to the text of 4700.00 with 1368.00 on the page, nothing to its JSON.
 
 ```bash
 N=docs/evidence/2026-12-25-second-round-fixes

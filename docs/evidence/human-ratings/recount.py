@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17 and 21 to 43 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -24,6 +24,7 @@ Entry 37 is counted from his pasted result with the script of the comparison, wh
 sides are held to the hashes committed before the verdict.
 Entries 38 to 40 and 42 are counted by the recount of their evidence page, which holds each export to the draw, to the hashes of that round and to the numbers
 in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
+Entry 46 is counted like entry 28, from the one line of his verdict.
 """
 
 from __future__ import annotations
@@ -59,6 +60,7 @@ ORDER = EVIDENCE / "2026-12-26-model-order"
 SECOND = EVIDENCE / "2026-12-25-second-round-fixes"
 ANSWERS = EVIDENCE / "2026-12-26-product-answers"
 FORTY = EVIDENCE / "2026-12-26-forty-sentences"
+PLAIN = EVIDENCE / "2026-12-27-plain-console"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -616,8 +618,9 @@ def on_one_line(entry: int, folder: Path, questions: list[str]):
     verdicts = re.findall(r"^(?:\d\. )?(.+): vollständig (ja|nein), brauchbar (ja|nein)\.$", stated, flags=re.MULTILINE)
     same(f"entry {entry}: answers judged", [v[0] for v in verdicts], questions)
     n, whole, useful = len(verdicts), sum(v[1] == "ja" for v in verdicts), sum(v[2] == "ja" for v in verdicts)
-    yield BOTH, f"{n} Antworten"
-    yield (OPENING, *BOTH), f"{useful} von {n} Antworten brauchbar, {whole} von {n} vollständig"
+    answers = "Antwort" if n == 1 else "Antworten"
+    yield BOTH, f"{n} {answers}"
+    yield (OPENING, *BOTH), f"{useful} von {n} {answers} brauchbar, {whole} von {n} vollständig"
     for question, complete, use in verdicts:
         yield SECTION, f"| {question} | {complete} | {use} |"
 
@@ -1216,7 +1219,11 @@ def entry_43():
     yield OVERLAP, f"{n} der {len(c['second'])} Aussagen aus Eintrag 43 stammen aus Eintrag 14"
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44))}
+def entry_46():
+    yield from on_one_line(46, PLAIN, ["Paar 4700.00 + 1368.00"])
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------

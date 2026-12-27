@@ -11,7 +11,7 @@ import { openAll } from "../tests/evidence-expect";
  * MOCK API: the six prepared answers read as they did before the short statements of 25 December 2026, character by
  * character. tests/fixtures/prepared-answers.json holds the text a reader sees of each on the built page of commit cb954a80,
  * every closed part opened, the answer's ID taken out (docs/evidence/2026-12-25-short-answers/scripts/page_text.mjs). ONLY A
- * NEW JUDGEMENT OF ERHAN'S CHANGES THIS RECORDING: where a rule would change one of the six, the answer wins and the rule gives
+ * NEW JUDGEMENT OF ERHAN'S CHANGES THIS RECORDING, as his of 27 December 2026 did for the pair 4700.00 with 1368.00: where a rule would change one of the six, the answer wins and the rule gives
  * way. The lines around the answer (the search way, the order, what has not been measured) are not in it. The JSON of the same
  * answers is held byte for byte by tools/commentary_rag/test_short_answers.py.
  */
@@ -74,7 +74,7 @@ test("the six prepared answers read as recorded, character by character", async 
 });
 
 /* The pair 4700.00 with 1368.00 closes the sentences on each position under six more headings. The line that opens each and the note
- * under it are all that may differ from what Erhan judged on 23 December 2026. */
+ * under it are all that may differ from what Erhan judged on 23 December 2026; he judged the pair with them on 27 December. */
 const PAIR = "1368.00+4700.00";
 /** SHA-256 of the pair's recorded text before those lines. */
 const PAIR_BEFORE = "e88baf5e37dc5030a2f4d3bfaeef71da80d2458486d6ffb6f6ce8b10de809f86";
