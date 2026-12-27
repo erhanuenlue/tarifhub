@@ -22,6 +22,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-11-20 | [Evidence-seeking agent: first live run, development case D1](2026-11-20-phase3-d1-agent-run.md) |
 | 2026-11-21 | [Phase 3 comparison: fixed top 5, fixed top 10 and the evidence-seeking agent on E1 to E6](2026-11-21-phase3-E-comparison.md) |
 | 2026-11-26 | [Phase 4, variant 1: amendment A1 and the books of a first repetition, offline (2026-11-26)](2026-11-26-phase4-repetition-books-offline.md) |
+| 2026-11-30 | [Change brief (UC1): offline demonstration on the January and July 2026 editions](2026-11-30-change-brief.md) |
 | 2026-12-03 | [Z1 passage index: PostgreSQL/pgvector, incremental and revision-aware, measured on the dev cases](2026-12-03-z1-passage-index.md) |
 | 2026-12-03 | [Z3 change extractor: matched base-versus-LoRA comparison on the dev families (exploratory)](2026-12-03-z3-change-extractor.md) |
 | 2026-12-11 | [Z4 primary run: four judges against the human reference and against a control of planted errors](2026-12-11-z4-primary-run.md) |

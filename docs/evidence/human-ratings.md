@@ -23,7 +23,7 @@ Aussagen, auch die nicht gezeigten. Dort waren 0 von 21 freigegebenen Aussagen n
 zurückgehaltenen Aussagen voll belegt (Eintrag 25). Wer die Antwort las, sah von ihnen nur eine Nummer und einen Grund, nicht
 den Inhalt.
 
-**Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember. Einen Tag später fand Erhan
+**Belegt heisst nicht vollständig.** Vollständig waren 10 von 12 Antworten vom 20. Dezember: auf der Produktseite 8 von 8 (zwei Fragen, je viermal gezeigt), auf dem Vergleichsweg 2 von 4. Einen Tag später fand Erhan
 6 von 6 Antworten brauchbar, 3 von 6 vollständig (Eintrag 21). Danach gab er drei der vermissten Sätze frei und beurteilte die
 drei unvollständigen Antworten am 22. Dezember neu: 3 von 3 Antworten brauchbar, 1 von 3 vollständig (Eintrag 22). Nach fünf
 weiteren Sätzen beurteilte er am 23. Dezember die zwei noch unvollständigen: 2 von 2 Antworten brauchbar, 1 von 2 vollständig
