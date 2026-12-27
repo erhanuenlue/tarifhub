@@ -193,7 +193,7 @@ EXCLUDE = {
 # The groups of "Nicht in diesem Ordner" in ABGRENZUNG.md: title, reason, entries. Every entry of EXCLUDE is in one.
 LEFT_BASE = "Dokumentation und Arbeitsmaterial der Basis"
 ABSENT = (
-    (LEFT_BASE, "Gehört zur übernommenen Basis, nicht zur Projektarbeit.", (*BASE_MATERIAL, *BASE_DOCS, *BASE_REMAINS)),
+    (LEFT_BASE, "Gehört zur übernommenen Basis oder führt deren Unterlagen fort; die Projektarbeit steht in eigenen Seiten unter `docs/`.", (*BASE_MATERIAL, *BASE_DOCS, *BASE_REMAINS)),
     ("Skills, Einstellungen und Notizen der Programmieragenten", "Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts.",
      (SKILLS, *SESSION_FILES)),
     ("Nachweise früherer Läufe", "Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde.",

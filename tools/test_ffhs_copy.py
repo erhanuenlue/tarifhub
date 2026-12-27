@@ -1323,6 +1323,9 @@ class SecretScan(Case):
             "api.json": f'  "api{KEY}": "{digest}",\n', "secret.json": f'  "secret{KEY}": "{digest}",\n', "code.py": f'api{KEY} = "{digest}"\n',
             "short.json": f'  "comparison{KEY}": "{digest[:40]}",\n', "both.json": f'  {pair}, "api{KEY}": "{digest}",\n',
             "both-turned.json": f'  "api{KEY}": "{digest}", {pair}\n',
+            "path.json": f'  "service/cache{KEY}": "{digest}",\n', "words.json": f'  "my comparison{KEY}": "{digest}"\n',  # a longer name ends in ours
+            "path-cut.json": f'  "service/cache{KEY}": "{digest[:50]}', "short-cut.json": f'  "comparison{KEY}": "{digest[:40]}"',
+            "other-tail.json": f'on{KEY[1:]}": "{digest}",\n', "longer-tail.json": f'token{KEY}": "{digest}",\n',  # no tail of our two names
         }
         findings = fc.rule_secret_scan(self.folder({**controls, ".gitleaks.toml": GITLEAKS_TOML}), self.programs)
         self.assertEqual({f.path for f in findings}, set(controls))
