@@ -1,5 +1,11 @@
 # ADR-032: Intake parser routing: text layer and geometry rule for native pages, Docling with RapidOCR for raster pages, every reading checked against the workbook
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-031: A passage index in PostgreSQL/pgvector, published by revision, beside the tariff records](031-passage-index.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference](033-local-models.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Not implemented, kept as record (2026-12-19: measured on four pages; the routing is not implemented and its predicate is untested; until 2026-12-19 the status read Proposed) · Date: 2026-12-02, status 2026-12-19 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -21,3 +27,9 @@ We route each page of an approved file by what it holds: workbook rows for the X
 - (-) The route predicate is an assumption, not tested: a page whose text layer yields no characters counts as raster, so a scan that carries an OCR text layer, or a mixed page, takes the native route with that layer's errors.
 - (-) No route detects a strike on a raster page or separates a wrapped value there; such cells go to review unless the reading matches the workbook as it stands.
 - (-) The geometry rule was built on the August 2022 sheets and needs its own tests on other layouts (no cell found on the November 2023 page). Revisit when a genuine scan or mixed page appears, once the default path has run in a Linux ARM64 container, and when more pages per layout have run.
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-031: A passage index in PostgreSQL/pgvector, published by revision, beside the tariff records](031-passage-index.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-033: Local models for the Change Analyst: Qwen3-4B-Instruct-2507, pinned rendering, a capped cloud reference](033-local-models.md)
+
+<!-- page-navigation-end:end -->
