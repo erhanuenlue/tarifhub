@@ -10,7 +10,7 @@ A reader of the product page `/change-analyst` should be able to check every lin
 
 | Kind | What the reader sees | What must hold |
 |---|---|---|
-| Official value | the tax points of the position in both editions, with version and `record_hash` of both frozen records | a change needs the amendment to print exactly this pair and both list PDFs to confirm their value; an unchanged value needs two equal, confirmed values |
+| Official value | the tax points of the position in both editions, with version and `record_hash` of both frozen records (a new position has one record, of the later edition) | a change needs the amendment to print exactly this pair and both list PDFs to confirm their value; an unchanged value needs two equal, confirmed values |
 | Official text | the wording of one column, before and after | both texts are read from the hash-checked workbooks |
 | Commentary sentence | the sentence under a role, with what ties it to the position | Erhan approved this sentence for this position, and its place, its hash and its link still hold |
 | Fixed notice | a fixed text, for example «Kein freigegebener Grund vorhanden» | evidence or an approval is missing |
@@ -46,7 +46,7 @@ A commentary sentence often does not name the position it is about. The answer t
 | g | the sentence names the one correction that is the position's change | 6107.35: «11.11» became «811.11» |
 | h | another sentence names it, while the title names another position | 1777.00 |
 
-The kinds f, g and h came on 24 December 2026. They are rules for this commentary and no general way to link a chapter without position numbers: another edition needs its own look at them ([all changed positions](../evidence/2026-12-24-all-changed-positions.md#limits)).
+The table words the kinds as the page of 24 December 2026 does. The rules in the code are slightly wider for two of them: for d the neighbouring sentence may carry the position's name in place of its number, and for e the other sentence may carry the number, the name or the position's own correction. The kinds f, g and h came on 24 December 2026. They are rules for this commentary and no general way to link a chapter without position numbers: another edition needs its own look at them ([all changed positions](../evidence/2026-12-24-all-changed-positions.md#limits)).
 
 ### What a statement at the top needs
 
@@ -118,7 +118,7 @@ The table follows the order in which the code decides:
 
 | Check | What it stops | Module | A cause in the run record |
 |---|---|---|---|
-| Code checks | a statement that the code cannot confirm against the official facts of the brief, or that cites nothing where it has to | `tools/commentary_rag/product_evidence.py` (`verify`) | `brief_unconfirmed` |
+| Code checks | a statement in concrete conflict with what the brief has verified (a denied change, a tax-point step the brief does not have, a reason taken from passages that do not name the position), or one that cites nothing where it has to. That code did not confirm a statement is no veto: it then needs the judges | `tools/commentary_rag/product_evidence.py` (`verify`) | `brief_unconfirmed` |
 | Source check | a statement that a judge reads as contradicted by its passages, or that not every judge confirms with the set certainty | `tools/commentary_rag/claim_verifier.py` | `judges_disagree` |
 | Checked place | a statement without a place the reader can open: a supplied passage, or a row of the amendment with hash, edition and page | `tools/commentary_rag/answer_gate.py` (`_placed`) | `no_checked_place` |
 | Number guard | a number, date or position number that the text of the cited passages does not print (one exception: the section number in one fixed form) | `tools/commentary_rag/number_guard.py` | `number_not_in_citation` |
@@ -267,7 +267,7 @@ Which provider gets what stands in [chapter 3](03-context-and-scope.md#model-pro
 
 The [invariant](02-constraints-and-boundary.md#constraints) says: no AI computes or mutates a billing value at serve time. It comes from the inherited base, and the project work adds models without touching it.
 
-- **Values come from records.** Every official value the Change Analyst shows comes from the frozen records, and code compares the two editions. Even where a model writes, on the comparison arm, the official change stands above its text as «Amtliche Änderung (aus dem Brief, nicht vom Modell)».
+- **Values come from records.** Every official value of a change brief or an answer comes from the frozen records, and code compares the two editions. The position look-up beside an answer reads the tax points of a position from the workbook of the later edition, by code. Even where a model writes, on the comparison arm, the official change stands above its text as «Amtliche Änderung (aus dem Brief, nicht vom Modell)».
 - **The import runs without a key.** The browser starts an import, and the tariff values enter through the manifest import in a child process of their own. That process gets no `ANTHROPIC_API_KEY` and the stub embedder, which is no model, so no AI step can run there (`import_tariffs` in `tools/commentary_rag/edition_import.py`, [ADR-035](../adr/035-edition-import-section-reading.md)).
 - **The commentary tool lives outside the services.** Search, agent and answers stand in `tools/commentary_rag/` and not in `services/`, so the guard that keeps model clients out of the services did not have to be loosened ([ADR-025](../adr/025-commentary-retrieval.md)). The change brief reads the tariff records through a read-only connection.
 - **The section reader links sentences.** During the import a local model reads the commentary and answers with sentence numbers only. Code takes the quotes from the numbered sentences. No tariff value depends on this step, and the evidence answer does not use it: an error shows on the comparison page only. How often it is right was measured, with a poor result: chapter 10, "Section reader of the import".

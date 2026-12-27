@@ -64,16 +64,16 @@ The table lists every step that asks a model, and what that step sends:
 
 | Step | What is sent | Local route | Claude route |
 |---|---|---|---|
-| Product page, «Agent»: decide whether to search again | the question code built, the two edition dates, the passages of the first search, then the passages of each further search | Ollama, same machine | Claude API |
+| Product page, «Agent»: decide whether to search again | the question code built, the edition it searches, the passages of the first search, then the passages of each further search | Ollama, same machine | Claude API |
 | Product page, «Modell ordnet»: propose an order | the question and the approved sentences with their position and role | Ollama, same machine | Claude API |
-| Comparison page: write an answer | the question, the edition dates, the official changes from the brief, the passages | Ollama, same machine | Claude API |
-| Comparison page: source check | each statement the code checks left standing, with the passages it cites | OpenAI API, with a key | OpenAI API, with a key |
-| Comparison page: second check | each statement the source check let through, with the passages it cites | OpenAI API, with a key | OpenAI API, with a key |
+| Comparison page: write an answer | the question, the editions it concerns, the official changes from the brief, the passages | Ollama, same machine | Claude API |
+| Comparison page: source check | each statement the code checks left standing, with the passages it cites | the judges' provider, by default the OpenAI API, with a key | the same |
+| Comparison page: second check | each statement the judges confirmed that is still to be shown after the place check and the number guard, with the passages it cites | OpenAI API, with a key | OpenAI API, with a key |
 | Import: section reader | one section of the commentary and the official changes it may concern | Ollama, same machine | Ollama, same machine |
 
 Three things follow from it:
 
-- **The local route alone does not keep everything on the machine.** If the server holds an OpenAI key, the two checks of the comparison page send statements and passages to `api.openai.com` on this route too. Without such a key nothing leaves the machine there, and the page shows only statements that code confirmed. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
+- **The local route alone does not keep everything on the machine.** If the server holds a key for a judge, the checks of the comparison page send statements and passages to that judge's provider on this route too: to `api.openai.com` with the default judges, to `api.typesafe.ai` when the setting names that judge. Without any such key nothing leaves the machine there, and the page shows only statements that code confirmed. The setting `TARIFHUB_ANALYST_VERIFIER=off` makes this explicit ([source check](../agents/change-analyst.md#the-source-check-both-routes-off-without-a-key)).
 - **The Claude route still needs Ollama.** The section reader of the import always asks the local model ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)).
 - **The passages are public text of the BAG.** The judges get neither the question nor the brief nor the records.
 
@@ -124,7 +124,7 @@ No page takes a question in free text. The fields take position numbers or filte
 | POST | `/agent-runs` | an answer of the comparison arm after the release gate | a run record and the books of the route |
 | POST | `/imports` | starts the import of an approved edition | the tariff records and the store, see below |
 
-**The API is read-only towards the tariff, with one exception.** `POST /imports` starts the import of an edition the manifest pins ([ADR-035](../adr/035-edition-import-section-reading.md)). The tariff records are written by the manifest import alone, in a child process without a key of a model provider. The job itself writes its steps, the comparison, the briefs, the section readings and the passage index into its own store. The request holds the date of an edition and nothing else. The steps are told in the [runtime view](06-runtime-view.md#edition-import-from-the-browser), the stores in the [deployment view](07-deployment-view.md#stores).
+**The API is read-only towards the tariff, with one exception.** `POST /imports` starts the import of an edition the manifest pins ([ADR-035](../adr/035-edition-import-section-reading.md)). The tariff records are written by the manifest import alone, in a child process that gets no `ANTHROPIC_API_KEY` and the stub embedder. The job itself writes its steps, the comparison, the briefs, the section readings and the passage index into its own store. The request holds the date of an edition and nothing else. The steps are told in the [runtime view](06-runtime-view.md#edition-import-from-the-browser), the stores in the [deployment view](07-deployment-view.md#stores).
 
 **Refusals.** Every refusal of the API is a problem in the form of RFC 7807, with a status, a title and a reason. Three examples: an original whose bytes no longer match its hash gives 409 «Quelle weicht ab»; an edition the holdout lock holds back gives 409 «Fassung gesperrt»; the Claude route without a key or with a limit of 0 gives 503 «Claude nicht freigegeben».
 
@@ -134,7 +134,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 ## Out of scope
 
-- **No tariff value.** The Change Analyst computes, rounds and changes none. It shows the official values of the frozen records. This is the invariant of the whole system ([constraints](02-constraints-and-boundary.md#constraints), [no model on the value path](08-crosscutting-concepts.md#no-model-on-the-value-path)).
+- **No tariff value.** The Change Analyst sets and changes none, and no model computes one. It shows the official values. Where code computes a figure to explain a change, for example a difference or a total, the statement is marked «berechnet» ([evidence model](08-crosscutting-concepts.md#evidence-model)). This is the invariant of the whole system ([constraints](02-constraints-and-boundary.md#constraints), [no model on the value path](08-crosscutting-concepts.md#no-model-on-the-value-path)).
 - **No legal advice.** The answer shows what the BAG published and where it stands.
 - **One prepared comparison on the product page.** It covers the 174 positions that changed between the editions of 1 January and 1 July 2026, and two pairs. A new edition needs a new approval sheet by a person, and its own look at how sentences without a position number are linked ([ADR-037](../adr/037-evidence-answer.md)).
 - **No edition of 2027.** The holdout lock refuses it on every product path ([ADR-030](../adr/030-change-analyst-api.md), note of 3 December 2026).

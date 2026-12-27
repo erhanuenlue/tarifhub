@@ -10,14 +10,14 @@ With each edition the BAG publishes four kinds of document: the list as a workbo
 
 The Change Analyst does this work for a user and shows where each piece comes from:
 
-- **What changed.** The official values and texts of both editions for the position asked about. Code compares the editions; no model takes part ([ADR-023](../adr/023-al-edition-comparison.md), [ADR-029](../adr/029-change-brief.md)).
+- **What changed.** The official values and texts of both editions for the position asked about. Code compares the editions; no language model takes part ([ADR-023](../adr/023-al-edition-comparison.md), [ADR-029](../adr/029-change-brief.md)).
 - **What the BAG says about it.** Sentences of the commentary, quoted word for word, each under a role such as reason, description or entry into force.
 - **Where to check it.** Each value and each sentence opens the BAG original at the marked page or cell. The original is served only after its SHA-256 matched the manifest ([ADR-030](../adr/030-change-analyst-api.md)).
 - **Where the evidence ends.** Where the commentary gives no reason, or no approved sentence exists, a fixed notice says so ([ADR-037](../adr/037-evidence-answer.md)).
 
 One example runs through this documentation. In the edition of 1 July 2026 the tariff of position 4700.00 falls from 21.6 to 16.6 tax points and the tariff of position 1368.00 rises from 59.4 to 64.4; section 2.5 of the commentary on that edition connects the two ([ADR-030](../adr/030-change-analyst-api.md), values read from the originals by hand on 1 December 2026).
 
-**The product goal: no unsupported claim reaches the user, on every route and with every model.** The Change Analyst reaches it in two ways, on two pages, and the chapters never mix them:
+**The product goal: no unsupported claim reaches the user, on every route and with every model.** The Change Analyst pursues this goal in two ways, on two pages, and the chapters never mix them. How far each way gets is a result and stands in chapter 10:
 
 - On the product page `/change-analyst` code builds the answer, the evidence answer, from stored and checked evidence and from commentary sentences that the author approved one by one. No model writes, checks or releases anything in it ([ADR-037](../adr/037-evidence-answer.md)). It answers for each of the 174 positions that changed between the editions of 1 January and 1 July 2026, and for two pairs of positions.
 - On the comparison page `/change-analyst/vergleichsarm` a model writes the answer, and a release gate shows only the statements its checks confirm. This is the earlier answer path, kept as the comparison arm ([ADR-026](../adr/026-commentary-evidence-search.md), [ADR-030](../adr/030-change-analyst-api.md)).
@@ -34,7 +34,7 @@ The table lists the goals that drive the design. Each row says what the goal mea
 | Checkable sources | Each value and sentence opens its original at the marked place, from a file whose SHA-256 matched the manifest. | chapter 10, "Answers of the product page" |
 | Deterministic tariff values | No model computes or changes a tariff value. Values come from the frozen records through the edition comparison by code ([chapter 8](08-crosscutting-concepts.md#no-model-on-the-value-path)). | chapter 10, "How the AI parts are tested" |
 | Evidence that is found | The search over the commentary passages finds the sentences a question needs. | chapter 10, "Retrieval and cited answers" and chapter 10, "Passage index" |
-| A bounded agent | A model may decide to search again, at most twice, within limits that code enforces and books that cap the spending. | chapter 10, "Agent and fixed retrieval", chapter 10, "Simple search and agent on the product page" and chapter 10, "Cost, tokens and latency" |
+| A bounded agent | A model may decide to search again, at most twice (on the comparison arm: per attempt), within limits that code enforces and books that cap the spending. | chapter 10, "Agent and fixed retrieval", chapter 10, "Simple search and agent on the product page" and chapter 10, "Cost, tokens and latency" |
 | A route without a key | The Change Analyst starts and answers on one Mac with a local model, without a key and without cost. | chapter 10, "Local models" |
 | Evaluation apart from development | Test questions are frozen before a run, test material stays locked out of development, and model judges are measured against human ratings. | chapter 10, "Frozen questions and model judges" and chapter 10, "Human ratings" |
 | The result first | An answer begins with what changed, and the history stands folded below it. Whether a person without prior knowledge understands the page was not tested. | chapter 10, "Answers of the product page" and chapter 10, "Looking up a change by hand and with TarifHub" |
@@ -70,7 +70,7 @@ The rows named in the last column are rows of [Changes since the interim reports
 
 ## Phases of the work
 
-The work ran in four phases. Each has its own evaluation, and each stands in this documentation where the table says. Pull requests and commits of every step are listed in [the project frame](../agents/cas-ai-engineering.md).
+The work ran in four phases. Each has its own evaluation, and each stands in this documentation where the table says. The pull requests and commits of the steps are listed in [the project frame](../agents/cas-ai-engineering.md), whose list was last brought to the state of 20 December 2026.
 
 | Phase | What was built | How it was evaluated | Where to read |
 |---|---|---|---|
@@ -91,7 +91,7 @@ The topics below come from the module plan of the CAS AI Engineering (12 June 20
 | No-code GPTs | Not used. | |
 | Retrieval models | BM25 and multilingual-e5, fused by rank. | [ADR-025](../adr/025-commentary-retrieval.md) |
 | Chunking | One section on one page, at most 256 tokens; repaired after an error analysis, with figures before and after. | [retrieval](../evidence/2026-11-14-commentary-retrieval.md) |
-| Evaluation of the retrieval | Development cases and, later, 76 search questions. | chapter 10, "Retrieval and cited answers" |
+| Evaluation of the retrieval | Development cases and, later, 76 search questions. | [retrieval](../evidence/2026-11-14-commentary-retrieval.md), [search questions, in German](../evidence/2026-12-25-search-questions/README.md); chapter 10, "Retrieval and cited answers" |
 | Generation models | Claude (`claude-opus-5-5`) and, on the local route, `qwen3.5:9b-q4_K_M`. | [ADR-025](../adr/025-commentary-retrieval.md), [ADR-033](../adr/033-local-models.md) |
 | Prompt augmentation | Passages with identifier, edition and page as marked data; on the comparison arm also the checked facts of the change brief. | [ADR-030](../adr/030-change-analyst-api.md) |
 | Evaluation of the whole RAG | 20 frozen questions, four judges measured against the author's ratings, and the same 20 answers rated by a second person. | [Z4 run](../evidence/2026-12-11-z4-primary-run.md), [second rating, in German](../evidence/2026-12-26-second-rating/README.md) |
@@ -103,7 +103,7 @@ The topics below come from the module plan of the CAS AI Engineering (12 June 20
 | Fine-tuning of a chat model with LoRA | The separate experiment Z3. | [ADR-034](../adr/034-change-extractor.md) |
 | Quantisation | 4 bit, for the local models and for the base model of the training. | [ADR-033](../adr/033-local-models.md) |
 | Synthetic training data | Not used: records written by a teacher model "add no independent evidence beyond the families of the split and need a paid budget". | [ADR-034](../adr/034-change-extractor.md), Alternatives |
-| Agents | One agent with one tool. Its loop follows the ReAct pattern in substance: the model names what is missing, searches, reads the result and answers, at most twice. ADR-026 does not use that name; the classification is this chapter's. Several agents are not used. | [ADR-026](../adr/026-commentary-evidence-search.md), Alternatives |
+| Agents | One agent with one tool. Its loop follows the ReAct pattern in substance: the model names what is missing, searches, reads the result and answers, with at most two searches per attempt. ADR-026 does not use that name; the classification is this chapter's. Several agents are not used. | [ADR-026](../adr/026-commentary-evidence-search.md), Alternatives |
 | Tools: LangGraph, LlamaIndex | Not used: "new dependencies and orchestration for one tool and two rounds". | [ADR-026](../adr/026-commentary-evidence-search.md), Alternatives; row Z-06 of [Changes since the interim reports](../method/changes-since-interim-reports.md) |
 | Tools: LangSmith | Not used. Traces go through OpenTelemetry in the form Phoenix shows. No reason against LangSmith is recorded. | [ADR-030](../adr/030-change-analyst-api.md) |
 | Tools: RAGAS, TrueLens | Not used; no reason is recorded. Today's view (27 December 2026): the project measures against a human reference and shows when a judge accepts too much. | [ADR-036](../adr/036-evaluation-data-and-judges.md) |

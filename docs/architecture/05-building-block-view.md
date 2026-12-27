@@ -117,7 +117,7 @@ The gate fails closed: without a key for the judges, or when every judge fails, 
 
 ### In the ingestion service
 
-Two modules of `services/ingestion/` bring dated editions in and compare them. The comparison calls no model. When the Change Analyst starts an import, it runs without an API key, so the AI step of the import pipeline (part of the inherited base) cannot run.
+Two modules of `services/ingestion/` bring dated editions in and compare them. The comparison calls no model. When the Change Analyst starts an import, it runs without `ANTHROPIC_API_KEY` and with the stub embedder, so the AI step of the import pipeline (part of the inherited base) cannot run.
 
 - **`import_manifest` in `manifest.py`** reads a manifest, checks each listed file by its SHA-256 (only the handbook may be absent) and imports the editions, the oldest first, in one transaction: all of them or none. Only the workbook of an edition enters the tariff store ([ADR-021](../adr/021-al-manifest-import.md)).
 - **`compare_editions` in `edition_comparison.py`** compares two stored editions and only reads. It refuses when a stored edition does not equal its checked workbook, so a half-finished import cannot look like removed positions ([ADR-023](../adr/023-al-edition-comparison.md)).
@@ -125,7 +125,7 @@ Two modules of `services/ingestion/` bring dated editions in and compare them. T
 
 ### In the commentary tool
 
-- **`change_brief.py`** turns the comparison into one brief for chosen positions: values before and after, the pages of the list and the amendment that state them, the sentences of the commentary that name the position, the dates, and what stays open. No model takes part ([ADR-029](../adr/029-change-brief.md)).
+- **`change_brief.py`** turns the comparison into one brief for chosen positions: values before and after, the pages of the list and the amendment that state them, the sentences of the commentary that name the position, the dates, and what stays open. No language model takes part; the search model only ranks passages for it ([ADR-029](../adr/029-change-brief.md)).
 - **`change_evidence.py`** holds the rules that say which words tie a sentence to a change. The brief, the section reader and the code checks share them, so the three agree.
 - **`edition_import.py`** runs the whole import from one click on the comparison page ([ADR-035](../adr/035-edition-import-section-reading.md)). Its six steps: import the tariff records («Tarife importieren»), compare the editions («Fassungen vergleichen»), update the product index («Suchindex aktualisieren»), build a brief for every affected position («Briefs erstellen»), read the commentary by section («Kommentar abschnittsweise lesen»), and link and store the reasons («Begründungen zuordnen und speichern»).
 - **`section_reader.py`** is the section reader, the one model step of the import. A local model reads one section of the commentary at a time and answers with sentence numbers only: which sentences state a change and which give its reason. Code takes the wording from the original and checks each link.
@@ -185,7 +185,7 @@ Route C starts the console with recorded or hand-written answers instead of the 
 | Store | Module | What it holds |
 |---|---|---|
 | Tariff store | part of the inherited base | the frozen records of the imported editions; the Change Analyst reads them, and only the import adds some |
-| Analyst store | `analyst_store.py` | import jobs, section readings, model calls of the import, stored comparisons and a brief for each affected position. Each row is written once under its key, so a second import of unchanged files adds nothing. A comparison whose reading failed is replaced by a later successful one. |
+| Analyst store | `analyst_store.py` | import jobs, section readings, model calls of the import, stored comparisons and a brief for each affected position. Readings, model calls, comparisons and briefs are written once under their key, so a second import of unchanged files adds none of them; each import adds its own job. A comparison whose reading failed is replaced by a later successful one. |
 | Product index | `product_index.py`, on the code of `passage_index.py` | the passages of the commentaries on the imported editions, with their vectors. Both ways to an answer search here when a stored comparison is asked about. |
 | Development index of goal Z1 | `passage_index.py` | the passages of the BAG commentaries from 2021 on and of the handbook, for measuring the search. The product does not read it. |
 
@@ -244,7 +244,7 @@ It has run three times with models: a smoke run on an invented development set o
 
 `tools/commentary_rag/` holds 90 Python modules directly in the folder, counted on 27 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
 
-- `change_brief.py`: what changed for a position, from official files and without a model.
+- `change_brief.py`: what changed for a position, from official files and without a language model.
 - `evidence_answer.py`: the answer of the product page, built by code.
 - `retrieval.py`: the hybrid search, keywords and meaning in one ranking.
 - `evidence_agent.py`: the loop in which a model searches again and writes, on the comparison arm.

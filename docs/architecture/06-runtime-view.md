@@ -4,11 +4,11 @@ This chapter follows the Change Analyst at work: how a change brief is built, ho
 
 ## Change brief for two editions
 
-The change brief is the base of everything else. It states for selected positions and two editions what changed and where the BAG says so, and no model takes part ([ADR-029](../adr/029-change-brief.md), [ADR-030](../adr/030-change-analyst-api.md)).
+The change brief is the base of everything else. It states for selected positions and two editions what changed and where the BAG says so, and no language model takes part; the search model only ranks passages for it ([ADR-029](../adr/029-change-brief.md), [ADR-030](../adr/030-change-analyst-api.md)).
 
 1. **Request.** The console asks the API for a brief: positions in the BAG's notation and two edition dates (`GET /api/v1/brief`).
 2. **Lock.** Before any document is opened, the API checks the edition dates against the holdout lock. An edition that holds test material is refused with "Fassung gesperrt" ([chapter 8](08-crosscutting-concepts.md#development-frozen-and-protected-data)).
-3. **Originals.** Each BAG document the brief needs is read from the local copy and its SHA-256 is compared with the manifest. A changed original is refused with "Quelle weicht ab" and gets no link.
+3. **Originals.** Each BAG document the brief needs is read from the local copy and its SHA-256 is compared with the manifest. If the bytes differ, the brief is refused («Brief verweigert»). When a reader later opens an original whose bytes have changed, the API answers «Quelle weicht ab» and gives no link.
 4. **Values.** Code compares the frozen records of the two editions on a read-only connection to the tariff store, which is part of the inherited base. The changed texts of the selected workbook columns come from the verified workbooks.
 5. **Official checks.** The amendment and the list PDF are read at the position's row and compared with the frozen values. A disagreement is reported as a conflict; nothing is resolved by the code.
 6. **Commentary.** Every heading and sentence of the commentary that names the position is quoted word for word and checked to stand on its page. A mention is not a reason: where the commentary gives none, the reason stays open.
@@ -26,7 +26,7 @@ On the product page `/change-analyst` the reader asks about one changed position
 
 1. **Selection.** Six prepared questions stand first: the positions 4700.00, 1368.00, 1012.00 and 1745.00 and the pairs 4700.00 with 1368.00 and 1012.00 with 1745.00. Directly under them stand the search way («Suchweg») and the button «Fragen». Below the button the reader can pick any changed position of the comparison; the list comes from the API, grouped by what changed (`GET /api/v1/comparisons/{key}/questions`). No field takes a question in free text.
 2. **Revision 1: the answer.** A click on «Fragen» asks the API for the evidence answer (`POST /api/v1/evidence-answers`, with the comparison and one or two positions). Code builds it from the stored comparison, its index revision and the checked originals:
-    - the tax points of both frozen records, each with its version and `record_hash`;
+    - the tax points of the frozen records of both editions, each with its version and `record_hash` (a position that is new in the list has one record, of the later edition);
     - the official texts before and after;
     - the commentary sentences that have an approval in the approvals files, each under its role;
     - a fixed notice where evidence or an approval is missing.
@@ -59,10 +59,10 @@ Since 27 December 2026 the page reads from the result to the detail ([plain cons
 1. **Who built the answer.** Above every evidence answer: «Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG. Ein Taxpunkt (TP) ist ein Franken.» Below it stands why code builds it (35 of 71 released statements of a model were not fully supported, [chapter 4](04-solution-strategy.md#answer-of-the-product-page)) and, only with «Agent», what the model decides.
 2. **«Auf einen Blick».** The official values and the short statements in fixed forms, each with its evidence. For a pair, both values stand side by side.
 3. **For a pair: «Beide Positionen».** How the two positions belong together.
-4. **Each position.** Its values, its texts and its commentary sentences by role. The reasons of a changed value begin with the sentence that names the position and both its values.
+4. **Each position.** Its values, its texts and its commentary sentences by role. The reasons of a changed value begin with the sentence that names the position and both its values, where the commentary has one.
 5. **«Stand des Freigabebogens».** What is decided on the approval sheet for this question. It says nothing about whether the answer is complete; that is a separate judgement ([chapter 8](08-crosscutting-concepts.md#what-an-approval-binds)).
 
-Folded until the reader opens them: the earlier history of a block, per sentence «Zuordnung und Suche» (how the sentence is linked to the position, and whether the search found it), and the evidence of the statements at the top. In the pair 4700.00 with 1368.00 alone, the sentences of each position are folded as well, under their headings with their number. Always in sight: values, texts, notices, the source of each sentence, the version and the `record_hash`. No sentence and no source was dropped by the folding: 175 of 176 answers are the same character by character as before it, and the pair gained twelve lines.
+Folded until the reader opens them: the earlier history of a block, per sentence «Zuordnung und Suche» (how the sentence is linked to the position, and whether the search found it), and the evidence of the statements at the top. In the pair 4700.00 with 1368.00 alone, the sentences of each position are folded as well, under their headings with their number. Always in sight: values, texts, notices, the version and the `record_hash`. The source of a sentence stands with the sentence, so it is folded where the sentence is. No sentence and no source was dropped by the folding: 175 of 176 answers are the same character by character as before it, and the pair gained twelve lines.
 
 The author judged that pair again on 27 December 2026 and found it complete and useful (entry 46 of [the ratings](../evidence/human-ratings.md)): the same person, who knew the change, and no independent measurement. Whether a person without prior knowledge understands the page was not tested.
 
@@ -84,16 +84,16 @@ On the comparison page `/change-analyst/vergleichsarm` the reader asks about one
 4. **Admission.** On the Claude route the worst case of one attempt must fit the limit of the books before anything is sent ([chapter 8](08-crosscutting-concepts.md#books-and-spending-protection)). The local route has no cost.
 5. **The loop.** The model may search with `search_commentary` and then answers with statements and their citations. An answer is accepted only when it matches the schema and cites only passages the model was given. The limits of this loop stand in the next section.
 6. **The release gate.** Every statement passes the checks in this order (`tools/commentary_rag/answer_gate.py`):
-    1. *Confirmation by code.* A sentence in one of a few fixed forms that states only facts of the change brief is confirmed against the brief.
-    2. *Code checks.* A statement that the brief cannot confirm, for example a denied change, is withheld.
-    3. *Source check.* Each remaining statement goes to the judges with its cited passages; every judge must find it supported. Without a key for the judges, only what code confirmed is shown.
+    1. *Confirmation by code.* A statement whose every sentence has one of a few fixed forms and states only facts of the change brief is confirmed by code against the brief. It then needs no judge.
+    2. *Code checks.* A statement in concrete conflict with what the brief has verified, for example a denied change, is withheld.
+    3. *Source check.* Every other statement goes to the judges with its cited passages and is confirmed only when every judge finds it supported. A judge that reads a statement as contradicted withholds it, also one that code confirmed. Without a key for the judges, only what code confirmed is shown.
     4. *Checked place.* A statement needs a place that code checked and a reader can open: a passage the model was given, or the row of the amendment.
-    5. *Number guard.* Every number, date and position number of a statement must be printed in the text of a passage it cites.
-    6. *Second check.* A stronger model reads every statement that the judges confirmed. It can only withhold.
+    5. *Number guard.* For a statement confirmed by the judges, every number, date and position number must be printed in the text of a passage it cites; for one confirmed by code the official line counts as well.
+    6. *Second check.* A stronger model reads every statement confirmed by the judges that is still to be shown. It can only withhold.
     7. *Attribution.* Read in the order a reader sees them, an explanation stays only beside the position its passage is about.
 7. **Response.** The API returns the confirmed statements, each with who confirmed it and its places, and for each other statement a mark and a plain reason, never its wording. The run record keeps everything, the raw answer included.
 8. **Display.** The first line, "Amtliche Änderung", comes from the brief and needs neither a model nor a key. The confirmed statements stand on the labelled AI surface as «bestätigt (Prüfmodelle)» or as confirmed by code with the page of the amendment. The others are listed under «Nicht übernommen».
-9. **A line about the source.** Below each shown statement of a new run a grey line by code begins «Zur Quelle, nicht zur Aussage:» and says where the cited section names the position asked about, or that the code does not find it there. It is read after the gate and confirms nothing: a false statement gets the same line as a true one that cites the same passage. The judges are not told the position ([position link](../evidence/2026-12-26-position-link.md)).
+9. **A line about the source.** Below each shown statement of a new run that cites a commentary passage, a grey line by code begins «Zur Quelle, nicht zur Aussage:» and says where the cited section names the position asked about, or that the code does not find it there. It is read after the gate and confirms nothing: a false statement gets the same line as a true one that cites the same passage. The judges are not told the position ([position link](../evidence/2026-12-26-position-link.md)).
 
 The gate fails closed: when a check is switched off, fails or does not answer, the statements it would have confirmed are not shown, and a notice says so. [Chapter 8](08-crosscutting-concepts.md#what-each-check-stops) says what each check stops and gives its cause codes. "Confirmed" is not a proof: the judges can agree on a wrong statement.
 
@@ -125,7 +125,7 @@ A model may search in two places, and the limits differ. On the comparison arm t
 An installation starts with the edition of 1 January 2026. The edition of 1 July 2026 is imported from the comparison page, and everything after the click runs by itself ([ADR-035](../adr/035-edition-import-section-reading.md)).
 
 1. **Start.** The console starts a job (`POST /api/v1/imports`) and follows its steps. One job runs at a time. An edition that the holdout lock does not permit is refused before anything is read.
-2. **Records.** The import of [ADR-021](../adr/021-al-manifest-import.md) runs in a child process without a key of a model provider and with a stand-in for the embedding model, so no model can reach the value path. Tariff values change only here, through the import and the freeze of the inherited base.
+2. **Records.** The import of [ADR-021](../adr/021-al-manifest-import.md) runs in a child process that gets no `ANTHROPIC_API_KEY` and a stand-in for the embedding model, so the AI step of the import cannot run. Tariff values change only here, through the import and the freeze of the inherited base.
 3. **Comparison.** Code compares the two editions; the changed, added, removed and text-changed positions are the affected positions.
 4. **Index.** The commentaries of the stored editions go into the product index.
 5. **Briefs.** The change brief is built once for every affected position.
@@ -133,7 +133,7 @@ An installation starts with the edition of 1 January 2026. The edition of 1 July
 7. **Grounding.** Code checks every link before it counts. A text change, for example, needs a sentence with a distinctive word of its edit; a sentence that names only other positions never counts.
 8. **Storage.** The reasons are stored with each position's brief in one transaction, under the key of the comparison.
 
-A second import on unchanged files adds no record, passage, reading or model call. A failed reading is never stored as a result.
+After a complete import, a second import on unchanged files adds no record, passage, reading or model call; it adds only its own job. A failed reading is never stored as a result and is read again.
 
 **How long it takes.** For the native import of the edition of 1 July 2026 the record gives 2 min 4 s, of which 71.7 s for the reading of its sections in 10 calls (13 December 2026, [demo runs](../evidence/2026-12-13-demo-claude-runs.md), "Environment"). That record does not time the click in the browser.
 
@@ -152,7 +152,7 @@ The evaluation of the three variants of the Change Analyst (goal Z4) and of its 
 5. **Judges.** Four model judges of other families than the generator read every accepted answer. Two answer small typed questions with a probability, two read the whole answer and return verdicts with a written reason.
 6. **Scores.** Code turns the judgements into the scores and one overall verdict by a written table.
 7. **Blind order.** The run itself returns counts and cost only. A packet for the human reference shows a question, its answer and the cited passages, and no variant, model or cost. The author rates a sample fixed by a seed, one answer per question, and his file is registered by SHA-256 before any comparison.
-8. **Report.** Only with the registered reference does the report give the verdicts, the scores per variant and each judge's agreement with the reference.
+8. **Report.** For a set that is not a development set, the report gives the verdicts, the scores per variant and each judge's agreement with the reference only with the registered reference file.
 
 The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. chapter 10, "Frozen questions and model judges" has the results, chapter 11, "Limits of the evidence" what they cannot show.
 

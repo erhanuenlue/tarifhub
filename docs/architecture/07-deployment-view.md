@@ -14,7 +14,7 @@ Everything runs on one computer, for one person, as ordinary programs started fr
 | Console (TarifGuard, part of the inherited base, with the pages of the Change Analyst) | shows the pages and passes requests on to the API | `npm run dev` in `apps/tarifguard/` | 3000 |
 | Ollama | runs the local models on the Mac's GPU | its own app or service | 11434 |
 
-Two kinds of helper process come and go. During an import the API starts the manifest import as a child process of its own, without a key of a model provider ([ADR-035](../adr/035-edition-import-section-reading.md)). For pages of a PDF it calls the command-line programs of poppler, which have to be installed.
+Two kinds of helper process come and go. During an import the API starts the manifest import as a child process of its own, without `ANTHROPIC_API_KEY` ([ADR-035](../adr/035-edition-import-section-reading.md)). For pages of a PDF it calls the command-line programs of poppler, which have to be installed.
 
 **Why native.** Ollama uses the Mac's GPU through Metal when it runs natively. That is the recorded reason for this form, in use since 13 December 2026 ([ADR-030](../adr/030-change-analyst-api.md), note of that day).
 
@@ -26,7 +26,7 @@ Two kinds of helper process come and go. During an import the API starts the man
 | The search model is loaded | after 11 s, or 34 s when the file comes from the disk |
 | Memory the API holds from then on | about 3.8 GB on a Mac |
 
-The first row was measured on two fresh clones on 12 December 2026 ([start steps](../agents/change-analyst.md#steps)), the other two in a few starts on one Mac on 26 December 2026 ([measurement](../evidence/2026-12-26-model-traces/README.md)). A request that needs the model earlier waits for it. If the loading fails, the terminal says so in one line, everything that needs no search model works, and the next request that needs it tries again.
+The first row was measured on two fresh clones on 12 December 2026. The other two are the figures of the [start steps](../agents/change-analyst.md#steps); they round the [measurement of 26 December 2026, in German](../evidence/2026-12-26-model-traces/README.md) on one Mac, which gives 33.5 s for the very first start with the file from the disk, 11.0 to 11.2 s for three later starts, and 3753 to 3818 MB of memory. A request that needs the model earlier waits for it. If the loading fails, the terminal says so in one line, everything that needs no search model works, and the next request that needs it tries again.
 
 **An import takes minutes, not seconds.** Natively, the import of the edition of 1 July 2026 took 2 min 4 s on 13 December 2026. Of this the section reader took 71.7 s in 10 calls ([record](../evidence/2026-12-13-demo-claude-runs.md#environment): Apple M1 Pro, 32 GB, local model `qwen3:4b-instruct-2507-q4_K_M`). It is one run. The record does not say that a click in the browser started it. The steps of an import are told in the [runtime view](06-runtime-view.md#edition-import-from-the-browser).
 
