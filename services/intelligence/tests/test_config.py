@@ -70,7 +70,7 @@ def test_present_primary_wins(clean_env):
 
 
 def test_api_bind_address_defaults_and_env(clean_env):
-    """``run()`` reads its bind address from Settings: Docker-CMD defaults, env overrides."""
+    """``run()`` reads its bind address from Settings: the defaults of a plain start, env overrides."""
 
     settings = Settings()
     assert (settings.api_host, settings.api_port) == (DEFAULT_API_HOST, DEFAULT_API_PORT)

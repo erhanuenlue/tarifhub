@@ -25,9 +25,7 @@ choose from, and its top 10 (12 down to 3 occurrences) takes passages of both. A
 The runner's condition is ``fixed10`` unless ``--condition agent`` is given. The tests written for
 the agent pass it explicitly (the default of ``argv``); the tests of the default leave it out.
 
-    UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run \\
-        --project services/ingestion --frozen --extra ai --extra dev \\
-        python -m pytest tools/commentary_rag -q
+    scripts/analyst python -m pytest tools/commentary_rag -q
 """
 
 from __future__ import annotations

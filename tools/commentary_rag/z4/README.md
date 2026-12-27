@@ -96,8 +96,7 @@ changed after it; other rules would be a decision made knowing the count (a new 
 new pin, a new count), and it is Erhan's (ADR-036).
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_count_2027.py --downloaded <ISO time of the download>
+scripts/analyst python tools/commentary_rag/z4/z4_count_2027.py --downloaded <ISO time of the download>
 ```
 
 The command needs the pinned commentary under `data/raw/bag/al/2027-01-01/` (git-ignored; the
@@ -284,8 +283,7 @@ books=..., out=...)` runs per question, in the order A, B, C:
 and no variant first.
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run --devset \
+scripts/analyst --no-offline --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run --devset \
   --out <empty folder outside the repository> --effort <effort> [--cap <provider>=<USD> ...]
 ```
 
@@ -373,8 +371,8 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
   `run-state.json`, where every path is absolute (`--cap` may name a new cap; any other option
   is refused). Nothing the books hold is sent twice: a booked matrix cell keeps its earlier
   record, a booked judge call its earlier judgement.
-- **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`,
-  and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
+- **LiteLLM** is not a locked dependency: the command is run with `--with 'litellm==1.112.2'`
+  (and `--no-offline`, because `scripts/analyst` runs `uv` offline otherwise), and a version below 1.104.2 (the first with `litellm.decisions` and `litellm.systemone`) is
   refused at start.
 - **Traces.** With `OTEL_EXPORTER_OTLP_ENDPOINT` set (a local Phoenix, started by
   `tools/commentary_rag/phoenix_serve.sh`) stage one is one trace named by its run ID: the
@@ -409,16 +407,14 @@ index settings (poppler, the parser's hash, the token budget, the e5 model) unfr
 `"frozen": true` in that file is Erhan's step:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_evaluation.py settings --out <settings.json outside the repository>
+scripts/analyst python tools/commentary_rag/z4/z4_evaluation.py settings --out <settings.json outside the repository>
 ```
 
 The second builds the index, a local SQLite file, from every manifest that lists a commentary
 of an edition with a test family:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_evaluation.py build --index <evaluation.db outside the repository> \
+scripts/analyst python tools/commentary_rag/z4/z4_evaluation.py build --index <evaluation.db outside the repository> \
   --manifest <AL manifest> --manifest <commentary-source manifest> --frozen-settings <settings.json>
 ```
 
@@ -431,8 +427,7 @@ Before the run, its upper bound per provider (no call sent; of the set it reads 
 freeze record only, besides the price files):
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_run.py estimate \
+scripts/analyst python tools/commentary_rag/z4/z4_run.py estimate \
   --freeze-record tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json
 ```
 
@@ -460,8 +455,7 @@ each cap stops its provider before it is exceeded.
 Then the run is one command:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run \
+scripts/analyst --no-offline --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py run \
   --protected <frozen questions.json> --index <evaluation.db> --out <empty folder outside the repository> \
   --effort high --max-output-tokens 32000
 ```
@@ -471,8 +465,7 @@ rating is taken in and registered (`z5_packets.py intake`, then `register`, sect
 and the run is reported against it:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_run.py report --out <that folder> \
+scripts/analyst python tools/commentary_rag/z4/z4_run.py report --out <that folder> \
   --reference <rating.json> --register <register.jsonl>
 ```
 
@@ -656,11 +649,9 @@ false acceptance can be measured where the reference sample rejected nothing. Tw
 it without generating an answer:
 
 ```bash
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai python tools/commentary_rag/z4/z4_run.py register-control --packet <paket.json> \
+scripts/analyst python tools/commentary_rag/z4/z4_run.py register-control --packet <paket.json> \
   --key <key file> --agreement <a reported run's report.json> --edition <ISO date> [--edition ...]
-UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --project services/ingestion --frozen \
-  --extra ai --extra trace --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py \
+scripts/analyst --no-offline --with 'litellm==1.112.2' python tools/commentary_rag/z4/z4_run.py \
   judge-control --register <kontrolle-register.json> --out <empty local folder> [--cap <provider>=<USD>]
 ```
 
