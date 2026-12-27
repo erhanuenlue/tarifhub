@@ -5,7 +5,7 @@ import path from "node:path";
  * What a reader must see of a recorded evidence answer (tests/fixtures/evidence), derived from the
  * fixture alone and never from the rendered page: the cards in the order of the page (the answer's own
  * notices, the overview with the values and the statements, the pair block, each position block), the
- * texts each card must carry, which cards stand in the closed history, and every source button with the
+ * texts each card must carry, which cards stand in a closed part of their block and under which heading, and every source button with the
  * original and place it opens, those in closed parts included. The unit test (tests/unit/
  * evidence-answer.test.tsx) and the browser test (e2e/evidence-answer.spec.ts) compare the view
  * with this, so a card that goes missing or a source that opens another page fails both.
@@ -61,8 +61,8 @@ export interface ExpectedCard {
   /** what stands in place of the quote of a commentary card: the sentence, or the line that points to it */
   quote?: string;
   sources: ExpectedSource[];
-  /** it stands in its block's closed history */
-  history?: true;
+  /** the closed part of its block it stands in: the history, or one of its other headings; without it the card stands open */
+  part?: string;
   /** the frozen records its official values come from, each a line of chips in sight */
   frozen?: string[];
   /** what stands in this order outside every closed part of the card: a statement or a sentence and what restricts it */
@@ -147,8 +147,8 @@ function footnotesOf(e: Json): (string | undefined)[] {
 }
 
 /** One card; `above` are the sentences of the commentary cards before it in its block, `pair` the elements of
- * the part «Beide Positionen» above the block of a position. */
-function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): ExpectedCard {
+ * the part «Beide Positionen» above the block of a position, `long` says that the block closes all its quotes. */
+function card(block: string, e: Json, above: string[] = [], pair: Json[] = [], long = false): ExpectedCard {
   const sources = side(e.sources as Json[] | undefined, footnotesOf(e));
   switch (e.kind) {
     case "value":
@@ -242,7 +242,8 @@ function card(block: string, e: Json, above: string[] = [], pair: Json[] = []): 
           ...bridges.flatMap((b) => side(b.sources as Json[])),
         ],
         sight: [quote, ...(official ? [official.lead, official.text] : []), ...(note ? [note.text] : [])],
-        ...(e.role === "vorgeschichte" ? { history: true as const } : {}),
+        // the line that opens it is the heading of the card, with the number of the block's sentences under it
+        ...(e.role === "vorgeschichte" || long ? { part: String(e.role_heading) } : {}),
       };
     }
     case "notice":
@@ -303,11 +304,14 @@ function checkCard(block: string, check: Json): ExpectedCard {
   };
 }
 
-/** The cards of one block, each with the commentary sentences that stand before it there. */
+/** The cards of one block, each with the commentary sentences that stand before it there. The history is closed in every
+ * block. In a pair whose part «Beide Positionen» quotes the BAG, a position that quotes four sentences or more closes them
+ * all, each heading for itself; with three or fewer, and in every other answer, they stand open. The rule is stated here and not
+ * imported. */
 function blockCards(block: string, elements: Json[], pair: Json[] = []): ExpectedCard[] {
-  return elements.map((e, i) =>
-    card(block, e, elements.slice(0, i).filter((x) => x.kind === "commentary").map((x) => String(x.text)), pair),
-  );
+  const quotes = (list: Json[]) => list.filter((x) => x.kind === "commentary");
+  const long = quotes(pair).length > 0 && quotes(elements).length >= 4;
+  return elements.map((e, i) => card(block, e, quotes(elements.slice(0, i)).map((x) => String(x.text)), pair, long));
 }
 
 /** The cards of the tax points, which stand in the overview: compared, or of a position new in the list. */
@@ -399,12 +403,13 @@ export interface ShownCard {
   bridges: (string | null)[];
   quote: string | null;
   sources: ExpectedSource[];
-  history: boolean;
+  /** the heading of the closed part of its block it stands in, as the line that opens it says it; null where it stands open */
+  part: string | null;
   /** the frozen records whose chips stand outside every closed part */
   frozen: string[];
   /** its text without what stands in a closed part of it; the card's own text where nothing is closed */
   sight: string;
-  /** it stands itself in a closed part other than the history */
+  /** it stands itself in a closed part other than those of its block's headings */
   closed: boolean;
 }
 
@@ -420,7 +425,7 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     }
     // a statement is read as a whole: no word more than the server's text, its label and its position
     if (want.kind === "statement" && got.text !== want.texts[0]) out.push(`card ${i}: «${got.text}» shown, «${want.texts[0]}» expected`);
-    if (got.history !== (want.history ?? false)) out.push(`card ${i}: ${got.history ? "" : "not "}in the closed history`);
+    if (got.part !== (want.part ?? null)) out.push(`card ${i}: in the closed part «${got.part}», «${want.part ?? null}» expected`);
     if (got.frozen.join() !== (want.frozen ?? []).join()) out.push(`card ${i}: frozen records ${got.frozen} in sight, ${want.frozen} expected`);
     // a statement or a sentence and what restricts it: all of it in sight, in this order
     let from = 0;
@@ -452,12 +457,21 @@ export function openAll(root: Element): void {
 
 /** Reads the shown cards from a DOM root (in the browser through evaluate, in jsdom directly). */
 export function readCards(root: ParentNode): ShownCard[] {
+  const PART = 'details[data-testid="history"], details[data-testid="closed-role"]';
   return Array.from(root.querySelectorAll<HTMLElement>('[data-testid="card"]')).map((el) => ({
     block: el.closest('[data-testid="block"], [data-testid="overview"]')?.getAttribute("data-block") ?? "answer",
     kind: el.getAttribute("data-kind") ?? "",
     text: ((el.querySelector('[data-testid="statement-line"]') ?? el).textContent ?? "").trim(),
-    history: el.closest('details[data-testid="history"]') !== null,
-    closed: el.parentElement?.closest('details:not([data-testid="history"])') !== null,
+    // the heading alone where the number behind it is the number of cards the part holds; else the whole line, which fits nothing
+    part: (() => {
+      const part = el.closest(PART);
+      const line = part?.querySelector("summary")?.cloneNode(true) as HTMLElement | undefined;
+      if (!part || !line) return null;
+      line.querySelector('[data-testid="history-note"]')?.remove();
+      const held = part.querySelectorAll('[data-testid="card"]').length;
+      return (line.textContent ?? "").trim().replace(` (${held === 1 ? "1 Satz" : held + " Sätze"})`, "");
+    })(),
+    closed: Array.from(root.querySelectorAll("details")).some((d) => d !== el && d.contains(el) && !d.matches(PART)),
     sight: (() => {
       const open = el.cloneNode(true) as HTMLElement;
       for (const part of Array.from(open.querySelectorAll("details"))) part.remove();

@@ -70,6 +70,9 @@ Auftragstaxe allgemein.
 - **Eingeklappt sind** die Vorgeschichte, bei jedem Kommentarsatz «Zuordnung und Suche» und in «Auf einen Blick» die Belege. Die Quelle
   jedes Kommentarsatzes bleibt sichtbar.
 
+*Nachtrag vom 27. Dezember 2026:* Beim Paar 4700.00 und 1368.00 sind auch die übrigen Sätze zu jeder einzelnen Position eingeklappt, jede Überschrift für sich. Die
+Quelle eines Satzes steht dort mit ihm hinter der Zeile ([27. Dezember](2026-12-27-plain-console.md)).
+
 ## Vorher und nachher je Antwort
 
 Beide Stände liefen durch die echte API und die echte Konsole auf derselben Kopie des Stores. Die Höhe ist die der Antwort bei 1280 Pixel

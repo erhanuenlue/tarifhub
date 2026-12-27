@@ -125,7 +125,29 @@ describe("the view of the agent's facts", () => {
     expect(steps.map((s) => within(s).getByTestId("step-input").textContent)).toEqual(["2140", "3010"]);
     expect(steps.map((s) => within(s).getByTestId("step-output").textContent)).toEqual(["186", "154"]);
     expect(steps.map((s) => within(s).getByTestId("step-cost").textContent)).toEqual(["USD 0.01228", "USD 0.01512"]);
-    expect(steps.map((s) => within(s).getByTestId("step-latency").textContent)).toEqual(["4200 ms", "5100 ms"]);
+    expect(steps.map((s) => within(s).getByTestId("step-latency").textContent)).toEqual(["4.2 s", "5.1 s"]);
+    expect(view.getByTestId("agent-elapsed").textContent).toBe("9.6 s");
+    expect(surface?.textContent).not.toMatch(/\d ms/);
+    // one line per search, which says what came of it; its passages and sentences are closed
+    for (const search of view.getAllByTestId("agent-search")) {
+      const [part, ...more] = Array.from(search.querySelectorAll("details"));
+      expect([part.open, more.length]).toEqual([false, 0]);
+      expect(part.querySelector("summary")?.contains(within(search).getByTestId("agent-search-status"))).toBe(true);
+      for (const id of search.querySelectorAll('[data-testid="agent-rank"], [data-testid="agent-added"], [data-testid="agent-no-ranks"]')) {
+        expect(id.closest("details")).toBe(part);
+        expect(id.closest("summary")).toBeNull();
+      }
+    }
+    // the result, whether it searched again, the cost and the run are never closed
+    for (const id of ["agent-outcome", "agent-searched-again", "agent-requests", "agent-cost", "agent-run-id", "agent-not-evaluated"]) {
+      expect(view.getByTestId(id).closest("details"), id).toBeNull();
+    }
+    expect(surface?.textContent).toContain(
+      "Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.",
+    );
+    const measured = view.getByTestId("agent-not-evaluated");
+    expect(measured.parentElement?.textContent).toBe("Was bringt die Nachsuche? " + AGENT_NOT_EVALUATED);
+    expect(view.getByTestId("agent-run-id").compareDocumentPosition(measured) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("says a run without a model is a technical failure, not a result", () => {
@@ -219,6 +241,98 @@ async function ask(pending: Pending[], selection: string, first: RecordedAnswer)
   await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...clone(first), mode: "Mock" } }));
   await waitFor(() => expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1"));
 }
+
+const CODE =
+  "Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG. Ein Taxpunkt (TP) ist ein Franken." +
+  "Warum Code? Früher schrieb ein Modell die Antwort. Von 71 Aussagen, die unsere Prüfung durchliess, waren 35 nicht voll belegt " +
+  "(sechs Auswahlen von Positionen, Urteil des Autors, 19. Dezember 2026). Zur Messung";
+const DECIDES = "Danach entscheidet ein Sprachmodell, ob und womit im Kommentar des BAG nachgesucht wird. Diese Antwort bleibt gleich.";
+
+describe("who works, above the answer", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  /** What the lines say; what only keeps its place is not said. */
+  const said = () => {
+    const lines = screen.getByTestId("who-writes").cloneNode(true) as HTMLElement;
+    for (const hidden of lines.querySelectorAll(".invisible")) hidden.remove();
+    return lines.textContent!.trimEnd();
+  };
+  const link = () => screen.getByText("Zum Suchentscheid");
+
+  async function asked(way: "einfach" | "agent") {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    fireEvent.click(screen.getByTestId("way-" + way));
+    const [first, second] = FIXTURES["test-pair-a"];
+    expect(screen.queryByTestId("who-writes")).toBeNull();
+    await ask(pending, "pair-a", first);
+    const reply = await next(pending, way === "agent" ? /\/agent$/ : /\/search$/);
+    const done = async (r: Reply) => {
+      await act(async () => reply.resolve(r));
+      await waitFor(() => expect(screen.getByTestId("answer-phase").getAttribute("data-phase")).toBe("done"));
+    };
+    return { second, done };
+  }
+
+  it("«Einfache Suche»: code alone, before and after the search, above the answer and not in it", async () => {
+    const { second, done } = await asked("einfach");
+    expect(said()).toBe(CODE);
+    await done({ ok: true, status: 200, body: { ...clone(second), mode: "Mock" } });
+    expect(said()).toBe(CODE);
+    const lines = screen.getByTestId("who-writes");
+    const answer = screen.getByTestId("evidence-answer");
+    expect(answer.contains(lines)).toBe(false);
+    expect(lines.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(lines).getByRole("link", { name: "Zur Messung" }).getAttribute("href")).toBe("/change-analyst/vergleichsarm");
+  });
+
+  it("«Agent»: what the model decides while it searches, and the link once its decision stands", async () => {
+    const { second, done } = await asked("agent");
+    expect(said()).toBe(CODE + DECIDES);
+    expect(link()).toHaveClass("invisible"); // it keeps its place, so that the answer below does not move when it comes
+    await done({ ok: true, status: 200, body: factsFor(second) });
+    expect(said()).toBe(CODE + DECIDES + " Zum Suchentscheid");
+    expect(link()).not.toHaveClass("invisible");
+    const target = link().getAttribute("href");
+    expect(document.querySelector(target!)).toBe(screen.getByTestId("agent-facts"));
+  });
+
+  it("«Agent» without a decision of a model does not say that one decides", async () => {
+    const { second, done } = await asked("agent");
+    await done({ ok: true, status: 200, body: {
+      ...factsFor(second), route: null, model: null, searched_again: false, model_searches: 0, model_requests: 0,
+      searches: [factsFor(second).searches[0]], steps: [], outcome: "not_configured", outcome_text: OUTCOMES.not_configured, technical: true, cost_usd: 0,
+    } });
+    expect(screen.getByTestId("agent-outcome")).toBeInTheDocument();
+    expect(said()).toBe(CODE);
+    expect(screen.getByTestId("model-part")).toHaveClass("invisible"); // its place stays
+    // and the search decision says of no model that it works here
+    const facts = screen.getByTestId("agent-facts");
+    expect(facts.textContent).not.toContain("Hier arbeitet");
+    expect(facts.textContent).toContain("Das Modell entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird");
+    expect(facts.closest(".ai-content")).not.toBeNull();
+  });
+
+  it.each(["stale-comparison", "missing-position"])("%s: said of an answer that shows something, not of one that was withheld whole", async (name) => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    const first = clone(FIXTURES[name][0]);
+    const asked = (first.question as { positions: string[] }).positions;
+    fireEvent.change(screen.getByLabelText("Frage"), { target: { value: asked.length > 1 ? "pair-a" : asked[0] } });
+    fireEvent.click(screen.getByTestId("ask"));
+    await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...first, mode: "Mock" } }));
+    await screen.findByTestId("evidence-answer");
+    expect(screen.queryAllByTestId("who-writes")).toHaveLength(name === "stale-comparison" ? 0 : 1);
+  });
+
+  it("«Agent» whose request fails: code alone, and the reason below", async () => {
+    const { done } = await asked("agent");
+    await done({ ok: false, status: 503, body: null });
+    expect(screen.getByTestId("search-failure")).toBeInTheDocument();
+    expect(said()).toBe(CODE);
+  });
+});
 
 describe("the product page's search way", () => {
   afterEach(() => vi.unstubAllGlobals());

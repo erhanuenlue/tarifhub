@@ -181,6 +181,7 @@ describe("a stored product run", () => {
     expect(answer.querySelector('[data-testid="text-difference"]')).toBeNull();
     expect(answer.querySelector('[data-testid="notice-check"]')).toBeNull();
     expect(answer.textContent).not.toContain(CHECK_HEADING);
+    expect(answer.querySelector('[data-testid="history"], [data-testid="closed-role"]')).toBeNull(); // nothing of it was closed that day
     // the line beside it names that block by its heading of today
     expect(screen.getByTestId("stored-later").textContent).toBe(
       "«Stand des Freigabebogens» und «Unterschied im Wortlaut» kamen erst nach diesem Lauf dazu; seine Antwort enthält sie nicht.",
@@ -238,7 +239,7 @@ describe("a stored product run", () => {
     expect(facts).toHaveAttribute("data-run-id", P04.served.agent.run_id);
     expect(within(facts).getByTestId("agent-model")).toHaveTextContent("claude-opus-5-5");
     expect(facts.closest(".ai-content")).not.toBeNull();
-    expect(facts.textContent).toContain("Das Modell entscheidet, ob und mit welchen Suchwörtern");
+    expect(facts.textContent).toContain("Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern");
     expect(facts.textContent).not.toContain("Das Modell entscheidet nur, ob im Kommentar nachgesucht wird");
     expect(screen.getByTestId("order-facts")).toHaveAttribute("data-status", "ordered");
   });
@@ -303,7 +304,50 @@ describe("the open points beside a stored comparison run (A-07)", () => {
   });
 });
 
+describe("who wrote the answer of a stored run", () => {
+  it.each([
+    ["P04", P04, true],
+    ["P05", P05, false],
+  ])("%s: code, and only the run of «Agent» names the model that decided about the search", (_cell, raw, agent) => {
+    render(<StoredRunView run={product(raw)} />);
+    const lines = screen.getByTestId("who-writes");
+    expect(lines.textContent).toContain("Diese Antwort baut Code, kein Sprachmodell (KI), aus amtlichen Werten und Sätzen des BAG.");
+    expect(within(lines).queryAllByTestId("model-part")).toHaveLength(agent ? 1 : 0);
+    expect(within(lines).queryAllByRole("link", { name: "Zum Suchentscheid" })).toHaveLength(agent ? 1 : 0);
+    expect(screen.getByTestId("evidence-answer").contains(lines)).toBe(false);
+  });
+
+  it.each(["V01", "V02", "V03", "V04"])("%s: a model, said above everything the run shows", (cell) => {
+    render(<StoredRunView run={storedComparison(cell)} />);
+    const line = screen.getByTestId("who-writes");
+    expect(line.textContent).toBe(
+      "Diese Antwort hat ein Sprachmodell (KI) geschrieben. Auch eine bestätigte Aussage kann falsch oder unvollständig belegt sein.",
+    );
+    expect(screen.getByTestId("stored-head").contains(line)).toBe(true);
+    expect(document.body.textContent).not.toContain("baut Code");
+  });
+});
+
 describe("a stored comparison run", () => {
+  it("V02: the model's answer stands before «Offene Punkte», and before what the run was and cost", () => {
+    render(<StoredRunView run={storedComparison("V02")} />);
+    const inOrder = [
+      screen.getByTestId("run-label"),
+      screen.getAllByTestId("agent-claim")[0],
+      screen.getByTestId("agent-run-id"),
+      screen.getByTestId("agent-attempts"),
+      screen.getByTestId("agent-tools"),
+      screen.getByRole("article", { name: "Position 4700.00" }),
+      screen.getByRole("article", { name: "Position 1368.00" }),
+    ];
+    for (const [i, element] of inOrder.slice(1).entries()) {
+      expect(inOrder[i].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING, String(i)).toBeTruthy();
+    }
+    for (const id of ["agent-run-id", "agent-origin", "agent-provider", "agent-cost", "agent-searches"]) {
+      expect(screen.getByTestId(id).closest("details"), id).toBeNull();
+    }
+  });
+
   it("is the agent's panel with the label GESPEICHERT, the replay chip, no button and no request", () => {
     const fetch = vi.spyOn(globalThis, "fetch");
     render(<StoredRunView run={comparison(V01)} />);

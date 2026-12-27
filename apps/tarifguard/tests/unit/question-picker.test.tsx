@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
@@ -98,7 +98,11 @@ describe("the list on the product page", () => {
   afterEach(() => vi.unstubAllGlobals());
   const KEY = RECORDED.comparison_key;
 
-  function page(questions: { ok: boolean; status: number; body: unknown }) {
+  const comparison = (comparison_key: string, to_edition: string) => ({
+    comparison_key, from_edition: "2026-01-01", to_edition, created_at: "", job_id: "", summary: {}, current: true,
+  });
+
+  function page(questions: { ok: boolean; status: number; body: unknown }, comparisons = [comparison(KEY, "2026-07-01")]) {
     const posted: { url: string; body: unknown }[] = [];
     vi.stubGlobal(
       "fetch",
@@ -109,13 +113,51 @@ describe("the list on the product page", () => {
         }
         const reply = url.endsWith("/questions")
           ? questions
-          : { ok: true, status: 200, body: [{ comparison_key: KEY, from_edition: "2026-01-01", to_edition: "2026-07-01", created_at: "", job_id: "", summary: {}, current: true }] };
+          : { ok: true, status: 200, body: comparisons };
         return Promise.resolve({ ok: reply.ok, status: reply.status, json: async () => reply.body });
       }),
     );
     render(<ChangeAnalystPage />);
     return posted;
   }
+
+  it("names a comparison by its two editions, and by its short code as well only where another has the same two", async () => {
+    const names = () => Array.from((screen.getByLabelText("Vorbereiteter Vergleich") as HTMLSelectElement).options).map((o) => o.textContent);
+    const [july, january] = ["1. Januar 2026 → 1. Juli 2026", "1. Januar 2026 → 1. Januar 2027"];
+    const other = "0123456789abcdef".repeat(4);
+    page({ ok: true, status: 200, body: RECORDED });
+    await waitFor(() => expect(names()).toEqual([july]));
+    cleanup();
+    page({ ok: true, status: 200, body: RECORDED }, [comparison(KEY, "2026-07-01"), comparison(other, "2027-01-01")]);
+    await waitFor(() => expect(names()).toEqual([july, january]));
+    cleanup();
+    page({ ok: true, status: 200, body: RECORDED }, [comparison(KEY, "2026-07-01"), comparison(other, "2026-07-01"), comparison("f".repeat(64), "2027-01-01")]);
+    await waitFor(() => expect(names()).toEqual([`${july} · ${KEY.slice(0, 8)}`, `${july} · 01234567`, january]));
+  });
+
+  it("has the way and the button directly below the question, and says what is asked and of what list", async () => {
+    page({ ok: true, status: 200, body: RECORDED });
+    const list = await screen.findByTestId("picker-list");
+    const question = screen.getByLabelText("Frage");
+    const inOrder = [question, screen.getByTestId("search-way"), screen.getByTestId("ask"), list, screen.getByTestId("order-way")];
+    for (const [i, element] of inOrder.slice(1).entries()) {
+      expect(inOrder[i].compareDocumentPosition(element) & Node.DOCUMENT_POSITION_FOLLOWING, String(i)).toBeTruthy();
+    }
+    expect(question).toHaveAccessibleName("Frage");
+    expect(question).toHaveAccessibleDescription("Was hat sich geändert, und warum?");
+    expect(question.closest("label")?.firstElementChild?.textContent).toBe("Frage: Was hat sich geändert, und warum?");
+    expect(SELECTIONS.map((s) => [s.id, s.label])).toEqual([
+      ["pair-a", "4700.00 Auftragstaxe + 1368.00 Neugeborenen-Screening"],
+      ["pair-b", "1012.00 ABO/RH1 (D)-Antigen, Kontrolle + 1745.00 Verträglichkeitsprobe nach Type and Screen"],
+      ["4700.00", "4700.00 Auftragstaxe"],
+      ["1368.00", "1368.00 Neugeborenen-Screening"],
+      ["1012.00", "1012.00 ABO/RH1 (D)-Antigen, Kontrolle"],
+      ["1745.00", "1745.00 Verträglichkeitsprobe nach Type and Screen"],
+    ]);
+    expect(screen.getByRole("heading", { level: 1 }).nextElementSibling?.textContent).toBe(
+      "Die Analysenliste sagt, welche Laboranalysen die Grundversicherung bezahlt und wie viel ein Labor dafür höchstens verrechnen darf. Was hat sich zwischen zwei Fassungen geändert, und was sagt der Kommentar des Bundesamts für Gesundheit (BAG) dazu? Die Antwort zeigt die amtlichen Werte, die Texte beider Fassungen und freigegebene Sätze des Kommentars. Jeder Beleg öffnet sein Original an der markierten Stelle.",
+    );
+  });
 
   it("keeps the six questions first, asks a listed position and says that the model steps are not measured on it", async () => {
     const posted = page({ ok: true, status: 200, body: RECORDED });
@@ -130,7 +172,9 @@ describe("the list on the product page", () => {
     fireEvent.change(list, { target: { value: "6203.56" } });
     expect(options()).toEqual([["6203.56", "6203.56 (aus der Liste)"], ...six]);
     expect(question.value).toBe("6203.56");
-    expect(screen.getByTestId("not-measured").textContent).toBe(LINE);
+    const line = screen.getByTestId("not-measured");
+    expect(line.textContent).toBe(LINE);
+    expect(line.compareDocumentPosition(screen.getByTestId("ask")) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy(); // read before asking
     // the two model steps stay on offer
     expect(screen.getByTestId("way-agent")).toBeEnabled();
     expect(screen.getByTestId("order-modell")).toBeEnabled();

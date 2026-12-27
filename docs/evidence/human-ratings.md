@@ -3,7 +3,7 @@
 Diese Seite zeigt die Bewertungen, Prüfungen und Freigaben von Erhan Ünlü, auf die sich das Produkt und seine Auswertung
 stützen. Zu jedem Eintrag steht, was er beurteilte, in welcher Datei, in welchem Umfang, nach welchen Kriterien, mit welchem
 Ergebnis und Nenner, was daraus folgte und wo die Grenzen sind. Erhan ist der Autor des Projekts. Jedes Urteil in diesem
-Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 26. Dezember 2026.
+Inventar ist von ihm, ausser in Eintrag 45: Dort urteilt eine Fachperson mit Tariferfahrung. Stand: 27. Dezember 2026.
 
 ## Was die Bewertungen zeigen
 
@@ -34,7 +34,8 @@ freigegeben hatte.
 **Vollständig heisst nicht brauchbar.** Noch am 23. Dezember gab Erhan diesen Vorbehalt und einen weiteren Satz frei und beurteilte beide
 Antworten ein weiteres Mal: 0 von 2 Antworten brauchbar, 2 von 2 vollständig (Eintrag 27). Es fehlt ihm nichts, aber ohne Vorwissen findet
 man das Ergebnis nicht auf Anhieb. Seit die Antwort mit dem Ergebnis beginnt, fand er am selben Tag wieder 2 von 2 Antworten brauchbar, 2 von 2
-vollständig (Eintrag 28). Die Einträge 22, 23 und 26 bis 28 sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
+vollständig (Eintrag 28). Seit beim Paar auch die Sätze zu jeder Position eingeklappt sind, beurteilte er es am 27. Dezember noch einmal: 1 von 1 Antwort brauchbar,
+1 von 1 vollständig (Eintrag 46). Die Einträge 22, 23, 26 bis 28 und 46 sind spätere Urteile in Kenntnis der Änderung und ersetzen die 3 von 6 nicht.
 
 **Im abschliessenden Test erfüllte eines von vier Prüfmodellen die Schwellen.** Kein Modell gab einer Antwort mit
 eingebautem Fehler ein «ja», drei von vier gaben einzelnen ein «teilweise» (Einträge 6 und 7).
@@ -193,6 +194,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 43 | 26. Dez. | freigegebene Aussagen aus Eintrag 14 zum zweiten Mal, dazu nie beurteilte | 32 und 8 Aussagen | 23 von 32 gleich in «belegt» gegen «nicht voll belegt»; die 8 nie beurteilten: 3 belegt, 4 teilweise, 1 nicht belegt | Entwicklung |
 | 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein | Test |
 | 45 | 26. Dez. | nicht Erhan, sondern eine Fachperson mit Tariferfahrung: die Antworten der Einträge 6, 7 und 44 | 60 Antworten | die 40 gewöhnlichen: 21 ja, 9 teilweise, 10 nein; die 20 mit eingebautem Fehler: 20 nein | Test |
+| 46 | 27. Dez. | das Paar 4700.00 mit 1368.00 mit denselben Sätzen, die Sätze zu jeder Position eingeklappt, neu beurteilt | 1 Antwort | 1 von 1 Antwort brauchbar, 1 von 1 vollständig | Entwicklung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -964,6 +966,32 @@ Erhan.
 - **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, keine
   unabhängige Messung. Er hatte vorher eine Vorschau gesehen und die umgesetzte Variante selbst gewählt. Eintrag 27 bleibt daneben stehen.
 
+### 46 · Urteil über das Paar mit eingeklappten Sätzen (27. Dezember 2026)
+
+- **Datei:** [Erhans Wortlaut](2026-12-27-plain-console/urteil-erhan.md) und die
+  [Evidenzseite](2026-12-27-plain-console.md#erhans-urteil).
+- **Umfang:** 1 Antwort, das Paar 4700.00 mit 1368.00 aus Eintrag 28, mit denselben Sätzen. Neu sind unter jeder der zwei Positionen auch Grund, Inkrafttreten und Folge
+  eingeklappt, eine Zeile je Überschrift mit der Zahl der Sätze. Bisher war es nur die Vorgeschichte.
+- **Kriterien:** wie in Eintrag 22: vollständig und brauchbar für die ganze Antwort, samt den Teilen zum Aufklappen, dazu in eigenen Worten, was fehlt oder auffällt.
+- **Ergebnis:** 1 von 1 Antwort brauchbar, 1 von 1 vollständig.
+
+| Antwort | vollständig | brauchbar |
+|---|---|---|
+| Paar 4700.00 + 1368.00 | ja | ja |
+
+  Es fehlt ihm nichts. Er erkennt sofort, welche Position steigt, welche sinkt und weshalb die Gesamtvergütung bei CHF 81 bleibt. Die acht Zeilen zum Aufklappen und die
+  gemeinsame Vorgeschichte hat er geöffnet und gelesen, ihre Beschriftungen findet er verständlich.
+
+  Beide Urteile nebeneinander:
+
+| Antwort | Eintrag 28, 23. Dezember | Eintrag 46, 27. Dezember |
+|---|---|---|
+| Paar 4700.00 und 1368.00 | vollständig, brauchbar | vollständig, brauchbar |
+
+- **Folge:** Die Sätze bleiben eingeklappt, und die Aufnahme, gegen die ein Browsertest diese Antwort prüft, enthält die zwölf neuen Zeilen.
+- **Grenzen:** wie in Eintrag 22: ein späteres Urteil derselben Person, die die Änderung kannte und die Sätze selbst freigegeben hatte, keine
+  unabhängige Messung. Er hatte vorher ein Bild der Änderung gesehen. Nach «korrekt» war nicht gefragt. Eintrag 28 bleibt daneben stehen.
+
 ## Die übrigen Trainingslabels
 
 ### 29 · 104 Trainingslabels des Änderungsextraktors (22. und 23. Dezember 2026)
@@ -1349,12 +1377,13 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
 - In den Einträgen 12 und 13 gehören je 2 Zeilen zu beiden Routen.
 - In Eintrag 15 zeigen 140 Zeilen nur 51 verschiedene Einheiten.
 - 22 der 36 Einheiten aus Eintrag 21 tragen das Urteil aus Eintrag 15.
-- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22, 23 und 26 bis 28 wieder.
+- Die in Eintrag 17 freigegebenen Sätze erscheinen in den Antworten der Einträge 15, 21, 22, 23, 26 bis 28 und 46 wieder.
 - Eintrag 22 beurteilt drei Fragen aus Eintrag 21 ein zweites Mal, mit drei zusätzlichen Sätzen.
 - Eintrag 23 beurteilt zwei davon ein drittes Mal, mit fünf weiteren Sätzen.
 - Eintrag 26 beurteilt das Paar ein viertes und 1368.00 ein drittes Mal, mit sechs weiteren Sätzen.
 - Eintrag 27 beurteilt dieselben zwei Antworten wie Eintrag 26 noch einmal, mit zwei weiteren Sätzen.
 - Eintrag 28 beurteilt sie ein weiteres Mal, mit denselben Sätzen in neuer Anordnung.
+- Eintrag 46 beurteilt das Paar aus Eintrag 28 noch einmal, mit denselben Sätzen, mehr davon eingeklappt.
 - 46 der 52 Zeilen aus Eintrag 24 und 1 der 30 Zeilen aus Eintrag 25 tragen ein Urteil aus Eintrag 12, zusammen 47 von 82 Zeilen.
   Sie zählen nirgends ein zweites Mal.
 - Die Einträge 18 und 29 haben keine Zeile gemeinsam, aber Sätze: Bei 16 der 104 Zeilen aus Eintrag 29 gilt für die Begründung sein
@@ -1399,7 +1428,7 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 14 | dieselben Stufen | den gezeigten Belegen, mit Frage und Position |
 | 24 und 25 | dieselben Stufen, strenge Linie | den Quellenorten der Zeile, auch dem Änderungsdokument |
 | 15 und 21 | Kästchen je Einheit und Antwort | den BAG-Originalen |
-| 22, 23 und 26 bis 28 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
+| 22, 23, 26 bis 28 und 46 | ja oder nein für die ganze Antwort, dazu Erhans Worte | der angezeigten Antwort und dem BAG-Kommentar |
 | 18 | richtig, korrigieren, verwerfen | dem Satz; auch die Stellen der Regeln mussten stimmen |
 | 29 | bestätigt, korrigiert, verworfen | dem Satz; die Stellen zählten nicht, er markierte sie selbst |
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
@@ -1411,14 +1440,14 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 41 | ja, nein, oder eine von zwei Fassungen | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 43 | dieselben Stufen wie 14, auf dem Bogen erklärt | den gezeigten Belegen, mit Frage, Position und aufklappbarer ganzer Seite |
 
-**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34 und 37 bis 43 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
+**Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43 und 46 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
 Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41 und den Export zu Eintrag 43, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43 und den Wortlaut zu Eintrag 46, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash

@@ -94,8 +94,8 @@ export function AgentPanel({
    * in the drawer has the open position's card alone): the answer names a card's «Offene Punkte»
    * only where one of them has an open point (A-07). */
   carded?: PositionBrief[];
-  /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request, and
-   * the introduction keeps the sentence of that day. */
+  /** A stored run to show instead of a fresh one (lib/stored-runs.ts): no button, no request, the
+   * introduction keeps the sentence of that day, and the answer stands before the run's cost and attempts. */
   stored?: AgentRunResponse;
 }) {
   const [run, setRun] = useState<AgentRunResponse | null>(stored ?? null);
@@ -161,6 +161,39 @@ export function AgentPanel({
     });
   };
 
+  const chips = run ? (
+    <p className="flex flex-wrap items-center gap-2 text-xs">
+      <span className="chip-version" data-testid="agent-run-id">Lauf {run.run_id}</span>
+      <span className="chip-version" data-testid="agent-origin">
+        {run.mock
+          ? "Mock-Antwort (Testdaten, nicht erzeugt)"
+          : run.replay
+            ? "gespeicherte Antwort (Wiedergabe)"
+            : "neu erzeugt"}
+      </span>
+      <span className="chip-version" data-testid="agent-provider">
+        {run.provider.route === "local" ? "lokal" : "Claude"}: {run.provider.model}
+      </span>
+      <span className="chip-version" data-testid="agent-cost">USD {run.cost_usd.toFixed(6)}</span>
+      <span className="chip-version">{(run.elapsed_ms / 1000).toFixed(1)} s</span>
+      <span className={byAttempt ? "chip-version !whitespace-normal !leading-tight" : "chip-version"} data-testid="agent-searches">
+        {searchesText(run)}
+      </span>
+    </p>
+  ) : null;
+  const attempts = run?.attempts?.length ? (
+    <div className="text-xs text-body" data-testid="agent-attempts">
+      <p className="font-medium">Versuche auf der Claude-Route (verbucht ist jeder gesendete):</p>
+      <ol className="pl-1">
+        {run.attempts.map((a, i) => (
+          <li key={i} className="font-mono" data-testid="agent-attempt">
+            {attemptText(a, i + 1)}
+          </li>
+        ))}
+      </ol>
+    </div>
+  ) : null;
+
   return (
     <section className="space-y-3 rounded-lg border border-line bg-card p-5" data-testid="agent-panel">
       <h2 className="flex flex-wrap items-baseline gap-2 text-sm font-semibold text-navy">
@@ -210,41 +243,13 @@ export function AgentPanel({
         <div className="space-y-3" data-testid="agent-run">
           <OfficialLines items={items} anchors={anchors} onOpen={onOpen} wording={wordingInQuestion ? WORDING_IN_QUESTION : undefined} />
           <RunLabel run={run} />
-          <p className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="chip-version" data-testid="agent-run-id">Lauf {run.run_id}</span>
-            <span className="chip-version" data-testid="agent-origin">
-              {run.mock
-                ? "Mock-Antwort (Testdaten, nicht erzeugt)"
-                : run.replay
-                  ? "gespeicherte Antwort (Wiedergabe)"
-                  : "neu erzeugt"}
-            </span>
-            <span className="chip-version" data-testid="agent-provider">
-              {run.provider.route === "local" ? "lokal" : "Claude"}: {run.provider.model}
-            </span>
-            <span className="chip-version" data-testid="agent-cost">USD {run.cost_usd.toFixed(6)}</span>
-            <span className="chip-version">{(run.elapsed_ms / 1000).toFixed(1)} s</span>
-            <span className={byAttempt ? "chip-version !whitespace-normal !leading-tight" : "chip-version"} data-testid="agent-searches">
-              {searchesText(run)}
-            </span>
-          </p>
+          {stored ? null : chips}
           {run.notice ? (
             <p className="rounded-md bg-warning/10 px-3 py-2 text-sm font-medium text-warning" role="status" data-testid="agent-notice">
               {run.notice}
             </p>
           ) : null}
-          {run.attempts?.length ? (
-            <div className="text-xs text-body" data-testid="agent-attempts">
-              <p className="font-medium">Versuche auf der Claude-Route (verbucht ist jeder gesendete):</p>
-              <ol className="pl-1">
-                {run.attempts.map((a, i) => (
-                  <li key={i} className="font-mono" data-testid="agent-attempt">
-                    {attemptText(a, i + 1)}
-                  </li>
-                ))}
-              </ol>
-            </div>
-          ) : null}
+          {stored ? null : attempts}
           {run.outcome !== "answer" && !run.notice ? (
             <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" data-testid="agent-outcome">
               Keine angenommene Antwort: {run.outcome}
@@ -258,6 +263,9 @@ export function AgentPanel({
             </p>
           ) : null}
           {run.answer ? <Answer run={run} answer={run.answer} verification={run.verification} byId={byId} onPassage={open} onOpen={onOpen} openPoints={carded.some((item) => item.open_points.length > 0)} /> : null}
+          {/* in a stored run the answer stands first, and what the run was and cost behind it */}
+          {stored ? chips : null}
+          {stored ? attempts : null}
           <details className="text-xs text-body" data-testid="agent-tools">
             <summary className="cursor-pointer text-sm text-navy">Werkzeugaufrufe und Quellen dieses Laufs</summary>
             <p className="mt-2 font-medium">Frage</p>

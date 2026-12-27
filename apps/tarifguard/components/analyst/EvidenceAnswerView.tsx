@@ -37,6 +37,7 @@ import {
   type PositionName,
   type PositionSets,
   PROOF_HEADING,
+  type Role,
   ROLE_HEADINGS,
   ROW_CELLS,
   SET_LINES,
@@ -68,7 +69,9 @@ type AnyNotice = Extract<AnyElement, { kind: "notice" }>;
  * server's short statements, each with its originals. Then come what joins the two positions of a pair
  * and each position's block, their elements in the server's order. This view computes nothing.
  * Closed by default, and in the page all the same: a block's history, the originals of the overview,
- * and per commentary sentence what links it to its position and whether the search found it.
+ * and per commentary sentence what links it to its position and whether the search found it. In a pair whose
+ * common part quotes the BAG, also every role of a position that quotes more than SHORT_PART sentences: what
+ * joins the two stands above, and each heading stays in sight as the line that opens it.
  * Official values stand in navy mono with the version and record hash chips of the frozen records
  * they come from (the visual law of frozen values); the commentary sentences
  * are approved verbatim quotes of the BAG commentary, each under its role and with the bridge that
@@ -117,7 +120,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
       data-answer-id={answer.answer_id}
       data-revision={answer.revision}
     >
-      <header className="space-y-2 rounded-lg border border-line bg-card p-5" data-testid="answer-header">
+      <header className="flex flex-wrap items-baseline gap-x-4 gap-y-1 rounded-lg border border-line bg-card px-5 py-2" data-testid="answer-header">
         <h2 className="text-base font-semibold text-navy">Belegantwort</h2>
         <p className="text-sm text-body">
           <span data-testid="answer-positions">
@@ -129,7 +132,7 @@ export function EvidenceAnswerView({ answer, onOpen }: { answer: AnyAnswer; onOp
             Fassung {longDate(question.from_edition)} → Fassung {longDate(question.to_edition)}
           </span>
         </p>
-        <p className="flex flex-wrap gap-2 text-xs">
+        <p className="flex w-full flex-wrap gap-2 text-xs">
           <span className="chip-version max-sm:whitespace-normal" data-testid="answer-search-way">
             {search.way}
           </span>
@@ -327,7 +330,11 @@ function ClosedSources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (sou
   );
 }
 
-/** `joint` holds the commentary cards of the part of both positions, which stands above this block. */
+/** Up to this many sentences on a position of a pair stay open: nothing is won by closing so few. */
+const SHORT_PART = 3;
+
+/** `joint` holds the commentary cards of the part of both positions, which stands above the block of a position; it is empty
+ * for that part itself and where the question is no pair. */
 function Elements({
   elements,
   live,
@@ -362,32 +369,38 @@ function Elements({
         return <NoticeCard key={i} notice={element} onOpen={onOpen} />;
     }
   };
-  // the sentences of a live answer's history stand together in one closed part, where the first of them stands
-  const history = live
-    ? elements.flatMap((e, i) => (e.kind === "commentary" && e.role === "vorgeschichte" ? [i] : []))
-    : [];
+  // The sentences of a live answer's history stand together in one closed part, where the first of them stands. In a pair whose
+  // common part above quotes the BAG, a position that quotes more than a few sentences closes its other roles the same way, each
+  // under its own heading. What is no quote (a changed text, a notice) is never closed.
+  const quoted = elements.flatMap((e, i) => (e.kind === "commentary" ? [{ role: e.role, i }] : []));
+  const long = joint.length > 0 && quoted.length > SHORT_PART;
+  const closes = (role: Role) => live && (role === "vorgeschichte" || long);
   return (
     <div className="space-y-3">
-      {elements.map((element, i) =>
-        i === history[0] ? (
-          <History key={i} count={history.length}>
-            {history.map((n) => draw(elements[n], n))}
-          </History>
-        ) : history.includes(i) ? null : (
-          draw(element, i)
-        ),
-      )}
+      {elements.map((element, i) => {
+        if (element.kind !== "commentary" || !closes(element.role)) return draw(element, i);
+        const same = quoted.filter((q) => q.role === element.role);
+        return i !== same[0].i ? null : (
+          <Closed key={i} role={element.role} count={same.length}>
+            {same.map((q) => draw(elements[q.i], q.i))}
+          </Closed>
+        );
+      })}
     </div>
   );
 }
 
-/** The history of a block, closed: the line that opens it says what it is, how many sentences it holds and
+/** The sentences of one role of a block, closed: the line that opens them carries their heading, says how many they are and
  * that a reservation of the BAG can be among them. */
-function History({ count, children }: { count: number; children: ReactNode }) {
+function Closed({ role, count, children }: { role: Role; count: number; children: ReactNode }) {
   return (
-    <details className="group rounded-md border border-line px-4 py-3" data-testid="history">
+    <details
+      className="group rounded-md border border-line px-4 py-3"
+      data-testid={role === "vorgeschichte" ? "history" : "closed-role"}
+      data-role={role}
+    >
       <summary className="cursor-pointer text-sm font-semibold text-navy">
-        {ROLE_HEADINGS.vorgeschichte} ({count === 1 ? "1 Satz" : count + " Sätze"})
+        {ROLE_HEADINGS[role]} ({count === 1 ? "1 Satz" : count + " Sätze"})
         <span className="mt-1 block text-xs font-normal text-body" data-testid="history-note">
           <span className="group-open:hidden">{HISTORY_CLOSED} </span>
           {HISTORY_NOTE}

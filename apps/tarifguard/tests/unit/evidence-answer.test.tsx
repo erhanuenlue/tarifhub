@@ -547,6 +547,63 @@ describe("the view of the evidence answer", () => {
       }
     });
 
+    describe("closes the headings of a position that quotes more than three sentences below a joint part that quotes the BAG", () => {
+      const ROLES = ["grund", "inkrafttreten", "folge", "vorgeschichte"];
+      const lines = (container: HTMLElement, block: string) =>
+        Array.from(container.querySelectorAll<HTMLElement>(`[data-block="${block}"] details[data-testid="closed-role"], [data-block="${block}"] details[data-testid="history"]`))
+          .map((d) => d.querySelector("summary")!.textContent);
+      const NOTE = "Eingeklappt. Auch Vorbehalte des BAG können hier stehen.";
+      /** The recorded pair, drawn as it is given: a position's quotes cut down to some, or the joint part without any. */
+      const drawn = (change: (answer: RecordedAnswer) => void) => {
+        const answer = clone(FIXTURES["real-pair-a"][1]);
+        change(answer);
+        const { container } = render(<EvidenceAnswerView answer={answer as unknown as EvidenceAnswer} onOpen={() => undefined} />);
+        check(container, answer); // the rule as tests/evidence-expect.ts states it for itself
+        return container;
+      };
+      /** One quote of each of these roles, in the server's order; everything that is no quote stays. */
+      const keep = (answer: RecordedAnswer, position: string, roles: string[]) => {
+        const block = answer.positions.find((b) => b.position === position)!;
+        block.elements = block.elements.filter((e, i, all) => e.kind !== "commentary" || (roles.includes(String(e.role)) && all.findIndex((x) => x.role === e.role) === i));
+      };
+
+      it("4700.00 with 1368.00: four lines for each, the joint part, values, notices and the state of the sheet open", () => {
+        const container = drawn(() => undefined);
+        expect(lines(container, "1368.00")).toEqual([
+          `Grund der Änderung (3 Sätze)${NOTE}`, `Inkrafttreten (1 Satz)${NOTE}`,
+          `Folge und weiteres Vorgehen laut Kommentar (1 Satz)${NOTE}`, `Vorgeschichte laut Kommentar, kein aktueller Entscheid (11 Sätze)${NOTE}`,
+        ]);
+        expect(lines(container, "4700.00")).toEqual([
+          `Grund der Änderung (4 Sätze)${NOTE}`, `Inkrafttreten (1 Satz)${NOTE}`,
+          `Folge und weiteres Vorgehen laut Kommentar (4 Sätze)${NOTE}`, `Vorgeschichte laut Kommentar, kein aktueller Entscheid (4 Sätze)${NOTE}`,
+        ]);
+        expect(lines(container, "pair")).toEqual([`Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)${NOTE}`]);
+        expect(Array.from(container.querySelectorAll("details")).filter((d) => d.open)).toEqual([]);
+        for (const part of container.querySelectorAll('[data-testid="closed-role"], [data-testid="history"]')) {
+          expect(part.parentElement?.closest("details")).toBeNull();
+          expect(new Set(Array.from(part.querySelectorAll('[data-testid="card"]')).map((c) => c.getAttribute("data-kind")))).toEqual(new Set(["commentary"]));
+        }
+      });
+
+      it("three sentences stay open, four are closed, the history closed either way", () => {
+        const three = drawn((a) => keep(a, "4700.00", ROLES.slice(0, 3)));
+        expect(lines(three, "4700.00")).toEqual([]);
+        expect(lines(three, "1368.00")).toHaveLength(4); // each position for itself
+        const withHistory = drawn((a) => keep(a, "4700.00", ["grund", "folge", "vorgeschichte"]));
+        expect(lines(withHistory, "4700.00")).toEqual([`Vorgeschichte laut Kommentar, kein aktueller Entscheid (1 Satz)${NOTE}`]);
+        expect(lines(drawn((a) => keep(a, "4700.00", ROLES)), "4700.00")).toHaveLength(4);
+      });
+
+      it("nothing but the history where the joint part quotes nothing, in a single answer, and nothing at all in a stored one", () => {
+        const bare = drawn((a) => (a.pair!.elements = a.pair!.elements.filter((e) => e.kind !== "commentary")));
+        expect([lines(bare, "1368.00").length, lines(bare, "4700.00").length]).toEqual([1, 1]);
+        for (const [name, answers] of Object.entries(FIXTURES)) {
+          const closed = show(answers[answers.length - 1]).querySelectorAll('[data-testid="closed-role"]').length;
+          expect(closed, name).toBe(name === "real-pair-a" ? 6 : 0);
+        }
+      });
+    });
+
     it("says of the shared sentence of 1012.00 and 1745.00 where it stands", () => {
       const lines = within(show(FIXTURES["real-pair-b"][1])).getAllByTestId("commentary-line").map((l) => l.textContent);
       expect(lines).toEqual(
@@ -930,6 +987,71 @@ describe("the product page", () => {
     const other = await next(pending, /\/search$/);
     await act(async () => other.resolve({ ok: true, status: 200, body: asMock(b2, "ea-ffffffffffffffff") }));
     expect(screen.getByTestId("evidence-answer").getAttribute("data-revision")).toBe("1");
+  });
+
+  describe("goes to what came of a question by itself", () => {
+    const into = vi.fn();
+    const scrolled = Element.prototype.scrollIntoView;
+    beforeEach(() => {
+      into.mockClear();
+      Element.prototype.scrollIntoView = function (this: Element, options) {
+        into(this, options);
+      };
+    });
+    afterEach(() => {
+      Element.prototype.scrollIntoView = scrolled;
+    });
+
+    it("once per question, with the first revision; the search, the order, the notes and the check of the list never scroll", async () => {
+      const { pending } = api();
+      const [first, second] = FIXTURES["test-pair-a"];
+      render(<ChangeAnalystPage />);
+      await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+      fireEvent.change(screen.getByLabelText("Frage"), { target: { value: "4700.00" } });
+      fireEvent.click(screen.getByTestId("way-agent"));
+      fireEvent.click(screen.getByTestId("way-einfach"));
+      fireEvent.click(screen.getByTestId("order-modell"));
+      expect(into).not.toHaveBeenCalled(); // choosing is not asking
+      for (let question = 1; question <= 2; question++) {
+        screen.getByTestId("ask").focus();
+        await askFor("pair-a"); // the second time the same question, and so an answer of the same ID
+        expect(into).toHaveBeenCalledTimes(question - 1); // nothing came of it yet
+        await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: asMock(first) }));
+        const answer = await screen.findByTestId("evidence-answer");
+        expect(into).toHaveBeenCalledTimes(question);
+        const [target, options] = into.mock.calls[question - 1];
+        expect(options).toEqual({ block: "start" }); // no smooth scrolling
+        // the lines above the answer come into view with it
+        expect(target.contains(screen.getByTestId("order-origin"))).toBe(true);
+        expect(target.nextElementSibling).toBe(answer);
+        expect(document.activeElement).toBe(screen.getByTestId("ask"));
+
+        await act(async () => (await next(pending, /\/search$/)).resolve({ ok: true, status: 200, body: asMock(second) }));
+        await waitFor(() => expect(answer.getAttribute("data-revision")).toBe("2"));
+        for (const late of [/\/order$/, /\/reading-notes\?/, /\/list-check\?/]) {
+          await act(async () => (await next(pending, late)).resolve({ ok: false, status: 503, body: null }));
+        }
+        await waitFor(() => expect(screen.getByTestId("answer-phase").getAttribute("data-phase")).toBe("done"));
+        expect(screen.getByTestId("order-failure")).toBeInTheDocument();
+        expect(into).toHaveBeenCalledTimes(question);
+      }
+      fireEvent.change(screen.getByLabelText("Frage"), { target: { value: "pair-b" } });
+      fireEvent.click(screen.getByTestId("way-agent"));
+      expect(into).toHaveBeenCalledTimes(2);
+    });
+
+    it("to the reason where there is no answer, each time it is asked", async () => {
+      const { pending } = api();
+      render(<ChangeAnalystPage />);
+      await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+      for (let question = 1; question <= 2; question++) {
+        await askFor("1368.00");
+        await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: false, status: 503, body: null }));
+        const failure = await screen.findByTestId("answer-failure");
+        expect(into).toHaveBeenCalledTimes(question);
+        expect(into).toHaveBeenLastCalledWith(failure, { block: "start" });
+      }
+    });
   });
 
   it("shows only the fixed title of a failed request, never the service's own text", async () => {

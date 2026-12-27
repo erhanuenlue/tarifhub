@@ -391,8 +391,8 @@ know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence:
 
 ### The evidence answer (Belegantwort): no model, no judge
 
-The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first; below them the reader picks any
-changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
+The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first, the search way and «Fragen» directly
+under them; below the button the reader picks any changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
 (`evidence_questions.py`: groups by what changed, read from the stored briefs, and the note on 6299.50, whose correction stands in the
 PDF alone; it names its cells, its pages and the number of changes, and stands only while all of them hold). `POST /api/v1/evidence-answers` with
 `{"comparison": "<key>", "positions": ["4700.00", "1368.00"]}` builds revision 1 (values, texts, approved sentences,
@@ -405,6 +405,17 @@ model for exactly that index revision and its settings: no embedding model runs 
 index revision or setting the file does not hold gives the search state `nicht ermittelt`. No provider, key, release
 gate, judge or language model is on this path. The old answer path (`agent-runs`) is the comparison arm on
 `/change-analyst/vergleichsarm`.
+
+Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-console.md)):
+
+- Once per question the page brings what came of it into view, the answer or the reason why there is none (`came` in `page.tsx`). Revision 2, the order, the notes
+  and the check of the list arrive later and never scroll. No smooth scrolling, and the focus stays on the button. Never hang another state on that effect.
+- `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
+  worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
+  any model step it shows nothing of a model but keeps the place, and above an answer withheld whole it stands not at all. The block opts out of the browser's
+  scroll anchoring, so the answer stays where it is read when the order of a model arrives. Erhan approved the words: change none without asking him.
+- In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
+  milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
 
 A sentence is shown as the original prints it: a hyphen that the stored passage lost at a line break before a capital
 (`Neugeborenen-` / `Screening`) is restored from the page's own lines; spellings are never normalised (the commentary's
@@ -438,8 +449,12 @@ own cards, the console draws them and computes nothing. A stored answer has no `
   sentence. For one asked position the other's brief is read (`_evidence_companion`, the same check of currency); stale or missing,
   both stay away.
 - Drawn in this order: overview with the value cards, the pair's block, each position's block. Closed by default: the history of a
-  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. The original of each sentence
-  and the version and `record_hash` chips are never closed. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md).
+  block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. In a pair whose part «Beide Positionen» quotes the
+  BAG, a position that quotes more than three sentences (`SHORT_PART`) closes its other roles as well, each under its own heading with the number of its
+  sentences: what joins the two stands above, and the page of that pair was 6278 px high instead of 4177. Of the prepared questions that is
+  4700.00 with 1368.00 alone. Values, texts, notices, the state of the sheet and the version and `record_hash` chips are never closed, and the original of a
+  sentence always stands with it. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
+  [2026-12-27](../evidence/2026-12-27-plain-console.md).
 
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
 «Dieser Satz steht weiter oben als eigener Beleg: «<first eight words> …»» instead of repeating it (`EvidenceAnswerView.tsx`).
@@ -548,7 +563,7 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
   or listed with a written reason in `docs/evidence/2026-12-25-second-round-fixes/not-asked.json`; anything else exits 1. It tells a sentence by its place, never by
   its words. A reason says why nobody asked Erhan. It is no approval, and only a new sheet turns it into a decision.
 - The six prepared answers are recorded in `evidence_prepared.json` and `apps/tarifguard/tests/fixtures/prepared-answers.json`. Only a new judgement of Erhan's changes
-  them. A rule that would change one of the six gives way.
+  them. A rule that would change one of the six gives way. His of 27 December added twelve lines to the text of 4700.00 with 1368.00 on the page, nothing to its JSON.
 
 ```bash
 N=docs/evidence/2026-12-25-second-round-fixes
@@ -624,6 +639,8 @@ product run under `/change-analyst/gespeichert/P0x`, a comparison run under `/ch
 the fallback when Claude or Ollama fails in the room: it needs the API of step 3 and nothing else (no key, no Ollama, any store or
 none; the originals only to open a source).
 
+- A comparison run says at its head that a model wrote its answer. The answer stands before the run's cost and attempts and before «Offene Punkte»; the live
+  panel of the comparison page keeps its own order (`stored` in `AgentPanel.tsx`).
 - `GET /api/v1/stored-runs` and `/api/v1/stored-runs/<cell>` (`stored_runs.py`) read committed files only, each pinned by its
   SHA-256 in `docs/evidence/2026-12-20-agent-live/stored-runs.json`; a file whose hash differs is not shown. No model, provider,
   judge, store or book is on this path (`test_stored_runs.py` runs all twelve with every model entry point failing).

@@ -12,6 +12,7 @@ import { OrderView } from "@/components/analyst/OrderView";
 import { OpenPoints } from "@/components/analyst/PositionCard";
 import { QuestionEvidence } from "@/components/analyst/QuestionEvidence";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
+import { WhoWrites } from "@/components/analyst/WhoWrites";
 import { ROUTE_LABELS } from "@/lib/agent-search";
 import { type Anchor, longDate } from "@/lib/analyst";
 import { problemTitle, type SourceRef } from "@/lib/evidence";
@@ -45,9 +46,9 @@ import {
  * A product run (P01 to P08, under /change-analyst/gespeichert/) shows the page's end state of that
  * run: the model's order, the evidence answer and, for the way "Agent", the search decision. A
  * comparison run (V01 to V04, under /change-analyst/vergleichsarm/gespeichert/, the comparison
- * page's subtree, because a model wrote its statements) shows the question's evidence and the open
- * points from the stored briefs and the agent's panel with the stored run, its statements on the
- * panel's AI surface.
+ * page's subtree, because a model wrote its statements) shows the question's evidence from the stored
+ * briefs, the agent's panel with the stored run, its statements on the panel's AI surface, and last the
+ * open points of the briefs.
  */
 export function StoredRunPage({ path }: { path: StoredPath }) {
   const params = useParams<{ cell: string }>();
@@ -127,6 +128,12 @@ export function StoredRunView({ run }: { run: StoredProductRun | StoredCompariso
         <p className="text-body" data-testid="stored-notice">
           {STORED_NOTICE}
         </p>
+        {run.path === "vergleich" ? (
+          <p className="text-body" data-testid="who-writes">
+            <span className="font-semibold text-navy">Diese Antwort hat ein Sprachmodell (KI) geschrieben.</span> Auch eine
+            bestätigte Aussage kann falsch oder unvollständig belegt sein.
+          </p>
+        ) : null}
         {run.path === "produkt" ? (
           <p className="text-body" data-testid="stored-later">
             {LATER_LINE}
@@ -148,7 +155,10 @@ function StoredProduct({ run }: { run: StoredProductRun }) {
   const view = finalView(run.served);
   return (
     <div className="space-y-5">
-      <OrderView facts={view.order ? orderForView(view.order) : null} />
+      <div className="space-y-2">
+        <WhoWrites answer={view.answer} agent={view.agent ? agentForView(view.agent) : null} />
+        <OrderView facts={view.order ? orderForView(view.order) : null} />
+      </div>
       <EvidenceAnswerView answer={view.answer} onOpen={setOpen} />
       {view.agent ? <AgentSearchView facts={agentForView(view.agent)} /> : null}
       {open ? <EvidenceSourceViewer source={open} onClose={() => setOpen(null)} /> : null}
@@ -165,6 +175,18 @@ function StoredComparison({ run }: { run: StoredComparisonRun }) {
   return (
     <div className="space-y-5">
       <QuestionEvidence items={items} anchors={anchors} from={from} to={to} onOpen={setOpen} />
+      <AgentPanel
+        positions={briefs.map((b) => b.code)}
+        from={from}
+        to={to}
+        comparison={comparison}
+        recorded={0}
+        items={items}
+        anchors={anchors}
+        onOpen={setOpen}
+        wordingInQuestion={briefs.length > 1}
+        stored={run.served.run}
+      />
       {items
         .filter((item) => item.open_points.length)
         .map((item) => (
@@ -180,18 +202,6 @@ function StoredComparison({ run }: { run: StoredComparisonRun }) {
             <OpenPoints points={item.open_points} />
           </article>
         ))}
-      <AgentPanel
-        positions={briefs.map((b) => b.code)}
-        from={from}
-        to={to}
-        comparison={comparison}
-        recorded={0}
-        items={items}
-        anchors={anchors}
-        onOpen={setOpen}
-        wordingInQuestion={briefs.length > 1}
-        stored={run.served.run}
-      />
       {open ? <SourceViewer anchor={open} onClose={() => setOpen(null)} /> : null}
     </div>
   );
