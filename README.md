@@ -238,9 +238,7 @@ The providers called are Anthropic (the Claude API route and the Z4 answers), Op
 
 ## Architecture
 
-[![Architecture overview: BAG sources feed the inherited base, which freezes records in PostgreSQL; the Change Analyst built in the project work imports, compares, retrieves and explains](docs/diagrams/architecture-overview.png)](docs/diagrams/architecture-overview.svg)
-
-This drawing is older than the answer that code builds, which is therefore missing in it; the next section describes that answer.
+[![Overview in three columns: sources (sentences the author approved, the BAG files, the inherited base), import and search (edition comparison by code, section reader and search with a model), and two pages. On the product page code builds the answer; on the comparison page a model writes and a release gate checks. The LoRA experiment stands outside. Every place where a model runs is marked](docs/diagrams/project-overview.png)](docs/diagrams/project-overview.svg)
 
 | Layer | What it does | Where | Origin |
 |---|---|---|---|
@@ -255,6 +253,8 @@ A frozen record carries a SHA-256 hash over its content, and each change adds a 
 
 ### How the Change Analyst answers
 
+[![Answer path of the product page: from the stored comparison, the approved sentences and the checked originals code builds the answer for the position a reader picks. The search record, the agent and the model order stand beside it and change no sentence](docs/diagrams/answer-path.png)](docs/diagrams/answer-path.svg)
+
 On the product page ([ADR-037](docs/adr/037-evidence-answer.md)):
 
 1. **Compare.** Code compares the frozen records and the texts of both editions.
@@ -262,9 +262,9 @@ On the product page ([ADR-037](docs/adr/037-evidence-answer.md)):
 3. **Build.** Code puts the answer together from the values, the texts and the approved sentences, in short statements of fixed forms. For the prepared questions the author approved the sentences one by one. For the other 170 positions the author approved sentences and forms for groups of positions, and code proves for each answer again why a sentence belongs to the position. Where evidence or an approval is missing, a fixed notice stands ([evidence, in German](docs/evidence/2026-12-20-evidence-answer.md)).
 4. **Search beside it.** The simple search ranks ten passages of the commentary by keywords and by meaning, and the page says which of the shown sentences were among them. With «Agent» a model decides whether to search again, at most twice; it writes no sentence. With «Modell ordnet» a model may reorder sentences of the same position and role; code refuses anything but the same sentences in another order. At 135 of the 174 positions there is something to order, and at the ten lowered analyses no model is asked. Both were measured on the prepared questions only.
 
-[![Request path of the comparison arm: a selection of positions and two editions is compared and turned into a change brief; the evidence agent gets the verified facts and the top 5 passages, may search twice, and its draft is checked against the brief](docs/diagrams/change-analyst-request-path.png)](docs/diagrams/change-analyst-request-path.png)
+[![The comparison arm: code prepares facts and at most five passages, a model writes single statements and may search again, then five checks follow in a fixed order, code checks, source check, numbers and places, second check, attribution. A statement is shown with its source, or withheld with the reason and without its wording](docs/diagrams/comparison-arm.svg)](docs/diagrams/comparison-arm.svg)
 
-*The comparison arm, where a model writes the answer.* The model gets the verified facts and the first passages. One attempt has at most two searches and three model calls, each booked before it is sent. On the Claude API route a question whose answer was lost to the output limit is asked a second time. Code then holds each statement against the brief. The source check reads the remaining ones against their passages, and the second check reads only what the source check released. What one of them does not confirm is withheld. The limits from which a model's score counts as support were chosen on judged development examples, one per model; whether a score of 0.9 is right in nine of ten cases was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)). Below each shown statement that cites a passage, code says where the cited section names the position asked about, or that it does not find it there; that line is about the source and confirms nothing ([evidence](docs/evidence/2026-12-26-position-link.md)).
+*The comparison arm, where a model writes the answer.* The model gets the verified facts and the first passages. One attempt has at most two searches and three model calls, each booked before it is sent. On the Claude API route a question whose answer was lost to the output limit is asked a second time. Code then holds each statement against the brief. The source check reads the remaining ones against their passages, and the second check reads only what the source check released. What code confirms by the official facts needs no model; every other statement is shown only when both checks confirm it. The limits from which a model's score counts as support were chosen on judged development examples, one per model; whether a score of 0.9 is right in nine of ten cases was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)). Below each shown statement that cites a passage, code says where the cited section names the position asked about, or that it does not find it there; that line is about the source and confirms nothing ([evidence](docs/evidence/2026-12-26-position-link.md)).
 
 ### How the judges were measured (Z4)
 
