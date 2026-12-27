@@ -9,7 +9,7 @@ of the two Erhan had found fully supported, the other only partly.
 | Question | Is a statement stopped when the reason it gives is not the one the BAG commentary gives for this change? |
 | Checks | Those of the comparison page (`/change-analyst/vergleichsarm`) with the product's settings, nothing changed |
 | Material | 51 statements constructed for [#214](2026-12-18-true-reason.md#known-limit-causal-support-constructed-214): 40 with a false reason, 11 controls |
-| Reference | Erhan's own verdicts of 18 December 2026, against the printed passages ([entry 16](human-ratings.md#16-51-begrundungen-einer-tarifanderung-18-dezember-2026), in German) |
+| Reference | Erhan's own verdicts of 18 December 2026, against the printed passages ([entry 16](human-ratings.md#16-51-begründungen-einer-tarifänderung-18-dezember-2026), in German) |
 | Rule | [plan.md](2026-12-25-causal-judges/plan.md), committed and pushed before the first call, not changed since |
 | Run | 25 December 2026, 3 passes, 153 final answers per check, none missing, USD 8.30 at the recorded prices |
 

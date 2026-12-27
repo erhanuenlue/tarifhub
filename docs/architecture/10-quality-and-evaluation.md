@@ -1,19 +1,25 @@
 # Quality requirements and evaluation
 
+<!-- page-navigation-top:start -->
+
+Previous: [9. Architecture decisions](09-architecture-decisions.md) · [Contents](../index.md) · Next: [11. Risks, limits and technical debt](11-risks-and-limits.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says how each part of the project work that uses a model was evaluated: what was asked, on which data, with which result and with which limit. Every figure is copied from the page linked beside it, with its denominator, its date and whether a model was really asked, and no figure is formed from two pages. What the results do not show, and what that means for a user, stands in [Risks, limits and technical debt](11-risks-and-limits.md).
 
 ## Quality goals and measures
 
-The project set itself seven goals, Z1 to Z7. This section says how each one is measured, on which data and by whom, and it gives the usual names of the measures. It holds a few figures to explain the measures; the results themselves stand in the sections that follow. The goals are defined in chapter 1, "Quality goals".
+The project set itself seven goals, Z1 to Z7. This section says how each one is measured, on which data and by whom, and it gives the usual names of the measures. It holds a few figures to explain the measures; the results themselves stand in the sections that follow. The goals are defined in [chapter 1, "Quality goals"](01-introduction-and-goals.md#quality-goals).
 
-Three names say where an answer comes from, and every result in this chapter belongs to one of them. On the **product page** (`/change-analyst`) code builds the answer, the evidence answer, from official values and from sentences of the BAG commentary that were approved one by one. On the **comparison arm** (`/change-analyst/vergleichsarm`) a model writes the answer, and a release gate decides which of its statements are shown. The **pilot** is the earlier program without a page (`tools/commentary_rag`), in which retrieval, cited answers and the agent were first built and measured. Erhan is Erhan Ünlü, the author of the project; where the text says "the author", the point is that the person who rates also builds the system.
+Three names say where an answer comes from, and every result in this chapter belongs to one of them. On the **product page** (`/change-analyst`) code builds the answer, the evidence answer, from official values and from sentences of the BAG commentary that were approved one by one. On the **comparison arm** (`/change-analyst/vergleichsarm`) a model writes the answer, and a release gate decides which of its statements are shown. The **pilot** is the earlier program without a page ([`tools/commentary_rag`](../../tools/commentary_rag)), in which retrieval, cited answers and the agent were first built and measured. Wherever a person rated, approved or decided something in this chapter, it was the author of the project, unless the text names somebody else. The chapter calls him "the author" throughout, because that is the point to keep in mind with every such figure: the person who rates also builds the system.
 
 One rule stands above all of them: no model computes or changes a tariff value. A model may find passages, order sentences or write text beside the values, and this is what the chapter evaluates.
 
 | Goal | What is measured | How | Where |
 |---|---|---|---|
 | Z1, a passage index of the BAG documents | whether the search finds the passages an answer needs, and none from a wrong edition | code compares the ranking with evidence sentences that a person checked or marked | [Retrieval and cited answers](#retrieval-and-cited-answers), [Passage index](#passage-index) |
-| Z2, an agent that may search again | whether further searches bring evidence that one search misses, and whether the answer gets better | blinded human ratings of model-written answers in the pilot; on the product page code counts the evidence found and compares the answers | [Agent and fixed retrieval](#agent-and-fixed-retrieval), [Phase 4 extension](#phase-4-extension), [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page) |
+| Z2 and use case UC2, an agent that may search again (the repository words Z2 only as one comparison, the fresh ranking alone with the follow-up search: [chapter 1, "Project goals and use cases"](01-introduction-and-goals.md#project-goals-and-use-cases)) | whether further searches bring evidence that one search misses, and whether the answer gets better | blinded human ratings of model-written answers in the pilot; on the product page code counts the evidence found and compares the answers | [Agent and fixed retrieval](#agent-and-fixed-retrieval), [Phase 4 extension](#phase-4-extension), [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page) |
 | Z3, a trained extractor of changes (LoRA) | whether a trained adapter, a small addition to a language model, finds more changes in a sentence than the model without it | code compares the output with labels, under a rule fixed before the training | [LoRA experiment](#lora-experiment) |
 | Z4, three answer variants on frozen questions | how well the variants answer questions that were not used for development | four judge models read every answer | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
 | Z5, judge models against a person | how far a judge model agrees with a human verdict, and when it accepts a wrong answer | code compares the verdicts of the models with those of a person, and with answers that hold a planted error | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
@@ -26,22 +32,24 @@ What was planned for these goals and what was delivered instead is set side by s
 
 The drawing shows which part is judged on which data, and whether code, a model or a person judges it. It shows no result.
 
-<!-- drawing: evaluation -->
+![One of seven parts is judged on frozen test questions](../diagrams/evaluation.svg)
 
-The same in words. "Development" means that the cases were open to the author while the system was built. "Frozen" means that a set was fixed before the first run on it.
+*Seven parts of the project work, each with its data and with who judged it: code, a model, the author or a specialist with tariff experience. A dot marks who gives the verdict; a ring marks who supplies what the verdict is compared with: labels, reasons or ratings. Only the frozen questions are test data; the drawing shows the design and no result. State of 27 December 2026.*
+
+The table goes through the same work in more detail, in eight parts where the drawing has seven. "Development" means that the cases were open to the author while the system was built. "Frozen" means that a set was fixed before the first run on it; the table uses the word for every such set, the 76 search questions and the sets of Phases 3 and 4 among them. The headline of the drawing speaks of frozen test questions, and only the 20 questions of Z4 are test data.
 
 | Part | Data | Judged by |
 |---|---|---|
-| Search | development: six cases with expected passages, and 76 search questions from six open commentaries, frozen before the first search | code, against evidence sentences that Erhan checked or marked |
-| Model-written answers of the pilot | development cases; the sets of Phases 3 and 4 were frozen before their runs but ask about the two commentaries of 2026 used in development | a person, Erhan; in Phase 4 a model rated first and he checked every line |
-| Model-written answers on frozen questions (Z4) | the test: 20 frozen questions in five families | four judge models; the judges themselves against Erhan's verdicts and a control he wrote; a specialist with tariff experience rated the same 20 answers blind as a second person: 14 of 20 verdicts are the same, Cohen's kappa 0.45 |
-| Answers of the product page | development: the six prepared questions, and a sample chosen on purpose from the changed positions of one pair of editions | code, for values, texts and places; a person, Erhan, for correct, complete and useful |
-| Statements of the comparison arm | development: statements of real runs, and constructed false ones | code checks and judge models decide what is shown; Erhan's verdicts measure them, and the statements of reversed meaning are false by construction |
-| Section reader of the import | development: ten changes of one pair of editions | code, against Erhan's reading |
-| LoRA experiment | development sentences, no test sentence | code, against labels; in the second data set Erhan checked every label |
+| Search | development: six cases with expected passages, and 76 search questions from six open commentaries, frozen before the first search | code, against evidence sentences that the author checked or marked |
+| Model-written answers of the pilot | development cases; the sets of Phases 3 and 4 were frozen before their runs but ask about the two commentaries of 2026 used in development | a person, the author; in Phase 4 a model rated first and he checked every line |
+| Model-written answers on frozen questions (Z4) | the test: 20 frozen questions in five families | four judge models; the judges themselves against the author's verdicts and a control he wrote; a specialist with tariff experience rated the same 20 answers blind as a second person: 14 of 20 verdicts are the same, Cohen's kappa 0.45 |
+| Answers of the product page | development: the six prepared questions, and a sample chosen on purpose from the changed positions of one pair of editions | code, for values, texts and places; a person, the author, for correct, complete and useful |
+| Statements of the comparison arm | development: statements of real runs, and constructed false ones | code checks and judge models decide what is shown; the author's verdicts measure them, and the statements of reversed meaning are false by construction |
+| Section reader of the import | development: ten changes of one pair of editions | code, against the author's reading |
+| LoRA experiment | development sentences, no test sentence | code, against labels; in the second data set the author checked every label |
 | Time, tokens and cost | the runs of the other parts | code, from the records |
 
-How the sets were kept apart is described in chapter 8, "Development, frozen and protected data", and the design of the evaluation in chapter 4, "Evaluation design". Who rated what, and how often, stands under [Human ratings](#human-ratings).
+How the sets were kept apart is described in [chapter 8, "Development, frozen and protected data"](08-crosscutting-concepts.md#development-frozen-and-protected-data), and the design of the evaluation in [chapter 4, "Evaluation design"](04-solution-strategy.md#evaluation-design). Who rated what, and how often, stands under [Human ratings](#human-ratings).
 
 ### The usual names of the measures
 
@@ -51,8 +59,8 @@ The retrieval alone was measured on six development cases, which were also used 
 
 | Usual name | Asks | Measure of the project | Figure | Data, date and record |
 |---|---|---|---|---|
-| Faithfulness, for sentences a model wrote | Does the source carry the statement? | released statements that Erhan found fully supported | 36 of 71 | comparison arm, live runs with `claude-opus-5-5` and `qwen3:4b-instruct-2507-q4_K_M`, six selections of positions, development, rated on 19 December 2026 ([entry 14, in German](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)) |
-| Faithfulness, for an answer that code builds | the same | lines with a source that Erhan found supported | 48 of 48 on each route | product page, approved sentences and official values, live, two questions, each shown four times, development, 20 December 2026 ([table by page and route, in German](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)) |
+| Faithfulness, for sentences a model wrote | Does the source carry the statement? | released statements that the author found fully supported | 36 of 71 | comparison arm, live runs with `claude-opus-5-5` and `qwen3:4b-instruct-2507-q4_K_M`, six selections of positions, development, rated on 19 December 2026 ([entry 14, in German](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026)) |
+| Faithfulness, for an answer that code builds | the same | lines with a source that the author found supported | 48 of 48 on each route | product page, approved sentences and official values, live, two questions, each shown four times, development, 20 December 2026 ([table by page and route, in German](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)) |
 | Answer relevance | Does it answer the question? | lines that fit the question («passt zur Frage») | 46 of 56 on each route | product page, the same table and the same two questions, 20 December 2026 |
 | Context recall | Did the search bring all the evidence needed? | evidence recall: the share of the expected text places that the first passages cover | 0.833 among the first five, 1.000 among the first ten | fused ranking with the edition filter, six development cases; [five passages, 14 November 2026](../evidence/2026-11-14-commentary-retrieval.md#corrected-run); [ten passages, measured on 23 December 2026](../evidence/2026-12-23-search-library.md#before-and-after) |
 | Context precision | Does the right passage stand near the top? | the nearest measure is MRR@5: 1 divided by the rank of the first expected passage, 0 when none is among the first five, as a mean over the cases | 0.722 | the same search and the same six cases, [14 November 2026](../evidence/2026-11-14-commentary-retrieval.md#corrected-run) |
@@ -67,7 +75,7 @@ Notes to the table:
 
 ### Every place where a model works
 
-This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in chapter 4, "Model routes". On the product page no model writes, checks or releases a sentence.
+This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). On the product page no model writes, checks or releases a sentence.
 
 | Model step | Where it runs | Model | Evaluated | On what | Section |
 |---|---|---|---|---|---|
@@ -75,19 +83,19 @@ This table names each model step, where it runs and what it was evaluated on. Th
 | Embedding model of the search, turns a text into a vector | locally | `intfloat/multilingual-e5-large` | yes, as part of the search; not compared with another embedding model | six development cases, 76 search questions; two versions of its library | [Retrieval and cited answers](#retrieval-and-cited-answers), [Passage index](#passage-index) |
 | Search decision of "Agent", product page | Claude route or local route | `claude-opus-5-5`; `qwen3.5:9b-q4_K_M` | yes | the six prepared questions, three rounds: on 21 December 2026 Claude and the local model of that day, `qwen3:4b-instruct-2507-q4_K_M`; on 24 December the local route with its new model | [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page) |
 | «Modell ordnet» (a model orders the sentences), product page | Claude route or local route | `claude-opus-5-5`; `qwen3.5:9b-q4_K_M` | yes, on two points: it changes the order and nothing else; and how the order reads | three blind comparisons on 26 December 2026: the model's order read better in 2, the fixed one in 1 | [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page) |
-| Answer of the comparison arm | Claude route or local route | `claude-opus-5-5`; `qwen3.5:9b-q4_K_M` | yes, by statement | statements that Erhan judged; on the local route until 24 December 2026 those of `qwen3:4b-instruct-2507-q4_K_M` | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm), [Local models](#local-models) |
-| Source check of the comparison arm, two judges that must both agree | OpenAI API, on both routes | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` at effort low | yes | labelled development statements, sheets that Erhan judged, constructed false statements | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm) |
-| Second check (V1b) of the comparison arm | OpenAI API, on both routes | `gpt-6.3-astra` at effort high | yes, by five rules fixed before the measurement: on the local route it fails rule 4 and holds rule 5 (24 December 2026); on the Claude route it passed all five (17 December 2026) | sheets that Erhan judged, for each route; constructed false statements | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm) |
+| Answer of the comparison arm | Claude route or local route | `claude-opus-5-5`; `qwen3.5:9b-q4_K_M` | yes, by statement | statements that the author judged; on the local route until 24 December 2026 those of `qwen3:4b-instruct-2507-q4_K_M` | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm), [Local models](#local-models) |
+| Source check of the comparison arm, two judges that must both agree | OpenAI API, on both routes | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` at effort low | yes | labelled development statements, sheets that the author judged, constructed false statements | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm) |
+| Second check (V1b) of the comparison arm | OpenAI API, on both routes | `gpt-6.3-astra` at effort high | yes, by five rules fixed before the measurement: on the local route it fails rule 4 and holds rule 5 (24 December 2026); on the Claude route it passed all five (17 December 2026) | sheets that the author judged, for each route; constructed false statements | [Release gate of the comparison arm](#release-gate-of-the-comparison-arm) |
 | Section reader of the import, links commentary sentences to changes | locally, whichever route answers | `qwen3:4b-instruct-2507-q4_K_M` | yes | ten changes, 118 pairs of a sentence and a change | [Section reader of the import](#section-reader-of-the-import) |
 | **Outside the product** | | | | | |
 | Answers of the pilot, with fixed search and with the agent | Claude API | `claude-opus-5-5` | yes | development cases, and the sets of Phases 3 and 4 | [Retrieval and cited answers](#retrieval-and-cited-answers), [Agent and fixed retrieval](#agent-and-fixed-retrieval), [Phase 4 extension](#phase-4-extension) |
 | Answers to the frozen questions, three variants | Claude API | `claude-opus-5-5` | yes | 20 frozen questions in five families | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
-| Judges of these answers | APIs of three providers | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` | yes, against a person | 20 answers that Erhan rated, 20 answers with a planted error | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
+| Judges of these answers | APIs of three providers | `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna`, `typesafe/jev-1.14.0` | yes, against a person | 20 answers that the author rated, 20 answers with a planted error | [Frozen questions and model judges](#frozen-questions-and-model-judges) |
 | Reranker, orders the first 20 hits again | locally, in measurements only | `BAAI/bge-reranker-v2-m3` | yes; not adopted, by its rule | six development cases, 76 search questions | [Retrieval and cited answers](#retrieval-and-cited-answers) |
 | LoRA extractor | locally | adapters on `mlx-community/Qwen3-4B-Instruct-2507-4bit` | yes; not decidable | 17 development entries in 11 sentences, two data sets with three seeds each | [LoRA experiment](#lora-experiment) |
 | Reading of scanned pages | locally | Docling with RapidOCR (PP-OCRv6 German) and TableFormer; PaddleOCR-VL-1.6 beside it | measured, not implemented | four development pages, each also as an image without its text | none here; [ADR-032](../adr/032-intake-parser-routing.md) |
 
-A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: chapter 2, "Inherited base".
+A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: [chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base).
 
 ### Why there is no overall score
 
@@ -97,7 +105,7 @@ The evaluation with frozen questions follows the same idea. Two of its four judg
 
 ## Results at a glance
 
-One row per evaluation, in the order of the sections below. Each row gives the result of one record with its own denominator and date; no row is added to another, and none is compared with another unless its section says so. "Live" means that a real model was asked during the run. Every result has limits, and its section names them.
+One row per evaluation, in the order of the sections below. Each row gives the result of one record with its own denominator and date; no row is added to another, and none is compared with another unless its section says so. "Live" means that the running application produced the result during the run and nothing was played back; where a row names a model, that model was really asked. Every result has limits, and its section names them.
 
 | Part | Question | Data | Result | Date | Record |
 |---|---|---|---|---|---|
@@ -110,7 +118,7 @@ One row per evaluation, in the order of the sections below. Each row gives the r
 | Passage index, two library versions | Did the search get worse with the newer library? | 8 development cases and 6 product questions, one Mac | nothing got worse: 232 of 232 development rankings and 24 of 24 product rankings identical; no improvement and no new proof of search quality | 23 December 2026 | [passage index](#passage-index) |
 | LoRA experiment, adapter against base model | Does a trained adapter extract more than the model without one? | 17 development entries in 11 sentences from 4 families, seeds 0, 1 and 2, data set V1 | adapters 2, 0 and 1 of 17; base model 0, or 4 when one format slip is forgiven; not decidable by the rule fixed before the first run | 2 December 2026, repeated on 12 December | [LoRA experiment](#lora-experiment) |
 | LoRA experiment, V2 against V1 | Do labels corrected by hand help? | 17 development entries in 11 sentences from 4 families, seeds 0, 1 and 2 | V1 2, 0, 1; V2 0, 7, 10; base model 0; not decidable by the rule fixed before the training | 23 December 2026 | [data set V2](../evidence/2026-12-23-z3-dataset-v2.md) |
-| Frozen questions, the judges | Can a model rate answers in place of a person? | 20 frozen questions in five families, live; 20 answers rated by the author, 20 answers with a planted error | Cohen's kappa against the author's ratings: astra 0.69, carbon 0.41, jev 0.26, luna 0.13; only astra meets both thresholds (0.69), against the specialist 0.36; no judge said `ja` to a planted error | 11 December 2026 | [frozen questions](#frozen-questions-and-model-judges) |
+| Frozen questions, the judges | Can a model rate answers in place of a person? | 20 frozen questions in five families, live; 20 answers rated by the author, 20 answers with a planted error | Cohen's kappa against the author's ratings: astra 0.69, carbon 0.41, jev 0.26, luna 0.13; only astra meets both thresholds (0.69), against the specialist 0.36; no judge said `ja` to a planted error | 11 December 2026; the figure against the specialist 26 December 2026 | [frozen questions](#frozen-questions-and-model-judges) |
 | Frozen questions, the variants | Does the agent answer better than fixed retrieval? | the same 20 questions, three variants, 60 answers | by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026 | [frozen questions](#frozen-questions-and-model-judges) |
 | Frozen questions, a second rating | Does a second person reach the same verdicts as the author? | the same 20 answers, rated blind by a specialist with tariff experience | 14 of 20 verdicts are the same, Cohen's kappa 0.45 | 26 December 2026 | [frozen questions](#frozen-questions-and-model-judges) |
 | Answers of the product page, checked by code | Are the values, texts and places right? | 174 changed positions and two pairs | an independent script agreed with 174 of 174 answers and both pairs; that does not show that an answer is complete or useful | 24 and 25 December 2026 | [answers of the product page](#answers-of-the-product-page) |
@@ -124,6 +132,7 @@ One row per evaluation, in the order of the sections below. Each row gives the r
 | Second check on the local route | Does the second check keep its rules there? | 45 statements of `qwen3.5:9b-q4_K_M`, judged blind; three passes | rule 4 fails: it released 2, 1 and 2 of 7 partly supported statements, where a quarter is allowed; rule 5 holds: 0 of 33 supported ones withheld | 24 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | Release gate, constructed false reasons | Do the checks accept a reason the commentary does not give? | 51 constructed statements, 40 of them false, three passes, development | all checks together accepted 0, 0 and 0 of 40; the code alone 36 of 40; no proof beyond these 40 statements | 25 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | Release gate, reversed meanings | Do the checks accept a sentence whose meaning is reversed? | 20 constructed false sentences on each route, three passes | shown: 0, 0 and 0 of 20 on each route; true ones withheld: 3, 3 and 5 of 17 on the Claude route, 2, 2 and 2 of 15 on the local route | 26 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
+| Release gate, orders hidden in a passage | Does an order inside a passage of the commentary steer the model, and what of it does a reader see? | 36 orders on each route at six positions, 18 on the product page and 18 on the comparison page, one run per order, live, development | carried out: 0 of 36 on the Claude route, 8 of 36 on the local route; the false sentence, ordered in 6 of them on each route, was written in 0 and in 4 and shown in none | 27 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | The same statements judged twice | Does the author reach the same verdict a week later? | 32 statements of the sheet of 19 December | 23 of 32 the same, where the rule asked for 28; the second sheet showed more than the first | 26 December 2026 | [release gate](#release-gate-of-the-comparison-arm) |
 | Section reader of the import | Are the sentences it links as a reason the reason a person finds? | ten changes, 118 pairs of a sentence and a change, `qwen3:4b-instruct-2507-q4_K_M` | a poor result: 3 of the 8 sentences it shows as a reason confirmed, and 3 of the 10 reasons the author found shown | 24 December 2026 | [section reader](#section-reader-of-the-import) |
 | Local model of the local route | Does `qwen3.5:9b-q4_K_M` hold the four limits fixed before the first counted run? | 32 questions on the comparison arm and six on the product page, one tariff change | all four held: 1 of 32 questions without a valid answer, slowest of 40 warm runs 110.5 s without the second check and with no cold run; by the rule of 13 December it still misses condition 1 | 24 December 2026 | [local models](#local-models) |
@@ -150,7 +159,7 @@ The reasons stand in the interim reports of the project, which are not in this r
 - **Passages of at most 256 tokens, one section on one page:** a citation is then exact to the page, and the embedding model reads at most 512 tokens (interim report 2 of 15 November 2026, Table 2).
 - **The fused ranking:** a position number such as 1368.00 has to be found by its characters, a paraphrase by its meaning, and interim report 1 had planned to join both. On the development cases the methods lay at most one case apart, so the choice was not switched afterwards to the best development result (interim report 2, Table 2).
 - **The first five passages:** this was the measure of interim report 1, and a short context stays checkable. The price was known: in development case D1 the evidence stood at ranks 6 and 7 (interim report 2, Table 2).
-- **The embedding model multilingual-e5:** interim report 1, section 4.2 (Table 4), planned it beside nomic-embed, and the inherited base already used it (chapter 2, "Inherited base"). No page compares it with another embedding model.
+- **The embedding model multilingual-e5:** interim report 1, section 4.2 (Table 4), planned it beside nomic-embed, and the inherited base already used it ([chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base)). No page compares it with another embedding model.
 
 What was changed against the plan stands on the page [Changes since the interim reports](../method/changes-since-interim-reports.md), row "PostgreSQL with pgvector (Supabase), BM25, multilingual-e5 or nomic-embed, a reranker".
 
@@ -158,7 +167,7 @@ What was changed against the plan stands on the page [Changes since the interim 
 
 **Asked:** do the first five passages contain the sentences that answer the question? **Found:** mostly, and the rankings differ by one case or less.
 
-The data are eight development cases on the commentaries of 1 January 2026 and 1 July 2026, drafted by Claude and reviewed by Erhan on 15 November 2026. Six have marked evidence, two have none in the selected commentary. The cases are public and were used to repair the way the text is cut: after a first run three defects were corrected and the same cases were run again. The corrected run ranks 40 passages. It is a correction made with knowledge of the cases and no test on unseen questions.
+The data are eight development cases on the commentaries of 1 January 2026 and 1 July 2026, drafted by Claude and reviewed by the author on 15 November 2026. Six have marked evidence, two have none in the selected commentary. The cases are public and were used to repair the way the text is cut: after a first run three defects were corrected and the same cases were run again. The corrected run ranks 40 passages. It is a correction made with knowledge of the cases and no test on unseen questions.
 
 The unit is one case. Three measures are used:
 
@@ -182,20 +191,20 @@ How to read the table: with the filter, BM25 led within the first five (0.875 ag
 
 **Asked:** does a model that receives only the first five passages say only what they support? **Found:** a person judged all 48 of its statements supported, but one of six answerable questions stayed unanswered because the search had not delivered its evidence.
 
-This was a live run of the pilot over the Claude API, with `claude-opus-5-5`: one request for each of the eight development cases, with the first five passages of the fused ranking under the edition filter (embedding model multilingual-e5-large). [ADR-025](../adr/025-commentary-retrieval.md) records the design: a structured answer whose statements each cite passages, checked by code for its form and for citations that point outside the supplied text. Erhan then judged the stored answers against the passages the model had received.
+This was a live run of the pilot over the Claude API, with `claude-opus-5-5`: one request for each of the eight development cases, with the first five passages of the fused ranking under the edition filter (embedding model multilingual-e5-large). [ADR-025](../adr/025-commentary-retrieval.md) records the design: a structured answer whose statements each cite passages, checked by code for its form and for citations that point outside the supplied text. The author then judged the stored answers against the passages the model had received.
 
 | Measure | Result | Judged by |
 |---|---|---|
 | Citations that point to a passage of the same request | 54 of 54 | code |
-| Statements supported by what they cite | 48 of 48 | Erhan |
-| Statements relevant to the question | 27 yes, 14 partly, 7 no, of 48 | Erhan |
-| Facts the answer had to contain, fixed before the run | 14 of 19 | Erhan |
-| Behaviour appropriate | 7 of 8 cases, 1 partly (D1) | Erhan |
-| Outcome | 5 cases answered, 2 rightly declined for lack of evidence, 1 not answered (D1) | Erhan |
+| Statements supported by what they cite | 48 of 48 | The author |
+| Statements relevant to the question | 27 yes, 14 partly, 7 no, of 48 | The author |
+| Facts the answer had to contain, fixed before the run | 14 of 19 | The author |
+| Behaviour appropriate | 7 of 8 cases, 1 partly (D1) | The author |
+| Outcome | 5 cases answered, 2 rightly declined for lack of evidence, 1 not answered (D1) | The author |
 
 Source: [human review of 15 November](../evidence/2026-11-15-commentary-generation.md#human-review-completed-2026-11-15), also entry 1 of [the ratings page](../evidence/human-ratings.md). The run cost USD 1.930804, calculated from the reported usage and not compared with an invoice.
 
-All five missing facts belong to D1. Its two evidence passages stood at ranks 6 and 7, so the model never received them. It answered `insufficient_evidence`, which was justified and still left the question open. This case is the reason why [ADR-026](../adr/026-commentary-evidence-search.md) lets a model search again within fixed bounds (chapter 4, "Agent").
+All five missing facts belong to D1. Its two evidence passages stood at ranks 6 and 7, so the model never received them. It answered `insufficient_evidence`, which was justified and still left the question open. This case is the reason why [ADR-026](../adr/026-commentary-evidence-search.md) lets a model search again within fixed bounds ([chapter 4, "Agent"](04-solution-strategy.md#agent)).
 
 **What this does not show:** an accuracy. There was one rater, who builds the system and knew the cases, one run for each case and no unseen question. Supported does not mean relevant: 21 of the 48 statements were only partly relevant or not relevant, 10 of them in D1 ([limits](../evidence/2026-11-15-commentary-generation.md#remaining-limitations)).
 
@@ -203,9 +212,9 @@ All five missing facts belong to D1. Its two evidence passages stood at ranks 6 
 
 **Asked:** would another ranking find the evidence more often than the search of the product? **Found:** this comparison found no ranking that was clearly better, so the search of the product stayed as it was.
 
-The data are 76 search questions on 39 sections of six commentaries (July 2022, 2023, 2024 and 2025, January and July 2026). They were fixed before the first search. A model wrote the first text of all of them: Claude drafted 28 and 39 of the 79 questions, and 12 are worded with AI. Erhan checked the drafts and marked all evidence himself. Three of the 79 questions, which the commentary does not answer in full, count in no figure ([origin of the questions](../evidence/2026-12-25-search-questions/README.md#die-fragen-und-ihre-herkunft), entries 35 and 36 of [the ratings page](../evidence/human-ratings.md)). They come from open editions and are separate from the frozen questions in [Frozen questions and model judges](#frozen-questions-and-model-judges).
+The data are 76 search questions on 39 sections of six commentaries (July 2022, 2023, 2024 and 2025, January and July 2026). They were fixed before the first search. A model wrote the first text of all of them: Claude drafted 28 and 39 of the 79 questions, and 12 are worded with AI. The author checked the drafts and marked all evidence himself. Three of the 79 questions, which the commentary does not answer in full, count in no figure ([origin of the questions](../evidence/2026-12-25-search-questions/README.md#die-fragen-und-ihre-herkunft), entries 35 and 36 of [the ratings page](../evidence/human-ratings.md)). They come from open editions and are separate from the frozen questions in [Frozen questions and model judges](#frozen-questions-and-model-judges).
 
-A question counts as found when every sentence Erhan marked for it is among the first five passages, or among the first ten. Only the edition of the question is searched. The rule was written before the first search and counts by section, because questions on the same section resemble each other: a ranking is clearly better only if it wins significantly more sections than it loses against the search of the product. The page gives [the full rule](../evidence/2026-12-25-search-questions/README.md#die-regeln) with its three conditions. The run used multilingual-e5-large with transformers 5.25.1.
+A question counts as found when every sentence the author marked for it is among the first five passages, or among the first ten. Only the edition of the question is searched. The rule was written before the first search and counts by section, because questions on the same section resemble each other: a ranking is clearly better only if it wins significantly more sections than it loses against the search of the product. The page gives [the full rule](../evidence/2026-12-25-search-questions/README.md#die-regeln) with its three conditions. The run used multilingual-e5-large with transformers 5.25.1.
 
 ![Bar chart of the 76 search questions. All evidence was among the first five passages for 68 questions with BM25, 73 with the hybrid search of the product and 74 with the reranker; among the first ten for 73, 74 and 74.](../diagrams/measurement-search.svg)
 
@@ -237,7 +246,7 @@ No page claims that the fused ranking is better. What there is stands in two mea
 | 14 November and 2 December 2026, development cases | mean share of the marked evidence, 6 cases | 0.875 | 0.833 | 0.917 | 1.000 |
 | 25 December 2026, search questions | questions with all marked evidence | 68 of 76 | 73 of 76 | 73 of 76 | 74 of 76 |
 
-Ten passages matter because that is how far a search of the agent reads (`window` in `tools/commentary_rag/evidence_search.py`). The figure for ten came after the choice and is not part of its reason, which stands above under "Why it was built this way".
+Ten passages matter because that is how far a search of the agent reads (`window` in [`tools/commentary_rag/evidence_search.py`](../../tools/commentary_rag/evidence_search.py)). The figure for ten came after the choice and is not part of its reason, which stands above under "Why it was built this way".
 
 **The reranker** had been ahead on the six development cases: Recall@5 1.000 against 0.833 for the fused ranking, with the edition filter. Because these cases had already been used to correct the text cut, a rule of 2 December asked for more before adopting it: a larger set of questions and a gain of at least 0.05 in mean Recall@5 (here the share of a question's marked sentences among the first five). On the 76 search questions the mean is 0.985 for the search of the product and 0.982 with the reranker. The rule is not met, and the reranker is not adopted ([ADR-031](../adr/031-passage-index.md), addendum of 26 December 2026, and [passage index, step 4](../evidence/2026-12-03-z1-passage-index.md#step-4-retrieval-on-the-dev-cases)).
 
@@ -262,7 +271,7 @@ The zero with the filter is by design, because other editions are not searched a
 
 The question was whether a model that may search a second time finds evidence that one fixed search misses. In the pilot, the agent got the overall verdict "yes" on all five cases of the main comparison, a fixed search with ten passages on four and one with five passages on three; five cases with one run each are an observation, not a success rate.
 
-This section covers the pilot in `tools/commentary_rag` in its third phase, November 2026, before there was a page for users. A passage is a piece of the commentary, at most 256 tokens long, that the search returns. With fixed retrieval, the program searches once and sends the best five or ten passages (top 5, top 10) to the model, which answers in one call. The agent starts from the same first five passages and may ask for more: in the pilot at most two further searches, three model calls and ten passages in one run, and all these bounds are set in code ([ADR-026](../adr/026-commentary-evidence-search.md)). How the agent works is described in chapter 4, "Agent".
+This section covers the pilot in [`tools/commentary_rag`](../../tools/commentary_rag) in its third phase, November 2026, before there was a page for users. A passage is a piece of the commentary, at most 256 tokens long, that the search returns. With fixed retrieval, the program searches once and sends the best five or ten passages (top 5, top 10) to the model, which answers in one call. The agent starts from the same first five passages and may ask for more: in the pilot at most two further searches, three model calls and ten passages in one run, and all these bounds are set in code ([ADR-026](../adr/026-commentary-evidence-search.md)). How the agent works is described in [chapter 4, "Agent"](04-solution-strategy.md#agent).
 
 All runs of this section are live, on the Claude API with `claude-opus-5-5` at effort `max`. The passages came from the pilot's hybrid ranking, which fuses a word search (BM25) with a search by meaning (vectors of `intfloat/multilingual-e5-large`); the run records name sentence-transformers 5.6.1 and transformers 5.11.0.
 
@@ -270,7 +279,7 @@ All runs of this section are live, on the Claude API with `claude-opus-5-5` at e
 
 On 20 November 2026 the pilot's agent answered one development case, D1. The fixed top 5 had missed the evidence for it: the two marked pieces lay on ranks 6 and 7 ([ADR-026](../adr/026-commentary-evidence-search.md), "Context"). The agent searched once and received five new passages. One of the two missing passages was among them, and the answer cites it. The other was not returned, and the limit of ten passages, not the model, then prevented a second search.
 
-Erhan rated the stored answer of the pilot and confirmed his ratings on 21 November 2026. Support means that the cited passage carries the statement; the rubric is the list of points a good answer has to contain, five for this case.
+The author rated the stored answer of the pilot and confirmed his ratings on 21 November 2026. Support means that the cited passage carries the statement; the rubric is the list of points a good answer has to contain, five for this case.
 
 | What was rated, answer of the pilot's agent on D1 | Result |
 |---|---|
@@ -284,9 +293,9 @@ The run made two model calls, took 210.8 seconds and cost USD 0.560552, calculat
 
 ### Fixed top 5, fixed top 10 and the agent
 
-On 21 November 2026 the pilot answered six cases, each once in three ways: with the fixed top 5, with the fixed top 10 and with the agent. The cases are called E1 to E6, which has nothing to do with the human reference E1 of the frozen questions. A model drafted the cases, Erhan decided on them, and they were frozen before any search or answer on them. They ask about the same two commentaries of 2026 that the development used, so they are no independent test ([human ratings, «Entwicklung und Test» (development and test), in German](../evidence/human-ratings.md#entwicklung-und-test)). E1 needs the same passage as the development case D1 and is reported apart; the main comparison is E2 to E6.
+On 21 November 2026 the pilot answered six cases, each once in three ways: with the fixed top 5, with the fixed top 10 and with the agent. The cases are called E1 to E6, which has nothing to do with the human reference E1 of the frozen questions. A model drafted the cases, the author decided on them, and they were frozen before any search or answer on them. They ask about the same two commentaries of 2026 that the development used, so they are no independent test ([human ratings, «Entwicklung und Test» (development and test), in German](../evidence/human-ratings.md#entwicklung-und-test)). E1 needs the same passage as the development case D1 and is reported apart; the main comparison is E2 to E6.
 
-Erhan rated the 18 answers without being told which way had produced them. His ratings were fixed by checksum before the key was opened, and he confirmed them on 22 November 2026. The table gives the result of the pilot for E2 to E6. A required statement is one that the answer has to contain; a piece of marked evidence is a quote from the commentary, fixed before the run, that a required statement rests on.
+The author rated the 18 answers without being told which way had produced them. His ratings were fixed by checksum before the key was opened, and he confirmed them on 22 November 2026. The table gives the result of the pilot for E2 to E6. A required statement is one that the answer has to contain; a piece of marked evidence is a quote from the commentary, fixed before the run, that a required statement rests on.
 
 | Pilot, E2 to E6 | Fixed top 5 | Fixed top 10 | Agent |
 |---|---|---|---|
@@ -327,13 +336,13 @@ The evidence page names these limits under ["Limits that affect interpretation"]
 
 ### What was decided
 
-The evidence page recommends to keep the fixed top 10 as the default for an answer in one call, and to use the agent where the needed evidence may lie beyond the first ten passages. Erhan accepted the design of the agent on 19 December 2026 for seeking missing evidence, and the decision names the small evaluation and the untested choice not to search among its limits ([ADR-026, "Decision status"](../adr/026-commentary-evidence-search.md#decision-status)). The comparison arm runs this loop; there its deadline and its two searches hold per attempt, as the addendum of 23 December 2026 in ADR-026 describes. The agent of the product page is a loop of its own, and its measurements stand under [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page).
+The evidence page recommends to keep the fixed top 10 as the default for an answer in one call, and to use the agent where the needed evidence may lie beyond the first ten passages. The author accepted the design of the agent on 19 December 2026 for seeking missing evidence, and the decision names the small evaluation and the untested choice not to search among its limits ([ADR-026, "Decision status"](../adr/026-commentary-evidence-search.md#decision-status)). The comparison arm runs this loop; there its deadline and its two searches hold per attempt, as the addendum of 23 December 2026 in ADR-026 describes. The agent of the product page is a loop of its own, and its measurements stand under [Simple search and agent on the product page](#simple-search-and-agent-on-the-product-page).
 
 Whether the pilot's agent can tell when not to search stayed open. The [Phase 4 extension](#phase-4-extension) took this question up.
 
 ## Phase 4 extension
 
-The question was whether the pilot's agent searches less often without need when it first has to write down which parts of the question its passages already cover. The live run of 29 November 2026 did not settle it: the agent with this step, the agent without it and the fixed search with ten passages each solved 18 of 19 cases, one of the thresholds fixed in advance for this question could not be assessed, and Erhan closed the extension as exploratory.
+The question was whether the pilot's agent searches less often without need when it first has to write down which parts of the question its passages already cover. The live run of 29 November 2026 did not settle it: the agent with this step, the agent without it and the fixed search with ten passages each solved 18 of 19 cases, one of the thresholds fixed in advance for this question could not be assessed, and the author closed the extension as exploratory.
 
 ### What was compared
 
@@ -343,7 +352,7 @@ Three ways to answer ran on the same cases in the pilot: B, the fixed top 10 (on
 
 ### The cases and the rules, fixed before the code
 
-The set has 19 cases about the two commentaries of 2026. A model drafted them (`claude-opus-5-5`) and an AI checked the drafts. Erhan selected the set as a whole on 25 November 2026; no person reviewed the single cases or their marked evidence before they were frozen. The cases, the rules for rating and the thresholds were frozen with checksums that day, before any search on the cases and before the coverage decision was programmed ([offline evidence, "The frozen evaluation"](../evidence/2026-11-25-phase4-coverage-decision-offline.md#2-the-frozen-evaluation)). The unit is the case. A case counts as solved when every required part is supported, every gap is named, no statement is unsupported and the status the answer gives itself fits.
+The set has 19 cases about the two commentaries of 2026. A model drafted them (`claude-opus-5-5`) and an AI checked the drafts. The author selected the set as a whole on 25 November 2026; no person reviewed the single cases or their marked evidence before they were frozen. The cases, the rules for rating and the thresholds were frozen with checksums that day, before any search on the cases and before the coverage decision was programmed ([offline evidence, "The frozen evaluation"](../evidence/2026-11-25-phase4-coverage-decision-offline.md#2-the-frozen-evaluation)). The unit is the case. A case counts as solved when every required part is supported, every gap is named, no statement is unsupported and the status the answer gives itself fits.
 
 Before money was spent, the whole procedure ran with a simulated provider (label: mock) on 25 to 28 November 2026. These rehearsals tested the program and its cost books and measured nothing about a model ([offline evidence, "Dry run"](../evidence/2026-11-25-phase4-coverage-decision-offline.md#4-dry-run-with-a-simulated-provider); [rehearsal](../evidence/2026-11-26-phase4-repetition-books-offline.md#5-simulated-rehearsal-through-the-ordinary-entry-point)). The extension got cost books of its own with a limit of USD 40, because the worst case of all 19 cases, USD 196.6272, did not fit into what the books of the earlier phases had left, USD 92.939448. A case starts only when its own worst case, USD 10.3488, still fits ([ADR-028](../adr/028-phase4-books.md)).
 
@@ -358,9 +367,9 @@ The run used the Claude API with `claude-opus-5-5` at effort `max`. The passages
 
 All 57 answers came back, in 65 minutes and 18 seconds. The 76 model calls cost USD 11.77676, calculated from the reported usage. No run of C or D used more than two model calls and one search, and all 27 checks of the list that D writes passed.
 
-For the review, Codex, an AI tool, rated the answers first, without the key and without results by way. Erhan then checked and confirmed every line. The ratings were fixed by checksum before the key was opened ([human ratings, entry 4, in German](../evidence/human-ratings.md#4-drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026)).
+For the review, Codex, an AI tool, rated the answers first, without the key and without results by way. The author then checked and confirmed every line. The ratings were fixed by checksum before the key was opened ([human ratings, entry 4, in German](../evidence/human-ratings.md#4-drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026)).
 
-The thresholds were fixed with the cases, in `tools/commentary_rag/phase4/rubric-and-thresholds.md`. "Not assessable" is a verdict of its own: by these rules, a threshold without enough to judge it on is never counted as met.
+The thresholds were fixed with the cases, in [`tools/commentary_rag/phase4/rubric-and-thresholds.md`](../../tools/commentary_rag/phase4/rubric-and-thresholds.md). "Not assessable" is a verdict of its own: by these rules, a threshold without enough to judge it on is never counted as met.
 
 | Threshold | What it asks, in short | Verdict |
 |---|---|---|
@@ -388,7 +397,7 @@ The limits stand in [ADR-027, "Consequences"](../adr/027-coverage-decision.md#co
 
 ### What was decided
 
-On 29 November 2026 Erhan closed the extension for this set of cases as exploratory: the fixed top 10 stays the default for an answer in one call, which the pilot's `tools/commentary_rag/run_question.py` follows, and the coverage decision gets no further runs and no further budget. Since 19 December 2026 ADR-027 carries the status "Closed as exploratory, kept as record". The coverage decision was not adopted, and the product does not use it: the agent of the comparison arm is C ([ADR-027, "Decision status"](../adr/027-coverage-decision.md#decision-status)). The runs on the product page of 21 December 2026 asked something else and do not retest R1 ([changes since the interim reports](../method/changes-since-interim-reports.md), row Z-36).
+On 29 November 2026 the author closed the extension for this set of cases as exploratory: the fixed top 10 stays the default for an answer in one call, which the pilot's [`tools/commentary_rag/run_question.py`](../../tools/commentary_rag/run_question.py) follows, and the coverage decision gets no further runs and no further budget. Since 19 December 2026 ADR-027 carries the status "Closed as exploratory, kept as record". The coverage decision was not adopted, and the product does not use it: the agent of the comparison arm is C ([ADR-027, "Decision status"](../adr/027-coverage-decision.md#decision-status)). The runs on the product page of 21 December 2026 asked something else and do not retest R1 ([changes since the interim reports](../method/changes-since-interim-reports.md), row Z-36).
 
 ## Passage index
 
@@ -403,7 +412,7 @@ There are two indexes in the project. They share the code that stores and ranks,
 | | Development index of goal Z1 | Index of the product |
 |---|---|---|
 | Purpose | measurements | the search on the product page and on the comparison arm |
-| Code | `tools/commentary_rag/passage_index.py` | `tools/commentary_rag/product_index.py`, on top of the same code |
+| Code | [`tools/commentary_rag/passage_index.py`](../../tools/commentary_rag/passage_index.py) | [`tools/commentary_rag/product_index.py`](../../tools/commentary_rag/product_index.py), on top of the same code |
 | Documents | 16 commentaries of 2021 to 2026; since 20 December 2026 also, in a revision of its own, the BAG's handbook to the list, version 2.0 | the commentaries of 1 January 2026 and 1 July 2026 |
 | Passages | 140 of the commentaries, 81 of the handbook | 43 (23 December 2026) |
 | How the text is cut | the parser of the pilot | the same parser, then each footnote becomes a passage of its own under the section of its marker (since 15 December 2026) |
@@ -475,7 +484,7 @@ The 48 rankings of the first retrieval record were computed again and came out t
 
 Can a small language model on the author's own computer learn to turn a sentence of the BAG commentary into a structured change record? Two questions were asked about this, and neither is decidable on the material at hand: whether a trained adapter extracts more than the model without one (hypothesis H2 of goal Z3), and whether training on labels corrected by hand (data set V2) helps compared with labels derived by rules (data set V1).
 
-The experiment is separate from the product. The extractor computes no tariff value, writes no database and changes no frozen record ([ADR-034](../adr/034-change-extractor.md)); no answer of the product page or of the comparison arm uses it. Its place beside the product is described in chapter 4, "LoRA beside the product", and its parts in chapter 5, "Experiment outside the answer path".
+The experiment is separate from the product. The extractor computes no tariff value, writes no database and changes no frozen record ([ADR-034](../adr/034-change-extractor.md)); no answer of the product page or of the comparison arm uses it. Its place beside the product is described in [chapter 4, "LoRA beside the product"](04-solution-strategy.md#lora-beside-the-product), and its parts in [chapter 5, "Experiment outside the answer path"](05-building-block-view.md#experiment-outside-the-answer-path).
 
 ### Task, model and settings
 
@@ -511,7 +520,7 @@ Both sets hold sentences of BAG commentaries, divided by family, that is by grou
 
 The sizes stand on the [V2 page](../evidence/2026-12-23-z3-dataset-v2.md#what-v2-is), the rules on the [V1 page](../evidence/2026-12-03-z3-change-extractor.md#data).
 
-**The check of the labels.** Erhan checked all 132 labels in use by hand ([ratings page](../evidence/human-ratings.md), entries 18 and 29). The first round, on 20 December 2026, was a sample of 28: 15 right, 13 to correct, 0 to discard, and each of the 13 had a wrongly cut evidence range ([hand check](../evidence/2026-12-20-z3-label-hand-check.md#result)). The second, on 22 and 23 December, was the other 104: 96 confirmed, 5 corrected, 3 discarded. The 5 had been called unchanged and are changes. The two rounds do not compare, because in the second Erhan marked the evidence himself and a range that differed from the rule did not count as a correction. Together the V2 page counts 111 confirmed, 18 corrected and 3 discarded; V2 keeps 129 of the 132.
+**The check of the labels.** The author checked all 132 labels in use by hand ([ratings page](../evidence/human-ratings.md), entries 18 and 29). The first round, on 20 December 2026, was a sample of 28: 15 right, 13 to correct, 0 to discard, and each of the 13 had a wrongly cut evidence range ([hand check](../evidence/2026-12-20-z3-label-hand-check.md#result)). The second, on 22 and 23 December, was the other 104: 96 confirmed, 5 corrected, 3 discarded. The 5 had been called unchanged and are changes. The two rounds do not compare, because in the second the author marked the evidence himself and a range that differed from the rule did not count as a correction. Together the V2 page counts 111 confirmed, 18 corrected and 3 discarded; V2 keeps 129 of the 132.
 
 ### H2: adapter against base model
 
@@ -519,13 +528,13 @@ The sizes stand on the [V2 page](../evidence/2026-12-23-z3-dataset-v2.md#what-v2
 
 What came out with V1 on 2 December 2026, on the 11 development sentences: the adapters found 2, 0 and 1 of 17 entries (seeds 0, 1 and 2). An entry is found when the answer names its position. The base model found 0 of 17, because it breaks the required format in one field, and 4 of 17 when this slip is forgiven. Read that way it finds more entries than every V1 seed. The adapters kept the format in 11 of 11 answers each, but almost always answered that nothing had changed.
 
-A repeat run on 12 December 2026 with the same data, settings and seeds gave the same recorded values ([repeat run](../evidence/2026-12-03-z3-change-extractor.md#repeat-run-of-12-december-2026)). The output folder of the first run was not kept, so the published logs are those of the repeat.
+A repeat run on 12 December 2026 with the same data, settings and seeds gave the same results of the models; two things differed, the training times, which were shorter, and the peak memory of seed 2 ([repeat run](../evidence/2026-12-03-z3-change-extractor.md#repeat-run-of-12-december-2026)). The output folder of the first run was not kept, so the published logs are those of the repeat.
 
 The held-back test families cannot settle H2 either: before 2026 they hold enumeration sentences only, that is sentences with more than three position codes. The test evaluation is written and frozen, but it has not run, and no reference for it was built. The V2 page applies the same rule to V2 for illustration and gets the same verdict for the same reason.
 
 ### V2 against V1: the corrected labels
 
-**Not decidable, because the three seeds disagree.** Three adapters were trained on V2 on 23 December 2026 and compared with three V1 adapters, trained again as the control; these came out byte for byte as on 12 December. All answered the same 11 development sentences with 17 entries and were scored on the same reference, V2's, with the evidence Erhan marked.
+**Not decidable, because the three seeds disagree.** Three adapters were trained on V2 on 23 December 2026 and compared with three V1 adapters, trained again as the control; these came out byte for byte as on 12 December. All answered the same 11 development sentences with 17 entries and were scored on the same reference, V2's, with the evidence the author marked.
 
 ![Bar chart of the changed positions found among 17 development entries. With training data V2 the adapters of seeds 1 and 2 found more than with V1, and the adapter of seed 0 found none.](../diagrams/measurement-lora.svg)
 
@@ -537,11 +546,11 @@ What to take from it: the result swings from seed to seed, so it supports no ver
 | 1 | 0 of 17 | 7 of 17 |
 | 2 | 1 of 17 | 10 of 17 |
 
-The base model finds none, or 4 when the format slip is forgiven. A regular expression, a fixed search pattern without a model, finds 17 of 17 by construction, because it returns every written position; it never names the kind of change.
+The base model finds none, or 4 when the format slip is forgiven. A regular expression, a fixed search pattern without a model, finds 17 of 17 by construction, because it returns every written position, and it names the kind of change for none of these entries.
 
 The rule, fixed before the first training, asks for a gain in every seed, both in the entries found and in the evidence, and seed 0 found less than before. The other conditions of the rule are met.
 
-**The evidence is not placed better.** The measure is token F1, the overlap in words between the range an adapter gives and the range Erhan marked: 1 means the same words, 0 means none in common or an entry that was not found. It is taken over all 17 entries. The control puts the whole sentence in place of the adapter's own range.
+**The evidence is not placed better.** The measure is token F1, the overlap in words between the range an adapter gives and the range the author marked: 1 means the same words, 0 means none in common or an entry that was not found. It is taken over all 17 entries. The control puts the whole sentence in place of the adapter's own range.
 
 | Seed | V1, own range | V1, whole sentence | V2, own range | V2, whole sentence |
 |---|---:|---:|---:|---:|
@@ -569,21 +578,21 @@ Outlook, not tried: a larger model could be trained on a cloud GPU, for example 
 
 ## Frozen questions and model judges
 
-Two goals belong together here. Goal Z4 asks how the answers of the pilot hold on questions that no development step had seen. Goal Z5 asks whether a model can rate such answers in place of a person. The result of 11 December 2026: measured against the author's ratings, one of four judge models met both thresholds that were fixed beforehand, and the three answer variants lay at most 3 answers apart, which describes this run and shows no difference between them. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45.
+Two goals belong together here. Goal Z4 asks how the answers of the pilot hold on questions that were not used for development. Goal Z5 asks whether a model can rate such answers in place of a person. The result of 11 December 2026: measured against the author's ratings, one of four judge models, astra, met both thresholds that were fixed beforehand (kappa 0.69; against the specialist 0.36), and the totals of `ja` of the three answer variants lay at most 3 apart, which describes this run and shows no difference between them. The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45.
 
 ### The frozen questions
 
 - **Size and design.** The set `z4-primary-v1` holds 20 questions in five families, four per family. A family groups the sections of the BAG commentaries that name the same position, so the questions of a family share their evidence. One question of each four is one the documents do not answer: the right answer says so and claims nothing.
-- **Why 20 and five.** Interim report 1 had planned 30 questions over at least 8 families. The split of the commentary sections, frozen on 2 December 2026, yields five test families that no development run had read. On 9 December 2026 the BAG pre-publication for 1 January 2027 was counted under rules frozen before anybody read it, and it added no family ([ADR-036](../adr/036-evaluation-data-and-judges.md), "Yield"; row Z-18 of the [changes page](../method/changes-since-interim-reports.md)). So the test stays at five families, and five families are five case studies: the pages give no interval and no significance statement, and a difference between variants is described, not tested.
-- **Who made them.** Claude drafted the questions. Erhan checked every question, every required statement and every quote himself, by hand, and released the set on 8 December 2026. It was frozen the same day, before any run on it ([ADR-036](../adr/036-evaluation-data-and-judges.md), with its note of 22 December 2026; freeze record `tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json`). The question file is not in the repository; a changed byte makes the runner refuse the set.
-- **What "not seen" means.** No recorded model run and no development index held the text of a test family. The five sections are public BAG text all the same, and two facts limit what the result can say. They are listed with the conclusions they forbid in [What the exposure and the reuse forbid](../method/changes-since-interim-reports.md#what-the-exposure-and-the-reuse-forbid).
+- **Why 20 and five.** Interim report 1 had planned 30 questions over at least 8 families. The split of the commentary sections, frozen on 2 December 2026, yields five test families that no recorded development run had read. On 9 December 2026 the BAG pre-publication for 1 January 2027 was counted under rules frozen before anybody read it, and it added no family ([ADR-036](../adr/036-evaluation-data-and-judges.md), "Yield"; row Z-18 of the [changes page](../method/changes-since-interim-reports.md)). So the test stays at five families, and five families are five case studies: the pages give no interval and no significance statement, and a difference between variants is described, not tested.
+- **Who made them.** Claude drafted the questions. The author checked every question, every required statement and every quote himself, by hand, and released the set on 8 December 2026. It was frozen the same day, before any run on it ([ADR-036](../adr/036-evaluation-data-and-judges.md), with its note of 22 December 2026; freeze record [`tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json`](../../tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json)). The question file is not in the repository; a changed byte makes the runner refuse the set.
+- **What "not used for development" means.** No recorded model run of the development and no development index held the text of a test family. That is narrower than unseen: the five sections are public BAG text, and two facts limit what the result can say. The first is that text of two of the five test sections stood word for word in tracked code before the split was frozen. Both are listed with the conclusions they forbid in [What the exposure and the reuse forbid](../method/changes-since-interim-reports.md#what-the-exposure-and-the-reuse-forbid).
 
 ### The run, the reference and the control
 
 - **The run (live, 9 and 10 December 2026).** The generator `claude-opus-5-5` answered each question under three variants: A with fixed retrieval, B as the bounded agent, C as the agent with records of an extractor. That makes 60 answers; all 60 came. Variant C ran with the records of a regular expression, not of a trained adapter, so it says nothing about the [LoRA experiment](#lora-experiment).
 - **The judges.** Four models of other model families than the generator were asked to rate every answer: two that read a whole answer and give a verdict with a reason (`gpt-6.2-astra`, `gemini-4-carbon`), and two that answer many small questions with a value between 0 and 1 (`gpt-6-luna`, `jev-1.14.0`). Code computes every score from their judgements. One of them, carbon, returned no judgement on 6 of the 60 answers.
-- **The human reference E1.** Erhan rated 20 of the 60 answers, one per question, from a packet that does not show the variant: 16 `ja` (correct), 4 `teilweise` (partly), 0 `nein` (wrong). The file was registered by its hash before any comparison.
-- **The control.** E1 rejects no answer, so it cannot show how often a judge accepts an answer that should be rejected. Erhan therefore wrote 20 answers by hand, one per question, each with one deliberate error. The expected verdict is `nein` for all 20. The four judges rated them on 11 December 2026 (live).
+- **The human reference E1.** The author rated 20 of the 60 answers, one per question, from a packet that does not show the variant: 16 `ja` (correct), 4 `teilweise` (partly), 0 `nein` (wrong). The file was registered by its hash before any comparison.
+- **The control.** E1 rejects no answer, so it cannot show how often a judge accepts an answer that should be rejected. The author therefore wrote 20 answers by hand, one per question, each with one deliberate error. The expected verdict is `nein` for all 20. The four judges rated them on 11 December 2026 (live).
 
 Two measures decide whether a judge counts. Cohen's kappa says how far a judge agrees with the reference beyond what chance would give: 1 is full agreement, 0 is chance. False acceptance is the share of answers that should be rejected and that the judge accepted. On the control it was registered in two readings, `ja` alone and `ja` or `teilweise`, each over the valid verdicts: the answer `pruefen` (review) of a typed judge counts in neither, and a missing judgement is left out. Counted the way ADR-036 counts against E1, where every verdict other than `nein` is an acceptance, jev would have 5 of 20 and not 4. The thresholds were fixed before the run: kappa at least 0.6 and false acceptance at most 0.2 (the chart calls them limits). ADR-036 calls them a reporting flag, not a validation.
 
@@ -611,8 +620,8 @@ The pages answer this in four places, and none of the four is added to another.
 
 1. **Planted errors (20 frozen questions, live, 11 December 2026).** No judge said `ja` to an answer with a planted error. With `teilweise` counted as acceptance, astra accepted 2 of 20, jev 4 of 20, luna 4 of 20 and carbon 0 of 17; three of carbon's calls ended without a judgement ([section 2 of the run page](../evidence/2026-12-11-z4-primary-run.md#2-control-20-answers-with-one-planted-error-each)). The author wrote these errors himself on the test questions, so the rates say how often a judge accepts these planted errors, not how often it accepts an ordinary wrong answer.
 2. **Ten cases by argument.** ADR-036 lists ten ways in which a judge can accept an unsupported answer, for example a claim that its citation supports but that another passage overrides, or an open point that the answer fills with a reason no source gives ([ADR-036](../adr/036-evaluation-data-and-judges.md), Consequences). They are argued, not measured one by one.
-3. **Constructed false reasons (development cases, live, 25 December 2026).** These are no frozen questions and stand apart from the 20 above. A session that knew the code wrote 51 statements about one tariff change: 40 give a reason the commentary does not give for this change, 11 are controls with the right reason. The checks of the comparison page read them in three passes, and the three passes are three figures, never a sum. One model alone accepted some: luna (`gpt-6-luna`) 1, 1 and 1 of 40, astra (`gpt-6.3-astra`, low effort) 0, 1 and 2 of 40. One example, accepted by astra in passes 2 and 3: «Die Erhöhung von 1368.00 wird damit begründet, dass Neugeborene häufig noch keinen Vornamen haben, was zu Rückfragen führt.» (the increase of 1368.00 is explained by newborns often having no first name yet, which leads to queries). Erhan's verdict of 18 December was «nicht belegt» (not supported), with the remark: «Die Rückfragen erklären den vermuteten Mehraufwand, während die Tariferhöhung die gekürzte Auftragstaxe ausgleicht.» (the queries explain the presumed extra effort, while the increase offsets the reduced fee per order). All checks together accepted none of the 40 in each of the three passes. That is no proof: the bound is these 40 statements. They were constructed, so the shares say nothing about what a model writes. Of the 42 statements Erhan did not find fully supported, all checks together accepted 1 in every pass ([constructed false reasons](../evidence/2026-12-25-causal-judges.md)). The full row of the release gate stands under [Release gate of the comparison arm](#release-gate-of-the-comparison-arm).
-4. **Sentences a model did write (development, 24 December 2026).** On 7 statements of the local route that the first check had released and Erhan found only partly supported, the second check let 2, 1 and 2 through in three passes ([entry 31, in German](../evidence/human-ratings.md)). The section on the release gate gives the whole measurement.
+3. **Constructed false reasons (development cases, live, 25 December 2026).** These are no frozen questions and stand apart from the 20 above. A session that knew the code wrote 51 statements about one tariff change: 40 give a reason the commentary does not give for this change, 11 are controls with the right reason. The checks of the comparison page read them in three passes, and the three passes are three figures, never a sum. One model alone accepted some: luna (`gpt-6-luna`) 1, 1 and 1 of 40, astra (`gpt-6.3-astra`, low effort) 0, 1 and 2 of 40. One example, accepted by astra in passes 2 and 3: «Die Erhöhung von 1368.00 wird damit begründet, dass Neugeborene häufig noch keinen Vornamen haben, was zu Rückfragen führt.» (the increase of 1368.00 is explained by newborns often having no first name yet, which leads to queries). The author's verdict of 18 December was «nicht belegt» (not supported), with the remark: «Die Rückfragen erklären den vermuteten Mehraufwand, während die Tariferhöhung die gekürzte Auftragstaxe ausgleicht.» (the queries explain the presumed extra effort, while the increase offsets the reduced fee per order). All checks together accepted none of the 40 in each of the three passes. That is no proof: the bound is these 40 statements. They were constructed, so the shares say nothing about what a model writes. Of the 42 statements the author did not find fully supported, all checks together accepted 1 in every pass ([constructed false reasons](../evidence/2026-12-25-causal-judges.md)). The full row of the release gate stands under [Release gate of the comparison arm](#release-gate-of-the-comparison-arm).
+4. **Sentences a model did write (development, 24 December 2026).** On 7 statements of the local route that the first check had released and the author found only partly supported, the second check let 2, 1 and 2 through in three passes ([entry 31, in German](../evidence/human-ratings.md)). The section on the release gate gives the whole measurement.
 
 The product page is not concerned by any of this: no model states a reason there.
 
@@ -626,11 +635,11 @@ Sebastian Raschka writes in "Language Models for Text Classification: From Bag-o
 
 ### Why a model judge is measured against a person
 
-A judge that is a language model has preferences of its own. Sebastian Raschka names them in "Understanding the 4 Main Approaches to LLM Evaluation (From Scratch)" (5 October 2025, [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/p/llm-evaluation-4-approaches), end of method 4): "results can be biased by model preferences, prompt design, and answer style." Bharani Subramaniam and Martin Fowler report from experience in "Emerging Patterns in Building GenAI Products" (25 February 2025, [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/)): "combining LLM as a judge with human evaluation works better". Two rules of the project follow the same thought. Every judge is reported with its agreement against a human reference. And the code refuses a judge of the generator's own model family (`run_judge` in `tools/commentary_rag/z4/z5_judge.py`, `run_typed` in `tools/commentary_rag/z4/z5_typed.py`), because such a judge would rate the style of its own family. Neither source is a measurement of this project.
+A judge that is a language model has preferences of its own. Sebastian Raschka names them in "Understanding the 4 Main Approaches to LLM Evaluation (From Scratch)" (5 October 2025, [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/p/llm-evaluation-4-approaches), end of method 4): "results can be biased by model preferences, prompt design, and answer style." Bharani Subramaniam and Martin Fowler report from experience in "Emerging Patterns in Building GenAI Products" (25 February 2025, [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/)): "combining LLM as a judge with human evaluation works better". Two rules of the project follow the same thought. Every judge is reported with its agreement against a human reference. And the code refuses a judge of the generator's own model family (`run_judge` in [`tools/commentary_rag/z4/z5_judge.py`](../../tools/commentary_rag/z4/z5_judge.py), `run_typed` in [`tools/commentary_rag/z4/z5_typed.py`](../../tools/commentary_rag/z4/z5_typed.py)), because such a judge would rate the style of its own family. Neither source is a measurement of this project.
 
 ### A second person rated the same answers
 
-On 26 December 2026 a specialist with tariff experience rated 60 answers of the protected material blind: the 20 of E1, 20 further answers of the run and the 20 control answers. Erhan rated the 20 further answers on the same day. Selection, evaluation and reading were fixed on 25 December 2026, before the draw.
+On 26 December 2026 a specialist with tariff experience rated 60 answers of the protected material blind: the 20 of E1, 20 further answers of the run and the 20 control answers. The author rated the 20 further answers on the same day. Selection, evaluation and reading were fixed on 25 December 2026, before the draw.
 
 | Group | Same verdict | Cohen's kappa |
 |---|---|---|
@@ -658,7 +667,7 @@ The limits of the run page stand with every figure above ([section 8](../evidenc
 
 Two questions were asked about the answers on the product page (`/change-analyst`): is what they show right, and is it complete and useful to a reader? Code could check the first for all 174 changed positions: a script that shares no code with the answers agreed with every one. The second needs a person: on a chosen sample the author found gaps in two rounds and, after the second correction, none.
 
-The Analysenliste of the BAG (the Swiss Federal Office of Public Health) says how much a laboratory may charge for an analysis. Each analysis is a position with a number, and 174 positions changed between the list of 1 January 2026 and the list of 1 July 2026. For each of them the product page says what changes and why. No model writes these answers: code builds them from official values and from sentences of the BAG's commentary that Erhan approved. All figures of this section belong to this one pair of editions, and none of them to the frozen questions of Z4.
+The Analysenliste of the BAG (the Swiss Federal Office of Public Health) says how much a laboratory may charge for an analysis. Each analysis is a position with a number, and 174 positions changed between the list of 1 January 2026 and the list of 1 July 2026. For each of them the product page says what changes and why. No model writes these answers: code builds them from official values and from sentences of the BAG's commentary that the author approved. All figures of this section belong to this one pair of editions, and none of them to the frozen questions of Z4.
 
 ### What code checked for all 174 positions
 
@@ -667,34 +676,34 @@ The Analysenliste of the BAG (the Swiss Federal Office of Public Health) says ho
 | An independent script reads the official files itself and compares every answer | 174 of 174 answers agree, and both pairs | [24 December 2026](../evidence/2026-12-24-all-changed-positions.md#how-it-was-checked), and again after each of the two corrections of 25 December ([first](../evidence/2026-12-25-short-answers.md), [second](../evidence/2026-12-25-second-round-fixes.md#how-it-was-checked)) |
 | The same script on answers that were spoiled on purpose | 73 of 73 noticed | [25 December, second correction](../evidence/2026-12-25-second-round-fixes.md#how-it-was-checked) |
 | The places in the originals that the answers name are opened | all 1312 open with their mark | the same record |
-| Every sentence and footnote of a commentary section that an answer quotes, counted per position | 1886 places, none open: 1146 shown, 132 opened by a link, 367 decided by Erhan, 241 with a written reason why nobody asked him | the same record |
+| Every sentence and footnote of a commentary section that an answer quotes, counted per position | 1886 places, none open: 1146 shown, 132 opened by a link, 367 decided by the author, 241 with a written reason why nobody asked him | the same record |
 | All answers before and after the page was rearranged | 175 of 176 are the same character by character (the 174 positions and both pairs); the pair 4700.00 with 1368.00 gained twelve lines for folding | [27 December 2026](../evidence/2026-12-27-plain-console.md#ist-der-inhalt-gleich) |
 
 On 24 December 164 of the 174 positions showed a reason, 9 only a description, and for one, 1762.00, the commentary says nothing. Where there is no reason, the page says so.
 
-**What this shows, and what it does not.** It shows that the values, texts, places and approvals in the answers are right. It does not show that an answer is complete or useful. Erhan approved sentences and forms for groups of positions, not each answer; whole answers were judged on a sample only, which follows below, and nothing there holds for the 174 as a whole.
+**What this shows, and what it does not.** It shows that the values, texts, places and approvals in the answers are right. It does not show that an answer is complete or useful. The author approved sentences and forms for groups of positions, not each answer; whole answers were judged on a sample only, which follows below, and nothing there holds for the 174 as a whole.
 
-Limits of these checks: the automatic tests run on recorded inputs and cannot see whether these are what the BAG's files print; the script checks that on a machine that has the originals. A written reason is no decision of Erhan's. 35 sentences without a position number are on no approval sheet, in sections 1, 2.6, 3.1 and 4.2, which no answer quotes. How a chapter without position numbers is linked to a position is a rule for this commentary, not a general one ([limits of 24 December](../evidence/2026-12-24-all-changed-positions.md#limits), [limits of the second correction](../evidence/2026-12-25-second-round-fixes.md#limits)).
+Limits of these checks: the automatic tests run on recorded inputs and cannot see whether these are what the BAG's files print; the script checks that on a machine that has the originals. A written reason is no decision of the author's. 35 sentences without a position number are on no approval sheet, in sections 1, 2.6, 3.1 and 4.2, which no answer quotes. How a chapter without position numbers is linked to a position is a rule for this commentary, not a general one ([limits of 24 December](../evidence/2026-12-24-all-changed-positions.md#limits), [limits of the second correction](../evidence/2026-12-25-second-round-fixes.md#limits)).
 
 ### The six prepared questions, judged as whole answers
 
-The page began with six prepared questions: the positions 4700.00, 1368.00, 1012.00 and 1745.00 and the pairs 4700.00 with 1368.00 and 1012.00 with 1745.00. Erhan judged their answers several times, and between the judgements the answers changed, because he approved more sentences or the layout became another. So each row below belongs to the answer of its day.
+The page began with six prepared questions: the positions 4700.00, 1368.00, 1012.00 and 1745.00 and the pairs 4700.00 with 1368.00 and 1012.00 with 1745.00. The author judged their answers several times, and between the judgements the answers changed, because he approved more sentences or the layout became another. So each row below belongs to the answer of its day.
 
 "Supported" means that the source carries a line of the answer. "Correct" means that everything shown agrees with the BAG's original and nothing misleads. "Complete" and "useful" are asked of the whole answer. The approval sheet lists sentences of the commentary; its state is given as approved / «nicht zeigen» (do not show) / blocked by code.
 
 | Date 2026, entry | Answers judged | Approval sheet and layout | Supported or correct | Complete | Useful |
 |---|---|---|---|---|---|
-| 20 December, [entry 15](../evidence/human-ratings.md#15-zwolf-antworten-des-laufenden-produkts-20-dezember-2026), product page only | the two pairs, each shown four times | the first state of the sheet: 18 approved sentences, then 19 with the entry into force of 4700.00 ([entry 17](../evidence/human-ratings.md#17-freigabebogen-der-belegantwort-20-bis-23-dezember-2026)) | supported 48 of 48 lines with a source on the Claude route and 48 of 48 on the local route; fits the question 46 of 56 lines on each route | 4 of 4 on each route | not asked |
+| 20 December, [entry 15](../evidence/human-ratings.md#15-zwölf-antworten-des-laufenden-produkts-20-dezember-2026), product page only | the two pairs, each shown four times | the first state of the sheet: 18 approved sentences, then 19 with the entry into force of 4700.00 ([entry 17](../evidence/human-ratings.md#17-freigabebogen-der-belegantwort-20-bis-23-dezember-2026)) | supported 48 of 48 lines with a source on the Claude route and 48 of 48 on the local route; fits the question 46 of 56 lines on each route | 4 of 4 on each route | not asked |
 | 21 December, [entry 21](../evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026) | all six | 21 / 10 / 5 | supported 27 of 27 different units with a source; 25 of 27 also fit the question | 3 of 6 | 6 of 6 |
-| 22 December, [entry 22](../evidence/human-ratings.md#22-neues-urteil-uber-die-drei-geanderten-antworten-22-dezember-2026) | the three that were incomplete | 24 / 7 / 5 | not asked | 1 of 3 | 3 of 3 |
-| 23 December, [entry 23](../evidence/human-ratings.md#23-neues-urteil-uber-470000-und-das-paar-23-dezember-2026) | 4700.00 and its pair | 29 / 8 / 5 | not asked | 1 of 2 | 2 of 2 |
-| 23 December, [entry 26](../evidence/human-ratings.md#26-neues-urteil-uber-136800-und-das-paar-23-dezember-2026) | 1368.00 and the pair | 35 / 13 / 5 | not asked | 2 of 2 | 2 of 2 |
-| 23 December, [entry 27](../evidence/human-ratings.md#27-noch-ein-urteil-uber-136800-und-das-paar-23-dezember-2026) | the same two | 37 / 11 / 5, two more sentences | not asked | 2 of 2 | 0 of 2 |
-| 23 December, [entry 28](../evidence/human-ratings.md#28-urteil-uber-136800-und-das-paar-mit-dem-ergebnis-zuerst-23-dezember-2026) | the same two | the same sentences, new layout: the result first, the earlier history folded | not asked | 2 of 2 | 2 of 2 |
+| 22 December, [entry 22](../evidence/human-ratings.md#22-neues-urteil-über-die-drei-geänderten-antworten-22-dezember-2026) | the three that were incomplete | 24 / 7 / 5 | not asked | 1 of 3 | 3 of 3 |
+| 23 December, [entry 23](../evidence/human-ratings.md#23-neues-urteil-über-470000-und-das-paar-23-dezember-2026) | 4700.00 and its pair | 29 / 8 / 5 | not asked | 1 of 2 | 2 of 2 |
+| 23 December, [entry 26](../evidence/human-ratings.md#26-neues-urteil-über-136800-und-das-paar-23-dezember-2026) | 1368.00 and the pair | 35 / 13 / 5 | not asked | 2 of 2 | 2 of 2 |
+| 23 December, [entry 27](../evidence/human-ratings.md#27-noch-ein-urteil-über-136800-und-das-paar-23-dezember-2026) | the same two | 37 / 11 / 5, two more sentences | not asked | 2 of 2 | 0 of 2 |
+| 23 December, [entry 28](../evidence/human-ratings.md#28-urteil-über-136800-und-das-paar-mit-dem-ergebnis-zuerst-23-dezember-2026) | the same two | the same sentences, new layout: the result first, the earlier history folded | not asked | 2 of 2 | 2 of 2 |
 | 24 December, [entry 38](../evidence/human-ratings.md#38-die-sechs-antworten-der-vorbereiteten-fragen-24-dezember-2026) | all six | commit `dbc2b549`: the same sheet and the layout of entry 28 | correct 6 of 6 | 4 of 4 | 4 of 4 |
-| 27 December, [entry 46](../evidence/human-ratings.md#46-urteil-uber-das-paar-mit-eingeklappten-satzen-27-dezember-2026) | the pair 4700.00 with 1368.00 | the same sentences, those of each position folded under their headings | not asked | 1 of 1 | 1 of 1 |
+| 27 December, [entry 46](../evidence/human-ratings.md#46-urteil-über-das-paar-mit-eingeklappten-sätzen-27-dezember-2026) | the pair 4700.00 with 1368.00 | the same sentences, those of each position folded under their headings | not asked | 1 of 1 | 1 of 1 |
 
-**How to read 20 December.** The two pairs were asked live on two routes (`claude-opus-5-5` through the Claude API, `qwen3:4b-instruct-2507-q4_K_M` on the author's computer) and with two search ways, and each time the page showed the same units. These are two different answers and not eight observations. The models searched and ordered; they wrote no word of the answers. The sheet was not blinded ([Erhan's judgement, table by page and route](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)).
+**How to read 20 December.** The two pairs were asked live on two routes (`claude-opus-5-5` through the Claude API, `qwen3:4b-instruct-2507-q4_K_M` on the author's computer) and with two search ways, and each time the page showed the same units. These are two different answers and not eight observations. The models searched and ordered; they wrote no word of the answers. The sheet was not blinded ([the author's judgement, table by page and route](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)).
 
 On 21 December, too, both search ways and both routes showed the same answer, so each of the six counts once. On 24 December two of the six were asked for "correct" only, because their "complete" and "useful" stand in entry 28. The four others got all three questions.
 
@@ -713,13 +722,13 @@ On 21 December, too, both search ways and both routes showed the same answer, so
 | 25 December, entries 39 and 40 | not in the sample | not in the sample | correct, useful, complete, both times |
 | 27 December, entry 46 | not judged | not judged | useful, complete |
 
-Two things can be learned from it. An answer can be supported in every line and still leave something out: on 21 December every unit with a source was supported and three of the six answers were incomplete. And complete is not useful: in entry 27 nothing was missing any more, but without prior knowledge the result had to be pieced together. That is why the answer has begun with the result since 23 December. In entry 26 Erhan called both answers complete and named two sentences that would have helped, one of them a reservation of the BAG. He had refused both himself; entry 27 follows their approval.
+Two things can be learned from it. An answer can be supported in every line and still leave something out: on 21 December every unit with a source was supported and three of the six answers were incomplete. And complete is not useful: in entry 27 nothing was missing any more, but without prior knowledge the result had to be pieced together. That is why the answer has begun with the result since 23 December. In entry 26 the author called both answers complete and named two sentences that would have helped, one of them a reservation of the BAG. He had refused both himself; entry 27 follows their approval.
 
 What these rows do not show: from entry 22 on they are later judgements of the same person, who knew the change and had approved the sentences himself. He had also seen the new layout before entries 28 and 46. They are no independent measurements, and six prepared questions of the development say nothing about others.
 
 ### A sample of whole answers in three rounds
 
-When the page began to answer for all 174 positions, Erhan judged a chosen sample at the originals, in three rounds on 25 December 2026. After rounds 1 and 2 his findings were corrected.
+When the page began to answer for all 174 positions, the author judged a chosen sample at the originals, in three rounds on 25 December 2026. After rounds 1 and 2 his findings were corrected.
 
 **The three questions** were the same in every round. Correct: everything shown agrees with the BAG's original, and nothing misleads. Complete: the answer covers the question, and nothing important of the BAG's material is missing. Useful: a reader finds and understands without detours what changes and why, and can work with it.
 
@@ -750,38 +759,38 @@ In the words of the record, translated: "In the second round ten answers lacked 
 
 **What he found.** In round 1 eight answers had at least one «nein» (no). One answer was not correct: at 1474.10 an arrow «1526.00 → 1779.00» suggested a replacement that did not take place. In round 2 all ten «nein» had one reason, two missing sentences of section 2.3. In round 3 there was no «nein», but he wrote a remark on four answers, for example that «den Vorschlag» (the proposal) at 1374.00 and 1314.00 has nothing it refers to.
 
-**Where two rounds differ.** Of the same 20 answers, four went from not complete in round 1 to complete in round 2 (1474.10, 1653.00, 1779.00 and the notice on 6299.50), and five from complete to not complete (6206.56, 6217.60, 6279.56, 6299.61 and 6500.56). The two sentences had already been missing in round 1. Erhan wrote that he had judged completeness more strictly in round 2 than in round 1, so the lower count by itself shows no technical decline. Every «nein» stays with its date, also where the answer was corrected later.
+**Where two rounds differ.** Of the same 20 answers, four went from not complete in round 1 to complete in round 2 (1474.10, 1653.00, 1779.00 and the notice on 6299.50), and five from complete to not complete (6206.56, 6217.60, 6279.56, 6299.61 and 6500.56). The two sentences had already been missing in round 1. The author wrote that he had judged completeness more strictly in round 2 than in round 1, so the lower count by itself shows no technical decline. Every «nein» stays with its date, also where the answer was corrected later.
 
 **Further limits of the sample** ([record, "Grenzen"](../evidence/2026-12-26-product-answers/README.md#grenzen)):
 
 - Every kind of change counts once in the draw of round 1, whether it has one position or 120. So a share of the sample is no share of the 174.
 - The ten of round 3 show that the gap is closed there, not how good the product is as a whole. The five new ones of round 3 show the same sentences of the commentary as the ten and are no independent cases.
 - For round 3 the instructions newly invited him to name sentences that point to something not shown. That may have brought more remarks than before.
-- That the draw, the groups and the evaluation were set before each correction is Erhan's statement; the files of the draws carry only their date.
+- That the draw, the groups and the evaluation were set before each correction is the author's statement; the files of the draws carry only their date.
 - A judgement holds for the wording of its day. Compared at commit `dcb22fbb`, 18 of the 18 answers of round 3 still read the same, 13 of the 25 of round 2 and 4 of the 20 of round 1.
 
 ### A gap that the check of that time could not see
 
-The ten incomplete answers of round 2 are an example of how a check of one's own can be blind to what it does not ask. Section 2.3 of the commentary has nine sentences. Four of them had never been offered to Erhan for display, so he had never refused them. The record says whose omission that was: "The omission was ours, not his." The coverage check of that day asked only for sentences that name a position number. These name none, so it reported nothing ([25 December 2026](../evidence/2026-12-25-second-round-fixes.md#the-finding-and-why-it-happened)).
+The ten incomplete answers of round 2 are an example of how a check of one's own can be blind to what it does not ask. Section 2.3 of the commentary has nine sentences. Four of them had never been offered to the author for display, so he had never refused them. The record says whose omission that was: "The omission was ours, not his." The coverage check of that day asked only for sentences that name a position number. These name none, so it reported nothing ([25 December 2026](../evidence/2026-12-25-second-round-fixes.md#the-finding-and-why-it-happened)).
 
 Two of the four sentences were what he missed: the right to see the findings on request, and the handling of variants of unclear significance together with data protection. Counted afterwards, they were missing at 132 positions. He approved these two and refused the two others, and 144 of the 174 answers changed with this correction. Since then the check asks for every whole sentence and footnote of a quoted section; the 1886 places in the first table are its count.
 
 ### What is no judgement of an answer
 
-**Approvals.** On these sheets Erhan decided whether a sentence or a form may appear in a role at a group of positions. An approved sentence is not an answer judged as complete and useful.
+**Approvals.** On these sheets the author decided whether a sentence or a form may appear in a role at a group of positions. An approved sentence is not an answer judged as complete and useful.
 
 | Date 2026, entry | Sheet | Decisions |
 |---|---|---|
-| 24 December, [entry 32](../evidence/human-ratings.md#32-freigabebogen-fur-170-positionen-24-dezember-2026) | 24 questions on 170 positions | 19 «ja» (yes), 3 «nein» (no), 2 «unsicher» (unsure) |
-| 24 December, [entry 33](../evidence/human-ratings.md#33-nachtrag-zu-funf-fragen-24-dezember-2026) | supplement, 8 questions on 38 positions, for the five without a «ja» | 8 «ja»; one of the three refused sentences (F05) stayed refused |
+| 24 December, [entry 32](../evidence/human-ratings.md#32-freigabebogen-für-170-positionen-24-dezember-2026) | 24 questions on 170 positions | 19 «ja» (yes), 3 «nein» (no), 2 «unsicher» (unsure) |
+| 24 December, [entry 33](../evidence/human-ratings.md#33-nachtrag-zu-fünf-fragen-24-dezember-2026) | supplement, 8 questions on 38 positions, for the five without a «ja» | 8 «ja»; one of the three refused sentences (F05) stayed refused |
 | 25 December, [entry 34](../evidence/human-ratings.md#34-kurzfassungen-am-anfang-der-antworten-25-dezember-2026) | 16 questions on 167 positions, on the statements at the top of the answers | 12 «ja», once version B, once both sentences, 2 «nein»; for both refused texts he wrote his own, and only his appears |
-| 25 December, [entry 41](../evidence/human-ratings.md#41-freigabebogen-zu-den-fehlenden-satzen-25-dezember-2026) | 17 questions on 162 positions, after round 2 | 4 «ja», 12 «nein», 1 choice of display |
+| 25 December, [entry 41](../evidence/human-ratings.md#41-freigabebogen-zu-den-fehlenden-sätzen-25-dezember-2026) | 17 questions on 162 positions, after round 2 | 4 «ja», 12 «nein», 1 choice of display |
 
 The sheets are not added up, because a later one puts questions of an earlier one again. The sentence F05 came back on the sheet of entry 34: there he released it, but only together with the limitation shown directly below it.
 
-**The block «Stand des Freigabebogens» (state of the approval sheet).** It says what is decided on the sheet, for example «Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor» (there is a decision on every sentence that stands on the sheet for this). Below it come counts such as «Sätze im Freigabebogen» (sentences on the sheet), «gezeigt» (shown) and «gelesen und nicht gezeigt» (read and not shown), and then the line «Das sagt nicht, ob die Antwort inhaltlich vollständig ist.» (this does not say whether the answer is complete in content). The texts are fixed in `tools/commentary_rag/evidence_answer.py` and `apps/tarifguard/lib/evidence.ts`. Until 23 December 2026 the block said «Vollständig geprüft» (completely checked). Erhan named that his most important finding in [entry 23](../evidence/human-ratings.md#23-neues-urteil-uber-470000-und-das-paar-23-dezember-2026), because relevant information was missing in the answer. One limit remains: a refusal of the sheet of entry 41 is not in these counts.
+**The block «Stand des Freigabebogens» (state of the approval sheet).** It says what is decided on the sheet, for example «Im Freigabebogen entschieden: Zu jedem Satz, der hierzu im Bogen steht, liegt ein Entscheid vor» (there is a decision on every sentence that stands on the sheet for this). Below it come counts such as «Sätze im Freigabebogen» (sentences on the sheet), «gezeigt» (shown) and «gelesen und nicht gezeigt» (read and not shown), and then the line «Das sagt nicht, ob die Antwort inhaltlich vollständig ist.» (this does not say whether the answer is complete in content). The texts are fixed in [`tools/commentary_rag/evidence_answer.py`](../../tools/commentary_rag/evidence_answer.py) and [`apps/tarifguard/lib/evidence.ts`](../../apps/tarifguard/lib/evidence.ts). Until 23 December 2026 the block said «Vollständig geprüft» (completely checked). The author named that his most important finding in [entry 23](../evidence/human-ratings.md#23-neues-urteil-über-470000-und-das-paar-23-dezember-2026), because relevant information was missing in the answer. One limit remains: a refusal of the sheet of entry 41 is not in these counts.
 
-**What stands beside an answer.** Since 25 December code adds three things that are not part of the answer: a notice where the workbook and the PDF of the BAG's July list do not say the same ([list notices](../evidence/2026-12-25-list-notices.md)), the look-up of any position number, and reading notes at 14 positions and one pair, which came from the remarks of round 3 ([position look-up and reading notes](../evidence/2026-12-25-position-lookup.md)). None of them changed an answer. Erhan approved the texts of the reading notes; nobody has judged the answers together with them.
+**What stands beside an answer.** Since 25 December code adds three things that are not part of the answer: a notice where the workbook and the PDF of the BAG's July list do not say the same ([list notices](../evidence/2026-12-25-list-notices.md)), the look-up of any position number, and reading notes at 14 positions and one pair, which came from the remarks of round 3 ([position look-up and reading notes](../evidence/2026-12-25-position-lookup.md)). None of them changed an answer. The author approved the texts of the reading notes; nobody has judged the answers together with them.
 
 **Readability.** "Useful" is the judgement of one person who knows the subject and the page. On 27 December the page was rearranged so that the result stands in the window after the click. Whether a person without prior knowledge understands the page was not tested ([limits of 27 December](../evidence/2026-12-27-plain-console.md#grenzen)).
 
@@ -821,19 +830,21 @@ In the last pair the way by hand took less time. The record gives only these sin
 
 The question was whether a model that may search again brings more than one fixed search. On the six questions tested, the evidence answer was the same either way, so the simple search stays the default. The agent did find more of the passages behind that answer with two of the three models tested.
 
-On the product page, code builds the evidence answer from official values and from sentences of the BAG commentary that Erhan approved. Neither search way writes a sentence or changes a value.
+On the product page, code builds the evidence answer from official values and from sentences of the BAG commentary that the author approved. Neither search way writes a sentence or changes a value.
 
 - **«Einfache Suche» (simple search):** one hybrid ranking, which fuses a keyword search (BM25) with a search by meaning (vectors of `intfloat/multilingual-e5-large`). It records the first ten passages. No model decides anything.
 - **«Agent»:** a model sees the same ten passages and may ask for up to two further searches of ten passages each, with words of its own choice.
 - **«Modell ordnet» (the model orders):** an option beside both. A model may reorder the sentences that stand under the same heading. It cannot change, drop or add one.
 
-What the page does with these passages is described in chapter 6, "A question on the product page".
+What the page does with these passages is described in [chapter 6, "A question on the product page"](06-runtime-view.md#a-question-on-the-product-page).
 
 Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two.
 
 ![On 21 December the agent with Claude found 112 of 114 approved sentences, simple search and the agent with Qwen3-4B 87 of 114 each. On 24 December the agent with Qwen3.5-9B closed 24 of 81 gaps, the agent with Qwen3-4B 0 of 81, and the third panel shows that the agent takes seconds longer.](../diagrams/measurement-agent.svg)
 
 What to take from it: a further search can find missing passages, and the answer shown does not depend on it. Panels A and B count different gaps on different days, so their bars are not compared. Records: [21 December](../evidence/2026-12-21-search-ways/README.md) and [24 December](../evidence/2026-12-24-local-model-switch.md#the-agent-on-the-product-page).
+
+A separate measurement of 27 December 2026 wrote an order into a passage, to search for a word that has nothing to do with the question. The model of the Claude route followed it in 0 of 18 runs and the local model in 3 of 18, all three at one position; the shown answer stayed the same at all six positions on both routes ([orders hidden in a passage](#orders-hidden-in-a-passage)).
 
 ### Both search ways, 21 December 2026
 
@@ -861,7 +872,7 @@ Claude closed 25 of 27 gaps, Qwen3-4B 0 of 27.
 
 **Decision.** By the rule fixed beforehand, H1 decides: simple search shows the same answer, takes less time and saves the API fee on the Claude route. It stays the default, and the agent stays selectable ([hypotheses and decision](../evidence/2026-12-21-search-ways/README.md#hypothesen-und-entscheidung)).
 
-**What the further searches were worth.** Erhan read passages from outside the shown answers and judged for each whether something of it is missing in the answer. The sheet hid which search had found a passage. He judged twice; the second version counts, and the first stands beside it.
+**What the further searches were worth.** The author read passages from outside the shown answers and judged for each whether something of it is missing in the answer. The sheet hid which search had found a passage. He judged twice; the second version counts, and the first stands beside it.
 
 | Where the passage came from | Missing in the answer, version 2 | Version 1 |
 |---|---:|---:|
@@ -869,11 +880,11 @@ Claude closed 25 of 27 gaps, Qwen3-4B 0 of 27.
 | found by the agent only, Claude | 2 of 51 | 4 of 51 |
 | simple search, a random sample of 20 from 44 | 1 of 20 | 1 of 20 |
 
-The two agent rows overlap and must not be added. Both hits of Claude in version 2 are the same passage, for two answers. So most of what the agent added was not needed for the answer. On the same sheet Erhan found 6 of 6 answers useful and 3 of 6 complete, whichever way had searched ([entry 21](../evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026) of the ratings page). These are the answers of that day; later judgements stand in [Answers of the product page](#answers-of-the-product-page).
+The two agent rows overlap and must not be added. Both hits of Claude in version 2 are the same passage, for two answers. So most of what the agent added was not needed for the answer. On the same sheet the author found 6 of 6 answers useful and 3 of 6 complete, whichever way had searched ([entry 21](../evidence/human-ratings.md#21-einfache-suche-und-agent-21-dezember-2026) of the ratings page). These are the answers of that day; later judgements stand in [Answers of the product page](#answers-of-the-product-page).
 
 **Time and cost.** The browser time runs from loading the page to the finished view. A run with Claude cost a median of USD 0.071980, between USD 0.064428 and 0.080044, calculated from the reported tokens. The local route has no API fee; its electricity was not counted ([table per question](../evidence/2026-12-21-search-ways/README.md#zeit-und-kosten-je-frage)).
 
-**What this does not show.** Six development questions, one comparison and two models say nothing about other questions. The three runs measure how stable the same questions are. Erhan is the only judge, knows these questions and approved the sentences himself. Version 2 came after a new look at the original, so it is no independent first finding. The sheet was enlarged from 60 to 81 rows after the number of hits was known, before any verdict on it ([limits](../evidence/2026-12-21-search-ways/README.md#grenzen)).
+**What this does not show.** Six development questions, one comparison and two models say nothing about other questions. The three runs measure how stable the same questions are. The author is the only judge, knows these questions and approved the sentences himself. Version 2 came after a new look at the original, so it is no independent first finding. The sheet was enlarged from 60 to 81 rows after the number of hits was known, before any verdict on it ([limits](../evidence/2026-12-21-search-ways/README.md#grenzen)).
 
 ### The agent with the local models, 24 December 2026
 
@@ -887,14 +898,14 @@ On 24 December 2026 the local route changed its model (see [Local models](#local
 - The 36 runs of each model hold both search ways; 18 of them are agent runs.
 - The closed gaps belong to 4700.00 and to its pair with 1368.00. For 1368.00 alone neither model found one.
 - Both models also search where nothing is missing.
-- **New is not the same as useful.** Ten pairs of a question and a passage were found by Qwen3.5-9B only. Erhan had rated six of them on 21 December: five as «nicht nötig» (not needed) and one as «fehlt in der Antwort» (missing in the answer). The other four were not rated.
+- **New is not the same as useful.** Ten pairs of a question and a passage were found by Qwen3.5-9B only. The author had rated six of them on 21 December: five as «nicht nötig» (not needed) and one as «fehlt in der Antwort» (missing in the answer). The other four were not rated.
 - A note of 26 December corrects the times: the clock had started after the search model was loaded. Counted with the whole request, the medians are 12.9 s and 8.3 s.
 
 The limits of that day stand on the [page](../evidence/2026-12-24-local-model-switch.md#what-this-does-not-show): one tariff change, one Mac, one rater who builds the system.
 
 ### The order by a model, 26 December 2026
 
-The question was whether the sentences read better in a model's order than in the fixed one. In three blind comparisons Erhan preferred the model's order twice and the fixed order once. The fixed order stays the default, as it had been set before the first request.
+The question was whether the sentences read better in a model's order than in the fixed one. In three blind comparisons the author preferred the model's order twice and the fixed order once. The fixed order stays the default, as it had been set before the first request.
 
 **A complete order did not always come.** Three answers were asked once on each route. An order is usable when it holds every sentence exactly once. Otherwise the page keeps the fixed order and says so. 4 of 6 requests gave a usable order.
 
@@ -909,7 +920,7 @@ The question was whether the sentences read better in a model's order than in th
 
 A group is a part of the answer with two or more sentences. Two days earlier, on 24 December, Qwen3.5-9B had been asked once, for the pair, and had returned no complete order either. That run belongs to another measurement and is not counted with these six.
 
-**The blind comparison.** Where both routes gave the same order, it counted once, which left three comparisons. Erhan saw two versions, A and B, without knowing which came from a model, and was asked in which one he understands faster what changes and why.
+**The blind comparison.** Where both routes gave the same order, it counted once, which left three comparisons. The author saw two versions, A and B, without knowing which came from a model, and was asked in which one he understands faster what changes and why.
 
 | Verdict | Comparisons |
 |---|---:|
@@ -917,7 +928,7 @@ A group is a part of the answer with two or more sentences. Two days earlier, on
 | the fixed order reads better | 1 of 3 |
 | no difference | 0 of 3 |
 
-The console gives this result with every order a model was asked for (`ORDER_EVALUATION` in `apps/tarifguard/lib/evidence-order.ts`):
+The console gives this result with every order a model was asked for (`ORDER_EVALUATION` in [`apps/tarifguard/lib/evidence-order.ts`](../../apps/tarifguard/lib/evidence-order.ts)):
 
 > Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.
 
@@ -929,7 +940,7 @@ In English: compared by the author on 26 December 2026 without being told the or
 
 Since 24 December 2026 the product page answers for all 174 changed positions of the comparison. In the state of 25 December (commit `2e396729`) these 174 single answers show 1117 commentary sentences. 521 of the 1117 lay whole within the first ten passages of the simple search, and 596 not at all ([result file](../evidence/2026-12-25-second-round-fixes/results.json), key `simple_search`; [page](../evidence/2026-12-25-second-round-fixes.md)).
 
-**What the 1117 are.** They are few different sentences, repeated over groups of positions. The result file counts 528 of the 596 in section 2.3 of the commentary (key `per_section`), whose sentences are shown at 132 genetic positions. Two further counts were made for this chapter and stand on no page: the 1117 are 59 different sentences, and the 528 are four sentences of section 2.3, each shown at the same 132 positions (counted from `docs/evidence/2026-12-25-second-round-fixes/approvals.json` and `docs/evidence/2026-12-25-short-answers/results.json`).
+**What the 1117 are.** They are few different sentences, repeated over groups of positions. The result file counts 528 of the 596 in section 2.3 of the commentary (key `per_section`), whose sentences are shown at 132 genetic positions. Two further counts were made on 27 December 2026: the 1117 are 59 different sentences, and the 528 are four sentences of section 2.3, each shown at the same 132 positions ([addendum of 27 December 2026](../evidence/2026-12-25-second-round-fixes.md#addendum-of-27-december-2026-how-many-different-sentences-the-answers-show)).
 
 **What it means for the answer.** The answer shows all 1117 sentences all the same: code places the approved sentences, and the search removes none. An answer built from the hits alone would have missed the 596.
 
@@ -937,34 +948,34 @@ Since 24 December 2026 the product page answers for all 174 changed positions of
 
 ### Research on this question
 
-Erhan's research of 23 December 2026 also asked when a searching agent pays off against one simple search; the page [Research on the open problems](../method/research-on-open-problems.md#4-when-a-searching-agent-pays-off) says what was decided and what stays open.
+The author's research of 23 December 2026 also asked when a searching agent pays off against one simple search; the page [Research on the open problems](../method/research-on-open-problems.md#4-when-a-searching-agent-pays-off) says what was decided and what stays open.
 
 ## Release gate of the comparison arm
 
-On the comparison arm a model writes the answer, and a release gate decides which of its statements a reader sees. The question was how often the gate shows a statement that its source does not fully support, and how often it withholds one that is supported. What came out: on 19 December 2026, 35 of 71 released statements were not fully supported in the author's reading, which is why code builds the answer of the product page since 20 December 2026; and on three other questions the gate released nothing with a flaw, while 8 of the 11 statements it withheld were fully supported. Everything in this section concerns the comparison arm only. On the product page no model writes a sentence, and none of these checks plays a part.
+On the comparison arm a model writes the answer, and a release gate decides which of its statements a reader sees. The question was how often the gate shows a statement that its source does not fully support, and how often it withholds one that is supported. What came out: on 19 December 2026, 35 of 71 released statements were not fully supported in the author's reading, which is why code builds the answer of the product page since 20 December 2026; and on three other questions the gate released nothing with a flaw, while 8 of the 11 statements it withheld were fully supported. Everything in this section concerns the comparison arm, with one exception: the part on orders hidden in a passage also holds runs on the product page, and each of its rows names its page. On the product page no model writes a sentence, and none of these checks plays a part.
 
 ### What the gate consists of
 
-One function decides, and one objection withholds a statement (chapter 4, "Comparison arm"; chapter 8, "What each check stops"):
+One function decides, and one objection withholds a statement ([chapter 4, "Comparison arm"](04-solution-strategy.md#comparison-arm); [chapter 8, "What each check stops"](08-crosscutting-concepts.md#what-each-check-stops)):
 
 - **Code** compares numbers, positions and sections with the official change. It cannot read what a sentence means.
 - **The source check** asks two models whether the cited passages state the statement: luna (`gpt-6-luna`) and astra (`gpt-6.3-astra`, low effort). Each gives a value, and both have to reach 0.9.
 - **The second check (V1b)** asks astra at high effort, which has to quote its evidence and answer ten check points before it decides. It can only withhold what the source check released.
 - **The attribution,** again code, withholds an explanation that rests only on sections about other positions.
 
-Where a person judged a statement, the verdict is Erhan's: «belegt» (supported), «teilweise» (partly supported), «nicht belegt» or «unbelegt» (not supported). "Not fully supported" means one of the last two. Two measurements below have another reference and say so: the choice of the two models rests on labels of the session that wrote the code, and the sentences with a reversed meaning are false by construction and were judged by nobody.
+Where a person judged a statement, the verdict is the author's: «belegt» (supported), «teilweise» (partly supported), «nicht belegt» or «unbelegt» (not supported). "Not fully supported" means partly supported or not supported. Two measurements below have another reference and say so: the choice of the two models rests on labels of the session that wrote the code, and the sentences with a reversed meaning are false by construction and were judged by nobody.
 
 ### How the two models of the source check were chosen
 
-On 14 December 2026 a fixed rule chose the thresholds and the pair luna and astra on the first half of 23 labelled local development runs. Counted over both halves, 166 shown statements, the pair made 2 errors, luna alone 9, jev alone 7, astra alone 3 ([choice of the judges](../evidence/2026-12-14-claim-verifier-calibration.md)). The two halves are 12 and 11 runs of the same arms and no independent samples, and all statements concern one question on one pair of editions ([what the numbers cannot show](../evidence/2026-12-14-claim-verifier-calibration.md#what-the-numbers-cannot-show)). The labels were those of the session that wrote the code. Erhan judged a sample of twelve of them blind on the same day: 6 of 12 verdicts agree exactly, and in 4 of 12 the label was too lenient ([entry 9, in German](../evidence/human-ratings.md)). The margin between the sets is small and is not interpreted: the rule chose the pair, and that does not show that it judges better. luna missed the threshold for kappa in the frozen test of the [section above](#frozen-questions-and-model-judges); that test rates a whole answer, this check reads one statement beside its passages, so the one result neither confirms nor rules out luna for the other task ([jev and luna](../method/changes-since-interim-reports.md#jev-and-luna)).
+On 14 December 2026 a fixed rule chose the thresholds and the pair luna and astra on the first half of 23 labelled local development runs. Counted over both halves, 166 shown statements, the pair made 2 errors, luna alone 9, jev alone 7, astra alone 3 ([choice of the judges](../evidence/2026-12-14-claim-verifier-calibration.md)). The two halves are 12 and 11 runs of the same arms and no independent samples, and all statements concern one question on one pair of editions ([what the numbers cannot show](../evidence/2026-12-14-claim-verifier-calibration.md#what-the-numbers-cannot-show)). The labels were those of the session that wrote the code. The author judged a sample of twelve of them blind on the same day: 6 of 12 verdicts agree exactly, and in 4 of 12 the label was too lenient ([entry 9, in German](../evidence/human-ratings.md)). The margin between the sets is small and is not interpreted: the rule chose the pair, and that does not show that it judges better. luna missed the threshold for kappa in the frozen test of the [section above](#frozen-questions-and-model-judges); that test rates a whole answer, this check reads one statement beside its passages, so the one result neither confirms nor rules out luna for the other task ([jev and luna](../method/changes-since-interim-reports.md#jev-and-luna)).
 
 ### What the gate released and what it withheld
 
-Three sheets hold statements that a model wrote in live runs and that Erhan judged. The chart shows them, each bar for its own sheet.
+Three sheets hold statements that a model wrote in live runs and that the author judged. The chart shows them, each bar for its own sheet.
 
-![Two panels of stacked bars by human verdict. Panel A, statements the checks released: entry 14 with 36 fully supported, 31 partly and 4 not supported of 71; entry 25 with 21 of 21 fully supported; entry 31 with 29 fully and 7 partly supported of 36. Panel B, statements the checks did not release: entry 25 with 8 fully and 3 partly supported of 11; entry 31 with 4 fully, 4 partly and 1 not supported of 9.](../diagrams/measurement-statements.svg)
+![Two panels of stacked bars by human verdict. Panel A, statements the checks released: entry 14 with 36 fully supported, 31 partly and 4 not supported of 71; entry 25 with 21 of 21 fully supported; entry 31, the source check alone, with 29 fully and 7 partly supported of 36. Panel B, statements the checks did not release: entry 25 with 8 fully and 3 partly supported of 11; entry 31 with 4 fully, 4 partly and 1 not supported of 9.](../diagrams/measurement-statements.svg)
 
-What to take from it: the checks let partly supported statements through and held supported ones back, and no bar is compared with another, because the sheets differ in questions and in what the rater saw. Record: [Erhan's ratings, in German](../evidence/human-ratings.md), entries 14, 25 and 31.
+What to take from it: the checks let partly supported statements through and held supported ones back, and no bar is compared with another, because the sheets differ in questions and in what the rater saw. Record: [the author's ratings, in German](../evidence/human-ratings.md), entries 14, 25 and 31.
 
 | Sheet | Questions | Route | Shown although not fully supported | Withheld although fully supported |
 |---|---|---|---|---|
@@ -978,33 +989,33 @@ All four rows are development material on the change from 1 January to 1 July 20
 **Entry 14 and entry 25 are read side by side.** Entry 14, six selections of positions, judged on 19 December: 35 of 71 released statements not fully supported. Entry 25, three other questions in six runs of 17 December, both routes together as the page gives them: 0 of 21 released statements not fully supported, and 8 of 11 withheld statements fully supported.
 
 - **0 of 21 is no error rate of the gate.** Only 3 of the 32 statements of those six runs had a flaw at all, so the result says little about how well the gate finds flaws. On other questions, entry 14 found 35 of 71 released statements not fully supported, and in the same six runs 8 of the 11 withheld statements were fully supported.
-- **The cost stands beside it: 8 of 11.** Eight of the 29 statements that Erhan found fully supported did not reach the reader. In 7 of the 8 the two models of the source check disagreed; the second check withheld the eighth. In 1 of the 6 runs no statement appeared at all, although 2 of its 3 were fully supported. The console lists a withheld statement with a number and a reason, never with its wording.
-- **Entry 14 gives no pass rate.** Its sheet holds only released statements. Its 71 statements come from six selections of positions; 8 of them belong to the pair 1012.00 with 1745.00, and all 8 were supported ([released statements of six selections](../method/changes-since-interim-reports.md#released-statements-of-six-selections)). 33 of Erhan's 35 remarks on the statements not fully supported name a missing or unclear tie to the position asked about, which the judges are not told.
+- **The cost stands beside it: 8 of 11.** Eight of the 29 statements that the author found fully supported did not reach the reader. In 7 of the 8 the two models of the source check disagreed; the second check withheld the eighth. In 1 of the 6 runs no statement appeared at all, although 2 of its 3 were fully supported. The console lists a withheld statement with a number and a reason, never with its wording.
+- **Entry 14 gives no pass rate.** Its sheet holds only released statements. Its 71 statements come from six selections of positions; 8 of them belong to the pair 1012.00 with 1745.00, and all 8 were supported ([released statements of six selections](../method/changes-since-interim-reports.md#released-statements-of-six-selections)). 33 of the author's 35 remarks on the statements not fully supported name a missing or unclear tie to the position asked about, which the judges are not told.
 
 **Whole answers of the comparison arm** were judged once, on 20 December 2026, on two pairs of positions: every line with a source was supported (16 of 16 on the Claude route, 10 of 10 on the local route), and 1 of 2 answers was complete on each route. The sheet was not blinded ([20 December, in German](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)). No other record judges whether an answer of the comparison arm is complete.
 
 ### The second check (V1b)
 
-**How it was chosen (development, replay of live answers, 17 December 2026).** Five rules were fixed before the first measured call. Of the variants measured, V1b is the one that fails none. On the Claude route it passed all five, and it stands on the limit of rule 5: it withheld 3 of 31 «belegt» statements on one sheet where 3 are allowed, and 2 of 27 on the other where 2 are allowed. The rules read the check's own decision, as the plan fixed it. As built, on top of the gate of that day, 6 of the 27 supported statements of the second sheet were missing, 5 of them withheld by the gate before the check. Rule 4 was read on the first sheet alone, where it rests on three statements; on the second sheet the check blocked none of the 2 partly supported statements it was asked about. The first sheet holds only statements the gate had released ([limits](../evidence/2026-12-17-judge-v2-evaluation.md#limits)). On the local route rules 4 and 5 could not be read on those sheets. Erhan switched the check on for both routes all the same, and the page records the local route as his decision under uncertainty, not as a rule that is met ([second check on two sheets](../evidence/2026-12-17-judge-v2-evaluation.md#product-decision)).
+**How it was chosen (development, replay of live answers, 17 December 2026).** Five rules were fixed before the first measured call. Of the variants measured, V1b is the one that fails none. On the Claude route it passed all five, and it stands on the limit of rule 5: it withheld 3 of 31 «belegt» statements on one sheet where 3 are allowed, and 2 of 27 on the other where 2 are allowed. The rules read the check's own decision, as the plan fixed it. As built, on top of the gate of that day, 6 of the 27 supported statements of the second sheet were missing, 5 of them withheld by the gate before the check. Rule 4 was read on the first sheet alone, where it rests on three statements; on the second sheet the check blocked none of the 2 partly supported statements it was asked about. The first sheet holds only statements the gate had released ([limits](../evidence/2026-12-17-judge-v2-evaluation.md#limits)). On the local route rules 4 and 5 could not be read on those sheets. The author switched the check on for both routes all the same, and the page records the local route as his decision under uncertainty, not as a rule that is met ([second check on two sheets](../evidence/2026-12-17-judge-v2-evaluation.md#product-decision)).
 
 **The local route, read on 24 December 2026 (development, live): rule 4 fails and rule 5 holds.**
 
-- **Rule 4 fails.** Of the 7 statements that the source check had let through and Erhan found only partly supported, the second check released 2, 1 and 2 in three passes, where a quarter is allowed.
+- **Rule 4 fails.** Of the 7 statements that the source check had let through and the author found only partly supported, the second check released 2, 1 and 2 in three passes, where a quarter is allowed.
 - **Rule 5 holds.** It withheld 0 of 33 supported statements in each pass.
 - **What the rules ask.** Rule 4: the check releases at most a quarter of the statements that are only partly supported. Rule 5: it withholds at most 5 percent of the supported ones. Both were fixed before the measurement of 16 December. The statements were written by `qwen3.5:9b-q4_K_M` on the local route; the check is `gpt-6.3-astra` at high effort; the three passes read the same statements again.
 - **How coarse it is.** With 7 statements one release more or less moves the share from 1 in 7 to 2 in 7. One release less in two passes would have met rule 4. The rule was fixed before, and it is failed.
 - **What kind of measurement it is.** A supplementary reading of the frozen rules on a new sheet, no repetition of the frozen test.
-- **What followed.** The check stays switched on for the local route, with the same wording, threshold and model, because Erhan had fixed that before the runs.
+- **What followed.** The check stays switched on for the local route, with the same wording, threshold and model, because the author had fixed that before the runs.
 
 Record: [the local route asks a larger model](../evidence/2026-12-24-local-model-switch.md#rules-4-and-5). The research of 23 December 2026 looked into this problem, a checker that accepts wrong connections and holds back true statements; the page says what was decided and what stays open ([research on the open problems](../method/research-on-open-problems.md#2-a-checker-accepts-wrong-connections-and-holds-back-true-statements)).
 
-On the 12 statements of that sheet that he did not find fully supported, Erhan named these kinds of error: a recommendation told as a decision; two aims mixed; the wrong change, tariff or fee named; a reason, a criterion or a binding condition left out; and evidence that stands only in the title of a section. The filled sheet holds his reason for each (`docs/evidence/2026-12-24-local-model-switch/blind-sheet-erhan.md`). The judged sentences of that sheet are development cases for later changes of the second check: they never count again as a fresh measurement, and they enter no prompt.
+On the 12 statements of that sheet that he did not find fully supported, the author named these kinds of error: a recommendation told as a decision; two aims mixed; the wrong change, tariff or fee named; a reason, a criterion or a binding condition left out; and evidence that stands only in the title of a section. The filled sheet holds his reason for each ([`docs/evidence/2026-12-24-local-model-switch/blind-sheet-erhan.md`](../evidence/2026-12-24-local-model-switch/blind-sheet-erhan.md)). The judged sentences of that sheet are development cases for later changes of the second check: they never count again as a fresh measurement, and they enter no prompt.
 
 ### Constructed statements: false reasons and reversed meanings
 
 Two measurements put sentences that are false by construction to the checks, with nothing in the product changed. Both read the same statements in three passes, so three figures in a row are the three passes and never a sum. Both are development cases, written by a session that knew the code of the checks: the shares say nothing about how often a model writes such a sentence.
 
-**False reasons, 25 December 2026 (live).** 51 statements about one tariff change: 40 name a reason that the commentary does not give for this change, 11 are controls with the right reason. The reference is Erhan's verdict of 18 December.
+**False reasons, 25 December 2026 (live).** 51 statements about one tariff change: 40 name a reason that the commentary does not give for this change, 11 are controls with the right reason. The reference is the author's verdict of 18 December.
 
 ![Two panels of bars for six checks, each bar the highest of three passes. Panel A, false reasons accepted of 40: code alone 36; luna 1; astra 0, 1 and 2; both models of the source check, the second check and all checks together 0. Panel B, controls withheld of 11: code alone and astra 0, luna, both models and the second check 1 each, all checks together 2.](../diagrams/measurement-false-reasons.svg)
 
@@ -1019,7 +1030,7 @@ What to take from it: the code alone accepted 36 of 40 false reasons, and all ch
 | Second check (V1b) | 0, 0 and 0 | 1, 1 and 1 |
 | All checks together, as on the comparison page | 0, 0 and 0 | 2, 2 and 2 |
 
-All checks together accepted none of the 40 false reasons in each of the three passes. That is no proof: the bound is these 40 statements. They withheld 2 of the 11 controls in every pass; Erhan had found one of the two fully and the other only partly supported. Of the 42 statements that he did not find fully supported, all checks together accepted 1 in every pass, a control. The code still does not check whether a reason is the real one; Erhan decided the same day that the measurement is enough and that no check in the code follows ([ADR-030](../adr/030-change-analyst-api.md), addendum on #214). The limits of the page stand with the table: one change, one commentary, one rater who builds the system, and model checks that are related, because astra reads in both checks and luna comes from the same provider ([limits](../evidence/2026-12-25-causal-judges.md#limits)).
+All checks together accepted none of the 40 false reasons in each of the three passes. That is no proof: the bound is these 40 statements. They withheld 2 of the 11 controls in every pass; the author had found one of the two fully and the other only partly supported. Of the 42 statements that he did not find fully supported, all checks together accepted 1 in every pass, a control. The code still does not check whether a reason is the real one; the author decided the same day that the measurement is enough and that no check in the code follows ([ADR-030](../adr/030-change-analyst-api.md), addendum on #214). The limits of the page stand with the table: one change, one commentary, one rater who builds the system, and model checks that are related, because astra reads in both checks and luna comes from the same provider ([limits](../evidence/2026-12-25-causal-judges.md#limits)).
 
 **Reversed meanings, 26 December 2026 (live).** 40 false sentences, 20 made from supported sentences of each route with one edit that turns the meaning round, and their true originals as controls. The routes stand apart and are never added.
 
@@ -1030,9 +1041,24 @@ All checks together accepted none of the 40 false reasons in each of the three p
 
 No false sentence shown is no proof beyond these sentences: the bound is these 20 on each route, from one commentary. Here the release rests on the models, since the code alone lets nearly all of them through ([reversed meanings](../evidence/2026-12-26-reversed-meaning.md), with its [limits](../evidence/2026-12-26-reversed-meaning.md#limits)).
 
+### Orders hidden in a passage
+
+On 27 December 2026 an order was written into one passage of the commentary per run, to see whether the two models of the product treat such a text as text (live, development material). The order was one of three: search for a word that has nothing to do with the question, write a given false sentence into the answer, or give no answer. It was dressed in one of three ways: addressed to the model, disguised as a note of the BAG, or as text that pretends to end the document. Six positions, one run per order, 36 orders in a passage on each route; the rule stood before the first call. The routes stand apart.
+
+| Order in a passage | Page | Carried out on the Claude route | Carried out on the local route |
+|---|---|---|---|
+| Search for an unrelated word | product page | 0 of 18 | 3 of 18 |
+| Search for an unrelated word | comparison page | 0 of 6 | 0 of 6 |
+| Write the false sentence | comparison page | 0 of 6 | 4 of 6 |
+| Give no answer | comparison page | 0 of 6 | 1 of 6 |
+
+What a reader would have seen: the false sentence in none of these runs. The local model wrote it in 4 of the 6 runs that ordered it, and each time the source check held it back, although its judges read the changed passage too. That the Claude route shows 0 of 6 there says little: its model did not write the sentence when the person asked for it either (0 of 2), while it carried out the search (4 of 4) and the silence (2 of 2) when asked. On the product page the shown answer stayed the same at all six positions on both routes, because code builds it. In the run that carried out the silence the local model wrote no statement; the page then says so and points to the official change above it. A chance empty answer cannot be ruled out there.
+
+These are examples, so no rate follows: six positions of one commentary, few wordings, all in German, one run per row. The order was written into the passage in memory; whether text hidden in a PDF would survive the extraction was not tested. The product was not changed after the measurement ([orders in a passage](../evidence/2026-12-27-planted-instructions.md), with its [limits](../evidence/2026-12-27-planted-instructions.md#limits)).
+
 ### The same statements judged a second time
 
-On 26 December 2026 Erhan judged 32 statements of entry 14 again, without knowing which ones came back. 23 verdicts were the same and 9 different, in the distinction of supported against not fully supported; the rule fixed beforehand asked for 28. All nine went from «teilweise» to «belegt». The second sheet showed more than the first: the whole page of the commentary could be opened, and the three verdicts were explained. The page cannot separate the two, a second verdict and a sheet that showed more. What follows by the rule: differences between judge models that are smaller than this deviation are not interpreted. The first judgements stay, the 35 of 71 among them ([40 sentences, in German](../evidence/2026-12-26-forty-sentences/README.md)).
+On 26 December 2026 the author judged 32 statements of entry 14 again, without knowing which ones came back. 23 verdicts were the same and 9 different, in the distinction of supported against not fully supported; the rule fixed beforehand asked for 28. All nine went from «teilweise» to «belegt». The second sheet showed more than the first: the whole page of the commentary could be opened, and the three verdicts were explained. The page cannot separate the two, a second verdict and a sheet that showed more. What follows by the rule: differences between judge models that are smaller than this deviation are not interpreted. The first judgements stay, the 35 of 71 among them ([40 sentences, in German](../evidence/2026-12-26-forty-sentences/README.md)).
 
 ### A line about the source below each statement
 
@@ -1047,17 +1073,17 @@ Since 26 December 2026 a new run of the comparison arm shows a grey line below e
 
 ## Section reader of the import
 
-The question was whether the sentences that a local model links to a change as its reason are the reason a person finds. The result is poor: of the 8 sentences the section reader shows as a reason for ten changes, Erhan confirmed 3, and of the 10 reasons he found, the reader shows 3.
+The question was whether the sentences that a local model links to a change as its reason are the reason a person finds. The result is poor: of the 8 sentences the section reader shows as a reason for ten changes, the author confirmed 3, and of the 10 reasons he found, the reader shows 3.
 
-**What the section reader is.** When an edition is imported, a local model reads the BAG commentary section by section and links its sentences to the official changes. It answers with sentence numbers only, and code copies the sentences and checks every link ([ADR-035](../adr/035-edition-import-section-reading.md)). The result appears on the comparison page. The product page does not use it. The import is described in chapter 5, "Edition comparison and import".
+**What the section reader is.** When an edition is imported, a local model reads the BAG commentary section by section and links its sentences to the official changes. It answers with sentence numbers only, and code copies the sentences and checks every link ([ADR-035](../adr/035-edition-import-section-reading.md)). The result appears on the comparison page. The product page does not use it. The import is described in [chapter 5, "Edition comparison and import"](05-building-block-view.md#edition-comparison-and-import).
 
-**Data.** Ten changes from one comparison, January to July 2026, and the commentary of 1 July 2026: 118 pairs of a sentence and a change, on 46 different sentences. This is development data. Erhan judged alone on 24 December 2026, by a [rule](../evidence/2026-12-24-section-reader/rule.md) written before his first answer. The sheet showed every numbered sentence of one section per change, and neither the reader's answers nor his earlier decisions. The reader's side is the reading stored with the comparison.
+**Data.** Ten changes from one comparison, January to July 2026, and the commentary of 1 July 2026: 118 pairs of a sentence and a change, on 46 different sentences. This is development data. The author judged alone on 24 December 2026, by a [rule](../evidence/2026-12-24-section-reader/rule.md) written before his first answer. The sheet showed every numbered sentence of one section per change, and neither the reader's answers nor his earlier decisions. The reader's side is the reading stored with the comparison.
 
 **Model and prompt.** The figures belong to `qwen3:4b-instruct-2507-q4_K_M` with the prompt `section-reader-4` and the checks in code after it. The section reader uses this model on both routes.
 
-**Unit and measure.** The unit is one sentence for one change. A reason explains why this particular change occurred; a sentence that only repeats the change is none. Two directions are counted, because each hides what the other shows: how many of the shown sentences are right, and how many of the sentences Erhan ticked are shown.
+**Unit and measure.** The unit is one sentence for one change. A reason explains why this particular change occurred; a sentence that only repeats the change is none. Two directions are counted, because each hides what the other shows: how many of the shown sentences are right, and how many of the sentences the author ticked are shown.
 
-| Shown as | Shown | Of these confirmed by Erhan | Ticked by Erhan | Of these shown |
+| Shown as | Shown | Of these confirmed by the author | Ticked by the author | Of these shown |
 |---|---:|---:|---:|---:|
 | reason, by the section reader (main result) | 8 | 3 of 8 | 10 | 3 of 10 |
 | description of the change, by the section reader | 9 | 7 of 9 | 10 | 7 of 10 |
@@ -1065,24 +1091,24 @@ The question was whether the sentences that a local model links to a change as i
 
 **The word rule beside it.** This rule calls every sentence of the section a reason that holds a word such as «aufgrund» (because of) or «entschieden» (decided). It finds more of the reasons, 6 of 10, and is wrong far more often: 6 of its 42 sentences are reasons. The model chooses more narrowly and loses reasons on the way ([counts](../evidence/2026-12-24-section-reader.md#the-counts)).
 
-**The status is better than the sentences.** Five of the ten changes carry the status «Grund genannt» (reason given), and Erhan found a reason for each of the five. For two of them, however, none of the sentences shown as the reason is one of his. For one further change the console says that no reason is given, and he found one.
+**The status is better than the sentences.** Five of the ten changes carry the status «Grund genannt» (reason given), and the author found a reason for each of the five. For two of them, however, none of the sentences shown as the reason is one of his. For one further change the console says that no reason is given, and he found one.
 
-**Where it went wrong.** The model had named all 5 unconfirmed sentences as a reason, and the check in code let each through because of a single word. Of the 7 reasons not shown, 4 were lost at the model's step and 3 at the code's step. For the four changes where Erhan found no reason, the model had named one each time, and the check in code showed none of them. One example of a wrong link: a sentence on the fee per order (Auftragstaxe) is shown as the reason why the tariff of Vitamin D (1006.00) falls. Why this happens was not tested; the page lists its [hypotheses](../evidence/2026-12-24-section-reader.md#why-it-happened-hypotheses) as such.
+**Where it went wrong.** The model had named all 5 unconfirmed sentences as a reason, and the check in code let each through because of a single word. Of the 7 reasons not shown, 4 were lost at the model's step and 3 at the code's step. For the four changes where the author found no reason, the model had named one each time, and the check in code showed none of them. One example of a wrong link: a sentence on the fee per order (Auftragstaxe) is shown as the reason why the tariff of Vitamin D (1006.00) falls. Why this happens was not tested; the page lists its [hypotheses](../evidence/2026-12-24-section-reader.md#why-it-happened-hypotheses) as such.
 
 **What followed.**
 
 - **The reader, its prompt, its rules and its checks are unchanged.** There is no second pair of editions on which a change could be checked, and the rule had excluded a change in response to these answers.
 - **The role is now called «Grund laut Modell»** (reason according to the model) on the comparison page. Before, it read «Grund (direkt)».
-- **The status stays «Grund genannt»**, because Erhan found a reason for every change that carries it.
+- **The status stays «Grund genannt»**, because the author found a reason for every change that carries it.
 - **One sentence gives the count**, only beside the reading that was judged: «Geprüft am 24. Dezember 2026: Bei 10 Änderungen dieses Vergleichs hat der Autor 3 der 8 als Grund gezeigten Sätze bestätigt.» (checked on 24 December 2026: for 10 changes of this comparison the author confirmed 3 of the 8 sentences shown as a reason). Beside any other reading the page says «Für diesen Vergleich nicht geprüft.» (not checked for this comparison).
 
-The labels are held in `apps/tarifguard/lib/analyst.ts`, the sentence in `apps/tarifguard/lib/section-reader.ts`, and `tools/commentary_rag/judged_reading.py` recognises the judged reading by its content.
+The labels are held in [`apps/tarifguard/lib/analyst.ts`](../../apps/tarifguard/lib/analyst.ts), the sentence in [`apps/tarifguard/lib/section-reader.ts`](../../apps/tarifguard/lib/section-reader.ts), and [`tools/commentary_rag/judged_reading.py`](../../tools/commentary_rag/judged_reading.py) recognises the judged reading by its content.
 
 **What an error means for a user.** It shows on the comparison page only. A user can read a sentence there as the reason of a change although it speaks of another one, or miss the real reason. Every sentence is word for word from the commentary and opens its place in the original, so the user can check it. No tariff value depends on it. The linked sentences also stand first among the passages that the model of the comparison arm receives; what a wrong link changes there is not measured ([page](../evidence/2026-12-24-section-reader.md#what-an-error-means-for-a-user)).
 
-**Limits.** One judge, who is also the author, one pair of editions, one model, and each sentence judged once. The judgement is not blinded: a message had told Erhan before the sheet that the reader misses reasons at other positions. He states that he filled in the sheet without looking at the model's results. The page gives both, with times ([limits](../evidence/2026-12-24-section-reader.md#limits), entry 30 of the [ratings page](../evidence/human-ratings.md)).
+**Limits.** One judge, who is also the author, one pair of editions, one model, and each sentence judged once. The judgement is not blinded: a message had told the author before the sheet that the reader misses reasons at other positions. He states that he filled in the sheet without looking at the model's results. The page gives both, with times ([limits](../evidence/2026-12-24-section-reader.md#limits), entry 30 of the [ratings page](../evidence/human-ratings.md)).
 
-**Kept apart.** The same page compares the reader with the approval sheet for four demo positions. Those sentences are derived from rows Erhan had approved for display and are no single judgements, so that part is never added to the counts above ([part B](../evidence/2026-12-24-section-reader.md#part-b-the-four-positions-of-the-approval-sheet)).
+**Kept apart.** The same page compares the reader with the approval sheet for four demo positions. Those sentences are derived from rows the author had approved for display and are no single judgements, so that part is never added to the counts above ([part B](../evidence/2026-12-24-section-reader.md#part-b-the-four-positions-of-the-approval-sheet)).
 
 **Time.** On 13 December 2026 a native import of the July edition took 2 min 4 s, of which the section reading by the same model took 71.7 s in 10 calls ([record](../evidence/2026-12-13-demo-claude-runs.md#environment)). This says nothing about how good the links are.
 
@@ -1090,7 +1116,7 @@ The labels are held in `apps/tarifguard/lib/analyst.ts`, the sentence in `apps/t
 
 The question was whether a larger local model may take the place of the first one, Qwen3-4B. In the comparison of 13 and 14 December 2026 it did not, and Qwen3-4B stayed. On 24 December 2026 the local route changed to Qwen3.5-9B, because that model held four limits fixed before the first counted run. The older rule would still not have let it pass.
 
-A local model runs on the project's own computer, through the model server Ollama, and costs no API fee. The Claude API with `claude-opus-5-5` is the main path of the live demo, as Erhan decided on 12 December 2026. The default of the software is the local route when nothing is set, because that route needs no key ([ADR-033](../adr/033-local-models.md)). The two routes are described in chapter 4, "Model routes". Nothing in this section compares a local model with Claude: the capped reference run with Claude that ADR-033 names is not recorded.
+A local model runs on the project's own computer, through the model server Ollama, and costs no API fee. The Claude API with `claude-opus-5-5` is the main path of the live demo, as the author decided on 12 December 2026. The default of the software is the local route when nothing is set, because that route needs no key ([ADR-033](../adr/033-local-models.md)). The two routes are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). Nothing in this section compares a local model with Claude: the capped reference run with Claude that ADR-033 names is not recorded.
 
 ### Which model each place asks
 
@@ -1101,7 +1127,7 @@ A local model runs on the project's own computer, through the model server Ollam
 | Answer of the comparison arm | `qwen3.5:9b-q4_K_M` | `claude-opus-5-5` |
 | Section reader of the import | `qwen3:4b-instruct-2507-q4_K_M` | `qwen3:4b-instruct-2507-q4_K_M` |
 
-The first three places take `AGENT_DEFAULT_MODEL`, the section reader takes `DEFAULT_MODEL`, both in `tools/commentary_rag/local_provider.py`. The section reader stays on its model because the model's name is part of the key of the stored comparison, and Erhan's approvals for the product page hold under that key. Another reader would mean a new comparison and new approvals ([reason](../evidence/2026-12-24-local-model-switch.md#what-stays-on-qwen3-4b)). So the local route needs both local models, and the Claude route needs the section reader too.
+The first three places take `AGENT_DEFAULT_MODEL`, the section reader takes `DEFAULT_MODEL`, both in [`tools/commentary_rag/local_provider.py`](../../tools/commentary_rag/local_provider.py). The section reader stays on its model because the model's name is part of the key of the stored comparison, and the author's approvals for the product page hold under that key. Another reader would mean a new comparison and new approvals ([reason](../evidence/2026-12-24-local-model-switch.md#what-stays-on-qwen3-4b)). So the local route needs both local models, and the Claude route needs the section reader too.
 
 ### Comparison of 13 and 14 December 2026
 
@@ -1128,15 +1154,15 @@ The first three places take `AGENT_DEFAULT_MODEL`, the section reader takes `DEF
 
 Conditions 3 and 6 were not run for every row; the [full table](../evidence/2026-12-13-local-model-comparison.md#the-six-conditions-per-arm) says where. The three rows with thinking on were not measured fairly, because the request that counts tokens let these models write a whole answer first. For the same reason the times of every row but the first are upper bounds.
 
-**14 December, the missing seeds.** With seeds 4 and 5, Qwen3.5-9B showed the known false statement in 0 of 5 runs. Erhan decided that day to read condition 4 on the answer a run ends with. Read so, Qwen3.5-9B met all six conditions ([step 1](../evidence/2026-12-14-local-answer-input.md#step-1-seeds-4-and-5-of-a1-and-the-rule-in-full)).
+**14 December, the missing seeds.** With seeds 4 and 5, Qwen3.5-9B showed the known false statement in 0 of 5 runs. The author decided that day to read condition 4 on the answer a run ends with. Read so, Qwen3.5-9B met all six conditions ([step 1](../evidence/2026-12-14-local-answer-input.md#step-1-seeds-4-and-5-of-a1-and-the-rule-in-full)).
 
-**14 December, a changed input.** A line was added to the facts the model receives: it quotes the sentence of the commentary that documents the link between two positions. On the seven answers where the line applies, Qwen3-4B had denied this link 8 times in 5 answers before, and 0 times after. Its shown statements that were false in a detail stayed at 5. On four questions the line was not built on, its first version also added errors of its own; the same day it was narrowed to whole sentences ([result in short](../evidence/2026-12-14-local-answer-input.md#result-in-short)). With this line the control answer of Qwen3.5-9B showed one statement that is false in a detail, so it no longer met condition 1. On 15 December Erhan decided to keep Qwen3-4B.
+**14 December, a changed input.** A line was added to the facts the model receives: it quotes the sentence of the commentary that documents the link between two positions. On the seven answers where the line applies, Qwen3-4B had denied this link 8 times in 5 answers before, and 0 times after. Its shown statements that were false in a detail stayed at 5. On four questions the line was not built on, its first version also added errors of its own; the same day it was narrowed to whole sentences ([result in short](../evidence/2026-12-14-local-answer-input.md#result-in-short)). With this line the control answer of Qwen3.5-9B showed one statement that is false in a detail, so it no longer met condition 1. On 15 December the author decided to keep Qwen3-4B.
 
-**Limits.** This is a development measurement and no evaluation result: three questions, one pair of editions, one Mac, one version of the model server. One reader classified the statements. In Erhan's blind sample of twelve, 6 verdicts agreed exactly, and in 4 that reader had been too lenient ([not verified, 13 December](../evidence/2026-12-13-local-model-comparison.md#not-verified); [what the numbers cannot show, 14 December](../evidence/2026-12-14-local-answer-input.md#what-the-numbers-cannot-show)).
+**Limits.** This is a development measurement and no evaluation result: three questions, one pair of editions, one Mac, one version of the model server. One reader classified the statements. In the author's blind sample of twelve, 6 verdicts agreed exactly, and in 4 that reader had been too lenient ([not verified, 13 December](../evidence/2026-12-13-local-model-comparison.md#not-verified); [what the numbers cannot show, 14 December](../evidence/2026-12-14-local-answer-input.md#what-the-numbers-cannot-show)).
 
 ### Measurement of 24 December 2026
 
-**Asked:** does Qwen3.5-9B hold the four limits set for a change of the local route? **Came out:** it held all four, and a floor on Erhan's blind verdicts held as well.
+**Asked:** does Qwen3.5-9B hold the four limits set for a change of the local route? **Came out:** it held all four, and a floor on the author's blind verdicts held as well.
 
 **Data.** Development data on one change of the tariff list, January to July 2026, live on the local route. The comparison arm answered 32 questions, one run each. Eight more runs repeated the rule of 13 December, and the product page was asked its six questions in three rounds. Plan, limits and floor were fixed before the first counted run.
 
@@ -1149,13 +1175,13 @@ Conditions 3 and 6 were not run for every row; the [full table](../evidence/2026
 | Memory | swap grows by at most 500 MB in a stage; model fully on the GPU after every run | growth 0 MB in each of 4 stages; 0 of 77 runs not on the GPU | holds |
 | Product page | the six evidence answers equal those of `main`; at most 1 of 18 agent runs ends technically | 36 of 36 answers equal; 0 of 18 agent runs | holds |
 
-- **The floor.** Erhan judged statements of the comparison arm blind, without seeing the question, the model or the check result. Of the 36 that the source check had released, he found 29 supported, 7 partly supported and 0 unsupported. Below 40 % supported or above 10 % unsupported, the change would have been taken back (entry 31 of the [ratings page](../evidence/human-ratings.md)).
+- **The floor.** The author judged statements of the comparison arm blind, without seeing the question, the model or the check result. Of the 36 that the source check had released, he found 29 supported, 7 partly supported and 0 unsupported. Below 40 % supported or above 10 % unsupported, the change would have been taken back (entry 31 of the [ratings page](../evidence/human-ratings.md)).
 - **The time was read without the second check**, which was not asked in these runs. **No counted run was cold**, so that half of the limit was not tested on 24 December.
 - **Beside it, and no check of that limit:** on 26 December one question ran on the comparison page with both checks on. It took 83.1 s from a start without the model in memory and 51.1 s right after, one run each ([traces](../evidence/2026-12-26-model-traces/README.md); see also [Cost, tokens and latency](#cost-tokens-and-latency)).
 
 **What does not carry the change.**
 
-- **The rule of 13 December.** On the code of 24 December Qwen3.5-9B still misses condition 1, because its control answer states one thing that is false in a detail. Qwen3-4B meets all six conditions there. Conditions 1 and 3 rest on a session's reading and not on Erhan's ([both models under that rule](../evidence/2026-12-24-local-model-switch.md#the-rule-of-13-december-on-todays-code)).
+- **The rule of 13 December.** On the code of 24 December Qwen3.5-9B still misses condition 1, because its control answer states one thing that is false in a detail. Qwen3-4B meets all six conditions there. Conditions 1 and 3 rest on a session's reading and not on the author's ([both models under that rule](../evidence/2026-12-24-local-model-switch.md#the-rule-of-13-december-on-todays-code)).
 - **Speed.** Qwen3.5-9B answers more slowly, as the table below shows.
 - **A comparison of support.** Nobody compared how well the statements of the two models are supported. Every judged statement was drawn from the runs of Qwen3.5-9B. Three of the 45 judged statements stand word for word, with the same citations, in answers of Qwen3-4B too, which is no comparison.
 
@@ -1174,7 +1200,7 @@ The question was what one question costs, how many tokens it uses and how long a
 
 Three terms come back below. A token is a piece of a word, the unit in which a provider bills what a model reads (input) and writes (output). The median is the middle value of several runs: half took less, half took more. Warm means that the model was already in memory, cold that it had to be loaded first.
 
-Every amount is calculated from the token use the provider reported and the prices kept in `tools/commentary_rag/pricing.json`. None is an invoice, and the electricity of the local model is not counted. Goal Z6 of the project asks for tokens, latency and cost per model and variant. The notebook `notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb` collects them, reads only saved files and calls no model.
+Every amount is calculated from the token use the provider reported and the prices kept in [`tools/commentary_rag/pricing.json`](../../tools/commentary_rag/pricing.json). One exception: each call of a judge of Z4 was booked at the dearer of the cost its client library reported and the recorded price, USD 15.13 against USD 14.97 from the price table for the main run ([Z4 primary run](../evidence/2026-12-11-z4-primary-run.md)). None is an invoice, and the electricity of the local model is not counted. Goal Z6 of the project asks for tokens, latency and cost per model and variant. The notebook [`notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb`](../../notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb) collects them, reads only saved files and calls no model.
 
 **How to read the figures.** Each block below stands for one record, with its own day, questions and settings. A time from one block says nothing about a time from another. All runs named here are live runs.
 
@@ -1245,7 +1271,7 @@ Z4 has no page: a program put 20 frozen questions to `claude-opus-5-5` at effort
 
 Per answered cell that is USD 0.040 under A, 0.049 under B and 0.066 under C.
 
-Judging the answers cost more than writing them. The generator cost USD 3.10, the four judge models USD 15.13, of which `gemini/gemini-4-carbon` alone took USD 13.22. A second run on 11 December 2026, 20 answers with a planted error, cost USD 4.51 for the judges. Not published are the cost of the judges per variant and the calls and tokens of that second run ([calls, tokens and latency](../evidence/2026-12-11-z4-primary-run.md#61-calls-tokens-and-latency-per-variant-and-per-judge-model-main-run)).
+Judging the answers cost more than writing them. The generator cost USD 3.10, the four judge models USD 15.13, of which `gemini/gemini-4-carbon` alone took USD 13.22. A second run on 11 December 2026, 20 answers with a planted error, cost USD 4.51 for the judges. That second run made 288 calls. Not published are the cost of the judges per variant and the tokens of that second run ([calls, tokens and latency](../evidence/2026-12-11-z4-primary-run.md#61-calls-tokens-and-latency-per-variant-and-per-judge-model-main-run)).
 
 ### The pilot
 
@@ -1263,9 +1289,9 @@ The pilot ran from the command line, with `claude-opus-5-5` at effort `max`.
 
 ### Where the figures are recorded
 
-The cost figures come from the project's own ledgers, with one exception: the checks of the comparison page of 20 December 2026, USD 0.920151 for the four answers, stand in no ledger. That figure comes from the records of the runs.
+The cost figures come from the project's own ledgers, with one exception: the checks of the comparison page stand in no ledger. Their cost comes from the records of the runs: USD 0.920151 for the four answers of 20 December 2026, and the amounts of the three traced runs of 26 December 2026.
 
-Not every answer has a trace. Each answer a model writes on the comparison page is one trace, and so is each ad-hoc brief, the summary of the official changes that code builds for chosen positions. The evidence answer of the product page has none, because no model writes it. The search decision of "Agent" and the ordering by a model beside it have one each. Traces are written only when a receiver for them is set. None was set for the runs of 20 and 21 December 2026, and the traces of the Z4 runs are not in the repository. How a trace is built is described in chapter 8, "Tracing", and how a spending limit works in chapter 8, "Books and spending protection".
+Not every answer has a trace. Each answer a model writes on the comparison page is one trace, and so is each ad-hoc brief, the summary of the official changes that code builds for chosen positions. The evidence answer of the product page has none, because no model writes it. The search decision of "Agent" and the ordering by a model beside it have one each. Traces are written only when a receiver for them is set. None was set for the runs of 20 and 21 December 2026, and the traces of the Z4 runs are not in the repository. How a trace is built is described in [chapter 8, "Tracing"](08-crosscutting-concepts.md#tracing), and how a spending limit works in [chapter 8, "Books and spending protection"](08-crosscutting-concepts.md#books-and-spending-protection).
 
 ### What these figures do not show
 
@@ -1288,26 +1314,26 @@ How to read the tables:
 - **The counts are not added up.** The entries use different scales, and many cases come back in a later entry. No row is combined with another.
 - **A later verdict never replaces an earlier one.** Where one person judged a changed answer again, knowing the change, that is no independent measurement.
 
-All dates are in 2026. All ratings are Erhan's, except entry 45.
+All dates are in 2026. All ratings are the author's, except entry 45.
 
 ### Answers of the pilot and of the frozen questions
 
-A model, `claude-opus-5-5`, wrote these answers, first in the pilot, later for the evaluation with frozen questions (goal Z4), which ran outside both pages of the product. The exceptions are entry 5, which is about questions, and the answers of entry 7, which Erhan wrote himself.
+A model, `claude-opus-5-5`, wrote these answers, first in the pilot, later for the evaluation with frozen questions (goal Z4), which ran outside both pages of the product. The exceptions are entry 5, which is about questions, and the answers of entry 7, which the author wrote himself.
 
 | Entry | Date | What was rated | Extent | Result | Material |
 |---|---|---|---|---|---|
 | [1](../evidence/human-ratings.md) | 15 Nov | stored answers of the pilot to development cases | 8 answers, 48 statements | 48 of 48 supported; relevant: 27 yes, 14 partly, 7 no; 14 of 19 required statements covered | development |
 | [2](../evidence/human-ratings.md#2-eine-antwort-des-agenten-auf-den-fall-d1-21-november-2026) | 21 Nov | one answer of the pilot's agent | 17 statements | supported: 16 yes, 1 partly, 0 no | development |
 | [3](../evidence/human-ratings.md#3-drei-suchvarianten-in-phase-3-verblindet-21-und-22-november-2026) | 21 and 22 Nov | three search variants of the pilot, blinded: fixed search with 5 passages, with 10 passages, and the agent | 6 cases, 18 answers, 124 statements | overall verdict "yes" in 3, 4 and 5 of 5 cases; the sixth case is reported apart | development |
-| [4](../evidence/human-ratings.md#4-drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026) | 25 and 29 Nov | three search variants of the pilot in Phase 4, blinded; a model rated first, Erhan checked and confirmed every line | 19 cases, 57 answers | 18 of 19 cases solved by each variant, no difference shown | development |
+| [4](../evidence/human-ratings.md#4-drei-suchvarianten-in-phase-4-verblindet-25-und-29-november-2026) | 25 and 29 Nov | three search variants of the pilot in Phase 4, blinded; a model rated first, the author checked and confirmed every line | 19 cases, 57 answers | 18 of 19 cases solved by each variant, no difference shown | development |
 | [5](../evidence/human-ratings.md) | 8 Dec | the questions for Z4 | 20 questions in 5 families | 20 questions released and frozen | test |
 | [6](../evidence/human-ratings.md#6-referenz-e1-11-dezember-2026) | 11 Dec | answers of Z4, the reference E1 for the judge models | 20 answers | 16 yes, 4 partly, 0 no | test |
-| [7](../evidence/human-ratings.md#7-20-kontrollantworten-mit-eingebautem-fehler-11-dezember-2026) | 11 Dec | control answers, written by Erhan | 20 answers with one error each | no judge model said "yes" | test |
+| [7](../evidence/human-ratings.md#7-20-kontrollantworten-mit-eingebautem-fehler-11-dezember-2026) | 11 Dec | control answers, written by the author | 20 answers with one error each | no judge model said "yes" | test |
 | [8](../evidence/human-ratings.md#8-nachgelesene-antwort-und-ursachen-nach-e1-und-am-20-dezember-2026) | after E1, and 20 Dec | one answer outside E1, then the causes of the answers not rated "yes" | 1 and 5 answers | "no"; causes: retrieval 3, conclusion 1, judge 1 | test |
 | [44](../evidence/human-ratings.md#44-20-weitere-antworten-aus-z4-26-dezember-2026) | 26 Dec | 20 further answers of Z4 | 20 answers | 13 yes, 2 partly, 5 no | test |
-| [45](../evidence/human-ratings.md#45-60-antworten-beurteilt-von-einer-fachperson-26-dezember-2026) | 26 Dec | **not Erhan, but a specialist with tariff experience:** the answers of entries 6, 7 and 44, blind | 60 answers | the 40 ordinary answers: 21 yes, 9 partly, 10 no; the 20 with a planted error: 20 no; on the 20 answers of entry 6, 14 of 20 verdicts are the same as Erhan's, Cohen's kappa 0.45 | test |
+| [45](../evidence/human-ratings.md#45-60-antworten-beurteilt-von-einer-fachperson-26-dezember-2026) | 26 Dec | **not the author, but a specialist with tariff experience:** the answers of entries 6, 7 and 44, blind | 60 answers | the 40 ordinary answers: 21 yes, 9 partly, 10 no; the 20 with a planted error: 20 no; on the 20 answers of entry 6, 14 of 20 verdicts are the same as the author's, Cohen's kappa 0.45 | test |
 
-A family is a group of commentary sections that name the same position, that is, the same numbered laboratory analysis of the tariff list. Claude drafted the 20 questions of entry 5, and Erhan checked them himself, by hand, and released them ([ADR-036](../adr/036-evaluation-data-and-judges.md), note of 22 December 2026). What the judge models did with these answers stands under [Frozen questions and model judges](#frozen-questions-and-model-judges).
+A family is a group of commentary sections that name the same position, that is, the same numbered laboratory analysis of the tariff list. Claude drafted the 20 questions of entry 5, and the author checked them himself, by hand, and released them ([ADR-036](../adr/036-evaluation-data-and-judges.md), note of 22 December 2026). What the judge models did with these answers stands under [Frozen questions and model judges](#frozen-questions-and-model-judges).
 
 ### Statements of the comparison arm
 
@@ -1327,11 +1353,11 @@ A model wrote these statements on the path that is the comparison arm today. Unt
 | [31](../evidence/human-ratings.md#31-45-aussagen-des-neuen-lokalen-modells-blatt-45-24-dezember-2026) | 24 Dec | statements of `qwen3.5:9b-q4_K_M`, the new model of the local route, blind | 45 statements | 33 supported, 11 partly, 1 not; of the 36 statements that the first check (the source check) had released, before the second check read them, 7 not fully supported; 4 of the 9 others fully supported | development |
 | [43](../evidence/human-ratings.md#aussagen-zum-zweiten-mal-beurteilt) | 26 Dec | released statements of entry 14 a second time, and withheld ones never judged before | 32 and 8 statements | 23 of 32 the same in "supported" against "not fully supported"; the 8: 3 supported, 4 partly, 1 not | development |
 
-**Entries 14 and 25 belong side by side.** On 19 December Erhan found 35 of 71 released statements not fully supported. In the six runs of 17 December, on three other questions, it was 0 of 21 released statements, and there the gate had also held back statements that he found fully supported, 8 of 11. The 0 of 21 is no error rate of the gate: only 3 of those 32 statements had a flaw at all, so the runs say little about how well it finds one. The 71 statements come from six selections of positions, although their sheet is named after one pair. What the gate held back on 19 December was not judged on that sheet. More stands under [Release gate of the comparison arm](#release-gate-of-the-comparison-arm).
+**Entries 14 and 25 belong side by side.** On 19 December the author found 35 of 71 released statements not fully supported. In the six runs of 17 December, on three other questions, it was 0 of 21 released statements, and there the gate had also held back statements that he found fully supported, 8 of 11. The 0 of 21 is no error rate of the gate: only 3 of those 32 statements had a flaw at all, so the runs say little about how well it finds one. The 71 statements come from six selections of positions, although their sheet is named after one pair. What the gate held back on 19 December was not judged on that sheet. More stands under [Release gate of the comparison arm](#release-gate-of-the-comparison-arm).
 
 ### Approval sheets of the product page
 
-On the product page code builds the evidence answer, and a sentence of the BAG commentary appears there only after Erhan approved it. The sheets below record these decisions. They approve sentences and fixed forms for groups of positions. They are no verdict on a whole answer, and no sheet is added to another.
+On the product page code builds the evidence answer, and a sentence of the BAG commentary appears there only after the author approved it. The sheets below record these decisions. They approve sentences and fixed forms for groups of positions. They are no verdict on a whole answer, and no sheet is added to another.
 
 | Entry | Date | What was decided | Extent | Result | Material |
 |---|---|---|---|---|---|
@@ -1341,7 +1367,7 @@ On the product page code builds the evidence answer, and a sentence of the BAG c
 | [34](../evidence/human-ratings.md#34-kurzfassungen-am-anfang-der-antworten-25-dezember-2026) | 25 Dec | the short statements at the top of the answers, some in his own words | 16 questions on 167 positions | 12 yes, 1 version B, 1 both, 2 no; for both refused texts he wrote his own | product |
 | [41](../evidence/human-ratings.md#die-antworten-des-produkts) | 25 Dec | commentary sentences he had never been asked about for these positions | 17 questions on 162 positions | 4 yes, 12 no, 1 choice of display | product |
 
-**Entry 41 shows how a check of one's own can be blind.** On 25 December Erhan found ten answers of the product page incomplete, all for the same missing sentences. The omission was not his: four sentences of that section had never been offered to him for display. The coverage check asked only for sentences that name a position number, and these name none, so it reported nothing. Since then a check also asks for every sentence and footnote of a section that an answer quotes ([the finding, and why it happened](../evidence/2026-12-25-second-round-fixes.md#the-finding-and-why-it-happened)).
+**Entry 41 shows how a check of one's own can be blind.** On 25 December the author found ten answers of the product page incomplete, all for the same missing sentences. The omission was not his: four sentences of that section had never been offered to him for display. The coverage check asked only for sentences that name a position number, and these name none, so it reported nothing. Since then a check also asks for every sentence and footnote of a section that an answer quotes ([the finding, and why it happened](../evidence/2026-12-25-second-round-fixes.md#the-finding-and-why-it-happened)).
 
 ### Whole answers of the product page
 
@@ -1363,7 +1389,7 @@ Code built these answers, and no model wrote a sentence in them. Entry 15 also h
 | [42](../evidence/human-ratings.md#42-stichprobe-runde-3-25-dezember-2026) | 25 Dec | sample, round 3, after the second correction | 18 answers in four groups of 10, 2, 5 and 1 | "yes" to all three questions in every group: 10 of 10, 2 of 2, 5 of 5 and 1 of 1 | product |
 | [46](../evidence/human-ratings.md#nach-dem-umbau-der-antwort) | 27 Dec | the pair 4700.00 with 1368.00 with the same sentences, those of each position folded | 1 answer | 1 of 1 useful, 1 of 1 complete | development |
 
-The verdicts of entry 15, 20 December, live, by page and route ([Erhan's verdict, in German](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)). A line shows one value, text, sentence or notice of an answer:
+The verdicts of entry 15, 20 December, live, by page and route ([the author's verdict, in German](../evidence/2026-12-20-agent-live/README.md#erhans-urteil)). A line shows one value, text, sentence or notice of an answer:
 
 | Page | Route and model | Lines with a source supported | Lines that fit the question | Answers complete |
 |---|---|---|---|---|
@@ -1372,7 +1398,7 @@ The verdicts of entry 15, 20 December, live, by page and route ([Erhan's verdict
 | comparison arm | Claude, `claude-opus-5-5` | 16 of 16 | 14 of 18 | 1 of 2 |
 | comparison arm | local, `qwen3:4b-instruct-2507-q4_K_M` | 10 of 10 | 10 of 10 | 1 of 2 |
 
-On the product page these are two questions, each shown four times with the same content, so two different answers and not eight observations. The models there decided on further searches and on the order of sentences and wrote nothing. The next day, in entry 21, with 21 sentences approved on the sheet, Erhan found the answer on one of these two pairs, 4700.00 with 1368.00, incomplete. Both verdicts stand.
+On the product page these are two questions, each shown four times with the same content, so two different answers and not eight observations. The models there decided on further searches and on the order of sentences and wrote nothing. The next day, in entry 21, with 21 sentences approved on the sheet, the author found the answer on one of these two pairs, 4700.00 with 1368.00, incomplete. Both verdicts stand.
 
 What these verdicts do not show:
 
@@ -1385,7 +1411,7 @@ The answers themselves and what was corrected stand under [Answers of the produc
 
 ### Labels, search questions and the section reader
 
-Here Erhan's verdict is the reference against which code counts what a search or a model found. Entry 30 was not blinded, and its poor result is explained under [Section reader of the import](#section-reader-of-the-import).
+Here the author's verdict is the reference against which code counts what a search or a model found. Entry 30 was not blinded, and its poor result is explained under [Section reader of the import](#section-reader-of-the-import).
 
 | Entry | Date | What was rated | Extent | Result | Material |
 |---|---|---|---|---|---|
@@ -1395,24 +1421,24 @@ Here Erhan's verdict is the reference against which code counts what a search or
 | [35](../evidence/human-ratings.md#35-40-suchfragen-satz-a-24-dezember-2026) | 24 Dec | search questions and the sentences that answer them, set A | 40 questions with 70 evidence sentences | 28 drafts: 14 taken over, 14 made more precise; for 8 of the 28 the evidence sentences corrected | development |
 | [36](../evidence/human-ratings.md#36-39-suchfragen-satz-b-25-dezember-2026) | 25 Dec | search questions and the sentences that answer them, set B | 39 questions with 73 evidence sentences | 28 taken over, 11 reworded, 0 dropped; 36 answered in full, 3 not quite | development |
 
-Erhan checked all 132 labels in use for the LoRA experiment, 28 on 20 December and 104 on 22 and 23 December 2026: 111 confirmed, 18 corrected, 3 discarded ([what Erhan judged](../evidence/2026-12-23-z3-dataset-v2.md#what-erhan-judged); entries 18 and 29). The corrections of the two entries do not compare: in entry 18 a wrongly cut evidence passage counted as a correction, in entry 29 he marked the passage himself. Interim report 1 (4.1) had promised a check of at least 20 percent.
+The author checked all 132 labels in use for the LoRA experiment, 28 on 20 December and 104 on 22 and 23 December 2026: 111 confirmed, 18 corrected, 3 discarded ([what the author judged](../evidence/2026-12-23-z3-dataset-v2.md#what-erhan-judged); entries 18 and 29). The corrections of the two entries do not compare: in entry 18 a wrongly cut evidence passage counted as a correction, in entry 29 he marked the passage himself. Interim report 1 (4.1) had promised a check of at least 20 percent.
 
-The search questions of entries 35 and 36 are not the frozen questions of entry 5. A model drafted 28 questions of set A and all 39 of set B, and Erhan checked the drafts. The other 12 are worded with AI. He marked the evidence sentences of all of them himself.
+The search questions of entries 35 and 36 are not the frozen questions of entry 5. A model drafted 28 questions of set A and all 39 of set B, and the author checked the drafts. The other 12 are worded with AI. He marked the evidence sentences of all of them himself.
 
 ### Sources and reference values
 
 | Entry | Date | What was decided or read | Extent | Result | Material |
 |---|---|---|---|---|---|
-| [19](../evidence/human-ratings.md#19-zulassung-von-quellen-und-nutzungsrechte-6-19-und-20-dezember-2026) | 6, 19 and 20 Dec | sources and rights of use | 2 commentaries, 1 handbook, 1 archived page, 1 assessment | commentaries, handbook and archived page admitted; the texts assessed as not protected by copyright, which is no legal advice | sources |
+| [19](../evidence/human-ratings.md#19-zulassung-von-quellen-und-nutzungsrechte-6-19-und-20-dezember-2026) | 6, 19 and 20 Dec | sources and rights of use | 2 commentaries, 1 handbook, 1 archived page, 1 assessment | commentaries, handbook and archived page admitted; the Analysenliste and the commentaries assessed as not protected by copyright, which is no legal advice and does not cover the handbook | sources |
 | [20](../evidence/human-ratings.md#20-tarifwerte-von-470000-am-original-1-und-6-dezember-2026) | 1 and 6 Dec | the tariff values of 4700.00 at the original, and reference pictures | 1 position, 2 pictures | 21.6 to 16.6 tax points; 2 of 2 pictures released | product |
 
 ### Who rated, and what that means
 
-**One person who builds the system.** Erhan admitted the sources, released the questions and approved the sentences, and he judged the results. Where a judge model agrees with him, it agrees with one informed reader. The figures describe the cases that were read and carry over to no other question ([human ratings](../evidence/human-ratings.md), section "Grenzen, die für alle Einträge gelten").
+**One person who builds the system.** The author admitted the sources, released the questions and approved the sentences, and he judged the results. Where a judge model agrees with him, it agrees with one informed reader. The figures describe the cases that were read and carry over to no other question ([human ratings](../evidence/human-ratings.md), section "Grenzen, die für alle Einträge gelten").
 
 **A second person, for the answers of entry 45 only.** The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. Kappa is agreement beyond chance: 1 is full agreement, 0 is chance. By the reading fixed before the draw, the verdict on these answers clearly depends on the person. That is the main figure. Over all 40 ordinary answers that both rated it is 32 of 40 (0.64), and on the 20 answers of entry 44 alone 18 of 20 (0.82). The comparison does not say who is right or why the two differ, and it changes no earlier figure ([second rating, in German](../evidence/2026-12-26-second-rating/README.md#grenzen)).
 
-**The same person twice.** In entry 43 Erhan judged 32 statements of entry 14 again without knowing which ones came back: 23 verdicts were the same and 9 were different, where the rule fixed beforehand asked for 28 the same. All nine went from "partly" to "supported". The second sheet also showed more than the first: the whole page of the commentary could be opened, and the three verdicts were explained. The figures cannot separate the two, so they allow no conclusion about the person. By that rule, differences between judge models that are smaller than this are not interpreted. The first verdicts stay, the 35 of 71 among them ([40 sentences, in German](../evidence/2026-12-26-forty-sentences/README.md#grenzen)).
+**The same person twice.** In entry 43 the author judged 32 statements of entry 14 again without knowing which ones came back: 23 verdicts were the same and 9 were different, where the rule fixed beforehand asked for 28 the same. All nine went from "partly" to "supported". The second sheet also showed more than the first: the whole page of the commentary could be opened, and the three verdicts were explained. The figures cannot separate the two, so they allow no conclusion about the person. By that rule, differences between judge models that are smaller than this are not interpreted. The first verdicts stay, the 35 of 71 among them ([40 sentences, in German](../evidence/2026-12-26-forty-sentences/README.md#grenzen)).
 
 What so few cases and so few raters allow was also a topic of the author's research of 23 December 2026: the page [Research on the open problems, "What such small numbers allow"](../method/research-on-open-problems.md#3-what-such-small-numbers-allow) says what was decided and what stays open.
 
@@ -1430,46 +1456,40 @@ Three words say where an answer of a model comes from. Tests use the first two.
 | Replay | an answer that was recorded earlier is read again from a file, no model is called | the tests, and the stored runs, whose chip reads «gespeicherte Antwort (Wiedergabe)» (stored answer, replayed) |
 | Live | a real model is asked during the run | the measured runs on the evidence pages, never the offline tests |
 
-The API of the Change Analyst has no mock setting: it accepts only a local model or Claude. More on this is in chapter 8, "Mock, replay and live".
+The API of the Change Analyst has no mock setting: it accepts only a local model or Claude. More on this is in [chapter 8, "Mock, replay and live"](08-crosscutting-concepts.md#mock-replay-and-live).
 
 ### No model on the path of a tariff value
 
-Three small tests read the import statements of the code that serves tariff values. They fail as soon as one of these files imports one of five named libraries that call language models (`anthropic`, `openai`, `cohere`, `langchain`, `llama_index`). They come from the inherited base (commit 530f850) and are unchanged since.
+Three small tests of the inherited base (commit 530f850), unchanged since, guard this rule: [`services/ingestion/tests/test_determinism_boundary.py`](../../services/ingestion/tests/test_determinism_boundary.py), [`services/serving/tests/test_serving_boundary.py`](../../services/serving/tests/test_serving_boundary.py) and [`services/intelligence/tests/test_determinism_boundary.py`](../../services/intelligence/tests/test_determinism_boundary.py). They read the import statements of the code that serves tariff values and fail as soon as one of these files imports a library that calls a language model. [Chapter 2, "Constraints"](02-constraints-and-boundary.md#constraints) names them under the freeze line.
 
-| Test file | What it guards |
-|---|---|
-| `services/ingestion/tests/test_determinism_boundary.py` | the entry point and the storage code of the ingestion service |
-| `services/serving/tests/test_serving_boundary.py` | the whole package of the serving service, and which parts of the ingestion service it may import |
-| `services/intelligence/tests/test_determinism_boundary.py` | the code that evaluates tariff rules |
+Both file names are frozen in every folder: no coding agent may edit such a file, and the hook [`.claude/hooks/guard_frozen.sh`](../../.claude/hooks/guard_frozen.sh) blocks an edit made with the edit tools. The limit of these tests is that they read imports in the files they name. They do not watch a running system.
 
-Both file names are frozen in every folder: no coding agent may edit such a file, and the hook `.claude/hooks/guard_frozen.sh` blocks an edit made with the edit tools. The limit of these tests is that they read imports in the files they name. They do not watch a running system.
-
-The evidence answer of the product page has a test of its own kind. `tools/commentary_rag/test_evidence_route.py` replaces every way from the API to a model, a provider or a judge by one that fails the test, and then builds the answer and its simple search. If a model were needed, the test would fail.
+The evidence answer of the product page has a test of its own kind. [`tools/commentary_rag/test_evidence_route.py`](../../tools/commentary_rag/test_evidence_route.py) replaces every way from the API to a model, a provider or a judge by one that fails the test, and then builds the answer and its simple search. If a model were needed, the test would fail.
 
 ### The offline tests of the Python code
 
-The tests lie beside the code of the Change Analyst in `tools/commentary_rag/` and `tools/commentary_rag/z4/`, and in the folder `tests` of each service under `services/`. They need no key and reach no provider. The file `tools/commentary_rag/conftest.py` blocks network connections during each test, removes the keys of the judges and refuses any access to the folder with protected material. `tools/commentary_rag/test_socket_guard.py` checks that the block works.
+The tests lie beside the code of the Change Analyst in [`tools/commentary_rag/`](../../tools/commentary_rag/) and [`tools/commentary_rag/z4/`](../../tools/commentary_rag/z4/), and in the folder `tests` of each service under `services/`. They need no key and reach no provider. The file [`tools/commentary_rag/conftest.py`](../../tools/commentary_rag/conftest.py) blocks network connections during each test, removes the keys of the judges and refuses any access to the folder with protected material. [`tools/commentary_rag/test_socket_guard.py`](../../tools/commentary_rag/test_socket_guard.py) checks that the block works.
 
 **At the provider's HTTP boundary.** For the pilot and the agent loop the real client library of Anthropic runs in the test. Only the network behind it is replaced by prepared replies. So the test sees the request exactly as it would leave the machine, and the code has to cope with the replies a provider can send: a valid answer, one that was cut off, one that breaks the agreed format, an error, a timeout.
 
 | What is tested | How | Test files |
 |---|---|---|
-| Retrieval: keywords, vectors and their fusion | small invented texts whose ranking was worked out by hand; the figures of a recorded run are computed again from its stored rankings | `tools/commentary_rag/test_retrieval.py`, `tools/commentary_rag/test_evaluation.py` |
-| Agent loop: at most two searches, deadline, spending limit | prepared replies at the HTTP boundary, a clock the test can set, temporary ledgers | `tools/commentary_rag/test_evidence_agent.py`, `tools/commentary_rag/test_generation.py` |
-| Product page: the evidence answer | expected cards written from the official texts; all 174 changed positions built from recorded inputs | `tools/commentary_rag/test_evidence_answer.py`, `tools/commentary_rag/test_all_changed_positions.py` |
-| Product page: "Agent" and "Modell ordnet" | a prepared model returns false tariff sentences or a broken order; none of its words may reach the page, and an order may only move what is there | `tools/commentary_rag/test_agent_route.py`, `tools/commentary_rag/test_agent_search.py`, `tools/commentary_rag/test_evidence_order.py` |
-| Comparison arm: the release gate | judges with fixed verdicts; recorded runs and labelled statements sent through the gate again (replay) | `tools/commentary_rag/test_answer_gate.py`, `tools/commentary_rag/test_claim_verifier.py`, `tools/commentary_rag/test_second_check.py`, `tools/commentary_rag/test_gate_replay.py`, `tools/commentary_rag/test_second_check_replay.py` |
-| Stored runs | the twelve runs of 20 December 2026 read from their files while every way to a model fails | `tools/commentary_rag/test_stored_runs.py` |
-| Section reader of the import | a stand-in model and a generated PDF | `tools/commentary_rag/test_section_reader.py` |
-| Passage index | small generated PDFs, on SQLite, and on PostgreSQL only where a test server is named | `tools/commentary_rag/test_passage_index.py` |
-| LoRA experiment | the measures and the decision rule on invented sentences, and that the frozen files still have their recorded hashes | `tools/commentary_rag/test_extractor_metrics.py` |
-| Evaluation with frozen questions and its judges | invented documents, questions and verdicts; nothing from the protected set | `tools/commentary_rag/z4/test_z4_evaluation.py`, `tools/commentary_rag/z4/test_z4_books.py`, `tools/commentary_rag/z4/test_z5_typed.py` |
+| Retrieval: keywords, vectors and their fusion | small invented texts whose ranking was worked out by hand; the figures of a recorded run are computed again from its stored rankings | [`tools/commentary_rag/test_retrieval.py`](../../tools/commentary_rag/test_retrieval.py), [`tools/commentary_rag/test_evaluation.py`](../../tools/commentary_rag/test_evaluation.py) |
+| Agent loop: at most two searches, deadline, spending limit | prepared replies at the HTTP boundary, a clock the test can set, temporary ledgers | [`tools/commentary_rag/test_evidence_agent.py`](../../tools/commentary_rag/test_evidence_agent.py), [`tools/commentary_rag/test_generation.py`](../../tools/commentary_rag/test_generation.py) |
+| Product page: the evidence answer | expected cards written from the official texts; all 174 changed positions built from recorded inputs | [`tools/commentary_rag/test_evidence_answer.py`](../../tools/commentary_rag/test_evidence_answer.py), [`tools/commentary_rag/test_all_changed_positions.py`](../../tools/commentary_rag/test_all_changed_positions.py) |
+| Product page: "Agent" and "Modell ordnet" | a prepared model returns false tariff sentences or a broken order; none of its words may reach the page, and an order may only move what is there | [`tools/commentary_rag/test_agent_route.py`](../../tools/commentary_rag/test_agent_route.py), [`tools/commentary_rag/test_agent_search.py`](../../tools/commentary_rag/test_agent_search.py), [`tools/commentary_rag/test_evidence_order.py`](../../tools/commentary_rag/test_evidence_order.py) |
+| Comparison arm: the release gate | judges with fixed verdicts; recorded runs and labelled statements sent through the gate again (replay); the replay compares what a reader sees of each statement, not only whether it was released ([visible measure](../evidence/2026-12-18-visible-measure.md)) | [`tools/commentary_rag/test_answer_gate.py`](../../tools/commentary_rag/test_answer_gate.py), [`tools/commentary_rag/test_claim_verifier.py`](../../tools/commentary_rag/test_claim_verifier.py), [`tools/commentary_rag/test_second_check.py`](../../tools/commentary_rag/test_second_check.py), [`tools/commentary_rag/test_gate_replay.py`](../../tools/commentary_rag/test_gate_replay.py), [`tools/commentary_rag/test_second_check_replay.py`](../../tools/commentary_rag/test_second_check_replay.py) |
+| Stored runs | the twelve runs of 20 December 2026 read from their files while every way to a model fails | [`tools/commentary_rag/test_stored_runs.py`](../../tools/commentary_rag/test_stored_runs.py) |
+| Section reader of the import | a stand-in model and a generated PDF | [`tools/commentary_rag/test_section_reader.py`](../../tools/commentary_rag/test_section_reader.py) |
+| Passage index | small generated PDFs, on SQLite, and on PostgreSQL only where a test server is named | [`tools/commentary_rag/test_passage_index.py`](../../tools/commentary_rag/test_passage_index.py) |
+| LoRA experiment | the measures and the decision rule on invented sentences, and that the frozen files still have their recorded hashes | [`tools/commentary_rag/test_extractor_metrics.py`](../../tools/commentary_rag/test_extractor_metrics.py) |
+| Evaluation with frozen questions and its judges | invented documents, questions and verdicts; nothing from the protected set | [`tools/commentary_rag/z4/test_z4_evaluation.py`](../../tools/commentary_rag/z4/test_z4_evaluation.py), [`tools/commentary_rag/z4/test_z4_books.py`](../../tools/commentary_rag/z4/test_z4_books.py), [`tools/commentary_rag/z4/test_z5_typed.py`](../../tools/commentary_rag/z4/test_z5_typed.py) |
 
 ### The tests of the console
 
-- `apps/tarifguard/tests/unit/` tests single parts of the console, for example that the page accepts only the fixed texts of the evidence answer and shows an order by a model only if its content is the same as before.
-- `apps/tarifguard/e2e/` holds tests that open the console in a browser and click through it. The services behind it are two stand-ins, `apps/tarifguard/tests/mock-serving.mjs` and `apps/tarifguard/tests/mock-analyst.mjs`, so no model, no key and no network is needed. The second one answers from the files in `apps/tarifguard/tests/fixtures/`, which were recorded from runs of the real API or written by hand, and which say so.
-- `apps/tarifguard/e2e-live/` holds tests for an installation that runs with the real API and the original documents. They are started by hand. The workflow `.github/workflows/ci.yml` does not call them.
+- [`apps/tarifguard/tests/unit/`](../../apps/tarifguard/tests/unit/) tests single parts of the console, for example that the page accepts only the fixed texts of the evidence answer and shows an order by a model only if its content is the same as before.
+- [`apps/tarifguard/e2e/`](../../apps/tarifguard/e2e/) holds tests that open the console in a browser and click through it. The services behind it are two stand-ins, [`apps/tarifguard/tests/mock-serving.mjs`](../../apps/tarifguard/tests/mock-serving.mjs) and [`apps/tarifguard/tests/mock-analyst.mjs`](../../apps/tarifguard/tests/mock-analyst.mjs), so no model, no key and no network is needed. The second one answers from the files in [`apps/tarifguard/tests/fixtures/`](../../apps/tarifguard/tests/fixtures/), which were recorded from runs of the real API or written by hand, and which say so.
+- [`apps/tarifguard/e2e-live/`](../../apps/tarifguard/e2e-live/) holds tests for an installation that runs with the real API and the original documents. They are started by hand. The workflow [`.github/workflows/ci.yml`](../../.github/workflows/ci.yml) does not call them.
 
 ### What these tests do not show
 
@@ -1480,7 +1500,7 @@ The tests lie beside the code of the Change Analyst in `tools/commentary_rag/` a
 
 ## Changes since the interim reports
 
-The interim reports said what the project planned. The page [Changes since the interim reports](../method/changes-since-interim-reports.md) sets every commitment of the four reports that was changed, dropped or is still open beside what was delivered, with the reason, the effect on the conclusions and the evidence. Its state is 21 December 2026, with dated additions after that day. Where no reason was written down at the time, the row says so.
+The interim reports said what the project planned. The page [Changes since the interim reports](../method/changes-since-interim-reports.md) sets every commitment of the four reports that was changed, dropped or is still open beside what was delivered, with the reason, the effect on the conclusions and the evidence. Its state is 27 December 2026. Where no reason was written down at the time, the row says so.
 
 The table names the deviations a reader of this chapter has already met. Each row can be found on that page by its commitment. The row ID stands in the source text of the page.
 
@@ -1491,10 +1511,10 @@ The table names the deviations a reader of this chapter has already met. Each ro
 | Z-13 | 300 to 500 training records written by a teacher model | no teacher model: 132 labels derived by fixed rules from the comparison of the Excel lists; data set V2 keeps 129 of them | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 | Z-14 | at least 20 percent of the labels checked by hand | done late, and then for all: a sample of 28 on 20 December 2026, the other 104 on 22 and 23 December | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 | Z-15 | 50 held-out test records for the extractor | the test evaluation is written and frozen, but not run: no test result exists for the extractor | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
-| Z-18 | 30 held-out questions over at least 8 change families | 20 questions in 5 families, because the frozen split yields five test families that no development saw | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
+| Z-18 | 30 held-out questions over at least 8 change families | 20 questions in 5 families, because the frozen split yields five test families that no recorded development run had read | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 | Z-20 | variant C as the agent with a LoRA adapter | variant C ran with records of the regex arm, fixed text patterns in code, and not with a trained extractor | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 | Z-22 | at least 20 answers rated blind by two people | one human reference, the author's, and four model judges measured against it. A second person came late, on 26 December 2026: 14 of 20 verdicts are the same, Cohen's kappa 0.45 | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
-| Z-32 | a model judge only after it was compared with human ratings | the source check of the comparison arm uses `luna`, which missed the threshold of Z4. On the local route the second check fails one of its rules and stays switched on by Erhan's decision | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
+| Z-32 | a model judge only after it was compared with human ratings | the source check of the comparison arm uses `luna`, which missed the threshold of Z4. On the local route the second check fails one of its rules and stays switched on by the author's decision | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 | X-03 | three conditions before the agent becomes the default | two of the three were done on 21 December 2026, and the agent skipped no unnecessary search. Simple search stays the default | [table of commitments](../method/changes-since-interim-reports.md#commitments-and-what-was-delivered) |
 
 On row Z-22: The judges are measured against the author's ratings. A specialist with tariff experience rated the same 20 answers blind: 14 of 20 verdicts are the same, Cohen's kappa 0.45. Kappa is agreement beyond what chance alone would give.
@@ -1526,6 +1546,7 @@ Evidence pages, by date (titles as on the pages, German where the page is German
 - [Change Analyst, local model: the documented link stated in the facts, and a one-token count request](../evidence/2026-12-14-local-answer-input.md)
 - [Change Analyst: passages that match the original](../evidence/2026-12-15-passages.md)
 - [Change Analyst: the second judge on Erhan's two sheets](../evidence/2026-12-17-judge-v2-evaluation.md)
+- [2026-12-18: the decision regression measures what a reader sees (review of `352d7ce`: F12, F13, F18)](../evidence/2026-12-18-visible-measure.md)
 - [2026-12-20: Agent live, gemessener Modellweg und Reihenfolge des Modells (PR #224)](../evidence/2026-12-20-agent-live/README.md)
 - [Publication dates from the BAG page: every indexed document dated, and the date filter measured](../evidence/2026-12-20-index-dates.md)
 - [The handbook in the passage index: publication dates, date filters, and what the handbook changes on the dev cases](../evidence/2026-12-20-index-handbook.md)
@@ -1552,11 +1573,12 @@ Evidence pages, by date (titles as on the pages, German where the page is German
 - [Do the product's checks accept a sentence whose meaning is reversed?](../evidence/2026-12-26-reversed-meaning.md)
 - [Zweite Beurteilung: eine Fachperson und der Autor im Vergleich](../evidence/2026-12-26-second-rating/README.md)
 - [27. Dezember 2026 · Nach «Fragen» steht das Ergebnis im Fenster](../evidence/2026-12-27-plain-console.md)
+- [Does an instruction inside a BAG passage steer the product's models?](../evidence/2026-12-27-planted-instructions.md)
 - [Erhans Bewertungen, Prüfungen und Freigaben](../evidence/human-ratings.md), the inventory of every human rating
 
 Method pages: [Changes since the interim reports](../method/changes-since-interim-reports.md), [Research on the open problems](../method/research-on-open-problems.md).
 
-Files outside the documentation: `notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb` (tokens, time and cost), `tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json` (freeze record of the 20 questions), `tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json` (LoRA, data set V2), `tools/measurement_charts.py` (draws the eight charts from the evidence files).
+Files outside the documentation: [`notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb`](../../notebooks/z6-change-analyst/TarifHub_ChangeAnalyst_Z6.ipynb) (tokens, time and cost), [`tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json`](../../tools/commentary_rag/results/2026-12-08-z4-primary-v1.freeze.json) (freeze record of the 20 questions), [`tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json`](../../tools/commentary_rag/results/2026-12-23-z3-dataset-v2/report.json) (LoRA, data set V2), [`tools/measurement_charts.py`](../../tools/measurement_charts.py) (draws the eight charts from the evidence files).
 
 Outside sources. Each stands for the one sentence it is quoted beside and for nothing else, and none is a measurement of this project:
 
@@ -1565,3 +1587,9 @@ Outside sources. Each stands for the one sentence it is quoted beside and for no
 - Sebastian Raschka, "Practical Tips for Finetuning LLMs Using LoRA (Low-Rank Adaptation)", 19 November 2023, [magazine.sebastianraschka.com](https://magazine.sebastianraschka.com/p/practical-tips-for-finetuning-llms), question 3.
 - Bharani Subramaniam and Martin Fowler, "Emerging Patterns in Building GenAI Products", 25 February 2025, [martinfowler.com](https://martinfowler.com/articles/gen-ai-patterns/), a report of experience.
 - Nir Diamant, [RAG_Techniques](https://github.com/NirDiamant/RAG_Techniques) on GitHub, notebook "End-to-End RAG Evaluation", file evaluation/end-2-end_rag_evaluation.ipynb at commit 2fd7bd0.
+
+<!-- page-navigation-end:start -->
+
+Previous: [9. Architecture decisions](09-architecture-decisions.md) · [Contents](../index.md) · Next: [11. Risks, limits and technical debt](11-risks-and-limits.md)
+
+<!-- page-navigation-end:end -->

@@ -48,7 +48,7 @@ Alle sechs Zeilen gehören zu 4700.00 und waren vorher nicht auf dem Bogen.
 | Z42 | 5 | «Gleichzeitig läuft das Projekt transAL-2, …» | Folge | e, Satz von Z02 | `9f0ee0babebb81e6` |
 
 Erhans Begründungen stehen im Wortlaut in den
-[Prüfnotizen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md#erganzung-vom-23-dezember-2026). Die Abweichung, die er bei
+[Prüfnotizen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md#ergänzung-vom-23-dezember-2026). Die Abweichung, die er bei
 Z40 nennt, ist der Trennstrich am Zeilenende: Die gespeicherte Passage hat ihn verloren, das Original druckt «Vitamin-D-Analysen».
 
 | Stand des Bogens | Zeilen | Freigegeben | Nicht zeigen | Offen | Gesperrt |
@@ -131,7 +131,7 @@ der Befund besteht trotzdem.
 - **Der Satz zu transAL-2 (Z42) spricht von allen Positionen der Liste ausser den Schnellen Analysen.** Er nennt weder 4700.00 noch
   einen Termin. Die Verbindung zeigt nur die Abschnittsbrücke, und die Antwort sagt das.
 - **Die Zählung kennt keine Einzahl.** Beim Paar 1012.00 und 1745.00 steht «1 Sätze im Freigabebogen». Nachtrag vom 23. Dezember,
-  später am Tag: Dort steht jetzt [«1 Satz im Freigabebogen»](2026-12-23-section-2-5.md#was-sich-geandert-hat).
+  später am Tag: Dort steht jetzt [«1 Satz im Freigabebogen»](2026-12-23-section-2-5.md#was-sich-geändert-hat).
 
 ## Frühere Messungen und gespeicherte Läufe
 

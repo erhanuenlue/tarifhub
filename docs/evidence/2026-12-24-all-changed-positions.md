@@ -27,7 +27,7 @@ Erhan is the only rater and the author of the system. He answered two sheets on 
 | `nachtrag-98f72ff3d420` | 19:50 | 8 | 8 | 0 | 0 |
 
 The supplement settles the five questions without a «ja». His remarks to them stand word for word in
-[his ratings, entries 32 and 33](human-ratings.md#32-freigabebogen-fur-170-positionen-24-dezember-2026). Only «ja» allows a text. F05 kept its «nein», so
+[his ratings, entries 32 and 33](human-ratings.md#32-freigabebogen-für-170-positionen-24-dezember-2026). Only «ja» allows a text. F05 kept its «nein», so
 that sentence appears nowhere.
 
 `scripts/build_approvals.py` turns the two sheets into `approvals.json`: one row per position and sentence.

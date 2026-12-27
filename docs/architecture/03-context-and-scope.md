@@ -1,5 +1,11 @@
 # Context and scope
 
+<!-- page-navigation-top:start -->
+
+Previous: [2. Constraints and inherited base](02-constraints-and-boundary.md) · [Contents](../index.md) · Next: [4. Solution strategy](04-solution-strategy.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter says who uses the Change Analyst, what it exchanges with whom, and where it stops. It names every neighbour outside the application and, for each step in which a model takes part, what leaves the machine. Where the parts run is told in the [deployment view](07-deployment-view.md).
 
 ## Users and neighbours
@@ -13,7 +19,9 @@ Two kinds of people use it:
 
 The drawing shows the Change Analyst between its users, the BAG, the model providers and the two parts of the inherited base it uses.
 
-<!-- drawing: context -->
+![The Change Analyst explains, it sets no tariff value](../diagrams/context.svg)
+
+*The Change Analyst between its reader, its author, the sources of the Swiss Federal Office of Public Health (BAG) and the model providers of both routes, on the records and the console of the inherited base. Two things stay outside: setting tariff values and legal advice. State of 27 December 2026.*
 
 | Neighbour | What the Change Analyst gets from it | What it gives to it |
 |---|---|---|
@@ -39,7 +47,7 @@ For each edition the BAG publishes several documents. They do different work:
 | Commentary | the BAG's explanation of the changes of an edition | 1 January 2026, 1 July 2026 | quotes its sentences, searches its passages |
 | Handbook, version 2.0 | the BAG's handbook on the list | belongs to no edition | checks its SHA-256 only and reads no text of it |
 
-**A manifest dates and pins these files.** The names of the BAG files carry no date a program could rely on. So the manifest `data/manifests/bag-al.json` lists each document under the effective date of its edition, with its path, its SHA-256 and its BAG address ([ADR-021](../adr/021-al-manifest-import.md)). A file with other bytes is refused. An edition is therefore known by the manifest and never by a file name.
+**A manifest dates and pins these files.** The names of the BAG files carry no date a program could rely on. So the manifest [`data/manifests/bag-al.json`](../../data/manifests/bag-al.json) lists each document under the effective date of its edition, with its path, its SHA-256 and its BAG address ([ADR-021](../adr/021-al-manifest-import.md)). A file with other bytes is refused. An edition is therefore known by the manifest and never by a file name.
 
 **Eight originals are pinned, and the product reads seven of them.** The eighth is the handbook 2.0. It may be absent, because nothing in the product reads it; if a file lies at its path, its hash is still checked. The originals are not committed to the repository on GitHub. How they reach the machine stands in the [deployment view](07-deployment-view.md#first-start-and-bag-originals).
 
@@ -53,7 +61,7 @@ For each edition the BAG publishes several documents. They do different work:
 
 There are two routes for the answering model, and the server decides which one runs. The browser cannot choose it ([ADR-030](../adr/030-change-analyst-api.md)).
 
-- **The Claude route is the main path of the live demo.** It calls the Claude API with `claude-opus-5-5`, by Erhan's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026).
+- **The Claude route is the main path of the live demo.** It calls the Claude API with `claude-opus-5-5`, by the author's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026).
 - **The local route is the default of the software.** It asks a model in Ollama on the same machine. The software starts on it when nothing is set, because it needs no key.
 
 This says which route is used where. It does not say that one of them answers better: the planned reference run with Claude is not recorded ([ADR-033](../adr/033-local-models.md)).
@@ -77,11 +85,11 @@ Three things follow from it:
 - **The Claude route still needs Ollama.** The section reader of the import always asks the local model ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)).
 - **The passages are public text of the BAG.** The judges get neither the question nor the brief nor the records.
 
-The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
+The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. The judges are set in [`tools/commentary_rag/claim_verifier.json`](../../tools/commentary_rag/claim_verifier.json), the model of the second check in [`tools/commentary_rag/judge_v2.json`](../../tools/commentary_rag/judge_v2.json). What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
 
 **The search model stays local.** The model e5, which turns text into vectors for the search, runs inside the API and sends nothing.
 
-**The judges of the evaluation are not part of the application.** Four model judges scored the answers in the protected run of goal Z4: `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna` and `typesafe/jev-1.14.0` ([ADR-036](../adr/036-evaluation-data-and-judges.md)). They belong to the evaluation runs, which no page of the console starts. What they were measured against, and with what result, stands in chapter 10, "Frozen questions and model judges".
+**The judges of the evaluation are not part of the application.** Four model judges scored the answers in the protected run of goal Z4: `openai/gpt-6.2-astra`, `gemini/gemini-4-carbon`, `openai/gpt-6-luna` and `typesafe/jev-1.14.0` ([ADR-036](../adr/036-evaluation-data-and-judges.md)). They belong to the evaluation runs, which no page of the console starts. What they were measured against, and with what result, stands in [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges).
 
 ## Interfaces
 
@@ -99,7 +107,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 **The console's proxy route.** The browser never talks to the API of the Change Analyst directly. The console offers `/api/analyst/…`, which forwards a fixed set of paths to the address in `ANALYST_BASE_URL` and relays the answer. It computes nothing. A POST is accepted only from a page of this console itself (`apps/tarifguard/app/api/analyst/[...path]/route.ts`).
 
-**The API.** All routes stand below `/api/v1` in `tools/commentary_rag/analyst_api.py`. The last column says what a request leaves behind.
+**The API.** All routes stand below `/api/v1` in [`tools/commentary_rag/analyst_api.py`](../../tools/commentary_rag/analyst_api.py). The last column says what a request leaves behind.
 
 | Method | Path | What it gives | What it writes |
 |---|---|---|---|
@@ -128,7 +136,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 **Refusals.** Every refusal of the API is a problem in the form of RFC 7807, with a status, a title and a reason. Three examples: an original whose bytes no longer match its hash gives 409 «Quelle weicht ab»; an edition the holdout lock holds back gives 409 «Fassung gesperrt»; the Claude route without a key or with a limit of 0 gives 503 «Claude nicht freigegeben».
 
-**Files as an interface.** The manifests in `data/manifests/` are the contract with the BAG sources. The approvals files are the contract between Erhan and the product page: a commentary sentence without an approval there is not shown. Both are committed, so a change to them is visible in the history.
+**Files as an interface.** The manifests in [`data/manifests/`](../../data/manifests/) are the contract with the BAG sources. The approvals files are the contract between the author and the product page: a commentary sentence without an approval there is not shown. Both are committed, so a change to them is visible in the history.
 
 **Traces.** The API sends traces only when `OTEL_EXPORTER_OTLP_ENDPOINT` names an endpoint. What they hold is told in [chapter 8](08-crosscutting-concepts.md#tracing).
 
@@ -152,3 +160,9 @@ No page takes a question in free text. The fields take position numbers or filte
 - [Change Analyst: commands](../agents/change-analyst.md) and [environment variables](../agents/environment.md)
 - [Where the BAG's Excel file and its PDF differ](../evidence/2026-12-25-list-notices.md)
 - [Usage rights of the BAG texts](../evidence/2026-12-03-z3-change-extractor.md#usage-rights-of-the-bag-texts)
+
+<!-- page-navigation-end:start -->
+
+Previous: [2. Constraints and inherited base](02-constraints-and-boundary.md) · [Contents](../index.md) · Next: [4. Solution strategy](04-solution-strategy.md)
+
+<!-- page-navigation-end:end -->

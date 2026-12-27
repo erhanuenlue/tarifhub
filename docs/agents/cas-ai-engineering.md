@@ -87,7 +87,7 @@ Which files came, changed or went per folder: [`ABGRENZUNG.md`](../../ABGRENZUNG
   code ([offline evidence](../evidence/2026-11-25-phase4-coverage-decision-offline.md),
   [books](../evidence/2026-11-26-phase4-repetition-books-offline.md)). One live repetition on 2026-11-29 (19 cases,
   USD 11.78): B, C and D each solved 18 of 19, the primary outcome is not established, closed as exploratory
-  (chapter 10 of the architecture documentation).
+  ([chapter 10 of the architecture documentation](../architecture/10-quality-and-evaluation.md#phase-4-extension)).
 - Change Analyst: [change brief](../evidence/2026-11-30-change-brief.md),
   [both answer paths in the console, live](../evidence/2026-12-20-agent-live/README.md),
   [edition import, natively](../evidence/2026-12-13-demo-claude-runs.md#environment),

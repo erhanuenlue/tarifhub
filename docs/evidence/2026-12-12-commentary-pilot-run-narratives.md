@@ -121,7 +121,7 @@ Phase 4 for this case set on
 2026-11-29: ADR-027 stays proposed, and no further runs or budget go to D. Aggregates only; the
 rating tallies, the search-measure counts and the case-level results stay local. Details under
 "Phase 4" below and in
-chapter 10 of the architecture documentation.
+[chapter 10 of the architecture documentation](../architecture/10-quality-and-evaluation.md#phase-4-extension).
 
 ## Change Analyst API (ADR-030): the brief in the browser
 
@@ -265,7 +265,7 @@ cell aborted; every C and D cell made at most two calls and one search, and all 
 checks passed. The scorer found the repetition complete with no trace anomaly. Both outputs are
 committed (`676c7d3`), so the ledger in Git is the source to restore a lost working copy from. The
 blinded review and its outcome are summarised at the top of this README and in
-chapter 10 of the architecture documentation;
+[chapter 10 of the architecture documentation](../architecture/10-quality-and-evaluation.md#phase-4-extension);
 the review packet, the blinding key, the ratings and the case-level scoring stay local. No further
 Phase 4 run is authorised.
 

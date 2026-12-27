@@ -26,7 +26,7 @@ The agent gets exactly one tool, `search_commentary` (`tools/commentary_rag/evid
 - **Settling error responses at zero, as Phase 2 does**: an error response reports no usage, and the agent counts only validated usage as cost, so it keeps the reservation instead.
 
 ## Consequences
-- (+) Every bound, refusal and protocol rule is enforced and tested offline: the tool at its own seam, the loop at the provider's HTTP boundary with the real client, a fake key and a controllable clock (the test strategy in the architecture documentation).
+- (+) Every bound, refusal and protocol rule is enforced and tested offline: the tool at its own seam, the loop at the provider's HTTP boundary with the real client, a fake key and a controllable clock ([the test strategy in the architecture documentation](../architecture/10-quality-and-evaluation.md#how-the-ai-parts-are-tested)).
 - (+) A passage's instruction-like text reaches the model only as escaped data; offline this shows containment, not how a real model responds to it.
 - (-) The passage budget equals a fixed Top-10 context in maximum distinct-passage count only, not in token volume, compute or cost; each search the agent makes adds a model call (it may also answer without searching, in one call).
 - (-) The deadline is cooperative, not a hard wall-clock limit: a check cannot interrupt a request already sent or a search in progress, and the HTTP client's timeouts bound each phase of a request rather than the whole, so a question can overrun its budget by the operation in progress. Stronger cancellation is open.

@@ -1,5 +1,11 @@
 # Building block view
 
+<!-- page-navigation-top:start -->
+
+Previous: [4. Solution strategy](04-solution-strategy.md) · [Contents](../index.md) · Next: [6. Runtime view](06-runtime-view.md)
+
+<!-- page-navigation-top:end -->
+
 This chapter names the parts of the project work, says what each one does and where its code stands. It starts with the whole, then opens the two pages that answer a question, the import, the API, the stores and the experiments that stand apart, and ends with a map of every module of the commentary tool. How an answer comes about step by step stands in [chapter 6](06-runtime-view.md), the reasons for the decisions in [chapter 4](04-solution-strategy.md).
 
 ## Overview
@@ -8,15 +14,17 @@ The Swiss list of laboratory analyses, the Analysenliste, appears in dated editi
 
 | Part of the project work | Where | What it does | Which part of the inherited base it uses |
 |---|---|---|---|
-| Commentary tool | `tools/commentary_rag/` | the whole Change Analyst outside the services: search, change brief, both ways to an answer, edition import, API, evaluation | the tariff store with its frozen records, and the embedding step |
-| Dated import and edition comparison | `services/ingestion/src/tarifhub_ingest/ingestion/manifest.py` and `edition_comparison.py` | brings dated editions into the tariff store and compares two of them by code | they are project work inside a service of the inherited base |
-| Console pages | `apps/tarifguard/app/change-analyst/` | the product page, the comparison page and the stored runs | the console TarifGuard around them |
-| Manifests | `data/manifests/` | date each edition and pin each original by SHA-256 | none |
-| Notebook | `notebooks/z6-change-analyst/` | the executed notebook on cost, tokens, latency and traces, which reads recorded files and calls no model | none |
+| Commentary tool | [`tools/commentary_rag/`](../../tools/commentary_rag/) | the whole Change Analyst outside the services: search, change brief, both ways to an answer, edition import, API, evaluation | the tariff store with its frozen records, and the embedding step |
+| Dated import and edition comparison | [`services/ingestion/src/tarifhub_ingest/ingestion/manifest.py`](../../services/ingestion/src/tarifhub_ingest/ingestion/manifest.py) and `edition_comparison.py` | brings dated editions into the tariff store and compares two of them by code | they are project work inside a service of the inherited base |
+| Console pages | [`apps/tarifguard/app/change-analyst/`](../../apps/tarifguard/app/change-analyst/) | the product page, the comparison page and the stored runs | the console TarifGuard around them |
+| Manifests | [`data/manifests/`](../../data/manifests/) | date each edition and pin each original by SHA-256 | none |
+| Notebook | [`notebooks/z6-change-analyst/`](../../notebooks/z6-change-analyst/) | the executed notebook on cost, tokens, latency and traces, which reads recorded files and calls no model | none |
 
 The drawing shows these parts and the inherited base beside them.
 
-<!-- drawing: project-overview -->
+![Code builds the product page, models run where marked](../diagrams/project-overview.svg)
+
+*The parts of the project work from the sources of the Swiss Federal Office of Public Health (BAG) to the product page and the comparison page, with every place where a model runs in the application. The inherited base is one box, and the LoRA experiment stands outside both pages. State of 27 December 2026.*
 
 Two directions matter when you read the code:
 
@@ -44,9 +52,9 @@ The product page shows the evidence answer (in German «Belegantwort»). Code bu
 | Module | What it does | What it serves |
 |---|---|---|
 | `evidence_cut.py` | Cuts the commentary into sentences and keeps each one as data: document, edition, section, page, place in the passage and SHA-256. Where a cut is not certain, it says why, and the sentence is not offered for approval. | the approval sheet and the answer |
-| `approval_sheet.py` | Writes the approval sheet («Freigabebogen») from stored data, without a model, and reads Erhan's ticks back into the first approvals file. | [the first approvals file](../evidence/2026-12-20-evidence-answer/approvals.json) |
+| `approval_sheet.py` | Writes the approval sheet («Freigabebogen») from stored data, without a model, and reads the author's ticks back into the first approvals file. | [the first approvals file](../evidence/2026-12-20-evidence-answer/approvals.json) |
 | `evidence_answer.py` | Builds the answer: tax points, official texts before and after, approved sentences under their roles, fixed notices, and the statements in a fixed form at the top. It joins the two approvals files and checks for every answer that each approval and each link between a sentence and a position still holds. | `POST /api/v1/evidence-answers` |
-| `evidence_forms.py` | Decides which short form a change has and holds the wording Erhan approved for it. A form fits the change exactly or not at all. | the list «Auf einen Blick» at the top of the answer |
+| `evidence_forms.py` | Decides which short form a change has and holds the wording the author approved for it. A form fits the change exactly or not at all. | the list «Auf einen Blick» at the top of the answer |
 | `evidence_questions.py` | Lists the changed positions of the stored comparison, grouped by what changed. | `GET /api/v1/comparisons/{key}/questions` |
 | `evidence_coverage.py` | Walks through the commentary on its own and reports each place that an answer leaves out without a decision or a written reason. It shares no list with the answers and runs in the tests, not when a user asks. | the test suite |
 
@@ -74,7 +82,7 @@ Three things stand next to an evidence answer since 25 December 2026. Code makes
 |---|---|---|---|
 | **A notice where the two files of the list differ.** The BAG publishes the list as a workbook and as a PDF. Where they word a position differently, both texts stand there with their places. The page does not decide which file is right. One general change of the list stands below the list of positions. | `list_check.py` | `GET /api/v1/comparisons/{key}/list-check` | `ListNotices.tsx`, `GeneralChangeView.tsx` |
 | **The look-up of any position number.** For a number that is not among the changed ones, the page says what the four files of both editions prove, for example that the position is unchanged, or that no file holds it. | `list_check.py`, the same module | the same route | `NumberLookup.tsx` |
-| **Reading notes.** At 14 positions a short note says what a quoted sentence refers to where the answer does not show it. Erhan approved the texts. They live in `reading_notes.json`. | `reading_notes.py` | `GET /api/v1/comparisons/{key}/reading-notes` | `ReadingNotesView.tsx` |
+| **Reading notes.** At 14 positions and in one pair a short note says what a quoted sentence refers to where the answer does not show it. The author approved the texts. They live in `reading_notes.json`. | `reading_notes.py` | `GET /api/v1/comparisons/{key}/reading-notes` | `ReadingNotesView.tsx` |
 
 ## Comparison arm
 
@@ -96,8 +104,8 @@ A statement of the model reaches the reader only through one function, `gate` in
 | Step | Module | What it decides |
 |---|---|---|
 | 1. Confirmation by code | `brief_confirmation.py` | Whether each sentence of the statement has one of a few fixed forms and repeats only facts of the change brief that were checked at the amendment. Such a statement counts as confirmed by code, unless a later step objects. |
-| 2. Code checks | `verify` in `product_evidence.py` | Withholds a statement that conflicts with the brief, for example a wrong tax-point step or the denial of a checked change. |
-| 3. Source check | `claim_verifier.py` | Model judges read each remaining statement beside the passages it cites. Every judge has to support it, unless code has confirmed it. A judge that contradicts withholds it in both cases. |
+| 2. Code checks | `verify` in `product_evidence.py` | Withholds a statement that conflicts with the brief, for example a wrong tax-point step or the denial of a checked change. It also withholds, without any conflict, a statement whose tax-point step or date it cannot assign to one position and edition (kind `uncheckable`). |
+| 3. Source check | `claim_verifier.py` | Model judges read each remaining statement beside the passages it cites; a statement that cites nothing is read with all passages the model was given. Every judge has to support it, unless code has confirmed it. A judge that contradicts withholds it in both cases. |
 | 4. Place | `_placed` in `answer_gate.py` | A statement needs a place the reader can open: passages the model received, or the rows of the amendment. |
 | 5. Number guard | `number_guard.py` | Every number, date and position number has to be printed where the reader is sent. What the header of a passage says (edition, title, page, section) does not count, with one narrow exception for a section number. |
 | 6. Second check | `second_check.py`, with the judge of `judge_v2.py` | One stronger model reads each statement that would be shown on the judges' word (variant V1b). It can only withhold. |
@@ -117,7 +125,7 @@ The gate fails closed: without a key for the judges, or when every judge fails, 
 
 ### In the ingestion service
 
-Two modules of `services/ingestion/` bring dated editions in and compare them. The comparison calls no model. When the Change Analyst starts an import, it runs without `ANTHROPIC_API_KEY` and with the stub embedder, so the AI step of the import pipeline (part of the inherited base) cannot run.
+Two modules of [`services/ingestion/`](../../services/ingestion/) bring dated editions in and compare them. The comparison calls no model. When the Change Analyst starts an import, it runs without `ANTHROPIC_API_KEY` and with the stub embedder, so the AI step of the import pipeline (part of the inherited base) cannot run.
 
 - **`import_manifest` in `manifest.py`** reads a manifest, checks each listed file by its SHA-256 (only the handbook may be absent) and imports the editions, the oldest first, in one transaction: all of them or none. Only the workbook of an edition enters the tariff store ([ADR-021](../adr/021-al-manifest-import.md)).
 - **`compare_editions` in `edition_comparison.py`** compares two stored editions and only reads. It refuses when a stored edition does not equal its checked workbook, so a half-finished import cannot look like removed positions ([ADR-023](../adr/023-al-edition-comparison.md)).
@@ -134,7 +142,7 @@ Two modules of `services/ingestion/` bring dated editions in and compare them. T
 
 Without a setting of your own, the section reader asks `qwen3:4b-instruct-2507-q4_K_M`, on the local route and on the Claude route. The other model steps of the local route changed to `qwen3.5:9b-q4_K_M` on 24 December 2026. The section reader kept its model, because the model's name is part of the key of the stored comparison to which the approvals are bound ([ADR-035](../adr/035-edition-import-section-reading.md), last note).
 
-What the section reader links appears only on the comparison page. The evidence answer does not use it. Measured against Erhan's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in chapter 10, "Section reader of the import".
+What the section reader links appears only on the comparison page. The evidence answer does not use it. Measured against the author's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
 
 ## API and console
 
@@ -158,11 +166,11 @@ What the section reader links appears only on the comparison page. The evidence 
 
 ### The console pages
 
-| Page | What it shows | Main components in `apps/tarifguard/components/analyst/` |
+| Page | What it shows | Main components in [`apps/tarifguard/components/analyst/`](../../apps/tarifguard/components/analyst/) |
 |---|---|---|
 | `/change-analyst` | the product page with the evidence answer | `QuestionPicker.tsx`, `WhoWrites.tsx`, `EvidenceAnswerView.tsx`, `AgentSearchView.tsx`, `OrderView.tsx`, `ReadingNotesView.tsx`, `ListNotices.tsx`, `NumberLookup.tsx` |
 | `/change-analyst/vergleichsarm` | the comparison page: import, stored comparison, brief, reasons and the answer a model writes | `ImportPanel.tsx`, `ComparisonOverview.tsx`, `PositionCard.tsx`, `ReasonPanel.tsx`, `AskWith.tsx`, `QuestionEvidence.tsx`, `AgentPanel.tsx`, `WhyPanel.tsx`, `SourceViewer.tsx` |
-| `/change-analyst/gespeichert` | the list of the stored runs | the page itself, `apps/tarifguard/app/change-analyst/gespeichert/page.tsx` |
+| `/change-analyst/gespeichert` | the list of the stored runs | the page itself, [`apps/tarifguard/app/change-analyst/gespeichert/page.tsx`](../../apps/tarifguard/app/change-analyst/gespeichert/page.tsx) |
 | `/change-analyst/gespeichert/{cell}` and `/change-analyst/vergleichsarm/gespeichert/{cell}` | one stored run of the product page or of the comparison arm | `StoredRunView.tsx` |
 
 What a model decided or wrote stands on a marked surface of its own, apart from official values and quoted sentences.
@@ -185,7 +193,7 @@ Route C starts the console with recorded or hand-written answers instead of the 
 | Store | Module | What it holds |
 |---|---|---|
 | Tariff store | part of the inherited base | the frozen records of the imported editions; the Change Analyst reads them, and only the import adds some |
-| Analyst store | `analyst_store.py` | import jobs, section readings, model calls of the import, stored comparisons and a brief for each affected position. Readings, model calls, comparisons and briefs are written once under their key, so a second import of unchanged files adds none of them; each import adds its own job. A comparison whose reading failed is replaced by a later successful one. |
+| Analyst store | `analyst_store.py` | import jobs, section readings, model calls of the import, stored comparisons and a brief for each affected position. Readings, model calls, comparisons and briefs are written once under their key, so after a complete import a second import of unchanged files adds none of them; each import adds its own job. A section whose reading failed is not kept and is read again, and a comparison whose reading failed is replaced by a later successful one. |
 | Product index | `product_index.py`, on the code of `passage_index.py` | the passages of the commentaries on the imported editions, with their vectors. Both ways to an answer search here when a stored comparison is asked about. |
 | Development index of goal Z1 | `passage_index.py` | the passages of the BAG commentaries from 2021 on and of the handbook, for measuring the search. The product does not read it. |
 
@@ -200,26 +208,26 @@ Where the files lie and which variables name them stands in [chapter 7](07-deplo
 
 A manifest is a tracked JSON file. The originals it pins are not committed to the repository on GitHub.
 
-| File or folder in `data/manifests/` | What it pins |
+| File or folder in [`data/manifests/`](../../data/manifests/) | What it pins |
 |---|---|
 | `bag-al.json` | the manifest of the product: the editions of 1 January 2026 and 1 July 2026 with their documents, and the handbook |
 | `bag-al-start.json` | the start of an installation: the edition of 1 January 2026 and the handbook, so that the second edition can be imported from the browser |
 | `bag-al-commentaries-2026.json` | the checked records that admit the two commentaries of 2026 to the product |
 | `bag-al-2024-2025.json` | four earlier editions, each with its workbook and commentary |
 | `bag-al-commentaries-2021-2023.json` | ten earlier commentaries |
-| `data/manifests/index-dates/` | the publication dates for the development index, with the record of the BAG page they come from |
+| [`data/manifests/index-dates/`](../../data/manifests/index-dates/) | the publication dates for the development index, with the record of the BAG page they come from |
 | `bag-al-2027.json` | pinned test material of the evaluation, not imported ([ADR-036](../adr/036-evaluation-data-and-judges.md)) |
 
 ### Approvals files
 
-Two files hold what Erhan approved, and the API reads both together:
+Two files hold what the author approved, and the API reads both together:
 
 - [The first approvals file](../evidence/2026-12-20-evidence-answer/approvals.json) for the four positions and two pairs of the prepared questions ([evidence answer, in German](../evidence/2026-12-20-evidence-answer.md)).
 - [The second approvals file](../evidence/2026-12-25-second-round-fixes/approvals.json) for the other changed positions, two rows that replace earlier ones, and the forms at the top of the answers. The API accepts this file only with the SHA-256 written in its code ([second round](../evidence/2026-12-25-second-round-fixes.md)).
 
 ### Books and run records
 
-- **Books.** Each route has its own ledger, `analyst-claude-ledger.jsonl` or `analyst-local-ledger.jsonl`, and beside it one for each model step of the product page. The research runs have ledgers of their own in `tools/commentary_rag/results/`, which the product never touches. The rules, and what no ledger holds, stand in [chapter 8](08-crosscutting-concepts.md#books-and-spending-protection).
+- **Books.** Each route has its own ledger, `analyst-claude-ledger.jsonl` or `analyst-local-ledger.jsonl`, and beside it one for each model step of the product page. The research runs have ledgers of their own in [`tools/commentary_rag/results/`](../../tools/commentary_rag/results/), which the product never touches. The rules, and what no ledger holds, stand in [chapter 8](08-crosscutting-concepts.md#books-and-spending-protection).
 - **Run records.** Each brief and each answer of the comparison arm writes one JSON file under its run ID. For an answer it also keeps the statements that were withheld.
 
 ## Experiment outside the answer path
@@ -232,17 +240,17 @@ The change extractor asked whether a small local model, trained further with LoR
 - The modules `extractor_*.py` build the data, train the adapters, measure them and compare the two versions of the data.
 - `extractor_context.py` hands the records to variant C of the evaluation Z4, marked as model output.
 
-The results stand in chapter 10, "LoRA experiment".
+The results stand in [chapter 10, "LoRA experiment"](10-quality-and-evaluation.md#lora-experiment).
 
 ### The evaluation code of goals Z4 and Z5
 
-`tools/commentary_rag/z4/` answers a frozen set of questions in three variants (fixed retrieval, the agent, and the agent with records of the change extractor) and scores the answers ([ADR-036](../adr/036-evaluation-data-and-judges.md)). It is no part of an answer. One module has a second use: the source check of the comparison arm sends its requests with the transport classes of `z5_typed.py`.
+[`tools/commentary_rag/z4/`](../../tools/commentary_rag/z4/) answers a frozen set of questions in three variants (fixed retrieval, the agent, and the agent with records of the change extractor) and scores the answers ([ADR-036](../adr/036-evaluation-data-and-judges.md)). It is no part of an answer. One module has a second use: the source check of the comparison arm sends its requests with the transport classes of `z5_typed.py`.
 
-It has run three times with models: a smoke run on an invented development set on 8 December 2026, the protected run on 9 and 10 December 2026, and a control with planted errors on 11 December 2026 (`tools/commentary_rag/z4/README.md`; [record of the last two](../evidence/2026-12-11-z4-primary-run.md)). How such a run goes stands in [chapter 6](06-runtime-view.md#evaluation-run), its results in chapter 10, "Frozen questions and model judges".
+It has run three times with models: a smoke run on an invented development set on 8 December 2026, the protected run on 9 and 10 December 2026, and a control with planted errors on 11 December 2026 ([`tools/commentary_rag/z4/README.md`](../../tools/commentary_rag/z4/README.md); [record of the last two](../evidence/2026-12-11-z4-primary-run.md)). How such a run goes stands in [chapter 6](06-runtime-view.md#evaluation-run), its results in [chapter 10, "Frozen questions and model judges"](10-quality-and-evaluation.md#frozen-questions-and-model-judges).
 
 ## Map of the commentary tool
 
-`tools/commentary_rag/` holds 90 Python modules directly in the folder, counted on 27 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
+[`tools/commentary_rag/`](../../tools/commentary_rag/) holds 90 Python modules directly in the folder, counted on 27 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
 
 - `change_brief.py`: what changed for a position, from official files and without a language model.
 - `evidence_answer.py`: the answer of the product page, built by code.
@@ -304,10 +312,10 @@ Each module stands once in the table. The third column shortens the first senten
 | Edition import | `analyst_store.py` | the store: import jobs, readings, model calls, comparisons and briefs |
 | Edition import | `analyst_provision.py` | sets up an installation from public sources only |
 | Edition import | `holdout.py` | the holdout lock as the product enforces it |
-| Edition import | `judged_reading.py` | whether a stored comparison holds the reading Erhan judged on 24 December 2026 |
+| Edition import | `judged_reading.py` | whether a stored comparison holds the reading the author judged on 24 December 2026 |
 | LoRA extractor | `change_extractor.py` | the contract of the extractor: request, strict reading, variant with fixed patterns |
 | LoRA extractor | `extractor_dataset.py` | training and development data from the frozen split |
-| LoRA extractor | `extractor_dataset_v2.py` | the second version of the data, with Erhan's corrections |
+| LoRA extractor | `extractor_dataset_v2.py` | the second version of the data, with the author's corrections |
 | LoRA extractor | `extractor_rules_v2.py` | two rules of the training data, corrected after his hand check |
 | LoRA extractor | `extractor_sheet_check.py` | checks the unchanged positions of the data in three language sheets |
 | LoRA extractor | `extractor_mlx.py` | training and generation on Apple silicon |
@@ -347,13 +355,13 @@ Each module stands once in the table. The third column shortens the first senten
 
 The subfolders:
 
-- `tools/commentary_rag/z4/`: the evaluation of goals Z4 and Z5, described above.
-- `tools/commentary_rag/phase4/`: the frozen conditions, rating rules and thresholds of the exploratory extension of the agent ([ADR-027](../adr/027-coverage-decision.md)).
-- `tools/commentary_rag/split/`: the frozen split of the commentary material into training, development and test, with the script that builds it.
-- `tools/commentary_rag/ocr_compare/`: a comparison of three ways to read a page of an amendment, on development pages; no product code uses it ([ADR-032](../adr/032-intake-parser-routing.md)).
-- `tools/commentary_rag/probe_records/`: the scripts that rebuild the input for the training of the change extractor.
-- `tools/commentary_rag/templates/`: the pinned chat template of the base model of that experiment.
-- `tools/commentary_rag/results/`: recorded results of measurements and the ledgers of the research runs.
+- [`tools/commentary_rag/z4/`](../../tools/commentary_rag/z4/): the evaluation of goals Z4 and Z5, described above.
+- [`tools/commentary_rag/phase4/`](../../tools/commentary_rag/phase4/): the frozen conditions, rating rules and thresholds of the exploratory extension of the agent ([ADR-027](../adr/027-coverage-decision.md)).
+- [`tools/commentary_rag/split/`](../../tools/commentary_rag/split/): the frozen split of the commentary material into training, development and test, with the script that builds it.
+- [`tools/commentary_rag/ocr_compare/`](../../tools/commentary_rag/ocr_compare/): a comparison of three ways to read a page of an amendment, on development pages; no product code uses it ([ADR-032](../adr/032-intake-parser-routing.md)).
+- [`tools/commentary_rag/probe_records/`](../../tools/commentary_rag/probe_records/): the scripts that rebuild the input for the training of the change extractor.
+- [`tools/commentary_rag/templates/`](../../tools/commentary_rag/templates/): the pinned chat template of the base model of that experiment.
+- [`tools/commentary_rag/results/`](../../tools/commentary_rag/results/): recorded results of measurements and the ledgers of the research runs.
 
 ## Sources
 
@@ -384,6 +392,12 @@ Evidence and working pages:
 - [Position link, 26 December 2026](../evidence/2026-12-26-position-link.md)
 - [Evaluation Z4, 11 December 2026](../evidence/2026-12-11-z4-primary-run.md)
 - [Change Analyst: start, routes, checks](../agents/change-analyst.md)
-- [Project frame: base, contribution, evidence](../agents/cas-ai-engineering.md)
+- [CAS AI Engineering: the steps of the project work](../agents/cas-ai-engineering.md)
 
-Code and data named here: `tools/commentary_rag/` with its `README.md`, `services/ingestion/src/tarifhub_ingest/ingestion/`, `apps/tarifguard/`, `data/manifests/`, `notebooks/z6-change-analyst/README.md` and `ABGRENZUNG.md`.
+Code and data named here: [`tools/commentary_rag/`](../../tools/commentary_rag/) with its [`README.md`](../../README.md), [`services/ingestion/src/tarifhub_ingest/ingestion/`](../../services/ingestion/src/tarifhub_ingest/ingestion/), [`apps/tarifguard/`](../../apps/tarifguard/), [`data/manifests/`](../../data/manifests/), [`notebooks/z6-change-analyst/README.md`](../../notebooks/z6-change-analyst/README.md) and [`ABGRENZUNG.md`](../../ABGRENZUNG.md).
+
+<!-- page-navigation-end:start -->
+
+Previous: [4. Solution strategy](04-solution-strategy.md) · [Contents](../index.md) · Next: [6. Runtime view](06-runtime-view.md)
+
+<!-- page-navigation-end:end -->

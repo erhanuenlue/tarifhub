@@ -40,7 +40,7 @@ die späteren Runden folgen auf Korrekturen, die von diesen Antworten ausgingen.
 übernimmt sie nicht.
 
 Am 24. Dezember beurteilte er 1368.00 und das Paar mit 4700.00 nur mit «korrekt». «Vollständig» und «brauchbar» hatte er für beide schon am Vortag beurteilt
-([Eintrag 28](../human-ratings.md#28-urteil-uber-136800-und-das-paar-mit-dem-ergebnis-zuerst-23-dezember-2026)).
+([Eintrag 28](../human-ratings.md#28-urteil-über-136800-und-das-paar-mit-dem-ergebnis-zuerst-23-dezember-2026)).
 
 Zu Runde 2 schrieb er: «Ich habe die Vollständigkeit hier strenger beurteilt als in Runde 1. Der niedrigere Wert belegt deshalb für sich genommen keine technische
 Verschlechterung.»
@@ -290,7 +290,7 @@ Die drei Lesehilfen stehen zusammen bei 14 Positionen und beim Paar 1368.00 mit 
 <!-- /recount -->
 
 Zwischen Runde 2 und Runde 3 legte ein Bogen Erhan 16 Sätze und Fussnoten der zitierten Abschnitte vor, nach denen er für diese Positionen nie gefragt worden war. Er gab vier frei, lehnte
-zwölf ab und wählte eine Form der Anzeige ([Eintrag 41](../human-ratings.md#41-freigabebogen-zu-den-fehlenden-satzen-25-dezember-2026)). Fragen, Antworten und Nachricht liegen beim
+zwölf ab und wählte eine Form der Anzeige ([Eintrag 41](../human-ratings.md#41-freigabebogen-zu-den-fehlenden-sätzen-25-dezember-2026)). Fragen, Antworten und Nachricht liegen beim
 [Nachweis der zweiten Korrektur](../2026-12-25-second-round-fixes.md).
 
 ## Lauten die beurteilten Antworten heute noch gleich?
