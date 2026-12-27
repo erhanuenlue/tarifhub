@@ -85,7 +85,7 @@ Three things follow from it:
 - **The Claude route still needs Ollama.** The section reader of the import always asks the local model ([route B](../agents/change-analyst.md#route-b-claude-through-the-api-your-key-a-dollar-limit)).
 - **The passages are public text of the BAG.** The judges get neither the question nor the brief nor the records.
 
-The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
+The source check asks `gpt-6-luna` and `gpt-6.3-astra` by default. A third judge, `typesafe/jev-1.14.0`, runs only when the setting names it and its key is set; statements and passages then go to `api.typesafe.ai` as well. The second check asks `gpt-6.3-astra`. The judges are set in [`tools/commentary_rag/claim_verifier.json`](../../tools/commentary_rag/claim_verifier.json), the model of the second check in [`tools/commentary_rag/judge_v2.json`](../../tools/commentary_rag/judge_v2.json). What each check stops is told in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops). Variable names are in [environment.md](../agents/environment.md#change-analyst-variables).
 
 **The search model stays local.** The model e5, which turns text into vectors for the search, runs inside the API and sends nothing.
 
