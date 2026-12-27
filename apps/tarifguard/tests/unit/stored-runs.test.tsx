@@ -238,7 +238,7 @@ describe("a stored product run", () => {
     expect(facts).toHaveAttribute("data-run-id", P04.served.agent.run_id);
     expect(within(facts).getByTestId("agent-model")).toHaveTextContent("claude-opus-5-5");
     expect(facts.closest(".ai-content")).not.toBeNull();
-    expect(facts.textContent).toContain("Das Modell entscheidet, ob und mit welchen Suchwörtern");
+    expect(facts.textContent).toContain("Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern");
     expect(facts.textContent).not.toContain("Das Modell entscheidet nur, ob im Kommentar nachgesucht wird");
     expect(screen.getByTestId("order-facts")).toHaveAttribute("data-status", "ordered");
   });

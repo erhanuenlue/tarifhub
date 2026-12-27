@@ -135,7 +135,7 @@ test("the agent's search facts and cost fields, each cost its tokens at the rout
     const shown = Number((await steps.nth(n).getByTestId("step-cost").textContent())?.replace(/^USD /, ""));
     expect(shown).toBeCloseTo(cost, 9);
     await expect(steps.nth(n).getByTestId("step-model")).toHaveText("claude-opus-5-5");
-    await expect(steps.nth(n).getByTestId("step-latency")).toHaveText(/^\d+ ms$/);
+    await expect(steps.nth(n).getByTestId("step-latency")).toHaveText(/^\d+\.\d s$/);
   }
   const shownTotal = Number((await facts.getByTestId("agent-cost").textContent())?.replace(/^USD /, ""));
   expect(shownTotal).toBeCloseTo(total, 9);

@@ -125,7 +125,29 @@ describe("the view of the agent's facts", () => {
     expect(steps.map((s) => within(s).getByTestId("step-input").textContent)).toEqual(["2140", "3010"]);
     expect(steps.map((s) => within(s).getByTestId("step-output").textContent)).toEqual(["186", "154"]);
     expect(steps.map((s) => within(s).getByTestId("step-cost").textContent)).toEqual(["USD 0.01228", "USD 0.01512"]);
-    expect(steps.map((s) => within(s).getByTestId("step-latency").textContent)).toEqual(["4200 ms", "5100 ms"]);
+    expect(steps.map((s) => within(s).getByTestId("step-latency").textContent)).toEqual(["4.2 s", "5.1 s"]);
+    expect(view.getByTestId("agent-elapsed").textContent).toBe("9.6 s");
+    expect(surface?.textContent).not.toMatch(/\d ms/);
+    // one line per search, which says what came of it; its passages and sentences are closed
+    for (const search of view.getAllByTestId("agent-search")) {
+      const [part, ...more] = Array.from(search.querySelectorAll("details"));
+      expect([part.open, more.length]).toEqual([false, 0]);
+      expect(part.querySelector("summary")?.contains(within(search).getByTestId("agent-search-status"))).toBe(true);
+      for (const id of search.querySelectorAll('[data-testid="agent-rank"], [data-testid="agent-added"], [data-testid="agent-no-ranks"]')) {
+        expect(id.closest("details")).toBe(part);
+        expect(id.closest("summary")).toBeNull();
+      }
+    }
+    // the result, whether it searched again, the cost and the run are never closed
+    for (const id of ["agent-outcome", "agent-searched-again", "agent-requests", "agent-cost", "agent-run-id", "agent-not-evaluated"]) {
+      expect(view.getByTestId(id).closest("details"), id).toBeNull();
+    }
+    expect(surface?.textContent).toContain(
+      "Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.",
+    );
+    const measured = view.getByTestId("agent-not-evaluated");
+    expect(measured.parentElement?.textContent).toBe("Was bringt die Nachsuche? " + AGENT_NOT_EVALUATED);
+    expect(view.getByTestId("agent-run-id").compareDocumentPosition(measured) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("says a run without a model is a technical failure, not a result", () => {

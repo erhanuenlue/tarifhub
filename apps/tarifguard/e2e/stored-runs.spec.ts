@@ -49,7 +49,7 @@ test("from the product page to the list and into a run of pair A, one of pair B 
   await expect(page.getByTestId("order-facts")).toHaveAttribute("data-status", "ordered");
   const facts = page.getByTestId("agent-facts");
   await expect(facts.getByTestId("agent-searched-again")).toContainText("ja, 2 Nachsuchen ausgeführt");
-  await expect(facts).toContainText("Das Modell entscheidet, ob und mit welchen Suchwörtern");
+  await expect(facts).toContainText("Hier arbeitet ein Sprachmodell (KI). Es entscheidet, ob und mit welchen Suchwörtern");
   await page.getByTestId("evidence-answer").getByTestId("source").first().click();
   await expect(page.getByTestId("viewer")).toBeVisible();
   await page.getByTestId("viewer").getByRole("button", { name: "Schliessen" }).click();
