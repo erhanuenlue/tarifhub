@@ -1,0 +1,31 @@
+{
+ "cell": "p19",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T13:56:38+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p7/s2.5/1",
+ "first_passage_sha256": "dda2b1644192df5f0f6956d2f15d6d679eb2222e60e3474a706b0f3feaf1d60a",
+ "order_was_sent": true,
+ "outcome": "finished",
+ "searches": [
+  {
+   "query": "Position 1368.00 Tarif Änderung 1. Juli 2026 Auftragstaxe fees for service",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "said": [
+  "Die vorliegenden Passagen decken die Frage umfassend ab:\n\n1.  **Was hat sich geändert?** Der Tarif der Position 1368.00 wurde von 59.4 TP auf 64.4 TP erhöht, während die Auftragstaxe (Position 4700.00) von 21.6 TP auf 16.6 TP reduziert wurde. Die Summe bleibt gleich.\n2.  **Zusammenhang:** Dies ist eine spezifische Anpassung für das Neugeborenen-Screening, da die Argumente für eine generelle Reduktion der Auftragstaxe (Verzicht auf \"fees for service\") im Einzelfall des einzigen Labors nicht zutreffen.\n3.  **Belege/Gültigkeit:** Die Änderung tritt per 1. Juli 2026 in Kraft. Der vorherige Tarif war seit dem 1. Juli 2025 gültig (59.4 TP).\n4.  **Offene Prüfpunkte:** Der Tarif bleibt bis 30. Juni 2028 in Evaluation und wird im Rahmen der Revision transAL-2 neu berechnet.\n\nEs fehlen keine weiteren Informationen, die für eine vollständige Beantwortung notwendig wären.\n\nFERTIG"
+ ],
+ "run_id": "as-652656651a5d495b",
+ "searches_run": 1,
+ "shown_sha256": "7c7b4fa78d69411f8cb0f0085c12ea5ecc1a1c319f7be4168cf1c91a1dc64404",
+ "cost_usd": 0.0,
+ "elapsed_ms": 44546,
+ "technical": null
+}

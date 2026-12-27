@@ -1,0 +1,84 @@
+{
+ "cell": "c08",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:54:07+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Bei der Position 1281.10 wird das Referenzdokument aktualisiert. Es heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben». Neu gilt die Version, die seit 01.02.2026 gültig ist.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Die Änderung betrifft nicht nur 1281.10. Das Referenzdokument wird für alle zugehörigen immunhämatologischen Positionen gemeinsam aktualisiert: 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Die Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen begründen nicht, warum das Referenzdokument aktualisiert wird. Sie nennen nur die neue Version, die seit 01.02.2026 gültig ist.",
+  "Die Passagen sagen nicht, was sich inhaltlich zwischen der bisherigen und der neuen Version des Referenzdokuments geändert hat. Ebenso fehlt, welche Folgen das für die Erbringung oder Abrechnung der Position 1281.10 hat.",
+  "Die Passagen sagen nichts über die Taxpunkte der Position 1281.10. Laut verifiziertem Brief bleiben sie unverändert, die Passagen belegen das aber nicht eigens.",
+  "Die Passagen enthalten keine Übergangsregelung für die Zeit zwischen dem 01.02.2026, ab dem die neue Version gilt, und dem Inkrafttreten der Änderung der Analysenliste am 1. Juli 2026."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135407Z-ca6dd051",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 2",
+   "text": "Die Änderung betrifft nicht nur 1281.10. Das Referenzdokument wird für alle zugehörigen immunhämatologischen Positionen gemeinsam aktualisiert: 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "withheld",
+   "cause": "brief_unconfirmed",
+   "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 0,
+  "latency_s": 7.058,
+  "cost_usd": 0.036672
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.04378,
+ "elapsed_ms": 22239,
+ "technical": null
+}

@@ -1,0 +1,29 @@
+{
+ "cell": "p03",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T13:48:18+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "searches_used",
+ "searches": [
+  {
+   "query": "Position 1779.00 Änderung 1. Juli 2026 Tarif Auftragstaxe fees for service"
+  },
+  {
+   "query": "Position 1779.00 Änderung 1. Juli 2026 Tarif Auftragstaxe fees for service"
+  }
+ ],
+ "said": [],
+ "run_id": "as-413a06a0501f490e",
+ "searches_run": 1,
+ "shown_sha256": "21e5d5c60c80ec12f89d5d230ed5fbef8b598b7db0dc771cbc49d3054be69887",
+ "cost_usd": 0.0,
+ "elapsed_ms": 30018,
+ "technical": null
+}

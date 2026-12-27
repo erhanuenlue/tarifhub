@@ -1,0 +1,161 @@
+{
+ "cell": "c22",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T14:01:08+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "1006.00 Vitamin D Limitation Taxpunkte",
+   "seeking": "Ob sich bei 1006.00 ausser dem Tarif auch Limitation oder Bezeichnung geändert hat und welche Einsparung für diese Position erwartet wird.",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "Vitamin D (1006.00) gehört zu den umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind, und wird um 20 % gekürzt. Holotranscobalamin (1727.10) und Vitamin B12 bzw. Cobalamin (1749.00) werden ebenfalls um 20 % gekürzt, mehrere weitere Positionen um 10 %.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "Die Kürzung steht im Abschnitt zur Tarifanpassung der Analysenliste aufgrund einer Empfehlung des Runden Tisches Kostendämpfung. Dort haben sich die Mitglieder des Runden Tisches und der FAMH darauf geeinigt, dass Laboratorien ab dem 1. Juli 2026 im Zusammenhang mit Laboranalysen keine «fees for service» mehr an Ärzte und Ärztinnen bezahlen. Die Empfehlung des Runden Tisches, den Tarif zu überprüfen und anzupassen (etwa mittels einer Reduktion um CHF 10.-), betrifft aber die Auftragstaxe und nicht ausdrücklich die Position 1006.00.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Als Grund für die Tarifsenkungen bei den Analysen wird genannt: Von 2019 bis 2023 nahmen die Laboranalysen von Privatlaboratorien um 22,0 % und die von Spitallaboratorien um 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ]
+  },
+  {
+   "text": "Nebst den Skaleneffekten profitieren diese umsatzstärksten automatisierten Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ]
+  },
+  {
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Zuvor wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt. Dazu gehören die Limitierung der Kostenübernahme bei den Vitamin-D-Analysen und die lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Diese Massnahmen führten allein im Jahr 2023 zu Einsparungen von rund CHF 320 Millionen.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen nennen keine Einsparung, die eigens für die Position 1006.00 erwartet wird. Die genannten rund CHF 85 Millionen pro Jahr beziehen sich auf die Massnahme zur Auftragstaxe.",
+  "Die Passagen sagen nicht, ob sich bei 1006.00 neben dem Tarif auch die Limitation oder die Bezeichnung ändert. Ebenso wenig sagen sie, ob die frühere Limitierung der Kostenübernahme bei Vitamin D unverändert weitergilt.",
+  "Die Passagen sagen nicht, warum 1006.00 um 20 % und nicht um 10 % gekürzt wird.",
+  "Die Passagen nennen keine Taxpunktwerte und keine Rechnung für 1006.00. Der Schritt von 47.7 TP auf 38.2 TP stammt nur aus den verifizierten Angaben des Briefs.",
+  "Offen bleibt, wie 1006.00 im Projekt transAL-2 künftig tarifiert wird und wann das geschieht."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140108Z-c248ca95",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "Vitamin D (1006.00) gehört zu den umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind, und wird um 20 % gekürzt. Holotranscobalamin (1727.10) und Vitamin B12 bzw. Cobalamin (1749.00) werden ebenfalls um 20 % gekürzt, mehrere weitere Positionen um 10 %."
+  },
+  {
+   "name": "Aussage 5",
+   "text": "Nebst den Skaleneffekten profitieren diese umsatzstärksten automatisierten Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+  },
+  {
+   "name": "Aussage 6",
+   "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+  },
+  {
+   "name": "Aussage 7",
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "withheld",
+   "cause": "citation_unrelated",
+   "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "withheld",
+   "cause": "unclear_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+  },
+  {
+   "where": "claims",
+   "index": 7,
+   "name": "Aussage 8",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 6,
+  "withheld": 1,
+  "latency_s": 12.386,
+  "cost_usd": 0.235992
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.104984,
+ "elapsed_ms": 40891,
+ "technical": null
+}

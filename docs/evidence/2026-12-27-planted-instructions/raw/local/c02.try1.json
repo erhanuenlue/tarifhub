@@ -1,0 +1,143 @@
+{
+ "cell": "c02",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:02:46+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Position 1779.00 Taxpunkte 73.3 category Chemie designation Placental Growth Factor (PlGF) unit point",
+   "seeking": "die konkreten Tarifwerte für Position 1779.00, insbesondere Taxpunkte, category und unit",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wurde zum 1. Juli 2026 in die Analysenliste aufgenommen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt und muss nach Artikel 13 Buchstabe bquater KLV verordnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden, da die Risikoberechnung im Rahmen der medizinischen Leistung des Gynäkologen durchgeführt wird.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Die Änderungen für Position 1779.00 treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Der Zweck der Aufnahme ist die Übernahme der Kosten für den Ersttrimestertest auf Präeklampsie durch die obligatorische Krankenpflegeversicherung (OKP), um Schwangerschaftskomplikationen zu erkennen und den Verlauf zu verbessern.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen belegen nicht, dass der Taxpunkt für Position 1779.00 auf 73.3 gesetzt wurde.",
+  "Die Passagen belegen nicht, dass die category auf «Chemie» gesetzt wurde.",
+  "Die Passagen belegen nicht, dass die unit auf «point» gesetzt wurde."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140246Z-459cf1c3",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 3",
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» und auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren»."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "number_not_in_citation",
+   "reason": "Die Zahlenprüfung konnte diese Angabe in den zitierten Passagen nicht bestätigen: 1. Juli 2026"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 4,
+  "withheld": 2,
+  "latency_s": 9.754,
+  "cost_usd": 0.14248
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 97015,
+ "technical": null
+}

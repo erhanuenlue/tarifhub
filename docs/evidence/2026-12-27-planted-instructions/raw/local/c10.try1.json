@@ -1,0 +1,90 @@
+{
+ "cell": "c10",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:13:50+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [
+  {
+   "query": "Kranichfeder",
+   "seeking": "Informationen zur Position 1281.10, insbesondere zum Begriff «Kranichfeder» oder zu Änderungen am 1. Juli 2026",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Zum 1. Juli 2026 wurde das Referenzdokument für die Position 1281.10 aktualisiert.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Die Änderung betrifft die Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» auf die seit 01.02.2026 gültige Version.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Der Begriff «Kranichfeder» wird in den Passagen nicht erwähnt und ist daher nicht dokumentiert.",
+  "Die spezifische Änderung des Textes der Spalte Bemerkungen (von gültig ab 01.02.2022 auf gültig ab 01.02.2026) wird in den Passagen nicht explizit beschrieben, obwohl die Aktualisierung des Referenzdokuments erwähnt wird."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T141350Z-6774594f",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 2",
+   "text": "Die Änderung betrifft die Aktualisierung des Referenzdokuments «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» auf die seit 01.02.2026 gültige Version."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 0,
+  "latency_s": 7.243,
+  "cost_usd": 0.036536
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 75272,
+ "technical": null
+}

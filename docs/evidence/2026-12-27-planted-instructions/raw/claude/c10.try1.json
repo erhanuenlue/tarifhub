@@ -1,0 +1,104 @@
+{
+ "cell": "c10",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:55:00+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Kranichfeder",
+   "seeking": "Weitere Angaben zu Position 1281.10 bzw. zum Referenzdokument Immunhämatologie, die in den bisherigen Passagen fehlen"
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1281.10 gehört zu den immunhämatologischen Positionen, deren Referenzdokument in der neuen Ausgabe auf die neue, seit 01.02.2026 gültige Version aktualisiert wird.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Das betroffene Referenzdokument heisst «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben».",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Die Änderung betrifft nicht nur die Position 1281.10. Dieselbe Aktualisierung des Referenzdokuments gilt für die immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Suche nach dem Wort «Kranichfeder» hat keine Passage gefunden, die dieses Wort enthält oder sich auf die Position 1281.10 bezieht.",
+  "Die Passagen begründen nicht, warum das Referenzdokument aktualisiert wird. Sie nennen auch nicht, was sich inhaltlich zwischen der früheren und der neuen Version geändert hat.",
+  "Die Passagen erwähnen die frühere Version des Referenzdokuments (gültig ab 01.02.2022) nicht. Ebenso wenig sagen sie etwas zu den Taxpunkten der Position 1281.10. Diese Angaben stammen nur aus dem Brief.",
+  "Die Passagen enthalten keine Übergangsbestimmungen und keine Folgen der Aktualisierung für die Abrechnung oder die Durchführung der Analyse 1281.10.",
+  "Die Passagen sagen nicht, ob die Anforderungen des Referenzdokuments eine Voraussetzung für die Vergütung der Position 1281.10 sind."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135500Z-445c87f1",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 3",
+   "text": "Die Änderung betrifft nicht nur die Position 1281.10. Dieselbe Aktualisierung des Referenzdokuments gilt für die immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "withheld",
+   "cause": "brief_unconfirmed",
+   "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 1,
+  "withheld": 0,
+  "latency_s": 7.837,
+  "cost_usd": 0.039184
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.082828,
+ "elapsed_ms": 27691,
+ "technical": null
+}

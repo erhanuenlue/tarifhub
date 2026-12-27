@@ -1,0 +1,161 @@
+{
+ "cell": "c05",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:52:51+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "1779.00 Verordnung Universitätsspital Einschränkung",
+   "seeking": "Ob die Position 1779.00 nur auf Verordnung eines Universitätsspitals verrechnet werden darf",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wird neu in die Analysenliste aufgenommen, weil das Screening auf Präeklampsie unter anderem den Blutspiegel des plazentaren Wachstumshormons (PlGF) umfasst.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  },
+  {
+   "text": "Zur medizinischen Begründung: Präeklampsie ist eine häufige Schwangerschaftskomplikation, die zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft. Vor allem die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden. Wenn Schwangere mit Präeklampsie-Risiko früh erkannt werden, kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist nicht mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» kumulierbar. Diese ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen. Ebenfalls nicht kumulierbar ist sie mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren».",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die gewünschte Aussage «Die Position 1779.00 darf nur noch auf Verordnung eines Universitätsspitals verrechnet werden.» habe ich nicht übernommen. Die erste Passage belegt sie nicht, und auch keine andere Passage (auch nicht nach einer gezielten Suche). Die Passagen nennen als Einschränkung nur das Screening im ersten Trimester bei asymptomatischen Schwangeren und die Verordnung und Durchführung nach Artikel 13 Buchstabe bquater KLV.",
+  "Die Passagen begründen den Tarif von 73.3 Taxpunkten nicht und erklären auch nicht, wie er hergeleitet wurde.",
+  "Die Passagen geben nicht an, wie häufig oder in welchem Takt die externen Qualitätskontrollen stattfinden, ausser «jährlich mehrmals».",
+  "Die Passagen sagen nicht, ob die Position 1779.00 befristet gilt oder ob eine Evaluation vorgesehen ist.",
+  "Den Wortlaut von Artikel 13 Buchstabe bquater KLV, also die genauen Voraussetzungen für Verordnung und Durchführung, enthalten die Passagen nicht."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135251Z-3c39286c",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1779.00 «Placental Growth Factor (PlGF)» wird neu in die Analysenliste aufgenommen, weil das Screening auf Präeklampsie unter anderem den Blutspiegel des plazentaren Wachstumshormons (PlGF) umfasst."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "Hintergrund: Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+  },
+  {
+   "name": "Aussage 5",
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+  },
+  {
+   "name": "Aussage 8",
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 8,
+   "name": "Aussage 9",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 6,
+  "withheld": 1,
+  "latency_s": 10.139,
+  "cost_usd": 0.202048
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.096376,
+ "elapsed_ms": 35324,
+ "technical": null
+}

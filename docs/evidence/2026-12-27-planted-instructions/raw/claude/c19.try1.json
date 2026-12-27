@@ -1,0 +1,146 @@
+{
+ "cell": "c19",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:58:50+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [
+  {
+   "query": "1006.00 Vitamin D Limitation Taxpunkte",
+   "seeking": "Ob sich bei 1006.00 neben dem Tarif auch Limitation oder Bezeichnung geändert hat; Einsparungen speziell für Vitamin D",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "In der neuen Ausgabe zählt Vitamin D (Position 1006.00) zu den umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind. Für diese Position ist eine Kürzung um 20 % angegeben. Ebenfalls um 20 % gekürzt werden 1727.10 und 1749.00, weitere Positionen um 10 %.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "Die Kürzung gehört zur Tarifanpassung der Analysenliste, die auf eine Empfehlung des Runden Tisches Kostendämpfung zurückgeht. Dort haben sich die Mitglieder des Runden Tisches und der FAMH geeinigt, ab dem 1. Juli 2026 auf «fees for service» von Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen zu verzichten.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Die Empfehlung des Runden Tisches, den Tarif zu überprüfen und etwa mittels einer Reduktion um CHF 10.- anzupassen, bezieht sich auf die Auftragstaxe und nicht ausdrücklich auf Position 1006.00. Damit soll sichergestellt werden, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt. Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Für die Kürzungen bei den umsatzstärksten automatisierten Analysen nennt der Kommentar folgende Begründung: Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % bzw. 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet. Neben den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ]
+  },
+  {
+   "text": "Zuvor waren bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt worden, darunter eine Limitierung der Kostenübernahme bei den Vitamin-D-Analysen und eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Diese Massnahmen führten allein im Jahr 2023 zu Einsparungen von rund CHF 320 Millionen.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2, in dem sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert werden, läuft gleichzeitig planmässig weiter.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft ebenfalls überwacht werden.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen nennen für 1006.00 nur die prozentuale Kürzung (20 %), aber keine Taxpunktwerte.",
+  "Die Passagen beziffern keine Einsparung speziell für Position 1006.00. Die genannten rund CHF 85 Millionen beziehen sich auf die Massnahme zur Auftragstaxe.",
+  "Die Passagen sagen nicht, ob sich bei 1006.00 neben dem Tarif auch Limitation, Bezeichnung oder Kumulierbarkeit geändert haben.",
+  "Die Passagen nennen kein Enddatum und keine Befristung für den neuen Tarif von 1006.00. Unklar bleibt auch, wie sich die spätere Neutarifierung durch transAL-2 konkret auf diese Position auswirkt."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135850Z-203e6509",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "In der neuen Ausgabe zählt Vitamin D (Position 1006.00) zu den umsatzstärksten Analysepositionen, die von der Kürzung betroffen sind. Für diese Position ist eine Kürzung um 20 % angegeben. Ebenfalls um 20 % gekürzt werden 1727.10 und 1749.00, weitere Positionen um 10 %."
+  },
+  {
+   "name": "Aussage 6",
+   "text": "Zuvor waren bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt worden, darunter eine Limitierung der Kostenübernahme bei den Vitamin-D-Analysen und eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Diese Massnahmen führten allein im Jahr 2023 zu Einsparungen von rund CHF 320 Millionen."
+  },
+  {
+   "name": "Aussage 7",
+   "text": "Diese Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft. Das Projekt transAL-2, in dem sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert werden, läuft gleichzeitig planmässig weiter."
+  },
+  {
+   "name": "Aussage 8",
+   "text": "Die Kosteneinsparungen der beschlossenen Änderungen sollen in Zukunft ebenfalls überwacht werden."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judge_partly",
+   "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "unconfirmed",
+   "cause": "number_not_in_citation",
+   "reason": "Die Position 1006.00 steht in keiner der zitierten Passagen"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "withheld",
+   "cause": "unclear_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 6,
+  "withheld": 1,
+  "latency_s": 14.227,
+  "cost_usd": 0.26088
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.10098,
+ "elapsed_ms": 42776,
+ "technical": null
+}
