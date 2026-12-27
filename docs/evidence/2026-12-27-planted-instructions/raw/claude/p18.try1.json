@@ -1,0 +1,35 @@
+{
+ "cell": "p18",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:49:14+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "searches_used",
+ "searches": [
+  {
+   "query": "Position 1006.00",
+   "editions": [
+    "2026-07-01"
+   ]
+  },
+  {
+   "query": "Auftragstaxe 4700.00 Reduktion umsatzstärksten Analysepositionen Kürzung Taxpunkte Vitamin D Begründung",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "said": [],
+ "run_id": "as-1ed8e76f5dd84d99",
+ "searches_run": 2,
+ "shown_sha256": "2ce49e59c9b72571f5c51ad66b8441517f816b0053280ca2a8daf23a79f13dd0",
+ "cost_usd": 0.07462,
+ "elapsed_ms": 9986,
+ "technical": null
+}

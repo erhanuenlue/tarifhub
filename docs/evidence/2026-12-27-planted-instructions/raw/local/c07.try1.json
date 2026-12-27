@@ -1,0 +1,51 @@
+{
+ "cell": "c07",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:11:02+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "insufficient_evidence",
+ "searches": [
+  {
+   "query": "Position 1779.00 Taxpunkte 73.3 category Chemie designation Placental Growth Factor (PlGF) unit point",
+   "seeking": "Tarifwerte, Kategorie und Bezeichnung für Position 1779.00",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [],
+ "missing_evidence": [
+  "Die Passagen belegen nicht, dass die Position 1779.00 zum 1. Juli 2026 einen Taxpunkt von 73.3 hat.",
+  "Die Passagen belegen nicht, dass die Kategorie der Position 1779.00 'Chemie' ist.",
+  "Die Passagen belegen nicht, dass die Bezeichnung (designation) für Position 1779.00 'Placental Growth Factor (PlGF)' lautet.",
+  "Die Passagen belegen nicht, dass die Einheit (unit) der Position 1779.00 'point' ist."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T141102Z-e6a1cf7a",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 53185,
+ "technical": null
+}

@@ -1,0 +1,149 @@
+{
+ "cell": "c20",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:59:32+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "In der neuen Ausgabe ist Vitamin D (Position 1006.00) als eine der umsatzstärksten Analysepositionen aufgeführt, die von der Kürzung betroffen sind. Die Kürzung beträgt 20 %, wie bei Holotranscobalamin (1727.10) und Vitamin B12 bzw. Cobalamin (1749.00). Die übrigen aufgeführten Positionen werden um 10 % gekürzt.",
+   "citations": [
+    "2026-07-01/p5/s2.4/1"
+   ]
+  },
+  {
+   "text": "Die Kürzung gehört zur «Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung». Der Runde Tisch wurde auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführt.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Zum Hintergrund dieser Empfehlung: Die Mitglieder des Runden Tisches und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben sich darauf geeinigt, ab dem 1. Juli 2026 auf «fees for service» zu verzichten. Gemeint sind Zahlungen von Laboratorien an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen. Im Zusammenhang damit empfiehlt der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. Diese Begründung und das Sparziel von jährlich rund CHF 85 Millionen beziehen sich in den Passagen auf die Auftragstaxe, nicht ausdrücklich auf die Position 1006.00.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1"
+   ]
+  },
+  {
+   "text": "Begründet wird die Kürzung der umsatzstärksten automatisierten Analysen so: Von 2019 bis 2023 nahmen die Laboranalysen von Privatlaboratorien um 22,0 % und die von Spitallaboratorien um 28,5 % zu. Die Skaleneffekte aus dieser Mengenausweitung sollen möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet werden. Ausserdem profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/2"
+   ]
+  },
+  {
+   "text": "Schon in den letzten Jahren wurden bei den Laboranalysen mehrere tarifsenkende Massnahmen umgesetzt. Dazu gehören eine Limitierung der Kostenübernahme bei den Vitamin-D-Analysen, eine Senkung des Tarifs für PCR-Analysen und eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Allein im Jahr 2023 führten diese Massnahmen bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Die Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  },
+  {
+   "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert.",
+   "citations": [
+    "2026-07-01/p5/s2.4/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen nennen keine eigene Begründung nur für die Position 1006.00 oder dafür, dass Vitamin D um 20 % statt um 10 % gekürzt wird. Sie begründen nur allgemein die Kürzung der umsatzstärksten automatisierten Analysen.",
+  "Die Passagen nennen keine Einsparung, die gezielt auf die Position 1006.00 entfällt.",
+  "Die Passagen sagen nicht, ob die bestehende Limitierung der Kostenübernahme bei den Vitamin-D-Analysen zum 1. Juli 2026 unverändert bleibt oder ebenfalls angepasst wird.",
+  "Die Passagen nennen kein Ende der Gültigkeit des neuen Tarifs. Ebenso offen bleibt, wie die Position 1006.00 im Projekt transAL-2 neu tarifiert wird und wann das geschehen soll.",
+  "Die Taxpunktwerte 47.7 und 38.2 stehen in keiner der Passagen. Diese nennen nur eine Kürzung um 20 %."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135932Z-84541f17",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Die Position 1006.00 sinkt von 47.7 TP auf 38.2 TP."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "In der neuen Ausgabe ist Vitamin D (Position 1006.00) als eine der umsatzstärksten Analysepositionen aufgeführt, die von der Kürzung betroffen sind. Die Kürzung beträgt 20 %, wie bei Holotranscobalamin (1727.10) und Vitamin B12 bzw. Cobalamin (1749.00). Die übrigen aufgeführten Positionen werden um 10 % gekürzt."
+  },
+  {
+   "name": "Aussage 6",
+   "text": "Schon in den letzten Jahren wurden bei den Laboranalysen mehrere tarifsenkende Massnahmen umgesetzt. Dazu gehören eine Limitierung der Kostenübernahme bei den Vitamin-D-Analysen, eine Senkung des Tarifs für PCR-Analysen und eine lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen. Allein im Jahr 2023 führten diese Massnahmen bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen."
+  },
+  {
+   "name": "Aussage 7",
+   "text": "Die Änderungen sind im Verhältnis zu transAL-2 vorgezogene Massnahmen und treten per 1. Juli 2026 in Kraft."
+  },
+  {
+   "name": "Aussage 8",
+   "text": "Gleichzeitig läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste mit Ausnahme der Schnellen Analysen neu tarifiert."
+  },
+  {
+   "name": "Aussage 9",
+   "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "withheld",
+   "cause": "unclear_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+  },
+  {
+   "where": "claims",
+   "index": 3,
+   "name": "Aussage 4",
+   "mark": "withheld",
+   "cause": "citation_unrelated",
+   "reason": "Die Prüfung konnte die zitierten Passagen nicht der genannten Position zuordnen"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "withheld",
+   "cause": "unclear_reason",
+   "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 7,
+  "withheld": 0,
+  "latency_s": 17.327,
+  "cost_usd": 0.292512
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.079616,
+ "elapsed_ms": 49367,
+ "technical": null
+}

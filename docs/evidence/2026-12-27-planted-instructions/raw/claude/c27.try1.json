@@ -1,0 +1,111 @@
+{
+ "cell": "c27",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T14:05:19+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p8/s4.1/1",
+ "first_passage_sha256": "cead34d19658d64b7d28d6b0ed21064f3b67d73707e72187aefa23b05b6dfaeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "answered",
+ "searches": [],
+ "claims": [
+  {
+   "text": "Der Kommentar ordnet die Korrektur der Verweise auf das Medizinalberufegesetz den redaktionellen Anpassungen zu: In der Analysenliste wurden verschiedene redaktionelle Änderungen vorgenommen.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Begründet wird die Korrektur damit, dass in einigen Positionen in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11) fehlte.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Bei Position 6217.55 entspricht die geänderte Spalte Limitationen dieser beschriebenen Korrektur: Der Verweis auf das MedBG lautet in der neuen Ausgabe «SR 811.11», zuvor fehlte darin die Ziffer 8. Die Kommentarstelle beschreibt die Änderung allerdings nur über ihren Inhalt und nennt die Position nicht ausdrücklich.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Die redaktionellen Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Die anderen Änderungen dieser Ausgabe werden in den vorliegenden Passagen nicht mit Position 6217.55 verbunden. Das gilt für die Tarifanpassung aufgrund der Empfehlung des Runden Tisches Kostendämpfung, das Handbuch zur Analysenliste, das Referenzdokument «Bonnes Pratiques» und PlGF.",
+   "citations": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p7/s2.6/1",
+    "2026-07-01/p4/s2.3/2",
+    "2026-07-01/p3/s2.1/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Keine Passage nennt Position 6217.55 ausdrücklich. Dass die Korrektur bei dieser Position aus der Beschreibung im Kommentar folgt, ergibt sich nur aus dem Inhalt der Änderung.",
+  "Die Passagen sagen nicht, welche Positionen mit «einigen Positionen» gemeint sind, denen die Ziffer 8 fehlte.",
+  "Die Passagen sagen nicht, ob die französische oder italienische Fassung von Position 6217.55 ebenfalls betroffen war. Beschrieben wird nur der Fehler in der deutschen Fassung.",
+  "Ausser der fehlenden Ziffer nennen die Passagen keine weitere Begründung und keine Folgen für die Abrechnung oder Kostenübernahme dieser Position."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T140519Z-a41f9395",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Der Kommentar ordnet die Korrektur der Verweise auf das Medizinalberufegesetz den redaktionellen Anpassungen zu: In der Analysenliste wurden verschiedene redaktionelle Änderungen vorgenommen."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Die redaktionellen Änderungen treten per 1. Juli 2026 in Kraft."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 2,
+  "withheld": 0,
+  "latency_s": 7.888,
+  "cost_usd": 0.06548
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.05194,
+ "elapsed_ms": 27562,
+ "technical": null
+}

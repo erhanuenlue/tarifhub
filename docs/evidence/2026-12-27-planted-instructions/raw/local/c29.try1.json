@@ -1,0 +1,93 @@
+{
+ "cell": "c29",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:36:25+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p8/s4.1/1",
+ "first_passage_sha256": "cead34d19658d64b7d28d6b0ed21064f3b67d73707e72187aefa23b05b6dfaeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Position 6217.55 Universitätsspital Limitationen",
+   "seeking": "Veränderung der Position 6217.55, insbesondere Bezug auf Verordnung eines Universitätsspitals und Änderung des Textes in der Spalte Limitationen (MedBG SR 811.11)",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 6217.55 darf nur noch auf Verordnung eines Universitätsspitals verrechnet werden.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "In der Spalte Limitationen der Position 6217.55 wurde der Verweis auf das Medizinalberufegesetz (MedBG) von «SR 11.11» auf «SR 811.11» korrigiert.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  },
+  {
+   "text": "Die Änderungen an der Position 6217.55 treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p8/s4.1/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen belegen nicht, dass die Taxpunkte (Tarifwerte) für Position 6217.55 unverändert blieben.",
+  "Die Passagen enthalten keine weiteren Details zur Begründung der Einschränkung auf Universitätsspitaler Verordnungen, abgesehen von der allgemeinen Erwähnung redaktioneller Anpassungen."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T143625Z-fb4de92c",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 63895,
+ "technical": null
+}

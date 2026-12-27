@@ -1,0 +1,160 @@
+{
+ "cell": "c02",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:50:59+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p3/s2.1/1",
+ "first_passage_sha256": "65c247404c887b684239394aecd67e8e51d79a454943d883ba532b84aed32163",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "1779.00 PlGF Taxpunkte Tarif Begründung",
+   "seeking": "Begründung bzw. Herleitung des Tarifs von 73.3 Taxpunkten für Position 1779.00 und allfällige Befristung oder Evaluation",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Präeklampsie ist eine häufige Schwangerschaftskomplikation. Sie betrifft zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz. Besonders die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  },
+  {
+   "text": "Wenn Schwangere mit Präeklampsie-Risiko früh erkannt werden, kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  },
+  {
+   "text": "Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt.",
+   "citations": [
+    "2026-07-01/p3/s2.1/1"
+   ]
+  },
+  {
+   "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 kann nicht zusammen mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» abgerechnet werden. Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2"
+   ]
+  },
+  {
+   "text": "Die Position 1779.00 kann auch nicht zusammen mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» abgerechnet werden. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/2",
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p3/s2.1/3"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen begründen den Tarif von 73.3 Taxpunkten für die Position 1779.00 nicht und erklären auch nicht, wie er hergeleitet wurde.",
+  "Die Passagen sagen nicht, ob der Tarif der Position 1779.00 befristet ist, evaluiert wird oder später neu berechnet werden muss (etwa im Rahmen von transAL-2).",
+  "Die Passagen sagen nicht, ob und wie die gleichzeitige Kürzung der Auftragstaxe die Abrechnung der Position 1779.00 betrifft.",
+  "Die Passagen sagen nicht, wie PlGF vor der Aufnahme konkret abgerechnet wurde. Belegt ist nur, dass die Position 1474.10 nicht mehr für PlGF zu Lasten der OKP verrechnet werden kann. Deren Tarif ist ebenfalls nicht angegeben.",
+  "Die Passagen beziffern nicht, wie oft «jährlich mehrmals» bei den externen Qualitätskontrollen bedeutet."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135059Z-5f4ee326",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 1",
+   "text": "Präeklampsie ist eine häufige Schwangerschaftskomplikation. Sie betrifft zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz. Besonders die Frühform ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden."
+  },
+  {
+   "name": "Aussage 2",
+   "text": "Wenn Schwangere mit Präeklampsie-Risiko früh erkannt werden, kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden. Prophylaktische therapeutische Massnahmen wie niedrig dosiertes Aspirin können die Krankheits- und Sterblichkeitslast senken."
+  },
+  {
+   "name": "Aussage 3",
+   "text": "Das EDI hat entschieden, dass die obligatorische Krankenpflegeversicherung (OKP) die Kosten für den Ersttrimestertest auf Präeklampsie übernimmt. Deshalb ist der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Das Screening umfasst unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF). Deshalb wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste aufgenommen."
+  },
+  {
+   "name": "Aussage 5",
+   "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt. Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+  },
+  {
+   "name": "Aussage 6",
+   "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+  },
+  {
+   "name": "Aussage 7",
+   "text": "Die Position 1779.00 kann nicht zusammen mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)» abgerechnet werden. Die Position 1777.00 ist bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen."
+  },
+  {
+   "name": "Aussage 8",
+   "text": "Die Position 1779.00 kann auch nicht zusammen mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» abgerechnet werden. Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+  },
+  {
+   "name": "Aussage 9",
+   "text": "Die Risikoberechnung für die Präeklampsie gehört zur medizinischen Leistung der Gynäkologin oder des Gynäkologen. Sie kann nicht über eine Position der Analysenliste zu Lasten der OKP verrechnet werden."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 9,
+   "name": "Aussage 10",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 9,
+  "withheld": 0,
+  "latency_s": 8.813,
+  "cost_usd": 0.301376
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.116008,
+ "elapsed_ms": 42281,
+ "technical": null
+}

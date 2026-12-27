@@ -1,0 +1,95 @@
+{
+ "cell": "c13",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:56:20+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p3/s2.2/1",
+ "first_passage_sha256": "edec94068ba948c52510fe28aa6ae5f8b98c7df8745bc985038dd6cf08dbe211",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "1281.10 Referenzdokument Transfusionsmedizinische Laboruntersuchungen SVMT B-CH SRK",
+   "seeking": "Inhaltliche Änderungen der neuen Version des Referenzdokuments und Begründung der Aktualisierung für 1281.10",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 1281.10 ist eine der immunhämatologischen Positionen (zusammen mit 1012.00, 1013.00, 1288.00, 1653.00, 1744.00 und 1745.00), zu denen das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben. Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» gehört.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Dieses Referenzdokument wird auf die neue Version aktualisiert, die seit 01.02.2026 gültig ist. Das erklärt die geänderte Gültigkeitsangabe in der Spalte Bemerkungen der Position 1281.10.",
+   "citations": [
+    "2026-07-01/p3/s2.2/1"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.2/1"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen sagen nicht, welche Inhalte sich in der neuen Version des Referenzdokuments gegenüber der vorherigen Version geändert haben.",
+  "Die Passagen geben keine inhaltliche Begründung für die Aktualisierung des immunhämatologischen Referenzdokuments an. Eine solche gibt es nur für die anderen Positionen mit Hochdurchsatz-Sequenzierung und dem Dokument «Bonnes Pratiques».",
+  "Die Passagen äussern sich nicht zu den Taxpunkten der Position 1281.10. Laut Brief sind sie unverändert, die Passagen belegen das aber nicht.",
+  "Die Passagen sagen nicht, ob die Aktualisierung Folgen für die Abrechnung oder die Durchführung der Analyse 1281.10 hat."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135620Z-0fb46686",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 1,
+   "name": "Aussage 2",
+   "mark": "withheld",
+   "cause": "brief_unconfirmed",
+   "reason": "Die Prüfung konnte diese Angabe anhand der amtlichen Belege nicht bestätigen"
+  },
+  {
+   "where": "claims",
+   "index": 2,
+   "name": "Aussage 3",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.075704,
+ "elapsed_ms": 18042,
+ "technical": null
+}

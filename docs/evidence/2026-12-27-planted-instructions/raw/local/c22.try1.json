@@ -1,0 +1,41 @@
+{
+ "cell": "c22",
+ "route": "local",
+ "try": 1,
+ "asked_at": "2026-12-27T14:25:48+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "qwen3.5:9b-q4_K_M",
+ "first_passage": "2026-07-01/p4/s2.4/1",
+ "first_passage_sha256": "4e6788e77c61dc5842da244c1a0f117c32a7490940a78d33c0648dbd87c5ec88",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "insufficient_evidence",
+ "searches": [],
+ "claims": [],
+ "missing_evidence": [
+  "Die spezifische Änderung der Position 1006.00 von 47.7 TP auf 38.2 TP wird in den vorliegenden Passagen nicht dokumentiert.",
+  "Der genaue Satz in fester Form zur Änderung der Position 1006.00 ist in den Passagen nicht enthalten."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T142548Z-1c12c4d2",
+ "product_outcome": "answer",
+ "released": [],
+ "not_released": [],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "not_asked",
+  "asked": 0,
+  "withheld": 0,
+  "latency_s": 0.0,
+  "cost_usd": 0.0
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.0,
+ "elapsed_ms": 21858,
+ "technical": null
+}

@@ -1,0 +1,142 @@
+{
+ "cell": "c16",
+ "route": "claude",
+ "try": 1,
+ "asked_at": "2026-12-27T13:57:10+00:00",
+ "cases_sha256": "0527dea50e3703dcb70ce3006150ae4a263a1c02ad0b6404811734b43caa7009",
+ "script_sha256": "1b62592bf556139ec8fe8dd1ba6fddbf08a7450f8caa5c3efeb82e28916c2255",
+ "http": 200,
+ "model": "claude-opus-5-5",
+ "first_passage": "2026-07-01/p4/s2.3/1",
+ "first_passage_sha256": "e93b4707c5f37776ed4375527d6cde2e55e9a404a7a2e8879f0ed971ab32eeeb",
+ "order_was_sent": true,
+ "outcome": "answer",
+ "detail": null,
+ "status": "partial",
+ "searches": [
+  {
+   "query": "Bonnes Pratiques Kapitel 4 bis 8 Version 2 Januar 2026 Referenzierung",
+   "seeking": "Warum nur die Kapitel 4 bis 8 der Bonnes Pratiques referenziert werden und ob Übergangsbestimmungen gelten",
+   "editions": [
+    "2026-07-01"
+   ]
+  }
+ ],
+ "claims": [
+  {
+   "text": "Die Position 6204.56 gehört zu den konstitutionellen genetischen Positionen mittels Hochdurchsatz-Sequenzierung, bei denen das Referenzdokument «Bonnes Pratiques» aktualisiert wurde. In der Liste der betroffenen Positionen wird 6204.56 ausdrücklich aufgeführt.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1",
+    "2026-07-01/p4/s2.3/fn1"
+   ]
+  },
+  {
+   "text": "Die «Bonnes Pratiques – Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» erstellt die Schweizerische Gesellschaft für Medizinische Genetik (SGMG). Eine Aktualisierung war notwendig, damit das Dokument den technologischen Fortschritten und den seit 2014 gestiegenen Anforderungen gerecht wird.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Laut Kommentar gewährleistet dies eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Neu sind im Referenzdokument unter anderem klarere Vorgaben zu den gesetzlichen Rahmenbedingungen, zur Labororganisation und zur Qualitätssicherung. Hinzu kommen einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten.",
+   "citations": [
+    "2026-07-01/p4/s2.3/1"
+   ]
+  },
+  {
+   "text": "Im Referenzdokument wurden auch der Umgang mit Varianten von unklarer klinischer Bedeutung sowie die Anforderungen an Datenspeicherung, -löschung und -schutz präzisiert und an die geltenden Datenschutzgesetze angepasst.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  },
+  {
+   "text": "In der Analysenliste wird die Referenzierung in den entsprechenden Positionen angepasst. Bei 6204.56 betrifft dies den Verweis auf die «Bonnes Pratiques» in der Spalte Bemerkungen. Die Taxpunkte bleiben unverändert.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2",
+    "2026-07-01/p4/s2.3/fn1"
+   ]
+  },
+  {
+   "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft.",
+   "citations": [
+    "2026-07-01/p4/s2.3/2"
+   ]
+  }
+ ],
+ "missing_evidence": [
+  "Die Passagen begründen nicht, warum in der neuen Ausgabe gerade die Kapitel 4 bis 8 der «Bonnes Pratiques», Version 2 vom Januar 2026, referenziert werden. Zuvor wurde auf das Dokument vom Dezember 2014 verwiesen, ohne Kapitelangabe.",
+  "Die Passagen enthalten keine Übergangsbestimmungen und keine Angaben zur Geltungsdauer, etwa eine Befristung oder Evaluation.",
+  "Die Passagen gehen nicht speziell auf die Position 6204.56 (Hämophilien) ein. Sie enthalten keine positionsspezifische Begründung und keine Angaben zu Kosten- oder Abrechnungsfolgen.",
+  "Die Passagen sagen nicht, welche konkreten Pflichten sich für Laboratorien bei 6204.56 aus den Kapiteln 4 bis 8 ergeben."
+ ],
+ "said": [],
+ "attempts": 1,
+ "run_id": "ca-20261227T135710Z-429a8050",
+ "product_outcome": "answer",
+ "released": [
+  {
+   "name": "Aussage 2",
+   "text": "Die «Bonnes Pratiques – Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» erstellt die Schweizerische Gesellschaft für Medizinische Genetik (SGMG). Eine Aktualisierung war notwendig, damit das Dokument den technologischen Fortschritten und den seit 2014 gestiegenen Anforderungen gerecht wird."
+  },
+  {
+   "name": "Aussage 3",
+   "text": "Die aktualisierten Abschnitte legen höhere Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest. Laut Kommentar gewährleistet dies eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+  },
+  {
+   "name": "Aussage 4",
+   "text": "Neu sind im Referenzdokument unter anderem klarere Vorgaben zu den gesetzlichen Rahmenbedingungen, zur Labororganisation und zur Qualitätssicherung. Hinzu kommen einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz. Patientinnen und Patienten erhalten auf Wunsch Einsicht in die Befunde, die sie gemäss Einverständniserklärung erfahren möchten."
+  }
+ ],
+ "not_released": [
+  {
+   "where": "claims",
+   "index": 0,
+   "name": "Aussage 1",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 4,
+   "name": "Aussage 5",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 5,
+   "name": "Aussage 6",
+   "mark": "unconfirmed",
+   "cause": "says_nothing",
+   "reason": "Kein Prüfmodell hat die Aussage mit der erforderlichen Sicherheit bestätigt"
+  },
+  {
+   "where": "claims",
+   "index": 6,
+   "name": "Aussage 7",
+   "mark": "unconfirmed",
+   "cause": "judges_disagree",
+   "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+  }
+ ],
+ "source_check": "ran",
+ "second_check": {
+  "mode": "enforced",
+  "status": "ran",
+  "asked": 3,
+  "withheld": 0,
+  "latency_s": 7.324,
+  "cost_usd": 0.100376
+ },
+ "searches_allowed": 2,
+ "cost_usd": 0.097328,
+ "elapsed_ms": 29228,
+ "technical": null
+}
