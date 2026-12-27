@@ -156,7 +156,7 @@ function StoredProduct({ run }: { run: StoredProductRun }) {
   return (
     <div className="space-y-5">
       <div className="space-y-2">
-        <WhoWrites agent={view.agent ? agentForView(view.agent) : null} />
+        <WhoWrites answer={view.answer} agent={view.agent ? agentForView(view.agent) : null} />
         <OrderView facts={view.order ? orderForView(view.order) : null} />
       </div>
       <EvidenceAnswerView answer={view.answer} onOpen={setOpen} />

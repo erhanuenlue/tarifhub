@@ -250,7 +250,13 @@ const DECIDES = "Danach entscheidet ein Sprachmodell, ob und womit im Kommentar 
 
 describe("who works, above the answer", () => {
   afterEach(() => vi.unstubAllGlobals());
-  const said = () => screen.getByTestId("who-writes").textContent;
+  /** What the lines say; what only keeps its place is not said. */
+  const said = () => {
+    const lines = screen.getByTestId("who-writes").cloneNode(true) as HTMLElement;
+    for (const hidden of lines.querySelectorAll(".invisible")) hidden.remove();
+    return lines.textContent!.trimEnd();
+  };
+  const link = () => screen.getByText("Zum Suchentscheid");
 
   async function asked(way: "einfach" | "agent") {
     const { pending } = api();
@@ -283,10 +289,11 @@ describe("who works, above the answer", () => {
   it("«Agent»: what the model decides while it searches, and the link once its decision stands", async () => {
     const { second, done } = await asked("agent");
     expect(said()).toBe(CODE + DECIDES);
-    expect(screen.queryByRole("link", { name: "Zum Suchentscheid" })).toBeNull();
+    expect(link()).toHaveClass("invisible"); // it keeps its place, so that the answer below does not move when it comes
     await done({ ok: true, status: 200, body: factsFor(second) });
     expect(said()).toBe(CODE + DECIDES + " Zum Suchentscheid");
-    const target = screen.getByRole("link", { name: "Zum Suchentscheid" }).getAttribute("href");
+    expect(link()).not.toHaveClass("invisible");
+    const target = link().getAttribute("href");
     expect(document.querySelector(target!)).toBe(screen.getByTestId("agent-facts"));
   });
 
@@ -298,6 +305,25 @@ describe("who works, above the answer", () => {
     } });
     expect(screen.getByTestId("agent-outcome")).toBeInTheDocument();
     expect(said()).toBe(CODE);
+    expect(screen.getByTestId("model-part")).toHaveClass("invisible"); // its place stays
+    // and the search decision says of no model that it works here
+    const facts = screen.getByTestId("agent-facts");
+    expect(facts.textContent).not.toContain("Hier arbeitet");
+    expect(facts.textContent).toContain("Das Modell entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird");
+    expect(facts.closest(".ai-content")).not.toBeNull();
+  });
+
+  it.each(["stale-comparison", "missing-position"])("%s: said of an answer that shows something, not of one that was withheld whole", async (name) => {
+    const { pending } = api();
+    render(<ChangeAnalystPage />);
+    await waitFor(() => expect(screen.getByTestId("ask")).toBeEnabled());
+    const first = clone(FIXTURES[name][0]);
+    const asked = (first.question as { positions: string[] }).positions;
+    fireEvent.change(screen.getByLabelText("Frage"), { target: { value: asked.length > 1 ? "pair-a" : asked[0] } });
+    fireEvent.click(screen.getByTestId("ask"));
+    await act(async () => (await next(pending, /evidence-answers$/)).resolve({ ok: true, status: 200, body: { ...first, mode: "Mock" } }));
+    await screen.findByTestId("evidence-answer");
+    expect(screen.queryAllByTestId("who-writes")).toHaveLength(name === "stale-comparison" ? 0 : 1);
   });
 
   it("«Agent» whose request fails: code alone, and the reason below", async () => {

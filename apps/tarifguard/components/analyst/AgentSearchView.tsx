@@ -20,8 +20,15 @@ export function AgentSearchView({ facts }: { facts: AgentFacts }) {
         <header className="space-y-1">
           <h2 className="text-base font-semibold">Suchentscheid des Agenten</h2>
           <p className="text-xs">
-            <span className="font-semibold">Hier arbeitet ein Sprachmodell (KI).</span> Es entscheidet, ob und mit welchen
-            Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser
+            {/* where no model was asked, none works here */}
+            {facts.steps.length ? (
+              <>
+                <span className="font-semibold">Hier arbeitet ein Sprachmodell (KI).</span> Es
+              </>
+            ) : (
+              "Das Modell"
+            )}{" "}
+            entscheidet, ob und mit welchen Suchwörtern im Kommentar nachgesucht wird, auf Wunsch auch in welchen Ausgaben. Es schreibt keinen Satz dieser
             Seite; die Belegantwort oben steht vor seinem Entscheid fest und bleibt gleich. Alle Angaben hier hat Code gezählt.
           </p>
         </header>

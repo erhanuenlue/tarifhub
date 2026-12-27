@@ -167,6 +167,43 @@ test("without a provider the cards stand and the agent says so", async ({ page }
   await expect(page.getByTestId("evidence-answer").getByTestId("card").first()).toBeVisible();
 });
 
+/** Holds the request of one step until the test lets it go. */
+async function held(page: Page, step: "agent" | "order", status?: number): Promise<() => void> {
+  let go = () => undefined as void;
+  const gate = new Promise<void>((resolve) => (go = resolve));
+  await page.route(new RegExp(`/evidence-answers/[^/]+/${step}$`), async (route) => {
+    await gate;
+    await (status ? route.fulfill({ status, body: "{}" }) : route.continue());
+  });
+  return go;
+}
+
+for (const width of [1280, 320]) {
+  for (const [name, step, status] of [["the decision", "agent"], ["a failed search", "agent", 503], ["the order", "order"]] as const) {
+    test(`the answer stays where it is read when ${name} arrives, at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 720 });
+      const go = await held(page, step, status);
+      await page.goto("/change-analyst");
+      await expect(page.getByTestId("picker-list")).toBeVisible();
+      await page.getByLabel("Frage").selectOption("pair-a");
+      await page.getByTestId("way-" + (step === "agent" ? "agent" : "einfach")).check();
+      await page.getByTestId("order-" + (step === "order" ? "modell" : "fest")).check();
+      await page.getByTestId("ask").click();
+      const answer = page.getByTestId("evidence-answer");
+      await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", step === "agent" ? "searching" : "ordering");
+      await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+      const top = () => answer.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+      const before = await top();
+      expect(before).toBeGreaterThan(0); // the page went to it
+      expect(before).toBeLessThan(720);
+      go();
+      await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+      await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      expect(Math.abs((await top()) - before)).toBeLessThanOrEqual(1);
+    });
+  }
+}
+
 /* ---------------------------------------------------------------------------------------------
  * The order of the answer's sentences
  * ------------------------------------------------------------------------------------------- */

@@ -469,8 +469,9 @@ export default function ChangeAnalystPage() {
       ) : null}
 
       {answer ? (
-        <div ref={result} className="scroll-mt-1 space-y-2">
-          <WhoWrites agent={facts ?? (asked === "agent" && phase === "searching" ? "waiting" : null)} />
+        // what arrives later up here (the order of a model) never moves the answer someone reads: the browser holds on to the answer
+        <div ref={result} className="scroll-mt-1 space-y-2 [overflow-anchor:none]">
+          <WhoWrites answer={answer} agent={asked !== "agent" ? null : (facts ?? (phase === "searching" ? "waiting" : "none"))} />
           <OrderView facts={order} />
         </div>
       ) : null}

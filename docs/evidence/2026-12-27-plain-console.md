@@ -80,8 +80,8 @@ Offen. Die eingeklappten Sätze landen erst mit seinem neuen Urteil zu dieser ei
 - **Warum die Auftragstaxe sinkt, steht beim Paar jetzt hinter einem Klick,** unter «Grund der Änderung» bei 4700.00. Offen steht nur, warum 1368.00 steigt.
 - **Eine Lesehilfe unter dem Paar erklärt Wörter eines Satzes, der jetzt eingeklappt ist** («nun beschlossenen Änderungen», bei 4700.00).
 - **Fachwörter bleiben.** «Auftragstaxe», «Evaluation», «transAL-2», «Freigabebogen» und die Kennungen erklärt die Seite nicht.
-- **Mit «Modell ordnet» wächst die Angabe zur Reihenfolge über der Antwort,** sobald das Modell fertig ist. Die Seite springt nicht, aber die Antwort rückt dann im
-  Fenster etwas nach unten. Das war schon vorher so.
+- **Was später eintrifft, verschiebt die Antwort in Chrome nicht.** Kommt die Angabe zur Reihenfolge eines Modells dazu, hält der Browser die Antwort fest. Andere
+  Browser wurden nicht geprüft.
 - **Mit «Agent» wurde am echten Stand nicht gefragt,** weil dafür ein Modell laufen müsste. Geprüft sind die Test-API und der gespeicherte Lauf P04.
 - **In V04 gab die Prüfung keinen Satz des Modells frei.** Auch dort steht am Anfang, dass ein Sprachmodell die Antwort geschrieben hat.
 - **Die Pixel gelten für ein Fenster von 1280 x 720.** In einem kleineren passt weniger hinein.
