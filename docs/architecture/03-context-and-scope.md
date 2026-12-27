@@ -47,7 +47,7 @@ For each edition the BAG publishes several documents. They do different work:
 | Commentary | the BAG's explanation of the changes of an edition | 1 January 2026, 1 July 2026 | quotes its sentences, searches its passages |
 | Handbook, version 2.0 | the BAG's handbook on the list | belongs to no edition | checks its SHA-256 only and reads no text of it |
 
-**A manifest dates and pins these files.** The names of the BAG files carry no date a program could rely on. So the manifest `data/manifests/bag-al.json` lists each document under the effective date of its edition, with its path, its SHA-256 and its BAG address ([ADR-021](../adr/021-al-manifest-import.md)). A file with other bytes is refused. An edition is therefore known by the manifest and never by a file name.
+**A manifest dates and pins these files.** The names of the BAG files carry no date a program could rely on. So the manifest [`data/manifests/bag-al.json`](../../data/manifests/bag-al.json) lists each document under the effective date of its edition, with its path, its SHA-256 and its BAG address ([ADR-021](../adr/021-al-manifest-import.md)). A file with other bytes is refused. An edition is therefore known by the manifest and never by a file name.
 
 **Eight originals are pinned, and the product reads seven of them.** The eighth is the handbook 2.0. It may be absent, because nothing in the product reads it; if a file lies at its path, its hash is still checked. The originals are not committed to the repository on GitHub. How they reach the machine stands in the [deployment view](07-deployment-view.md#first-start-and-bag-originals).
 
@@ -61,7 +61,7 @@ For each edition the BAG publishes several documents. They do different work:
 
 There are two routes for the answering model, and the server decides which one runs. The browser cannot choose it ([ADR-030](../adr/030-change-analyst-api.md)).
 
-- **The Claude route is the main path of the live demo.** It calls the Claude API with `claude-opus-5-5`, by Erhan's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026).
+- **The Claude route is the main path of the live demo.** It calls the Claude API with `claude-opus-5-5`, by the author's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026).
 - **The local route is the default of the software.** It asks a model in Ollama on the same machine. The software starts on it when nothing is set, because it needs no key.
 
 This says which route is used where. It does not say that one of them answers better: the planned reference run with Claude is not recorded ([ADR-033](../adr/033-local-models.md)).
@@ -107,7 +107,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 **The console's proxy route.** The browser never talks to the API of the Change Analyst directly. The console offers `/api/analyst/…`, which forwards a fixed set of paths to the address in `ANALYST_BASE_URL` and relays the answer. It computes nothing. A POST is accepted only from a page of this console itself (`apps/tarifguard/app/api/analyst/[...path]/route.ts`).
 
-**The API.** All routes stand below `/api/v1` in `tools/commentary_rag/analyst_api.py`. The last column says what a request leaves behind.
+**The API.** All routes stand below `/api/v1` in [`tools/commentary_rag/analyst_api.py`](../../tools/commentary_rag/analyst_api.py). The last column says what a request leaves behind.
 
 | Method | Path | What it gives | What it writes |
 |---|---|---|---|
@@ -136,7 +136,7 @@ No page takes a question in free text. The fields take position numbers or filte
 
 **Refusals.** Every refusal of the API is a problem in the form of RFC 7807, with a status, a title and a reason. Three examples: an original whose bytes no longer match its hash gives 409 «Quelle weicht ab»; an edition the holdout lock holds back gives 409 «Fassung gesperrt»; the Claude route without a key or with a limit of 0 gives 503 «Claude nicht freigegeben».
 
-**Files as an interface.** The manifests in `data/manifests/` are the contract with the BAG sources. The approvals files are the contract between Erhan and the product page: a commentary sentence without an approval there is not shown. Both are committed, so a change to them is visible in the history.
+**Files as an interface.** The manifests in [`data/manifests/`](../../data/manifests/) are the contract with the BAG sources. The approvals files are the contract between the author and the product page: a commentary sentence without an approval there is not shown. Both are committed, so a change to them is visible in the history.
 
 **Traces.** The API sends traces only when `OTEL_EXPORTER_OTLP_ENDPOINT` names an endpoint. What they hold is told in [chapter 8](08-crosscutting-concepts.md#tracing).
 

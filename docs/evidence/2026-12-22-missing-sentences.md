@@ -50,7 +50,7 @@ gab es keine Rolle, also blieb für diese Sätze nur «nicht zeigen».
   Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden.» Einen Termin für die Neuberechnung
   nennt das BAG nicht.
 
-Erhans Begründungen stehen im Wortlaut in den [Prüfnotizen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md#erganzung-vom-22-dezember-2026).
+Erhans Begründungen stehen im Wortlaut in den [Prüfnotizen](2026-12-20-evidence-answer/approval-sheet-pruefnotizen.md#ergänzung-vom-22-dezember-2026).
 
 | Stand des Bogens | Freigegeben | Nicht zeigen | Offen | Gesperrt |
 | --- | ---: | ---: | ---: | ---: |

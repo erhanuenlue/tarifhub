@@ -9,8 +9,8 @@ docs_dir: .
 site_dir: ../site
 # The site shows the documentation of the project work. Out of it stay the documentation and the working material of the
 # inherited base (they remain in the repository), commands for agents, records of an installation that was removed on
-# 13 Dec 2026, sources of drawings, and raw data, which would make the site too large. A link to such a file leads to
-# the repository (tools/docs_hook.py).
+# 13 Dec 2026, sources of drawings, pictures and drawings that no page of the site shows or links, and raw data, which
+# would make the site too large. A link to such a file leads to the repository (tools/docs_hook.py).
 exclude_docs: |
   agents/
   arc42/
@@ -43,6 +43,32 @@ exclude_docs: |
   evidence/2026-12-12-local-agent-answer-4700.md
   evidence/2026-12-13-change-analyst-control-answer.md
   diagrams/change-analyst-request-path.html
+  diagrams/c4-component-ingestion.svg
+  diagrams/c4-container.svg
+  diagrams/c4-context.svg
+  diagrams/er-data-model.svg
+  diagrams/runtime-harmonise-freeze.svg
+  diagrams/seq-review-freeze.svg
+  diagrams/seq-search-serving.svg
+  diagrams/state-record-lifecycle.svg
+  diagrams/use-cases.svg
+  diagrams/c4-container.html
+  diagrams/four-layer-architecture.html
+  diagrams/agent-search-answer-loop.html
+  diagrams/agent-search-answer-loop.svg
+  diagrams/commentary-pilot-components.html
+  diagrams/commentary-pilot-components.svg
+  diagrams/commentary-pilot-run.html
+  diagrams/commentary-pilot-run.svg
+  img/*-ps.png
+  img/eal_confidence_hist_2026-01-01.png
+  img/shipboard-overview.png
+  img/sl_confidence_hist_2026-06-01.png
+  img/console/
+  img/diagrams/
+  img/change-analyst-4700/
+  img/change-analyst-import/
+  img/change-analyst-search-args/
   *.eraser
   *.json
   *.jsonl

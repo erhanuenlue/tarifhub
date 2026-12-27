@@ -42,7 +42,7 @@ Beide Fragensätze waren eingefroren, bevor eine Suche sie sah.
 
 Bei 36 Fragen aus Satz B sagte Erhan, dass die markierten Sätze die Frage ganz beantworten. Nur sie zählen mit. Die drei anderen (n02, n09, n29) stehen
 [weiter unten](#drei-fragen-die-der-kommentar-nicht-ganz-beantwortet) in Worten. Zusammen sind es 76 Fragen in 39 Abschnitten aus sechs Kommentaren: Juli 2022, 2023, 2024 und 2025, Januar
-und Juli 2026. Seine Markierungen sind die [Einträge 35 und 36](../human-ratings.md#die-fragen-fur-die-suchmessung) seiner Bewertungen.
+und Juli 2026. Seine Markierungen sind die [Einträge 35 und 36](../human-ratings.md#die-fragen-für-die-suchmessung) seiner Bewertungen.
 
 ## Die Regeln
 
@@ -50,7 +50,7 @@ Der [Plan](plan.md) enthält die drei Regeltexte Wort für Wort. Er kam mit Frag
 [Commit 3b912b8c](https://github.com/erhanuenlue/tarifhub/commit/3b912b8c3d32b4d8aaaaadf2249e44dbd85c8f99), der eine Messlauf folgte danach
 ([Commit d9f6009d](https://github.com/erhanuenlue/tarifhub/commit/d9f6009d14d720c4e71f262649e5b8e73fac0815)). Gemessen ist der Stand `ac3781f9` des Produkts. An Fragen, Belegsätzen, Regeln und
 Messskript wurde seither nichts geändert. Am Zählskript sind zwei Fehler behoben, die den Vergleich nicht berühren, und der ganze Lauf ist danach wiederholt
-([Unabhängige Prüfung](#unabhangige-prufung)).
+([Unabhängige Prüfung](#unabhängige-prüfung)).
 
 Gezählt wird nach Abschnitten, weil sich Fragen zum selben Abschnitt gleichen. Ein Abschnitt ist gewonnen, wenn eine Rangfolge dort mehr Fragen vollständig findet als H, und verloren, wenn
 es weniger sind. Eine Rangfolge ist nur dann «deutlich besser», wenn drei Dinge zutreffen:

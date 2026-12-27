@@ -42,8 +42,11 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-17 | [Change Analyst: the code confirms only what the brief shows, and no entry into force](2026-12-17-confirm-strict.md) |
 | 2026-12-17 | [2026-12-17: an explanation stands only beside the position its section is about (#192)](2026-12-17-foreign-reason.md) |
 | 2026-12-17 | [Change Analyst: the second judge on Erhan's two sheets](2026-12-17-judge-v2-evaluation.md) |
+| 2026-12-17 | [Change Analyst: the official line names the edition's date for a text-only change](2026-12-17-official-date.md) |
+| 2026-12-18 | [2026-12-18: the demo core: briefs read as printed, deadlines named as deadlines, each citation at its own place (review of `352d7ce`: F05, F07, F08, F09, F17, Z2)](2026-12-18-demo-core.md) |
 | 2026-12-18 | [2026-12-18: pair B shown honestly: the question's evidence in the console, a strict check, an instruction tried and reverted](2026-12-18-pair-b.md) |
 | 2026-12-18 | [2026-12-18: every reason for a withheld statement is true, and an explanation is read by its clauses (#207, #211)](2026-12-18-true-reason.md) |
+| 2026-12-18 | [2026-12-18: the decision regression measures what a reader sees (review of `352d7ce`: F12, F13, F18)](2026-12-18-visible-measure.md) |
 | 2026-12-20 | [2026-12-20: Agent live, gemessener Modellweg und Reihenfolge des Modells (PR #224)](2026-12-20-agent-live/README.md) |
 | 2026-12-20 | [2026-12-20: Belegantwort ohne Modell für den vorbereiteten Vergleich (PR #220)](2026-12-20-evidence-answer.md) |
 | 2026-12-20 | [Publication dates from the BAG page: every indexed document dated, and the date filter measured](2026-12-20-index-dates.md) |
@@ -76,6 +79,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-26 | [Do the product's checks accept a sentence whose meaning is reversed?](2026-12-26-reversed-meaning.md) |
 | 2026-12-26 | [Zweite Beurteilung: eine Fachperson und der Autor im Vergleich](2026-12-26-second-rating/README.md) |
 | 2026-12-27 | [27. Dezember 2026 · Nach «Fragen» steht das Ergebnis im Fenster](2026-12-27-plain-console.md) |
+| 2026-12-27 | [Does an instruction inside a BAG passage steer the product's models?](2026-12-27-planted-instructions.md) |
 
 <!-- evidence-records:end -->
 

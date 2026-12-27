@@ -12,17 +12,17 @@ This page tells how the project got from a first search to an answer built by co
 
 The Swiss Federal Office of Public Health (BAG) publishes a list of laboratory tests, each with a position number and a tariff, and a commentary on its changes. The project answers what changed for a position and why. On its product page code builds the answer; on a comparison page a model writes it.
 
-The project builds on the inherited base (commit 530f850), described in [chapter 2, "Inherited base"](architecture/02-constraints-and-boundary.md#inherited-base). This account ends with commit e493352e of 27 December 2026. The [project frame](agents/cas-ai-engineering.md) lists the pull requests, with its date.
+The project builds on the inherited base (commit 530f850), described in [chapter 2, "Inherited base"](architecture/02-constraints-and-boundary.md#inherited-base). This account ends with commit e493352e of 27 December 2026. The page [CAS AI Engineering: the steps of the project work](agents/cas-ai-engineering.md) lists the pull requests, with its date.
 
 ## How the work was done
 
-The rules stand in `AGENTS.md`. In a coding session a language model takes one ticket on its own branch, writes the code, runs tests and checks, and lands the change. Where a rule asks for it, an independent reviewer, also a model, reads it before that. The author admits sources, approves sentences, judges answers and starts protected evaluations.
+The rules stand in [`AGENTS.md`](../AGENTS.md). In a coding session a language model takes one ticket on its own branch, writes the code, runs tests and checks, and lands the change. Where a rule asks for it, an independent reviewer, also a model, reads it before that. The author admits sources, approves sentences, judges answers and starts protected evaluations.
 
 A review by a model is no audit by a person. Nearly all [verdicts](evidence/human-ratings.md) are the author's own; a second person rated the 20 reference answers of the frozen questions, 20 more and 20 with a planted error. On 15 December a [wrongly attributed statement](evidence/2026-12-15-passages.md#result-in-short) was released in 6 of 6 runs with the local model. The independent review had missed it; it came to light when the author asked, and was then corrected.
 
 ## The work in numbers
 
-Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with `tools/journey_numbers.py`, which writes `tools/journey_numbers.json` and draws both charts. What landed later is not in them.
+Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with [`tools/journey_numbers.py`](../tools/journey_numbers.py), which writes [`tools/journey_numbers.json`](../tools/journey_numbers.json) and draws both charts. What landed later is not in them.
 
 | What | Number | How it was counted |
 |---|---|---|
@@ -104,7 +104,7 @@ Of four questions the line was not built on, its first version applied to three:
 
 The larger Qwen3.5-9B did not make this error even without the line, so the input as the cause is an interpretation. This was a development measurement, one Mac, one pair of editions; the session that wrote the change read the answers.
 
-Code builds the line only between two positions named in the question (`tools/commentary_rag/product_evidence.py`). Asked about 4700.00 alone, Qwen3-4B still denied the link in its one answer. On 24 December, asked again, it denied the link in 0 of 7 answers on two or more positions and again in its one answer on 4700.00 alone; Qwen3.5-9B in [none of its eight](evidence/2026-12-24-local-model-switch/session-reading.json). A session, not the author, read these, model hidden. All this concerns the comparison page.
+Code builds the line only between two positions named in the question ([`tools/commentary_rag/product_evidence.py`](../tools/commentary_rag/product_evidence.py)). Asked about 4700.00 alone, Qwen3-4B still denied the link in its one answer. On 24 December, asked again, it denied the link in 0 of 7 answers on two or more positions and again in its one answer on 4700.00 alone; Qwen3.5-9B in [none of its eight](evidence/2026-12-24-local-model-switch/session-reading.json). A session, not the author, read these, model hidden. All this concerns the comparison page.
 
 ## Challenges
 

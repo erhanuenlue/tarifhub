@@ -12,9 +12,9 @@ The Change Analyst is the project work in the CAS AI Engineering at FFHS and sta
 
 ## Where to start
 
-- **To understand it:** [ADR-037](adr/037-evidence-answer.md) explains how the answer is built, where a model works and why none writes the answer. The [decision register](adr/README.md) leads to every other decision.
-- **To check a result:** the [evidence records](evidence/README.md) hold the measurements with their limits, and the [human ratings](evidence/human-ratings.md) hold the author's judgements, in German.
-- **To run it:** the [README of the repository](../README.md) describes the start, and [the commands of the Change Analyst](agents/change-analyst.md) hold the steps, the settings and the tests.
+- **To understand it:** [chapter 1](architecture/01-introduction-and-goals.md) says what the Change Analyst is for and what was to be reached, and [chapter 4](architecture/04-solution-strategy.md) how it is built and why. After them [ADR-037](adr/037-evidence-answer.md) records why code builds the answer of the product page and no model writes it; the [decision register](adr/README.md) leads to every other decision.
+- **To check a result:** [chapter 10, "Results at a glance"](architecture/10-quality-and-evaluation.md#results-at-a-glance) lists every measurement with its count and its date, and [chapter 11](architecture/11-risks-and-limits.md) says what these results do not show. Behind them the [evidence records](evidence/README.md) hold each measurement with its limits, and the [human ratings](evidence/human-ratings.md) hold the author's judgements, in German.
+- **To run it:** the [README of the repository](../README.md) describes the start, [chapter 7](architecture/07-deployment-view.md) the processes, the three routes and the ports, and [the commands of the Change Analyst](agents/change-analyst.md) hold the steps, the settings and the tests.
 
 ## Contents
 

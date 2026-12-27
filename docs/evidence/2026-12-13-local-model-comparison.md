@@ -90,7 +90,7 @@ unchanged. Everything below was measured afterwards.
 | Model server | Ollama 0.40.10, native, runner `llamacpp` on Metal (its log: 20.8 GiB available to the GPU); the service as installed, none of its settings changed |
 | Not running | the container runtime, a browser, any second model |
 | Code | commit `dc575ca` of pull request #174 (the adapter settings), on `main` `cd4e94b` |
-| Embedder | `intfloat/multilingual-e5-small`, loaded before the first timed question of every arm |
+| Embedder | `intfloat/multilingual-e5-small`, loaded before the first timed question of every arm (note of 27 December 2026: this name is wrong; the code of that pull request loads `intfloat/multilingual-e5-large`, `E5_MODEL` in `tools/commentary_rag/analyst_provision.py` at `1cb264d0`) |
 
 | Tag | Arms | Parameters | Build | Digest | Size on disk | Licence | `thinking` in `/api/show` | Sampling the tag carries |
 |---|---|---|---|---|---|---|---|---|

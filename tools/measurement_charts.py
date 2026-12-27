@@ -299,8 +299,8 @@ def adapters() -> Chart:
         "LORA EXPERIMENT · QWEN3-4B · DEVELOPMENT SENTENCES · 23 DECEMBER 2026",
         [Panel("Changed positions found", f"{whole} entries in {arms['regex']['saetze']} sentences, higher is better", rows, SHARE)],
         "The result is «not decidable»: the rule fixed beforehand asks for a gain in every seed, and seed 0 lost. The sentences come from only four "
-        "families of related texts. The regular expression finds every entry by construction, because it returns every written position, and it never "
-        f"names the kind of change. The base model finds {forgiven} if one slip of form is forgiven. The adapters are an experiment beside the product.",
+        "families of related texts. The regular expression finds every entry by construction, because it returns every written position, and it names "
+        f"the kind of change for none of these entries. The base model finds {forgiven} if one slip of form is forgiven. The adapters are an experiment beside the product.",
         f"{path} and {page_of.rsplit('/', 1)[1]}", ((CONTEXT, "training data V1"), (ACCENT, "training data V2"), (PLAIN, "no adapter")))
 
 

@@ -763,7 +763,10 @@ Each run is recorded as the console received it, without passage texts, in
   added line that names the passage and says an empty `missing_evidence` is fine brought it to 0 of 7, with
   the same 4B model. The larger Qwen3.5-9B did not make this error, nor did Opus on the Claude route, but
   both cost more per answer (about twice the time, or about USD 0.50 to 0.85 a run); the line costs about
-  400 input tokens.
+  400 input tokens. *Note of 27 December 2026: that the input was the cause is an interpretation. On
+  24 December 2026 Qwen3-4B denied the link again on the question about 4700.00 alone, which the added line
+  does not reach, and Qwen3.5-9B did not, one answer each
+  ([session reading](2026-12-24-local-model-switch/session-reading.json), field `denies`).*
 - **A fix brings its own errors, so it is measured before it is kept.** The line quotes whole sentences,
   and one quoted sentence (the laboratory's application) carried its 10 TP into answers. Narrowing the
   line (V2) did not remove that, because the same passage is still supplied, and it made other answers

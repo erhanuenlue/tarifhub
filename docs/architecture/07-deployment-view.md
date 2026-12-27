@@ -19,7 +19,7 @@ Everything runs on one computer, for one person, as ordinary programs started fr
 | Process | What it does | Started with | Port |
 |---|---|---|---|
 | API of the Change Analyst | builds briefs and answers, serves the originals, runs the import, holds the search model | `scripts/analyst start` | 8090 |
-| Console (TarifGuard, part of the inherited base, with the pages of the Change Analyst) | shows the pages and passes requests on to the API | `npm run dev` in `apps/tarifguard/` | 3000 |
+| Console (TarifGuard, part of the inherited base, with the pages of the Change Analyst) | shows the pages and passes requests on to the API | `npm run dev` in [`apps/tarifguard/`](../../apps/tarifguard/) | 3000 |
 | Ollama | runs the local models on the Mac's GPU | its own app or service | 11434 |
 
 Two kinds of helper process come and go. During an import the API starts the manifest import as a child process of its own, without `ANTHROPIC_API_KEY` ([ADR-035](../adr/035-edition-import-section-reading.md)). For pages of a PDF it calls the command-line programs of poppler, which have to be installed.
@@ -51,14 +51,14 @@ There are three ways to start. They differ in which model answers when a step as
 | Needs Ollama | yes, with both models | yes, for the import | no |
 | Costs of the answering model | none | paid per call, held by a limit | none |
 
-**Default and demo are two different things.** The software starts on route A when nothing is set, because that route needs no key. The live demo uses route B, by Erhan's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026). Neither fact says that one route answers better. Results of the local models stand in [chapter 10, "Local models"](10-quality-and-evaluation.md#local-models).
+**Default and demo are two different things.** The software starts on route A when nothing is set, because that route needs no key. The live demo uses route B, by the author's decision of 12 December 2026 ([ADR-033](../adr/033-local-models.md), note of 27 December 2026). Neither fact says that one route answers better. Results of the local models stand in [chapter 10, "Local models"](10-quality-and-evaluation.md#local-models).
 
 **On the product page the answer is the same work of code on routes A and B.** No model writes it ([ADR-037](../adr/037-evidence-answer.md)). The route matters there only for «Agent» and «Modell ordnet».
 
 **Route A needs two local models for a full start.** Each has its own work, and each is pulled once:
 
 - `qwen3.5:9b-q4_K_M` (6.6 GB) decides on further searches, orders sentences on request and writes on the comparison page. In the code it is `AGENT_DEFAULT_MODEL`.
-- `qwen3:4b-instruct-2507-q4_K_M` (2.5 GB) reads the commentary during an import. In the code it is `DEFAULT_MODEL`, in the same file `tools/commentary_rag/local_provider.py`.
+- `qwen3:4b-instruct-2507-q4_K_M` (2.5 GB) reads the commentary during an import. In the code it is `DEFAULT_MODEL`, in the same file [`tools/commentary_rag/local_provider.py`](../../tools/commentary_rag/local_provider.py).
 
 The smaller model stays the section reader for one recorded reason. Its name is part of the key of a stored comparison, and the approvals of the product page hold under that key ([ADR-033](../adr/033-local-models.md), note of 24 December 2026). Another section reader would make a new comparison without approved sentences.
 
@@ -81,7 +81,7 @@ All data lies in files on the same computer. None of the places below is part of
 | Page images | rendered pages of the originals | `TARIFHUB_ANALYST_CACHE`; by default a folder in the system's temporary directory |
 | Search model | the files of e5, 2.1 GB | the Hugging Face cache, `HF_HOME` |
 | Originals of the BAG | the pinned files | the local folder data/raw, which Git ignores |
-| Approvals, manifests, stored runs | what Erhan approved, which files are pinned, the twelve runs of 20 December 2026 | committed files under `docs/evidence/` and `data/manifests/` |
+| Approvals, manifests, stored runs | what the author approved, which files are pinned, the twelve runs of 20 December 2026 | committed files under [`docs/evidence/`](../evidence/) and [`data/manifests/`](../../data/manifests/) |
 
 **Two database files keep values and explanations apart.** The tariff records are written only by the manifest import. The Change Analyst opens that file read-only when it builds a brief or an answer. What an import works out beyond the records goes into the second file ([no model on the value path](08-crosscutting-concepts.md#no-model-on-the-value-path)).
 
@@ -111,18 +111,18 @@ Whether an installation is complete can be checked: with `--offline` the provisi
 
 ## Ports and keys
 
-**Ports.** Started as documented for routes A and B, the API and the console listen on the loopback address 127.0.0.1, so no other computer reaches them.
+**Ports.** Started as documented, on all three routes, the API, the console and the stand-ins of route C listen on the loopback address 127.0.0.1, so no other computer reaches them.
 
 | Port | Who listens | Note |
 |---|---|---|
 | 8090 | API of the Change Analyst | `scripts/analyst start` binds it to 127.0.0.1 |
-| 3000 | Console | bound to 127.0.0.1 only with the option `-H 127.0.0.1` of the documented command |
+| 3000 | Console | routes A and B need the option `-H 127.0.0.1` of the documented command; route C sets it itself |
 | 11434 | Ollama | the address the API asks when `TARIFHUB_ANALYST_OLLAMA` is not set |
-| 8788, 8789 | the two stand-ins of route C | only while the mock runs |
+| 8788, 8789 | the two stand-ins of route C | only while the mock runs; both answer on 127.0.0.1 only |
 
-The option for the console matters: without it the development server listens on every interface of the computer. The command of route C does not set it, but passes on what stands behind it: `npm run dev:mock -- -H 127.0.0.1`.
+The option for the console matters on routes A and B: without it the development server listens on every interface of the computer.
 
-The console also expects `SERVING_BASE_URL`, the address of a service of the inherited base. The pages of the Change Analyst do not use that service, and it need not run.
+The console also expects `SERVING_BASE_URL`, the address of a service of the inherited base. The pages of the Change Analyst do not use that service, and it need not run. Whoever starts services of the inherited base beside it should know that three of them, ingestion, intelligence and MCP, listen on every interface unless a setting says otherwise (their default host is `0.0.0.0`).
 
 **Keys.** A key stands only in a local env file that Git ignores, and is handed to the API at its start. It is never committed, and no page of the console asks for one. The table gives names, never values:
 
@@ -149,11 +149,11 @@ The rule behind both, and where the code enforces it, is told in [chapter 8](08-
 
 ## First start and BAG originals
 
-A first start needs four tools (poppler, uv, Node.js with npm, Ollama), the local models and four steps: name the two database files, provision, start the API, start the console.
+A first start needs four tools (poppler, uv, Node.js with npm, Ollama), the local models and four steps: name the two database files, provision, start the API, start the console. Of poppler the tested version is 26.02.0; [README.md](../../README.md), "Before a real start", says how to get it and what a newer one changes. The version matters because it is part of the settings of the product index (`settings` in [`tools/commentary_rag/product_index.py`](../../tools/commentary_rag/product_index.py)), and the search vectors stored with the code belong to those settings: with another version the answers stay the same, and the page reports the result of the simple search as «nicht ermittelt».
 
 **Provisioning is the step that fetches.** The documented command `scripts/analyst provision --start-manifest data/manifests/bag-al-start.json` needs no key and calls no language model. It does three things in this order:
 
-1. It makes sure that every original pinned in `data/manifests/bag-al.json` lies at its path with the right SHA-256. A file that is already there and matches is used as it is. A missing one is fetched from its address at the BAG.
+1. It makes sure that every original pinned in [`data/manifests/bag-al.json`](../../data/manifests/bag-al.json) lies at its path with the right SHA-256. A file that is already there and matches is used as it is. A missing one is fetched from its address at the BAG.
 2. It fetches the pinned revision of the search model, unless the cache already holds it.
 3. It imports the edition of 1 January 2026 into the tariff records.
 
