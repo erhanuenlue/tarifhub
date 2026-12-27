@@ -381,14 +381,18 @@ def declaration(root: Path) -> list[tuple[str, list[str], str]]:
 
 def tools_html(root: Path) -> str:
     groups: dict[str, tuple[str, list[str]]] = {}
-    for tool, ids, _ in declaration(root):
+    missing = set()
+    for tool, ids, column in declaration(root):
         name, purpose = next(((n, p) for key, n, p in TOOLS if tool.lower().startswith(key)), (tool, ""))
         have = groups.setdefault(name, (purpose, []))[1]
         have += [i for i in ids if i not in have]
+        if re.search(r"(?i)not recorded|nicht festgehalten", column):
+            missing.add(name)
     rows = []
     for name, (purpose, ids) in groups.items():
         shown = " ".join(f"<code>{html.escape(i)}</code>" for i in ids)
-        rows.append(f"<li><b>{html.escape(name)}</b> <span>{html.escape(purpose)}</span> {shown}</li>")
+        note = " <span>teils ohne festgehaltene ID</span>" if name in missing else ""
+        rows.append(f"<li><b>{html.escape(name)}</b> <span>{html.escape(purpose)}</span> {shown}{note}</li>")
     return "\n" + "\n".join(rows) + "\n"
 
 

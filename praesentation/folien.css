@@ -76,7 +76,7 @@ table.eng td { padding-top: 3px; padding-bottom: 3px; }
 .titel .paar b { font-size: 46px; font-variant-numeric: tabular-nums; color: var(--navy); }
 .titel .paar i { font-style: normal; color: var(--grey); padding: 0 10px; }
 /* 2 */
-.begriffe { display: grid; grid-template-columns: 158px 1fr; font-size: 24px; line-height: 1.24; }
+.begriffe { display: grid; margin: 0; align-self: start; grid-template-columns: 158px 1fr; font-size: 24px; line-height: 1.24; }
 .begriffe dt, .begriffe dd { margin: 0; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .begriffe dt { font-weight: 600; color: var(--navy); }
 /* 5 */
@@ -94,7 +94,7 @@ table.eng td { padding-top: 3px; padding-bottom: 3px; }
 .schritte li::before { content: counter(s); font-size: 30px; font-weight: 600; color: var(--code); }
 .schritte li.m::before { color: var(--model); }
 .schritte b { font-size: 28px; font-weight: 600; }
-.schritte span { font-size: 22px; color: var(--soft); }
+.schritte span { font-size: 24px; }
 /* 8 */
 .auszug { margin-bottom: 15px; }
 .auszug p { margin: 0 0 5px; white-space: nowrap; font-family: "Avenir Next Condensed", "Arial Narrow", Arial, sans-serif; font-size: 25px; display: flex; align-items: baseline; gap: 20px; }

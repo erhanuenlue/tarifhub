@@ -62,5 +62,5 @@ await shot("suchentscheid-p04.png", exact("Suchentscheid des Agenten"), page.get
 
 await page.goto(`${base}/change-analyst/vergleichsarm/gespeichert/V02`);
 await page.waitForTimeout(2500);
-await shot("modellantwort-v02.png", page.getByText("12 von 15 Aussagen", { exact: false }).first(), page.getByText("tritt per 1. Juli 2026 in Kraft").first(), 14, 32);
+await shot("modellantwort-v02.png", page.getByText("12 von 15 Aussagen", { exact: false }).first(), page.getByText("tritt per 1. Juli 2026 in Kraft").first(), 14, 27);
 await browser.close();

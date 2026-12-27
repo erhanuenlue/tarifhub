@@ -6,7 +6,7 @@ The slides of the final presentation, with everything needed to check and rebuil
 |---|---|
 | [`4_Uenlue_Erhan_Praesentation.pdf`](4_Uenlue_Erhan_Praesentation.pdf) | the slides: 15 for the talk of 12:00 minutes, then the appendix A1 to A7 (some of its slides have more than one page) |
 | [`folien.html`](folien.html), [`folien.css`](folien.css) | their source: one `<section class="slide">` per page, 1280 x 720 CSS px |
-| [`bilder/`](bilder/) | the pictures taken for the slides, and `aufnahmen.mjs`, the script that takes them from a running console |
+| [`bilder/`](bilder/) | the pictures taken for the slides on 27 December 2026, and `aufnahmen.mjs`, the script that takes them from a running console |
 | [`drehbuch.md`](drehbuch.md) | the speaker script: times, spoken text, the click path of the demo, what to do when something fails |
 | [`fragenliste.md`](fragenliste.md) | 61 questions for the discussion, each with a short answer and its source |
 | [`belege.json`](belege.json) | the ledger: every figure with its slide, source file, line and the exact words there |

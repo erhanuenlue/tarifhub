@@ -11,8 +11,6 @@
    "A6"
   ],
   "7": [
-   "Schritte 1 bis 5",
-   "Schritt 6",
    "A1"
   ],
   "9": [
@@ -27,14 +25,18 @@
   ],
   "A1a": [
    "A1",
-   "1/2",
-   "27. Dezember 2026",
-   "1. Juli 2026, Seite 6"
+   "1/3",
+   "27. Dezember 2026"
   ],
   "A1b": [
    "A1",
-   "2/2",
+   "2/3",
    "27. Dezember 2026",
+   "1. Juli 2026, Seite 6"
+  ],
+  "A1c": [
+   "A1",
+   "3/3",
    "20. Dezember 2026",
    "20. Dezember"
   ],
@@ -53,11 +55,11 @@
    "20. Dezember"
   ],
   "A2d": [
-   "A2, Auswertung (4/5)",
+   "A2 (4/5)",
    "Einträge 1 bis 23"
   ],
   "A2e": [
-   "A2, Auswertung (5/5)",
+   "A2 (5/5)",
    "Einträge 24 bis 46",
    "Bei 38 bis 40"
   ],
@@ -172,7 +174,7 @@
   {
    "id": "s3-174",
    "slide": "3",
-   "text": "Für jede der 174 Positionen, die sich zwischen den zwei Fassungen von 2026 geändert haben.",
+   "text": "Das geht für jede der 174 Positionen, die sich zwischen den zwei Fassungen von 2026 geändert haben.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-24-all-changed-positions.md",
@@ -494,7 +496,7 @@
   {
    "id": "s6-import",
    "slide": "6",
-   "text": "Qwen3-4B liest weiterhin den Kommentar beim Import",
+   "text": "Qwen3-4B liest den Kommentar beim Import",
    "sources": [
     {
      "path": "README.md",
@@ -618,9 +620,9 @@
    "sources": [
     {
      "path": "tools/commentary_rag/agent_search.py",
-     "line": 553,
+     "line": 547,
      "end": 569,
-     "quote": "\"strict\": True,\n…\n\"items\": {\"type\": \"string\", \"enum\": list(editions)},\n…\n\"required\": [\"query\"],\n\"additionalProperties\": False,",
+     "quote": "\"name\": TOOL_NAME,\n…\n\"strict\": True,\n…\n\"query\": {\n…\n\"required\": [\"query\"],\n\"additionalProperties\": False,",
      "sha256": "8a9298a5992c70827bb8526ac9e1b8a144bd6b5a96174a9773be4817cfc8234a"
     }
    ],
@@ -771,26 +773,40 @@
    "reread_after": "freeze"
   },
   {
+   "id": "s10-e1",
+   "slide": "10",
+   "text": "16 ja, 4 teilweise, 0 nein: so beurteilte der Autor 20 Antworten, die ein Modell schrieb, 11.12.2026.",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
+     "line": 20,
+     "quote": "| Human reference E1 | 20 answers, one per question",
+     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+    },
+    {
+     "path": "docs/evidence/human-ratings.md",
+     "line": 157,
+     "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein",
+     "sha256": "5c82d0e23c0e24ee0bd8a081428155fb824db310c32bf3ab86ec7bb1541ec55a"
+    }
+   ],
+   "derived": {
+    "11.12.2026": "registered 2026-12-11"
+   },
+   "reread_after": "stable"
+  },
+  {
    "id": "s10-kappa",
    "slide": "10",
-   "text": "1 ist volle Übereinstimmung. 20 Antworten, 11.12.2026.",
+   "text": "1 ist volle Übereinstimmung.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
      "line": 50,
      "quote": "Kappa sagt, wie stark zwei Beurteilungen über den Zufall hinaus übereinstimmen: 1 ist volle Übereinstimmung, 0 ist Zufall.",
      "sha256": "3019c1cb20ac9bd96a47ac13261eaaa749701980528a5e84278cc36f6bf2393a"
-    },
-    {
-     "path": "docs/evidence/2026-12-11-z4-primary-run.md",
-     "line": 20,
-     "quote": "| Human reference E1 | 20 answers, one per question",
-     "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
     }
    ],
-   "derived": {
-    "11.12.2026": "registered 2026-12-11"
-   },
    "reread_after": "freeze"
   },
   {
@@ -1094,7 +1110,7 @@
   {
    "id": "s11-zeile",
    "slide": "11",
-   "text": "Ein so belegter Zusammenhang ist keine Lücke.",
+   "text": "Code zeigt dem Modell die Stelle, die beide Positionen verbindet, und sagt, dass das keine Lücke ist.",
    "sources": [
     {
      "path": "tools/commentary_rag/product_evidence.py",
@@ -1349,7 +1365,7 @@
   {
    "id": "s13-132",
    "slide": "13",
-   "text": "vom Autor geprüft: alle 132, 129 behalten",
+   "text": "vom Autor von Hand geprüft: alle 132, 129 behalten",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1413,9 +1429,9 @@
    "reread_after": "freeze"
   },
   {
-   "id": "s13-f1",
-   "slide": "13",
-   "text": "Belegstelle, F1 je Lauf 0.079 / 0.000 / 0.000 0.000 / 0.269 / 0.310",
+   "id": "a2b-f1",
+   "slide": "A2b",
+   "text": "LoRA: Belegstelle, F1 je Seed 0, 1, 2 V1 0.079 / 0.000 / 0.000, V2 0.000 / 0.269 / 0.310.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1442,6 +1458,32 @@
    "reread_after": "freeze"
   },
   {
+   "id": "a2b-satz",
+   "slide": "A2b",
+   "text": "Mit dem ganzen Satz statt der eigenen Stelle wären es mehr.",
+   "sources": [
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 89,
+     "quote": "| V2 seed 1 | 0.269 | 0.412 | 0.311 |",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    },
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 90,
+     "quote": "| V2 seed 2 | 0.310 | 0.540 | 0.409 |",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    },
+    {
+     "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+     "line": 85,
+     "quote": "| V1 seed 0 | 0.079 | 0.118 | 0.079 |",
+     "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+    }
+   ],
+   "reread_after": "freeze"
+  },
+  {
    "id": "s13-basis",
    "slide": "13",
    "text": "ohne Training 0 von 17; 4, wenn ein Formfehler verziehen wird",
@@ -1458,7 +1500,7 @@
   {
    "id": "s13-titel",
    "slide": "13",
-   "text": "Gefundene Änderungen von 17, je Lauf",
+   "text": "Gefundene Änderungen von 17, je trainiertes Modell",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1586,7 +1628,7 @@
   {
    "id": "s13-gleich",
    "slide": "13",
-   "text": "Beide wurden an denselben 17 Einträgen in 11 Entwicklungssätzen gezählt.",
+   "text": "Beide Fassungen wurden an denselben 17 Einträgen in 11 Entwicklungssätzen gezählt.",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -1606,7 +1648,7 @@
   {
    "id": "s13-regel",
    "slide": "13",
-   "text": "ein Gewinn bei allen drei Läufen",
+   "text": "ein Gewinn bei allen dreien",
    "sources": [
     {
      "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
@@ -2875,7 +2917,7 @@
   {
    "id": "inv-21",
    "slide": "A2d",
-   "text": "21 21. Dez.: 6 von 6 Antworten brauchbar, 3 von 6 vollständig",
+   "text": "21 21. Dez.: 3 von 6 Antworten vollständig, 6 von 6 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2889,7 +2931,7 @@
   {
    "id": "inv-22",
    "slide": "A2d",
-   "text": "22 22. Dez.: 3 von 3 brauchbar, 1 von 3 vollständig",
+   "text": "22 22. Dez.: 1 von 3 vollständig, 3 von 3 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2903,7 +2945,7 @@
   {
    "id": "inv-23",
    "slide": "A2d",
-   "text": "23 23. Dez.: 2 von 2 brauchbar, 1 von 2 vollständig",
+   "text": "23 23. Dez.: 1 von 2 vollständig, 2 von 2 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2945,7 +2987,7 @@
   {
    "id": "inv-26",
    "slide": "A2e",
-   "text": "26 23. Dez.: 2 von 2 brauchbar, 2 von 2 vollständig",
+   "text": "26 23. Dez.: 2 von 2 vollständig, 2 von 2 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2959,7 +3001,7 @@
   {
    "id": "inv-27",
    "slide": "A2e",
-   "text": "27 23. Dez.: 0 von 2 brauchbar, 2 von 2 vollständig",
+   "text": "27 23. Dez.: 2 von 2 vollständig, 0 von 2 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -2973,7 +3015,7 @@
   {
    "id": "inv-28",
    "slide": "A2e",
-   "text": "28 23. Dez.: 2 von 2 brauchbar, 2 von 2 vollständig",
+   "text": "28 23. Dez.: 2 von 2 vollständig, 2 von 2 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
@@ -3240,7 +3282,7 @@
   {
    "id": "inv-46",
    "slide": "A2e",
-   "text": "46 27. Dez.: 1 von 1 brauchbar, 1 von 1 vollständig",
+   "text": "46 27. Dez.: 1 von 1 vollständig, 1 von 1 brauchbar",
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",

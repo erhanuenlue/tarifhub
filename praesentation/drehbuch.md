@@ -47,13 +47,13 @@ Die Demo braucht ein Fenster von 1280 mal 720 CSS-Pixeln. Das ist ein Bildschirm
 
 ## Folie 1 · 0:00 bis 0:10 · Titel
 
-> Guten Tag, ich bin Erhan Ünlü. Ich zeige Ihnen, wie TarifHub eine Änderung in einer amtlichen Liste erklärt.
+> Guten Tag, ich bin Erhan Ünlü. TarifHub ist ein Programm, das amtliche Tarife speichert und jetzt auch ihre Änderungen erklärt.
 
 ## Folie 2 · 0:10 bis 1:10 · Ausgangslage
 
 **Zeigen:** die Frage links, dann die Wörter rechts. Nicht vorlesen.
 
-> Was ein Labor der Krankenkasse für eine Untersuchung verrechnen darf, steht in einer amtlichen Liste, der Analysenliste. Jede Untersuchung hat dort eine Nummer und einen Preis in Taxpunkten. Ein Taxpunkt ist ein Franken. Diese Liste ändert sich mindestens zweimal im Jahr, und die Begründung steht in einem eigenen PDF. Wer Tarife pflegt, fragt sich also jedes Mal: Was ist anders, ab wann, und warum?
+> Was ein Labor der Krankenkasse für eine Untersuchung verrechnen darf, steht in einer amtlichen Liste, der Analysenliste. Jede Untersuchung hat dort eine Nummer und einen Preis in Taxpunkten. Ein Taxpunkt ist ein Franken. Diese Liste ändert sich mindestens zweimal im Jahr, und die Begründung steht in einem eigenen PDF. Wer Tarife pflegt, in einem Labor, einem Spital oder einer Versicherung, fragt sich also jedes Mal: Was ist anders, ab wann, und warum?
 >
 > Ein Beispiel. Auf den 1. Juli 2026 sinkt die Auftragstaxe, ein Betrag, den das Labor pro Auftrag verrechnet. Gleichzeitig steigt der Tarif für eine Untersuchung bei Neugeborenen. Ist das Zufall? Wer eine Änderung übersieht, rechnet mit falschen Werten ab.
 >
@@ -77,7 +77,7 @@ Die Demo braucht ein Fenster von 1280 mal 720 CSS-Pixeln. Das ist ein Bildschirm
 
 ## Folie 6 · 3:00 bis 3:30 · Modelle und warum
 
-> Welches Modell hilft beim Suchen, und wohin gehen dabei die Daten? In der Demo hilft Claude, ein Modell von Anthropic. Es geht auch ohne Cloud, mit einem kleineren Modell auf meinem Mac. Dieses habe ich am 24. Dezember gewechselt, weil das neue vier Grenzen hielt, die vorher feststanden. An die Anbieter geht nur öffentliches Material des BAG, keine Personendaten und keine Patientendaten.
+> Welches Modell hilft beim Suchen, und wohin gehen dabei die Daten? In der Demo hilft Claude, ein Modell von Anthropic. Es geht auch ohne Cloud, mit einem kleineren Modell auf meinem Mac. Dieses habe ich am 24. Dezember gewechselt: Das neue war schnell genug, brauchte nicht zu viel Speicher und gab gültige Antworten. An die Anbieter geht nur öffentliches Material des BAG, keine Personendaten und keine Patientendaten.
 
 ## Folie 7 · 3:30 bis 7:00 · Live-Demo
 
@@ -97,7 +97,7 @@ Schritte 1 bis 5 laufen auf der Produktseite, Schritt 6 auf der Vergleichsseite.
 
 > Was ist anders? Die Antwort steht schon da, das Ergebnis zuoberst. Beim Neugeborenen-Screening steigt der Tarif in der Fassung vom 1. Juli 2026 um 5.0 Taxpunkte, von 59.4 auf 64.4. Die Auftragstaxe sinkt um 5.0 Taxpunkte, von 21.6 auf 16.6. Darunter steht, was das miteinander zu tun hat: «Die Erhöhung gleicht die tiefere Auftragstaxe aus.» Für die Abrechnung heisst das: «Verrechnet das Labor pro Auftrag beide Positionen je einmal, bleibt die Vergütung bei CHF 81 pro Analyse.» Berechnet hat das der Code, kein Modell. Und zu jedem Wert gehört die amtliche Stelle.
 
-### Schritt 3 · 5:00 bis 5:35 · Stimmt das mit dem Ausgleich?
+### Schritt 3 · 5:00 bis 5:35 · Steht das so im Original?
 
 **Klicken:** unter «Die Erhöhung gleicht die tiefere Auftragstaxe aus.» auf «Beleg», dann auf «Kommentar des BAG (PDF), 1. Juli 2026, S. 6». Rechts öffnet sich das Original oben auf der Seite. **Maus über das Original halten** und einmal nach unten scrollen, bis der blau markierte Satz in der Mitte steht. Liegt die Maus links davon, scrollt die Seite dahinter.
 
@@ -107,7 +107,7 @@ Schritte 1 bis 5 laufen auf der Produktseite, Schritt 6 auf der Vergleichsseite.
 
 **Klicken:** Original schliessen, mit «Schliessen» oben rechts oder einem Klick links daneben. Die Taste Escape schliesst es nicht. Dann zwei Bildschirmhöhen nach unten scrollen, bis zum ersten Block «Stand des Freigabebogens».
 
-> Und was weiss ich nicht? Auch das steht hier: Nicht alles ist entschieden. Zwei von sechs Sätzen konnte mir der Code nicht zum Prüfen vorlegen.
+> Und was weiss ich nicht? Auch das steht hier: Bei zwei von sechs Sätzen fand der Code keine Verbindung zur Position. Darum sind sie nicht entschieden.
 
 ### Schritt 5 · 5:50 bis 6:20 · Wo arbeitet hier die KI?
 
@@ -123,13 +123,13 @@ Steht bei «Nachgesucht» ein **ja**:
 
 Steht dort ein **nein**:
 
-> Diesmal fand es, die Suche genüge. Das dauerte … Sekunden und kostete … Dollar. Die Antwort oben ist dabei dieselbe geblieben.
+> Diesmal hat es nicht weitergesucht. Der Entscheid dauerte … Sekunden und kostete … Dollar. Die Antwort oben ist dabei dieselbe geblieben.
 
 ### Schritt 6 · 6:20 bis 7:00 · Warum schreibt das Modell die Antwort nicht?
 
 **Klicken:** zweiter Tab, die Vergleichsseite. Zuerst das Etikett GESPEICHERT mit dem Datum zeigen, dann einmal kurz scrollen, bis der erste Satz des Modells zu sehen ist.
 
-> Jetzt die Vergleichsseite. Warum lasse ich das Modell die Antwort nicht selbst schreiben? Das habe ich probiert. Dieser Lauf vom 20. Dezember ist gespeichert, nicht live, zu denselben zwei Positionen.
+> Warum lasse ich das Modell die Antwort nicht selbst schreiben? Das habe ich probiert, auf einer eigenen Seite, der Vergleichsseite. Dieser Lauf vom 20. Dezember ist gespeichert, nicht live, zu denselben zwei Positionen.
 
 Nach dem Scrollen:
 
@@ -188,7 +188,7 @@ Bleibt während der Diskussion stehen.
 | Der Suchentscheid braucht lange | Weiterreden. Die Antwort steht schon da und ändert sich nicht. Erst bei Schritt 5 kurz warten. |
 | Statt des Suchentscheids steht eine Fehlermeldung | Dritter Tab, der gespeicherte Lauf. Sagen: «Dieser Lauf ist gespeichert, vom 20. Dezember.» Taste Ende führt zum selben Block. Er dauerte 9.4 s und kostete USD 0.076388. |
 | Die Seite sagt «Suche nicht ausgeführt» | Weiterreden. Die Antwort hängt nicht an der Suche. |
-| Die Seite geht gar nicht auf | Folien A1: die Bilder des Wegs. Die ersten drei sind vom 27. Dezember 2026, die zwei gespeicherten Läufe vom 20. Dezember. |
+| Die Seite geht gar nicht auf | Folien A1.1 bis A1.3: die Bilder des Wegs. Die ersten drei Bilder sind vom 27. Dezember 2026, die zwei gespeicherten Läufe vom 20. Dezember. |
 | Etwas anderes als der Change Analyst wird verlangt | «Search», «Explain» und «Review» gehören zur übernommenen Basis. «Search» und «Explain» brauchen den Basisdienst auf Port 8000, der im Vortrag nicht läuft. |
 
 Der gespeicherte Lauf zeigt den Stand vom 20. Dezember: Die Freigaben haben sich seither geändert, und die kurzen Aussagen am Anfang gab es noch nicht. Die Seite sagt das selbst.
