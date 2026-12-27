@@ -1,5 +1,11 @@
 # Changes since the interim reports
 
+<!-- page-navigation-top:start -->
+
+Previous: [Evidence records](../evidence/README.md) · [Contents](../index.md) · Next: [Research on the open problems](research-on-open-problems.md)
+
+<!-- page-navigation-top:end -->
+
 This page sets every commitment of interim reports 1 to 4 (ZB1 to ZB4) that was changed, dropped or is still open beside what the repository delivers: what was delivered, the reason, the effect on the conclusions and where the evidence is. State on 2026-12-21. The project work starts from the inherited base (commit 530f850, 3 July 2026); every row below is project work.
 
 **How to read the quantities.** ZB1 calls its quantities planning targets ("die Mengen sind Planungsziele", ZB1, 4.1) and sets a stop criterion (ZB1, 6): if the pilot yields fewer than 150 usable records or no second person, the fine-tuning scope is reduced and Phase 4 variant 1 is chosen. A quantity below the plan is therefore a change that needs a reason, not by itself a broken commitment.
@@ -107,3 +113,9 @@ S2 and the sheet's part shown here hold only statements the gate before V1b had 
 ### Released statements of six selections
 
 Erhan judged on 2026-12-19 the 71 statements of the sheet made for the pair B ticket, released statements of six selections of positions. The sheet has one row per statement the release gate showed in a final LIVE run, the LIVE run before the marker change or a smoke run ([pair B](../evidence/2026-12-18-pair-b.md), section "The sheet for Erhan"): 36 supported, 31 partly supported, 4 not supported, counted from his [filled-in sheet](../evidence/2026-12-18-pair-b/label-sheet-erhan.md) (the committed sheet with his marks and 44 remarks; every row has exactly one mark). **Of 71 released statements 35 were not fully supported.** No pass-through rate follows from it, because unreleased statements were not judged.
+
+<!-- page-navigation-end:start -->
+
+Previous: [Evidence records](../evidence/README.md) · [Contents](../index.md) · Next: [Research on the open problems](research-on-open-problems.md)
+
+<!-- page-navigation-end:end -->

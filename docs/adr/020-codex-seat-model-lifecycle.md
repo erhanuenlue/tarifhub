@@ -1,5 +1,11 @@
 # ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)
 
+<!-- page-navigation-top:start -->
+
+Previous: [Decision register](README.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-021: Import dated BAG AL editions from a hash-checked manifest, one transaction per batch](021-al-manifest-import.md)
+
+<!-- page-navigation-top:end -->
+
 **Status:** accepted, switch executed · **Date:** 2026-07-15 · **Owner:** Erhan Ünlü
 
 **Context.** The independent second-model-family seat (every PR review, the final document
@@ -17,3 +23,9 @@ codex-reviewer agent, tools/curate.sh.
 **Consequences.** One-word updates at the reference points; the review contract (every PR,
 reviewers launched in one parallel batch) is unchanged. CAS-era evidence citing gpt-5.5
 stays as written: it is the contemporaneous record of what actually ran.
+
+<!-- page-navigation-end:start -->
+
+Previous: [Decision register](README.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-021: Import dated BAG AL editions from a hash-checked manifest, one transaction per batch](021-al-manifest-import.md)
+
+<!-- page-navigation-end:end -->

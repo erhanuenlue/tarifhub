@@ -1,5 +1,11 @@
 # ADR-021: Import dated BAG AL editions from a hash-checked manifest, one transaction per batch
 
+<!-- page-navigation-top:start -->
+
+Previous: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-023: Compare AL editions in ingestion, against their hash-verified full lists](023-al-edition-comparison.md)
+
+<!-- page-navigation-top:end -->
+
 *Status: Accepted · Date: 2026-10-27 · Decider: Erhan (+ analysis by a coding agent)*
 
 ## Context
@@ -33,3 +39,9 @@ We import AL editions only through the tracked `data/manifests/bag-al.json`, thr
 *2026-12-06: the two commentaries of the product manifests have verified intake records, `data/manifests/bag-al-commentaries-2026.json`, pinned by the lock (`holdout.DOCUMENTS`) and approved by Erhan as curator: one record per commentary with its SHA-256, its one effective date (1 January 2026, 1 July 2026), its title, which names exactly that date, and its BAG source URL. Their families are `excluded` in the frozen split, not `test`, and both dates lie before the sealed slot, so the Change Analyst serves both 2026 editions again (`tools/commentary_rag/split/README.md`, "Readiness of the real documents").*
 
 *2026-12-23: "every listed document is verified" has one exception. An entry of kind `handbook_pdf` in `supporting_documents` may be absent, that is, nothing lies at its path: the import goes on, `import_manifest` names it in its report (`absent`) and both callers print it on stderr; the Change Analyst's provisioning goes on as well when the file cannot be fetched. The reason: nothing reads it. The import and the provisioning opened the handbook only to hash it, and only the measurement `run_index_eval.py --handbook` reads its text. The BAG's page now lists version 2.1 only, so without the exception a fresh copy could no longer be set up once the old address of version 2.0 stops answering. Its entry stays in the manifest because recorded results name the SHA-256 of `bag-al.json`, and because a handbook that is on disk is still checked: other bytes, an unreadable file, an ambiguous name and a link out of the repository are refused as before. Every other listed document stays required, and what may enter the database is unchanged: only bytes with the pinned SHA-256.*
+
+<!-- page-navigation-end:start -->
+
+Previous: [ADR-020: Codex seat model lifecycle (gpt-5.5, then gpt-5.6-sol from 15 Jul 2026)](020-codex-seat-model-lifecycle.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-023: Compare AL editions in ingestion, against their hash-verified full lists](023-al-edition-comparison.md)
+
+<!-- page-navigation-end:end -->

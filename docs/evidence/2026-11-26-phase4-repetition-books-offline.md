@@ -8,7 +8,7 @@ the fixes Erhan approved on 2026-11-27 and section 9 those of 2026-11-28, with t
 live run, no
 provider call, no GPU job and no spending (USD 0); the Phase 2 and 3 books stay at USD 7.060552 of
 their USD 100, and no Phase 4 ledger exists yet. Decision records: amendments A1 and O1
-([`phase4/amendments.md`](https://github.com/erhanuenlue/tarifhub/blob/main/tools/commentary_rag/phase4/amendments.md)),
+([`phase4/amendments.md`](../../tools/commentary_rag/phase4/amendments.md)),
 [ADR-028](../adr/028-phase4-books.md) (accepted) and [ADR-027](../adr/027-coverage-decision.md)
 (proposed).
 
