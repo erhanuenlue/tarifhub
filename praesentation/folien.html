@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<title>TarifHub Change Analyst: Schlusspräsentation von Erhan Ünlü</title>
+<link rel="stylesheet" href="folien.css">
+</head>
+<body>
+<!-- Parts between gen and /gen are written by the export (praesentation/README.md). Every number stands in belege.json. -->
+
+<section class="slide titel" id="folie-1" data-nr="1" data-zeit="0:00-0:10" data-arc42="">
+<h1>TarifHub Change Analyst</h1>
+<p class="unter">Was hat sich geändert, ab wann und warum?</p>
+<div class="paar">
+<div><span>Neugeborenen-Screening, Taxpunkte</span><b>59.4<i>→</i>64.4</b></div>
+<div><span>Auftragstaxe, Taxpunkte</span><b>21.6<i>→</i>16.6</b></div>
+<div class="klein leise" style="align-self:end">Fassung vom 1. Januar 2026<br>und Fassung vom 1. Juli 2026</div>
+</div>
+<p class="gross"><b>Erhan Ünlü</b></p>
+<p>Modul AI Engineering (DS-C-AI001), HS 2026/27<br>Dozent: Arthur Grigorjan</p>
+</section>
+
+<section class="slide" id="folie-2" data-nr="2" data-zeit="0:10-1:10" data-arc42="1">
+<p class="thema">Ausgangslage</p>
+<h2>Eine Liste bestimmt, was ein Labor verrechnen darf</h2>
+<div class="spalten" style="grid-template-columns:520px 1fr">
+<div>
+<p><b>Diese Frage konnte TarifHub vor dieser Arbeit nicht beantworten:</b></p>
+<div class="kasten code gross" style="margin-bottom:22px"><p>Was hat sich bei 4700.00, der Auftragstaxe, zwischen dem 1. Januar und dem 1. Juli 2026 geändert, ab wann und warum?</p></div>
+<p>Wer eine Änderung übersieht, rechnet mit falschen Werten ab.</p>
+<p>Jetzt steht die Antwort da, und die Originalstelle steht daneben.</p>
+<p class="klein leise" style="margin-top:20px">Woran ich die Antwort messe: korrekt, belegt, vollständig, brauchbar.</p>
+</div>
+<dl class="begriffe">
+<dt>Analysenliste</dt><dd>die amtliche Liste des Bundesamts für Gesundheit (BAG): was ein Labor der Krankenkasse verrechnen darf</dd>
+<dt>Position</dt><dd>die Nummer einer Untersuchung in dieser Liste</dd>
+<dt>Taxpunkt</dt><dd>ein Taxpunkt ist ein Franken</dd>
+<dt>Fassung</dt><dd>die Liste, wie sie ab einem bestimmten Tag gilt</dd>
+<dt>Kommentar</dt><dd>das PDF, in dem das BAG die Änderungen begründet</dd>
+<dt>Auftragstaxe</dt><dd>ein Betrag, den das Labor pro Auftrag verrechnet</dd>
+<dt>Beleg</dt><dd>die Stelle im Original</dd>
+</dl>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 1<!-- /gen --><span class="nr">2</span></footer>
+</section>
+
+<section class="slide" id="folie-3" data-nr="3" data-zeit="1:10-1:40" data-arc42="1,2">
+<p class="thema">Ziel und Abgrenzung</p>
+<h2>Sehen, was sich geändert hat, und die Originalstelle öffnen</h2>
+<p class="gross">Für jede der <b>174 Positionen</b>, die sich zwischen den zwei Fassungen von 2026 geändert haben. Wo die Belege enden, sagt die Seite es.</p>
+<p class="gross" style="margin-bottom:22px"><b>Mein Ziel für das Produkt:</b> lieber keine Aussage als eine ohne Beleg.</p>
+<div class="spalten" style="gap:0 28px">
+<div class="kasten"><h3>Übernommene Basis</h3>
+<p class="klein leise">Commit 530f850, 3. Juli 2026</p>
+<ul class="punkte klein"><li>Import und eingefrorene Datensätze</li><li>Lese-API und Konsole</li><li>Semantische Suche über Tarifdaten</li><li>MCP-Server</li></ul></div>
+<div class="kasten code"><h3>Diese Projektarbeit</h3>
+<p class="klein leise">alles danach: 530f850..main</p>
+<ul class="punkte klein"><li>Import datierter Fassungen und ihr Vergleich</li><li>Suche in den Kommentaren des BAG</li><li>Antwort aus Belegen, von Code gebaut</li><li>Agent, Auswertung, LoRA-Experiment</li></ul></div>
+</div>
+<p class="klein" style="margin-top:16px">Nachprüfen: <code>git diff --stat 530f850..main</code> <span class="leise">(Einzelheiten auf A6)</span></p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 1 und 2<!-- /gen --><span class="nr">3</span></footer>
+</section>
+
+<section class="slide" id="folie-4" data-nr="4" data-zeit="1:40-2:10" data-arc42="3">
+<p class="thema">Daten</p>
+<h2>Woher die Antworten kommen: nur aus amtlichen Dateien des BAG</h2>
+<table style="margin-bottom:20px">
+<thead><tr><th style="width:310px">Quelle</th><th>Was TarifHub daraus nimmt</th></tr></thead>
+<tbody>
+<tr><td><b>Analysenliste</b> je Fassung</td><td>die Werte und Texte, als Excel-Datei und als PDF</td></tr>
+<tr><td><b>Änderungsdokumente</b></td><td>was das BAG amtlich als geändert aufführt</td></tr>
+<tr><td><b>16 Kommentare</b>, 2021 bis 2026</td><td>die Gründe; hier wird gesucht</td></tr>
+<tr><td><b>Handbuch</b>, 81 Passagen</td><td>liegt im Suchindex, das Produkt durchsucht aber nur die Kommentare</td></tr>
+</tbody></table>
+<div class="spalten">
+<div><h3>Jede Datei ist festgehalten</h3><p class="klein">Adresse und Prüfsumme (SHA-256) jeder Datei stehen im Repository. So lässt sich zeigen, dass ein Beleg aus genau dieser Datei stammt.</p></div>
+<div><h3>Entwicklung und Prüfung getrennt</h3><p class="klein">Die 20 Prüffragen waren eingefroren, bevor der erste Lauf darauf startete. Entwickelt wurde an anderen Beispielen.</p></div>
+</div>
+<p class="klein leise" style="margin-top:20px">Datenstand: Fassungen vom 1. Januar und 1. Juli 2026. Fassung 2027 nicht importiert.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 3<!-- /gen --><span class="nr">4</span></footer>
+</section>
+
+<section class="slide" id="folie-5" data-nr="5" data-zeit="2:10-3:00" data-arc42="4,9">
+<p class="thema">Vorgehen und Entscheide</p>
+<h2>Code baut die Antwort, das Modell hilft beim Suchen</h2>
+<p>Ein Sprachmodell ist wie eine belesene, aber zu selbstsichere Hilfskraft. RAG gibt ihr eine Mappe mit den passenden Unterlagen. <span class="klein leise">Bild nach Subramaniam und Fowler, 2025</span></p>
+<ol class="zeit" style="margin-top:20px">
+<li><b>November: RAG</b>Suche nach Wort und Bedeutung, nur in der gewählten Fassung</li>
+<li><b>November: Agent</b>eigene Schleife, höchstens zwei Nachsuchen</li>
+<li><b>Dezember: LoRA</b>Nachtraining als Experiment, getrennt vom Produkt</li>
+<li class="wende"><b>18. bis 20. Dezember: Wende</b>Code baut die Antwort, das Modell entscheidet über Suche und Reihenfolge</li>
+</ol>
+<div class="weg" style="margin-top:28px">
+<div class="kasten"><b>Amtliche Werte</b> beider Fassungen<br><b>Sätze des BAG</b>, einzeln freigegeben</div>
+<div class="pfeil">→</div>
+<div class="kasten code"><b>Code</b> setzt sie nach festen Regeln zusammen</div>
+<div class="pfeil">→</div>
+<div class="kasten code"><b>Antwort</b> auf der Produktseite, jede Angabe mit Beleg</div>
+<div style="height:14px;grid-column:1/-1"></div>
+<div class="kasten modell"><b>Sprachmodell</b>, auf Wunsch</div>
+<div class="pfeil m">→</div>
+<div class="kasten modell">sucht im Kommentar nach, ordnet Sätze</div>
+<div class="pfeil m">→</div>
+<div style="padding-left:18px">steht daneben und ändert keinen Satz.<br><b>Kein Modell berechnet einen Tarifwert.</b></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 4 und 9<!-- /gen --><span class="nr">5</span></footer>
+</section>
+
+<section class="slide" id="folie-6" data-nr="6" data-zeit="3:00-3:30" data-arc42="5,7">
+<p class="thema">Modelle und warum</p>
+<h2>Welches Modell hilft, und wohin gehen die Daten?</h2>
+<table>
+<thead><tr><th style="width:330px">Aufgabe</th><th style="width:470px">Modell</th><th>Wo es läuft</th></tr></thead>
+<tbody>
+<tr><td><b>Nachsuchen</b>, in der Demo</td><td><code>claude-opus-5-5</code></td><td>Anthropic, der Hauptweg</td></tr>
+<tr><td><b>Nachsuchen</b>, ohne Cloud</td><td><code>qwen3.5:9b-q4_K_M</code></td><td>eigener Mac, über Ollama</td></tr>
+<tr><td><b>Suchen</b> nach Bedeutung</td><td><code>intfloat/multilingual-e5-large</code></td><td>eigener Mac</td></tr>
+<tr><td><b>Nachlesen</b>, nur Vergleichsseite</td><td><code>gpt-6-luna</code>, <code>gpt-6.3-astra</code><br><code>jev-1.14.0</code> nur auf Wunsch</td><td>OpenAI<br>TypeSafe</td></tr>
+</tbody></table>
+<div class="spalten" style="margin-top:20px">
+<div><h3>Warum das lokale Modell?</h3><p class="klein">Seit 24.12. Qwen3.5-9B: hielt vier Grenzen, die vor dem Lauf feststanden (gültige Antworten, Zeit, Speicher, Produktseite unverändert).</p>
+<p class="klein leise">Qwen3-4B liest weiterhin den Kommentar beim Import und ist die Basis des LoRA-Experiments.</p></div>
+<div><h3>Was geht an die Anbieter?</h3><p class="klein">Nur öffentliches Material des BAG: die Frage zur Position, Werte und Passagen. Keine Personendaten, keine Patientendaten.</p>
+<p class="klein leise">Mit dem lokalen Modell und ohne Schlüssel für die Prüfmodelle verlässt nichts den Rechner.</p></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 5 und 7<!-- /gen --><span class="nr">6</span></footer>
+</section>
+
+<section class="slide" id="folie-7" data-nr="7" data-zeit="3:30-7:00" data-arc42="6">
+<p class="thema">Live-Demo: Auftragstaxe 4700.00 und Neugeborenen-Screening 1368.00, 1. Januar gegen 1. Juli 2026</p>
+<h2>Zwei Tarife ändern sich. Hängt das zusammen?</h2>
+<ol class="schritte">
+<li><b>Ich stelle die Frage.</b><span>Produktseite, live, mit Claude</span></li>
+<li><b>Was ist anders?</b><span>Das Ergebnis steht zuoberst</span></li>
+<li><b>Stimmt das mit dem Ausgleich?</b><span>Das Original des BAG, Satz markiert</span></li>
+<li><b>Und was weiss ich nicht?</b><span>Nicht jeder Satz ist entschieden</span></li>
+<li class="m"><b>Wo arbeitet hier die KI?</b><span>Hat das Modell weitergesucht? Dauer, Kosten</span></li>
+<li class="m"><b>Warum schreibt das Modell die Antwort nicht?</b><span>Vergleichsseite, <b class="marke" style="font-size:20px">GESPEICHERT</b> 20. Dezember 2026</span></li>
+</ol>
+<p class="klein leise" style="margin-top:22px">Schritte 1 bis 5 auf der Produktseite, Schritt 6 auf der Vergleichsseite. Bilder des Wegs: A1.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 6<!-- /gen --><span class="nr">7</span></footer>
+</section>
+
+<section class="slide" id="folie-8" data-nr="8" data-zeit="7:00-7:50" data-arc42="5,8">
+<p class="thema">Code-Einblick</p>
+<h2>Die Antwort steht fest, bevor das Modell sucht</h2>
+<div class="auszug"><p><b>Zuerst baut Code die Antwort, erst danach wird das Modell gefragt.</b><span class="ort"><!-- gen:code:s8-reihenfolge -->tools/commentary_rag/analyst_api.py, Zeilen 3359 bis 3367<!-- /gen --></span></p>
+<pre data-beleg="s8-reihenfolge">answer = _evidence_built(answer_id, 2, key, positions, inputs, search)
+…
+facts = _agent_search(run_id, positions, inputs, answer)</pre></div>
+<div class="auszug m"><p><b>Das Modell hat ein einziges Werkzeug: Suchwörter in fester Form.</b><span class="ort"><!-- gen:code:s8-werkzeug -->tools/commentary_rag/agent_search.py, Zeilen 553 bis 569<!-- /gen --></span></p>
+<pre data-beleg="s8-werkzeug">"strict": True,
+…
+"items": {"type": "string", "enum": list(editions)},
+…
+"required": ["query"],
+"additionalProperties": False,</pre></div>
+<div class="auszug"><p><b>Der Bau der Antwort nennt sein Modell: keines.</b><span class="ort"><!-- gen:code:s8-ohne -->tools/commentary_rag/evidence_answer.py, Zeile 67<!-- /gen --></span></p>
+<pre data-beleg="s8-ohne">MODEL = "ohne Modell"</pre></div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 5 und 8<!-- /gen --><span class="nr">8</span></footer>
+</section>
+
+<section class="slide" id="folie-9" data-nr="9" data-zeit="7:50-8:20" data-arc42="10">
+<p class="thema">Evaluation: Suche</p>
+<h2>Findet die Suche die richtigen Stellen?</h2>
+<p><b>Suchfragen, bei denen alle Belegsätze unter den ersten fünf Treffern stehen</b>, von 76</p>
+<div style="margin:16px 0 18px">
+<div class="reihe" style="grid-template-columns:250px 1fr 270px"><span>nur Stichwörter</span><span class="bahn"><i class="balken" data-beleg="s9-stichwort" data-wert="68" data-max="76" style="--wert:68;--max:76"></i></span><b>68 von 76</b></div>
+<div class="reihe" style="grid-template-columns:250px 1fr 270px"><b>heutige Suche</b><span class="bahn"><i class="balken unser" data-beleg="s9-heute" data-wert="73" data-max="76" style="--wert:73;--max:76"></i></span><span><b>73 von 76</b> <span class="klein leise">im Produkt</span></span></div>
+<div class="reihe" style="grid-template-columns:250px 1fr 270px"><span>mit Reranker</span><span class="bahn"><i class="balken" data-beleg="s9-reranker" data-wert="74" data-max="76" style="--wert:74;--max:76"></i></span><span><b>74 von 76</b> <span class="klein leise">nur gemessen</span></span></div>
+</div>
+<div class="kasten code"><p class="gross">Kein klarer Unterschied nach der vorher festgelegten Regel, darum bleibt der heutige Standard.</p>
+<p>Die Fragen waren für die heutige Suche leicht: Nur 3 blieben offen, keine Rangfolge hätte klar besser werden können. Über schwierigere Fragen sagt das nichts.</p></div>
+<p class="klein" style="margin-top:18px">Strenger gezählt als Context Recall. Der mittlere Recall@5 der heutigen Suche, 0.985, entspricht Context Recall. <span class="leise">Ein Reranker ist ein zweites Modell, das die Treffer neu ordnet.</span></p>
+<p class="klein leise">25.12.2026, sechs Kommentare des BAG, Fragen mit KI entworfen und vor der ersten Suche eingefroren, Belegsätze vom Autor markiert.</p>
+<p class="klein leise" style="margin:0">23.12.2026, acht Entwicklungsfälle: Ohne Filter auf die Ausgabe stammten 22 von 40 Passagen aus einer anderen Fassung, mit Filter 0 von 35. Ein Fall fragt nach beiden Ausgaben und fehlt bei den 35.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">9</span></footer>
+</section>
+
+<section class="slide" id="folie-10" data-nr="10" data-zeit="8:20-9:20" data-arc42="10">
+<p class="thema">Evaluation: Fachfragen und Bewerter</p>
+<h2 style="margin-bottom:16px">Stimmen die Antworten, und wer prüft das?</h2>
+<div class="spalten klein" style="grid-template-columns:556px 1fr;gap:0 40px">
+<div>
+<h3>Vier Prüfmodelle gegen die Urteile des Autors</h3>
+<p style="margin-bottom:14px">Kappa: wie oft zwei gleich urteilen, den Zufall abgezogen. 1 ist volle Übereinstimmung. 20 Antworten, 11.12.2026.</p>
+<div style="margin-bottom:16px">
+<div class="reihe" style="grid-template-columns:86px 1fr 52px;margin-bottom:7px"><b>astra</b><span class="bahn"><i class="balken unser" data-beleg="s10-astra" data-wert="0.69" data-max="1" style="--wert:0.69;--max:1"></i><i class="schwelle" data-beleg="s10-schwelle" data-wert="0.6" data-max="1" style="--wert:0.6;--max:1"></i></span><b>0.69</b></div>
+<div class="reihe" style="grid-template-columns:86px 1fr 52px;margin-bottom:7px"><span>carbon</span><span class="bahn"><i class="balken" data-beleg="s10-carbon" data-wert="0.41" data-max="1" style="--wert:0.41;--max:1"></i><i class="schwelle" data-beleg="s10-schwelle" data-wert="0.6" data-max="1" style="--wert:0.6;--max:1"></i></span><span>0.41</span></div>
+<div class="reihe" style="grid-template-columns:86px 1fr 52px;margin-bottom:7px"><span>jev</span><span class="bahn"><i class="balken" data-beleg="s10-jev" data-wert="0.26" data-max="1" style="--wert:0.26;--max:1"></i><i class="schwelle" data-beleg="s10-schwelle" data-wert="0.6" data-max="1" style="--wert:0.6;--max:1"></i></span><span>0.26</span></div>
+<div class="reihe" style="grid-template-columns:86px 1fr 52px;margin-bottom:7px"><span>luna</span><span class="bahn"><i class="balken" data-beleg="s10-luna" data-wert="0.13" data-max="1" style="--wert:0.13;--max:1"></i><i class="schwelle" data-beleg="s10-schwelle" data-wert="0.6" data-max="1" style="--wert:0.6;--max:1"></i></span><span>0.13</span></div>
+<p class="leise" style="margin:4px 0 0">Gestrichelt: verlangt ist 0.6. Drei von vier verfehlen es.</p>
+</div>
+<div class="kasten code"><p>Massstab der Prüfmodelle sind die Urteile des Autors. Eine Fachperson mit Tariferfahrung hat dieselben 20 Antworten blind beurteilt: <b>14 von 20 Urteilen gleich, Cohens Kappa 0.45.</b></p>
+<p>astra hält die Schwelle 0.6 gemessen am Autor (0.69), nicht gemessen an der Fachperson (0.36).</p></div>
+</div>
+<div>
+<h3>Der Prüfsatz ist klein</h3>
+<p>20 Fragen in 5 Familien statt 30 in mindestens 8. Grund: Nur fünf Familien kamen vorher in keinem aufgezeichneten Modelllauf vor. Folge: fünf Fallstudien, kein Nachweis eines Unterschieds. <span class="leise">Familie: vier Fragen zum selben Abschnitt eines Kommentars.</span></p>
+<p>Drei Varianten, kein Unterschied gezeigt: astra sagt bei 18, 19 und 16 von 20 «ja».</p>
+<h3>Hilft der Agent?</h3>
+<p>21.12.2026, Produktseite: Er fand 112 statt 87 von 114 Sätzen (Claude), lokal 87 (früheres Modell Qwen3-4B). Die Antwort blieb gleich, darum bleibt die einfache Suche Vorgabe.</p>
+<h3>Wann nimmt ein Prüfmodell Falsches an?</h3>
+<p>Von 40 Aussagen mit falschem Grund oder falscher Zuordnung, gebaut für diesen Test, nahmen alle Prüfungen der Vergleichsseite zusammen in drei Durchgängen 0, 0 und 0 an, luna allein 1, 1 und 1, astra allein 0, 1 und 2. <span class="leise">Von 11 Kontrollen hielten sie 2, 2 und 2 zurück. astra in neuerer Version, 25.12.2026.</span></p>
+</div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">10</span></footer>
+</section>
+
+<section class="slide" id="folie-11" data-nr="11" data-zeit="9:20-10:00" data-arc42="10">
+<p class="thema">Fallstudie, Vergleichsseite: Qwen3-4B, 14. Dezember 2026. Entwicklungsmessung, kein Evaluationsergebnis</p>
+<h2>Fallstudie: Fehler aus der Eingabe</h2>
+<div class="spalten" style="grid-template-columns:510px 1fr;gap:0 24px">
+<div class="kasten modell"><h3>Das lokale Modell schrieb</h3><p class="modelltext">«Der dokumentierte Zusammenhang zwischen Position 4700.00 und 1368.00 wird in den Passagen nicht explizit beschrieben.»</p></div>
+<div class="kasten"><h3>Daneben lag der Satz des BAG</h3><p><span class="marker">«… wird die gesamte Vergütung … beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe … reduziert wird.»</span></p></div>
+</div>
+<div class="kasten code" style="margin:16px 0 18px"><h3>Geändert habe ich eine Zeile in der Eingabe, nicht das Modell</h3><p class="klein">«Belegter Zusammenhang: Passage … nennt … und … zusammen: …», und dazu: Ein so belegter Zusammenhang ist keine Lücke.</p></div>
+<div class="spalten" style="grid-template-columns:440px 1fr;gap:0 40px">
+<div>
+<div style="display:flex;gap:26px;align-items:center"><b style="font-size:58px;line-height:1;color:var(--model)">8</b><span class="klein">falsche Lückenmeldungen<br>in 5 von 7 Antworten</span></div>
+<div style="display:flex;gap:26px;align-items:center;margin-top:16px"><b style="font-size:58px;line-height:1;color:var(--code)">0</b><span class="klein">in 7 Antworten danach: dasselbe Modell, dieselben zwei Fragen</span></div>
+</div>
+<div class="klein">
+<p style="margin-bottom:8px"><b>Erklärung, kein Beweis:</b> Die Eingabe liess das kleine Modell eine Lücke melden, wo keine war. Grössere Modelle machten den Fehler auch ohne die Zeile nicht.</p>
+<p style="margin-bottom:8px"><b>An anderen Fragen geprüft:</b> Die erste Fassung der Zeile brachte neue Fehler in Details. Behalten habe ich die Fassung, die nur ganze Sätze zitiert.</p>
+<p class="leise" style="margin:0">Ein Mac, ein Paar von Fassungen; gelesen hat die Aussagen die Sitzung, die die Änderung schrieb.</p></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">11</span></footer>
+</section>
+
+<section class="slide" id="folie-12" data-nr="12" data-zeit="10:00-10:40" data-arc42="10">
+<p class="thema">Evaluation: die Antworten der Produktseite</p>
+<h2 style="margin-bottom:14px">Was beim Nutzer ankommt</h2>
+<div class="spalten klein" style="grid-template-columns:480px 1fr;gap:0 20px">
+<div class="kasten modell"><p><b>Früher schrieb ein Modell</b> (heute Vergleichsseite): <b>35 von 71</b> freigegebenen Aussagen aus sechs Auswahlen von Positionen nicht voll belegt, 19. Dezember.</p></div>
+<div class="kasten code"><p><b>Heute baut Code</b>, 20. Dezember, zwei Fragen, je viermal gezeigt: 24 von 24 Einheiten mit Quelle belegt (entspricht Faithfulness), 23 von 28 passen zur Frage (entspricht Answer Relevance), 8 von 8 Antworten vollständig.</p></div>
+</div>
+<table class="eng" style="margin:10px 0 8px">
+<thead><tr><th>Urteile des Autors am Original, 2026</th><th style="width:200px">korrekt</th><th style="width:200px">vollständig</th><th style="width:200px">brauchbar</th></tr></thead>
+<tbody>
+<tr><td>21. Dezember, sechs Antworten</td><td class="leise">nicht gefragt</td><td class="z">3 von 6</td><td class="z">6 von 6</td></tr>
+<tr><td>23. Dezember, zwei Antworten</td><td class="leise">nicht gefragt</td><td class="z">2 von 2</td><td class="z">0 von 2</td></tr>
+<tr><td>23. Dezember, dieselben zwei, Ergebnis zuoberst</td><td class="leise">nicht gefragt</td><td class="z">2 von 2</td><td class="z">2 von 2</td></tr>
+<tr><td>25. Dezember, Runde 1, 20 Antworten</td><td class="z">19 von 20</td><td class="z">16 von 20</td><td class="z">14 von 20</td></tr>
+<tr><td>25. Dezember, Runde 2, dieselben 20<br>und fünf neue</td><td class="z">20 von 20<br>5 von 5</td><td class="z">15 von 20<br>0 von 5</td><td class="z">20 von 20<br>5 von 5</td></tr>
+<tr><td>25. Dezember, Runde 3, die zehn mit Lücke</td><td class="z">10 von 10</td><td class="z">10 von 10</td><td class="z">10 von 10</td></tr>
+</tbody></table>
+<div class="klein">
+<p style="margin-bottom:6px"><b>Bewusst ausgewählt, vom Autor beurteilt, der die Sätze selbst freigegeben hat. Über alle 174 Antworten sagt das nichts.</b> Runde 2 habe ich bei der Vollständigkeit strenger beurteilt; der tiefere Wert belegt für sich keine Verschlechterung.</p>
+<p style="margin:0">174 von 174 Antworten stimmen mit den amtlichen Dateien und meinen Freigaben überein, vollständig und brauchbar ist nur an der Stichprobe beurteilt.</p>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">12</span></footer>
+</section>
+
+<section class="slide" id="folie-13" data-nr="13" data-zeit="10:40-11:10" data-arc42="4,11">
+<p class="thema">LoRA-Experiment: ein kleines Nachtraining, getrennt vom Produkt</p>
+<h2 style="font-size:34px;margin-bottom:12px">Nicht entscheidbar: Die Korrektur von Hand half zwei von drei Modellen, das dritte fand nichts</h2>
+<div class="spalten" style="grid-template-columns:1fr 470px;gap:0 36px;align-items:start">
+<table>
+<thead><tr><th style="width:190px"></th><th>V1</th><th>V2</th></tr></thead>
+<tbody>
+<tr><td><b>Etiketten</b></td><td>von Regeln gesetzt</td><td>vom Autor geprüft: alle 132, 129 behalten</td></tr>
+<tr><td><b>Training</b></td><td>66 Sätze, 80 Einträge</td><td>65 Sätze, 82 Einträge</td></tr>
+<tr><td><b>Belegstelle</b>, F1 je Lauf</td><td class="z">0.079 / 0.000 / 0.000</td><td class="z">0.000 / 0.269 / 0.310</td></tr>
+<tr><td><b>Grundmodell</b></td><td colspan="2">ohne Training 0 von 17; 4, wenn ein Formfehler verziehen wird</td></tr>
+</tbody></table>
+<div>
+<p class="klein" style="margin-bottom:10px"><b>Gefundene Änderungen von 17</b>, je Lauf (Seed)</p>
+<div class="klein">
+<div class="reihe" style="grid-template-columns:98px 1fr 88px;margin-bottom:5px"><span>Seed 0, V1</span><span class="bahn"><i class="balken" data-beleg="s13-0v1" data-wert="2" data-max="17" style="--wert:2;--max:17"></i></span><span>2 von 17</span></div>
+<div class="reihe" style="grid-template-columns:98px 1fr 88px;margin-bottom:11px"><b>Seed 0, V2</b><span class="bahn"><i class="balken unser" data-beleg="s13-0v2" data-wert="0" data-max="17" style="--wert:0;--max:17"></i></span><b>0 von 17</b></div>
+<div class="reihe" style="grid-template-columns:98px 1fr 88px;margin-bottom:5px"><span>Seed 1, V1</span><span class="bahn"><i class="balken" data-beleg="s13-1v1" data-wert="0" data-max="17" style="--wert:0;--max:17"></i></span><span>0 von 17</span></div>
+<div class="reihe" style="grid-template-columns:98px 1fr 88px;margin-bottom:11px"><b>Seed 1, V2</b><span class="bahn"><i class="balken unser" data-beleg="s13-1v2" data-wert="7" data-max="17" style="--wert:7;--max:17"></i></span><b>7 von 17</b></div>
+<div class="reihe" style="grid-template-columns:98px 1fr 88px;margin-bottom:5px"><span>Seed 2, V1</span><span class="bahn"><i class="balken" data-beleg="s13-2v1" data-wert="1" data-max="17" style="--wert:1;--max:17"></i></span><span>1 von 17</span></div>
+<div class="reihe" style="grid-template-columns:98px 1fr 88px"><b>Seed 2, V2</b><span class="bahn"><i class="balken unser" data-beleg="s13-2v2" data-wert="10" data-max="17" style="--wert:10;--max:17"></i></span><b>10 von 17</b></div>
+</div></div></div>
+<div class="klein" style="margin-top:16px">
+<p style="margin-bottom:7px"><b>Regel, vor dem Training festgelegt:</b> ein Gewinn bei allen drei Läufen. Beide wurden an denselben 17 Einträgen in 11 Entwicklungssätzen gezählt. Ein unentschiedenes Ergebnis ist auch eines.</p>
+<p style="margin-bottom:7px"><b>Grenzen:</b> 17 Einträge in 4 Familien, 11 davon in einer; eine Art der Änderung; kein Prüfsatz; ein Beurteiler, der Autor. <b>Vermutung, nicht getestet:</b> Die Modelle stehen nahe an der Grenze zwischen Antworten und Schweigen.</p>
+<p class="leise" style="margin-bottom:0">Qwen3-4B, Rang 8, 3 Epochen, 23.12.2026. Das Produkt verwendet kein nachtrainiertes Modell.</p>
+<p class="leise" style="margin:0">Ausblick, nicht ausprobiert: ein grösseres Modell auf einer Cloud-GPU, zum Beispiel Google Colab. Zuerst braucht es mehr geprüfte Beispiele.</p>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 4 und 11<!-- /gen --><span class="nr">13</span></footer>
+</section>
+
+<section class="slide" id="folie-14" data-nr="14" data-zeit="11:10-11:50" data-arc42="11">
+<p class="thema">Erfahrungen</p>
+<h2>Herausforderungen, Erkenntnisse, Grenzen</h2>
+<div class="drei">
+<div><h3>Schwierig war</h3><ul class="punkte">
+<li>Antworten, die ein Modell schrieb, waren zu oft nicht voll belegt.</li>
+<li>Auch Prüfer muss man prüfen: Nur eines von vier Prüfmodellen stimmte genug mit mir überein.</li>
+<li>Für das Nachtraining gab es zu wenige geeignete Beispiele.</li>
+</ul></div>
+<div><h3>Gelernt habe ich</h3><ul class="punkte">
+<li>Zuerst die Eingabe ansehen, dann das Modell wechseln.</li>
+<li>Vollständig ist noch nicht brauchbar: Das Ergebnis gehört zuoberst.</li>
+<li>Amtliche Dateien können voneinander abweichen, und auch ein wörtliches Zitat kann irreführen, wenn Bezug oder Überschrift nicht stimmen.</li>
+</ul></div>
+<div class="kasten"><h3>Grenzen</h3><ul class="punkte">
+<li>20 Fragen in fünf Familien sind Fallstudien.</li>
+<li>Das Urteil hängt von der Person ab: Autor und Fachperson urteilten bei 14 von 20 Antworten gleich. Die Zahlen der Prüfmodelle zeigen die Übereinstimmung mit einem Leser, der das System kennt.</li>
+<li>Die Produktseite kennt einen Vergleich mit 174 geänderten Positionen. Niemand hat jede dieser Antworten beurteilt, und die Bögen waren nicht verblindet.</li>
+<li>Beim Import nennt das lokale Modell oft den falschen Grund: 3 von 8 gezeigten Gründen bestätigt (Vergleichsseite, 10 Änderungen).</li>
+</ul></div>
+</div>
+<p class="klein" style="margin-top:18px">Ausblick, nicht umgesetzt: Zuerst entscheidet ein Mensch, welche Sätze gelten. Danach sucht ein Modell, was fehlt.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 11<!-- /gen --><span><!-- gen:journey -->docs/journey.md<!-- /gen --></span><span class="nr">14</span></footer>
+</section>
+
+<section class="slide" id="folie-15" data-nr="15" data-zeit="11:50-12:00" data-arc42="">
+<p class="thema">Hilfsmittel und Quellen</p>
+<div class="spalten" style="grid-template-columns:1fr 372px;gap:0 40px;margin-top:8px">
+<div>
+<h3>KI-Hilfsmittel mit Modell-ID</h3>
+<ul class="werkzeuge"><!-- gen:tools -->
+<li><b>Claude Code</b> <span>Programmcode, Tests, Dokumentation</span> <code>claude-opus-4-8</code> <code>claude-opus-5-5</code> <code>claude-fable-5-1</code></li>
+<li><b>OpenAI Codex</b> <span>unabhängige Prüfung, nur lesend</span> <code>gpt-5.5</code> <code>gpt-5.6-sol</code> <code>gpt-6.2-sol</code> <code>gpt-6.3-astra</code></li>
+<li><b>Prüfung vom 19. Dezember 2026</b> <span>Codex, ChatGPT, Gemini, Perplexity</span> <code>gpt-6.3-astra</code> <code>gemini-4-carbon</code></li>
+<li><b>Claude</b> <span>Entwurf der Prüffragen, vom Autor geprüft</span> <code>claude-opus-5-5</code></li>
+<li><b>Vier Prüfmodelle</b> <span>Urteile über Antworten</span> <code>gpt-6.2-astra</code> <code>gemini-4-carbon</code> <code>gpt-6-luna</code> <code>jev-1.14.0</code></li>
+<li><b>diagram-design, Archify</b> <span>Zeichnungen</span> </li>
+<li><b>Eraser</b> <span>frühere Zeichnungen</span> </li>
+<li><b>Context7</b> <span>Nachschlagen in Dokumentation</span> </li>
+<!-- /gen --></ul>
+</div>
+<div>
+<p class="fragen">Fragen?</p>
+<h3>Quellen</h3>
+<p class="klein">Bundesamt für Gesundheit: Analysenliste, Änderungen, Kommentare, Handbuch. bag.admin.ch/de/analysenliste-al</p>
+<p class="klein">Bild der Hilfskraft: B. Subramaniam und M. Fowler, «Emerging Patterns in Building GenAI Products», 25. Februar 2025. martinfowler.com/articles/gen-ai-patterns</p>
+<p class="klein leise">Die Liste links folgt der Deklaration im README des exportierten Commits.</p>
+</div>
+</div>
+<footer><span class="nr">15</span></footer>
+</section>
+
+<section class="slide" id="folie-A1a" data-nr="A1a" data-zeit="" data-arc42="6">
+<p class="thema">Anhang A1, Bilder des Demowegs (1/2). Aufnahme vom 27. Dezember 2026, einfache Suche, ohne Modell</p>
+<h2 style="margin-bottom:14px">Die Antwort und das Original des BAG</h2>
+<div class="spalten" style="grid-template-columns:690px 1fr;gap:0 26px">
+<figure class="bild"><img src="bilder/antwort.png" alt="Die Produktseite: beide Tarife nebeneinander, darunter der Ausgleich und die berechnete Vergütung">
+<figcaption>Die Antwort auf der Produktseite. Code baut sie, kein Modell.</figcaption></figure>
+<div>
+<figure class="bild"><img src="bilder/original.png" alt="Der Kommentar des BAG mit dem markierten Satz, der beide Positionen verbindet">
+<figcaption>Der Kommentar des BAG, Fassung vom 1. Juli 2026, Seite 6. Markiert ist der Satz, der beide Tarife verbindet.</figcaption></figure>
+</div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 6<!-- /gen --><span class="nr">A1</span></footer>
+</section>
+
+<section class="slide" id="folie-A1b" data-nr="A1b" data-zeit="" data-arc42="6">
+<p class="thema">Anhang A1, Bilder des Demowegs (2/2)</p>
+<h2 style="margin-bottom:14px">Was offen ist, wo das Modell sucht, was ein Modell schrieb</h2>
+<div class="spalten" style="gap:0 30px">
+<div>
+<figure class="bild"><img src="bilder/freigabebogen.png" alt="Der Block Stand des Freigabebogens: nicht alles entschieden">
+<figcaption>Was offen ist. Aufnahme vom 27. Dezember 2026, einfache Suche, ohne Modell.</figcaption></figure>
+<figure class="bild" style="margin-top:26px"><img src="bilder/suchentscheid-p04.png" alt="Der Suchentscheid des Agenten mit Kosten und Dauer">
+<figcaption><span class="marke">GESPEICHERT</span> Lauf vom 20. Dezember 2026, Claude, Agent. Freigaben seither geändert.</figcaption></figure>
+</div>
+<div>
+<figure class="bild"><img src="bilder/modellantwort-v02.png" alt="Die ersten Aussagen, die ein Modell schrieb, mit dem Ergebnis der Prüfung">
+<figcaption><span class="marke">GESPEICHERT</span> Lauf vom 20. Dezember 2026, Claude, Vergleichsseite: Diese Antwort schrieb ein Modell.</figcaption></figure>
+<p class="klein leise" style="margin-top:22px">Die gespeicherten Läufe zeigen die Anordnung vom 20. Dezember, ohne die kurzen Aussagen am Anfang.</p>
+</div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 6<!-- /gen --><span class="nr">A1</span></footer>
+</section>
+
+<section class="slide" id="folie-A2a" data-nr="A2a" data-zeit="" data-arc42="10">
+<p class="thema">Anhang A2, Auswertung (1/5): 20 Prüffragen, 9. bis 11. Dezember 2026</p>
+<h2 style="margin-bottom:12px">Varianten und Prüfmodelle</h2>
+<table>
+<thead><tr><th>ja / teilweise / nein von 20</th><th>astra</th><th>carbon</th><th>jev</th><th>luna</th></tr></thead>
+<tbody>
+<tr><td><b>A</b> feste Suche</td><td class="z">18 / 2 / 0</td><td class="z">17 / 2 / 0</td><td class="z">13 / 3 / 0</td><td class="z">9 / 2 / 0</td></tr>
+<tr><td><b>B</b> Agent, begrenzt</td><td class="z">19 / 1 / 0</td><td class="z">16 / 0 / 1</td><td class="z">10 / 4 / 0</td><td class="z">8 / 3 / 0</td></tr>
+<tr><td><b>C</b> Agent mit Angaben eines Regel-Extraktors</td><td class="z">16 / 4 / 0</td><td class="z">15 / 3 / 0</td><td class="z">13 / 4 / 1</td><td class="z">7 / 1 / 2</td></tr>
+<tr><td>Kappa gegen den Autor (verlangt 0.6)</td><td class="z">0.69</td><td class="z">0.41</td><td class="z">0.26</td><td class="z">0.13</td></tr>
+<tr><td>Kappa gegen die Fachperson</td><td class="z">0.36</td><td class="z">0.30</td><td colspan="2" class="leise">nicht verglichen</td></tr>
+<tr><td>20 Antworten mit eingebautem Fehler: «ja»</td><td class="z">0 von 20</td><td class="z">0 von 17</td><td class="z">0 von 20</td><td class="z">0 von 20</td></tr>
+<tr><td>dieselben: «teilweise»</td><td class="z">2 von 20</td><td class="z">0 von 17</td><td class="z">4 von 20</td><td class="z">4 von 20</td></tr>
+</tbody></table>
+<div class="spalten klein" style="margin-top:12px;gap:0 36px">
+<div><p style="margin-bottom:6px">Fehlt etwas auf 20, gab das Modell kein Urteil oder «prüfen» ab. Kein Unterschied zwischen den Varianten ist gezeigt.</p>
+<p style="margin:0"><b>Urteile des Autors:</b> 16 ja, 4 teilweise, 0 nein von 20. Bei 20 weiteren 13, 2 und 5.</p></div>
+<div><p style="margin-bottom:6px"><b>Fachperson, blind:</b> 14 von 20 gleich, Kappa 0.45, in den 6 anderen strenger. Mit 20 weiteren zusammen 32 von 40, 0.64; diese allein 18 von 20, 0.82. Die 20 mit Fehler: alle «nein».</p>
+<p style="margin:0">Nachträglich ausgezählt, verschiedene Urteile: ohne Antwort in den Unterlagen 5 von 5, sonst 1 von 15; bei den 20 weiteren 0 von 5 und 2 von 15.</p></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">A2</span></footer>
+</section>
+
+<section class="slide" id="folie-A2b" data-nr="A2b" data-zeit="" data-arc42="10">
+<p class="thema">Anhang A2, Auswertung (2/5): Suche, Agent, einzelne Prüfungen</p>
+<h2 style="margin-bottom:8px">Was sucht besser, und was lässt eine einzelne Prüfung durch?</h2>
+<div class="spalten" style="grid-template-columns:600px 1fr;gap:0 36px">
+<div>
+<h3>Sechs Entwicklungsfälle, 23. Dezember</h3>
+<table class="eng"><thead><tr><th>heutige Suche, ohne Reranker</th><th>Recall@5</th><th>Recall@10</th><th>MRR@5</th></tr></thead>
+<tbody><tr><td>nur die gefragte Ausgabe</td><td class="z">0.833</td><td class="z">1.000</td><td class="z">0.722</td></tr>
+<tr><td>alle Ausgaben</td><td class="z">0.750</td><td class="z">0.875</td><td class="z">0.528</td></tr></tbody></table>
+<p class="klein leise" style="margin:6px 0 16px">An diesen Fällen wurde die Suche gebaut. MRR@5 ist am nächsten bei Context Precision.</p>
+<h3>Agent, sechs Fragen, je drei Läufe, 21. Dezember</h3>
+<table class="eng"><thead><tr><th></th><th>gefundene Sätze</th><th>Zeit, Median</th></tr></thead>
+<tbody><tr><td>einfache Suche</td><td class="z">87 von 114</td><td class="z">0.3 s</td></tr>
+<tr><td>Agent mit Claude</td><td class="z">112 von 114</td><td class="z">7.2 s</td></tr>
+<tr><td>Agent mit Qwen3-4B</td><td class="z">87 von 114</td><td class="z">8.7 s</td></tr></tbody></table>
+<p class="klein leise" style="margin:6px 0 0">Die Antwort war jedes Mal dieselbe.</p>
+</div>
+<div>
+<h3>Lokaler Agent, 24. Dezember, andere Freigaben</h3>
+<p class="klein">Qwen3.5-9B schloss 24 von 81 Lücken, Qwen3-4B am selben Tag 0 von 81. Von sechs Funden, die der Autor schon beurteilt hatte, waren fünf «nicht nötig».</p>
+<h3>40 gebaute Aussagen mit falschem Grund, 25. Dezember</h3>
+<table class="eng"><thead><tr><th>angenommen in drei Durchgängen</th><th>von 40</th></tr></thead>
+<tbody><tr><td>Code allein</td><td class="z">36</td></tr>
+<tr><td>luna allein</td><td class="z">1 / 1 / 1</td></tr>
+<tr><td>astra allein</td><td class="z">0 / 1 / 2</td></tr>
+<tr><td>zweite Prüfung</td><td class="z">0 / 0 / 0</td></tr>
+<tr><td><b>alle zusammen</b></td><td class="z"><b>0 / 0 / 0</b></td></tr></tbody></table>
+<p class="klein leise" style="margin:6px 0 10px">Von 42 Aussagen, die der Autor nicht voll belegt fand, nahmen alle zusammen 1 an. Nur Vergleichsseite.</p>
+<p class="klein" style="margin:0">Suchentscheid und Reihenfolge des Modells sind an den 170 anderen Positionen nicht gemessen.</p>
+</div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">A2</span></footer>
+</section>
+
+<section class="slide" id="folie-A2c" data-nr="A2c" data-zeit="" data-arc42="10">
+<p class="thema">Anhang A2, Auswertung (3/5): weitere Urteile des Autors über Antworten, und die Freigaben</p>
+<h2 style="margin-bottom:12px">Jedes Urteil bleibt mit seinem Datum stehen</h2>
+<div class="spalten" style="grid-template-columns:640px 1fr;gap:0 34px">
+<div>
+<table><thead><tr><th>Produktseite</th><th>vollständig</th><th>brauchbar</th></tr></thead>
+<tbody>
+<tr><td>22. Dezember, drei Antworten</td><td class="z">1 von 3</td><td class="z">3 von 3</td></tr>
+<tr><td>23. Dezember, Bogen mit 42 Zeilen</td><td class="z">1 von 2</td><td class="z">2 von 2</td></tr>
+<tr><td>23. Dezember, Bogen mit 53 Zeilen</td><td class="z">2 von 2</td><td class="z">2 von 2</td></tr>
+<tr><td>24. Dezember, vorbereitete Fragen; korrekt 6 von 6</td><td class="z">4 von 4</td><td class="z">4 von 4</td></tr>
+<tr><td>25. Dezember, Runde 3, zwei weitere</td><td class="z">2 von 2</td><td class="z">2 von 2</td></tr>
+<tr><td>Runde 3, fünf neue</td><td class="z">5 von 5</td><td class="z">5 von 5</td></tr>
+<tr><td>Runde 3, eine neue</td><td class="z">1 von 1</td><td class="z">1 von 1</td></tr>
+<tr><td>27. Dezember, das Paar der Demo</td><td class="z">1 von 1</td><td class="z">1 von 1</td></tr>
+</tbody></table>
+<p class="klein leise" style="margin:8px 0 0">Spätere Urteile derselben Person, die die Änderung kannte und die Sätze freigegeben hatte. In Runde 3 waren auch alle Antworten korrekt.</p>
+</div>
+<div>
+<h3>Freigabebogen für die Sätze</h3>
+<table><thead><tr><th>Stand</th><th>frei</th><th>nicht zeigen</th><th>gesperrt</th></tr></thead>
+<tbody>
+<tr><td>21. Dez.</td><td class="z">21</td><td class="z">10</td><td class="z">5</td></tr>
+<tr><td>22. Dez.</td><td class="z">24</td><td class="z">7</td><td class="z">5</td></tr>
+<tr><td>23. Dez., 42 Zeilen</td><td class="z">29</td><td class="z">8</td><td class="z">5</td></tr>
+<tr><td>23. Dez., 53 Zeilen</td><td class="z">35</td><td class="z">13</td><td class="z">5</td></tr>
+<tr><td>später am 23. Dez.</td><td class="z">37</td><td class="z">11</td><td class="z">5</td></tr>
+</tbody></table>
+<p class="klein" style="margin:8px 0 14px">24. Dezember, 170 andere Positionen: 24 Fragen, 19 ja, 3 nein, 2 unsicher. Nachtrag: 8 Fragen, 8 ja.</p>
+<h3>Zwölf Antworten live, 20. Dezember, beide Seiten</h3>
+<p class="klein" style="margin:0">Belegt 122 von 122 Zeilen mit Quelle, passend 116 von 140, vollständig 10 von 12. Davon Vergleichsseite: 26 von 26, 24 von 28, 2 von 4.</p>
+</div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">A2</span></footer>
+</section>
+
+<section class="slide" id="folie-A2d" data-nr="A2d" data-zeit="" data-arc42="10">
+<p class="thema">Anhang A2, Auswertung (4/5). Drei Zahlen heissen belegt / teilweise / nicht belegt. Die Einträge überschneiden sich: nicht addieren.</p>
+<h2 style="margin-bottom:10px">Alles, was der Autor beurteilt hat, Einträge 1 bis 23</h2>
+<ol class="inventar">
+<li><b>1</b>15. Nov.: 48 von 48 Aussagen belegt</li>
+<li><b>2</b>21. Nov.: Agent, eine Antwort, 16 / 1 / 0 von 17</li>
+<li><b>3</b>21. und 22. Nov.: drei Suchen, «ja» in 3, 4 und 5 von 5 Fällen</li>
+<li><b>4</b>25. und 29. Nov.: drei Suchen, je 18 von 19 Fällen gelöst</li>
+<li><b>5</b>8. Dez.: 20 Prüffragen freigegeben</li>
+<li><b>6</b>11. Dez.: Referenz, 16 ja, 4 teilweise, 0 nein von 20</li>
+<li><b>7</b>11. Dez.: 20 Antworten mit Fehler geschrieben</li>
+<li><b>8</b>20. Dez.: Ursachen von 5 Antworten: Suche 3, Schlussfolgerung 1, Prüfer 1</li>
+<li><b>9</b>14. Dez.: Stichprobe von 12: 1 richtig, 5 falsch, 6 im Detail falsch</li>
+<li><b>10</b>15. Dez.: gezeigte Aussagen, 22 / 3 / 0 von 25</li>
+<li><b>11</b>16. Dez.: strenger Massstab, 12 Urteile: blind 3 / 6 / 0, offen 0 / 3 / 0</li>
+<li><b>12</b>16. Dez.: freigegebene Aussagen, 40 / 3 / 2 von 45</li>
+<li><b>13</b>16. Dez.: fünf neue Fragen, 32 / 20 / 8 von 60</li>
+<li><b>14</b>19. Dez.: freigegebene Aussagen aus sechs Auswahlen, 36 / 31 / 4 von 71</li>
+<li><b>15</b>20. Dez.: zwölf Antworten, beide Seiten, 122 von 122 Zeilen belegt, 10 von 12 vollständig</li>
+<li><b>16</b>18. Dez.: gebaute Begründungen, 9 / 3 / 39 von 51</li>
+<li><b>17</b>20. bis 23. Dez.: Freigabebogen, 37 frei, 11 «nicht zeigen», 5 gesperrt von 53</li>
+<li><b>18</b>20. Dez.: Etiketten, 15 richtig, 13 zu korrigieren von 28</li>
+<li><b>19</b>6., 19. und 20. Dez.: 2 Kommentare, 1 Handbuch, 1 Seitenaufnahme zugelassen</li>
+<li><b>20</b>1. und 6. Dez.: Tarif von 4700.00 am Original, 2 von 2 Bildern</li>
+<li><b>21</b>21. Dez.: 6 von 6 Antworten brauchbar, 3 von 6 vollständig</li>
+<li><b>22</b>22. Dez.: 3 von 3 brauchbar, 1 von 3 vollständig</li>
+<li><b>23</b>23. Dez.: 2 von 2 brauchbar, 1 von 2 vollständig</li>
+</ol>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">A2</span></footer>
+</section>
+
+<section class="slide" id="folie-A2e" data-nr="A2e" data-zeit="" data-arc42="10">
+<p class="thema">Anhang A2, Auswertung (5/5). Quelle aller Einträge: docs/evidence/human-ratings.md</p>
+<h2 style="margin-bottom:10px">Alles, was der Autor beurteilt hat, Einträge 24 bis 46</h2>
+<ol class="inventar">
+<li><b>24</b>16. und 23. Dez.: genauere Stellen, 49 / 3 / 0 von 52</li>
+<li><b>25</b>16. und 23. Dez.: sechs Läufe, 29 / 3 / 0 von 32</li>
+<li><b>26</b>23. Dez.: 2 von 2 brauchbar, 2 von 2 vollständig</li>
+<li><b>27</b>23. Dez.: 0 von 2 brauchbar, 2 von 2 vollständig</li>
+<li><b>28</b>23. Dez.: 2 von 2 brauchbar, 2 von 2 vollständig</li>
+<li><b>29</b>22. und 23. Dez.: 104 Etiketten, 96 bestätigt, 5 korrigiert, 3 verworfen</li>
+<li><b>30</b>24. Dez.: 3 von 8 gezeigten Gründen bestätigt (Vergleichsseite)</li>
+<li><b>31</b>24. Dez.: neues lokales Modell, 33 / 11 / 1 von 45</li>
+<li><b>32</b>24. Dez.: 24 Fragen zu 170 Positionen, 19 ja, 3 nein, 2 unsicher</li>
+<li><b>33</b>24. Dez.: Nachtrag, 8 Fragen, 8 ja</li>
+<li><b>34</b>25. Dez.: Kurzfassungen, 16 Fragen, 12 ja, 1 Fassung B, 1 beide, 2 nein</li>
+<li><b>35</b>24. Dez.: 40 Suchfragen mit 70 Belegsätzen</li>
+<li><b>36</b>25. Dez.: 39 Suchfragen mit 73 Belegsätzen</li>
+<li><b>37</b>26. Dez.: Reihenfolge des Modells besser in 2, feste besser in 1 von 3 Vergleichen</li>
+<li><b>38</b>24. Dez.: korrekt 6 von 6, vollständig 4 von 4, brauchbar 4 von 4</li>
+<li><b>39</b>25. Dez., Runde 1: 19, 16 und 14 von 20</li>
+<li><b>40</b>25. Dez., Runde 2: 20, 15 und 20 von 20; neue 5, 0 und 5 von 5</li>
+<li><b>41</b>25. Dez.: 17 Fragen, 4 ja, 12 nein, 1 Wahl der Darstellung</li>
+<li><b>42</b>25. Dez., Runde 3: 10 von 10, 2 von 2, 5 von 5 und 1 von 1</li>
+<li><b>43</b>26. Dez.: zum zweiten Mal, 23 von 32 gleich; 8 neue: 3 / 4 / 1</li>
+<li><b>44</b>26. Dez.: 20 weitere Prüfantworten, 13 ja, 2 teilweise, 5 nein</li>
+<li><b>45</b>26. Dez., nicht der Autor, sondern eine Fachperson, 60 Antworten: 14 von 20 gleich wie der Autor; sie sagt 21 ja, 9 teilweise, 10 nein von 40, und 20 nein zu den 20 mit Fehler</li>
+<li><b>46</b>27. Dez.: 1 von 1 brauchbar, 1 von 1 vollständig</li>
+</ol>
+<p class="klein leise" style="margin:12px 0 0">Bei 38 bis 40 stehen drei Zahlen für korrekt, vollständig, brauchbar. 19 der 60 Prüfantworten beurteilt kein Eintrag.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10<!-- /gen --><span class="nr">A2</span></footer>
+</section>
+
+<section class="slide" id="folie-A3a" data-nr="A3a" data-zeit="" data-arc42="10,11">
+<p class="thema">Anhang A3, Vergleichsseite (1/2): wo ein Modell schreibt und andere Modelle prüfen</p>
+<h2 style="margin-bottom:12px">Was die zweite Prüfung leistet, und was sie durchlässt</h2>
+<table>
+<thead><tr><th>Regeln, vor der Messung festgelegt</th><th style="width:330px">Claude, 17. Dezember</th><th style="width:400px">lokal, Qwen3.5-9B, 24. Dezember</th></tr></thead>
+<tbody>
+<tr><td>Lässt teilweise Belegtes durch (höchstens ein Viertel)</td><td>0 von 3, bestanden</td><td><b>nicht bestanden:</b> 2, 1 und 2 von 7</td></tr>
+<tr><td>Hält voll Belegtes zurück</td><td>3, 3 und 1 von 31; 2 von 27, bestanden</td><td>0 von 33 in jedem Durchgang, bestanden</td></tr>
+</tbody></table>
+<p class="klein leise" style="margin:6px 0 14px">Entwicklungsmessungen. Auf Bogen S2 stehen 45, auf S3 60 Aussagen. Mit Qwen3-4B waren am 17. Dezember zwei der fünf Regeln nicht lesbar. Die Prüfung bleibt eingeschaltet, sie kann nur zurückhalten.</p>
+<div class="spalten" style="grid-template-columns:1fr 1fr;gap:0 34px">
+<div><h3>Durchgelassen, obwohl nur teilweise belegt</h3>
+<p class="klein">Lokales Modell: «Die Position 1779.00 … muss … verordnet werden.» Im Original steht <span class="marker">«verordnet und durchgeführt»</span>. 2 von 3 Durchgängen.</p>
+<p class="klein">«Die Änderung ist eine im Verhältnis zu transAL-2 vorgezogene Massnahme.» Welche, bleibt offen. 3 von 3 Durchgängen.</p>
+<p class="klein leise"><b>Nicht untersucht:</b> ob eine andere Art zu fragen zuverlässigere Antworten gäbe, zum Beispiel zuerst die Belege, dann die Aussagen (Issue 201).</p></div>
+<div><h3>Drei Sätze von Aussagen, nicht vergleichbar</h3>
+<table><thead><tr><th></th><th>gezeigt, nicht voll belegt</th><th>zurückgehalten, voll belegt</th></tr></thead>
+<tbody>
+<tr><td>19. Dez., sechs Auswahlen</td><td class="z">35 von 71</td><td class="leise">nicht beurteilt</td></tr>
+<tr><td>Läufe vom 17. Dez.</td><td class="z">0 von 21</td><td class="z">8 von 11</td></tr>
+<tr><td>24. Dez., nur erste Prüfung</td><td class="z">7 von 36</td><td class="z">4 von 9</td></tr>
+</tbody></table>
+<p class="klein leise" style="margin:6px 0 0">Verschiedene Fragen, Modelle und Bögen.</p></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 10 und 11<!-- /gen --><span class="nr">A3</span></footer>
+</section>
+
+<section class="slide" id="folie-A3b" data-nr="A3b" data-zeit="" data-arc42="11">
+<p class="thema">Anhang A3, Vergleichsseite (2/2): der Abschnittsleser des Imports, 24. Dezember 2026</p>
+<h2 style="margin-bottom:14px">Beim Import nennt das lokale Modell oft den falschen Grund</h2>
+<div class="spalten" style="grid-template-columns:520px 1fr;gap:0 34px">
+<div>
+<table><thead><tr><th>zehn Änderungen, Vergleichsseite</th><th>Grund</th><th>Beschreibung</th></tr></thead>
+<tbody>
+<tr><td>gezeigt und vom Autor bestätigt</td><td class="z">3 von 8</td><td class="z">7 von 9</td></tr>
+<tr><td>vom Autor gefunden und gezeigt</td><td class="z">3 von 10</td><td class="z">7 von 10</td></tr>
+</tbody></table>
+<p class="klein" style="margin-top:14px">Bei vier der zehn Änderungen steht im Kommentar kein Grund. Das Modell nannte trotzdem einen, der Code hielt ihn jedes Mal zurück.</p>
+<p class="klein"><b>Die Produktseite ist nicht betroffen:</b> Sie zeigt nur Sätze, die der Autor einzeln freigegeben hat.</p>
+<p class="klein leise">Grenzen: ein Beurteiler, der auch der Autor ist; ein Paar von Fassungen; ein Modell (Qwen3-4B); nicht verblindet. Die Ursachen sind nicht getestet.</p>
+</div>
+<figure class="bild"><img style="height:400px;object-fit:cover;object-position:top" src="../docs/evidence/2026-12-24-section-reader/reason-panel-1006.00.webp" alt="Vergleichsseite, Vitamin D: beide Sätze unter Grund laut Modell handeln von der Auftragstaxe">
+<figcaption>Vitamin D (1006.00), Aufnahme vom 24. Dezember 2026: Beide Sätze unter «Grund laut Modell» handeln von der Auftragstaxe.</figcaption></figure>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 11<!-- /gen --><span class="nr">A3</span></footer>
+</section>
+
+<section class="slide" id="folie-A4" data-nr="A4" data-zeit="" data-arc42="7,10">
+<p class="thema">Anhang A4, Kosten, Spuren und Zeit</p>
+<h2 style="margin-bottom:12px">Was kostet eine Antwort, und wie lange dauert sie?</h2>
+<table>
+<thead><tr><th>Einzelne Läufe zum Paar der Demo, 26. Dezember 2026</th><th>Dauer</th><th>Modell, USD</th><th>Prüfungen, USD</th></tr></thead>
+<tbody>
+<tr><td>Produktseite, Agent mit Claude, gleich nach dem Start</td><td class="z">39.6 s</td><td class="z">0.0733</td><td class="leise">keine</td></tr>
+<tr><td>Vergleichsseite, Claude</td><td class="z">63.3 s</td><td class="z">0.1656</td><td class="z">0.4594</td></tr>
+<tr><td>Vergleichsseite, lokal, Modell nicht geladen</td><td class="z">83.1 s</td><td class="z">0</td><td class="z">0.1518</td></tr>
+<tr><td>Vergleichsseite, lokal, direkt danach</td><td class="z">51.1 s</td><td class="z">0</td><td class="z">0.1540</td></tr>
+</tbody></table>
+<p class="klein leise" style="margin:6px 0 14px">Von den 39.6 s vergingen 32.8 s, bevor das Modell gefragt wurde: Das Suchmodell lud noch. Heute lädt es neben dem Start. Die Läufe vergleichen die Wege nicht.</p>
+<div class="spalten klein" style="gap:0 36px">
+<div><h3>Aus Tokens gerechnet, keine Rechnung</h3>
+<p>Die Antwort der Produktseite kostet nichts, Code baut sie. Zwölf Läufe vom 20. Dezember zusammen USD 1.299791: Produktseite 0.172156, Vergleichsseite 0.207484, Prüfmodelle 0.920151.</p>
+<p style="margin:0">20 Prüffragen, je Antwort USD 0.040 (A), 0.049 (B), 0.066 (C); die ganze Auswertung USD 22.74.</p></div>
+<div><h3>Spuren (Tracing)</h3>
+<p>Jeder Schritt eines Modells steht mit Modell, Tokens, Dauer und Kosten in einer Spur. Was das Modell schrieb, steht nicht darin.</p>
+<p style="margin:0">In fünf von sechs Aufgabenpaaren brauchte der Autor mit TarifHub weniger Zeit als von Hand, alle zwölf Antworten waren richtig. Zwölf Aufgaben einer Person, die TarifHub gebaut hat, 26. Dezember 2026.</p></div>
+</div>
+<footer><!-- gen:arc42 -->arc42, Kapitel 7 und 10<!-- /gen --><span class="nr">A4</span></footer>
+</section>
+
+<section class="slide" id="folie-A5" data-nr="A5" data-zeit="" data-arc42="9,11">
+<p class="thema">Anhang A5, Abweichungen von den Zwischenberichten</p>
+<h2 style="margin-bottom:12px">Was ich anders gemacht habe als angekündigt</h2>
+<table>
+<thead><tr><th style="width:400px">Angekündigt</th><th style="width:400px">Geliefert</th><th>Grund</th></tr></thead>
+<tbody>
+<tr><td>30 Prüffragen in mindestens 8 Familien</td><td>20 Fragen in 5 Familien</td><td>Nur fünf Familien waren unberührt</td></tr>
+<tr><td>20 Antworten, blind beurteilt von zwei Personen</td><td>Autor im Dezember, Fachperson am 26. Dezember: 14 von 20 gleich, Kappa 0.45</td><td>Eine zweite Person war erst spät verfügbar</td></tr>
+<tr><td>Variante C mit trainiertem Extraktor</td><td>Variante C mit Regel-Extraktor</td><td>damals nicht festgehalten</td></tr>
+<tr><td>Agent mit LangGraph</td><td>eigene Schleife, ein Werkzeug, höchstens zwei Suchrunden</td><td>weniger Abhängigkeiten, ganz offline prüfbar</td></tr>
+<tr><td>300 bis 500 Beispiele von einem Lehrermodell</td><td>132 Etiketten aus dem Listenvergleich, vom Autor geprüft</td><td>erzeugte Beispiele geben keine neuen Belege und kosten</td></tr>
+<tr><td>Reranker in der Suche</td><td>gemessen, nicht übernommen</td><td>verlangt war ein Gewinn von 0.05</td></tr>
+<tr><td>50 Prüfsätze für den Extraktor</td><td>nicht gebaut, Test nicht gelaufen</td><td>Das Material gibt sie nicht her</td></tr>
+</tbody></table>
+<p class="klein leise" style="margin:12px 0 0">Alle Zeilen: <a href="../docs/method/changes-since-interim-reports.md">docs/method/changes-since-interim-reports.md</a></p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 9 und 11<!-- /gen --><span class="nr">A5</span></footer>
+</section>
+
+<section class="slide" id="folie-A6" data-nr="A6" data-zeit="" data-arc42="1,2">
+<p class="thema">Anhang A6, die Grenze im Einzelnen</p>
+<h2>Was übernommen ist, und was diese Projektarbeit dazugebaut hat</h2>
+<div class="spalten" style="gap:0 28px">
+<div class="kasten"><h3>Übernommene Basis (Commit 530f850)</h3><ul class="punkte klein">
+<li>Import der Analysenliste aus einer Datei, eingefrorene Datensätze mit Version und Prüfsumme</li>
+<li>Lese-API mit Stichtag und Versionsvergleich</li>
+<li>Semantische Suche über Tarifdaten</li>
+<li>MCP-Server mit lesenden Werkzeugen</li>
+<li>Regelprüfungen, Konsole, Datenbankschema</li></ul></div>
+<div class="kasten code"><h3>Projektarbeit (530f850..main)</h3><ul class="punkte klein">
+<li>Import mehrerer datierter Fassungen und ihr Vergleich</li>
+<li>Kommentare und Handbuch des BAG mit Adresse und Prüfsumme</li>
+<li>Change Analyst: Suche im Kommentar, Antwort aus Belegen, API, Konsolenseite</li>
+<li>Begrenzter Agent und sein Vergleich mit der einfachen Suche</li>
+<li>Auswertung an menschlichen Urteilen, LoRA-Experiment, Notebook</li></ul></div>
+</div>
+<p class="klein" style="margin-top:20px">Je Ordner gezählt in <a href="../ABGRENZUNG.md">ABGRENZUNG.md</a>. Nachprüfen für einen Ordner, in einem vollständigen Klon:</p>
+<p class="klein"><code>git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp</code></p>
+<p class="klein leise">Vorbereitung und Wartung (Agenten-Einrichtung, CI, Abhängigkeiten) zählen nicht als Beitrag.</p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 1 und 2<!-- /gen --><span class="nr">A6</span></footer>
+</section>
+
+<section class="slide" id="folie-A7" data-nr="A7" data-zeit="" data-arc42="11">
+<p class="thema">Anhang A7. Nichts davon ist umgesetzt oder zugesagt.</p>
+<h2 style="font-size:34px;margin-bottom:6px">Ausblick: Wie es nach der Abgabe weiterginge</h2>
+<table class="eng" style="line-height:1.17">
+<thead><tr><th style="width:340px">Schritt</th><th style="width:480px">Was heute belegt ist</th><th>Woran ich es messen würde</th></tr></thead>
+<tbody>
+<tr><td><b>1</b> Aufschreiben, wann ein Satz des BAG für eine Position gilt.</td><td>Von 71 Aussagen aus sechs Auswahlen waren 35 nicht voll belegt. Bei 33 davon nennt meine Bemerkung einen fehlenden oder unklaren Bezug zur Position.</td><td>Zwei Personen wenden die Regel blind auf dieselben Fälle an: Wie oft urteilen sie gleich?</td></tr>
+<tr><td><b>2</b> Den ganzen Kommentar erfassen. Jeder Satz ist zugeordnet, mit Grund ausgeschlossen oder offen.</td><td>Satz für Satz durchgegangen sind nur die Abschnitte, die eine Antwort zitiert. In vier anderen habe ich 35 Sätze ohne Positionsnummer noch auf keinem Bogen beurteilt.</td><td>Kein Satz ohne Vermerk. Wie viele bleiben offen?</td></tr>
+<tr><td><b>3</b> Zuerst entscheidet ein Mensch am Original. Danach sucht ein Modell, was fehlt oder nicht passt. Es gibt nichts frei.</td><td>Heute lege ich alles von Hand fest. Ein verwandter erster Versuch war schwach: 3 von 8 gezeigten Gründen bestätigt, 3 von meinen 10 Gründen gezeigt.</td><td>Wie viele Hinweise stimmen, was übersieht das Modell, wie lange dauert die Freigabe?</td></tr>
+<tr><td><b>4</b> Mehr Fälle und eine zweite Person, die blind urteilt.</td><td>20 Fragen in fünf Familien. 14 von 20 Urteilen gleich, Cohens Kappa 0.45.</td><td>Falsch freigegeben, falsch zurückgehalten, übersehen: jedes als Anzahl, die Regel steht vorher fest.</td></tr>
+<tr><td><b>5</b> Im Betrieb beobachten.</td><td>TarifHub ist ein Prototyp. Rückmeldungen von Nutzern sammelt er nicht.</td><td>Dauer, offene Sätze, spätere Korrekturen, Rückmeldungen.</td></tr>
+</tbody></table>
+<p class="klein" style="margin:9px 0 0"><b>Die Antwort der Produktseite baut weiterhin Code. Kein Schritt lässt ein Modell sie schreiben.</b></p>
+<footer><!-- gen:arc42 -->arc42, Kapitel 11<!-- /gen --><span class="nr">A7</span></footer>
+</section>
+</body>
+</html>
