@@ -64,6 +64,10 @@ table.eng td { padding-top: 3px; padding-bottom: 3px; }
 .balken.modell { background: var(--model); }
 .schwelle { position: absolute; top: -5px; bottom: -5px; left: calc(var(--wert) / var(--max) * 100%); border-left: 3px dashed var(--ink); }
 
+/* A slide with room to spare: the wide cut also for tables and small text. */
+.weit table, .weit .klein { font-family: inherit; font-size: 24px; line-height: 1.28; }
+.weit td { padding-top: 8px; padding-bottom: 8px; }
+
 /* 1 */
 .titel h1 { font-size: 62px; line-height: 1.08; margin-top: 74px; }
 .titel .unter { font-size: 32px; color: var(--soft); margin: 14px 0 0; }

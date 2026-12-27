@@ -34,9 +34,11 @@ await page.waitForFunction(() => document.querySelector("[data-testid=answer-pha
 await page.waitForTimeout(500);
 await shot("antwort.png", exact("Auf einen Blick"), page.getByText("Verrechnet das Labor pro Auftrag").first(), 14, 36);
 
+await page.setViewportSize({ width: 680, height: 900 });
 const state = page.getByText("Stand des Freigabebogens", { exact: true }).first();
 await shot("freigabebogen.png", state, state.locator("xpath=.."), 0);
 
+await page.setViewportSize({ width: 900, height: 900 });
 const link = page.getByTestId("evidence-answer").locator("summary", { hasText: /^Beleg$/ }).first();
 await link.click();
 await link.locator("xpath=..").getByTestId("source").first().click();
@@ -53,11 +55,12 @@ const width = Math.max(...marks.map((m) => m.right)) - left;
 await page.screenshot({ path: out("original.png"), clip: { x: left - 14, y: top - 70, width: width + 28, height: bottom - top + 104 } });
 console.log("original.png");
 
+await page.setViewportSize({ width: 680, height: 900 });
 await page.goto(`${base}/change-analyst/gespeichert/P04`);
 await page.waitForTimeout(2500);
 await shot("suchentscheid-p04.png", exact("Suchentscheid des Agenten"), page.getByText("9.4 s", { exact: true }).first(), 10, 3);
 
 await page.goto(`${base}/change-analyst/vergleichsarm/gespeichert/V02`);
 await page.waitForTimeout(2500);
-await shot("modellantwort-v02.png", page.getByText("12 von 15 Aussagen", { exact: false }).first(), page.getByText("tritt per 1. Juli 2026 in Kraft").first(), 14, 40);
+await shot("modellantwort-v02.png", page.getByText("12 von 15 Aussagen", { exact: false }).first(), page.getByText("tritt per 1. Juli 2026 in Kraft").first(), 14, 32);
 await browser.close();
