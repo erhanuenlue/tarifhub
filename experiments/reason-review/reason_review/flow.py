@@ -59,8 +59,8 @@ def result(case: Case) -> dict:
         return {"readable": False, "shown": [], "struck": [], "open": []}
     if not case["switches"]["critic"]:
         return {"readable": True, "shown": marked, "struck": [], "open": []}
-    last = {(v["round"], v["sid"]): v for v in case.get("verdicts", [])}
-    now = {sid: v["urteil"] for (round_, sid), v in last.items() if round_ == case["round"]}
+    last = {v["sid"]: v for v in case.get("verdicts", [])}  # the latest word on each sentence; the earlier ones stay in the state
+    now = {sid: v["urteil"] for sid, v in last.items() if v["round"] == case["round"]}
     return {
         "readable": "unlesbar" not in now.values(),
         "shown": [sid for sid in marked if now.get(sid) == "bleibt"],
@@ -166,10 +166,13 @@ def advance(app, run: str, change_id: str, switches: dict, pause_after: str | No
     """Start a run, or go on from its last saved step. A run that waits for a person stays where it is."""
     if change_id not in cases.changes():
         raise SystemExit(f"STOP: unknown change {change_id!r}")
+    given = SWITCHES | switches
+    if set(given) != set(SWITCHES) or given["reader"] not in config.MODELS or given["critic"] not in (None, *config.MODELS):
+        raise SystemExit("STOP: unknown switch")
     state = app.get_state(config_of(run))
     if halt(app, run) is not None or (state.values and not state.next):
         return
-    start = None if state.next else {"change": change_id, "switches": SWITCHES | switches, "round": 1}
+    start = None if state.next else {"change": change_id, "switches": given, "round": 1}
     with trace.span("invoke_workflow Grund finden", "invoke_workflow", gen_ai__workflow__name="Grund finden", gen_ai__conversation__id=run):
         app.invoke(start, config_of(run), durability="sync", interrupt_after=[pause_after] if pause_after else None)
 

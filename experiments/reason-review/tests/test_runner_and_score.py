@@ -39,9 +39,7 @@ class Sender:
 
 
 def go(arm, folder, send):
-    answers = runner.Answers(folder)
-    runner.run(arm, answers, send, say=lambda *a, **k: None)
-    return answers
+    runner.run(arm, folder, send, say=lambda *a, **k: None)
 
 
 def records(folder):
@@ -114,6 +112,28 @@ def test_the_runner_is_refused_when_the_freeze_is(tmp_path, monkeypatch):
     assert not list(tmp_path.iterdir())
 
 
+def test_a_second_process_on_the_same_arm_is_refused(tmp_path):
+    with freeze.alone("S"), pytest.raises(freeze.Refused, match="another process works on S"):
+        go("S", tmp_path, Sender())
+    go("S", tmp_path, Sender())
+
+
+def test_the_first_error_ends_the_run_and_the_next_one_goes_on(tmp_path):
+    class Breaks(Sender):
+        def __call__(self, *args, **more):
+            if len(self.asked) >= 5:
+                raise ConnectionError("no answer")
+            return super().__call__(*args, **more)
+
+    send = Breaks()
+    with pytest.raises(ConnectionError):
+        go("L", tmp_path, send)
+    assert len(send.asked) == 5 and sum("raw" in r for r in records(tmp_path)) == 5
+    rest = Sender()
+    go("L", tmp_path, rest)
+    assert len(rest.asked) == 85
+
+
 # --- counting ---------------------------------------------------------------------------------------------------
 
 
@@ -182,6 +202,38 @@ def test_what_he_left_out_is_counted_and_not_judged_and_few_changes_are_not_test
     few = same(UNTOUCHED[:19], ["S1"])
     result = score.count(cases.load(), tasks(few), stored("S", same(marks, [])) + stored("L", marks), None)
     assert result["judged"] == 19 and not result["comparisons"]["A1"]["tested"] and not result["comparisons"]["A1"]["shown"]
+
+
+def test_an_arm_must_be_complete_for_changes_that_do_not_count_too():
+    marks = same(UNTOUCHED, ["S1"])
+    left = tasks(marks, **{UNTOUCHED[-1]: {"nicht_entscheidbar": True}})
+    assert score.count(cases.load(), left, stored("S", marks), None)["arms"]["S"]["answers"] == 87
+    with pytest.raises(score.Missing):
+        score.count(cases.load(), left, stored("S", marks)[:-1], None)
+
+
+def test_a_missing_comparison_closes_the_ones_after_it():
+    marks, nothing = same(UNTOUCHED, ["S1"]), same(UNTOUCHED, [])
+    only = score.count(cases.load(), tasks(marks), stored("S", nothing) + stored("SG", marks), None)["comparisons"]
+    assert set(only) == {"A3"} and not only["A3"]["tested"]
+    two = score.count(cases.load(), tasks(marks), stored("S", nothing) + stored("L", marks) + stored("SG", marks), None)["comparisons"]
+    assert two["A1"]["shown"] and not two["A3"]["tested"]
+
+
+def test_a_winner_that_is_not_measured_yet_is_no_failed_search():
+    marks = same(UNTOUCHED, ["S1"])
+    found = {"winner": 1, "metric_calls": 5, "candidates": [{"score": 0.5}, {"score": 0.6}]}
+    result = score.count(cases.load(), tasks(marks), stored("S", marks), found)
+    assert result["comparisons"]["A3"]["satz"] == "Die Anweisung vom Programm ist noch nicht gemessen."
+
+
+def test_the_count_refuses_a_foreign_sheet():
+    raw = config.CASES.read_bytes()
+    good = {"schema": "reason-review-answers/1", "sheet": config.SHEET, "cases_sha256": config.CASES_SHA256, "tasks": tasks({"c003": ["S1"]})}
+    assert score.sheet(good, raw) == good["tasks"]
+    for wrong in ({"schema": "x"}, {"sheet": "x"}, {"cases_sha256": "x"}, {"tasks": tasks({"c999": []})}, {"tasks": tasks({"c003": ["S99"]})}):
+        with pytest.raises(SystemExit, match="STOP"):
+            score.sheet(good | wrong, raw)
 
 
 def test_after_a_question_without_an_answer_the_next_ones_are_hints_only():

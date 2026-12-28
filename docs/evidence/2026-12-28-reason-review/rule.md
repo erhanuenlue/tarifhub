@@ -41,13 +41,14 @@ both empty counts as equal.
 
 - Every arm of the comparison has three passes. A pass is error-free if its set equals his. A change is error-free in an arm if at least
   two of its three passes are. Sentences are never voted on.
-- An answer is *unreadable* if it was cut or refused, is no JSON of the schema, leaves a sentence out, names one twice or invents one. An
-  unreadable answer, of the reader or of the critic, is asked for once more (the small model with seed + 100). If the second one is
+- An answer is *unreadable* if it was cut or refused, is no JSON of the schema, leaves a sentence out, names one twice or invents one. A
+  field beyond the schema is ignored. An unreadable answer, of the reader or of the critic, is asked for once more (the small model with seed + 100). If the second one is
   unreadable too, the pass is not error-free and is listed. An unreadable reading shows no sentence. A sentence whose check is unreadable is
   not shown.
-- A request that brings no answer at all (no connection, a server error) is not an answer. It stops the run, and the run is repeated.
+- A request that brings no answer at all (no connection, a server error) is not an answer. It stops the run at once, and the same command
+  goes on with what is missing. This holds for GEPA too, where such an error must not count as a score of 0.
 - Sentences wrongly shown and wrongly missed are summed over the three passes.
-- `score.py` refuses an arm with a missing answer.
+- `score.py` refuses an arm with a missing answer, also for a change that is not counted.
 
 ## The arms
 
@@ -107,11 +108,13 @@ Always beside it:
 
 One function sends every request, for the page, the runner and GEPA alike. It takes the group from the change and from the words of the
 request. It refuses an untouched section while a file of the table differs, while the judgement file is missing or not committed, while
-this file or the judgement differs from the commit that brought the judgement in, or while the tree holds a change outside the folder of
-the stored answers. GEPA's winner joins by a commit that adds this one file, and the runner compares it with the stored search.
+this file or the judgement differs from the commit that brought the judgement in, while that commit changed any other file, or while the
+tree holds a change outside the folder of the stored answers. A request to the local model is checked once more when its turn comes. The
+SHA-256 of this file stands in the pull request before the judgement comes in. GEPA's winner joins by a commit that adds this one file, and
+the runner compares it with the stored search and with that commit.
 
 The runner writes each answer once and never asks again for a stored one. No run is repeated for a nicer number. If all runs together reach
-USD 40, they stop.
+USD 40, they stop, the local ones too.
 
 ## Limits known in advance
 
@@ -138,15 +141,15 @@ SHA-256 of each file, from `python -m reason_review.freeze`:
 | `experiments/reason-review/data/leser-von-hand.txt` | `16f90b39dd9d069351640de202a40c2027d4cebecbbb5d8ec49df4c582be3643` |
 | `experiments/reason-review/reason_review/__init__.py` | `7508ea49f17fcc4734db34c0d979fe6224318516730651817b95c1301bafdf3e` |
 | `experiments/reason-review/reason_review/cases.py` | `03615c4ffd19ffbf91790587da5527545f6751aaf7f02a9e9177acbcf2a07b2f` |
-| `experiments/reason-review/reason_review/config.py` | `f8cf18ec570eace54b2efc3a7225ff298b1433c5fd6bd84a738e6ebbb8ed6dbd` |
-| `experiments/reason-review/reason_review/flow.py` | `e65b483cf209f8087ae62fa778d4e62cc01e491b6922a7dc0045fc324cd714f5` |
-| `experiments/reason-review/reason_review/freeze.py` | `d99e106592194cf72eb69f6b5d80deca34004ff3f9d17ae3a070ab31b37005a6` |
+| `experiments/reason-review/reason_review/config.py` | `068d0b139eb995bd25c4b17474a98f04e87d960f16ca53ac97fdac31728fafd6` |
+| `experiments/reason-review/reason_review/flow.py` | `9e77438536638aa577926721c3ca21af593e4c88d0fb187f261d5ade2dbbd430` |
+| `experiments/reason-review/reason_review/freeze.py` | `d736ea9754ecc9957b0e8bf65b17618affc141782ca361ebd76ae9699a5128aa` |
 | `experiments/reason-review/reason_review/judgement.py` | `52ebc8997fcf05dcfafb8092d631e08a8dee6ee0c073f1c0820f406ba60401ad` |
-| `experiments/reason-review/reason_review/models.py` | `a51f3d0cc05b36ab1881351f64e1d2e00b18af8d0bc6e56f1c1af87e78543787` |
-| `experiments/reason-review/reason_review/optimise.py` | `d5662bfa6c89d1110ee573e6496d9f84d757b20d404c4968a5aed1c89f530774` |
-| `experiments/reason-review/reason_review/request.py` | `834b290ea03cf3ba685b32c43921a009606c29b20d831fbd551ab8a9a8d255fa` |
-| `experiments/reason-review/reason_review/runner.py` | `9a7d3fbdb4035886af74f325ef71cddd05bcf3917ebb7106ba0c8ed38a886939` |
-| `experiments/reason-review/reason_review/trace.py` | `a880034ebf1b7840547d904998e830de7dd852e8a26285ce946132addbf37ea5` |
+| `experiments/reason-review/reason_review/models.py` | `7054899ba4ab0ae74390ee7db504dad19ba30a26a18528a86579eea97cc02546` |
+| `experiments/reason-review/reason_review/optimise.py` | `a08f91dfc060179741ad804813776260c51ca1d63cd75cd09fc855f3e4b0dcfe` |
+| `experiments/reason-review/reason_review/request.py` | `6d49f98d6bbb842ffafa93cb77d6e02aae1862b4fa9cc84e14e053a060bdc611` |
+| `experiments/reason-review/reason_review/runner.py` | `bef3e8ebf9d0f47bbe7f0925c011fe0e376d0098ec6e6cfd35135947e38a1e61` |
+| `experiments/reason-review/reason_review/trace.py` | `586d4bdf2f150789b9ca7f878f1fb41624a49c431cbaeb2e7b40f6932527d383` |
 | `experiments/reason-review/pyproject.toml` | `c6cb6dc4937a13216c0c2679b7235212feacd1c3d2e5b3a2f42fc7e0a9cbbe14` |
 | `experiments/reason-review/uv.lock` | `9a93f9a133dc7959a399b869c1868bdaebb23907ed9208f44f98aafcd3d24c37` |
-| `docs/evidence/2026-12-28-reason-review/score.py` | `319073bc634527420dce945e1b8e558c05398f7a3ae6d6f76b87bac6200efd42` |
+| `docs/evidence/2026-12-28-reason-review/score.py` | `527a1eaac1dce5f69c305892a281f04b3c0b457fa165d8a2c070dde4fa0d23fe` |

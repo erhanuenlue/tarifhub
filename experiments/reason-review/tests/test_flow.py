@@ -12,7 +12,7 @@ import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from scripted import Script, answer, reading, verdict
 
-from reason_review import cases, flow, request
+from reason_review import cases, flow, request, view
 
 SIDS = cases.sids("A07")
 
@@ -69,7 +69,7 @@ def test_a_second_reading_happens_once_and_only_when_nothing_is_left():
 @pytest.mark.parametrize(
     ("bad", "problem"),
     [
-        (reading([*SIDS, "S99"], ["S99"]), "nicht gibt: S99"),
+        (reading([*SIDS, "S99"], ["S99"]), "die es nicht gibt"),
         (reading(SIDS[:-1], []), "lässt Sätze aus: S16"),
         (reading([*SIDS, "S2"], []), "doppelt: S2"),
         ("{", "kein lesbares JSON"),
@@ -85,6 +85,8 @@ def test_an_unreadable_answer_is_asked_for_once_more_and_never_passed_on(bad, pr
     assert steps(state) == ["reader", "code", "reader", "code", "critic"] and problem in state["path"][1]["problem"]
     assert [call["seed"] for call in script.asked if call["role"] == "reader"] == [1, 101]
     assert flow.halt(app, "r")["shown"] == ["S6"] and "S99" not in json.dumps(flow.halt(app, "r"))
+    pictures = [view.view(s) for s in app.get_state_history(flow.config_of("r")) if s.values]
+    assert "S99" not in json.dumps(pictures) and all("S99" not in call["text"] for call in script.asked)
 
     twice = Script([bad, bad])
     app, state = run(twice)
@@ -99,6 +101,20 @@ def test_an_unreadable_verdict_is_asked_for_once_more_and_then_stays_open():
     app, _ = run(script)
     waits = flow.halt(app, "r")
     assert not waits["readable"] and waits["shown"] == [] and [v["sid"] for v in waits["open"]] == ["S6"] and script.count("critic") == 2
+
+
+def test_only_the_latest_word_on_a_sentence_reaches_the_person():
+    script = Script([reading(SIDS, ["S6"]), reading(SIDS, ["S6"])], {"S6": [verdict("unklar"), verdict("bleibt")]})
+    app, state = run(script, reread=True)
+    waits = flow.halt(app, "r")
+    assert waits["shown"] == ["S6"] and waits["struck"] == waits["open"] == []
+    assert [v["urteil"] for v in state["verdicts"]] == ["unklar", "bleibt"]  # the history keeps both
+
+
+@pytest.mark.parametrize("switches", [{"reader": "writer"}, {"critic": "writer"}, {"x": 1}])
+def test_no_other_model_can_be_switched_in(switches):
+    with pytest.raises(SystemExit, match="unknown switch"):
+        run(Script([]), **switches)
 
 
 def test_the_critic_cannot_add_a_sentence():

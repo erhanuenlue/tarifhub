@@ -1,6 +1,7 @@
 """GEPA changes the instruction and nothing else, and its writer sees the group learn only. Judgements here are invented."""
 
 import json
+import subprocess
 
 import pytest
 from scripted import answer, reading, same
@@ -105,17 +106,53 @@ def test_a_refused_proposal_is_sent_back_and_after_three_the_old_one_stays(folde
     assert optimise.propose("ALT", example, send) == "ALT" and len(send.asked) == 3
 
 
+def test_an_error_without_an_answer_ends_the_search_and_is_no_score(folder, monkeypatch):
+    class Exit(BaseException):
+        pass
+
+    def leave(code):
+        raise Exit(code)
+
+    monkeypatch.setattr(optimise.os, "_exit", leave)
+
+    def broken(*args, **more):
+        raise ConnectionError("no answer")
+
+    with pytest.raises(Exit):
+        optimise.read("ANWEISUNG", "A09", broken)
+    assert not optimise.FOLDER.exists() or not list(optimise.FOLDER.iterdir())
+
+
 def test_only_the_stored_winner_may_join(folder, monkeypatch):
+    def git(*args):
+        command = ["git", "-c", "user.name=t", "-c", "user.email=t@example.org", "-C", str(folder), *args]
+        subprocess.run(command, check=True, capture_output=True)
+
+    git("init", "-q")
     file = folder / "leser-gepa.txt"
+    monkeypatch.setattr(config, "REPO", folder)
     monkeypatch.setitem(config.INSTRUCTIONS, "gepa", file)
     with pytest.raises(freeze.Refused, match="has not run"):
         optimise.check_winner()
     optimise.FOLDER.mkdir()
-    (optimise.FOLDER / "candidates.json").write_text(json.dumps({"winner": 1, "candidates": [{"instruction": "ALT"}, {"instruction": BETTER}]}))
+    other = "Eine dritte Anweisung."
+    found = [{"instruction": "ALT", "score": 0.5}, {"instruction": BETTER, "score": 0.7}, {"instruction": other, "score": 0.7}]
+    stored = optimise.FOLDER / "candidates.json"
+    stored.write_text(json.dumps({"winner": 2, "candidates": found}))  # the index is not trusted, the scores are
     file.write_text(BETTER + "\n")
+    with pytest.raises(freeze.Refused, match="its own commit"):
+        optimise.check_winner()
+    git("add", "leser-gepa.txt")
+    git("commit", "-qm", "winner")
     optimise.check_winner()
     file.write_text(BETTER + " Und mehr.\n")
     with pytest.raises(freeze.Refused, match="not the winner"):
+        optimise.check_winner()
+    file.write_text(other + "\n")
+    stored.write_text(json.dumps({"winner": 2, "candidates": [found[0], found[1] | {"score": 0.1}, found[2]]}))
+    git("add", "leser-gepa.txt")
+    git("commit", "-qm", "another winner")
+    with pytest.raises(freeze.Refused, match="its own commit"):
         optimise.check_winner()
 
 

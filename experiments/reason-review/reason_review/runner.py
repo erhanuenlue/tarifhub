@@ -83,7 +83,12 @@ def asker(arm: str, answers: Answers, send=models.send):
     return ask
 
 
-def run(arm: str, answers: Answers, send=models.send, say=print) -> None:
+def run(arm: str, folder: Path, send=models.send, say=print) -> None:
+    with freeze.alone(arm):
+        _run(arm, Answers(folder), send, say)
+
+
+def _run(arm: str, answers: Answers, send, say) -> None:
     given = ARMS[arm]
     freeze.check()
     if given.get("instruction") == "gepa":
@@ -97,10 +102,18 @@ def run(arm: str, answers: Answers, send=models.send, say=print) -> None:
     names = ("reader", "critic", "instruction", "code_line", "reread")
     switches = {name: given[name] for name in names if name in given}
 
+    failed = threading.Event()  # the first error ends the run: nothing new is asked after it
+
     def one(job: tuple[int, str]) -> str:
         number, change_id = job
+        if failed.is_set():
+            return "not started"
         app = flow.build(ask, InMemorySaver())
-        flow.advance(app, "run", change_id, switches | {"pass": number})
+        try:
+            flow.advance(app, "run", change_id, switches | {"pass": number})
+        except BaseException:
+            failed.set()
+            raise
         done = flow.halt(app, "run")
         return f"{arm} pass {number} {change_id}: {'read' if done['readable'] else 'UNREADABLE'}"
 
@@ -115,6 +128,6 @@ if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ARMS:
         raise SystemExit(f"STOP: name one arm of {', '.join(ARMS)}")
     try:
-        run(sys.argv[1], Answers(config.ANSWERS))
+        run(sys.argv[1], config.ANSWERS)
     except freeze.Refused as why:
         raise SystemExit(f"REFUSED: {why}") from None

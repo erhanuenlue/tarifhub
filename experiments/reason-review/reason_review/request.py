@@ -115,8 +115,8 @@ def read_reader(answer: dict, sids: list[str]) -> tuple[list[dict] | None, str]:
     ):
         return None, "nicht im verlangten Format"
     named = [row["s"] for row in rows]
-    if invented := [s for s in named if s not in sids]:
-        return None, f"nennt Sätze, die es nicht gibt: {', '.join(invented)}"
+    if any(s not in sids for s in named):  # the invented number itself goes nowhere
+        return None, "nennt Sätze, die es nicht gibt"
     if twice := sorted({s for s in named if named.count(s) > 1}, key=sids.index):
         return None, f"nennt Sätze doppelt: {', '.join(twice)}"
     if missing := [s for s in sids if s not in named]:
@@ -126,7 +126,7 @@ def read_reader(answer: dict, sids: list[str]) -> tuple[list[dict] | None, str]:
 
 
 def read_critic(answer: dict) -> tuple[dict | None, str]:
-    """The critic's four answers and nothing else: whatever it adds, another sentence for example, is left behind."""
+    """The critic's four answers and nothing else: a field it adds, another sentence for example, is ignored."""
     data, problem = _parsed(answer)
     if data is None:
         return None, problem

@@ -8,6 +8,7 @@ It shares no code with the experiment: it reads the raw answers itself.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 from math import comb
@@ -29,10 +30,25 @@ COMPARISONS = {"A1": ("L", "S"), "A2": ("SC", "S"), "A3": ("SG", "S")}
 NAMES = {"S": "der kleine Leser allein", "L": "der grosse Leser", "SC": "der kleine Leser mit Gegenleser", "SG": "die Anweisung vom Programm"}
 MINIMUM = 20  # judged untouched changes; with fewer nothing is tested
 LEVEL = 0.05
+SHEET = {"schema": "reason-review-answers/1", "sheet": "gruende-fedf2f4377b5"}
 
 
 class Missing(Exception):
     """An arm without all its answers is not counted."""
+
+
+def sheet(export: dict, raw_cases: bytes) -> dict[str, dict]:
+    """The tasks of the judged sheet, refused unless it belongs to these very cases."""
+    cases = json.loads(raw_cases)
+    wanted = SHEET | {"cases_sha256": hashlib.sha256(raw_cases).hexdigest()}
+    if wrong := [field for field, value in wanted.items() if export.get(field) != value]:
+        raise SystemExit(f"STOP: the judgement belongs to another sheet: {wrong[0]}")
+    sentences = {(s["edition"], s["section"]): {x["sid"] for x in s["sentences"]} for s in cases["sections"]}
+    known = {c["id"]: sentences[c["edition"], c["section"]] for c in cases["changes"]}
+    for change, task in export["tasks"].items():
+        if change not in known or set(task["grund"]) - known[change]:
+            raise SystemExit(f"STOP: the judgement names an unknown change or sentence: {change}")
+    return export["tasks"]
 
 
 def sign_test(first: int, second: int) -> float:
@@ -110,7 +126,12 @@ class Arm:
         return any(key[1:4] == (change, number, "critic") for key in self.used)
 
 
-def count_arm(arm: Arm, judged: dict[str, list[str]], clear: set[str]) -> dict:
+def count_arm(name: str, stored: dict, sids: dict[str, list[str]], judged: dict[str, list[str]], clear: set[str]) -> dict:
+    whole = Arm(name, stored, sids)
+    for change in sids:  # complete for every change, also for one that is not counted
+        for number in range(1, whole.passes + 1):
+            whole.shown(change, number)
+    arm = Arm(name, stored, sids)
     per_change, unreadable, wrong, missed = {}, [], 0, 0
     for change, reasons in judged.items():
         good = 0
@@ -194,16 +215,20 @@ def count(cases: dict, tasks: dict, records: list[dict], search: dict | None) ->
             raise SystemExit(f"STOP: two answers for {key}")
         stored[key] = r
     present = {r["arm"] for r in records}  # an arm that started must be complete
-    arms = {name: count_arm(Arm(name, stored, sids), judged, clear) for name in (*ARMS, *DESCRIBED) if judged and name in present}
+    arms = {name: count_arm(name, stored, sids, judged, clear) for name in (*ARMS, *DESCRIBED) if judged and name in present}
     comparisons, go_on = {}, len(judged) >= MINIMUM
     for question, (first, second) in COMPARISONS.items():
         if first in arms and second in arms:
             comparisons[question] = compare(arms[first], arms[second], (first, second), section, go_on)
-            go_on = comparisons[question]["shown"]
-        elif question == "A3" and search:
-            comparisons["A3"] = {"satz": "Das Programm fand keine bessere Anweisung als die von Hand."}
         elif question == "A3" and "S" in arms:
-            comparisons["A3"] = {"satz": "Nicht durchgeführt."}
+            if not search:
+                text = "Nicht durchgeführt."
+            elif search["winner"] == 0:
+                text = "Das Programm fand keine bessere Anweisung als die von Hand."
+            else:
+                text = "Die Anweisung vom Programm ist noch nicht gemessen."
+            comparisons["A3"] = {"satz": text}
+        go_on = comparisons.get(question, {}).get("shown", False)  # without a shown answer the next ones are hints
     result = {
         "judged": len(judged),
         "clear": len(clear & set(judged)),
@@ -226,11 +251,12 @@ def count(cases: dict, tasks: dict, records: list[dict], search: dict | None) ->
 
 def main() -> None:
     lines = [line for file in sorted((HERE / "answers").glob("*.jsonl")) for line in file.read_text(encoding="utf-8").splitlines()]
+    raw_cases = CASES.read_bytes()
     candidates = HERE / "answers/gepa/candidates.json"
     try:
         result = count(
-            json.loads(CASES.read_text(encoding="utf-8")),
-            json.loads((HERE / "judgement.json").read_text(encoding="utf-8"))["tasks"],
+            json.loads(raw_cases),
+            sheet(json.loads((HERE / "judgement.json").read_text(encoding="utf-8")), raw_cases),
             [json.loads(line) for line in lines],
             json.loads(candidates.read_text(encoding="utf-8")) if candidates.is_file() else None,
         )

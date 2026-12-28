@@ -168,7 +168,7 @@ function kosten(state) {
 
 const herkunft = (run) => run
   ? h("span", { class: "herkunft" }, `gespeichert, ${datum(run.recorded)}, Dauer ${sekunden(run.seconds)}`)
-  : h("span", { class: "herkunft live" }, "live");
+  : server.live ? h("span", { class: "herkunft live" }, "live") : h("span", { class: "herkunft" }, "keine Aufnahme gespeichert");
 
 /* ---------- where the states come from ---------- */
 
@@ -184,8 +184,8 @@ const later = (work, ms) => { clearTimeout(timer); timer = setTimeout(work, ms);
 
 /** One view over a run. `draw(now)` gets the state, whether a step is running, and the ways to act. */
 function spieler(draw, { pause }) {
-  const now = { change: START, run: null, at: -1, live: null, playing: false, error: null };
-  const find = () => runs.find((r) => r.change === now.change && r.events.some((e) => e.what === "killed") === pause);
+  const now = { change: START, run: null, at: -1, live: null, playing: false, sending: false, error: null };
+  const find = () => aufnahme(now.change, pause);
   const show = () => draw(now, act);
   const act = {
     choose(change) { clearTimeout(timer); Object.assign(now, { change, run: null, at: -1, live: null, playing: false, error: null }); now.run = server.live ? null : find(); show(); },
@@ -206,14 +206,16 @@ function spieler(draw, { pause }) {
       if (now.playing) later(act.tick, 2200);
     },
     step(by) { clearTimeout(timer); now.playing = false; now.at = Math.max(-1, Math.min(act.end(), now.at + by)); show(); },
-    async send(path, body) {
+    async send(path, body) {  // until the answer is there nothing else can be chosen or sent
+      now.sending = true; show();
       try { now.live = await api(path, body); now.error = null; } catch (error) { now.error = error.message; }
-      show(); act.poll();
+      now.sending = false; show(); act.poll();
     },
     async poll() {
       if (!now.live?.alive) return;
       later(async () => {
-        try { now.live = await api(`/api/runs/${now.live.run}`); } catch { now.error = "Der Server antwortet nicht mehr."; }
+        const run = now.live.run;
+        try { const got = await api(`/api/runs/${run}`); if (now.live?.run !== run) return; now.live = got; } catch { now.error = "Der Server antwortet nicht mehr."; }
         show(); if (!now.error) act.poll();
       }, 400);
     },
@@ -221,12 +223,16 @@ function spieler(draw, { pause }) {
   act.choose(START);
 }
 
-function leiste(now, act, startText) {
-  const vorhanden = (id) => server.live || runs.some((r) => r.change === id && !r.events.some((e) => e.what === "killed"));
+/** The stored run of a change: one that was killed in between, or one that was not. */
+const aufnahme = (change, killed) => runs.find((r) => r.change === change && r.events.some((e) => e.what === "killed") === killed) ?? null;
+
+function leiste(now, act, startText, pause) {
+  const vorhanden = (id) => server.live || aufnahme(id, pause);
+  const busy = now.sending || now.live?.alive;
   return h("div", { class: "leiste" },
-    h("select", { "aria-label": "Änderung wählen", onchange: (e) => act.choose(e.target.value), disabled: now.live?.alive },
+    h("select", { "aria-label": "Änderung wählen", onchange: (e) => act.choose(e.target.value), disabled: busy },
       Object.values(cases).filter((c) => vorhanden(c.id)).map((c) => h("option", { value: c.id, selected: c.id === now.change }, c.title))),
-    h("button", { class: "haupt", id: "start", onclick: act.start, disabled: now.live?.alive || now.playing }, startText),
+    h("button", { class: "haupt", id: "start", onclick: act.start, disabled: busy || now.playing || !(now.run || server.live) }, startText),
     now.run && [
       h("button", { onclick: () => act.step(-1), disabled: now.at < 0 }, "Zurück"),
       h("button", { onclick: () => act.step(1), disabled: now.at >= act.end() }, "Weiter")],
@@ -242,11 +248,11 @@ function ablauf() {
     const running = now.run ? now.at >= 0 && now.at < act.end() : now.live?.alive;
     const begun = now.run ? now.at >= 0 : now.live;
     const fehler = now.error ?? (now.live?.failed ? "Der Lauf ist abgebrochen. Mit «Weiter» geht er vom letzten gespeicherten Schritt aus weiter." : null);
-    const decide = now.live && !now.live.alive ? (urteil) => act.send(`/api/runs/${now.live.run}/decide`, { urteil }) : null;
+    const decide = now.live && !now.live.alive && !now.sending ? (urteil) => act.send(`/api/runs/${now.live.run}/decide`, { urteil }) : null;
     zeige(
       h("h2", {}, "Zwei Modelle suchen den Grund, du entscheidest"),
       h("p", { class: "einleitung" }, "Der Bund ändert den Preis oder die Regel einer Laboranalyse. Steht im Kommentar des Bundesamts für Gesundheit (BAG), warum? Ein Leser markiert die Sätze, die den Grund nennen. Ein Gegenleser versucht, jeden davon zu widerlegen."),
-      leiste(now, act, now.run && now.at >= act.end() ? "Nochmals" : "Starten"),
+      leiste(now, act, now.run && now.at >= act.end() ? "Nochmals" : "Starten", false),
       h("div", { class: "zwei" },
         h("div", {}, aenderung(fall),
           h("p", { class: "jetzt", role: "status" }, begun ? geschehen(state?.path ? state : null, now.live?.waiting) : "Drück auf «Starten». Dann siehst du jeden Schritt, sobald er gemacht ist."),
@@ -293,7 +299,7 @@ function weitermachen() {
     zeige(
       h("h2", {}, "Ein Lauf überlebt den Abbruch"),
       h("p", { class: "einleitung" }, "Nach jedem Schritt wird der Stand gespeichert. Hier steht der Lauf nach der Code-Prüfung still, das Programm wird beendet und neu gestartet. Es macht dort weiter, wo es war, und fragt kein Modell ein zweites Mal."),
-      leiste(now, act, "Starten"),
+      leiste(now, act, "Starten", true),
       now.error && h("p", { class: "fehler", role: "alert" }, now.error),
       h("div", { class: "zwei" },
         h("div", {},
@@ -301,11 +307,11 @@ function weitermachen() {
           list.length ? h("ol", { class: "verlauf", role: "status" }, list.map((z) => h("li", { class: z.cut ? "schnitt" : null }, h("span", { class: "wert" }, uhr(z.at)), z.text)))
             : h("p", {}, "Noch nichts. Drück auf «Starten»."),
           live?.waiting && h("p", { class: "jetzt" }, "Der Leser wartet auf das lokale Modell."),
-          stands && h("p", { class: "jetzt" }, `Der Lauf steht still. Gespeichert ist: Der Leser hält ${saetze(live.state.marked)} für den Grund.`),
+          stands && h("p", { class: "jetzt" }, live.state.marked ? `Der Lauf steht still. Gespeichert ist: Der Leser hält ${saetze(live.state.marked)} für den Grund.` : "Der Lauf steht still. Gespeichert ist: Die Antwort des Lesers war nicht lesbar, er wird noch einmal gefragt."),
           done && h("p", { class: "jetzt" }, twice ? "Eine Frage wurde doppelt gestellt." : `Der Leser wurde ${reader.length === 1 ? "einmal" : `${reader.length}-mal`} gefragt, keine Frage zweimal. Der Lauf wartet jetzt auf deine Entscheidung, wie ohne Abbruch.`),
           !now.run && live && h("div", { class: "knoepfe" },
-            h("button", { disabled: !stands, onclick: () => act.send(`/api/runs/${live.run}/stop`, {}) }, "Programm beenden"),
-            h("button", { disabled: !killed, onclick: () => act.send(`/api/runs/${live.run}/continue`, {}) }, "Neu starten"))),
+            h("button", { disabled: !stands || now.sending, onclick: () => act.send(`/api/runs/${live.run}/stop`, {}) }, "Programm beenden"),
+            h("button", { disabled: !killed || now.sending, onclick: () => act.send(`/api/runs/${live.run}/continue`, {}) }, "Neu starten"))),
         h("aside", {}, aenderung(fall), h("div", { class: "block" }, weg(list.length ? (now.run ? stand(now.run, list) : live?.state) : null, live?.alive && !stands, live?.waiting)))));
   }, { pause: true });
 }

@@ -104,6 +104,7 @@ def test_the_trace_holds_times_and_counts_but_no_text_and_no_key(monkeypatch):
     chat = mine[0]["attributes"]
     assert (chat["gen_ai.operation.name"], chat["gen_ai.usage.input_tokens"], chat["gen_ai.usage.output_tokens"]) == ("chat", 10, 5)
     assert mine[-1]["attributes"]["gen_ai.conversation.id"] == "spur"
+    assert (chat["gen_ai.conversation.id"], chat["gen_ai.agent.name"]) == ("spur", "Leser")  # also when the run is killed later
     assert KEY not in text and "Medizinalberufe" not in text and "authorization" not in text.lower()
 
 

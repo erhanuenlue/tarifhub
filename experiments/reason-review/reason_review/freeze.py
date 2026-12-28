@@ -3,9 +3,11 @@
     python -m reason_review.freeze      prints the table of SHA-256 for rule.md
 """
 
+import fcntl
 import hashlib
 import re
 import subprocess
+from contextlib import contextmanager
 
 from . import config, judgement
 
@@ -31,6 +33,18 @@ class Refused(Exception):
     """Nothing was sent, and this is why."""
 
 
+@contextmanager
+def alone(name: str):
+    """Only one process at a time works on an arm or the search: two would ask for the same answer twice."""
+    config.RUNS.mkdir(parents=True, exist_ok=True)
+    with (config.RUNS / f"{name}.lock").open("a") as file:
+        try:
+            fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Refused(f"another process works on {name}") from None
+        yield
+
+
 def sha256(path: str) -> str:
     file = config.REPO / path
     return hashlib.sha256(file.read_bytes()).hexdigest() if file.is_file() else "missing"
@@ -46,12 +60,21 @@ def git(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(["git", "--no-optional-locks", "-C", str(config.REPO), *args], capture_output=True, text=True, check=False)
 
 
+def first_commit(path: str) -> str | None:
+    """The commit that added a file for the first time."""
+    return next(reversed(git("log", "--diff-filter=A", "--format=%H", "--", path).stdout.split()), None)
+
+
+def files_of(commit_id: str) -> list[str]:
+    return git("show", "--no-renames", "--name-only", "--format=", commit_id).stdout.split("\n")[:-1]
+
+
 def commit() -> str:
     return git("rev-parse", "HEAD").stdout.strip()
 
 
 def check() -> None:
-    """Refuse while a frozen file differs, the judgement is missing or not committed, or the tree is dirty."""
+    """Refuse while a frozen file differs, the judgement is missing or did not come in alone, or the tree is dirty."""
     fixed = table()
     if set(fixed) != set(FROZEN):
         raise Refused("rule.md is missing or does not list exactly the frozen files")
@@ -61,9 +84,11 @@ def check() -> None:
         raise Refused("the judgement file is missing")
     judgement.load(JUDGEMENT)
     names = [str(path.relative_to(config.REPO)) for path in (RULE, JUDGEMENT)]
-    added = git("log", "--diff-filter=A", "--format=%H", "--", names[1]).stdout.split()
-    if not added or git("diff", "--quiet", added[-1], "--", *names).returncode:
+    added = first_commit(names[1])
+    if not added or git("diff", "--quiet", added, "--", *names).returncode:
         raise Refused("rule.md or the judgement differs from the commit that brought the judgement in")
+    if files_of(added) != [names[1]]:  # so rule and frozen files are those of the commit before
+        raise Refused("the commit that brought the judgement in changed other files too")
     stored = str(config.ANSWERS.relative_to(config.REPO)) + "/"
     status = git("status", "--porcelain", "--untracked-files=all", "--no-renames")
     dirty = [line[3:] for line in status.stdout.splitlines() if not line[3:].strip('"').startswith(stored)]

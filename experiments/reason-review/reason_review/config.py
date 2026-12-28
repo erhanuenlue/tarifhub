@@ -13,7 +13,7 @@ ANSWERS = EVIDENCE / "answers"  # the only folder that may change while an arm r
 SMALL = "qwen3:4b-instruct-2507-q4_K_M"
 LARGE = "claude-sonnet-5-6"
 WRITER = "claude-opus-5-6"
-MODELS = {"small": SMALL, "large": LARGE, "writer": WRITER}
+MODELS = {"small": SMALL, "large": LARGE}  # what a reader or critic may be; the writer is no part of the flow
 
 OLLAMA = "http://127.0.0.1:11434"
 NUM_CTX = 8192
@@ -21,6 +21,7 @@ EFFORT = {LARGE: "medium", WRITER: "high"}
 MAX_TOKENS = 16000
 USD_PER_MILLION = {LARGE: (2.0, 10.0), WRITER: (4.0, 20.0)}  # input, output; Anthropic's list prices of December 2026
 MAX_USD = 40.0  # all runs together, a guard against a loop
+SPEND = Path(os.environ.get("REASON_REVIEW_SPEND", RUNS / "spend.jsonl"))
 
 LOCK = Path(os.environ.get("REASON_REVIEW_LOCK", "/tmp/tarifhub-schwere-laeufe.lock"))  # shared with other sessions
 

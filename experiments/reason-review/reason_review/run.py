@@ -7,6 +7,7 @@ moment and the same command goes on from the last saved step.
 
 import argparse
 import json
+import os
 import time
 
 from langgraph.checkpoint.sqlite import SqliteSaver
@@ -37,7 +38,7 @@ def main() -> None:
     with SqliteSaver.from_conn_string(str(config.RUNS / DATABASE)) as saver:
         app = flow.build(ask, saver)
         if args.decide:
-            if not flow.decide(app, args.run, {"urteil": args.decide, "von": "Mensch", "at": round(time.time(), 3)}):
+            if not flow.decide(app, args.run, {"urteil": args.decide, "von": os.environ.get("REASON_REVIEW_PERSON", "Mensch"), "at": round(time.time(), 3)}):
                 raise SystemExit("STOP: this run does not wait for a decision")
         else:
             flow.advance(app, args.run, args.change, args.switches, args.pause_after)

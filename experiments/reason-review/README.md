@@ -28,7 +28,7 @@ model, the critic and the new instruction help is measured by a rule that was fi
 
 ## Look at it
 
-**Without a key and without Ollama:** open [`page/index.html`](page/index.html) as a file. It shows stored runs, marked «gespeichert» with
+**Without a key and without Ollama:** open `page/index.html` as a file. It shows stored runs, marked «gespeichert» with
 date and duration. A stored run is open, it cannot be decided there.
 
 **Live:** with Ollama running, from this folder:
@@ -77,4 +77,4 @@ The last one needs no model: it recounts every number from the stored answers.
 | `reason_review/runner.py`, `optimise.py` | the arms, and GEPA |
 | `reason_review/run.py`, `server.py`, `view.py`, `stored.py` | a live run as a process, the page's server, and the stored runs |
 | `data/` | the [cases and instructions](data/README.md) |
-| `page/` | the page; the fonts Inter and JetBrains Mono are under the SIL Open Font Licence |
+| `page/` | the page; the fonts Inter and JetBrains Mono are under the SIL Open Font Licence ([Inter](page/fonts/OFL-inter.txt), [JetBrains Mono](page/fonts/OFL-jetbrainsmono.txt)) |

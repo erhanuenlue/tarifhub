@@ -6,6 +6,8 @@ begins with ``reason_review.``. A span holds names, numbers and times only: no t
 
 import os
 from collections.abc import Sequence
+from contextlib import contextmanager
+from contextvars import ContextVar
 from functools import cache
 from urllib.parse import urlsplit
 
@@ -15,6 +17,8 @@ from opentelemetry.sdk.trace.export import SimpleSpanProcessor, SpanExporter, Sp
 
 from . import config
 
+INHERITED = ("gen_ai.conversation.id", "gen_ai.agent.name")  # on every span inside, so a killed run loses no name
+_around: ContextVar[dict] = ContextVar("around", default={})  # noqa: B039
 KINDS = {"invoke_workflow": "CHAIN", "invoke_agent": "AGENT", "execute_tool": "TOOL", "chat": "LLM", None: "CHAIN"}
 
 
@@ -39,10 +43,17 @@ def _tracer():
     return provider.get_tracer("reason_review")
 
 
+@contextmanager
 def span(name: str, operation: str | None = None, **attributes):
     """A step as the current span; model calls made inside become its children."""
-    given = {"openinference.span.kind": KINDS[operation]} | ({"gen_ai.operation.name": operation} if operation else {})
-    return _tracer().start_as_current_span(name, attributes=given | _dotted(attributes))
+    given = {key.replace("__", "."): value for key, value in attributes.items() if value is not None}
+    kind = {"openinference.span.kind": KINDS[operation]} | ({"gen_ai.operation.name": operation} if operation else {})
+    token = _around.set(_around.get() | {key: given[key] for key in INHERITED if key in given})
+    try:
+        with _tracer().start_as_current_span(name, attributes=_around.get() | kind | given):
+            yield
+    finally:
+        _around.reset(token)
 
 
 def chat(answer: dict) -> None:
@@ -50,7 +61,8 @@ def chat(answer: dict) -> None:
     done = _tracer().start_span(
         f"chat {answer['model']}",
         start_time=answer["started_ns"],
-        attributes={
+        attributes=_around.get()
+        | {
             "openinference.span.kind": "LLM",
             "gen_ai.operation.name": "chat",
             "gen_ai.provider.name": answer["provider"],
@@ -65,6 +77,3 @@ def chat(answer: dict) -> None:
     )
     done.end(end_time=answer["ended_ns"])
 
-
-def _dotted(attributes: dict) -> dict:
-    return {key.replace("__", "."): value for key, value in attributes.items() if value is not None}

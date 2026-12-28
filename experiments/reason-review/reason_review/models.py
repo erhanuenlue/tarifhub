@@ -24,29 +24,33 @@ def send(
     """Ask a model once and return its raw answer with model, stop reason, tokens, times and cost.
 
     ``change_id`` None is the writer of instructions, which may see the group learn only. The group is taken from the
-    change AND from the sentences found in the text itself. An untouched section passes only after freeze.check().
+    change AND from the sentences found in the text itself. An untouched section passes only after freeze.check(), which is
+    asked again when the local model is free, because a request can wait long for it. An error that brings no answer is
+    raised and never repeated here.
     """
+    if (model == config.WRITER) != (change_id is None):
+        raise freeze.Refused("only the writer asks without a change, and it asks about nothing else")
     group = cases.changes()[change_id]["group"] if change_id else "learn"
     if stray := cases.groups_in(text) - {group}:
         raise freeze.Refused(f"the request holds sentences of another group: {', '.join(sorted(stray))}")
-    if group == "untouched":
-        freeze.check()
+    if spent() >= config.MAX_USD:
+        raise freeze.Refused(f"all runs together reached USD {config.MAX_USD:.0f}")
+    guard = freeze.check if group == "untouched" else lambda: None
+    guard()
     if model in config.USD_PER_MILLION:
-        if spent() >= config.MAX_USD:
-            raise freeze.Refused(f"all runs together reached USD {config.MAX_USD:.0f}")
         answer = _ask_claude(model, text, schema)
-        with (config.RUNS / "spend.jsonl").open("a", encoding="utf-8") as file:
+        with config.SPEND.open("a", encoding="utf-8") as file:
             file.write(json.dumps({"model": model, "cost_usd": answer["cost_usd"], "at": answer["started_ns"]}) + "\n")
     else:
-        answer = _ask_ollama(model, text, schema, seed, waiting)
+        answer = _ask_ollama(model, text, schema, seed, waiting, guard)
     trace.chat(answer)
     return answer
 
 
 def spent() -> float:
-    config.RUNS.mkdir(parents=True, exist_ok=True)
-    book = config.RUNS / "spend.jsonl"
-    return sum(json.loads(line)["cost_usd"] for line in book.read_text().splitlines()) if book.is_file() else 0.0
+    config.SPEND.parent.mkdir(parents=True, exist_ok=True)
+    lines = config.SPEND.read_text(encoding="utf-8").splitlines() if config.SPEND.is_file() else []
+    return sum(json.loads(line)["cost_usd"] for line in lines)
 
 
 def _answer(model: str, provider: str, started: int, ended: int, tokens: tuple[int, int], **rest) -> dict:
@@ -82,7 +86,7 @@ def _digest(model: str) -> str:
     return next(m["digest"] for m in _ollama("/api/tags")["models"] if m["name"] == model)
 
 
-def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callable[[bool], None]) -> dict:
+def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callable[[bool], None], guard: Callable[[], None]) -> dict:
     options = {"temperature": 0, "seed": seed, "num_ctx": config.NUM_CTX}
     body = {
         "model": model,
@@ -99,6 +103,7 @@ def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callabl
         waiting(True)
         fcntl.flock(lock, fcntl.LOCK_EX)
         waiting(False)
+        guard()
         digest = _digest(model)
         started = time.time_ns()
         data = _ollama("/api/chat", body)
@@ -124,7 +129,7 @@ def _claude():
     import anthropic
 
     return anthropic.Anthropic(
-        api_key=os.environ["TARIFHUB_ANTHROPIC_KEY"], base_url="https://api.anthropic.com", max_retries=4, timeout=600
+        api_key=os.environ["TARIFHUB_ANTHROPIC_KEY"], base_url="https://api.anthropic.com", max_retries=0, timeout=600
     )
 
 

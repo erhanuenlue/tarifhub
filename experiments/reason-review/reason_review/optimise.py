@@ -8,7 +8,9 @@ instructions sees learn only. The highest score on select wins, on a tie the ear
 
 import hashlib
 import json
+import os
 import re
+import sys
 from collections.abc import Callable
 from functools import cache
 from pathlib import Path
@@ -55,12 +57,24 @@ def read(instruction: str, change_id: str, send: Callable = models.send) -> tupl
     return rows, problem
 
 
+def abort(error: Exception) -> None:
+    """End the process at once. DSPy would count an error as a score of 0 and go on; so the search stops with everything
+    stored, and the same command goes on from there."""
+    print(f"STOPPED: {type(error).__name__}: {error}", file=sys.stderr, flush=True)
+    os._exit(3)
+
+
 def _stored(book: str, at: dict, model: str, text: str, schema: dict, change_id: str | None, seed: int, send: Callable) -> dict:
     key = hashlib.sha256(json.dumps([text, seed]).encode()).hexdigest()
     found = _book(str(FOLDER / f"{book}.jsonl"))
     if key not in found:
         FOLDER.mkdir(parents=True, exist_ok=True)
-        found[key] = at | {"request_sha256": key} | send(model, text, schema, change_id=change_id, seed=seed)
+        try:
+            answer = send(model, text, schema, change_id=change_id, seed=seed)
+        except Exception as error:  # no answer came, or the request was refused
+            abort(error)
+            raise
+        found[key] = at | {"request_sha256": key} | answer
         with (FOLDER / f"{book}.jsonl").open("a", encoding="utf-8") as file:
             file.write(json.dumps(found[key], ensure_ascii=False) + "\n")
     return found[key]
@@ -198,27 +212,38 @@ def search(train: dict[str, list[str]], select: dict[str, list[str]], log_dir, s
         )
         found = gepa.compile(start, trainset=examples(train), valset=examples(select)).detailed_results
     scores = [float(s) for s in found.val_aggregate_scores]
+    texts = [candidate.signature.instructions for candidate in found.candidates]
     return {
         "max_metric_calls": calls,
         "metric_calls": found.total_metric_calls,
         "learn": sorted(train),
         "select": sorted(select),
-        "winner": scores.index(max(scores)),  # the first of the best
+        "winner": first_best(scores),
         "candidates": [
-            {"number": i, "score": scores[i], "parents": found.parents[i], "found_after_calls": found.discovery_eval_counts[i], "instruction": c.signature.instructions}
-            for i, c in enumerate(found.candidates)
+            {"number": i, "score": scores[i], "parents": found.parents[i], "found_after_calls": found.discovery_eval_counts[i], "instruction": text}
+            for i, text in enumerate(texts)
         ],
     }
 
 
+def first_best(scores: list[float]) -> int:
+    return scores.index(max(scores))
+
+
 def check_winner() -> None:
-    """The instruction that joins the freeze is the winner of the stored search, letter by letter."""
+    """The instruction that joins the freeze is the winner of the stored search, letter by letter, and still the one that
+    came in by a commit of its own."""
     file, stored = config.INSTRUCTIONS["gepa"], FOLDER / "candidates.json"
     if not file.is_file() or not stored.is_file():
         raise freeze.Refused("the search has not run or kept the instruction written by hand")
-    found = json.loads(stored.read_text(encoding="utf-8"))
-    if found["winner"] == 0 or found["candidates"][found["winner"]]["instruction"] != config.instruction("gepa"):
+    found = json.loads(stored.read_text(encoding="utf-8"))["candidates"]
+    winner = first_best([candidate["score"] for candidate in found])
+    if winner == 0 or found[winner]["instruction"] != config.instruction("gepa"):
         raise freeze.Refused("data/leser-gepa.txt is not the winner of the stored search")
+    path = str(file.relative_to(config.REPO))
+    added = freeze.first_commit(path)
+    if not added or freeze.files_of(added) != [path] or freeze.git("diff", "--quiet", added, "--", path).returncode:
+        raise freeze.Refused("data/leser-gepa.txt is not the file its own commit brought in")
 
 
 def main() -> None:
@@ -230,7 +255,8 @@ def main() -> None:
     train, select = judgement.reasons(tasks, "learn"), judgement.reasons(tasks, "select")
     if len(train) < NEEDED["learn"] or len(select) < NEEDED["select"]:
         raise SystemExit(f"NOT RUN: {len(train)} judged changes in learn, {len(select)} in select, needed {NEEDED}")
-    found = search(train, select, config.RUNS / "gepa")
+    with freeze.alone("gepa"):
+        found = search(train, select, config.RUNS / "gepa")
     (FOLDER / "candidates.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     best = found["candidates"][found["winner"]]
     if found["winner"]:

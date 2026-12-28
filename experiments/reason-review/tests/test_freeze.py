@@ -47,7 +47,14 @@ def repo(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def model(monkeypatch):
     asked = []
-    monkeypatch.setattr(models, "_ask_ollama", lambda model, text, *rest: asked.append(text) or answer(reading(["S1"], [])))
+    monkeypatch.setattr(models, "_digest", lambda model: "0" * 64)
+
+    def chat(path, body):
+        asked.append(body["messages"][0]["content"])
+        given = {"content": answer(reading(["S1"], []))["raw"]}
+        return {"message": given, "done_reason": "stop", "model": body["model"], "prompt_eval_count": 1, "eval_count": 1}
+
+    monkeypatch.setattr(models, "_ollama", chat)
     return asked
 
 
@@ -107,6 +114,28 @@ def test_refused_while_the_tree_is_dirty(repo, model):
     refused(model, "uncommitted changes outside the stored answers: new.txt")
 
 
+def test_refused_when_the_judgement_came_in_together_with_another_change(repo, model):
+    freeze.git("update-ref", "HEAD", "HEAD~1")  # back to the rule alone, the judgement not yet committed
+    with (repo.path / freeze.FROZEN[-1]).open("a") as file:
+        file.write("\n# a gentler limit, chosen after reading the judgement\n")
+    freeze.RULE.write_text("# Rule\n\n" + "".join(f"| `{p}` | `{freeze.sha256(p)}` |\n" for p in freeze.FROZEN))
+    repo.commit("judgement, and a little more")
+    refused(model, "changed other files too")
+
+
+def test_refused_when_the_tree_changes_while_the_request_waits_for_the_local_model(repo, model):
+    config.LOCK.parent.mkdir(parents=True, exist_ok=True)
+
+    def waiting(now):
+        if now:
+            (repo.path / "new.txt").write_text("x")
+
+    text = request.reader_text("ANWEISUNG", UNTOUCHED)
+    with pytest.raises(freeze.Refused, match="uncommitted changes"):
+        models.send(config.SMALL, text, request.READER_SCHEMA, change_id=UNTOUCHED, waiting=waiting)
+    assert model == []
+
+
 def test_refused_while_the_judgement_is_no_export_of_this_sheet(repo, model):
     freeze.JUDGEMENT.write_text(json.dumps(sheet(sheet="another")))
     refused(model, "sheet is 'another'")
@@ -116,12 +145,17 @@ def test_the_group_is_taken_from_the_change_and_from_the_text(repo, model):
     learn = send("A09")
     assert learn["raw"] and len(model) == 1  # known changes need no freeze
     foreign = request.reader_text("ANWEISUNG", UNTOUCHED)
-    for change_id in ("A09", None):  # an untouched section under another name, or for the writer
+    for who, change_id in ((config.SMALL, "A09"), (config.WRITER, None)):  # an untouched section under another name, or for the writer
         with pytest.raises(freeze.Refused, match="another group: untouched"):
-            models.send(config.SMALL, foreign, request.READER_SCHEMA, change_id=change_id)
+            models.send(who, foreign, request.READER_SCHEMA, change_id=change_id)
     select = next(i for i, c in cases.changes().items() if c["group"] == "select")
     with pytest.raises(freeze.Refused, match="another group: select"):
         models.send(config.WRITER, request.reader_text("", select), request.READER_SCHEMA)
+    for change_id in (UNTOUCHED, select, "A09"):  # the writer never asks about a change, whatever its group
+        with pytest.raises(freeze.Refused, match="only the writer"):
+            models.send(config.WRITER, request.reader_text("", change_id), request.READER_SCHEMA, change_id=change_id)
+    with pytest.raises(freeze.Refused, match="only the writer"):
+        models.send(config.SMALL, "x", request.READER_SCHEMA)
     assert len(model) == 1
 
 
@@ -132,5 +166,6 @@ def test_every_section_is_recognised_by_its_words():
 
 def test_all_runs_together_stop_at_the_limit(monkeypatch):
     monkeypatch.setattr(models, "spent", lambda: config.MAX_USD)
-    with pytest.raises(freeze.Refused, match="USD 40"):
-        models.send(config.LARGE, "x", request.READER_SCHEMA, change_id="A09")
+    for model in (config.LARGE, config.SMALL):
+        with pytest.raises(freeze.Refused, match="USD 40"):
+            models.send(model, "x", request.READER_SCHEMA, change_id="A09")

@@ -42,6 +42,62 @@ def test_a_stored_run_is_marked_as_stored_and_cannot_be_decided(tab):
     assert struck.query_selector(".satz").evaluate("e => getComputedStyle(e).textDecorationLine") == "line-through"
 
 
+def test_only_changes_with_a_recording_of_that_kind_can_be_chosen(tab):
+    for view, killed in (("ablauf", False), ("weitermachen", True)):
+        tab.goto(PAGE + "#" + view)
+        recorded = tab.evaluate("(k) => STORED.runs.filter((r) => r.events.some((e) => e.what === 'killed') === k).map((r) => r.change)", killed)
+        assert sorted(tab.eval_on_selector_all("option", "o => o.map((x) => x.value)")) == sorted(set(recorded))
+        assert not tab.query_selector(".herkunft.live")
+
+
+def test_a_late_answer_never_lands_in_another_change(browser):
+    page = browser.new_page()
+    folder = config.ROOT / "page"
+    waits = []
+
+    def reply(route):
+        path = route.request.url.split("8059")[1].split("#")[0]
+        if path == "/api/status":
+            route.fulfill(json={"live": True, "critic": True})
+        elif path.startswith("/api/"):
+            waits.append(route)
+        else:
+            route.fulfill(path=folder / (path.strip("/") or "index.html"))
+
+    page.route("**/*", reply)
+    page.goto("http://127.0.0.1:8059/")
+    page.click("#start")
+    page.wait_for_timeout(100)
+    assert page.is_disabled("select") and page.is_disabled("#start") and len(waits) == 1
+    waits[0].fulfill(json={"run": "A09-x", "alive": False, "failed": False, "waiting": False, "events": [], "state": None})
+    page.wait_for_function("!document.querySelector('select').disabled")
+    page.close()
+
+
+def test_a_run_that_stands_still_after_an_unreadable_answer_can_go_on(browser):
+    page = browser.new_page()
+    folder = config.ROOT / "page"
+    switches = {"reader": "small", "critic": "large"}
+    state = {"change": "A09", "switches": switches, "round": 1, "marked": None, "rows": None, "verdicts": [], "calls": [], "decision": None}
+    state |= {"path": [{"step": "code", "at": 2, "problem": "kein lesbares JSON"}], "next": "reader", "halt": False}
+    state["result"] = {"readable": False, "shown": [], "struck": [], "open": []}
+    run = {"run": "A09-x", "alive": True, "failed": False, "waiting": False, "events": [{"what": "started", "pid": 1, "at": 1}], "state": state}
+
+    def reply(route):
+        path = route.request.url.split("8059")[1].split("#")[0]
+        if path.startswith("/api/"):
+            route.fulfill(json={"live": True, "critic": True} if path == "/api/status" else run)
+        else:
+            route.fulfill(path=folder / (path.strip("/") or "index.html"))
+
+    page.route("**/*", reply)
+    page.goto("http://127.0.0.1:8059/#weitermachen")
+    page.click("#start")
+    page.wait_for_selector("text=Die Antwort des Lesers war nicht lesbar")
+    assert page.is_enabled("button:has-text('Programm beenden')")
+    page.close()
+
+
 def test_every_saved_step_can_be_gone_through(tab):
     tab.goto(PAGE)
     lines = []
