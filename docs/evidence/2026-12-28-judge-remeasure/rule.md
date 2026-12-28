@@ -6,7 +6,7 @@ On 11 December 2026 four models judged 60 answers of the Z4 primary run and 20 a
 
 ## 1. What this is, and the one thing that changes
 
-This is a re-measurement after the results of December were known. One thing changes: the model, `openai/gpt-6.3-astra` instead of `openai/gpt-6.2-astra`. The answers, the instruction, the output schema, the effort (`xhigh`), the output allowance (32,000 tokens), the input cap (80,000 tokens), the time limit and LiteLLM's version are those of December. `z5_rejudge.py check` holds the digest of each of the 60 requests against the ledgers of December, and its counting code against the published figures of `gpt-6.2-astra`.
+This is a re-measurement after the results of December were known. One thing changes: the model, `openai/gpt-6.3-astra` instead of `openai/gpt-6.2-astra`. The answers, the instruction, the output schema, the effort (`xhigh`), the output allowance (32,000 tokens), the input cap (80,000 tokens), the time limit and LiteLLM's version are those of December. Every request is compared with its checked digest before it leaves. `z5_rejudge.py check` holds the digest of each of the 60 requests against the ledgers of December, and its counting code against the published figures of `gpt-6.2-astra`.
 
 Judged are 60 answers in three groups of 20:
 
@@ -14,7 +14,7 @@ Judged are 60 answers in three groups of 20:
 - **the further 20:** rated by the author on 26 December (13 `ja`, 2 `teilweise`, 5 `nein`);
 - **the control:** 20 answers the author wrote with one planted error each; the expected verdict is `nein`.
 
-Answer X58, which was rechecked after the registration of E1, is not among them.
+The one answer that was rechecked after the registration of E1 ([December page](../2026-12-11-z4-primary-run.md), section 7) is not among them.
 
 | What | SHA-256, or version |
 |---|---|
@@ -29,7 +29,7 @@ Answer X58, which was rechecked after the registration of E1, is not among them.
 | z5_judge.py | `a60d2fbe833fec9fb026d395727d769948fc9111fa3c7fa79355c77187787ce4` |
 | z5_reasoning.py | `518a602525b9a65c20958ea2a6c99f27c9a6616e8c5ba950bf29e5d5c5a2b4a9` |
 | z5_agreement.py | `82e73ce51d887f9783a703bad20738333ef4cc5ab5111589c3e4075f6539f27c` |
-| z5_rejudge.py | `70f5653931e6d15cd27a75085941147e7ed16aa7acea2cefcf268335d899382c` |
+| z5_rejudge.py | `992eefdd350dc2efd513e217ca3918a6d505a5141d3debbfde6a4f79fdee1976` |
 | LiteLLM | `1.112.2` |
 
 All other code is that of the commit that holds this file.
@@ -72,10 +72,10 @@ In the same place, with the same words, also if it is worse than December's.
 
 ## Calls that fail, and replies that are no judgement
 
-- **Technical failure:** no reply arrived (time-out, broken connection, status 429 or 5xx, access refused, or the process ended during the call). The call is made once more at the end of its pass, and both are listed by class. If the second call fails too, the answer has no judgement in this pass.
-- **No judgement:** a reply that arrived and is unusable (cut, refused, not the asked form, or from another model), or a request the provider rejects as such (status 400 or 422). It is not asked again.
-- **How a missing judgement counts:** as in December. Against a person it is a disagreement; on the control it is outside the denominator and is named beside the rate. It is never "the same verdict".
-- **Stops:** three calls in a row without a reply stop the run. A stopped pass goes on where it ended; an answer that was judged is not asked again. The books hold a pot of USD 25 and refuse a call that does not fit.
+- **Technical failure:** no reply arrived (time-out, broken connection, status 429 or 5xx, access refused, or the process ended while the call was out). The call is made once more at the end of its pass, and both are listed by class. If the second call fails too, the answer has no judgement in this pass.
+- **No judgement:** a reply that arrived and is unusable (cut, refused, not the asked form, or from another model), or a request the provider rejects as such (status 400 or 422). It is not asked again. A reply is kept the moment it arrives, so a process that ends right after it leaves nothing to ask again.
+- **How a missing judgement counts:** as in December. Against a person it is a disagreement; on the control it is outside the denominator and is named beside the rate. It is never "the same verdict". It is not always the worst case for kappa: `no judgement` is a category the author never uses, so it can leave kappa slightly higher than a wrong verdict would. The number of missing judgements therefore stands beside every kappa.
+- **Stops:** three technical failures in a row stop the run. A stopped pass goes on where it ended; an answer that was judged is not asked again. The books hold a pot of USD 25 and refuse a call that does not fit.
 - **Before pass 1:** one invented answer is sent, to see that the model accepts the effort and which model ID comes back. If it is not judged, none of the 60 is sent. If effort `xhigh` is refused, the measurement ends there; no other effort is chosen.
 
 ## Limits known beforehand

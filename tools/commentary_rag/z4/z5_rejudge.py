@@ -17,12 +17,14 @@ because its message may quote a row.
   and ``z5_reasoning``, one pass at a time, into one new local folder beside the December run, whose
   books hold a pot of USD 25. It refuses unless ``check`` holds, the tree is clean, the commit is on
   GitHub and holds ``rule.md`` with the digests of everything used, and the pass is not complete yet.
-  The folder is found by its name, never given, so no pass can be started afresh beside a first one.
+  The folder has a fixed place and is found by its name, never given, so no pass can be started
+  afresh beside a first one. Every request is compared with the checked digest before it leaves.
 * ``count`` writes ``results.json`` and, apart from it, ``specialist.json``: sums only.
 
 A call without a reply (time-out, connection, 429, 5xx, access refused) failed technically: it is made
 once more at the end of its pass. A reply that is cut, refused, invalid or from another model, and a
-request the provider rejects, is a missing judgement and is not asked again.
+request the provider rejects, is a missing judgement and is not asked again. A reply is kept before
+anything is done with it, so a process that ends right after it leaves nothing to ask again.
 """
 
 from __future__ import annotations
@@ -63,6 +65,8 @@ import z5_packets as zp
 import z5_typed as zt
 
 REPO = Path(__file__).resolve().parents[3]
+GITHUB = "https://github.com/erhanuenlue/tarifhub"
+RUNS = Path.home() / "Documents" / "Tarif" / "z4-runs"  # the one place of the local run folders
 RULE = "docs/evidence/*-judge-remeasure/rule.md"
 JUDGES = Path(__file__).with_name("judges-remeasure.json")
 MODULES = ("z5_judge.py", "z5_reasoning.py", "z5_agreement.py", "z5_rejudge.py")
@@ -71,14 +75,16 @@ FILES = ("author_20", "control_judgements", "control_ledger", "control_packet", 
          "judgements", "ledger", "packet", "reference", "register", "report", "selection",
          "specialist")  # fmt: skip
 GROUP = 20  # the reference E1, the author's 20 further answers and the control hold 20 each
-LEFT_OUT = "X58"  # rated after the registration of E1, outside every measure
+# rechecked after the registration of E1 and outside every measure: published with its number in
+# section 7 of docs/evidence/2026-12-11-z4-primary-run.md
+LEFT_OUT = "X58"
 FORMAT = "tarifhub-z5-rejudge/1"
 FOLDER = "judge-remeasure-"
 POT_USD = Decimal("25")
 INPUT_CAP = 80_000  # tokens of one request, as in December
 PASSES = (1, 2, 3)
 AGAIN = 10  # a repeated call of pass n is booked as repetition n + 10
-IN_A_ROW = 3  # this many calls in a row without a reply stop the run
+IN_A_ROW = 3  # this many technical failures in a row stop the run
 JUDGED, UNUSABLE, FAILED = "judged", "unusable", "failed"
 # what the evidence pages of 11 and 26 December 2026 publish for gpt-6.2-astra
 DECEMBER = {
@@ -278,39 +284,47 @@ def _december(material: Material) -> dict[str, str | None]:
 # --- check -------------------------------------------------------------------------------------
 
 
-def request_sha256(item: Mapping) -> str:
-    """The digest ``z5_judge._judge_one`` books for this answer's request; it holds no model."""
+def _digest(system: str, content: str, schema: Mapping) -> str:
+    """The digest ``z5_judge._judge_one`` books for a request; it holds no model."""
 
     body = json.dumps(
-        {
-            "system": zj.JUDGE_SYSTEM,
-            "content": zj.judge_content(item),
-            "schema": zj.judge_schema(item),
-        },
-        ensure_ascii=False,
-        sort_keys=True,
+        {"system": system, "content": content, "schema": schema}, ensure_ascii=False, sort_keys=True
     )
     return hashlib.sha256(body.encode("utf-8")).hexdigest()
+
+
+def request_sha256(item: Mapping) -> str:
+    """The digest of this answer's request."""
+
+    return _digest(zj.JUDGE_SYSTEM, zj.judge_content(item), zj.judge_schema(item))
+
+
+def _requests(material: Material) -> dict[str, str]:
+    """The digest of each of the 60 requests, from the packets as they are."""
+
+    digests: dict[str, str] = {}
+    for packet, answers in (("packet", material.first), ("control_packet", material.control)):
+        items = {i["answer_id"]: i for i in zp._packet(material.paths[packet])[0]["items"]}
+        digests |= {aid: request_sha256(items[aid]) for aid in answers}
+    return digests
 
 
 def _same_requests(material: Material) -> dict[str, int]:
     """How many of the 40 and of the 20 requests are, by digest, those of December."""
 
-    same = {}
+    now, same = _requests(material), {}
     for group, packet, ledger, answers in (
         ("answers", "packet", "ledger", material.first),
         ("control", "control_packet", "control_ledger", material.control),
     ):
-        parsed, digest = zp._packet(material.paths[packet])
-        items = {item["answer_id"]: item for item in parsed["items"]}
+        digest = zp.sha256_file(material.paths[packet])
         booked = {
             event["cell"]: event["request_sha256"]
             for event in zb.read(material.paths[ledger])
             if event["event"] == "reserve"
         }
         same[group] = sum(
-            booked.get(f"{digest[:16]}/{aid}/{OLD}") == request_sha256(items[aid])
-            for aid in answers
+            booked.get(f"{digest[:16]}/{aid}/{OLD}") == now[aid] for aid in answers
         )
     return same
 
@@ -408,7 +422,7 @@ def published(rule_path: Path) -> str:
     if not _git("ls-tree", "--name-only", "HEAD", str(rule_path.relative_to(REPO))):
         raise Refused("rule.md is not in this commit")
     head = _git("rev-parse", "HEAD")
-    if head not in {line.split("\t")[0] for line in _git("ls-remote", "origin").splitlines()}:
+    if head not in {line.split("\t")[0] for line in _git("ls-remote", GITHUB).splitlines()}:
         raise Refused("this commit is not on GitHub: push it first")
     return head
 
@@ -422,12 +436,22 @@ class Wire:
 
     def __init__(self, call: Callable) -> None:
         self._call = call
+        self.expect("", lambda reply: None)
+
+    def expect(self, digest: str, keep: Callable[[dict], None]) -> None:
+        """The only request the next call may send, and where its reply is kept at once."""
+        self._digest, self._keep = digest, keep
         self.reply: dict | None = None
         self.failure: dict | None = None
+        self.altered = False
 
     def completion(self, **request):
         """One call; an exception goes on to ``run_judge`` as it came."""
-        self.reply = self.failure = None
+        system, user = (message["content"] for message in request["messages"])
+        schema = request["response_format"]["json_schema"]["schema"]
+        if _digest(system, user, schema) != self._digest:
+            self.altered = True
+            raise Refused("not the checked request")  # run_judge swallows it: ``_ask`` stops
         try:
             response = self._call(**request)
         except Exception as error:
@@ -445,63 +469,85 @@ class Wire:
             "finish_reason": getattr(choice, "finish_reason", None),
             "content": getattr(getattr(choice, "message", None), "content", None),
         }
+        self._keep(self.reply)
         return response
 
 
-def _why(reply: Mapping, model: str) -> str:
-    """Why a reply that arrived is no judgement."""
+def _withheld(reply: Mapping, model: str) -> str | None:
+    """Why the text of a reply is not read as a judgement, as ``z5_reasoning`` decides it; None
+    when it is read."""
 
     if not zt.pinned(reply["model"], model):
         return "another model"
     if reply["finish_reason"] == "length":
         return "cut"
-    return "invalid" if reply["finish_reason"] == "stop" and reply["content"] else "refused"
+    return None if reply["finish_reason"] == "stop" and reply["content"] else "refused"
 
 
 def _ask(  # noqa: PLR0913 - one answer, its judge, its books and which call it is
-    wire: Wire, judge: zj.Judge, packet: Path, answer: str, *, books: zb.Books, run_id: str,
-    repeat: int,
+    wire: Wire, judge: zj.Judge, packet: Path, answer: str, *, books: zb.Books, folder: Path,
+    repeat: int, digest: str,
 ) -> dict:  # fmt: skip
     """One answer judged through ``run_judge``: the row its pass keeps, raw reply included."""
 
-    wire.reply = wire.failure = None
+    parsed, packet_sha256 = zp._packet(packet)
+    cell = f"{packet_sha256[:16]}/{answer}/{judge.model}" + (f"/r{repeat}" if repeat > 1 else "")
+    wire.expect(digest, lambda reply: _keep(folder, "replies", {"cell": cell, "reply": reply}))
     sent_at = zr._now()
     done = zj.run_judge(
         packet,
         judge,
         generator_family=zl.ClaudeGenerator.family,
         books=books,
-        run_id=run_id,
+        run_id=folder.name,
         max_input_tokens=INPUT_CAP,
         repeat=repeat,
         answer_ids=[answer],
     )
     record, judgement = done["record"], done["judgements"][answer]
+    if wire.altered:
+        raise Refused("a request is not the one that was checked: it was not sent")
     if record["stopped"]:
         raise Refused(f"the books stopped the run: {record['stopped']}")
-    failure = wire.failure
-    if record["not_run"]:  # booked by a process that ended before it kept a reply
-        failure = {"class": "Interrupted", "status": None, "technical": True}
+    reply, failure = wire.reply, wire.failure
+    (call,) = record["calls"] or [None]
+    if record["not_run"]:  # booked by a process that ended before its pass kept the row
+        kept = [row["reply"] for row in _rows(folder, "replies") if row["cell"] == cell]
+        if kept:
+            (item,) = [i for i in parsed["items"] if i["answer_id"] == answer]
+            reply, call = kept[-1], _booked(books, cell)
+            if _withheld(reply, judge.model) is None:
+                judgement = zj.parse_judgement(reply["content"], item)
+        else:
+            failure = {"class": "Interrupted", "status": None, "technical": True}
     if judgement is not None:
         outcome, reason = JUDGED, None
-    elif wire.reply is not None:
-        outcome, reason = UNUSABLE, _why(wire.reply, judge.model)
+    elif reply is not None:
+        outcome, reason = UNUSABLE, _withheld(reply, judge.model) or "invalid"
     elif failure is None:
         raise Refused("an answer is longer than the input cap")
     else:
         outcome, reason = (FAILED if failure["technical"] else UNUSABLE), failure["class"]
-    (call,) = record["calls"] or [None]
     return {
         "answer_id": answer,
         "outcome": outcome,
         "reason": reason,
         "judgement": judgement,
-        "reply": wire.reply,
+        "reply": reply,
         "failure": failure,
         "call": call,
         "sent_at": sent_at,
         "answered_at": zr._now(),
     }
+
+
+def _booked(books: zb.Books, cell: str) -> dict:
+    """What the books hold of a call whose row was lost: its cost and usage, no seconds."""
+
+    events = [e for e in zb.read(books.path) if e.get("call_id") == f"{cell}/call1"]
+    last = events[-1]
+    cost = last["cost_micro_usd"] if last["event"] == "settle" else last["reserved_micro_usd"]
+    return {"cost_micro_usd": cost, "usage": last.get("usage"), "latency_s": None}
 
 
 def _rows(folder: Path, name: str) -> list[dict]:
@@ -512,6 +558,8 @@ def _rows(folder: Path, name: str) -> list[dict]:
 def _keep(folder: Path, name: str, row: Mapping) -> None:
     with (folder / f"{name}.jsonl").open("a", encoding="utf-8") as handle:
         handle.write(json.dumps(row, ensure_ascii=False) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
 
 
 def _pending(rows: Sequence[Mapping], answers: Sequence[str], attempt: int) -> list[str]:
@@ -528,10 +576,10 @@ def _complete(rows: Sequence[Mapping], answers: Sequence[str]) -> bool:
     return not _pending(rows, answers, 1) and not _pending(rows, answers, 2)
 
 
-def _folder(material: Material) -> Path | None:
-    """The one folder of the re-measurement beside the December run, or None before pass 1."""
+def _folder() -> Path | None:
+    """The one folder of the re-measurement, or None before pass 1."""
 
-    found = sorted(material.paths["judgements"].parents[1].glob(FOLDER + "*"))
+    found = sorted(RUNS.glob(FOLDER + "*"))
     if len(found) > 1:
         raise Refused(f"{len(found)} folders {FOLDER}* beside the December run: one is allowed")
     return found[0] if found else None
@@ -545,9 +593,7 @@ def _opened(material: Material, folder: Path | None, number: int, head: str, rul
     if folder is None:
         if number != PASSES[0]:
             raise Refused(f"pass {number} comes after pass {number - 1}")
-        folder = zq.require_local(
-            material.paths["judgements"].parents[1] / f"{FOLDER}{zr._stamp()}"
-        )
+        folder = zq.require_local(RUNS / f"{FOLDER}{zr._stamp()}")
         folder.mkdir()
         begun = {"format": FORMAT, "run_id": folder.name, "commit": head, "rule_sha256": digest}
         (folder / "run.json").write_bytes(zp.render(begun))
@@ -575,9 +621,11 @@ def _probe(folder: Path, ask: Callable[..., dict], say: Callable[..., None]) -> 
     before = _rows(folder, "probe")
     if any(row["outcome"] == JUDGED for row in before):
         return
+    if any(row["outcome"] == UNUSABLE for row in before):
+        raise Refused("the invented answer was sent and not judged: the measurement ended there")
     packet = folder / "probe-packet.json"
     packet.write_bytes(zp.render({"format": zp.PACKET_FORMAT, "items": [PROBE]}))
-    row = ask(packet, PROBE["answer_id"], repeat=len(before) + 1)
+    row = ask(packet, PROBE["answer_id"], repeat=len(before) + 1, digest=request_sha256(PROBE))
     _keep(folder, "probe", row)
     if row["outcome"] != JUDGED:
         returned = (row["reply"] or {}).get("model")
@@ -608,7 +656,8 @@ def run(
         config, settings = zrun.load_judges(JUDGES), _judge_config()
         if f"litellm=={version}" != zrun.LITELLM:
             raise Refused(f"LiteLLM {version} is installed; December ran {zrun.LITELLM}")
-        folder = _opened(material, _folder(material), number, head, rule_path)
+        folder = _opened(material, _folder(), number, head, rule_path)
+        checked = _requests(material)
         wire = Wire(completion)
         judge = zrun.live_judges(wire, config, version=version)["reasoning"][settings["name"]]
         ask = functools.partial(
@@ -620,7 +669,7 @@ def run(
                 limit_usd=POT_USD,
                 folder=folder / "books",
             ),
-            run_id=folder.name,
+            folder=folder,
         )
         if number == PASSES[0]:
             _probe(folder, ask, say)
@@ -631,13 +680,14 @@ def run(
                     material.packet_of(answer),
                     answer,
                     repeat=number if attempt == 1 else number + AGAIN,
+                    digest=checked[answer],
                 )
                 _keep(folder, name, {**row, "attempt": attempt, "commit": head})
                 if row["outcome"] != JUDGED:
                     say(f"pass {number}: one answer {row['outcome']} ({row['reason']})")
-                silent = silent + 1 if row["reply"] is None else 0
+                silent = silent + 1 if row["outcome"] == FAILED else 0
                 if silent == IN_A_ROW:
-                    raise Refused(f"{silent} calls in a row without a reply: the run stops")
+                    raise Refused(f"{silent} technical failures in a row: the run stops")
                 asked = len({r["answer_id"] for r in _rows(folder, name)})
                 if attempt == 1 and asked % 10 == 0:
                     say(f"pass {number}: {asked} of {len(material.sixty)} answers asked")
@@ -672,8 +722,8 @@ def _calls(rows: Sequence[Mapping]) -> dict:
 
     replied = [row for row in rows if row["reply"] is not None]
     usage = [row["call"].get("usage") or {} for row in replied]
-    seconds = [row["call"]["latency_s"] for row in replied]
-    second = {row["answer_id"]: row["outcome"] for row in rows if row["attempt"] == 2}
+    seconds = [row["call"]["latency_s"] for row in replied if row["call"]["latency_s"] is not None]
+    second = {row["answer_id"]: row for row in rows if row["attempt"] == 2}
     failed = [row for row in rows if row["outcome"] == FAILED and row["attempt"] == 1]
     return {
         "first_call": rows[0]["sent_at"],
@@ -681,7 +731,12 @@ def _calls(rows: Sequence[Mapping]) -> dict:
         "calls": len(rows),
         "replies": len(replied),
         "technical_failures": [
-            {"class": row["reason"], "repeated": second[row["answer_id"]]} for row in failed
+            {
+                "class": row["reason"],
+                "repeated": second[row["answer_id"]]["outcome"],
+                "repeated_class": second[row["answer_id"]]["reason"],
+            }
+            for row in failed
         ],
         "unusable": dict(sorted(Counter(
             row["reason"] for row in rows if row["outcome"] == UNUSABLE).items())),  # fmt: skip
@@ -702,7 +757,7 @@ def count(paths_file: Path, out: Path, say: Callable[..., None] = print) -> list
 
     material = load(paths_file)
     same = check(material, say)
-    rule_path, folder = rule(material), _folder(material)
+    rule_path, folder = rule(material), _folder()
     if folder is None:
         raise Refused("no pass has run")
     begun = _same_rule(folder, zp.sha256_file(rule_path))

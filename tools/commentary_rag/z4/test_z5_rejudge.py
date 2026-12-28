@@ -109,6 +109,10 @@ class Down(Exception):
         self.status_code = status
 
 
+class Slow(Down):
+    """Another class of the same kind."""
+
+
 def _items(ids: list[str], toy: list[dict]) -> list[dict]:
     items = []
     for n, aid in enumerate(ids):
@@ -239,6 +243,8 @@ def paths(december: Path, tmp_path: Path, monkeypatch) -> Path:
     _git(repo, "commit", "-q", "-m", "rule")
     _git(repo, "push", "-q", "origin", "work")
     monkeypatch.setattr(rj, "REPO", repo)
+    monkeypatch.setattr(rj, "GITHUB", str(tmp_path / "hub"))
+    monkeypatch.setattr(rj, "RUNS", world / "z4-runs")
     return paths
 
 
@@ -344,6 +350,34 @@ def test_no_call_without_a_clean_pushed_commit_that_holds_the_rule(
     assert not list((paths.parent / "z4-runs").glob("judge-remeasure-*"))
 
 
+def test_a_commit_only_another_remote_holds_is_not_on_github(paths, tmp_path, monkeypatch) -> None:
+    assert rj.GITHUB == str(tmp_path / "hub")  # the fixture's stand-in; ``origin`` is the same
+    subprocess.run(["git", "init", "-q", "--bare", str(tmp_path / "github")], check=True)
+    monkeypatch.setattr(rj, "GITHUB", str(tmp_path / "github"))
+    model = _new()
+
+    with pytest.raises(rj.Refused, match="not on GitHub"):
+        _run(paths, 1, model)
+    assert model.asked == []
+
+
+def test_a_packet_changed_after_the_check_is_not_sent(paths) -> None:
+    packet = paths.parent / "z4-runs/primary/paket.json"
+
+    class Meddling(Model):
+        """Changes the packet while the invented answer is out."""
+
+        def __call__(self, **request):
+            """The packet's first question gets another word."""
+            packet.write_text(packet.read_text().replace(f"{MARKS[0]} X01", "anders", 1))
+            return super().__call__(**request)
+
+    model = Meddling("gpt-6.3-astra", DECEMBER)
+    with pytest.raises(rj.Refused, match="not the one that was checked"):
+        _run(paths, 1, model)
+    assert model.asked == ["probe"]
+
+
 def test_another_litellm_and_a_later_pass_first_are_refused(paths) -> None:
     model = _new()
 
@@ -407,6 +441,15 @@ def test_three_passes_give_the_known_figures_and_no_text(paths, tmp_path, capsys
 
     with pytest.raises(rj.Refused, match="pass 1 is complete: no pass is run twice"):
         _run(paths, 1, _new())
+    # the same files at another place do not start the measurement afresh
+    moved = paths.parent / "elsewhere/run"
+    moved.mkdir(parents=True)
+    shutil.copy(paths.parent / "z4-runs/primary/judgements.json", moved)
+    listed = json.loads(paths.read_text())
+    listed["judgements"]["path"] = str(moved / "judgements.json")
+    paths.write_text(json.dumps(listed))
+    with pytest.raises(rj.Refused, match="pass 1 is complete: no pass is run twice"):
+        _run(paths, 1, _new())
 
 
 def test_a_call_without_a_reply_is_made_once_more_and_an_unusable_reply_is_not(
@@ -415,7 +458,7 @@ def test_a_call_without_a_reply_is_made_once_more_and_an_unusable_reply_is_not(
     odd = {
         ("X03", 1): Down(503),
         ("X05", 1): Down(None),  # a connection that broke has no status
-        ("X05", 2): Down(429),
+        ("X05", 2): Slow(429),
         ("X07", 1): {"finish": "length"},
         ("X61", 1): {"model": "gpt-6.2-astra"},
         ("X63", 1): {"text": "{}"},
@@ -431,7 +474,8 @@ def test_a_call_without_a_reply_is_made_once_more_and_an_unusable_reply_is_not(
     assert model.asked == ["probe", *SIXTY, "X03", "X05"]
     one = results["passes"][0]
     assert one["calls"]["technical_failures"] == [
-        {"class": "Down", "repeated": "judged"}, {"class": "Down", "repeated": "failed"},
+        {"class": "Down", "repeated": "judged", "repeated_class": None},
+        {"class": "Down", "repeated": "failed", "repeated_class": "Slow"},
     ]  # fmt: skip
     assert one["calls"]["unusable"] == {
         "Down": 1, "another model": 1, "cut": 1, "invalid": 1, "refused": 1,
@@ -451,7 +495,7 @@ def test_a_call_without_a_reply_is_made_once_more_and_an_unusable_reply_is_not(
 
 def test_three_calls_in_a_row_without_a_reply_stop_and_the_pass_goes_on_later(paths) -> None:
     model = _new(odd={(aid, 1): Down(500) for aid in ("X04", "X05", "X06")})
-    with pytest.raises(rj.Refused, match="3 calls in a row"):
+    with pytest.raises(rj.Refused, match="3 technical failures in a row"):
         _run(paths, 1, model)
     assert model.asked == ["probe", *SIXTY[:6]]
     with pytest.raises(rj.Refused, match="pass 1 is not complete"):
@@ -463,6 +507,48 @@ def test_three_calls_in_a_row_without_a_reply_stop_and_the_pass_goes_on_later(pa
     assert later.asked == [*SIXTY[6:], "X04", "X05", "X06"]
     rows = zp.read_jsonl(_local(paths) / "pass-1.jsonl")
     assert Counter(row["outcome"] for row in rows) == {"judged": 60, "failed": 3}
+
+
+def test_a_rejected_request_is_no_technical_failure_and_does_not_stop(paths) -> None:
+    model = _new(odd={("X04", 1): Down(500), ("X05", 1): Down(400), ("X06", 1): Down(503)})
+
+    _run(paths, 1, model)
+
+    assert model.asked == ["probe", *SIXTY, "X04", "X06"]
+
+
+@pytest.mark.parametrize("lost", ["replies", "pass-1"])
+@pytest.mark.parametrize("change", [{}, {"finish": "length"}])
+def test_a_reply_that_arrived_is_never_asked_again(paths, tmp_path, monkeypatch, lost, change) -> None:
+    """The process ends right after the reply was kept, before or after the books settled it."""
+
+    keep, outcome = rj._keep, "unusable" if change else "judged"
+
+    def ends(folder, name, row) -> None:
+        about = row["cell"].split("/")[1] if name == "replies" else row.get("answer_id")
+        if name == "replies":
+            keep(folder, name, row)
+        if (name, about) == (lost, "X02"):
+            raise KeyboardInterrupt
+        if name != "replies":
+            keep(folder, name, row)
+
+    with monkeypatch.context() as patched, pytest.raises(KeyboardInterrupt):
+        patched.setattr(rj, "_keep", ends)
+        _run(paths, 1, _new(odd={("X02", 1): change}))
+
+    later = _new()
+    _run(paths, 1, later)
+
+    assert later.asked == SIXTY[2:]
+    (row,) = [r for r in zp.read_jsonl(_local(paths) / "pass-1.jsonl") if r["answer_id"] == "X02"]
+    assert row["outcome"] == outcome
+    assert row["call"]["cost_micro_usd"] > 0
+    _run(paths, 2, _new())
+    _run(paths, 3, _new())
+    one = _count(paths, tmp_path / "out")[0]["passes"][0]
+    assert (one["calls"]["calls"], one["calls"]["replies"]) == (60, 60)
+    assert one["e1"]["no_judgement"] == (outcome == "unusable")
 
 
 def test_a_call_cut_off_with_its_process_is_a_technical_failure(paths) -> None:
@@ -484,6 +570,19 @@ def test_nothing_of_the_60_is_sent_when_the_invented_answer_is_not_judged(paths,
     with pytest.raises(rj.Refused, match="none of the 60 was sent"):
         _run(paths, 1, model)
     assert model.asked == ["probe"]
+    with pytest.raises(rj.Refused, match="the measurement ended there"):
+        _run(paths, 1, model)
+    assert model.asked == ["probe"]
+
+
+def test_an_invented_answer_without_a_reply_is_sent_again(paths) -> None:
+    model = _new(odd={("probe", 1): Down(503)})
+
+    with pytest.raises(rj.Refused, match="none of the 60 was sent"):
+        _run(paths, 1, model)
+    _run(paths, 1, model)
+
+    assert model.asked == ["probe", "probe", *SIXTY]
 
 
 def test_a_rule_changed_after_the_first_pass_is_refused(paths, tmp_path) -> None:
