@@ -34,7 +34,7 @@ Run the commands **in the folder that holds the project's README.md** (on the un
 
 | | Download | On the disk | Command 2, first time | All cells without a key |
 |---|---|---|---|---|
-| Windows | 2.7 GB | 4.4 GB | 3 min | 3 to 3.5 min |
+| Windows | 2.7 GB | 4.4 GB | 2 to 3 min | 2.5 to 3.5 min |
 | Linux | 5.4 GB, of it 3.0 GB Python packages (the lock file brings PyTorch's CUDA packages) | 7.7 GB | 1.5 min | 2 to 2.5 min |
 | macOS | 2.6 GB | 3.3 GB | not measured, most of it was there | 45 s |
 
