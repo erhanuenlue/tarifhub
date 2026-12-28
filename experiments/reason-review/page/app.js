@@ -36,7 +36,7 @@ const EINFACH = {
   A06: "Zehn Analysen werden günstiger.",
   A07: "Für zwei Zuschläge sinkt der Höchstwert pro Tag.",
   A08: "Ein französisches Wort wird durch das deutsche ersetzt.",
-  A09: "In der Regel zu 25 Analysen steht neu eine andere Gesetzesnummer.",
+  A09: "25 Analysen verweisen neu auf eine andere Gesetzesnummer.",
   A10: "Ein doppeltes Wort fällt weg.",
 };
 
@@ -59,9 +59,8 @@ function geschehen(state, waiting) {
   if (!last) return `Der Leser liest den Abschnitt.${next}`;
   if (state.halt) {
     if (!state.result.readable && !state.marked) return "Die Antwort des Lesers war zweimal nicht lesbar. Jetzt entscheidest du.";
-    return state.path.some((p) => p.step === "critic") || state.switches.critic
-      ? `${critic(state) ?? "Der Leser hat keinen Satz als Grund markiert."} Jetzt entscheidest du.`
-      : "Der Gegenleser ist aus. Jetzt entscheidest du.";
+    if (!state.marked.length) return `${state.round === 2 ? "Auch beim zweiten Blick markiert der Leser keinen Satz." : "Der Leser hat keinen Satz als Grund markiert."} Jetzt entscheidest du.`;
+    return `${critic(state) ?? `Der Leser hält ${saetze(state.marked)} für den Grund. Der Gegenleser ist aus.`} Jetzt entscheidest du.`;
   }
   if (last.step === "reader") return "Der Leser hat geantwortet. Der Code prüft jetzt seine Antwort.";
   if (last.step === "code") {
@@ -246,7 +245,7 @@ function ablauf() {
     const decide = now.live && !now.live.alive ? (urteil) => act.send(`/api/runs/${now.live.run}/decide`, { urteil }) : null;
     zeige(
       h("h2", {}, "Zwei Modelle suchen den Grund, du entscheidest"),
-      h("p", { class: "einleitung" }, "Der Bund ändert den Preis oder die Regel einer Laboranalyse. Steht im amtlichen Kommentar des BAG, warum? Ein Leser markiert die Sätze, die den Grund nennen. Ein Gegenleser versucht, jeden davon zu widerlegen."),
+      h("p", { class: "einleitung" }, "Der Bund ändert den Preis oder die Regel einer Laboranalyse. Steht im Kommentar des Bundesamts für Gesundheit (BAG), warum? Ein Leser markiert die Sätze, die den Grund nennen. Ein Gegenleser versucht, jeden davon zu widerlegen."),
       leiste(now, act, now.run && now.at >= act.end() ? "Nochmals" : "Starten"),
       h("div", { class: "zwei" },
         h("div", {}, aenderung(fall),
@@ -254,7 +253,8 @@ function ablauf() {
           fehler && h("p", { class: "fehler", role: "alert" }, fehler,
             now.live?.failed && h("button", { onclick: () => act.send(`/api/runs/${now.live.run}/continue`, {}) }, "Weiter")),
           abschnitt(fall, begun ? state : null)),
-        h("aside", {}, weg(begun ? state : null, running, now.live?.waiting), wahl(fall, begun ? state : null, decide), kosten(begun ? state : null))));
+        // when the run waits for the person, the decision stands on top, where it is seen without scrolling
+        h("aside", {}, wahl(fall, begun ? state : null, decide), weg(begun ? state : null, running, now.live?.waiting), kosten(begun ? state : null))));
   }, { pause: false });
 }
 

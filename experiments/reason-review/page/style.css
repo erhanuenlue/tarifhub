@@ -32,10 +32,10 @@ nav a:hover { color: var(--navy); }
 nav a[aria-current] { color: var(--navy); font-weight: 600; border-color: var(--navy); }
 
 main.breite { padding-top: 32px; padding-bottom: 64px; }
-.einleitung { max-width: 760px; margin-top: 8px; }
+.einleitung { max-width: 920px; margin-top: 8px; }
 .leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 24px; }
 button, select { font: inherit; min-height: 40px; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--text); background: #fff; color: var(--navy); }
-select { width: 360px; max-width: 100%; }
+select { width: 408px; max-width: 100%; }
 button { font-weight: 600; cursor: pointer; }
 button.haupt { background: var(--navy); border-color: var(--navy); color: #fff; }
 button:hover:not(:disabled) { border-color: var(--navy); background: var(--hell); }
@@ -78,7 +78,7 @@ h3 + .weg-liste, h3 + .verlauf { margin-top: 12px; }
 .weg-liste .laeuft { box-shadow: none; outline: 4px solid var(--sky); outline-offset: 2px; }
 .weg-liste span { font-size: 14px; line-height: 20px; }
 
-.wahl { margin-top: 24px; padding: 16px; border: 2px solid var(--navy); border-radius: 6px; }
+.wahl { margin-bottom: 28px; padding: 16px; border: 2px solid var(--navy); border-radius: 6px; }
 .wahl dl { margin-top: 8px; }
 .wahl dt { font-weight: 600; color: var(--navy); margin-top: 8px; }
 .wahl dd { font-size: 14px; line-height: 20px; }

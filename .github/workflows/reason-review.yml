@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   offline-tests:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # Playwright 1.58 has no Chromium for 26.04
     timeout-minutes: 15
     defaults: { run: { working-directory: experiments/reason-review } }
     steps:
