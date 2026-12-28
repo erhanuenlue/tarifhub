@@ -35,7 +35,7 @@ main.breite { padding-top: 32px; padding-bottom: 64px; }
 .einleitung { max-width: 920px; margin-top: 8px; }
 .leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 24px; }
 button, select { font: inherit; min-height: 40px; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--text); background: #fff; color: var(--navy); }
-select { width: 408px; max-width: 100%; }
+select { padding-left: 8px; width: 408px; max-width: 100%; }
 button { font-weight: 600; cursor: pointer; }
 button.haupt { background: var(--navy); border-color: var(--navy); color: #fff; }
 button:hover:not(:disabled) { border-color: var(--navy); background: var(--hell); }
