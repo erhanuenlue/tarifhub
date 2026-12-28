@@ -3,10 +3,10 @@
  "schritt": "7",
  "titel": "Entwurf",
  "herkunft": {
-  "zeit": "2026-12-28T02:16:03+01:00",
+  "zeit": "2026-12-28T02:46:50+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
-  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -17,20 +17,20 @@
    "jupyterlab": "4.7.0"
   },
   "modell": "qwen3.5:9b-q4_K_M",
-  "run_id": "ca-20261228T011449Z-3deb5e3a",
-  "notebook_lauf": "nb-20261228T021346-c71c8c",
+  "run_id": "ca-20261228T014541Z-ad5c01cd",
+  "notebook_lauf": "nb-20261228T024439-cfcc2d",
   "kosten_usd": 0.0
  },
  "daten": {
   "lauf": {
    "modell": "qwen3.5:9b-q4_K_M",
-   "run_id": "ca-20261228T011449Z-3deb5e3a",
+   "run_id": "ca-20261228T014541Z-ad5c01cd",
    "kosten_usd": 0.0
   },
   "aufrufe": 1,
   "tokens_ein": 4421,
   "tokens_aus": 565,
-  "dauer_s": 73.7,
+  "dauer_s": 69.4,
   "aussagen": 7,
   "freigegeben": [
    {

@@ -47,7 +47,7 @@ Measured on 28 December 2026, Windows and Linux on GitHub's runners with an empt
 | the three commands | steps 1 to 5, 9 and 10; 6 to 8 show the stored run | none |
 | [Ollama](https://ollama.com) with `qwen3:4b-instruct-2507-q4_K_M` (2.5 GB) and `qwen3.5:9b-q4_K_M` (6.6 GB) | also 6, 7 and the code's part of 8; a small model reads along in 4 | none |
 | `ANTHROPIC_API_KEY` | also 6, 7 and the code's part of 8, with Claude | about USD 0.15 a run |
-| `OPENAI_API_KEY` beside one of the two | also the AI checks of 8 | about USD 0.50 more for Claude's draft, USD 0.15 for the local model's |
+| `OPENAI_API_KEY` beside one of the two | also the AI checks of 8 | about USD 0.50 to 0.60 more for Claude's draft, USD 0.15 for the local model's |
 
 Keys go into the file `.env` that the [project's README](../../README.md) describes; the third command then begins with `uv run --env-file .env`. A step that cannot run or fails says why and shows its stored output, labelled as stored.
 

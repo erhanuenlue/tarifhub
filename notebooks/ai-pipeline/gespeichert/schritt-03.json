@@ -3,10 +3,10 @@
  "schritt": "3",
  "titel": "Vektoren",
  "herkunft": {
-  "zeit": "2026-12-28T02:16:27+01:00",
+  "zeit": "2026-12-28T02:47:15+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
-  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -17,8 +17,8 @@
    "jupyterlab": "4.7.0"
   },
   "modell": "intfloat/multilingual-e5-large",
-  "run_id": "nb-20261228T021612-05e69e",
-  "notebook_lauf": "nb-20261228T021612-05e69e",
+  "run_id": "nb-20261228T024659-5e86c4",
+  "notebook_lauf": "nb-20261228T024659-5e86c4",
   "kosten_usd": null
  },
  "daten": {

@@ -3,10 +3,10 @@
  "schritt": "8",
  "titel": "Prüfung",
  "herkunft": {
-  "zeit": "2026-12-28T02:18:44+01:00",
+  "zeit": "2026-12-28T02:49:01+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
-  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -20,9 +20,9 @@
    "openai/gpt-6-luna",
    "openai/gpt-6.3-astra"
   ],
-  "run_id": "ca-20261228T011751Z-2bc031ba",
-  "notebook_lauf": "nb-20261228T021612-05e69e",
-  "kosten_usd": 0.512371
+  "run_id": "ca-20261228T014802Z-4e02a11d",
+  "notebook_lauf": "nb-20261228T024659-5e86c4",
+  "kosten_usd": 0.602005
  },
  "daten": {
   "lauf": {
@@ -30,21 +30,29 @@
     "openai/gpt-6-luna",
     "openai/gpt-6.3-astra"
    ],
-   "run_id": "ca-20261228T011751Z-2bc031ba",
-   "kosten_usd": 0.512371
+   "run_id": "ca-20261228T014802Z-4e02a11d",
+   "kosten_usd": 0.602005
   },
   "wer": "Code und zwei KI-Prüfungen",
-  "ki_lief": true,
-  "pruefmodelle": {
-   "Quellenprüfung": [
-    "openai/gpt-6-luna",
-    "openai/gpt-6.3-astra"
+  "ki": [
+   [
+    "Quellenprüfung",
+    [
+     "openai/gpt-6-luna",
+     "openai/gpt-6.3-astra"
+    ],
+    "ran"
    ],
-   "zweite Prüfung": [
-    "openai/gpt-6.3-astra"
+   [
+    "zweite Prüfung",
+    [
+     "openai/gpt-6.3-astra"
+    ],
+    "ran"
    ]
-  },
-  "zusammenfassung": "7 von 15 Aussagen des Modells geprüft und übernommen",
+  ],
+  "hinweis": "Die zweite Prüfung lieferte für 1 von 12 Aussagen kein verwertbares Ergebnis (die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich); sie sind nicht übernommen.",
+  "zusammenfassung": "10 von 17 Aussagen des Modells geprüft und übernommen",
   "zeilen": [
    {
     "index": 0,
@@ -67,11 +75,11 @@
    {
     "index": 2,
     "name": "Aussage 3",
-    "released": false,
+    "released": true,
     "code": "kein Einwand",
-    "source": "hält zurück",
-    "second": "nicht gefragt",
-    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    "source": "bestätigt",
+    "second": "bestätigt",
+    "reason": "von beiden Prüfungen bestätigt"
    },
    {
     "index": 3,
@@ -85,20 +93,20 @@
    {
     "index": 4,
     "name": "Aussage 5",
-    "released": true,
-    "code": "kein Einwand",
-    "source": "bestätigt",
-    "second": "bestätigt",
-    "reason": "von beiden Prüfungen bestätigt"
-   },
-   {
-    "index": 5,
-    "name": "Aussage 6",
     "released": false,
     "code": "kein Einwand",
     "source": "bestätigt",
     "second": "hält zurück",
     "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
+   },
+   {
+    "index": 5,
+    "name": "Aussage 6",
+    "released": true,
+    "code": "kein Einwand",
+    "source": "bestätigt",
+    "second": "bestätigt",
+    "reason": "von beiden Prüfungen bestätigt"
    },
    {
     "index": 6,
@@ -112,6 +120,15 @@
    {
     "index": 7,
     "name": "Aussage 8",
+    "released": false,
+    "code": "kein Einwand",
+    "source": "bestätigt",
+    "second": "hält zurück",
+    "reason": "Die Prüfung der zitierten Textstellen war nicht vollständig erfolgreich"
+   },
+   {
+    "index": 8,
+    "name": "Aussage 9",
     "released": true,
     "code": "kein Einwand",
     "source": "bestätigt",
@@ -119,26 +136,8 @@
     "reason": "von beiden Prüfungen bestätigt"
    },
    {
-    "index": 8,
-    "name": "Aussage 9",
-    "released": false,
-    "code": "hält zurück",
-    "source": "zählt hier nicht",
-    "second": "zählt hier nicht",
-    "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
-   },
-   {
     "index": 9,
     "name": "Aussage 10",
-    "released": false,
-    "code": "kein Einwand",
-    "source": "bestätigt",
-    "second": "hält zurück",
-    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
-   },
-   {
-    "index": 10,
-    "name": "Aussage 11",
     "released": false,
     "code": "kein Einwand",
     "source": "hält zurück",
@@ -146,13 +145,22 @@
     "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
    },
    {
+    "index": 10,
+    "name": "Aussage 11",
+    "released": true,
+    "code": "kein Einwand",
+    "source": "bestätigt",
+    "second": "bestätigt",
+    "reason": "von beiden Prüfungen bestätigt"
+   },
+   {
     "index": 11,
     "name": "Aussage 12",
     "released": false,
-    "code": "hält zurück",
-    "source": "zählt hier nicht",
-    "second": "zählt hier nicht",
-    "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
+    "code": "kein Einwand",
+    "source": "bestätigt",
+    "second": "hält zurück",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
    },
    {
     "index": 12,
@@ -167,14 +175,32 @@
     "index": 13,
     "name": "Aussage 14",
     "released": false,
+    "code": "kein Einwand",
+    "source": "hält zurück",
+    "second": "nicht gefragt",
+    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+   },
+   {
+    "index": 14,
+    "name": "Aussage 15",
+    "released": false,
     "code": "hält zurück",
     "source": "zählt hier nicht",
     "second": "zählt hier nicht",
     "reason": "Die Prüfung konnte die Begründung keiner Position sicher zuordnen"
    },
    {
-    "index": 14,
-    "name": "Aussage 15",
+    "index": 15,
+    "name": "Aussage 16",
+    "released": true,
+    "code": "kein Einwand",
+    "source": "bestätigt",
+    "second": "bestätigt",
+    "reason": "von beiden Prüfungen bestätigt"
+   },
+   {
+    "index": 16,
+    "name": "Aussage 17",
     "released": true,
     "code": "kein Einwand",
     "source": "bestätigt",
