@@ -43,7 +43,7 @@ def table() -> dict[str, str]:
 
 
 def git(*args: str) -> subprocess.CompletedProcess:
-    return subprocess.run(["git", "-C", str(config.REPO), *args], capture_output=True, text=True, check=False)
+    return subprocess.run(["git", "--no-optional-locks", "-C", str(config.REPO), *args], capture_output=True, text=True, check=False)
 
 
 def commit() -> str:
