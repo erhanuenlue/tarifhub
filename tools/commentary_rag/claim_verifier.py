@@ -218,8 +218,11 @@ def load(path: Path = CONFIG) -> dict:
     return config
 
 
-def configured(env: Mapping[str, str], config: Mapping | None = None) -> tuple[list, str | None]:
-    """The judges the switch and the keys in ``env`` select, and why there are none."""
+def configured(
+    env: Mapping[str, str], config: Mapping | None = None, *, client: httpx.Client | None = None
+) -> tuple[list, str | None]:
+    """The judges the switch and the keys in ``env`` select, and why there are none; they ask over
+    ``client``, else over the process's shared one."""
     config = config or load()
     mode = (env.get(SWITCH) or "auto").strip()
     if mode == "off":
@@ -236,7 +239,7 @@ def configured(env: Mapping[str, str], config: Mapping | None = None) -> tuple[l
             raise ValueError(f"{SWITCH}: unknown judge {', '.join(unknown) or '(none named)'}")
         if not any(env.get(by_name[n]["key"]) for n in names):
             return [], "no judge key set"
-    client = shared_client()
+    client = client or shared_client()
     return [build(by_name[n], env.get(by_name[n]["key"]) or None, client) for n in names], None
 
 
