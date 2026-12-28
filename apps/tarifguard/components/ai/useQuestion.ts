@@ -60,7 +60,8 @@ function withoutDraft(run: AgentRunResponse): { title: string; detail: string | 
   const problems = answerProblemsText(run.answer_problems);
   return {
     title: `Keine angenommene Antwort: ${run.outcome}${run.detail ? ` (${run.detail})` : ""}`,
-    detail: "Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet." + (problems ? " " + problems : ""),
+    // where the saving itself failed, the books or the record lack something of this run
+    detail: `Der Lauf ist ${run.outcome === "persistence_error" ? "nicht" : "trotzdem"} vollständig verbucht und aufgezeichnet.` + (problems ? " " + problems : ""),
   };
 }
 

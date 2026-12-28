@@ -1631,6 +1631,7 @@ def _answering() -> dict:
     model = _local_model()
     try:
         _local_sampling(int(os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))), model)
+        _schema_hint()
     except (_Refusal, ValueError):
         return {"route": route, "model": model, "configured": False}
     return {"route": route, "model": model, "configured": True}
@@ -1697,16 +1698,7 @@ def _provider(
         os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
     )
     sampling = _local_sampling(num_ctx, model)
-    # how the answer's form is stated while a tool is offered: "schema" (default), "example" (an
-    # example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"
-    raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
-    hint = {"1": "schema", "0": "off"}.get(raw, raw)
-    if hint not in ("schema", "example", "off"):
-        raise _Refusal(
-            503,
-            "Provider falsch konfiguriert",
-            "TARIFHUB_ANALYST_SCHEMA_HINT is schema, example or 0",
-        )
+    hint = _schema_hint()
     config = generation.Config(model=model)
     free = generation.Pricing(
         input=0,
@@ -1732,6 +1724,20 @@ def _provider(
         **sampling,  # think (None: not sent), max_output, temperature and seed, as sent
     }
     return provider, client, config, books
+
+
+def _schema_hint() -> str:
+    """How the answer's form is stated while a tool is offered: "schema" (default), "example" (an
+    example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"."""
+    raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
+    hint = {"1": "schema", "0": "off"}.get(raw, raw)
+    if hint not in ("schema", "example", "off"):
+        raise _Refusal(
+            503,
+            "Provider falsch konfiguriert",
+            "TARIFHUB_ANALYST_SCHEMA_HINT is schema, example or 0",
+        )
+    return hint
 
 
 # TARIFHUB_ANALYST_THINK: a switch, or a level of the tag (Ollama's /api/show lists its levels)

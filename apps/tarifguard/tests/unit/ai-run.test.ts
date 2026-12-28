@@ -78,7 +78,7 @@ describe("what the model decided", () => {
 
   it("is told only when it searched or wrote; a run that never asked it, or never heard back, says so", () => {
     expect(of(() => {})).toBe("chose");
-    expect(of(without("end_turn"))).toBe("chose"); // it wrote, what it wrote was no valid draft
+    expect(of(without("end_turn"))).toBe("unknown"); // it ended without a draft: what it wrote, if anything, was none
     expect(of(without("max_tokens"))).toBe("unknown");
     expect(of(without(null))).toBe("unknown");
     expect(of(without(null, { calls: [] }))).toBe("not asked");

@@ -89,7 +89,7 @@ weniger Bewegung. Zwei gleichzeitige Läufe sehen nichts voneinander.
 - **Ein Klick auf «Fragen» startet einen Lauf des Modells.** Mit Claude kostet er Geld, mit dem lokalen Modell nur die Prüfung. Die Antwort von Code steht vorher da und braucht keinen.
 - **Solange das Modell noch suchen darf, weiss niemand, ob es sucht oder schreibt.** Dann steht auf der Kachel «liest …».
 - **Die Zahl der Antworten der Prüfmodelle ist keine Zahl von Aussagen:** Eine Antwort kann mehrere Aussagen betreffen. Die Seite nennt darum keine erwartete Gesamtzahl.
-- **Der Fortschritt steht nur im Arbeitsspeicher der API.** Nach einem Neustart oder nach 30 Minuten ist er weg, der Lauf selbst bleibt aufgezeichnet.
+- **Der Fortschritt steht nur im Arbeitsspeicher der API.** Nach einem Neustart oder 30 Minuten nach dem Ende des Laufs ist er weg, der Lauf selbst bleibt aufgezeichnet.
 - **Bei mehr als 20 Aussagen** steht das Bild untereinander wie in einem schmalen Fenster, ohne Linien, und die Seite lässt sich nach unten schieben.
 - **Geprüft wurde in Chromium.** Andere Browser wurden nicht geprüft.
 - **Die Antworten der Live-Läufe liegen nicht im Repository,** nur die Bilder, die Tabelle und die gemeldeten Schritte.

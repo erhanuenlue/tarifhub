@@ -15,6 +15,8 @@ export interface AnswerExcerpt {
   notices: string[];
   /** Whether every approval is there: nothing undecided, void, stale or missing in any part of the answer. */
   approved: boolean;
+  /** Whether code built nothing at all: no value and no statement, only why. */
+  empty: boolean;
 }
 
 /** A role without a sentence although the sheet is decided is no missing approval: there was none to give. */
@@ -41,5 +43,6 @@ export function excerptOf(answer: EvidenceAnswer, asked: string[]): AnswerExcerp
     proof: headline?.approvals.length ? (headline.sources.find((s) => s.kind === "commentary_pdf" && s.mode === "text" && s.page !== null) ?? null) : null,
     notices: Array.from(new Set(notices.map((n) => n.text))),
     approved: statements.length > 0 && sheets && !missing,
+    empty: !statements.length && !values.length,
   };
 }

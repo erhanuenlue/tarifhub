@@ -411,7 +411,7 @@ def test_a_record_is_bounded_in_age_and_number_and_makes_room_with_finished_ones
     registry.open(old).add("done")
     clock.now += run_progress.MAX_AGE_S - 1
     assert registry.view(old) is not None
-    running = registry.open(active)
+    registry.open(active)
     clock.now += 2
     assert registry.view(old) is None  # expired
     assert registry.view(active) is not None
@@ -423,14 +423,30 @@ def test_a_record_is_bounded_in_age_and_number_and_makes_room_with_finished_ones
     assert registry.view(finished) is not None
     registry.open(token())
     assert registry.view(finished) is None and registry.view(active) is not None
-    registry.open(token())
-    assert registry.view(active) is None
-    running.add("call", may_search=True)  # it goes on, unheard
 
+    registry, taken = run_progress.Registry(clock), token()
+    registry.open(taken)
     with pytest.raises(run_progress.TokenTaken):
-        taken = token()
         registry.open(taken)
-        registry.open(taken)
+
+
+def test_a_running_run_keeps_its_token_however_many_follow_and_however_long_it_takes():
+    clock = Clock()
+    registry = run_progress.Registry(clock)
+    first = token()
+    running = registry.open(first)
+    running.add("call", may_search=True)
+
+    unheard = [token() for _ in range(run_progress.MAX_RUNS)]
+    recorders = [registry.open(t) for t in unheard]
+
+    assert recorders[-1] is run_progress.SILENT and registry.view(unheard[-1]) is None  # no room: unheard, not unsafe
+    clock.now += 2 * run_progress.MAX_AGE_S
+    with pytest.raises(run_progress.TokenTaken):  # nobody else writes into the first run's record
+        registry.open(first)
+    assert [s["step"] for s in registry.view(first)["steps"]] == ["call"]
+    running.add("done")
+    assert registry.open(token()).on  # its end makes room
 
 
 def test_a_record_takes_only_its_own_steps_and_none_after_its_end():
@@ -480,6 +496,8 @@ def test_the_access_log_names_no_progress_request():
         ({"TARIFHUB_ANALYST_AGENT_MODEL": "other:1b"}, ("local", "other:1b", True)),
         ({"TARIFHUB_ANALYST_THINK": "perhaps"}, ("local", "qwen3.5:9b-q4_K_M", False)),
         ({"TARIFHUB_ANALYST_NUM_CTX": "many"}, ("local", "qwen3.5:9b-q4_K_M", False)),
+        ({"TARIFHUB_ANALYST_SCHEMA_HINT": "false"}, ("local", "qwen3.5:9b-q4_K_M", False)),
+        ({"TARIFHUB_ANALYST_SCHEMA_HINT": "0"}, ("local", "qwen3.5:9b-q4_K_M", True)),
         ({"TARIFHUB_ANALYST_PROVIDER": "claude"}, ("claude", "claude-opus-5-5", False)),
         ({"TARIFHUB_ANALYST_PROVIDER": "claude", "ANTHROPIC_API_KEY": KEY}, ("claude", "claude-opus-5-5", False)),
         (
@@ -496,7 +514,7 @@ def test_the_access_log_names_no_progress_request():
 def test_health_names_route_and_model_from_the_settings_without_a_key_or_a_call(
     api, monkeypatch, settings, said  # noqa: F811
 ):
-    for name in ("PROVIDER", "AGENT_MODEL", "LOCAL_MODEL", "THINK", "NUM_CTX", "LIMIT_USD"):
+    for name in ("PROVIDER", "AGENT_MODEL", "LOCAL_MODEL", "THINK", "NUM_CTX", "SCHEMA_HINT", "LIMIT_USD"):
         monkeypatch.delenv("TARIFHUB_ANALYST_" + name, raising=False)
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     for name, value in settings.items():

@@ -34,7 +34,8 @@ async function shot(page: Page, name: string) {
   await page.screenshot({ path: path.join(SHOTS, name + ".png") });
 }
 
-test.use({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5 });
+// no trace: a network trace of a failed run would keep the token of its progress
+test.use({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1.5, trace: "off" });
 
 test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the page from the response`, async ({ page }) => {
   test.setTimeout(900_000);

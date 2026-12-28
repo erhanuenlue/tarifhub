@@ -49,7 +49,9 @@ describe("the excerpt of the answer", () => {
       const e = excerptOf(recorded(name), ["4700.00", "1368.00"]);
       expect(e.approved, name).toBe(false);
       expect(e.notices.join(), name).toContain(words);
+      expect(e.empty, name).toBe(name === "stale-comparison"); // the other two still hold what code built for the other position
     }
+    expect(excerpt("empty", "pair-a").empty).toBe(false); // values without an approval are an answer
   });
 });
 

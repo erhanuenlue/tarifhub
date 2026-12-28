@@ -14,7 +14,7 @@ export interface Measurements {
     large: { of: number; fixed: number; agent: number; extended: number };
     page: { same: number; of: number };
   };
-  draft: { statements: number; full: number; notFull: number; noLink: number; models: string[] };
+  draft: { statements: number; full: number; notFull: number; noLink: number; selections: number; models: string[] };
   check: {
     answers: number;
     least: number;

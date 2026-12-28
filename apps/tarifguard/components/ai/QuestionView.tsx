@@ -11,15 +11,16 @@ import { MOST_STATEMENTS, type Pick, Picture } from "@/components/ai/Picture";
 import { type CodeAnswer, type ModelRun, STORED } from "@/components/ai/useQuestion";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
 import { SourceViewer } from "@/components/analyst/SourceViewer";
-import { excerptOf } from "@/lib/ai-answer";
+import { type AnswerExcerpt, excerptOf } from "@/lib/ai-answer";
 import type { Health } from "@/lib/ai-health";
 import { costOf, firstStatement, linesOf, originOf, passagesOf, type RunView, shownWithFound } from "@/lib/ai-run";
 import {
-  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, modelPlace,
+  AGAIN, agentHeadline, askedPositions, checkedHeadline, checkers, checkingHeadline, codeFinds, dollars, draftHeadline, ENOUGH, inWords, modelPlace,
   NONE_LEFT, NOT_RUN, reads, restsOnSearch, searchHeadline, seconds, whoAnswers, WRITING,
 } from "@/lib/ai-words";
 import { type Anchor, type ComparisonInfo, longDate } from "@/lib/analyst";
 import type { Selection, SourceRef } from "@/lib/evidence";
+import { MEASURED } from "@/lib/measurements";
 import rules from "@/lib/model-rules.json";
 import { WHY_PANEL } from "@/lib/why-panel";
 
@@ -40,10 +41,10 @@ const DRAWN_MS = 2000;
 const viewOf = (run: ModelRun): RunView | null => ("view" in run ? run.view : null);
 
 /** What each step's tile says beside its name. */
-function notes(run: ModelRun, answer: CodeAnswer, approved: boolean): Record<StageId, { note: string; state?: Tile["state"] }> {
+function notes(run: ModelRun, answer: CodeAnswer, excerpt: AnswerExcerpt | null): Record<StageId, { note: string; state?: Tile["state"] }> {
   const by = Object.fromEntries(STEPS.map((s) => [s.id, { note: s.by }])) as Record<StageId, { note: string; state?: Tile["state"] }>;
-  if (answer.state === "ready") by.antwort = { note: approved ? "freigegeben" : "nur Werte" };
-  if (answer.state === "failed") by.antwort = { note: "nicht verfügbar" };
+  if (excerpt) by.antwort = { note: excerpt.approved ? "freigegeben" : "nur Werte" };
+  if (answer.state === "failed" || excerpt?.empty) by.antwort = { note: "nicht verfügbar" };
   if (run.state === "none") return by;
   const not = { note: "nicht gelaufen" };
   const view = viewOf(run);
@@ -139,7 +140,7 @@ export function QuestionView({
   }, [run.state]);
 
   const excerpt = useMemo(() => (answer.state === "ready" ? excerptOf(answer.answer, selection.positions) : null), [answer, selection]);
-  const said = notes(run, answer, excerpt?.approved ?? false);
+  const said = notes(run, answer, excerpt);
   const reached = view?.running ? ORDER.indexOf(view.running) : 4;
   const hop = useHop(run, reached);
   const tiles: Tile[] = STEPS.map((s, i) => ({
@@ -430,7 +431,7 @@ function words({ stage, run, view, positions, health, stacked, toMeasured }: {
     lead: (
       <>
         <b className="font-semibold text-navy">Bestanden heisst nicht sicher belegt.</b> Bei einer Kontrolle waren {NOT_FULL} von {WHY_PANEL.pair_b.released} bestandenen
-        Aussagen aus sechs Auswahlen nicht voll belegt.{" "}
+        Aussagen aus {inWords(MEASURED.draft.selections)} Auswahlen nicht voll belegt.{" "}
         <button type="button" className={LINK} onClick={toMeasured} data-testid="to-measured">Zur Messung</button>
       </>
     ),

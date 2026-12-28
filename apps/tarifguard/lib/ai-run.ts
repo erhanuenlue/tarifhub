@@ -183,7 +183,7 @@ export function runFromResponse(run: AgentRunResponse): RunView {
     found: inDocumentOrder(run.passages.filter((p) => p.how === "search").map(read)),
     couldSearch: rounds > 0,
     attempts,
-    chose: run.answer || own.length || run.calls.at(-1)?.stop_reason === "end_turn" ? "chose" : run.calls.length ? "unknown" : "not asked",
+    chose: run.answer || own.length ? "chose" : run.calls.length ? "unknown" : "not asked",
     written: run.answer ? run.verification.statements : null,
     statements: run.answer ? statementsOf(run) : null,
     checkModels: null,

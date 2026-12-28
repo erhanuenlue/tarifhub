@@ -85,7 +85,11 @@ function draft(read: Read): Measurements["draft"] {
   const page = read(PAIR_B);
   const models = ["claude-opus-5-5", "qwen3:4b-instruct-2507-q4_K_M"].filter((m) => page.includes(m));
   if (models.length !== 2) throw new Error("pair B: its two models are not named");
-  return { statements, full, notFull, noLink, models };
+  // chapter 10 names the selections in words, in the row that gives the same count
+  const chosen = only(read(CHAPTER), new RegExp(`^\\| Faithfulness, for sentences a model wrote \\|.*\\| ${full} of ${statements} \\|.*, ([a-z]+) selections of positions,`, "m"), "selections")[1];
+  const selections = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"].indexOf(chosen);
+  if (selections < 1) throw new Error("selections: " + chosen);
+  return { statements, full, notFull, noLink, selections, models };
 }
 
 function check(read: Read): Measurements["check"] {

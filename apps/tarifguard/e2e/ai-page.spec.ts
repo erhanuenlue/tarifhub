@@ -390,6 +390,15 @@ test("a page of the BAG that cannot be drawn says so on «Antwort»", async ({ p
   await expect(page.getByTestId("answer-mark")).toHaveCount(0);
 });
 
+test("a stale comparison gives no values, and its tile says so", async ({ page }) => {
+  await approvals("stale-comparison");
+  await openPage(page);
+  await page.getByTestId("ask").click();
+  await expect(note(page, "antwort")).toHaveText("nicht verfügbar");
+  await expect(page.getByTestId("stage")).toContainText("Vergleich veraltet");
+  await expect(page.getByTestId("answer-value")).toHaveCount(0);
+});
+
 test("the stored run is offered for its own question alone", async ({ page }) => {
   await openPage(page);
   await expect(page.getByTestId("open-stored")).toBeVisible();

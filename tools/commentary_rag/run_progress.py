@@ -214,8 +214,10 @@ class Registry:
         self._lock = threading.Lock()
 
     def open(self, token: str | None) -> Silent:
-        """A new record under ``token``; without one, no recorder. The oldest finished record makes room
-        first, then the oldest of all: a run that lost its record goes on unheard."""
+        """A new record under ``token``; without one, no recorder. The oldest finished record makes room.
+        A run that goes on keeps its record, and with it its token, to its end: else a second run could
+        take the token and tell its steps to the first one's page. While ``MAX_RUNS`` runs go on, a
+        further one goes unheard."""
         if token is None:
             return SILENT
         with self._lock:
@@ -223,7 +225,9 @@ class Registry:
             if token in self._runs:
                 raise TokenTaken
             while len(self._runs) >= MAX_RUNS:
-                over = next((t for t, r in self._runs.items() if r.ended), next(iter(self._runs)))
+                over = next((t for t, r in self._runs.items() if r.ended), None)
+                if over is None:
+                    return SILENT
                 del self._runs[over]
             recorder = self._runs[token] = Recorder(self._clock)
             return recorder
@@ -237,7 +241,7 @@ class Registry:
 
     def _drop_old(self) -> None:
         now = self._clock()
-        for token in [t for t, r in self._runs.items() if now - r.last > MAX_AGE_S]:
+        for token in [t for t, r in self._runs.items() if r.ended and now - r.last > MAX_AGE_S]:
             del self._runs[token]
 
 

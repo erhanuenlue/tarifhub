@@ -141,7 +141,7 @@ function DraftStage() {
   return (
     <>
       <StageHead
-        who={`${d.statements} Aussagen aus sechs Auswahlen, die beide Prüfungen bestanden hatten, am Original nachgelesen am 19. Dezember 2026`}
+        who={`${d.statements} Aussagen aus ${inWords(d.selections)} Auswahlen, die beide Prüfungen bestanden hatten, am Original nachgelesen am 19. Dezember 2026`}
         title="Fast die Hälfte war nicht voll belegt"
       />
       <div className="mt-[26px] grid gap-y-3" data-testid="cells">
