@@ -46,15 +46,15 @@ Measured on 28 December 2026, Windows and Linux on GitHub's runners with an empt
 |---|---|---|
 | the three commands | steps 1 to 5, 9 and 10; 6 to 8 show the stored run | none |
 | [Ollama](https://ollama.com) with `qwen3:4b-instruct-2507-q4_K_M` (2.5 GB) and `qwen3.5:9b-q4_K_M` (6.6 GB) | also 6, 7 and the code's part of 8; a small model reads along in 4 | none |
-| `ANTHROPIC_API_KEY` | also 6, 7 and the code's part of 8, with Claude | about USD @@DRAFT@@ a run |
-| `OPENAI_API_KEY` beside one of the two | also the AI checks of 8 | about USD @@CHECK@@ more |
+| `ANTHROPIC_API_KEY` | also 6, 7 and the code's part of 8, with Claude | about USD 0.15 a run |
+| `OPENAI_API_KEY` beside one of the two | also the AI checks of 8 | about USD 0.50 more for Claude's draft, USD 0.15 for the local model's |
 
 Keys go into the file `.env` that the [project's README](../../README.md) describes; the third command then begins with `uv run --env-file .env`. A step that cannot run or fails says why and shows its stored output, labelled as stored.
 
 ## Where it ran (28 December 2026)
 
 - **macOS 15.8.3, Apple M1 Pro:** everything above, also in Jupyter Lab from a folder whose path holds a space.
-- **Windows Server 2025 and Ubuntu 24.04, x86-64, on GitHub's runners** ([workflow](../../.github/workflows/pipeline-notebook.yml)): command 2; Jupyter Lab, up to a started kernel; all cells without a key and without Ollama, run by `ausfuehren.py`. Passages, comparison key, word ranking and answer equal the stored ones. **No real language model was asked there:** a test sends the project's real route scripted replies instead.
+- **Windows Server 2025 and Ubuntu 26.04, x86-64, on GitHub's runners** ([workflow](../../.github/workflows/pipeline-notebook.yml)): command 2; Jupyter Lab, up to a started kernel; all cells without a key and without Ollama, run by `ausfuehren.py`. Passages, comparison key, word ranking and answer equal the stored ones. **No real language model was asked there:** a test sends the project's real route scripted replies instead.
 - **Not tried:** a Windows laptop, Linux on ARM, WSL 2.
 
 Native Windows lacks file locks (`fcntl`) and cannot open a folder as a file; two project modules need that. On Windows only, [`pipeline.py`](pipeline.py) puts locks inside the notebook's one process in their place. The cost books they protect belong to that process alone, and what is computed does not change.
