@@ -48,7 +48,7 @@ function recorded(page: Page): string[] {
 }
 
 async function ask(page: Page, selection: string, way: "einfach" | "agent") {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("ask")).toBeEnabled();
   await page.getByLabel("Frage").selectOption(selection);
   await page.getByTestId("way-" + way).check();
@@ -69,7 +69,7 @@ async function everything(page: Page): Promise<string> {
 
 test("the simple search is the default and asks no agent", async ({ page }) => {
   const urls = recorded(page);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("way-einfach")).toBeChecked();
   await expect(page.getByTestId("way-agent")).not.toBeChecked();
   await expect(page.getByTestId("search-way")).toContainText(
@@ -183,7 +183,7 @@ for (const width of [1280, 320]) {
     test(`the answer stays where it is read when ${name} arrives, at ${width} px`, async ({ page }) => {
       await page.setViewportSize({ width, height: 720 });
       const go = await held(page, step, status);
-      await page.goto("/change-analyst");
+      await page.goto("/change-analyst/alle-aenderungen");
       await expect(page.getByTestId("picker-list")).toBeVisible();
       await page.getByLabel("Frage").selectOption("pair-a");
       await page.getByTestId("way-" + (step === "agent" ? "agent" : "einfach")).check();
@@ -219,7 +219,7 @@ test("the fixed order is the default, says so and asks no model", async ({ page 
 
 test("asked to order, the page shows the order's origin and facts on the labelled surface", async ({ page }) => {
   const urls = recorded(page);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("ask")).toBeEnabled();
   await page.getByLabel("Frage").selectOption("pair-a");
   await page.getByTestId("order-modell").check();
@@ -243,7 +243,7 @@ test("asked to order, the page shows the order's origin and facts on the labelle
 
 test("an order that changes a sentence is refused, and the sentence is nowhere", async ({ page }) => {
   await evidenceCase({ variant: "test", order: "tampered" });
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("ask")).toBeEnabled();
   await page.getByLabel("Frage").selectOption("pair-a");
   await page.getByTestId("order-modell").check();
@@ -297,7 +297,7 @@ function sourceNumbers() {
 }
 
 test("the product page links the marked comparison page, and its panel gives the source files' numbers", async ({ page }) => {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await page.getByTestId("comparison-link").getByRole("link", { name: "Modell schreibt (Vergleichsweg)" }).click();
   await expect(page).toHaveURL(/\/change-analyst\/vergleichsarm$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Modell schreibt (Vergleichsweg)");

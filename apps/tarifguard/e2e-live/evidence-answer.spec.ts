@@ -68,8 +68,8 @@ for (const selection of [...SELECTIONS, ...KINDS.map((p) => ({ id: p, label: p, 
   test(`LIVE evidence answer: ${selection.label}`, async ({ page }) => {
     const urls: string[] = [];
     page.on("request", (r) => urls.push(new URL(r.url()).pathname));
-    await page.goto("/change-analyst");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Change Analyst");
+    await page.goto("/change-analyst/alle-aenderungen");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alle 174 Änderungen");
     await expect(page.getByTestId("ask")).toBeEnabled({ timeout: 30_000 });
     if (listed) {
       await page.getByTestId("picker-search").fill(selection.id);
@@ -172,7 +172,7 @@ for (const selection of [...SELECTIONS, ...KINDS.map((p) => ({ id: p, label: p, 
 for (const [name, viewport] of [["desktop", DESKTOP], ["phone", PHONE]] as const) {
   test(`LIVE list of changed positions, ${name}: the search for 6299.50 shows its note and opens its files`, async ({ page }) => {
     await page.setViewportSize(viewport);
-    await page.goto("/change-analyst");
+    await page.goto("/change-analyst/alle-aenderungen");
     await expect(page.getByTestId("picker-count")).toHaveText("174 Positionen", { timeout: 30_000 });
     await shot(page, `list-${name}.png`);
     expect(await page.evaluate(sideways)).toEqual([]);

@@ -79,3 +79,48 @@ body {
   background: #fef2f2;
   color: #dc2626;
 }
+
+/* Text of a model on the page /change-analyst: slate, regular, and always beside its German label «KI-Text, kein Abrechnungswert» or
+   «(KI-Text)», which stands in the element itself (docs/brand/README.md, 28 December 2026). The English label above stays everywhere else. */
+.ai-text {
+  color: #475569;
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+
+/* ---- The page /change-analyst: movement ----
+   Every one of them follows a message of the server (lib/run-progress.ts) or a click; none says how much is left. With
+   prefers-reduced-motion nothing moves and nothing is missing. */
+@keyframes ai-march {
+  to { stroke-dashoffset: -15; }
+}
+@keyframes ai-hop {
+  0% { transform: translateX(-10px); opacity: 0; }
+  25%, 75% { opacity: 1; }
+  100% { transform: translateX(30px); opacity: 0; }
+}
+@keyframes ai-come {
+  from { opacity: 0; transform: translateY(6px); }
+}
+@keyframes ai-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ai-slide {
+  from { opacity: 0; transform: translateX(40px); }
+}
+@keyframes ai-grow {
+  from { transform: scaleX(0); }
+}
+.ai-march { stroke-dasharray: 9 6; animation: ai-march 0.9s linear infinite; }
+.ai-hop { animation: ai-hop 0.7s ease-in-out both; }
+.ai-come { animation: ai-come 0.4s both; animation-delay: calc(var(--i, 0) * 0.09s); }
+.ai-draw { stroke-dasharray: 1; animation: ai-draw 0.55s ease-out both; animation-delay: calc(var(--i, 0) * 1ms); }
+.ai-slide { animation: ai-slide 0.25s ease-out both; }
+.ai-grow { transform-origin: left; animation: ai-grow 0.6s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .ai-march, .ai-come, .ai-draw, .ai-slide, .ai-grow { animation: none; }
+  .ai-draw { stroke-dasharray: none; }
+  .ai-hop { display: none; }
+  .ai-page *, .ai-page *::before, .ai-page *::after { transition: none !important; }
+}

@@ -668,11 +668,12 @@ cd apps/tarifguard && ANALYST_E2E_URL=http://127.0.0.1:3000 npx playwright test 
 
 | Route | Answer |
 |---|---|
-| `GET /api/v1/health `, `/editions` | readiness, the manifest's editions and documents with role and SHA-256 |
+| `GET /api/v1/health `, `/editions` | readiness with the route, its model and whether one is configured (from the settings, no call); the manifest's editions and documents with role and SHA-256 |
 | `GET /api/v1/brief?position=…&from=…&to=…` | the brief of ADR-029, the anchors, the run ID and timings |
 | `GET /api/v1/sources/{sha256}` | the original, only while its bytes have the manifest's SHA-256 (else 409 "Quelle weicht ab") |
 | `GET /api/v1/sources/{sha256}/pages/{n}?mode=row|text&find=…` | the page size and the marked boxes; `.../image` the page as PNG |
 | `GET /api/v1/sources/{sha256}/cells?position=…` | the German sheet's row: cell, stored text, TP after the decimal contract |
+| `GET /api/v1/agent-runs/progress/{token}` | what has happened so far in the run whose request carried that UUID as `progress`: steps and times, never a statement, a citation or a verdict; 404 for an unknown one (`run_progress.py`, ADR-030, 28 December 2026) |
 
 Settings (environment, read per request): `TARIFHUB_ANALYST_MANIFEST` (default
 `data/manifests/bag-al.json`), `TARIFHUB_DB_URL`, `TARIFHUB_ANALYST_CACHE` and

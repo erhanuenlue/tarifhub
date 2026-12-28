@@ -107,12 +107,14 @@ import product_evidence
 import product_index
 import reading_notes
 import retrieval
+import run_progress
 import run_question
 import second_check
 import section_reader
 import stored_runs
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
+from tarifhub_ingest.embeddings import embedder
 from tarifhub_ingest.ingestion import manifest as manifest_io
 from tarifhub_ingest.ingestion.edition_comparison import _decimal_text
 from tarifhub_ingest.mappers.tariff_mapper import _to_decimal
@@ -221,6 +223,11 @@ class Health(BaseModel):
     manifest_sha256: str
     editions: list[str]
     warm: bool
+    # what the settings say of the answering model, without a key and without a call: the route (null for
+    # one the API does not know), the model's ID, and whether the route is set up to ask it
+    route: str | None
+    model: str | None
+    configured: bool
 
 
 class Anchor(BaseModel):
@@ -576,6 +583,7 @@ def health() -> Health:
         manifest_sha256=manifest_sha,
         editions=[e.effective_date for e in editions],
         warm=_STATE["briefs"] > 0,
+        **_answering(),
     )
 
 
@@ -1403,6 +1411,8 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
 # --------------------------------------------------------------------------- #
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
+_PROGRESS = run_progress.Registry()  # what the runs a page follows have done so far, in memory alone
+logging.getLogger("uvicorn.access").addFilter(run_progress.NoToken())
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
 # The deadline in seconds. On the comparison page the Claude route may ask a question twice
 # (CLAUDE_EFFORTS below): the deadline is that of one attempt, not of the question (pinned with the
@@ -1445,6 +1455,9 @@ class AgentRunRequest(BaseModel):
     # a comparison the edition import persisted: its briefs (with their reason status) instead of
     # a fresh build, and the search over the passage index revision it was built on
     comparison: str | None = None
+    # a random UUID under which the page follows this run (run_progress.py); in no record, response,
+    # log or trace, and without it nothing is recorded
+    progress: str | None = Field(default=None, pattern=run_progress.TOKEN)
 
 
 class Passage(BaseModel):
@@ -1581,24 +1594,63 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
     return kinds or {"other": 1}
 
 
-def _configured() -> tuple[tuple, tuple, second_check.SecondCheck]:
+def _configured(
+    heard: run_progress.Silent = run_progress.SILENT,
+) -> tuple[tuple, tuple, second_check.SecondCheck]:
     """The provider, the source check's judges (#176) and the second check (#184) in the mode the
     server sets for the provider's route; no request can set it. A wrong switch is refused here,
-    before any model call."""
-    provider = _provider()
+    before any model call. Where the page asked for the run's progress, the provider's client and one
+    wrapper of the checks' shared client report to ``heard``."""
+    provider = _provider(heard) if heard.on else _provider()
+    listening = heard.client(claim_verifier.shared_client)  # nothing without a recorder
     try:
-        judges = claim_verifier.configured(os.environ)
+        judges = claim_verifier.configured(os.environ, **listening)
     except ValueError as exc:
         raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
     try:
-        second = second_check.configured(os.environ, provider[0]["route"])
+        second = second_check.configured(os.environ, provider[0]["route"], **listening)
     except ValueError as exc:
         raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
     return provider, judges, second
 
 
-def _provider() -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
-    """The configured provider, its client, settings and the product books of that route.
+def _answering() -> dict:
+    """The route and model the settings name, and whether the route is set up: for Claude a key and a
+    limit above zero, for the local route settings that can be read. No client is built, nothing is
+    asked and nothing of the key is told."""
+    route = os.environ.get("TARIFHUB_ANALYST_PROVIDER", "local")
+    if route == "claude":
+        try:
+            limit = float(os.environ.get("TARIFHUB_ANALYST_LIMIT_USD", "0") or 0)
+        except ValueError:
+            limit = 0.0
+        ready = bool(os.environ.get("ANTHROPIC_API_KEY")) and limit > 0
+        return {"route": route, "model": generation.MODEL, "configured": ready}
+    if route != "local":
+        return {"route": None, "model": None, "configured": False}
+    model = _local_model()
+    try:
+        _local_sampling(int(os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))), model)
+        _schema_hint()
+    except (_Refusal, ValueError):
+        return {"route": route, "model": model, "configured": False}
+    return {"route": route, "model": model, "configured": True}
+
+
+def _local_model() -> str:
+    """The agent's model on the local route: its own setting, then the local model's setting of before,
+    then the default."""
+    return os.environ.get(
+        "TARIFHUB_ANALYST_AGENT_MODEL",
+        os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.AGENT_DEFAULT_MODEL),
+    )
+
+
+def _provider(
+    heard: run_progress.Silent = run_progress.SILENT,
+) -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
+    """The configured provider, its client, settings and the product books of that route. ``heard``
+    listens to this client's calls, where the page asked for the run's progress.
 
     Each route keeps its own ledger (``analyst-<route>-ledger.jsonl`` in ``TARIFHUB_ANALYST_BOOKS``):
     a ledger pins its limit and is priced by one route's prices, so the free local route and a
@@ -1606,7 +1658,7 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
     """
     folder = Path(os.environ.get("TARIFHUB_ANALYST_BOOKS", str(runs_dir() / "books")))
     route = os.environ.get("TARIFHUB_ANALYST_PROVIDER", "local")
-    wrap = trace.TracingTransport if trace.tracer() is not None else None
+    wrap = heard.listening(trace.TracingTransport if trace.tracer() is not None else None)
     if route == "claude":
         key = os.environ.get("ANTHROPIC_API_KEY")
         limit = float(os.environ.get("TARIFHUB_ANALYST_LIMIT_USD", "0") or 0)
@@ -1641,25 +1693,12 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
             503, "Provider unbekannt", "TARIFHUB_ANALYST_PROVIDER is local or claude"
         )
     url = os.environ.get("TARIFHUB_ANALYST_OLLAMA", "http://127.0.0.1:11434")
-    # the agent's model: its own setting, then the local model's setting of before, then the default
-    model = os.environ.get(
-        "TARIFHUB_ANALYST_AGENT_MODEL",
-        os.environ.get("TARIFHUB_ANALYST_LOCAL_MODEL", local_provider.AGENT_DEFAULT_MODEL),
-    )
+    model = _local_model()
     num_ctx = int(
         os.environ.get("TARIFHUB_ANALYST_NUM_CTX", str(local_provider.NUM_CTX))
     )
     sampling = _local_sampling(num_ctx, model)
-    # how the answer's form is stated while a tool is offered: "schema" (default), "example" (an
-    # example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"
-    raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
-    hint = {"1": "schema", "0": "off"}.get(raw, raw)
-    if hint not in ("schema", "example", "off"):
-        raise _Refusal(
-            503,
-            "Provider falsch konfiguriert",
-            "TARIFHUB_ANALYST_SCHEMA_HINT is schema, example or 0",
-        )
+    hint = _schema_hint()
     config = generation.Config(model=model)
     free = generation.Pricing(
         input=0,
@@ -1685,6 +1724,20 @@ def _provider() -> tuple[dict, object, generation.Config, evidence_agent.Product
         **sampling,  # think (None: not sent), max_output, temperature and seed, as sent
     }
     return provider, client, config, books
+
+
+def _schema_hint() -> str:
+    """How the answer's form is stated while a tool is offered: "schema" (default), "example" (an
+    example object instead of the schema; measured on 2026-12-02, see the evidence page) or "0"."""
+    raw = os.environ.get("TARIFHUB_ANALYST_SCHEMA_HINT", "schema")
+    hint = {"1": "schema", "0": "off"}.get(raw, raw)
+    if hint not in ("schema", "example", "off"):
+        raise _Refusal(
+            503,
+            "Provider falsch konfiguriert",
+            "TARIFHUB_ANALYST_SCHEMA_HINT is schema, example or 0",
+        )
+    return hint
 
 
 # TARIFHUB_ANALYST_THINK: a switch, or a level of the tag (Ollama's /api/show lists its levels)
@@ -1773,12 +1826,19 @@ def agent_run(body: AgentRunRequest) -> FreshAgentRun:
     answer, book every call in the product books, record the run under its own run ID; one trace
     per run, its root span named by the run ID."""
     run_id = new_run_id()
-    with trace.span(
-        "analyst.agent_run",
-        "AGENT",
-        **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
-    ) as root:
-        response, raw = _agent_run(body, run_id)
+    try:
+        heard = _PROGRESS.open(body.progress)
+    except run_progress.TokenTaken:
+        raise _Refusal(409, "Lauf verweigert", "this progress token names another run") from None
+    with (
+        run_progress.ending(heard, _failure_code),
+        trace.span(
+            "analyst.agent_run",
+            "AGENT",
+            **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
+        ) as root,
+    ):
+        response, raw = _agent_run(body, run_id, heard)
         trace.annotate(
             root,
             **{
@@ -1802,6 +1862,48 @@ def agent_run(body: AgentRunRequest) -> FreshAgentRun:
             },
         )
     return response
+
+
+def _failure_code(error: BaseException) -> str:
+    """The code of a run that ended in an error: the refusal's status, never its text."""
+    status = 503 if isinstance(error, holdout.HoldoutError) else getattr(error, "status", None)
+    return f"refused_{status}" if isinstance(error, _Refusal | holdout.HoldoutError) else "error"
+
+
+class ProgressStep(BaseModel):
+    """One step of a run with its time since the start; the other fields are the step's own
+    (run_progress.STEPS)."""
+
+    model_config = {"extra": "allow"}
+    step: Literal[tuple(run_progress.STEPS)]
+    at_ms: int
+
+
+class ProgressResponse(BaseModel):
+    """What a run has done so far."""
+
+    elapsed_ms: int
+    steps: list[ProgressStep]
+
+
+@app.get(
+    run_progress.ADDRESS + "/{token}",
+    response_model=ProgressResponse,
+    summary="What the agent run that sent this token has done so far",
+    responses={404: {"model": Problem}},
+)
+async def agent_run_progress(token: str) -> JSONResponse:
+    """The steps of the run so far (run_progress.STEPS), from memory: no statement, nothing one cites,
+    no verdict, no probability and no expected total. An unknown or expired token is a 404 that does
+    not repeat it."""
+    found = _PROGRESS.view(token)
+    if found is None:
+        body = Problem(
+            title="Lauf unbekannt", status=404, detail="no run in memory under this token",
+            instance=run_progress.ADDRESS,
+        )
+        return JSONResponse(body.model_dump(), status_code=404, media_type="application/problem+json")
+    return JSONResponse(found, headers={"cache-control": "no-store"})
 
 
 def _searches_by_attempt(response: AgentRunResponse) -> list[int]:
@@ -1830,10 +1932,16 @@ def _stop_condition(response: AgentRunResponse) -> str:
     )
 
 
+def _search_model_ready() -> bool:
+    """Whether the search model is in this process already. It is not loaded for the answer."""
+    return bool(embedder._cached_embedder.cache_info().currsize)
+
+
 def _agent_run(
-    body: AgentRunRequest, run_id: str
+    body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT
 ) -> tuple[FreshAgentRun, evidence_agent.CaseResult]:
-    """The response behind the release gate, and the loop's own result for the trace."""
+    """The response behind the release gate, and the loop's own result for the trace. ``heard`` is told
+    each step where the page asked for the run's progress; it decides nothing."""
     started = time.perf_counter()
     created = datetime.now(UTC).isoformat(timespec="seconds")
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
@@ -1874,9 +1982,9 @@ def _agent_run(
         positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
-        configured = _configured()
+        configured = _configured(heard)
     else:
-        configured = _configured()  # a fresh brief runs the e5 model: a wrong switch is refused first
+        configured = _configured(heard)  # a fresh brief runs the e5 model: a wrong switch is refused first
         quotes = []
         try:
             with (
@@ -1908,7 +2016,9 @@ def _agent_run(
         }
     (provider, client, config, books), (judges, unjudged), second = configured
     index = None
-    with _AGENT_LOCK:
+    with run_progress.one_at_a_time(_AGENT_LOCK, heard):
+        if heard.on and not _search_model_ready():
+            heard.add("loading")
         with _E5_LOCK:
             loaded = _loaded(approved, split_lock.permitted(dates))
             try:
@@ -2029,7 +2139,10 @@ def _agent_run(
             trace.annotate(
                 followed, **{"output.value": [f.position for f in follow_ups]}
             )
+        for f in follow_ups:
+            heard.add("code_search", position=f.position, passages=list(f.added))
         initial = select(follow_ups, ranked)
+        heard.add("start", passages=run_progress.passages(initial, records))
         supplied = tuple(records[pid] for pid, _ in initial)
         facts = product_evidence.facts(
             positions,
@@ -2064,9 +2177,12 @@ def _agent_run(
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
                 attempt = config if effort is None else replace(config, effort=effort)
+                if attempts:
+                    heard.add("again")
                 with (
                     _comparison_hold(books, provider["route"], case, attempt) as steps,
                     trace.searches(evidence_search, attempt=len(attempts) + 1),
+                    heard.searches(evidence_search, records),
                 ):
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
@@ -2098,6 +2214,11 @@ def _agent_run(
     if empty:
         outcome, detail = EMPTY_ANSWER
         result = replace(result, outcome=outcome, status=None, detail=detail, answer=None)
+    if result.answer is not None:
+        heard.add("written", statements=len(result.answer["claims"]))
+        heard.add("checking", models=_check_models(judges, second))
+    else:
+        heard.add("failed", code=result.outcome)
     given = dict(initial)
     found = [p for p in result.record.get("supplied", []) if p not in given]
     # the release gate: the code checks, the judges against the verbatim passages, the number guard
@@ -2306,6 +2427,15 @@ def _agent_run(
         encoding="utf-8",
     )
     return response, result
+
+
+def _check_models(judges: Sequence, second: second_check.SecondCheck) -> int:
+    """How many different models can be asked about a statement: a judge or the second check without its
+    key asks none."""
+    models = {j.model for j in judges if getattr(j, "_key", "a judge that needs none")}
+    if second.mode != "baseline" and getattr(second.ask, "key", None):
+        models.add(second.about["model"])
+    return len({claim_verifier._bare(m) for m in models})
 
 
 def _search_terms(arguments: object) -> dict | None:

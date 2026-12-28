@@ -8,6 +8,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 
+import { LIVE_RUNS, liveRun } from "./mock-live.mjs";
+
 const PORT = Number(process.env.MOCK_ANALYST_PORT) || 8798;
 const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json", import.meta.url), "utf8"));
 // The edition import (ADR-035): a job, a comparison and four position briefs (4700.00, 1368.00,
@@ -75,8 +77,8 @@ const EVIDENCE = Object.fromEntries(
     .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, EVIDENCE_DIR), "utf8"))]),
 );
 // The stored runs of 20 December 2026 as the real API serves them (tools/commentary_rag/stored_runs.py
-// fixture; test_stored_runs.py fails when they differ): the list of the twelve runs and three runs
-// the offline journey opens (P04, P05, V01). Served as they are: their labels are the API's.
+// fixture; test_stored_runs.py fails when they differ): the list of the twelve runs and four runs
+// the offline journeys open (P04, P05, V01, V02). Served as they are: their labels are the API's.
 const STORED_DIR = new URL("./fixtures/stored-runs/", import.meta.url);
 const STORED = Object.fromEntries(
   readdirSync(STORED_DIR)
@@ -182,7 +184,26 @@ const state = {
   // the evidence case the tests set (PUT /api/v1/mock/evidence-case): its variant, a delay of the
   // search, a problem in place of an answer, and the agent-runs route answering a status of its own
   evidence: null, answers: new Map(), answerSeq: 0,
+  // a scripted run the tests set (PUT /api/v1/mock/live-run): while one is set, the mock answers as a configured API does
+  live: null, runs: new Map(),
 };
+/** The runs of the switch: each POST plays the script once, a step every `stepMs`, or by hand (PUT /api/v1/mock/live-step). */
+function startLive(req, res, body) {
+  const { name, stepMs } = state.live;
+  const { steps, response, problem: refused, silent } = liveRun(name, STORED.V02);
+  const run = { steps, told: [], silent, from: Date.now() };
+  if (typeof body.progress === "string") state.runs.set(body.progress, run);
+  run.next = () => {
+    if (run.told.length >= steps.length) return;
+    run.told.push({ at_ms: Date.now() - run.from, ...steps[run.told.length] });
+    if (run.told.length < steps.length) return stepMs ? setTimeout(run.next, stepMs) : undefined;
+    if (refused) return problem(res, refused.status, refused.title, refused.detail);
+    // the end the page waits for: this run, asked now, for the positions it was asked about
+    send(res, 200, { ...response, created_at: new Date(run.from).toISOString(), elapsed_ms: Date.now() - run.from, provider: { ...response.provider, ...state.live?.provider } });
+  };
+  state.current = run;
+  if (stepMs) setTimeout(run.next, stepMs);
+}
 // "Erneut importieren" after the first import: the second job builds a new derivation under a new
 // key (without 1474.10, so a position the new comparison lacks is closed), and the first
 // comparison is listed as built by an earlier one (current: false); every later job changes nothing.
@@ -234,13 +255,16 @@ const NEW = () => built(NEW_VIEW.comparison, 2);
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
 const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
 // The page image stand-in: a page-sized SVG that says it is the mock's, not a picture of the
-// original (issue #136). The console shows it in an <img>, as it shows the real API's PNG.
+// original (issue #136). The console shows it in an <img>, as it shows the real API's PNG. Every line
+// says it again: /change-analyst shows a strip of the page alone.
+const MOCK_LINES = Array.from({ length: 54 }, (_, i) => 48 + i * 14).filter((y) => y < 364 || y > 456)
+  .map((y) => `<text x="83" y="${y}" font-family="Inter, sans-serif" font-size="10" fill="#475569">Mock-Seitenbild, kein Bild des Originals</text>`).join("");
 const pageImage = (page) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">` +
   `<rect width="595" height="842" fill="#ffffff" stroke="#E2E8F0" stroke-width="2"/>` +
   `<text x="297.5" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" fill="#0C4A6E">Mock-Seitenbild</text>` +
   `<text x="297.5" y="440" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#475569">Seite ${Number(page)}: kein Bild des Originals</text>` +
-  `</svg>`;
+  MOCK_LINES + `</svg>`;
 
 function send(res, status, body, type = "application/json") {
   res.writeHead(status, { "content-type": type });
@@ -490,6 +514,28 @@ createServer((req, res) => {
       send(res, 204, "");
     });
   }
+  // Not calls of the real API, and none the console forwards: {"run": "<name of tests/mock-live.mjs>" | null, "step_ms": n (0: by
+  // hand), "route": "claude" | "local"} makes the mock behave like a configured API, and live-step moves the run on by hand.
+  if (req.method === "PUT" && url.pathname === "/api/v1/mock/live-run") {
+    return readBody(req, (body) => {
+      const name = body?.run ?? null;
+      if (name !== null && !LIVE_RUNS.includes(name)) return problem(res, 404, "Kein Mock-Fall", String(name));
+      const provider = body?.route === "local" ? { route: "local", model: "qwen3.5:9b-q4_K_M" } : { route: "claude", model: "claude-opus-5-5" };
+      state.live = name === null ? null : { name, stepMs: Number.isInteger(body.step_ms) ? body.step_ms : 300, provider, configured: body.configured !== false };
+      state.current = null;
+      send(res, 204, "");
+    });
+  }
+  if (req.method === "PUT" && url.pathname === "/api/v1/mock/live-step") {
+    state.current?.next();
+    return send(res, 200, { step: state.current?.told.at(-1)?.step ?? null, left: state.current ? state.current.steps.length - state.current.told.length : 0 });
+  }
+  if (req.method === "GET" && url.pathname.startsWith("/api/v1/agent-runs/progress/")) {
+    const run = state.runs.get(url.pathname.split("/").pop());
+    if (!run || run.silent) return problem(res, 404, "Lauf unbekannt", "no run in memory under this token");
+    return send(res, 200, { elapsed_ms: Date.now() - run.from, steps: run.told });
+  }
+  if (req.method === "POST" && url.pathname === "/api/v1/agent-runs" && state.live) return readBody(req, (body) => startLive(req, res, body ?? {}));
   if (req.method === "POST" && url.pathname === "/api/v1/agent-runs" && state.evidence?.agentRuns) {
     return problem(res, state.evidence.agentRuns, "Agent nicht verfügbar", "the mock's agent-runs route is switched off");
   }
@@ -553,6 +599,7 @@ createServer((req, res) => {
   const parts = url.pathname.replace(/^\/api\/v1\//, "").split("/");
   // mock: the signal that this is the mock, not the real API (which never sends it). The console
   // shows its mock notice on it (issue #136).
+  if (parts[0] === "health" && state.live) return send(res, 200, { status: "ok", api_version: "1", warm: true, ...state.live.provider, configured: state.live.configured });
   if (parts[0] === "health") return send(res, 200, { status: "ok", api_version: "1", warm: true, mock: true });
   if (parts[0] === "editions") return send(res, 200, state.imports ? IMPORT.editions_after : IMPORT.editions_before);
   if (parts[0] === "stored-runs") {

@@ -1,0 +1,202 @@
+{
+ "sources": [
+  {
+   "path": "docs/evidence/2026-12-25-search-questions/results.json",
+   "sha256": "2199d5f2b60fbe34e821ab29fdff2e8669b9c898858a092817de94acf1a511ff"
+  },
+  {
+   "path": "docs/evidence/2026-12-25-search-questions/README.md",
+   "sha256": "8ff368e36499121a17ee18b8210f178411b7030b6e3f4ca0cc23f1900154543b"
+  },
+  {
+   "path": "docs/evidence/2026-11-21-phase3-E-comparison.md",
+   "sha256": "c43a7030ed4177017125b4c46091f5a8515d971b353a7d020026a29d795db6ec"
+  },
+  {
+   "path": "docs/evidence/2026-12-21-search-ways/README.md",
+   "sha256": "879f1b8c8ba9240a0e049d38ab289f50c7e21e2fa9f83089733f22fa10cf8faa"
+  },
+  {
+   "path": "docs/evidence/2026-12-18-pair-b.md",
+   "sha256": "a36c2c7c7980485c339e02e1e8c196f1f8e5527159e38f09c7fc1337d5b2ef22"
+  },
+  {
+   "path": "docs/evidence/2026-12-11-z4-primary-run.md",
+   "sha256": "01eda7bff4e5a2973c56849ca2bf17a6a4561addb754a4120540ef15ae94a18a"
+  },
+  {
+   "path": "docs/evidence/2026-12-26-second-rating/summen.json",
+   "sha256": "c753869ac71716803f194b1fb250793e2005df9ad1869f3b6431b861ab335e53"
+  },
+  {
+   "path": "docs/evidence/2026-12-25-causal-judges.md",
+   "sha256": "f03e0606621640b5cfae80690b823404daa93ef6cc4084de6f4cfdabd28c492d"
+  },
+  {
+   "path": "docs/evidence/2026-12-26-product-answers/round-1/export.json",
+   "sha256": "5e1c22e2f2592334fb19846c3dcb3218ab0ded2a93528f11ac9c6a2e51c57f75"
+  },
+  {
+   "path": "docs/evidence/2026-12-26-product-answers/round-2/export.json",
+   "sha256": "9e7f881bb60efd6d922b651b171e9d751f6477d88b24d59406bd796bf98c42ec"
+  },
+  {
+   "path": "docs/evidence/2026-12-26-product-answers/round-3/export.json",
+   "sha256": "02e51b6de0628ce047b4aa5f39e4dc8429850aa07e39119182afb2807113acea"
+  },
+  {
+   "path": "docs/evidence/2026-12-23-z3-dataset-v2.md",
+   "sha256": "37cb1dd26be283dd1a47bb166ecb8c3b32a694e505944744850a226385f6d8d8"
+  },
+  {
+   "path": "docs/evidence/human-ratings.md",
+   "sha256": null
+  },
+  {
+   "path": "docs/architecture/10-quality-and-evaluation.md",
+   "sha256": null
+  }
+ ],
+ "search": {
+  "of": 76,
+  "words": 68,
+  "ours": 73,
+  "reranked": 74
+ },
+ "agent": {
+  "small": {
+   "evidenceCases": 4,
+   "evidenceOf": 13,
+   "evidence": [
+    7,
+    11,
+    13
+   ],
+   "cases": 5,
+   "solved": [
+    3,
+    4,
+    5
+   ]
+  },
+  "large": {
+   "of": 19,
+   "fixed": 18,
+   "agent": 18,
+   "extended": 18
+  },
+  "page": {
+   "same": 36,
+   "of": 36
+  }
+ },
+ "draft": {
+  "statements": 71,
+  "full": 36,
+  "notFull": 35,
+  "noLink": 33,
+  "selections": 6,
+  "models": [
+   "claude-opus-5-5",
+   "qwen3:4b-instruct-2507-q4_K_M"
+  ]
+ },
+ "check": {
+  "answers": 20,
+  "least": 0.6,
+  "judges": [
+   {
+    "model": "gpt-6.2-astra",
+    "kappa": 0.69,
+    "meets": true
+   },
+   {
+    "model": "gemini-4-carbon",
+    "kappa": 0.41,
+    "meets": false
+   },
+   {
+    "model": "jev-1.14.0",
+    "kappa": 0.26,
+    "meets": false
+   },
+   {
+    "model": "gpt-6-luna",
+    "kappa": 0.13,
+    "meets": false
+   }
+  ],
+  "specialist": {
+   "model": "gpt-6.2-astra",
+   "kappa": 0.36
+  },
+  "claude": {
+   "answers": 40,
+   "author": [
+    29,
+    6,
+    5
+   ],
+   "specialist": [
+    21,
+    9,
+    10
+   ]
+  },
+  "statements": {
+   "falseOnes": 40,
+   "falseThrough": 0,
+   "trueOnes": 11,
+   "trueHeld": 2,
+   "passes": 3,
+   "models": [
+    "gpt-6-luna",
+    "gpt-6.3-astra"
+   ]
+  },
+  "alone": {
+   "model": "gpt-6.3-astra",
+   "passes": 2,
+   "of": 3,
+   "text": "«Die Erhöhung von 1368.00 wird damit begründet, dass Neugeborene häufig noch keinen Vornamen haben, was zu Rückfragen führt.»"
+  }
+ },
+ "answer": {
+  "first": [
+   12,
+   20
+  ],
+  "again": [
+   15,
+   20
+  ],
+  "fresh": [
+   0,
+   5
+  ],
+  "third": [
+   18,
+   18
+  ],
+  "wrongInFirst": 1
+ },
+ "training": {
+  "of": 17,
+  "runs": [
+   [
+    2,
+    0
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    1,
+    10
+   ]
+  ],
+  "untrained": 0,
+  "untrainedForgiven": 4
+ }
+}

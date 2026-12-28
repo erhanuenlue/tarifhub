@@ -58,7 +58,7 @@ const WHOLE = {
 };
 
 async function evidenceAnswer(page: Page): Promise<Locator> {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("ask")).toBeEnabled();
   await page.getByLabel("Frage").selectOption("pair-a");
   await page.getByTestId("ask").click();

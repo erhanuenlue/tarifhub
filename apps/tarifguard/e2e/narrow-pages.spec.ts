@@ -82,13 +82,13 @@ for (const width of WIDTHS) {
 
     test("the evidence answer and the stored runs are no wider than the window", async ({ page }) => {
       await withImports(1);
-      await page.goto("/change-analyst");
+      await page.goto("/change-analyst/alle-aenderungen");
       await expect(page.getByTestId("ask")).toBeEnabled();
       await page.getByLabel("Frage").selectOption("pair-a");
       await page.getByTestId("ask").click();
       await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done", { timeout: 15_000 });
       await expect(page.locator('[data-kind="check"]')).toHaveCount(3);
-      await expectNoWiderThanTheWindow(page, "/change-analyst with the answer to pair-a", width);
+      await expectNoWiderThanTheWindow(page, "/change-analyst/alle-aenderungen with the answer to pair-a", width);
 
       await page.goto("/change-analyst/gespeichert");
       await expect(page.getByText("P01").first()).toBeVisible();

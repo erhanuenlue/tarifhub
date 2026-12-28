@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 
-import { MockNotice } from "@/components/MockNotice";
-import { NavBar } from "@/components/NavBar";
+import { Shell } from "@/components/Shell";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -15,9 +14,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        <NavBar />
-        <MockNotice />
-        <main className="mx-auto max-w-5xl px-4 py-8">{children}</main>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );
