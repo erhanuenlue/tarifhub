@@ -15,9 +15,13 @@ import html
 import json
 import os
 import re
+import shlex
+import socket
 import subprocess
 import sys
 import threading
+import time
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
@@ -171,6 +175,16 @@ def test_a_refused_key_is_said_in_plain_words():
         p.answered(Response)
 
 
+def test_the_pinned_pdftotext_comes_before_any_other(tmp_path, monkeypatch):
+    (tmp_path / "env/bin").mkdir(parents=True)
+    (tmp_path / "env/bin/pdftotext").write_text("", encoding="utf-8")
+    monkeypatch.setattr(p, "POPPLER", tmp_path)
+    before = os.environ["PATH"]
+    p.pinned_poppler_first()
+    p.pinned_poppler_first()
+    assert os.environ["PATH"] == str(tmp_path / "env/bin") + os.pathsep + before
+
+
 # --- what native Windows lacks -------------------------------------------------------------------------
 
 
@@ -274,6 +288,14 @@ def test_the_stored_outputs_and_the_notebook_come_from_this_code():
     assert claude.pop() in outputs
 
 
+@pytest.mark.parametrize("name", sorted(STORED))
+def test_every_stored_output_can_be_shown(name, shown, monkeypatch):
+    monkeypatch.setattr(p, "png", lambda data, width, words: shown.append(words))
+    way = "local" if name.endswith("-lokal.json") else "claude"
+    p.stored(STORED[name]["schritt"], way).show()
+    assert shown and all(shown)
+
+
 @pytest.mark.parametrize(("ending", "model"), [("", "claude-opus-5-5"), ("-lokal", p.AGENT_MODEL)])
 def test_steps_6_to_8_are_one_run_under_its_own_model(ending, model):
     six, seven, eight = (STORED[f"schritt-0{n}{ending}.json"] for n in (6, 7, 8))
@@ -370,15 +392,57 @@ def test_the_readme_the_helpers_and_the_workflow_give_the_same_commands():
     assert re.search(r"^permissions:\n  contents: read\n", WORKFLOW, re.MULTILINE) and "secrets." not in WORKFLOW
 
 
+# --- Jupyter Lab ---------------------------------------------------------------------------------------
+
+
+def test_jupyter_lab_serves_the_notebook_and_starts_its_kernel(tmp_path):
+    """The README's third command on this system, without a browser: the server answers, finds the notebook and
+    starts a kernel for it. What the cells do is ausfuehren.py's part."""
+    with socket.socket() as free:
+        free.bind(("127.0.0.1", 0))
+        port = free.getsockname()[1]
+    given = [*shlex.split(p.START)[-3:], "--no-browser", "--port", str(port), "--ServerApp.port_retries=0", "--IdentityProvider.token=nur-hier"]
+    env = os.environ | {"JUPYTER_CONFIG_DIR": str(tmp_path / "config"), "JUPYTER_RUNTIME_DIR": str(tmp_path / "runtime")}
+    log = (tmp_path / "lab.log").open("w+", encoding="utf-8")
+    server = subprocess.Popen([sys.executable, "-m", *given], cwd=p.ROOT, env=env, stdout=log, stderr=log)
+
+    def ask(method: str, path: str, body: dict | None = None) -> tuple[int, bytes]:
+        data = json.dumps(body).encode() if body is not None else None
+        request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=data, method=method, headers={"Authorization": "token nur-hier"})
+        with urllib.request.urlopen(request, timeout=10) as answer:
+            return answer.status, answer.read()
+
+    try:
+        for _ in range(120):
+            assert server.poll() is None, (log.seek(0), log.read()[-1500:])[1]
+            try:
+                status, _ = ask("GET", "/api/status")
+                break
+            except OSError:
+                time.sleep(0.5)
+        else:
+            pytest.fail("Jupyter Lab did not answer within a minute")
+        notebook = "TarifHub_AI_Pipeline.ipynb"  # Jupyter takes the folder of the named file as its root
+        assert json.loads(ask("GET", f"/api/contents/{notebook}?content=0")[1])["type"] == "notebook"
+        assert ask("GET", f"/lab/tree/{notebook}")[0] == 200
+        status, started = ask("POST", "/api/kernels", {"name": "python3", "path": notebook})
+        assert status == 201
+        assert ask("DELETE", f"/api/kernels/{json.loads(started)['id']}")[0] == 204
+        ask("POST", "/api/shutdown")
+        server.wait(timeout=30)
+    finally:
+        if server.poll() is None:
+            server.kill()
+        log.close()
+
+
 # --- the real route with a scripted provider -----------------------------------------------------------
 
 
 def _parts_or_skip() -> None:
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")  # before anything imports huggingface_hub
     sys.path.insert(0, str(p.TOOLS))
-    pinned = p.poppler_folder()
-    if pinned is not None:
-        os.environ["PATH"] = str(pinned) + os.pathsep + os.environ["PATH"]
+    p.pinned_poppler_first()
     have, want = p.originals()
     lacking = [n for n, there in (("pdftotext", p.pdftotext_version()), ("the originals", have == want), ("the search model", p.e5_present())) if not there]
     if lacking:

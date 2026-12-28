@@ -159,9 +159,7 @@ def start(way: str = "auto") -> None:
     settings(folder)
     if str(TOOLS) not in sys.path:
         sys.path.insert(0, str(TOOLS))
-    pinned = poppler_folder()
-    if pinned is not None and str(pinned) not in os.environ.get("PATH", "").split(os.pathsep):
-        os.environ["PATH"] = str(pinned) + os.pathsep + os.environ.get("PATH", "")
+    pinned_poppler_first()
     if os.name == "nt":
         replace_for_windows()
     STATE.way, STATE.folder, STATE.results = WAYS[way], folder, {}
@@ -214,6 +212,13 @@ def poppler_folder() -> Path | None:
         if found.is_file():
             return found.parent
     return None
+
+
+def pinned_poppler_first() -> None:
+    """Let this process find that pdftotext before any other one (Git for Windows brings one of its own)."""
+    folder, paths = poppler_folder(), os.environ.get("PATH", "").split(os.pathsep)
+    if folder is not None and paths[0] != str(folder):
+        os.environ["PATH"] = os.pathsep.join([str(folder), *paths])
 
 
 # --- what native Windows lacks -------------------------------------------------------------------------
@@ -631,7 +636,7 @@ _BY_SECOND = ("judge_partly", "judge_unsupported", "judge_quote_invalid", "judge
 _NOT_RUN = ("no_key", "switched_off", "not_configured", "no_judge_answered")
 CHECKS = {
     **dict.fromkeys(_BY_CODE_FIRST, (_NO, _NOT_ASKED, _NOT_ASKED)),
-    **dict.fromkeys(_BY_CODE_LATER, (_NO, "nicht entscheidend", "nicht entscheidend")),
+    **dict.fromkeys(_BY_CODE_LATER, (_NO, "zählt hier nicht", "zählt hier nicht")),
     **dict.fromkeys(_BY_SOURCE, (_ASKED, _NO, _NOT_ASKED)),
     **dict.fromkeys(_BY_SECOND, (_ASKED, _PASSED, _NO)),
     **dict.fromkeys(_NOT_RUN, ("nicht bestätigt", "lief nicht", _NOT_ASKED)),
@@ -666,6 +671,9 @@ def statements(run: Mapping) -> list[dict]:
 # by a colour alone. The colours are those of docs/brand/tokens.css.
 
 NAVY, SKY, SLATE, LINE, GROUND = "#0C4A6E", "#0EA5E9", "#475569", "#E2E8F0", "#F8FAFC"
+
+
+_PASSAGE_ID = re.compile(r"\d{4}-\d\d-\d\d/p\d+/s[\d.]+/\w+")
 
 
 class Frozen(str):
@@ -734,6 +742,8 @@ def cell(value) -> str:
     text = html.escape(str(value)).replace("\n", "<br>")
     if isinstance(value, Frozen):
         return f'<code style="color:{NAVY};font-weight:600">{text}</code>'
+    if _PASSAGE_ID.fullmatch(text):
+        return f'<span style="white-space:nowrap">{text}</span>'
     if isinstance(value, ByModel):
         return f'<span style="color:{SLATE}"><em>{text}</em></span>'
     return text
@@ -759,7 +769,7 @@ def text(title: str, content: str, *, by_model: bool = False) -> None:
     name = f"{title} (Text der KI)" if by_model else title
     emit(
         f"<p><strong>{html.escape(name)}</strong></p>"
-        f'<pre style="white-space:pre-wrap;background:{GROUND};border:1px solid {LINE};padding:8px 12px">{html.escape(content)}</pre>',
+        f'<pre style="white-space:pre-wrap;word-break:normal;background:{GROUND};border:1px solid {LINE};padding:8px 12px">{html.escape(content)}</pre>',
         f"{name}\n{content}",
     )
 
@@ -930,6 +940,7 @@ _WHY = {
     "followup": "Code: eigene Nachsuche nach der Position",
     "initial": "aus der Rangliste der Suche",
 }
+_TIMES = {1: "einmal", 2: "zweimal"}
 
 
 def _view_agent(result: Result) -> None:
@@ -953,10 +964,15 @@ def _view_agent(result: Result) -> None:
         )
     by_code = sum(how != "initial" for _, _, how, *_ in data["start"])
     did = (
-        f"entschied, {len(searches)}-mal selbst zu suchen; dazu kamen {sum(len(s['neu']) for s in searches)} Passagen"
+        f"entschied, {_TIMES.get(len(searches), f'{len(searches)}-mal')} selbst zu suchen; dazu kamen {sum(len(s['neu']) for s in searches)} Passagen"
         if searches else "entschied, nicht nochmals zu suchen"
     )
     say(f"{by_code} von {len(data['start'])} Startpassagen hat Code gewählt. Das Modell {data['lauf']['modell']} {did}.")
+
+
+def _whole(name: str) -> str:
+    """«Aussage 3» on one line."""
+    return name.replace(" ", "\u00a0")
 
 
 def _view_draft(result: Result) -> None:
@@ -968,7 +984,7 @@ def _view_draft(result: Result) -> None:
         "Der Entwurf in Zahlen",
     )
     table(
-        [(c["name"], ByModel(c["text"]), ", ".join(c["passagen"]) or "amtliches Änderungsdokument") for c in data["freigegeben"]],
+        [(_whole(c["name"]), ByModel(c["text"]), ", ".join(c["passagen"]) or "amtliches Änderungsdokument") for c in data["freigegeben"]],
         ("Aussage", "Wortlaut (Text der KI, freigegeben)", "Beleg"),
     )
 
@@ -990,7 +1006,7 @@ def _checks(data: Mapping) -> None:
     table([(name, ", ".join(models)) for name, models in data["pruefmodelle"].items()], ("KI-Prüfung", "Modelle"), ran)
     rows = data["zeilen"]
     table(
-        [(r["name"], r["code"], r["source"], r["second"], "freigegeben" if r["released"] else "zurückgehalten", r["reason"]) for r in rows],
+        [(_whole(r["name"]), r["code"], r["source"], r["second"], "freigegeben" if r["released"] else "zurückgehalten", r["reason"]) for r in rows],
         ("Aussage", "Code", "Quellenprüfung (KI)", "zweite Prüfung (KI)", "Ergebnis", "Grund"), data["zusammenfassung"],
     )
     free = sum(r["released"] for r in rows)
@@ -1012,9 +1028,12 @@ def _view_answer(result: Result) -> None:
         [(", ".join(s["positions"]), s["text"], _sources(s["sources"])) for s in built["overview"]["statements"]],
         ("Position", "Kurz gesagt", "Quellen"), "Auf einen Blick",
     )
+    sentences = [e for e in elements if e["kind"] == "commentary"]
+    main = [e for e in sentences if e["role"] in ("grund", "inkrafttreten", "zusammenhang")]
     table(
-        [(", ".join(e["positions"]), e["role_heading"], e["text"], _sources(e["sources"])) for e in elements if e["kind"] == "commentary"],
-        ("Position", "Wozu der Satz gehört", "Wortlaut des BAG", "Quelle"), "Die freigegebenen Sätze",
+        [(", ".join(e["positions"]), e["role_heading"], e["text"], _sources(e["sources"])) for e in main],
+        ("Position", "Wozu der Satz gehört", "Wortlaut des BAG", "Quelle"),
+        f"Die freigegebenen Sätze zu Grund, Zusammenhang und Inkrafttreten ({len(main)} von {len(sentences)}; die übrigen nennen Vorgeschichte und Folgen)",
     )
     say(
         f"Jeder Wert und jeder Satz hat eine Stelle, an der man ihn nachlesen kann. Modell dieser Antwort: {built['model']}. "
@@ -1113,7 +1132,7 @@ def show_two_runs() -> None:
     runs, names = [], []
     for way, name in (("claude", "Claude"), ("local", "Lokales Modell")):
         now = STATE.results.get("6")
-        live = now is not None and now.live and route()[0] == way
+        live = now is not None and now.live and now.data["weg"] == way
         if live or _file("6", way).is_file():
             runs.append({k: STATE.results[k] if live else stored(k, way) for k in MODEL_STEPS})
             names.append(name)

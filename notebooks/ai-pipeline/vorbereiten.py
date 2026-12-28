@@ -18,6 +18,7 @@ Exit 0: everything is there. Exit 1: something is missing, named in the last lin
 from __future__ import annotations
 
 import hashlib
+import logging
 import os
 import platform
 import shutil
@@ -46,9 +47,7 @@ class Missing(Exception):
 
 def main() -> int:
     """Look, fetch what is missing part by part, look again."""
-    pinned = pipeline.poppler_folder()
-    if pinned is not None:
-        os.environ["PATH"] = str(pinned) + os.pathsep + os.environ.get("PATH", "")
+    pipeline.pinned_poppler_first()
     sys.path.insert(0, str(pipeline.TOOLS))
     began, failed = time.monotonic(), []
     for name, part in (("pdftotext", pdftotext), ("Originale des BAG", originals), ("Suchmodell", search_model)):
@@ -103,18 +102,17 @@ def pdftotext() -> None:
         raise Missing(f"micromamba endete mit {done.returncode}: {pipeline.scrub((done.stderr or done.stdout).strip()[-400:])}")
     # the archives are unpacked now; only the installed files are needed
     shutil.rmtree(pipeline.POPPLER / "root" / "pkgs", ignore_errors=True)
-    where = pipeline.poppler_folder()
-    if where is None:
+    if pipeline.poppler_folder() is None:
         raise Missing("poppler ist installiert, aber pdftotext liegt nicht am erwarteten Ort")
-    os.environ["PATH"] = str(where) + os.pathsep + os.environ.get("PATH", "")
+    pipeline.pinned_poppler_first()
     version = pipeline.pdftotext_version()
     if version != pipeline.PDFTOTEXT_VERSION:
         raise Missing(f"pdftotext meldet Version {version}")
     print(f"   installiert: Version {version}")
 
 
-# What micromamba fetches for poppler, index and packages together: measured on 28 December 2026.
-POPPLER_MB = {"Darwin": 60, "Linux": 80, "Windows": 80}
+# The packages micromamba fetches for poppler and the channel's index, as it listed them on 28 December 2026.
+POPPLER_MB = {"Darwin": 50, "Linux": 65, "Windows": 55}
 
 
 def originals() -> None:
@@ -139,6 +137,7 @@ def search_model() -> None:
         print("   schon da: multilingual-e5-large in der festgelegten Revision")
         return
     print(f"   lädt {analyst_provision.E5_MODEL}, Revision {analyst_provision.E5_REVISION[:8]}, von Hugging Face: 2.3 GB", flush=True)
+    logging.getLogger("huggingface_hub").setLevel(logging.ERROR)  # its advice to log in is not needed here
     done = analyst_provision.e5_model(offline=False)
     print(f"   geladen: {done['downloaded']} von {done['files']} Dateien")
 

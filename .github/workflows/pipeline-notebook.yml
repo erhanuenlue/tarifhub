@@ -35,7 +35,8 @@ jobs:
           key: e5-3d7cfbda-${{ runner.os }}
       - name: Fetch what is missing (the README's second command), with the bytes received and the time
         run: |
-          count() { uv run --quiet --no-project --with psutil python -c "import psutil; print(psutil.net_io_counters().bytes_recv)"; }
+          # the busiest network card: these machines count the same bytes on a second, virtual one
+          count() { uv run --quiet --no-project --with psutil python -c "import psutil; print(max(n.bytes_recv for n in psutil.net_io_counters(pernic=True).values()))"; }
           count > /dev/null # psutil itself is not counted
           before=$(count); began=$SECONDS
           uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt python -c "print('Python packages are there')"
