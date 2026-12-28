@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import json
 import sys
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 from common import DATA, EVIDENCE, HERE, load, passages, save
@@ -32,7 +32,7 @@ def practice() -> None:
     questions = load(DATA / "dev-questions.json")["questions"]
     body = {
         "what": "the 48 practice questions of a model on the page, searched today's way and with the line; no evidence",
-        "date": datetime.now(UTC).astimezone().date().isoformat(),
+        "date": datetime.now().astimezone().date().isoformat(),
         "tokens": {t.passage_id: bench.count_passage(t.indexed_text) for t in arms.texts(arms.fronts("line"))},
         "rankings": {q["id"]: {side: [number[pid] for pid in bench.rank(arm, q["question"])] for side, arm in SIDES.items()} for q in questions},
     }

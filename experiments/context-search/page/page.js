@@ -191,6 +191,7 @@ function showSearch(id) {
         {},
         form,
         el("p", { class: "way" }, el("button", { type: "button", class: "link", "aria-expanded": String(state.choosing), "aria-controls": "choose", onclick: () => { state.choosing = !state.choosing; draw(); document.querySelector("[aria-controls=choose]").focus(); } }, state.choosing ? "Auswahl schliessen" : `Aus ${D.questions.length} Fragen wählen`)),
+        el("p", { class: "small", "data-testid": "groups" }, `Mit der Zeile früher gefunden: ${GROUPS.map(([, , belongs]) => D.questions.filter(belongs).length).map((n, i) => ["", "gleich: ", "später: "][i] + n).join(", ")}`),
         hint ? el("p", { class: "small", "data-testid": "hint" }, hint) : null,
       ),
     ),
@@ -257,7 +258,7 @@ const DETAILS = [
       el("aside", {}, el("p", {}, `Kommentar des BAG, gültig ab ${date(p.edition)}: ${own.length} Stellen. Im Ganzen gelesen ist klar, worum es bei jeder geht.`), el("details", {}, el("summary", { class: "link" }, "Die Anweisung an Claude"), el("pre", {}, D.instruction)), el("p", {}, pdf(p))),
     ];
   },
-  (p) => [claudeLine(p), el("aside", {}, el("p", {}, `Geschrieben von ${p.written.model} in ${String(p.written.seconds).replace(".", ",")} Sekunden, einmal für alle Fragen. Die Fragen kannte es nicht.`), el("p", {}, "Die Zeile ist kein Text des BAG und kein Beleg. Sie lenkt nur die Suche."))],
+  (p) => [claudeLine(p), el("aside", {}, el("p", {}, `Geschrieben von Claude (${p.written.model}) in ${String(p.written.seconds).replace(".", ",")} Sekunden, einmal für alle Fragen. Die Fragen kannte Claude nicht.`), el("p", {}, "Die Zeile ist kein Text des BAG und kein Beleg. Sie lenkt nur die Suche."))],
   (p) => [
     el("ul", { class: "checks", "data-testid": "checks" }, [
       ["Ein einziger Absatz, nicht leer, nicht abgeschnitten", "ja"],

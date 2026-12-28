@@ -142,6 +142,7 @@ th, td { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); vertical
   .hit .start { grid-column: 2 / -1; }
   .hit .need { grid-row: 1; grid-column: 3; }
   .tile .note { display: none; }
+  .two .model .note { display: inline; }
   .tabs { gap: 24px; }
 }
 @media (max-width: 799px) {
@@ -166,7 +167,7 @@ th, td { padding: 5px 16px 5px 0; border-bottom: 1px solid var(--line); vertical
   .rail.steps { flex-direction: column; gap: 32px; }
   .rail.steps .to { display: none; }
   .rail .to { width: 20px; }
-  .two .model { flex-basis: 132px !important; }
+  .two .model { flex-basis: 132px !important; flex-wrap: wrap; gap: 0 8px; }
   .tile { padding: 10px 10px; }
   .tile .name { font-size: 16px; white-space: normal; }
   dialog { padding: 18px 18px 22px; }

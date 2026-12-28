@@ -14,7 +14,7 @@ import re
 import subprocess
 import sys
 from collections import Counter
-from datetime import UTC, datetime
+from datetime import datetime
 from pathlib import Path
 
 import arms
@@ -143,7 +143,7 @@ def run() -> None:
     bench, frozen = arms.Bench(), load(DATA / "choice.json")["environment"]
     if any(bench.environment[part] != frozen[part] for part in ("packages", "model")):
         raise SystemExit("refused: other library versions or another device than when K was chosen")
-    started = datetime.now(UTC).isoformat(timespec="seconds")
+    started = datetime.now().astimezone().isoformat(timespec="seconds")
     ids = [p["id"] for p in passages()]
     number = {pid: n for n, pid in enumerate(ids)}
     rows = [
@@ -154,7 +154,7 @@ def run() -> None:
     body = {
         "schema": "context-search-rankings/1",
         "started": started,
-        "ended": datetime.now(UTC).isoformat(timespec="seconds"),
+        "ended": datetime.now().astimezone().isoformat(timespec="seconds"),
         "freeze_commit": commit,
         "inputs_sha256": {"export": sha256(EXPORT), "places": sha256(DATA / "places.json")},
         "environment": bench.environment,

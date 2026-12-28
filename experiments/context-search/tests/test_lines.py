@@ -1,5 +1,6 @@
 """The requests for a line and what code checks in the answers, with an invented model."""
 
+import io
 import json
 
 import lines
@@ -91,3 +92,25 @@ def test_the_client_is_refused_without_its_own_key_or_beside_the_other(monkeypat
         monkeypatch.setenv(name, value)
     with pytest.raises(SystemExit, match="refused"):
         lines.claude()
+
+
+def test_the_local_model_is_asked_whole_or_not_at_all(monkeypatch, tmp_path):
+    asked = {}
+
+    class Direct:
+        """Ollama's answer without Ollama."""
+
+        def open(self, request, timeout):
+            """Keeps the request and answers as /api/chat does."""
+            asked.update(json.loads(request.data), url=request.full_url)
+            said = {"model": lines.LOCAL_WRITER, "message": {"content": " Eine Zeile. "}, "done_reason": "stop", "prompt_eval_count": 9, "eval_count": 3}
+            return io.BytesIO(json.dumps(said).encode())
+
+    monkeypatch.setattr(lines, "LOCK", str(tmp_path / "lock"))
+    monkeypatch.setattr(lines.urllib.request, "build_opener", lambda *_: Direct())
+    said = lines.ask_local("ours", LONG, seed=2)
+    assert (said["finished"], said["text"].strip(), said["tokens"]) == (True, "Eine Zeile.", {"input": 9, "output": 3})
+    assert asked["options"] == {"temperature": 0, "seed": 2, "num_ctx": 16384}
+    assert (asked["truncate"], asked["shift"], asked["stream"], asked["url"]) == (False, False, False, "http://127.0.0.1:11434/api/chat")
+    assert [m["role"] for m in asked["messages"]] == ["system", "user"]
+    assert LONG["text"] in asked["messages"][1]["content"]
