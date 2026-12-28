@@ -284,6 +284,20 @@ def test_a_winner_that_is_not_measured_yet_is_no_failed_search():
     assert result["comparisons"]["A3"]["satz"] == "Die Anweisung vom Programm ist noch nicht gemessen."
 
 
+def test_a_measured_winner_without_its_partner_is_not_called_unmeasured():
+    marks = same(UNTOUCHED, ["S1"])
+    found = {"winner": 1, "metric_calls": 5, "candidates": [{"score": 0.5}, {"score": 0.6}]}
+
+    def says(judged, arms):
+        return score.count(cases.load(), judged, arms, found)["comparisons"]["A3"]["satz"]
+
+    alone = says(tasks(marks), stored("SG", marks))
+    assert alone == "Noch nicht verglichen: Der kleine Leser allein ist noch nicht gemessen."
+    unfinished = tasks(marks, **{i: {"gelesen": False} for i in UNTOUCHED})
+    assert says(unfinished, stored("S", marks) + stored("SG", marks)) == "Nicht verglichen: Kein Urteil zählt."
+    assert says(tasks(marks), stored("S", marks)) == "Die Anweisung vom Programm ist noch nicht gemessen."
+
+
 def test_the_count_refuses_a_foreign_sheet():
     raw = config.CASES.read_bytes()
     good = {"schema": "reason-review-answers/1", "sheet": config.SHEET, "cases_sha256": config.CASES_SHA256, "tasks": tasks({"c003": ["S1"]})}
