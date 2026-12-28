@@ -3,9 +3,10 @@
  "schritt": "8",
  "titel": "Prüfung",
  "herkunft": {
-  "zeit": "2026-12-28T01:55:27+01:00",
+  "zeit": "2026-12-28T02:16:03+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -19,9 +20,9 @@
    "openai/gpt-6-luna",
    "openai/gpt-6.3-astra"
   ],
-  "run_id": "ca-20261228T005352Z-8d8eabb1",
-  "notebook_lauf": "nb-20261228T015216-0c86cd",
-  "kosten_usd": 0.107007
+  "run_id": "ca-20261228T011449Z-3deb5e3a",
+  "notebook_lauf": "nb-20261228T021346-c71c8c",
+  "kosten_usd": 0.151779
  },
  "daten": {
   "lauf": {
@@ -29,13 +30,21 @@
     "openai/gpt-6-luna",
     "openai/gpt-6.3-astra"
    ],
-   "run_id": "ca-20261228T005352Z-8d8eabb1",
-   "kosten_usd": 0.107007
+   "run_id": "ca-20261228T011449Z-3deb5e3a",
+   "kosten_usd": 0.151779
   },
   "wer": "Code und zwei KI-Prüfungen",
   "ki_lief": true,
-  "hinweis": null,
-  "zusammenfassung": "3 von 8 Aussagen des Modells geprüft und übernommen",
+  "pruefmodelle": {
+   "Quellenprüfung": [
+    "openai/gpt-6-luna",
+    "openai/gpt-6.3-astra"
+   ],
+   "zweite Prüfung": [
+    "openai/gpt-6.3-astra"
+   ]
+  },
+  "zusammenfassung": "4 von 7 Aussagen des Modells geprüft und übernommen",
   "zeilen": [
    {
     "index": 0,
@@ -69,9 +78,9 @@
     "name": "Aussage 4",
     "released": false,
     "code": "kein Einwand",
-    "source": "hält zurück",
-    "second": "nicht gefragt",
-    "reason": "Mindestens ein Prüfmodell bewertet die Aussage als widersprüchlich zu den geprüften Belegen"
+    "source": "bestätigt",
+    "second": "hält zurück",
+    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
    },
    {
     "index": 4,
@@ -85,11 +94,11 @@
    {
     "index": 5,
     "name": "Aussage 6",
-    "released": false,
+    "released": true,
     "code": "kein Einwand",
-    "source": "hält zurück",
-    "second": "nicht gefragt",
-    "reason": "Nicht alle Prüfmodelle haben die Aussage mit der erforderlichen Sicherheit bestätigt"
+    "source": "bestätigt",
+    "second": "bestätigt",
+    "reason": "von beiden Prüfungen bestätigt"
    },
    {
     "index": 6,
@@ -99,26 +108,7 @@
     "source": "bestätigt",
     "second": "bestätigt",
     "reason": "von beiden Prüfungen bestätigt"
-   },
-   {
-    "index": 7,
-    "name": "Aussage 8",
-    "released": false,
-    "code": "kein Einwand",
-    "source": "bestätigt",
-    "second": "hält zurück",
-    "reason": "Das zweite Prüfmodell bewertet die Aussage als in den zitierten Passagen nur teilweise belegt"
    }
-  ],
-  "pruefmodelle": {
-   "Quellenprüfung": [
-    "openai/gpt-6-luna",
-    "openai/gpt-6.3-astra"
-   ],
-   "zweite Prüfung": [
-    "gpt-6.3-astra"
-   ]
-  },
-  "offene_punkte": 0
+  ]
  }
 }

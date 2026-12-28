@@ -3,9 +3,10 @@
  "schritt": "7",
  "titel": "Entwurf",
  "herkunft": {
-  "zeit": "2026-12-28T01:55:27+01:00",
+  "zeit": "2026-12-28T02:16:03+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -16,28 +17,26 @@
    "jupyterlab": "4.7.0"
   },
   "modell": "qwen3.5:9b-q4_K_M",
-  "run_id": "ca-20261228T005352Z-8d8eabb1",
-  "notebook_lauf": "nb-20261228T015216-0c86cd",
+  "run_id": "ca-20261228T011449Z-3deb5e3a",
+  "notebook_lauf": "nb-20261228T021346-c71c8c",
   "kosten_usd": 0.0
  },
  "daten": {
   "lauf": {
    "modell": "qwen3.5:9b-q4_K_M",
-   "run_id": "ca-20261228T005352Z-8d8eabb1",
+   "run_id": "ca-20261228T011449Z-3deb5e3a",
    "kosten_usd": 0.0
   },
   "aufrufe": 1,
   "tokens_ein": 4421,
-  "tokens_aus": 696,
-  "dauer_s": 94.8,
-  "aussagen": 8,
+  "tokens_aus": 565,
+  "dauer_s": 73.7,
+  "aussagen": 7,
   "freigegeben": [
    {
     "name": "Aussage 1",
     "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
-    "passagen": [
-     "2026-07-01/p6/s2.5/5"
-    ]
+    "passagen": []
    },
    {
     "name": "Aussage 2",
@@ -47,10 +46,17 @@
     ]
    },
    {
-    "name": "Aussage 7",
-    "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht.",
+    "name": "Aussage 6",
+    "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz wird beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
     "passagen": [
-     "2026-07-01/p6/s2.5/2"
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 7",
+    "text": "Die Argumente zur Reduktion der Auftragstaxe treffen im spezifischen Falle des Neugeborenen-Screenings nicht zu.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
     ]
    }
   ]

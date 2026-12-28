@@ -3,10 +3,10 @@
  "schritt": "10b",
  "titel": "Belege unter den ersten Plätzen",
  "herkunft": {
-  "zeit": "2026-12-28T01:58:46+01:00",
+  "zeit": "2026-12-28T02:18:49+01:00",
   "system": "macOS 15.8.3, arm64",
   "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
-  "code_sha256": "3913b74955e62bcbb38878c29faefb3d979c1e75a06798ed189dbca32cc339cd",
+  "code_sha256": "77cf69feb4742231534eb76509ed8304e148cbf33459cba4982d5ce332edfba0",
   "versionen": {
    "python": "3.13.12",
    "pdftotext": "26.02.0",
@@ -17,8 +17,8 @@
    "jupyterlab": "4.7.0"
   },
   "modell": null,
-  "run_id": "nb-20261228T015536-0515e0",
-  "notebook_lauf": "nb-20261228T015536-0515e0",
+  "run_id": "nb-20261228T021612-05e69e",
+  "notebook_lauf": "nb-20261228T021612-05e69e",
   "kosten_usd": null
  },
  "daten": {
