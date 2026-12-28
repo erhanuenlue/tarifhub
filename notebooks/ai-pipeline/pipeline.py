@@ -152,9 +152,11 @@ def start(way: str = "auto") -> None:
         raise ValueError(f"WEG ist {', '.join(repr(w) for w in WAYS)}, nicht {way!r}")
     _project_environment()
     named = os.environ.get("TARIFHUB_NOTEBOOK_ORDNER")
-    folder = Path(named) if named else Path(tempfile.mkdtemp(prefix="tarifhub-notebook-"))
-    folder.mkdir(parents=True, exist_ok=True)
-    if not named:  # a folder that was named belongs to the caller
+    if named:
+        Path(named).mkdir(parents=True, exist_ok=True)
+    # always a new folder, also inside a named one: no file that is there already is opened or written
+    folder = Path(tempfile.mkdtemp(prefix="tarifhub-notebook-", dir=named or None))
+    if not named:  # in a named folder the run's files stay for the caller
         atexit.register(shutil.rmtree, folder, ignore_errors=True)
     settings(folder)
     if str(TOOLS) not in sys.path:
@@ -633,28 +635,44 @@ _BY_CODE_LATER = (
 )
 _BY_SOURCE = ("source_contradicts", "code_judge_disagree", "judges_disagree", "says_nothing", "call_failed", "not_judged")
 _BY_SECOND = ("judge_partly", "judge_unsupported", "judge_quote_invalid", "judge_no_verdict")
-_NOT_RUN = ("no_key", "switched_off", "not_configured", "no_judge_answered")
+_NOT_RUN = ("no_key", "switched_off", "not_configured")
 CHECKS = {
     **dict.fromkeys(_BY_CODE_FIRST, (_NO, _NOT_ASKED, _NOT_ASKED)),
     **dict.fromkeys(_BY_CODE_LATER, (_NO, "zählt hier nicht", "zählt hier nicht")),
     **dict.fromkeys(_BY_SOURCE, (_ASKED, _NO, _NOT_ASKED)),
     **dict.fromkeys(_BY_SECOND, (_ASKED, _PASSED, _NO)),
     **dict.fromkeys(_NOT_RUN, ("nicht bestätigt", "lief nicht", _NOT_ASKED)),
+    "no_judge_answered": ("nicht bestätigt", "ohne Urteil", _NOT_ASKED),
 }
+# What the API says of an AI check as a whole (source_check.status, second_check.status), in words.
+AI_CHECK = {
+    "ran": "lief",
+    "failed": "gefragt, aber kein verwertbares Urteil",
+    "off": "nicht gefragt: OPENAI_API_KEY ist nicht gesetzt",
+    "not_checked": "nicht gefragt: keine Aussage war übrig",
+    "not_asked": "nicht gefragt: keine Aussage war übrig",
+}
+
+
+def who_checked(first: str, second: str) -> str:
+    """Who worked in step 8, from the states of the two AI checks."""
+    ran = [first, second].count("ran")
+    return ("nur Code; keine KI-Prüfung gab ein Urteil", "Code und eine KI-Prüfung", STEPS["8"][1])[ran]
 
 
 def statements(run: Mapping) -> list[dict]:
     """One row per statement of a draft from the fields of the API's response: what each check said, released
     or withheld, and why. The wording of a withheld statement is in no field of the response, nor here."""
     check = run["verification"]
-    ran = check["source_check"]["status"] == "ran"
+    # what the source check says beside a statement the code has confirmed at the official document
+    beside = {"ran": _NOT_ASKED, "failed": "ohne Urteil", "off": "lief nicht"}.get(check["source_check"]["status"], _NOT_ASKED)
     rows = []
     for claim in run["answer"]["claims"]:
         code = claim["confirmed_by"] == "brief"
         rows.append({
             "index": claim["index"], "name": claim["name"], "released": True,
             "code": _PASSED if code else _ASKED,
-            "source": _PASSED if not code else (_ASKED if ran and claim["judged"] else "lief nicht" if not ran else _NOT_ASKED),
+            "source": _PASSED if not code else _ASKED if claim["judged"] else beside,
             "second": _NOT_ASKED if code else _PASSED,
             "reason": "am amtlichen Dokument bestätigt" if code else "von beiden Prüfungen bestätigt",
         })
@@ -827,6 +845,13 @@ OTHERS = {
 }
 
 
+def who_imported(models: Sequence[str]) -> str:
+    """Who worked in step 4, from the models the import has just used."""
+    small = "das kleine lokale Sprachmodell"
+    names = ["Code", *(small if m == READER_MODEL else "das Suchmodell" for m in models)]
+    return " und ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else "Code; Vektoren und Lesungen waren schon da"
+
+
 def sample_rows() -> tuple[dict, dict]:
     """Of both SQLite files of this run: the number of rows per table, and of the seven tables one real row."""
     counts, rows = {}, {}
@@ -907,13 +932,17 @@ def _view_index(result: Result) -> None:
         "Der Weg eines Tarifwerts und einer Passage",
     )
     table([(name, what, counts[name]) for name, what in OTHERS.items()], ("Tabelle", "Wozu", "Zeilen"), "Die übrigen acht Tabellen")
-    read = (
-        f"Das kleine lokale Modell {reader['modell']} hat alle {reader['abschnitte']} Abschnitte gelesen."
-        if reader["gelaufen"]
-        else f"Das kleine lokale Modell lief hier nicht oder nicht ganz: {reader['nicht_gelesen']} von {reader['abschnitte']} "
-        "Abschnitten blieben ungelesen. Alle weiteren Schritte gehen trotzdem."
-    )
-    say(f"Die {data['gleiche_passagen']} gespeicherten Passagen sind Zeichen für Zeichen die aus Schritt 2. {read}")
+    read = []
+    if reader["eben"]:
+        read.append(f"Das kleine lokale Modell {reader['modell']} hat eben {reader['eben']} von {reader['abschnitte']} Abschnitten gelesen.")
+    if reader["zuvor"]:
+        read.append(f"{reader['zuvor']} Lesungen stammen aus einem früheren Import in diesem Kernel.")
+    if reader["offen"]:
+        read.append(
+            f"{reader['offen']} von {reader['abschnitte']} Abschnitten blieben ungelesen, weil das kleine lokale Modell nicht "
+            "antwortete; alle weiteren Schritte gehen trotzdem."
+        )
+    say(" ".join([f"Die {data['gleiche_passagen']} gespeicherten Passagen sind Zeichen für Zeichen die aus Schritt 2.", *read]))
 
 
 def _view_search(result: Result) -> None:
@@ -941,12 +970,27 @@ _WHY = {
     "initial": "aus der Rangliste der Suche",
 }
 _TIMES = {1: "einmal", 2: "zweimal"}
+_FACT_LINES = 6  # of the facts beside the question: the changes and the fixed sentences for them
+
+
+def _brought(search: Mapping) -> str:
+    """What one search of the model came to; a refused or failed one is said to be one."""
+    if search["ergebnis"] == "passages":
+        return ", ".join(f"{pid} (Platz {rank})" for rank, pid in search["neu"])
+    if search["ergebnis"] == "no_new_passages":
+        return "nichts Neues"
+    return f"nichts: Code hat die Suche abgelehnt oder sie ist gescheitert ({search['ergebnis']})"
 
 
 def _view_agent(result: Result) -> None:
     data, tool = result.data, result.data["werkzeug"]
     note = "" if data["weg"] == "claude" else "; der lokale Weg hängt noch einen Satz mit der Form der Antwort an"
     text(f"Das bekommt das Modell zuerst: der Systemtext (englisch, wie im Produkt{note})", data["system"])
+    lines = data["angaben"].splitlines()
+    text(
+        "Dazu die Frage und diese Angaben, von Code aus den amtlichen Dateien zusammengestellt",
+        "\n".join([data["frage"], "", *lines[:_FACT_LINES], f"[… {len(lines) - _FACT_LINES} weitere Zeilen: Fundstellen zu Inkrafttreten und Zusammenhang, Regeln zum Schreiben]"]),
+    )
     table(
         [("Name", tool["name"]), ("Beschreibung mit den Grenzen", tool["beschreibung"]), ("Eingaben", ", ".join(tool["felder"]))],
         ("Werkzeug", "wie das Modell es sieht"),
@@ -955,13 +999,18 @@ def _view_agent(result: Result) -> None:
         [(n, pid, _WHY.get(how, how), section, page, begin) for n, pid, how, section, page, begin in data["start"]],
         ("Nr.", "Startpassage", "Warum sie dabei ist", "Abschnitt", "Seite", "Anfang des Textes"),
     )
-    searches = data["suchen"]
+    searches, tries = data["suchen"], data["versuche"]
     if searches:
         table(
-            [(n, ByModel(s["woerter"]), ", ".join(f"{pid} (Platz {rank})" for rank, pid in s["neu"]) or "nichts Neues")
-             for n, s in enumerate(searches, start=1)],
-            ("Suche", "Suchwörter (Text der KI)", "Welche Passagen dazukamen"), "Das Modell entschied, nochmals zu suchen",
+            [(s["versuch"], n, ByModel(s["woerter"] or "ohne lesbare Suchwörter"), _brought(s)) for n, s in enumerate(searches, start=1)],
+            ("Versuch", "Suche", "Suchwörter (Text der KI)", "Was die Suche brachte"), "Das Modell entschied, nochmals zu suchen",
         )
+    if tries > 1:
+        say(
+            f"Das Modell brauchte {tries} Versuche, weil ihm vorher der Platz für die Antwort ausging. Der Entwurf stammt aus dem "
+            "letzten; was frühere Versuche fanden, kannte er nicht."
+        )
+    searches = [s for s in searches if s["versuch"] == tries]  # those the draft rests on
     by_code = sum(how != "initial" for _, _, how, *_ in data["start"])
     did = (
         f"entschied, {_TIMES.get(len(searches), f'{len(searches)}-mal')} selbst zu suchen; dazu kamen {sum(len(s['neu']) for s in searches)} Passagen"
@@ -991,19 +1040,24 @@ def _view_draft(result: Result) -> None:
 
 def _view_checks(result: Result) -> None:
     _checks(result.data)
-    if not result.data["ki_lief"]:
+    without = [f"{name}: {AI_CHECK[state]}" for name, _, state in result.data["ki"] if state in ("off", "failed")]
+    if without:
         say(
-            "Ohne OPENAI_API_KEY fragt niemand die Prüfmodelle. Freigegeben ist nur, was der Code selbst am amtlichen "
-            "Dokument bestätigt. Darunter zum Vergleich die gespeicherte Prüfung eines anderen Laufs."
+            f"Hier fehlt das Urteil von Prüfmodellen ({'; '.join(without)}). Ohne ihr Urteil ist nur freigegeben, was der "
+            "Code selbst am amtlichen Dokument bestätigt. Darunter zum Vergleich die gespeicherte Prüfung eines anderen Laufs."
         )
-        beside = stored("8", _stored_way("8"), "OPENAI_API_KEY ist nicht gesetzt")
+        beside = stored("8", _stored_way("8"), "; ".join(without))
         label(beside)
         _checks(beside.data)
 
 
 def _checks(data: Mapping) -> None:
-    ran = "Wer ausser dem Code prüft" if data["ki_lief"] else "Diese KI-Prüfungen liefen nicht"
-    table([(name, ", ".join(models)) for name, models in data["pruefmodelle"].items()], ("KI-Prüfung", "Modelle"), ran)
+    table(
+        [(name, ", ".join(models), AI_CHECK[state]) for name, models, state in data["ki"]],
+        ("KI-Prüfung", "Modelle", "In diesem Lauf"), "Wer ausser dem Code prüft",
+    )
+    if data["hinweis"]:
+        table([(data["hinweis"],)], ("Hinweis der Prüfung",))
     rows = data["zeilen"]
     table(
         [(_whole(r["name"]), r["code"], r["source"], r["second"], "freigegeben" if r["released"] else "zurückgehalten", r["reason"]) for r in rows],
@@ -1107,9 +1161,10 @@ def show_plan() -> None:
         rows.append((key, title, worked, f"aus dem Speicher, denn: {why}" if why else "wird jetzt gerechnet"))
     table(rows, ("Schritt", "Name", "Wer arbeitet", "In diesem Lauf"), "Was dieser Lauf tun wird")
     paid = {"claude": "Claude (kostet etwas)", "local": f"das lokale Modell {AGENT_MODEL} (kostenlos)", None: "niemand; gezeigt wird der gespeicherte Lauf"}
-    checks = "" if STATE.machine.keys.get("OPENAI_API_KEY") or route()[0] is None else " Die KI-Prüfungen in Schritt 8 laufen nicht, denn OPENAI_API_KEY ist nicht gesetzt."
+    way = None if blocked("6") else route()[0]
+    checks = "" if STATE.machine.keys.get("OPENAI_API_KEY") or way is None else " Die KI-Prüfungen in Schritt 8 laufen nicht, denn OPENAI_API_KEY ist nicht gesetzt."
     say(
-        f"In den Schritten 6 bis 8 antwortet {paid[route()[0]]}.{checks} Mit beiden Schlüsseln kosteten diese Schritte "
+        f"In den Schritten 6 bis 8 antwortet {paid[way]}.{checks} Mit beiden Schlüsseln kosteten diese Schritte "
         f"am 26. Dezember 2026 zusammen USD {COST_SEEN}. Bei USD {LIMIT_USD} für Claude hört ein Lauf in jedem Fall auf."
     )
 
@@ -1128,27 +1183,25 @@ def show_summary() -> None:
 
 
 def show_two_runs() -> None:
-    """Steps 6 to 8 of the run with Claude beside those with the local model, each with its own label."""
-    runs, names = [], []
-    for way, name in (("claude", "Claude"), ("local", "Lokales Modell")):
-        now = STATE.results.get("6")
-        live = now is not None and now.live and now.data["weg"] == way
-        if live or _file("6", way).is_file():
-            runs.append({k: STATE.results[k] if live else stored(k, way) for k in MODEL_STEPS})
-            names.append(name)
-    if runs and not any(r["6"].live for r in runs):
-        first = runs[0]["6"]
-        _label(STORED, [when(first.origin["zeit"]), first.origin["system"]], "Code stellt zwei Läufe nebeneinander")
-    else:
+    """Steps 6 to 8 of a run with Claude beside those of one with the local model, each with its own origin."""
+    names = {"claude": "Claude", "local": "Lokales Modell"}
+    runs = {way: _one_run(way) for way in names if _file("6", way).is_file() or _one_run_now(way)}
+    if any(parts["6"].live for parts in runs.values()):
         label_here("Code stellt zwei Läufe nebeneinander")
+    else:
+        first = next(iter(runs.values()))["6"]
+        _label(STORED, [when(first.origin["zeit"]), first.origin["system"], "beide Modelle und Lauf-IDs in der Tabelle"],
+               "Code stellt zwei Läufe nebeneinander", first.reason)
 
     def row(name: str, read: Callable[[dict], object]) -> tuple:
-        return (name, *(read(r) for r in runs))
+        return (name, *(read(parts) for parts in runs.values()))
 
     table(
         [
             row("Herkunft", lambda r: LIVE if r["6"].live else STORED),
+            row("Nicht jetzt gerechnet, denn", lambda r: r["6"].reason or "eben gerechnet"),
             row("Zeit", lambda r: when(r["6"].origin["zeit"])),
+            row("System", lambda r: r["6"].origin["system"]),
             row("Lauf-ID", lambda r: r["6"].origin["run_id"]),
             row("Modell des Entwurfs", lambda r: r["6"].origin["modell"]),
             row("Eigene Suchen", lambda r: len(r["6"].data["suchen"])),
@@ -1158,6 +1211,26 @@ def show_two_runs() -> None:
             row("Kosten des Entwurfs", lambda r: usd(r["7"].origin["kosten_usd"])),
             row("Kosten der KI-Prüfungen", lambda r: usd(r["8"].origin["kosten_usd"])),
         ],
-        ("", *names),
+        ("", *(names[way] for way in runs)),
         "Zwei echte Läufe derselben Frage",
     )
+
+
+def _one_run_now(way: str) -> dict[str, Result] | None:
+    """Steps 6 to 8 of this kernel, if all three were computed, from one run and with this model."""
+    now = {k: STATE.results.get(k) for k in MODEL_STEPS}
+    if any(r is None or not r.live for r in now.values()) or now["6"].data["weg"] != way:
+        return None
+    return now if len({r.origin["run_id"] for r in now.values()}) == 1 else None
+
+
+def _one_run(way: str) -> dict[str, Result]:
+    """One whole run for the comparison: this kernel's, else the stored one with the reason."""
+    if (now := _one_run_now(way)) is not None:
+        return now
+    chosen, six = route()[0], STATE.results.get("6")
+    if chosen not in (None, way):
+        why = "in diesem Lauf antwortet das andere Modell"
+    else:
+        why = blocked("6") or (six.reason if six else None) or "die Schritte 6 bis 8 liefen in diesem Kernel nicht als ein Lauf"
+    return {k: stored(k, way, why) for k in MODEL_STEPS}

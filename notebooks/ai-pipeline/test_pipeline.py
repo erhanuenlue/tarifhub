@@ -265,6 +265,125 @@ def test_a_row_says_which_check_decided_and_never_the_wording():
     assert "sichtbar" not in json.dumps(rows)
 
 
+def _checked(first: str, second: str, notice: str | None = None) -> p.Result:
+    data = {
+        "ki": [["Quellenprüfung", ["openai/a"], first], ["zweite Prüfung", ["openai/b"], second]], "hinweis": notice,
+        "zusammenfassung": "0 von 1", "wer": p.who_checked(first, second),
+        "zeilen": [{"index": 0, "name": "Aussage 1", "released": False, "code": "", "source": "", "second": "", "reason": "x"}],
+    }
+    return p.Result("8", True, p.origin(None), data)
+
+
+@pytest.mark.parametrize(
+    ("first", "second", "said", "worked"),
+    [
+        ("off", "not_asked", "OPENAI_API_KEY ist nicht gesetzt", "nur Code"),
+        ("failed", "not_asked", "gefragt, aber kein verwertbares Urteil", "nur Code"),
+        ("ran", "failed", "zweite Prüfung: gefragt, aber kein verwertbares Urteil", "Code und eine KI-Prüfung"),
+    ],
+)
+def test_a_missing_and_a_failed_ai_check_are_told_apart(first, second, said, worked, shown):
+    result = _checked(first, second, "ein Hinweis")
+    result.show()
+    assert result.data["wer"].startswith(worked)
+    assert any(said in s for s in shown) and "ein Hinweis" in "\n".join(shown)
+    assert (first == "off") == any("nicht gesetzt" in s for s in shown)
+    assert sum(s.startswith(p.STORED) for s in shown) == 1  # the stored check stands beside, under its label
+
+
+def test_two_ai_checks_that_ran_need_no_stored_one(shown):
+    _checked("ran", "ran").show()
+    assert not any(p.STORED in s for s in shown) and p.who_checked("ran", "ran") == p.STEPS["8"][1]
+
+
+# --- the comparison of two runs, the agent's searches, the plan ----------------------------------------
+
+
+def _live(key: str, run_id: str) -> p.Result:
+    """The stored local step, as if this kernel had just computed it."""
+    found = p.stored(key, "local")
+    return p.Result(key, True, found.origin | {"run_id": run_id}, found.data)
+
+
+def _column(shown: list[str], row: str) -> list[str]:
+    line = next(x for s in shown for x in s.splitlines() if x.startswith(f"{row} | "))
+    return line.split(" | ")[1:]
+
+
+def test_the_comparison_takes_a_run_whole_or_from_store(shown):
+    p.STATE.machine = machine(keys={"ANTHROPIC_API_KEY": False, "OPENAI_API_KEY": True})
+    claude, local = p.stored("7").data["aussagen"], p.stored("7", "local").data["aussagen"]
+    p.STATE.results = {"6": _live("6", "ca-neu"), "7": p.stored("7"), "8": _live("8", "ca-neu")}  # step 7 ran before 6
+    p.show_two_runs()
+    assert _column(shown, "Aussagen im Entwurf") == [str(claude), str(local)]
+    assert _column(shown, "Herkunft") == [p.STORED, p.STORED] and shown[0].startswith(p.STORED)
+    shown.clear()
+    del p.STATE.results["7"]  # step 7 left out
+    p.show_two_runs()
+    shown.clear()
+    p.STATE.results = {k: _live(k, "ca-neu") for k in p.MODEL_STEPS}
+    p.show_two_runs()
+    assert _column(shown, "Herkunft") == [p.STORED, p.LIVE] and _column(shown, "Lauf-ID")[1] == "ca-neu"
+    assert _column(shown, "Nicht jetzt gerechnet, denn") == ["in diesem Lauf antwortet das andere Modell", "eben gerechnet"]
+
+
+def test_both_stored_runs_say_why(shown):
+    p.STATE.machine = machine(keys={}, ollama=None)
+    p.show_two_runs()
+    assert "Nicht jetzt gerechnet, denn: kein Schlüssel für Claude" in shown[0]
+    assert all("kein Schlüssel" in why for why in _column(shown, "Nicht jetzt gerechnet, denn"))
+
+
+def test_a_lost_attempt_and_a_refused_search_are_no_part_of_the_draft(shown):
+    six = p.stored("6")
+    six.data |= {"versuche": 2, "suchen": [
+        {"versuch": 1, "ergebnis": "passages", "woerter": "a", "neu": [[1, "x"]]},
+        {"versuch": 2, "ergebnis": "refused_repeat", "woerter": "b", "neu": []},
+    ]}
+    six.show()
+    text = "\n".join(shown)
+    assert "brauchte 2 Versuche" in text and "Code hat die Suche abgelehnt oder sie ist gescheitert (refused_repeat)" in text
+    assert "einmal selbst zu suchen; dazu kamen 0 Passagen" in shown[-1]
+
+
+def test_no_paid_run_is_announced_when_the_steps_come_from_store(shown):
+    p.STATE.machine = machine(e5=False)
+    p.show_plan()
+    assert "antwortet niemand" in shown[-1] and "kostet etwas" not in shown[-1]
+
+
+def test_who_imported_names_only_what_has_just_worked():
+    assert p.who_imported(["intfloat/x", p.READER_MODEL]) == "Code, das Suchmodell und das kleine lokale Sprachmodell"
+    assert p.who_imported(["intfloat/x"]) == p.STEPS["4"][1]
+    assert "schon da" in p.who_imported([])
+
+
+def test_a_named_folder_is_never_written_to_itself(tmp_path, monkeypatch):
+    (tmp_path / "al.db").write_text("fremd", encoding="utf-8")
+    os.environ["TARIFHUB_NOTEBOOK_ORDNER"] = str(tmp_path)
+    monkeypatch.setattr(p, "look", lambda: EVERYTHING)
+    p.start("gespeichert")
+    assert p.STATE.folder.parent == tmp_path and (tmp_path / "al.db").read_text(encoding="utf-8") == "fremd"
+    assert p.STATE.folder.as_posix() in os.environ["TARIFHUB_DB_URL"]
+
+
+def test_storing_the_local_run_never_asks_claude(monkeypatch, tmp_path):
+    import ausfuehren  # noqa: PLC0415
+
+    os.environ["ANTHROPIC_API_KEY"] = "gesetzt"
+    seen = []
+
+    def execute(folder):
+        seen.append(os.environ.get("ANTHROPIC_API_KEY"))
+        return p_notebook, folder
+
+    p_notebook = ausfuehren.nbformat.v4.new_notebook()
+    monkeypatch.setattr(ausfuehren, "execute", execute)
+    monkeypatch.setattr(sys, "argv", ["ausfuehren.py", "--speichern-lokal", "--out", str(tmp_path / "x.ipynb")])
+    assert ausfuehren.main() == 1  # nothing was computed, so nothing is stored
+    assert seen == [None]
+
+
 # --- what is stored ------------------------------------------------------------------------------------
 
 
@@ -301,13 +420,15 @@ def test_steps_6_to_8_are_one_run_under_its_own_model(ending, model):
     six, seven, eight = (STORED[f"schritt-0{n}{ending}.json"] for n in (6, 7, 8))
     assert len({r["herkunft"]["run_id"] for r in (six, seven, eight)}) == 1
     assert six["herkunft"]["modell"] == seven["herkunft"]["modell"] == model
-    assert all(m.startswith("openai/") for m in eight["herkunft"]["modell"]) and eight["daten"]["ki_lief"]
+    assert all(m.startswith("openai/") for m in eight["herkunft"]["modell"])
+    assert [state for _, _, state in eight["daten"]["ki"]] == ["ran", "ran"]
     rows = eight["daten"]["zeilen"]
     assert len(rows) == seven["daten"]["aussagen"]
     assert [r["name"] for r in rows if r["released"]] == [c["name"] for c in seven["daten"]["freigegeben"]]
     # a withheld statement: its number, the checks and the reason, no other field
     assert all(set(r) == {"index", "name", "released", "code", "source", "second", "reason"} for r in rows)
     assert "seeking" not in json.dumps(six["daten"]["suchen"])
+    assert "Satz in fester Form" in six["daten"]["angaben"]  # what code gives the model beside the passages is shown
 
 
 def test_the_stored_values_are_the_projects_own():
@@ -483,7 +604,7 @@ def test_the_real_route_books_locks_and_records_a_scripted_run(tmp_path, monkeyp
     import analyst_api  # noqa: PLC0415 - after start(): on Windows its modules need the replacements
     import evidence_agent  # noqa: PLC0415
     import evidence_search  # noqa: PLC0415
-    import generation  # noqa: PLC0415
+    import run_question  # noqa: PLC0415
     from fastapi.testclient import TestClient  # noqa: PLC0415
 
     imported = subprocess.run(
@@ -498,7 +619,8 @@ def test_the_real_route_books_locks_and_records_a_scripted_run(tmp_path, monkeyp
     run = p.answered(api.post("/api/v1/agent-runs", json=question))
     # what the notebook prints as given to the model is what was sent
     limits = evidence_search.SearchLimits(max_rounds=run["evidence"]["agent_search_rounds"])
-    assert sent[0]["system"] == f"{generation.SYSTEM_PROMPT}\n\n{evidence_agent.INSTRUCTION}"
+    assert sent[0]["system"] == run_question._system_prompt(evidence_agent.CONDITIONS["agent"])
+    assert html.escape(run["evidence"]["facts"], quote=False) in sent[0]["messages"][0]["content"]
     assert sent[0]["tools"] == [evidence_agent.search_tool(tuple(run["editions"]), limits)]
     assert run["searches"][0]["arguments"] == {"query": "Auftragstaxe Begründung"}
     # one statement released, one withheld without its wording; the record on disk keeps it

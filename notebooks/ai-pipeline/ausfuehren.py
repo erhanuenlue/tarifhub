@@ -9,7 +9,8 @@ as with Jupyter Lab: which keys are set, whether Ollama answers.
 
 --speichern        write the executed notebook in place and every step's output into gespeichert/, both from this one
                    run. Needs every step computed, with Claude in steps 6 to 8.
---speichern-lokal  write steps 6 to 8 of a run with the local model as the second stored run. Nothing else changes.
+--speichern-lokal  write steps 6 to 8 of a run with the local model as the second stored run. Nothing else changes, and
+                   the kernel does not get ANTHROPIC_API_KEY, so that no run with Claude is paid by mistake.
 --vergleichen      compare what this run computed with gespeichert/: the same passages, comparison key, order by
                    words and answer of step 9. Exit 1 on a difference.
 
@@ -39,8 +40,9 @@ NOTEBOOK = pipeline.HERE / "TarifHub_AI_Pipeline.ipynb"
 LARGEST = 3_000_000  # bytes of the committed notebook
 
 
-def execute(folder: Path) -> nbformat.NotebookNode:
-    """The notebook, run from its first cell in a new kernel whose working folder is the notebook's."""
+def execute(folder: Path) -> tuple[nbformat.NotebookNode, Path]:
+    """The notebook, run from its first cell in a new kernel whose working folder is the notebook's, and the folder
+    the run made for itself inside ``folder``."""
     notebook = nbformat.read(NOTEBOOK, as_version=4)
     for cell in notebook.cells:
         if cell.cell_type == "code":
@@ -50,7 +52,8 @@ def execute(folder: Path) -> nbformat.NotebookNode:
         notebook, timeout=3600, kernel_name="python3", allow_errors=True, record_timing=False,
         resources={"metadata": {"path": str(pipeline.HERE)}},
     ).execute()
-    return notebook
+    made = sorted(folder.glob("tarifhub-notebook-*"))
+    return notebook, made[-1] if made else folder
 
 
 def problems(notebook: nbformat.NotebookNode) -> list[str]:
@@ -135,10 +138,11 @@ def store(notebook: nbformat.NotebookNode, folder: Path, *, local: bool) -> list
     lacking = sorted(wanted - set(computed))
     if lacking:
         return [f"nicht gerechnet in diesem Lauf: {', '.join(lacking)}"]
-    if not local and not computed["schritt-08.json"]["daten"]["ki_lief"]:
-        return ["die KI-Prüfungen von Schritt 8 liefen nicht"]
-    if not computed["schritt-04.json"]["daten"]["leser"]["gelaufen"]:
-        return ["das kleine lokale Modell hat in Schritt 4 nicht gelesen"]
+    states = [state for _, _, state in computed[f"schritt-08{ending}"]["daten"]["ki"]]
+    if states[0] != "ran" or states[1] not in ("ran", "not_asked"):
+        return ["die KI-Prüfungen von Schritt 8 gaben kein Urteil"]
+    if computed["schritt-04.json"]["daten"]["leser"]["offen"]:
+        return ["das kleine lokale Modell hat in Schritt 4 nicht alles gelesen"]
     if not local:
         clean(notebook)
     texts = {name: json.dumps(computed[name], ensure_ascii=False) for name in wanted}
@@ -206,20 +210,22 @@ def main() -> int:
         parser.error("--arbeitsordner must be a new or an empty folder")
     folder = (args.arbeitsordner or Path(tempfile.mkdtemp(prefix="tarifhub-notebook-"))).resolve()
     folder.mkdir(parents=True, exist_ok=True)
+    if args.speichern_lokal:
+        os.environ.pop("ANTHROPIC_API_KEY", None)
     try:
-        notebook = execute(folder)
+        notebook, run = execute(folder)
         found = problems(notebook)
-        computed = [r["schritt"] for r in results(folder).values()] if (folder / "ergebnisse").is_dir() else []
+        computed = [r["schritt"] for r in results(run).values()] if (run / "ergebnisse").is_dir() else []
         print(f"jetzt gerechnet: {', '.join(computed) or 'kein Schritt'}")
         if not found and (args.speichern or args.speichern_lokal):
-            found = store(notebook, folder, local=args.speichern_lokal)
+            found = store(notebook, run, local=args.speichern_lokal)
         if not args.speichern:
             out = args.out or Path(tempfile.mkdtemp(prefix="tarifhub-notebook-")) / NOTEBOOK.name
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(nbformat.writes(notebook) + "\n", encoding="utf-8", newline="\n")
             print(f"das ausgeführte Notebook: {out}")
         if not found and args.vergleichen:
-            found = compare(folder)
+            found = compare(run)
     finally:
         if not args.arbeitsordner:
             shutil.rmtree(folder, ignore_errors=True)
