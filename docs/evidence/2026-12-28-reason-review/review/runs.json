@@ -1,0 +1,36 @@
+[
+ {
+  "run": "review",
+  "base": "40690cf05dfd204920b8addddafbf8d4f3dfc803",
+  "head": "0c206e0263f8e41a92208c0bcf6ab156c96f10b1",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "version": "codex-cli 0.180.0",
+  "sandbox": "read-only",
+  "start": "2026-12-28T21:30:52+01:00",
+  "end": "2026-12-28T21:39:24+01:00",
+  "findings": {
+   "P1": 7,
+   "P2": 12
+  },
+  "result": "codex-review.txt",
+  "log_sha256": "f1ec2eac95544affd17c96ab89a9c632faa589fcdad92fbb12a4f85dd93ebf36"
+ },
+ {
+  "run": "recheck",
+  "base": "0c206e0263f8e41a92208c0bcf6ab156c96f10b1",
+  "head": "8973e6bdca3ec7acf95de3c5392e31e2cf9431a3",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "version": "codex-cli 0.180.0",
+  "sandbox": "read-only",
+  "start": "2026-12-28T21:47:03+01:00",
+  "end": "2026-12-28T21:52:48+01:00",
+  "findings": {
+   "P1": 2,
+   "P2": 5
+  },
+  "result": "codex-recheck.txt",
+  "log_sha256": "f8559e5c4eaa7b4becb4d838f7fdbb51080421917018e21644b4a8e88cc843ce"
+ }
+]
