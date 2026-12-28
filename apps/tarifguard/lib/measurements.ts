@@ -20,6 +20,8 @@ export interface Measurements {
     least: number;
     judges: { model: string; kappa: number; meets: boolean }[];
     specialist: { model: string; kappa: number };
+    /** Another model, asked about the same answers after the four values were known: three passes, the first beside December. */
+    remeasured: { model: string; day: string; kappas: [number, number, number]; meets: number };
     claude: { answers: number; author: [number, number, number]; specialist: [number, number, number] };
     statements: { falseOnes: number; falseThrough: number; trueOnes: number; trueHeld: number; passes: number; models: string[] };
     alone: { model: string; passes: number; of: number; text: string };

@@ -19,12 +19,13 @@ const PAIR_B = E + "2026-12-18-pair-b.md";
 const Z4 = E + "2026-12-11-z4-primary-run.md";
 const RATINGS_2 = E + "2026-12-26-second-rating/summen.json";
 const CAUSAL = E + "2026-12-25-causal-judges.md";
+const REMEASURED = E + "2026-12-28-judge-remeasure/results.json";
 const ROUNDS = [1, 2, 3].map((n) => `${E}2026-12-26-product-answers/round-${n}/export.json`);
 const TRAINING = E + "2026-12-23-z3-dataset-v2.md";
 /** Still edited by others: their row is matched, their hash is not pinned. */
 const RATINGS = E + "human-ratings.md";
 const CHAPTER = "docs/architecture/10-quality-and-evaluation.md";
-const CLOSED = [SEARCH, SEARCH_PAGE, PHASE3, WAYS, PAIR_B, Z4, RATINGS_2, CAUSAL, ...ROUNDS, TRAINING];
+const CLOSED = [SEARCH, SEARCH_PAGE, PHASE3, WAYS, PAIR_B, Z4, RATINGS_2, CAUSAL, REMEASURED, ...ROUNDS, TRAINING];
 
 type Read = (file: string) => string;
 const disk: Read = (file) => readFileSync(path.join(ROOT, file), "utf8");
@@ -92,6 +93,28 @@ function draft(read: Read): Measurements["draft"] {
   return { statements, full, notFull, noLink, selections, models };
 }
 
+/** The re-measurement: each kappa and the thresholds again from the pass's own counts. */
+function remeasured(read: Read, answers: number, least: number): Measurements["check"]["remeasured"] {
+  type Pass = { pass: number; e1: { answers: number; kappa: number; table: number[][]; no_judgement_by_row: number[] }; control: { ja: number; teilweise: number; valid: number }; meets_thresholds: { both: boolean } };
+  const found = JSON.parse(read(REMEASURED)) as { day: string; judge: { model: string }; tables: string; thresholds: { kappa_min: number; false_acceptance_max: number }; passes: Pass[]; meets_both_thresholds: { passes: number; of: number } };
+  const most = found.thresholds.false_acceptance_max;
+  if (!found.tables.startsWith("rows: the author; columns: the judge") || found.thresholds.kappa_min !== least || !/^\d{4}-\d\d-\d\d$/.test(found.day)) throw new Error("re-measurement: read otherwise");
+  if (found.passes.map((p) => p.pass).join() !== "1,2,3") throw new Error("re-measurement: not three passes");
+  const sum = (values: number[]) => values.reduce((a, b) => a + b, 0);
+  const kappas = found.passes.map(({ pass, e1, control, meets_thresholds }) => {
+    const rows = e1.table.map((r, i) => sum(r) + e1.no_judgement_by_row[i]);
+    const same = sum(e1.table.map((r, i) => r[i])) / answers;
+    const chance = sum(rows.map((n, i) => n * sum(e1.table.map((r) => r[i])))) / answers ** 2;
+    const kappa = (same - chance) / (1 - chance);
+    if (e1.answers !== answers || sum(rows) !== answers || Math.abs(kappa - e1.kappa) > 1e-9) throw new Error(`re-measurement: pass ${pass} does not add up`);
+    if ((e1.kappa >= least && (control.ja + control.teilweise) / control.valid <= most) !== meets_thresholds.both) throw new Error(`re-measurement: thresholds of pass ${pass}`);
+    return Number(e1.kappa.toFixed(2));
+  });
+  const meets = found.passes.filter((p) => p.meets_thresholds.both).length;
+  if (found.meets_both_thresholds.passes !== meets || found.meets_both_thresholds.of !== kappas.length) throw new Error("re-measurement: passes that meet the thresholds");
+  return { model: found.judge.model.split("/").pop()!, day: found.day, kappas: three(kappas), meets };
+}
+
 function check(read: Read): Measurements["check"] {
   const z4 = read(Z4);
   const [answers] = numbers(z4, /\| Human reference E1 \| (\d+) answers,/, "E1");
@@ -129,7 +152,7 @@ function check(read: Read): Measurements["check"] {
   if (entry.split("Accepted by").length !== 2) throw new Error("b45: accepted by another check as well");
   const one = only(causal, /luna \(`([^`]+)`\) and astra \(`([^`]+)`, low effort\)/, "causal models");
   return {
-    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) },
+    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) }, remeasured: remeasured(read, answers, least),
     claude: { answers: sum(author), author, specialist },
     statements: { falseOnes, falseThrough: passes(product[1])[0], trueOnes, trueHeld: passes(product[2])[0], passes: passes(product[1]).length, models: [one[1], one[2]] },
     alone: { model: one[2], passes: b45[2].split(",").length, of: passes(product[1]).length, text: b45[1] },
@@ -167,4 +190,4 @@ export function readMeasurements(read: Read = disk): Measurements {
   };
 }
 export const onDisk = disk;
-export const FILES = { SEARCH, PHASE3, CHAPTER, WAYS, RATINGS, Z4, RATINGS_2, CAUSAL, TRAINING, ROUND_2: ROUNDS[1] };
+export const FILES = { SEARCH, PHASE3, CHAPTER, WAYS, RATINGS, Z4, RATINGS_2, CAUSAL, REMEASURED, TRAINING, ROUND_2: ROUNDS[1] };
