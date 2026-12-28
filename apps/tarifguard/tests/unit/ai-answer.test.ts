@@ -63,4 +63,10 @@ it("a marked sentence is one band per printed line, and the crop holds it with a
   expect(crop.x0).toBeLessThan(0.14);
   expect(crop.y0).toBeLessThan(bands[0].y0);
   expect(crop.y1).toBeGreaterThan(bands[1].y1);
+  // whole lines below the mark: two after a paragraph, one after a single line, and always the text column's width
+  const pitch = (bands[1].y1 - bands[0].y0) / 2;
+  expect((crop.y1 - bands[1].y1) / pitch).toBeCloseTo(2.25, 1);
+  const single = cropOf(lineBands([box(0.14, 0.2)]));
+  expect((single.y1 - 0.2162) / 0.0162).toBeCloseTo(1.25, 1);
+  expect([single.x0, single.x1]).toEqual([0.12, 0.9]);
 });

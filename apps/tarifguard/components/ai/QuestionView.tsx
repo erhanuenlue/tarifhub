@@ -59,11 +59,17 @@ function notes(run: ModelRun, answer: CodeAnswer, approved: boolean): Record<Sta
     ...by,
     suche: past("suche") ? (view.start ? { note: found } : not)
       : now(view.held === "waiting" ? "wartet auf früheren Lauf" : view.held === "loading" ? "lädt Suchmodell …" : "sucht …"),
-    agent: past("agent") ? (view.start ? { note: view.searches.length ? "sucht weiter" : view.couldSearch ? "reicht aus" : "keine Suche frei" } : not)
-      : at === 1 ? now("liest …") : wait,
+    agent: past("agent") ? (view.start ? agentNote(view) : not) : at === 1 ? now("liest …") : wait,
     entwurf: past("entwurf") ? (view.start ? { note: drafted } : not) : at === 2 ? now("schreibt …") : wait,
     pruefung: view.statements ? { note: `${view.statements.filter((s) => s.released).length} von ${view.statements.length}` } : at === 3 ? now("liest nach …") : wait,
   };
+}
+
+/** What the model decided; a run that ended without a decision claims none. */
+function agentNote(view: RunView): { note: string } {
+  if (view.searches.length) return { note: "sucht weiter" };
+  if (view.running === null && view.chose !== "chose") return { note: view.chose === "unknown" ? "kein Entscheid" : "nicht gelaufen" };
+  return { note: view.couldSearch ? "reicht aus" : "keine Suche frei" };
 }
 
 /** Which stage opens by itself: the one the run has reached, and at its end the check. */
@@ -188,8 +194,8 @@ export function QuestionView({
         }
       >
         <span className="flex items-center gap-2.5 text-[15px] text-body" data-testid="who-answers">
-          {health ? <i aria-hidden className="h-[17px] w-[26px] rounded-[5px] border-2 border-dashed border-body" /> : null}
-          {whoAnswers(health)}
+          {health ? <i aria-hidden className="h-[17px] w-[26px] flex-none rounded-[5px] border-2 border-dashed border-body" /> : null}
+          <span className="leading-5 [text-wrap:balance] wide:max-w-[228px]">{whoAnswers(health)}</span>
         </span>
         <button
           type="button"
@@ -349,7 +355,7 @@ function Stage({
       </div>
     );
   const { headline, lead } = words({ stage, run, view, positions, health, stacked, toMeasured: () => go("messung", "entwurf") });
-  const failure = run.state === "failed" && (stage === "entwurf" || stage === "pruefung") ? run : null;
+  const failure = run.state === "failed" && (stage === "entwurf" || stage === "pruefung" || (stage === "agent" && view.chose !== "chose")) ? run : null;
   const passage = pick && "passage" in pick ? passagesOf(view).find((p) => p.passage_id === pick.passage) : undefined;
   const statement = view.statements?.find((s) => s.number === (pick && "statement" in pick ? pick.statement : firstStatement(view.statements ?? [], positions)));
   const documents = comparison?.summary?.index?.coverage?.documents ?? [];
@@ -362,15 +368,19 @@ function Stage({
     : stage === "entwurf" || failure ? <DraftColumn view={view} sent={sent} onPanel={onPanel} />
     : statement ? <StatementDetail statement={statement} onPassage={onPassage} onOpen={onOpen} />
     : <CheckingColumn replies={view.replies} />;
+  // a notice of the service takes two lines; its page moves closer together and still fits the window
+  const long = (failure ? (failure.detail ?? "").length + (stored ? 40 : 0) : typeof lead === "string" ? lead.length : 0) > 145;
   return (
-    <div data-testid={"stage-" + stage}>
+    <div data-testid={"stage-" + stage} className={long ? "wide:-mt-2" : ""}>
       <h2 className={HEADLINE} data-testid="headline">{failure ? failure.title : headline}</h2>
-      <p className="mt-0.5 min-h-6 text-base leading-6 text-body" data-testid="lead">
+      <p className={"mt-0.5 min-h-6 text-base text-body " + (long ? "leading-6 wide:leading-5" : "leading-6")} data-testid="lead">
         {failure ? <>{failure.detail ? failure.detail + " " : null}{stored}</> : lead}
       </p>
-      <Picture view={view} stage={stage} chosen={opened ?? pick} onChoose={onPart} stacked={stacked} draw={drawing}>
-        {column}
-      </Picture>
+      <div className={long ? "wide:-mt-2" : ""}>
+        <Picture view={view} stage={stage} chosen={opened ?? pick} onChoose={onPart} stacked={stacked} draw={drawing}>
+          {column}
+        </Picture>
+      </div>
     </div>
   );
 }

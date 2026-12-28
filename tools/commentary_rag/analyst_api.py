@@ -1601,7 +1601,7 @@ def _configured(
     server sets for the provider's route; no request can set it. A wrong switch is refused here,
     before any model call. Where the page asked for the run's progress, the provider's client and one
     wrapper of the checks' shared client report to ``heard``."""
-    provider = _provider(heard)
+    provider = _provider(heard) if heard.on else _provider()
     listening = heard.client(claim_verifier.shared_client)  # nothing without a recorder
     try:
         judges = claim_verifier.configured(os.environ, **listening)

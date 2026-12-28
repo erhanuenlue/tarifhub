@@ -67,6 +67,26 @@ describe("the picture after the gate", () => {
   });
 });
 
+describe("what the model decided", () => {
+  const of = (change: (run: AgentRunResponse) => void) => {
+    const run = structuredClone(RUN);
+    change(run);
+    return runFromResponse(run).chose;
+  };
+  const without = (stop: string | null, more: Partial<AgentRunResponse> = {}) => (run: AgentRunResponse) =>
+    Object.assign(run, { answer: null, searches: [], calls: [{ ...run.calls[0], stop_reason: stop }] }, more);
+
+  it("is told only when it searched or wrote; a run that never asked it, or never heard back, says so", () => {
+    expect(of(() => {})).toBe("chose");
+    expect(of(without("end_turn"))).toBe("chose"); // it wrote, what it wrote was no valid draft
+    expect(of(without("max_tokens"))).toBe("unknown");
+    expect(of(without(null))).toBe("unknown");
+    expect(of(without(null, { calls: [] }))).toBe("not asked");
+    for (const [name, chose] of [["uncalled", "not asked"], ["silent", "unknown"], ["fails", "chose"]])
+      expect(runFromSteps(timed(liveRun(name, V02).steps)).chose, name).toBe(chose);
+  });
+});
+
 describe("a run that still goes on", () => {
   it.each(LIVE_RUNS.filter((n) => n !== "refused"))("«%s»: its steps tell the passages, searches and counts of its response, and nothing of a statement", (name) => {
     const { steps, response } = liveRun(name, V02);
@@ -75,7 +95,7 @@ describe("a run that still goes on", () => {
     const same = ({ start, found, searches, couldSearch, attempts, written }: typeof told) => ({
       start: start?.map((p) => p.passage_id), found: found.map((p) => p.passage_id), searches, couldSearch, attempts, written,
     });
-    if (name !== "fails") expect(same(told)).toEqual(same(over));
+    if (response!.outcome === "answer") expect(same(told)).toEqual(same(over));
     for (let n = 0; n <= steps.length; n++) {
       const view = runFromSteps(timed(steps.slice(0, n)));
       expect(view.statements).toBeNull();

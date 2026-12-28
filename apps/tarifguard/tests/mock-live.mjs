@@ -27,6 +27,12 @@ function answered(run, claims, statements) {
   return run;
 }
 
+/** A run that ended with neither a search of the model nor a draft. */
+function withoutDraft(run, outcome, detail, calls) {
+  const verification = { ...run.verification, released: 0, statements: 0, not_released: [], notice: null };
+  return { ...run, outcome, detail, notice: null, answer: null, calls, searches: [], passages: run.passages.filter((p) => p.how !== "search"), verification };
+}
+
 const invented = (n, ids) => claim(n, `${INVENTED} ${n + 1} zu 4700.00 und 1368.00 mit eigenem Wortlaut.`, ids);
 const many = (count) => (run) =>
   answered(run, Array.from({ length: count }, (_, i) => i).filter((i) => i % 5 !== 3).map((i) => invented(i, [run.passages[i % 10].passage_id, run.passages[(i * 3 + 1) % 10].passage_id].filter((id, k, all) => all.indexOf(id) === k))), count);
@@ -100,6 +106,16 @@ const RUNS = {
       notice: "Keine Antwort: Claude hat das Ausgabelimit von 32'000 Tokens in 2 Versuchen (Effort high, dann low) mit Nachdenken ausgeschöpft, bevor die Antwort vollständig war. Alle Versuche sind verbucht.",
     }),
     steps: (steps) => [...steps.slice(0, 4), { step: "failed", code: "incomplete_generation" }],
+  },
+  /** Refused before any call: another run holds the books. Nothing was asked of a model. */
+  uncalled: {
+    change: (run) => withoutDraft(run, "refused", "locked", []),
+    steps: ([start]) => [start, { step: "failed", code: "refused" }],
+  },
+  /** The first call never came back, so nobody knows what the model would have done. */
+  silent: {
+    change: (run) => withoutDraft(run, "timeout", null, [{ ...run.calls[0], stop_reason: null, usage: null, cost_usd: 0 }]),
+    steps: ([start]) => [start, { step: "call", may_search: true }, { step: "failed", code: "timeout" }],
   },
   refused: {
     problem: { status: 503, title: "Claude nicht freigegeben", detail: "the Claude route needs a key and TARIFHUB_ANALYST_LIMIT_USD above 0" },

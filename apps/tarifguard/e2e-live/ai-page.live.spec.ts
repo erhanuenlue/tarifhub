@@ -126,6 +126,8 @@ test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the p
   expect(claims).toHaveLength(released);
   const cited = claims.flatMap((c) => c.citations.map((id) => ({ passage: id, statement: c.index + 1 })));
   if (statements <= 20) expect(sorted(await lines(page))).toEqual(sorted(cited));
+  const fits = async (at: string) => statements > 20 || expect(await page.evaluate(() => document.documentElement.scrollHeight), at).toBeLessThanOrEqual(720);
+  await fits("check");
   await shot(page, "210-check");
 
   const byId = new Map(run.passages.map((p) => [p.passage_id, p]));
@@ -145,9 +147,9 @@ test(`${CASE}, ${QUESTION}: one click, the told steps, and every number of the p
     if (id === "antwort") await expect(page.getByTestId("answer-mark").first()).toBeVisible({ timeout: 60_000 });
     await page.waitForTimeout(500);
     expect(await faults(page), id).toEqual([]);
+    await fits(id);
     await shot(page, "22-" + id);
   }
-  if (statements <= 20) expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await page.getByTestId("tile-entwurf").click();
   await page.getByTestId("open-given").click();
   expect(await page.getByTestId("given-facts").textContent()).toBe(run.evidence.facts);

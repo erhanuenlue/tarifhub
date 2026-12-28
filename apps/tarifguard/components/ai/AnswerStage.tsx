@@ -124,22 +124,26 @@ export function lineBands(boxes: Box[]): Box[] {
   return lines;
 }
 
-/** What of the page is shown: the full width of the text column and the marked lines with a little of the page around them. */
+/** What of the page is shown: the text column's width and the marked lines, with as much of the page below them as fits whole
+ * lines, so that no line is cut in two: two after a marked paragraph, one after a single marked line. */
 export function cropOf(bands: Box[]): Box {
   const [top, bottom] = [Math.min(...bands.map((b) => b.y0)), Math.max(...bands.map((b) => b.y1))];
-  const around = 0.016; // about one line of an A4 page
+  const pitch = (bottom - top) / bands.length;
   const [left, right] = [Math.min(...bands.map((b) => b.x0)), Math.max(...bands.map((b) => b.x1))];
-  return { x0: Math.max(0, left - 0.02), x1: Math.min(1, right + 0.02), y0: Math.max(0, top - around / 2), y1: Math.min(1, bottom + 2 * around) };
+  const below = (bands.length > 1 ? 2 : 1) * pitch + 0.004;
+  return { x0: Math.max(0, Math.min(left - 0.02, 0.12)), x1: Math.min(1, Math.max(right + 0.02, 0.9)), y0: Math.max(0, top - 0.008), y1: Math.min(1, bottom + below) };
 }
 
 /** The page of the BAG as the sources route renders it from the hash-checked original, cut to the marked sentence. */
 function Original({ source }: { source: SourceRef }) {
   const [view, setView] = useState<PageView | null>(null);
   const [failed, setFailed] = useState(false);
+  const [drawn, setDrawn] = useState(false); // the marks come with the page, never over an empty one
   useEffect(() => {
     let live = true;
     setView(null);
     setFailed(false);
+    setDrawn(false);
     const query = new URLSearchParams({ mode: source.mode });
     source.find.forEach((term) => query.append("find", term));
     if (source.occurrence !== null) query.set("occurrence", String(source.occurrence));
@@ -173,10 +177,12 @@ function Original({ source }: { source: SourceRef }) {
           <img
             src={bffPath(view.image)}
             alt={`Ausschnitt aus Seite ${source.page} des Kommentars, der belegende Satz ist markiert`}
+            onLoad={() => setDrawn(true)}
+            onError={() => setFailed(true)}
             className="absolute left-0 top-0 max-w-none"
             style={{ width: 100 / w + "%", transform: `translate(${-100 * crop.x0}%, ${-100 * crop.y0}%)` }}
           />
-          {bands.map((b, i) => (
+          {(drawn ? bands : []).map((b, i) => (
             <span
               key={i}
               data-testid="answer-mark"

@@ -55,11 +55,12 @@ const isRun = (raw: unknown): raw is AgentRunResponse => {
 
 /** Why a run has no draft, in the words of the comparison arm's panel (AgentPanel.tsx). */
 function withoutDraft(run: AgentRunResponse): { title: string; detail: string | null } {
-  if (run.notice) return { title: run.notice, detail: null };
+  const [, what, why] = /^([^:.]+): (.+)$/s.exec(run.notice ?? "") ?? []; // the notice's own words, its first part as the headline
+  if (run.notice) return { title: what ?? run.notice, detail: why ?? null };
   const problems = answerProblemsText(run.answer_problems);
   return {
-    title: `Keine angenommene Antwort: ${run.outcome}${run.detail ? ` (${run.detail})` : ""}. Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet.`,
-    detail: problems || null,
+    title: `Keine angenommene Antwort: ${run.outcome}${run.detail ? ` (${run.detail})` : ""}`,
+    detail: "Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet." + (problems ? " " + problems : ""),
   };
 }
 

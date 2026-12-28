@@ -253,7 +253,10 @@ test("a run that ends without a draft says so in the service's words and slides 
   await page.getByTestId("ask").click();
   await runToEnd(page);
   await expect(stage(page)).toHaveAttribute("data-stage", "entwurf");
-  await expect(page.getByTestId("headline")).toHaveText(/^Keine Antwort: Claude hat das Ausgabelimit/);
+  await expect(page.getByTestId("headline")).toHaveText("Keine Antwort");
+  await expect(page.getByTestId("lead")).toContainText(/^Claude hat das Ausgabelimit von 32'000 Tokens/);
+  expect(await faults(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await expect(note(page, "entwurf")).toHaveText("kein Entwurf");
   await expect(note(page, "pruefung")).toHaveText("nicht gelaufen");
   await expect(note(page, "antwort")).toHaveText("freigegeben");
@@ -262,6 +265,29 @@ test("a run that ends without a draft says so in the service's words and slides 
   await page.getByTestId("open-stored").click();
   await expect(page.getByTestId("run-tag")).toHaveText("GESPEICHERT");
 });
+
+for (const [name, tile, why] of [
+  ["uncalled", "nicht gelaufen", "refused (locked)"],
+  ["silent", "kein Entscheid", "timeout"],
+])
+  test(`a run that ends before the model chose («${name}») claims no decision of the model`, async ({ page }) => {
+    await live(name);
+    await openPage(page);
+    await page.getByTestId("ask").click();
+    await runToEnd(page);
+    await expect(note(page, "suche")).toHaveText("5 Stellen");
+    await expect(note(page, "agent")).toHaveText(tile);
+    await expect(note(page, "entwurf")).toHaveText("kein Entwurf");
+    await expect(note(page, "pruefung")).toHaveText("nicht gelaufen");
+    for (const id of ["entwurf", "agent"]) {
+      await page.getByTestId("tile-" + id).click();
+      await expect(page.getByTestId("headline")).toHaveText("Keine angenommene Antwort: " + why);
+      await expect(page.getByTestId("lead")).toHaveText("Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet. Früheren Lauf ansehen, ohne Modellaufruf");
+      await expect(page.getByTestId("stage")).not.toContainText("Diese Stellen reichen");
+      expect(await faults(page), id).toEqual([]);
+      expect(await page.evaluate(() => document.documentElement.scrollHeight), id).toBeLessThanOrEqual(720);
+    }
+  });
 
 test("a refused run names the service's title, and the answer of code is there all the same", async ({ page }) => {
   await live("refused");
@@ -291,12 +317,16 @@ test("without check models the page says so in today's words and shows what code
   await live("no-checks", { route: "local" });
   await openPage(page);
   await expect(page.getByTestId("who-answers")).toHaveText("Lokales Modell, auf diesem Rechner");
+  const [question, who] = [await page.getByTestId("chooser").boundingBox(), await page.getByTestId("who-answers").boundingBox()];
+  expect(who!.x - (question!.x + question!.width)).toBeGreaterThanOrEqual(20);
   await page.getByTestId("ask").click();
   await runTo(page, "checking");
   await expect(page.getByTestId("lead")).toHaveText("Code");
   await runToEnd(page);
   await expect(page.getByTestId("lead")).toContainText("Übernommen ist nur, was der Code am amtlichen Änderungsdokument bestätigt");
   await expect(note(page, "pruefung")).toHaveText("2 von 15");
+  expect(await faults(page)).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(720);
   await page.getByTestId("tile-agent").click();
   await expect(page.getByTestId("lead")).toContainText("qwen3.5:9b-q4_K_M auf diesem Rechner.");
 });
@@ -324,6 +354,40 @@ test("the mock without the switch: the answer from code, four steps not run, and
   await expect(page.getByTestId("run-tag")).toHaveCount(0);
   await expect(page.getByTestId("footer")).toHaveText("Diese Antwort baut Code bei jeder Frage neu, ohne Modellaufruf.");
   expect(asked.filter((a) => a.includes("agent-runs"))).toEqual([]);
+});
+
+test("the picture stays in its place on all four steps", async ({ page }) => {
+  await openPage(page);
+  await page.getByTestId("open-stored").click();
+  const places = [];
+  for (const id of ["suche", "agent", "entwurf", "pruefung"]) {
+    await page.getByTestId("tile-" + id).click();
+    places.push(await page.getByTestId("picture").boundingBox());
+  }
+  expect(places).toEqual(places.map(() => places[0]));
+});
+
+test("on «Antwort» the marks come with the page of the BAG", async ({ page }) => {
+  let drawn = () => {};
+  const held = new Promise<void>((done) => (drawn = done));
+  await page.route("**/pages/*/image", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await openPage(page);
+  await page.getByTestId("ask").click();
+  await expect(page.getByTestId("answer-page").locator("img")).toBeAttached();
+  await expect(page.getByTestId("answer-mark")).toHaveCount(0);
+  drawn();
+  await expect(page.getByTestId("answer-mark")).toHaveCount(4);
+});
+
+test("a page of the BAG that cannot be drawn says so on «Antwort»", async ({ page }) => {
+  await page.route("**/pages/*/image", (route) => route.fulfill({ status: 503 }));
+  await openPage(page);
+  await page.getByTestId("ask").click();
+  await expect(page.getByTestId("answer-page-missing")).toHaveText("Darstellung nicht verfügbar");
+  await expect(page.getByTestId("answer-mark")).toHaveCount(0);
 });
 
 test("the stored run is offered for its own question alone", async ({ page }) => {

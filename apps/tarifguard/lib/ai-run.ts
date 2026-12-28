@@ -61,6 +61,8 @@ export interface RunView {
   /** Whether the model could have searched at all: false where code used both searches. */
   couldSearch: boolean;
   attempts: number;
+  /** Whether the model chose between searching and writing: a run can end before it was asked, or before it said anything. */
+  chose: "chose" | "unknown" | "not asked";
   /** How many statements the model wrote; null while it has not, or where there is no draft. */
   written: number | null;
   /** After the gate: every statement in the model's order. Null before that, and without a draft. */
@@ -73,7 +75,7 @@ export interface RunView {
 }
 
 const EMPTY: RunView = {
-  running: "suche", held: null, start: null, code: [], searches: [], found: [], maySearch: null, couldSearch: true, attempts: 1,
+  running: "suche", held: null, start: null, code: [], searches: [], found: [], maySearch: null, couldSearch: true, attempts: 1, chose: "not asked",
   written: null, statements: null, replies: 0, checkModels: null, agentMs: null, failed: false,
 };
 
@@ -123,11 +125,13 @@ export function runFromSteps(steps: ProgressStep[]): RunView {
       case "call":
         called ??= s.at_ms;
         view.maySearch = s.may_search;
+        if (view.chose === "not asked") view.chose = "unknown";
         if (!s.may_search && !view.searches.length) view.couldSearch = false;
         view.running = s.may_search ? "agent" : "entwurf";
         break;
       case "search":
         view.searches = [...view.searches, { query: s.query }];
+        view.chose = "chose";
         view.found = inDocumentOrder([...view.found, ...s.passages.map(read)]);
         view.maySearch = null;
         view.agentMs = called === null ? null : s.at_ms - called;
@@ -138,11 +142,13 @@ export function runFromSteps(steps: ProgressStep[]): RunView {
         view.found = [];
         view.maySearch = null;
         view.agentMs = null;
+        view.chose = "not asked";
         called = null;
         view.running = "agent";
         break;
       case "written":
         view.written = s.statements;
+        view.chose = "chose";
         view.maySearch = null;
         view.running = "pruefung";
         break;
@@ -177,6 +183,7 @@ export function runFromResponse(run: AgentRunResponse): RunView {
     found: inDocumentOrder(run.passages.filter((p) => p.how === "search").map(read)),
     couldSearch: rounds > 0,
     attempts,
+    chose: run.answer || own.length || run.calls.at(-1)?.stop_reason === "end_turn" ? "chose" : run.calls.length ? "unknown" : "not asked",
     written: run.answer ? run.verification.statements : null,
     statements: run.answer ? statementsOf(run) : null,
     checkModels: null,
