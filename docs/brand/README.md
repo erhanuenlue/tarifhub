@@ -6,6 +6,7 @@ The owner's canonical identity: the **Convergence mark** (three streams → hub 
 
 - **Frozen/deterministic values:** navy `#0C4A6E` + JetBrains Mono 600 tabular (`.value-certified`), with version + truncated `record_hash` chips.
 - **AI-generated content:** slate `#475569`, regular weight, always on a labelled surface (`.ai-content`, "AI-generated, not a billing value"). Never styled like a frozen value, never blended in one component.
+- **German label (2026-12-28):** on `/change-analyst` the label is «KI-Text, kein Abrechnungswert», and «(KI-Text)» behind the search words a model chose. Reason: that page is written in German for people who know neither tariffs nor language models, and a label they have to translate does not warn them. It says the same as the English one, which stays fixed on every other page.
 - Semantic states: success `#059669` · warning `#D97706` · error `#DC2626` (review queue, validation).
 
 **Non-negotiables in product surfaces:** Inter + JetBrains Mono only; sky is a signal, not a text colour (white text only on navy/blue/ink-black); the logo appears once per surface; sub-products use the naming system + one wayfinding accent (Core blue, IQ cyan, Guard shield), never separate identities.

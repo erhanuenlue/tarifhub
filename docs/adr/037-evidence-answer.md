@@ -56,6 +56,8 @@ What was added since:
 - (-) «Agent» was measured on the six prepared questions only, «Modell ordnet» on three of their answers.
 - Revisit when a second pair of editions is to be answered.
 
+*2026-12-28 (decided by Erhan): the first consequence above, "No sentence a model wrote reaches the reader on the product page", no longer holds. The page `/change-analyst` now shows how the system works, and on its stages «Entwurf» and «Prüfung» stand statements a model wrote: only those the release gate of [ADR-030](030-change-analyst-api.md) let through, only after the whole gate, as slate text on a surface labelled «KI-Text, kein Abrechnungswert», and never called an answer. The answer stays the one built by code: the stage «Antwort» shows an excerpt of it and nothing a model wrote, and the whole answer with every source stands under `/change-analyst/alle-aenderungen`, where the simple search stays the default. That run is the comparison arm's agent (`evidence_agent.py`), which starts with five passages, not the search way «Agent» (`agent_search.py`), which starts with ten. Entry 14 still says what such statements are worth: 35 of 71 that had passed every check were not fully supported in the author's reading. The view «Messung» says so on its page «Entwurf» ([evidence, in German](../evidence/2026-12-28-ai-engineering-console.md)).*
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-036: Z4 answers are scored by four model judges and measured against one human reference sample](036-evaluation-data-and-judges.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [Evidence records](../evidence/README.md)

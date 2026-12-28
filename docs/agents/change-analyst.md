@@ -1,6 +1,6 @@
 # Change Analyst: commands for agents
 
-Read this before you test or start the Change Analyst: `tools/commentary_rag/` and the console page `/change-analyst`,
+Read this before you test or start the Change Analyst: `tools/commentary_rag/` and the console pages under `/change-analyst`,
 both started natively. It holds only the commands that cannot be guessed. The full reference is
 `tools/commentary_rag/README.md`; the decisions are ADR-029 (change brief), ADR-030 (API), ADR-033 (local models) and
 ADR-035 (edition import). Variable names are in `environment.md`.
@@ -101,8 +101,8 @@ Step 4, in a second terminal from the repository root, the console on loopback. 
   is missing at start, check both URLs and repeat step 2. Existing files stay in place.
 - Step 4: `next dev` listens on every interface unless `-H 127.0.0.1` keeps it on loopback. `npm ci` took 31 to 72 s
   (506 packages, 511 MB), the console then answered in 3 to 8 s. The page
-  `/change-analyst/vergleichsarm` lists both editions and offers "Fassung 1. Juli 2026 importieren"; the product page `/change-analyst` has no
-  such button and says «Noch kein vorbereiteter Vergleich gespeichert.» until the import is done. The import job reads the originals of step 2 and downloads nothing. Its section
+  `/change-analyst/vergleichsarm` lists both editions and offers "Fassung 1. Juli 2026 importieren"; the page `/change-analyst` has no
+  such button and says «Noch kein vorbereiteter Vergleich gespeichert.» with a link to it until the import is done. The import job reads the originals of step 2 and downloads nothing. Its section
   reading needs the local Ollama of route A, whichever route the agent uses. The steps before it (records, comparison,
   index, briefs) took 35 s; an import that begins while the API still loads e5 waits for it.
 
@@ -405,7 +405,8 @@ know raises in tests and is withheld as `brief_unconfirmed` otherwise. Evidence:
 
 ### The evidence answer (Belegantwort): no model, no judge
 
-The product page `/change-analyst` answers with the evidence answer. Six prepared questions stand first, the search way and «Fragen» directly
+The page `/change-analyst/alle-aenderungen` («Alle 174 Änderungen», until 28 December 2026 at `/change-analyst`) answers with the evidence
+answer; `/change-analyst` shows an excerpt of the same answer ([below](#the-page-that-shows-the-ai-system-change-analyst)). `?frage=<id of SELECTIONS>` chooses a question and asks it once. Six prepared questions stand first, the search way and «Fragen» directly
 under them; below the button the reader picks any changed position of the stored comparison (`QuestionPicker.tsx`), from `GET /api/v1/comparisons/<key>/questions`
 (`evidence_questions.py`: groups by what changed, read from the stored briefs, and the note on 6299.50, whose correction stands in the
 PDF alone; it names its cells, its pages and the number of changes, and stands only while all of them hold). `POST /api/v1/evidence-answers` with
@@ -422,7 +423,7 @@ gate, judge or language model is on this path. The old answer path (`agent-runs`
 
 Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-console.md)):
 
-- Once per question the page brings what came of it into view, the answer or the reason why there is none (`came` in `page.tsx`). Revision 2, the order, the notes
+- Once per question the page brings what came of it into view, the answer or the reason why there is none (`came` in `alle-aenderungen/page.tsx`). Revision 2, the order, the notes
   and the check of the list arrive later and never scroll. No smooth scrolling, and the focus stays on the button. Never hang another state on that effect.
 - `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
   worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
@@ -645,6 +646,45 @@ that answer, and the page shows them below it (`ReadingNotesView.tsx`). Nothing 
 - Texts, positions and places live in `reading_notes.json` alone. The texts are Erhan's: to change a word or a position, ask him.
 - A note stands only while the answer shows the sentence it explains and the stored commentary holds every place under its SHA-256. The words of the BAG are
   read from there, never written into the file. Never make a note a card or a reason of an answer.
+
+### The page that shows the AI system: `/change-analyst`
+
+Since [28 December 2026](../evidence/2026-12-28-ai-engineering-console.md), in German, with its own header. `?ansicht=` names the view (`vorbereitung`, `frage`, `messung`; «Frage»
+without it), `teil=` the open step of the first and the last. `components/ai/` draws, `lib/ai-*.ts` decides; the words are Erhan's: change none without asking him.
+
+**«Frage».** A click on «Fragen» starts two requests: `POST evidence-answers` (revision 1, no model) and one `POST agent-runs` over the stored comparison,
+on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00). Without a configured
+model, and with the mock, only the first runs, and the four tiles before «Antwort» say «nicht gelaufen».
+
+- The agent here is the comparison arm's (`evidence_agent.py`, five passages at the start, its search words may be shown). The search way «Agent» of
+  `alle-aenderungen` is another one (`agent_search.py`, ten passages, its words stay hidden). Never mix them.
+- `lib/ai-run.ts` builds the picture from the steps of the server while a run goes on and from the response at its end. `statements` is null until the response
+  is there: nothing of a draft, no line and no sign of what is withheld can be in the page before the release gate is through. Keep it so.
+- A line of the picture is one entry of `answer.claims[].citations`, nothing else. A withheld statement has none, because the response does not say what it cited.
+- `GET /api/v1/agent-runs/progress/<uuid>` (`run_progress.py`) tells the steps, asked every 500 ms; the page sends the UUID as `progress` of its `POST agent-runs`. What
+  it can say is the closed list `STEPS`. The recorder only listens: `test_run_progress.py` holds the requests to every provider to those without a token. A new step
+  must carry no wording, citation, verdict or total. The console's proxy admits the route and the field by their patterns (`app/api/analyst/[...path]/route.ts`).
+- `GET /api/v1/health` says `route`, `model` and `configured`, from the settings alone.
+- «Früheren Lauf ansehen» opens the stored run V02, marked GESPEICHERT and never by itself; the models of its checks come from `answers/V02.json`
+  (`lib/v02-check-models.json`, written with `WRITE_V02=1 npx vitest run tests/unit/ai-stored.test.ts`).
+- «Was das Modell bekommt» shows lines of the prompts themselves: `python tools/commentary_rag/console_rules.py write` after a change to one of them.
+
+**«Vorbereitung»** shows the index of 1 July 2026 from `lib/preparation.json` and two pictures, written by
+`scripts/analyst python tools/commentary_rag/console_preparation.py write` (`check` compares). It needs the originals; CI has none and holds the committed file to
+the manifest, the recorded index and the recorded vector.
+
+**«Messung»** shows committed results and starts nothing. `tests/measurements-source.ts` finds every number of `lib/measurements.json` in its evidence file and
+fails when it is gone: `WRITE_MEASUREMENTS=1 npx vitest run tests/unit/measurements.test.ts` writes it afresh. A new measurement gets its row there, never by hand.
+
+**Tests.** `e2e/ai-page.spec.ts` and `e2e/ai-views.spec.ts` run offline. Only a test can make the mock behave like a configured API with a scripted run:
+`PUT /api/v1/mock/live-run` with `{"run": "<name in tests/mock-live.mjs>", "step_ms": 300}`. The live test asks one question in a real console, holds every number on the page to
+the response and keeps the steps with their times and pictures. It is paid on the Claude route; run it from `apps/tarifguard`:
+
+```bash
+AI_PAGE_CASE=claude AI_PAGE_QUESTION=pair-a ANALYST_E2E_URL=http://127.0.0.1:3000 ANALYST_E2E_SHOTS=test-results/ai-page npx playwright test -c playwright.analyst.config.ts e2e-live/ai-page.live.spec.ts
+```
+
+`AI_PAGE_CASE` is `claude`, `local`, `no-checks` or `no-key`, as the API is configured.
 
 ### Stored runs: the runs of 20 December 2026, no model, no key
 
