@@ -82,9 +82,9 @@ def act(name: str, what: str, body: dict) -> None:
         WORKERS[name].send_signal(signal.SIGKILL)
         WORKERS[name].wait()
         _note(name, "killed", WORKERS[name].pid)
-    elif what == "continue" and not alive(name):
+    elif what == "continue" and events(name) and not alive(name):
         spawn(name, "--change", name[:3])
-    elif what == "decide" and body.get("urteil") in run.DECISIONS and state(name)["state"]["halt"] and not alive(name):
+    elif what == "decide" and body.get("urteil") in run.DECISIONS and (state(name)["state"] or {}).get("halt") and not alive(name):
         spawn(name, "--decide", body["urteil"])
     else:
         raise ValueError("not possible now")

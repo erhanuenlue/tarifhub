@@ -1,0 +1,110 @@
+"""The page opened as a file, in a real browser: stored runs only, marked as stored, and never approved."""
+
+import json
+
+import pytest
+from playwright.sync_api import sync_playwright
+
+from reason_review import config
+
+PAGE = (config.ROOT / "page/index.html").as_uri()
+
+
+@pytest.fixture(scope="module")
+def browser():
+    with sync_playwright() as playwright:
+        found = playwright.chromium.launch()
+        yield found
+        found.close()
+
+
+@pytest.fixture
+def tab(browser):
+    context = browser.new_context(viewport={"width": 1280, "height": 720}, reduced_motion="reduce")
+    page = context.new_page()
+    page.problems = []
+    page.on("pageerror", lambda error: page.problems.append(str(error)))
+    page.on("request", lambda r: r.url.startswith(("file:", "data:")) or page.problems.append(r.url))
+    yield page
+    assert page.problems == []  # no error, and nothing fetched from the net
+    context.close()
+
+
+def test_a_stored_run_is_marked_as_stored_and_cannot_be_decided(tab):
+    tab.goto(PAGE)
+    assert "gespeichert" in tab.inner_text(".herkunft") and not tab.query_selector(".herkunft.live")
+    assert not tab.query_selector(".wahl")
+    tab.click("#start")
+    assert "Du entscheidest" in tab.inner_text(".wahl") and "wartet noch auf einen Menschen" in tab.inner_text(".wahl")
+    assert all(b.is_disabled() for b in tab.query_selector_all(".wahl button"))
+    struck = tab.query_selector(".saetze li.weg")
+    assert "Gegenleser: gestrichen." in struck.inner_text()
+    assert struck.query_selector(".satz").evaluate("e => getComputedStyle(e).textDecorationLine") == "line-through"
+
+
+def test_every_saved_step_can_be_gone_through(tab):
+    tab.goto(PAGE)
+    lines = []
+    while not tab.query_selector("text=Weiter >> nth=-1").is_disabled():
+        tab.click(".leiste button:has-text('Weiter')")
+        lines.append(tab.inner_text(".jetzt"))
+    assert lines[0].startswith("Der Leser liest") and lines[1].startswith("Der Leser hat geantwortet")
+    assert lines[2].startswith("Die Antwort ist vollständig") and lines[-1].endswith("Jetzt entscheidest du.")
+
+
+def test_the_interrupted_run_shows_two_programs_and_no_question_twice(tab):
+    tab.goto(PAGE + "#weitermachen")
+    tab.click("#start")
+    text = tab.inner_text(".verlauf")
+    assert text.count("startet") == 2 and text.count("wird mitten im Lauf beendet") == 1
+    assert "Der Leser wurde einmal gefragt, keine Frage zweimal." in tab.inner_text("main")
+
+
+@pytest.mark.parametrize("view", ["ablauf", "weitermachen", "anweisung", "messung"])
+def test_text_size_width_and_focus(browser, view):
+    for width in (1280, 390):
+        context = browser.new_context(viewport={"width": width, "height": 720}, reduced_motion="reduce")
+        page = context.new_page()
+        page.goto(PAGE + "#" + view)
+        if view in ("ablauf", "weitermachen"):
+            page.click("#start")
+        assert page.evaluate("document.documentElement.scrollWidth") <= width
+        small = """() => [...document.querySelectorAll('body *')].filter((e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())
+            && parseFloat(getComputedStyle(e).fontSize) < 14).map((e) => e.textContent)"""
+        assert page.evaluate(small) == []
+        assert "\u2014" not in page.inner_text("body") and "ß" not in page.inner_text("body")
+        page.keyboard.press("Tab")
+        assert page.evaluate("getComputedStyle(document.activeElement).outlineStyle") != "none"
+        context.close()
+
+
+def test_views_three_and_four_say_that_nothing_is_measured_or_show_the_numbers(tab):
+    data = (config.ROOT / "page/stored.js").read_text(encoding="utf-8")
+    results = json.loads(data.removeprefix("window.STORED = ").removesuffix(";\n").replace("<\\/", "</"))["results"]
+    tab.goto(PAGE + "#messung")
+    if results is None:
+        assert tab.inner_text("main").count("Noch nicht gemessen.") == 3
+        tab.goto(PAGE + "#anweisung")
+        assert "Das Programm ist noch nicht gelaufen." in tab.inner_text("main")
+    else:
+        for question, found in results["comparisons"].items():
+            text = tab.inner_text(f"[data-frage={question}]")
+            assert found["satz"] in text and ("n" not in found or f"{found['a']} von {found['n']}" in text)
+
+
+def test_invented_results_are_shown_as_they_are(browser):
+    page = browser.new_page()
+    pair = {"n": 30, "a": 18, "b": 9, "only_a": 11, "only_b": 2, "satz": "Gezeigt: Der grosse Leser liest häufiger fehlerfrei."}
+    results = {"judged": 30, "comparisons": {"A1": pair, "A3": {"satz": "Nicht durchgeführt."}}, "search": {"hand_score": 0.4, "best_score": 0.6}}
+    instructions = {"hand": "Erste Regel. Zweite Regel.", "gepa": "Erste Regel. Dritte Regel."}
+    invented = json.dumps({"results": results, "instructions": instructions})
+    page.add_init_script(
+        f"let s; Object.defineProperty(window, 'STORED', {{ get: () => s, set: (v) => {{ s = {{ ...v, ...{invented} }}; }} }});"
+    )
+    page.goto(PAGE + "#messung")
+    text = page.inner_text("[data-frage=A1]")
+    assert "18 von 30" in text and "9 von 30" in text and "Nur links fehlerfrei: 11. Nur rechts fehlerfrei: 2." in text and pair["satz"] in text
+    assert "Nicht durchgeführt." in page.inner_text("[data-frage=A3]")
+    page.goto(PAGE + "#anweisung")
+    assert page.inner_text("del") == "Zweite Regel." and page.inner_text("ins") == "Dritte Regel."
+    assert "Diese Zahl diente zur Auswahl. Ob die Anweisung besser ist, zeigt nur «Die Messung»." in page.inner_text("main")

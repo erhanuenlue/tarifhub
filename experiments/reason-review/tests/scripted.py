@@ -29,6 +29,10 @@ def verdict(urteil: str, **more) -> dict:
     return {"gilt_fuer": "Position", "trifft_zu": fits, "erklaert_warum": fits, "urteil": urteil} | more
 
 
+def same(change_ids, marks: list[str]) -> dict[str, list[str]]:
+    return {change_id: list(marks) for change_id in change_ids}
+
+
 class Script:
     """``readings`` in order, ``verdicts`` per sentence (a list is used up try by try)."""
 

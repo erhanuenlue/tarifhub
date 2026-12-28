@@ -118,7 +118,7 @@ function weg(state, running, waiting) {
   const zeile = (step, name, art, was, fertig) =>
     h("li", { class: `${art}${now === step && !state?.halt ? " laeuft" : ""}` },
       h("div", {}, h("b", {}, name), h("span", {}, was)),
-      h("span", {}, step === "person" ? (state?.decision ? "entschieden" : state?.halt ? "jetzt" : "")
+      h("span", {}, step === "person" ? (state?.decision ? "entschieden" : state?.halt ? "wartet auf dich" : "")
         : now === step ? (waiting ? "wartet auf das lokale Modell" : "läuft") : did(step) ? fertig : ""));
   const aus = state && !state.switches.critic;
   return h("div", {},
@@ -365,7 +365,7 @@ function messung() {
       const r = results?.comparisons?.[f.id];
       return h("section", { class: "frage", "data-frage": f.id },
         h("div", {}, h("h3", {}, f.frage), h("p", {}, f.was)),
-        r?.tested || r?.counts ? h("div", {},
+        r?.n ? h("div", {},
           h("div", { class: "paar" },
             h("p", {}, h("span", { class: "wert" }, `${r.a} von ${r.n}`), `fehlerfrei gelesen: ${f.a}`),
             h("p", {}, h("span", { class: "wert" }, `${r.b} von ${r.n}`), `fehlerfrei gelesen: ${f.b}`)),
