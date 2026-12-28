@@ -33,7 +33,7 @@ Written by claude-opus-5-6 with effort medium, one request per passage, for two 
 
 ## The one choice on the development questions
 
-48 development questions, written by a model and judged by nobody, were ranked with the lines of both instructions. The instruction with the lower mean of the number below became K, on a tie ours; `choice.json` holds the result. Nothing else was chosen there, and T, U and K were not compared there again. The page shows these questions as practice material, each with both searches side by side; no number of it is evidence and nothing was chosen from it.
+48 development questions, written by a model and judged by nobody, were ranked with the lines of both instructions. The instruction with the lower mean of the number below became K, on a tie ours; `choice.json` holds the result. Nothing else was chosen there, and T, U and K were not compared there again. There the two sums were equal, 178 passages for each instruction, so ours became K by the rule for a tie. The page shows these questions as practice material, each with both searches side by side, and says how many are found earlier, at the same place or later with the line; no number of it is evidence and nothing was chosen from it.
 
 The measure, the cap at 30 and the order of the two tests were fixed after a trial on these 48 questions, in which T, U and K had been compared with other lines. The numbers of that trial are no evidence.
 
