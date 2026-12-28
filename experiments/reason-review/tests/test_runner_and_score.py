@@ -2,6 +2,8 @@
 
 import importlib.util
 import json
+import threading
+import time
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
@@ -118,6 +120,45 @@ def test_a_second_process_on_the_same_arm_is_refused(tmp_path):
     go("S", tmp_path, Sender())
 
 
+def test_two_folders_of_runs_share_the_lock_of_the_same_answers(tmp_path, monkeypatch):
+    """The second runner starts in the middle of the first one, from another folder of runs."""
+    monkeypatch.setattr(config, "RUNS", tmp_path / "runs-1")
+    second = Sender()
+
+    class First(Sender):
+        def __call__(self, *args, **more):
+            if len(self.asked) == 3:
+                monkeypatch.setattr(config, "RUNS", tmp_path / "runs-2")
+                with pytest.raises(freeze.Refused, match="another process works on"):
+                    go("S", tmp_path / "answers", second)
+            return super().__call__(*args, **more)
+
+    first = First()
+    go("S", tmp_path / "answers", first)
+    assert (len(first.asked), len(second.asked)) == (90, 0)
+
+
+def test_after_an_error_no_further_request_goes_out(tmp_path):
+    """Four checks are under way; one fails, and the three others answer after it."""
+    go("S", tmp_path, Sender())
+    gate, broken, started = threading.Barrier(4), threading.Event(), []
+
+    def send(model, text, schema, *, change_id, seed):
+        started.append(change_id)
+        if len(started) > 4:
+            return answer(verdict("bleibt"), model=model)
+        if gate.wait(timeout=10) == 0:
+            broken.set()
+            raise ConnectionError("no answer")
+        broken.wait(timeout=10)
+        time.sleep(0.3)  # the error has arrived before these three answers do
+        return answer(verdict("bleibt"), model=model)
+
+    with pytest.raises(ConnectionError):
+        go("SC", tmp_path, send)
+    assert len(started) == 4
+
+
 def test_the_first_error_ends_the_run_and_the_next_one_goes_on(tmp_path):
     class Breaks(Sender):
         def __call__(self, *args, **more):
@@ -210,6 +251,22 @@ def test_an_arm_must_be_complete_for_changes_that_do_not_count_too():
     assert score.count(cases.load(), left, stored("S", marks), None)["arms"]["S"]["answers"] == 87
     with pytest.raises(score.Missing):
         score.count(cases.load(), left, stored("S", marks)[:-1], None)
+
+
+def test_an_incomplete_arm_is_refused_even_if_no_judgement_counts():
+    marks = same(UNTOUCHED, ["S1"])
+    unfinished = tasks(marks, **{i: {"gelesen": False} for i in UNTOUCHED})
+    assert score.count(cases.load(), unfinished, stored("S", marks), None)["judged"] == 0
+    with pytest.raises(score.Missing):
+        score.count(cases.load(), unfinished, stored("S", marks)[:-1], None)
+
+
+def test_a_kept_instruction_is_said_before_any_arm_is_counted():
+    marks = same(UNTOUCHED, ["S1"])
+    kept = {"winner": 0, "metric_calls": 5, "candidates": [{"score": 0.5}]}
+    for arms in ([], stored("L", marks)):
+        result = score.count(cases.load(), tasks(marks), arms, kept)
+        assert result["comparisons"]["A3"]["satz"] == "Das Programm fand keine bessere Anweisung als die von Hand."
 
 
 def test_a_missing_comparison_closes_the_ones_after_it():

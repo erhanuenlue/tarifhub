@@ -136,6 +136,29 @@ def test_refused_when_the_tree_changes_while_the_request_waits_for_the_local_mod
     assert model == []
 
 
+def test_refused_when_the_tree_changes_while_the_digest_is_looked_up(repo, model, monkeypatch):
+    def digest(name):
+        (repo.path / "new.txt").write_text("x")
+        return "0" * 64
+
+    monkeypatch.setattr(models, "_digest", digest)
+    refused(model, "uncommitted changes outside the stored answers: new.txt")
+
+
+def test_the_limit_is_checked_again_after_the_wait(repo, model, monkeypatch):
+    spent = [config.MAX_USD - 1]
+    monkeypatch.setattr(models, "spent", lambda: spent[0])
+
+    def waiting(now):
+        if now:  # another run pays while this request waits for the local model
+            spent[0] = config.MAX_USD
+
+    text = request.reader_text("ANWEISUNG", "A09")
+    with pytest.raises(freeze.Refused, match="USD 40"):
+        models.send(config.SMALL, text, request.READER_SCHEMA, change_id="A09", waiting=waiting)
+    assert model == []
+
+
 def test_refused_while_the_judgement_is_no_export_of_this_sheet(repo, model):
     freeze.JUDGEMENT.write_text(json.dumps(sheet(sheet="another")))
     refused(model, "sheet is 'another'")

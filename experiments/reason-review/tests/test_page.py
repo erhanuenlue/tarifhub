@@ -50,6 +50,17 @@ def test_only_changes_with_a_recording_of_that_kind_can_be_chosen(tab):
         assert not tab.query_selector(".herkunft.live")
 
 
+def test_the_interrupted_view_opens_with_a_change_that_is_recorded(browser):
+    page = browser.new_page()
+    only = "v.runs.filter((r) => !r.events.some((e) => e.what === 'killed')).concat(v.runs.filter((r) => r.events.some((e) => e.what === 'killed')).map((r) => ({ ...r, change: 'A07' })))"
+    page.add_init_script(f"let s; Object.defineProperty(window, 'STORED', {{ get: () => s, set: (v) => {{ s = {{ ...v, runs: {only} }}; }} }});")
+    page.goto(PAGE + "#weitermachen")
+    assert page.eval_on_selector_all("option", "o => o.map((x) => x.value)") == ["A07"]
+    assert "4707.10 und 4707.20" in page.inner_text("aside h3 >> nth=0")
+    assert "gespeichert, " in page.inner_text(".herkunft") and page.is_enabled("#start")
+    page.close()
+
+
 def test_a_late_answer_never_lands_in_another_change(browser):
     page = browser.new_page()
     folder = config.ROOT / "page"
