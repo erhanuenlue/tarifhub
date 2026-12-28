@@ -4,7 +4,8 @@ import type { ReactNode } from "react";
 
 import { Footer, Head, Rail, type Tile, TITLE } from "@/components/ai/Frame";
 import { StageHead } from "@/components/ai/PreparationView";
-import { inWords } from "@/lib/ai-words";
+import { capital, inWords } from "@/lib/ai-words";
+import { longDate } from "@/lib/analyst";
 import { MEASURED as M } from "@/lib/measurements";
 
 /**
@@ -160,32 +161,42 @@ function DraftStage() {
 }
 
 function CheckStage() {
-  const { answers, least, judges, specialist, claude, statements, alone } = M.check;
+  const { answers, least, judges, specialist, remeasured, claude, statements, alone } = M.check;
   const [good, gaps, wrong] = claude.author;
   const [good2, gaps2, wrong2] = claude.specialist;
   return (
     <>
       <StageHead
-        who={`${inWords(judges.length).replace(/^v/, "V")} Prüfmodelle beurteilen ${answers} ganze Antworten, Massstab ist das Urteil des Autors, 11. Dezember 2026`}
+        who={`${capital(inWords(judges.length))} Prüfmodelle beurteilen ${answers} ganze Antworten, Massstab ist das Urteil des Autors, 11. Dezember 2026. Nachgemessen: ${longDate(remeasured.day).replaceAll(" ", "\u00a0")}`}
         title="Nur eines von vier Prüfmodellen urteilt ähnlich genug wie der Autor"
       />
       <p className="mt-1.5 text-base leading-6 text-navy">
         Diese {answers} Antworten und {claude.answers - answers} weitere schrieb Claude. Der Autor fand {good} richtig, {gaps} mit Lücken, {wrong} falsch oder irreführend, eine Fachperson {good2}, {gaps2} und {wrong2}.
       </p>
-      <div className="mt-4">
-        <Bars mark={least} rows={judges.map((j) => ({ name: j.model, part: j.kappa, value: j.kappa.toFixed(2), best: j.meets }))} />
+      <div className="mt-2.5 grid gap-y-[7px]">
+        <Bars tight mark={least} rows={judges.map((j) => ({ name: j.model, part: j.kappa, value: j.kappa.toFixed(2), best: j.meets }))} />
+        <div className="border-t border-line pt-[7px] [&_u]:top-0 wide:[&_u]:-top-[7px]" data-testid="remeasured">
+          <Bars
+            tight
+            mark={least}
+            rows={[{ name: `${remeasured.model}, nachgemessen`, part: Math.max(0, remeasured.kappas[0]), value: remeasured.kappas[0].toFixed(2), best: remeasured.meets === remeasured.kappas.length }]}
+          />
+        </div>
       </div>
       <Notes
         wide
         notes={[
-          <><B>Grenze:</B> 1 heisst gleiches Urteil, 0 heisst Zufall, verlangt waren {least} (blaue Linie). Gegen das Urteil einer Fachperson kommt auch das beste nur auf {specialist.kappa}.</>,
           <>
-            <B>Im Betrieb</B> prüfen Code, {statements.models[0].split("-").pop()} und das neuere {statements.models[1]} zusammen. {statements.falseThrough === 0 ? "Keine" : statements.falseThrough} von {statements.falseOnes} absichtlich
+            <B>Grenze:</B> 1 heisst gleiches Urteil, 0 Zufall, verlangt waren {least} (blaue Linie). Gegen eine Fachperson kommt {specialist.model} nur auf {specialist.kappa}. <B>Nachgemessen</B> wurde, als die {inWords(judges.length)} Werte
+            bekannt waren. {capital(inWords(remeasured.kappas.length))} Durchgänge: {remeasured.kappas.map((k) => k.toFixed(2)).join(", ")}.
+          </>,
+          <>
+            <B>Im Betrieb</B> prüfen Code, {statements.models[0].split("-").pop()} und {statements.models[1]} zusammen jede Aussage. {statements.falseThrough === 0 ? "Keine" : statements.falseThrough} von {statements.falseOnes} absichtlich
             falschen Begründungen kam durch, aber auch {statements.trueHeld} von {statements.trueOnes} richtigen nicht. Allein nahm {alone.model.split("-").pop()} in {inWords(alone.passes)} von {inWords(alone.of)} Durchgängen an: {alone.text}{" "}
             Wahrer Grund ist die gekürzte Auftragstaxe.
           </>,
         ]}
-        source="docs/evidence/2026-12-11-z4-primary-run.md, 2026-12-26-second-rating und 2026-12-25-causal-judges.md"
+        source="docs/evidence/2026-12-11-z4-primary-run.md, 2026-12-28-judge-remeasure, 2026-12-26-second-rating und 2026-12-25-causal-judges.md"
       />
     </>
   );

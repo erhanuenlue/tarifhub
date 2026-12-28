@@ -38,8 +38,10 @@ evaluation index of the real commentaries (USD 18.23), and the control of plante
 | `z5_judge.py` | The reasoning judges' interface, prompt and schema, the booked runner and the calibration record and check. |
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
 | `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
+| `z5_rejudge.py` | A finished packet judged again by another judge: `check` (only the model differs), `run` (one pass) and `count` (sums only); section below. |
 | `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
 | `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra` at effort `xhigh`, `gemini/gemini-4-carbon` at effort `high`, both with 32,000 output tokens, as Erhan decided on 2026-12-10), prices read on 2026-12-08 with their sources. Both judged the protected run of 9 and 10 December 2026 and the control of 11 December 2026. |
+| `judges-remeasure.json` | The one judge of `z5_rejudge.py`: `openai/gpt-6.3-astra` with the settings of `gpt-6.2-astra` in `judges-protected.json`, prices read on 2026-12-28. |
 | `CALIBRATION.md` | The judge protocol. |
 | `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
@@ -681,6 +683,30 @@ The results of the protected run of 9 December 2026, its reference E1 and the co
 December 2026 (judge against E1, control false acceptance, the thresholds, scores per variant,
 cost, limits) are in
 [`docs/evidence/2026-12-11-z4-primary-run.md`](../../../docs/evidence/2026-12-11-z4-primary-run.md).
+
+### The same answers for another judge
+
+`z5_rejudge.py` has the 60 answers with a verdict of the author, or with a planted error, judged
+again by the judge of `judges-remeasure.json`, through `run_judge` and `ReasoningJudge` as they
+are. It reads 13 local files that `paths.json` names, each with its SHA-256, and prints and writes
+sums only:
+
+```bash
+scripts/analyst python tools/commentary_rag/z4/z5_rejudge.py check <paths.json>
+scripts/analyst --no-offline --with 'litellm==1.112.2' python tools/commentary_rag/z4/z5_rejudge.py \
+  run <paths.json> --pass 1        # then 2, then 3; paid
+scripts/analyst python tools/commentary_rag/z4/z5_rejudge.py count <paths.json> --out <folder>
+```
+
+- **`check`** sends nothing: every request is by its digest the one of December, and the counting
+  code returns the published figures of `gpt-6.2-astra`.
+- **`run`** refuses unless `check` holds, the tree is clean and the commit on GitHub holds a
+  `rule.md` with the digests of everything used. A complete pass is not run twice. A call without
+  a reply is made once more at the end of its pass; an unusable reply is a missing judgement.
+- **`count`** writes `results.json` and, apart from it, `specialist.json`.
+
+Result, rule and limits of 28 December 2026:
+[`docs/evidence/2026-12-28-judge-remeasure/`](../../../docs/evidence/2026-12-28-judge-remeasure/README.md).
 
 ## Open decisions (Erhan)
 

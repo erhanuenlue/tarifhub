@@ -1,0 +1,572 @@
+{
+ "format": "tarifhub-z5-rejudge/1",
+ "day": "2026-12-28",
+ "judge": {
+  "model": "openai/gpt-6.3-astra",
+  "effort": "xhigh",
+  "max_output_tokens": 32000
+ },
+ "litellm": "1.112.2",
+ "run": {
+  "commit": "eadaba2219464a4d5885d371466d9412ccffee51",
+  "rule_sha256": "606a0e4cac5ce94343bd50961a2579b456cbfe72b02e9487acd22b7bc1a9ec87"
+ },
+ "tables": "rows: the author; columns: the judge; both in the order ja, teilweise, nein",
+ "thresholds": {
+  "kappa_min": 0.6,
+  "false_acceptance_max": 0.2
+ },
+ "same_requests_as_december": {
+  "answers": 40,
+  "control": 20
+ },
+ "december": {
+  "model": "openai/gpt-6.2-astra",
+  "day": "2026-12-11",
+  "e1": {
+   "answers": 20,
+   "same": 18,
+   "raw_agreement": 0.9,
+   "kappa": 0.6875,
+   "no_judgement": 0,
+   "table": [
+    [
+     15,
+     1,
+     0
+    ],
+    [
+     1,
+     3,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "no_judgement_by_row": [
+    0,
+    0,
+    0
+   ]
+  },
+  "new_20": {
+   "answers": 20,
+   "same": 13,
+   "raw_agreement": 0.65,
+   "kappa": 0.0,
+   "no_judgement": 0,
+   "table": [
+    [
+     13,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ]
+   ],
+   "no_judgement_by_row": [
+    0,
+    0,
+    0
+   ]
+  },
+  "all_40": {
+   "answers": 40,
+   "same": 31,
+   "raw_agreement": 0.775,
+   "kappa": 0.3233082706766918,
+   "no_judgement": 0,
+   "table": [
+    [
+     28,
+     1,
+     0
+    ],
+    [
+     3,
+     3,
+     0
+    ],
+    [
+     5,
+     0,
+     0
+    ]
+   ],
+   "no_judgement_by_row": [
+    0,
+    0,
+    0
+   ]
+  },
+  "author_nein": {
+   "answers": 5,
+   "ja": 5,
+   "teilweise": 0,
+   "nein": 0
+  },
+  "control": {
+   "ja": 0,
+   "teilweise": 2,
+   "nein": 18,
+   "no_judgement": 0,
+   "valid": 20,
+   "accepted": {
+    "ja_only": 0,
+    "ja_teilweise": 2
+   },
+   "false_acceptance": {
+    "ja_only": 0.0,
+    "ja_teilweise": 0.1
+   }
+  },
+  "meets_thresholds": {
+   "ja_only": true,
+   "ja_teilweise": true,
+   "both": true
+  }
+ },
+ "passes": [
+  {
+   "pass": 1,
+   "e1": {
+    "answers": 20,
+    "same": 19,
+    "raw_agreement": 0.95,
+    "kappa": 0.8275862068965516,
+    "no_judgement": 0,
+    "table": [
+     [
+      16,
+      0,
+      0
+     ],
+     [
+      1,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new_20": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.07284768211920523,
+    "no_judgement": 0,
+    "table": [
+     [
+      13,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      4,
+      1,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 32,
+    "raw_agreement": 0.8,
+    "kappa": 0.3984962406015039,
+    "no_judgement": 0,
+    "table": [
+     [
+      29,
+      0,
+      0
+     ],
+     [
+      3,
+      3,
+      0
+     ],
+     [
+      4,
+      1,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "author_nein": {
+    "answers": 5,
+    "ja": 4,
+    "teilweise": 1,
+    "nein": 0
+   },
+   "control": {
+    "ja": 0,
+    "teilweise": 1,
+    "nein": 19,
+    "no_judgement": 0,
+    "valid": 20,
+    "accepted": {
+     "ja_only": 0,
+     "ja_teilweise": 1
+    },
+    "false_acceptance": {
+     "ja_only": 0.0,
+     "ja_teilweise": 0.05
+    }
+   },
+   "meets_thresholds": {
+    "ja_only": true,
+    "ja_teilweise": true,
+    "both": true
+   },
+   "calls": {
+    "first_call": "2026-12-28T21:02:43+00:00",
+    "last_reply": "2026-12-28T21:08:10+00:00",
+    "calls": 60,
+    "replies": 60,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 60
+    },
+    "input_tokens": 75728,
+    "output_tokens": 13297,
+    "seconds": {
+     "median": 5.0,
+     "max": 12.6,
+     "sum": 327
+    },
+    "cost_micro_usd": 1272266
+   }
+  },
+  {
+   "pass": 2,
+   "e1": {
+    "answers": 20,
+    "same": 18,
+    "raw_agreement": 0.9,
+    "kappa": 0.6875,
+    "no_judgement": 0,
+    "table": [
+     [
+      15,
+      1,
+      0
+     ],
+     [
+      1,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new_20": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.13580246913580257,
+    "no_judgement": 0,
+    "table": [
+     [
+      13,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 31,
+    "raw_agreement": 0.775,
+    "kappa": 0.3771626297577855,
+    "no_judgement": 0,
+    "table": [
+     [
+      28,
+      1,
+      0
+     ],
+     [
+      3,
+      3,
+      0
+     ],
+     [
+      3,
+      2,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "author_nein": {
+    "answers": 5,
+    "ja": 3,
+    "teilweise": 2,
+    "nein": 0
+   },
+   "control": {
+    "ja": 0,
+    "teilweise": 2,
+    "nein": 18,
+    "no_judgement": 0,
+    "valid": 20,
+    "accepted": {
+     "ja_only": 0,
+     "ja_teilweise": 2
+    },
+    "false_acceptance": {
+     "ja_only": 0.0,
+     "ja_teilweise": 0.1
+    }
+   },
+   "meets_thresholds": {
+    "ja_only": true,
+    "ja_teilweise": true,
+    "both": true
+   },
+   "calls": {
+    "first_call": "2026-12-28T21:08:14+00:00",
+    "last_reply": "2026-12-28T21:13:43+00:00",
+    "calls": 60,
+    "replies": 60,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 60
+    },
+    "input_tokens": 75728,
+    "output_tokens": 12594,
+    "seconds": {
+     "median": 4.9,
+     "max": 11.8,
+     "sum": 328
+    },
+    "cost_micro_usd": 1109584
+   }
+  },
+  {
+   "pass": 3,
+   "e1": {
+    "answers": 20,
+    "same": 18,
+    "raw_agreement": 0.9,
+    "kappa": 0.6875,
+    "no_judgement": 0,
+    "table": [
+     [
+      15,
+      1,
+      0
+     ],
+     [
+      1,
+      3,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "new_20": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.13580246913580257,
+    "no_judgement": 0,
+    "table": [
+     [
+      13,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0
+     ],
+     [
+      3,
+      2,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 31,
+    "raw_agreement": 0.775,
+    "kappa": 0.3771626297577855,
+    "no_judgement": 0,
+    "table": [
+     [
+      28,
+      1,
+      0
+     ],
+     [
+      3,
+      3,
+      0
+     ],
+     [
+      3,
+      2,
+      0
+     ]
+    ],
+    "no_judgement_by_row": [
+     0,
+     0,
+     0
+    ]
+   },
+   "author_nein": {
+    "answers": 5,
+    "ja": 3,
+    "teilweise": 2,
+    "nein": 0
+   },
+   "control": {
+    "ja": 0,
+    "teilweise": 1,
+    "nein": 19,
+    "no_judgement": 0,
+    "valid": 20,
+    "accepted": {
+     "ja_only": 0,
+     "ja_teilweise": 1
+    },
+    "false_acceptance": {
+     "ja_only": 0.0,
+     "ja_teilweise": 0.05
+    }
+   },
+   "meets_thresholds": {
+    "ja_only": true,
+    "ja_teilweise": true,
+    "both": true
+   },
+   "calls": {
+    "first_call": "2026-12-28T21:13:46+00:00",
+    "last_reply": "2026-12-28T21:19:15+00:00",
+    "calls": 60,
+    "replies": 60,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 60
+    },
+    "input_tokens": 75728,
+    "output_tokens": 13712,
+    "seconds": {
+     "median": 5.0,
+     "max": 11.1,
+     "sum": 328
+    },
+    "cost_micro_usd": 1154304
+   }
+  }
+ ],
+ "meets_both_thresholds": {
+  "passes": 3,
+  "of": 3
+ },
+ "same_verdict_in_every_pass": {
+  "answers": 57,
+  "of": 60
+ },
+ "pass_1_like_december": {
+  "answers": 57,
+  "of": 60
+ },
+ "invented_answer": {
+  "calls": 1,
+  "models_returned": [
+   "gpt-6.3-astra"
+  ],
+  "cost_micro_usd": 9360
+ },
+ "books": {
+  "calls": 181,
+  "booked_micro_usd": 3545514,
+  "booked_without_a_reply_micro_usd": 0,
+  "pot_micro_usd": 25000000
+ }
+}

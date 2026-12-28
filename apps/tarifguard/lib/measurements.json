@@ -33,6 +33,10 @@
    "sha256": "f03e0606621640b5cfae80690b823404daa93ef6cc4084de6f4cfdabd28c492d"
   },
   {
+   "path": "docs/evidence/2026-12-28-judge-remeasure/results.json",
+   "sha256": "ad66918291c78b82e860ddd5e2523736827271edfc834861196178ff53c6f1bb"
+  },
+  {
    "path": "docs/evidence/2026-12-26-product-answers/round-1/export.json",
    "sha256": "5e1c22e2f2592334fb19846c3dcb3218ab0ded2a93528f11ac9c6a2e51c57f75"
   },
@@ -129,6 +133,16 @@
   "specialist": {
    "model": "gpt-6.2-astra",
    "kappa": 0.36
+  },
+  "remeasured": {
+   "model": "gpt-6.3-astra",
+   "day": "2026-12-28",
+   "kappas": [
+    0.83,
+    0.69,
+    0.69
+   ],
+   "meets": 3
   },
   "claude": {
    "answers": 40,
