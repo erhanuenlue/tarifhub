@@ -67,10 +67,10 @@ def request(instruction: str, passage: dict) -> dict:
 
 def claude():
     """The one place that touches the key: it goes to the Anthropic client and nowhere else."""
-    import anthropic  # noqa: PLC0415
-
     if os.environ.get("ANTHROPIC_API_KEY") or not os.environ.get(KEY):
         raise SystemExit(f"refused: {KEY} has to be set and ANTHROPIC_API_KEY must not be")
+    import anthropic  # noqa: PLC0415 - only this step needs it
+
     return anthropic.Anthropic(api_key=os.environ[KEY], base_url=CLAUDE, max_retries=0, timeout=300)
 
 
