@@ -1,0 +1,22 @@
+{
+ "format": "tarifhub-z5-judges/1",
+ "read_on": "2026-12-28",
+ "currency": "USD",
+ "unit": "per million tokens",
+ "litellm": {"minimum": "1.104.2", "used": "1.112.2"},
+ "reasoning": [
+  {
+   "name": "astra-6.3",
+   "model": "openai/gpt-6.3-astra",
+   "family": "openai",
+   "key": "OPENAI_API_KEY",
+   "effort": "xhigh",
+   "max_output_tokens": 32000,
+   "input": "8",
+   "output": "40",
+   "source": "https://developers.openai.com/api/docs/models/gpt-6.3-astra (Pricing, text tokens, standard, short context; requests over 272,000 input tokens cost more and are not reached at the 80,000-token input cap)"
+  }
+ ],
+ "typed": [],
+ "notes": "The one judge of the re-measurement (z5_rejudge.py): the task, the instruction, the effort, the output allowance and the prices of gpt-6.2-astra in judges-protected.json, with another model. That file is pinned by the registration of the control of 11 December 2026 and stays as it is. Standard rates as read on the date above: no batch, flex or priority tier, no cache discount. A cost computed from these rates is a calculated cost, not an invoice. Each call is booked at the dearer of this table and the cost LiteLLM reports. The provider's page lists the model ID gpt-6.3-astra and no dated version of it."
+}
