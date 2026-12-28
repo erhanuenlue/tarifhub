@@ -1,0 +1,141 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "4",
+ "titel": "Index und Datenmodell",
+ "herkunft": {
+  "zeit": "2026-12-28T01:57:15+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "593dbf071487032aa6cabee13a6c83de51f7d1e57bbbb15287565bce791a223f",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": [
+   "intfloat/multilingual-e5-large",
+   "qwen3:4b-instruct-2507-q4_K_M"
+  ],
+  "run_id": "imp-20261228T005553Z-6babcaf3",
+  "notebook_lauf": "nb-20261228T015536-0515e0",
+  "kosten_usd": null
+ },
+ "daten": {
+  "lauf": {
+   "modell": [
+    "intfloat/multilingual-e5-large",
+    "qwen3:4b-instruct-2507-q4_K_M"
+   ],
+   "run_id": "imp-20261228T005553Z-6babcaf3"
+  },
+  "wer": "Code, das Suchmodell und das kleine lokale Sprachmodell",
+  "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+  "schritte": [
+   [
+    "Tarife importieren",
+    "done",
+    1.1
+   ],
+   [
+    "Fassungen vergleichen",
+    "done",
+    1.6
+   ],
+   [
+    "Suchindex aktualisieren",
+    "done",
+    3.1
+   ],
+   [
+    "Briefs erstellen",
+    "done",
+    10.5
+   ],
+   [
+    "Kommentar abschnittsweise lesen",
+    "done",
+    64.8
+   ],
+   [
+    "Begründungen zuordnen und speichern",
+    "done",
+    0.2
+   ]
+  ],
+  "zeilen": {
+   "tariff": {
+    "tariff_code": "1368",
+    "designation_de": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenital …",
+    "tax_points": "64.4000",
+    "valid_from": "2026-07-01",
+    "version": "2",
+    "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c"
+   },
+   "audit_log": {
+    "event_type": "freeze",
+    "tariff_code": "1368",
+    "record_hash": "3a30f1eb687fe3f158548e9529609be3c2b2c8ef73232af898c9a1b46394dc9c",
+    "source_file": "data/raw/bag/al/2026-07-01/Analysenliste per 1. Juli 2026_Excel-Format.xlsx",
+    "parser_version": "bag-eal/0.1.0"
+   },
+   "position_brief": {
+    "code": "1368.00",
+    "status": "changed",
+    "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenital …",
+    "changes": "{\"kinds\": [\"tax_points\"], \"counts\": {\"documented\": 1}}"
+   },
+   "analyst_index_v3_document": {
+    "title": "Kommentar zu den Änderungen des Anhangs 3 KLV vom 9. Juni 2026 per 1. Juli 2026 (AS 2026 3 …",
+    "edition": "2026-07-01",
+    "page_count": "8",
+    "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105"
+   },
+   "analyst_index_v3_passage": {
+    "locator": "kommentar/2026-07-01/p6/s2.5/5",
+    "page": "6",
+    "section": "2.5",
+    "tokens": "141",
+    "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP …"
+   },
+   "analyst_index_v3_embedding": {
+    "indexed_sha256": "e9b02f4b49df7127b312c90adf977753bad72fc0c2acc2f8123827dd5af74dfe",
+    "model": "intfloat/multilingual-e5-large@3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+    "vector": "1024 Zahlen: 0.0058, 0.0029, -0.0273 …"
+   },
+   "analyst_index_v3_revision": {
+    "revision_id": "1",
+    "created_at": "2026-12-28T00:55:59.641917+00:00",
+    "settings_sha256": "696faf1eb4dc8113c3d0b0a901131bf78b201fe7b0f6253dec191bc5fdf77a19",
+    "note": "edition import: 2026-01-01, 2026-07-01"
+   }
+  },
+  "anzahl": {
+   "tariff": 2559,
+   "audit_log": 2559,
+   "import_job": 1,
+   "section_reading": 10,
+   "model_call": 10,
+   "comparison": 1,
+   "position_brief": 174,
+   "analyst_index_v3_document": 2,
+   "analyst_index_v3_page": 13,
+   "analyst_index_v3_passage": 43,
+   "analyst_index_v3_embedding": 42,
+   "analyst_index_v3_revision": 1,
+   "analyst_index_v3_revision_document": 2,
+   "analyst_index_v3_revision_passage": 43,
+   "analyst_index_v3_pointer": 1
+  },
+  "gleiche_passagen": 43,
+  "leser": {
+   "gelaufen": true,
+   "modell": "qwen3:4b-instruct-2507-q4_K_M",
+   "abschnitte": 10,
+   "nicht_gelesen": 0
+  }
+ }
+}

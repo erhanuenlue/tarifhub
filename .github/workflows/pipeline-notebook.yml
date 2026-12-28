@@ -1,0 +1,68 @@
+# Runs notebooks/ai-pipeline the way its README says, on Windows and Ubuntu: no key, no Ollama, no language model.
+# Not a required check. The search model (2.3 GB) is cached per system; the Python packages are fetched each time.
+name: pipeline-notebook
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - notebooks/ai-pipeline/**
+      - .github/workflows/pipeline-notebook.yml
+      - .gitattributes
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pipeline-notebook-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  notebook:
+    strategy:
+      fail-fast: false # one system's failure does not hide the other's result
+      matrix: { os: [windows-latest, ubuntu-latest] }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.2.0 # exact tag: astral-sh has no floating v8 alias yet
+        with: { enable-cache: false } # several GB per system: they would push the caches of ci.yml out
+      - uses: actions/cache@v6
+        id: model
+        with:
+          path: ~/.cache/huggingface/hub/models--intfloat--multilingual-e5-large
+          key: e5-3d7cfbda-${{ runner.os }}
+      - name: Fetch what is missing (the README's second command), with the bytes received and the time
+        run: |
+          count() { uv run --quiet --no-project --with psutil python -c "import psutil; print(psutil.net_io_counters().bytes_recv)"; }
+          count > /dev/null # psutil itself is not counted
+          before=$(count); began=$SECONDS
+          uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt python -c "print('Python packages are there')"
+          packages=$(count); after_packages=$SECONDS
+          uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt python notebooks/ai-pipeline/vorbereiten.py
+          rest=$(count)
+          {
+            echo "## ${{ matrix.os }}: preparation"
+            echo "- search model from the cache: ${{ steps.model.outputs.cache-hit || 'false' }}"
+            echo "- Python packages: $(( (packages - before) / 1000000 )) MB received, $(( after_packages - began )) s"
+            echo "- vorbereiten.py: $(( (rest - packages) / 1000000 )) MB received, $(( SECONDS - after_packages )) s"
+            echo "- on the disk: packages $(du -sm services/ingestion/.venv | cut -f1) MB, uv's cache $(du -sm "$(uv cache dir)" | cut -f1) MB, poppler $(du -sm ~/.local/share/tarifhub/poppler | cut -f1) MB"
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Tests of the helpers and the real route with a scripted provider, none skipped
+        env: { PIPELINE_ALLES: "1" }
+        run: >
+          uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt
+          --with pytest==9.0.3 python -m pytest notebooks/ai-pipeline -q -rs
+      - name: The notebook without a key and without Ollama, compared with the stored outputs
+        if: ${{ !cancelled() }} # a failed test above does not hide what the notebook does here
+        run: |
+          began=$SECONDS
+          uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt python notebooks/ai-pipeline/ausfuehren.py --vergleichen --out ausgefuehrt/TarifHub_AI_Pipeline.ipynb
+          echo "- the notebook without a key: $(( SECONDS - began )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: notebook-${{ matrix.os }}
+          path: ausgefuehrt/
+          overwrite: true

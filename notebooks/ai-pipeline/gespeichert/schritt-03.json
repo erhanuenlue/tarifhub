@@ -1,0 +1,70 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "3",
+ "titel": "Vektoren",
+ "herkunft": {
+  "zeit": "2026-12-28T01:55:52+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "593dbf071487032aa6cabee13a6c83de51f7d1e57bbbb15287565bce791a223f",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": "intfloat/multilingual-e5-large",
+  "run_id": "nb-20261228T015536-0515e0",
+  "notebook_lauf": "nb-20261228T015536-0515e0",
+  "kosten_usd": null
+ },
+ "daten": {
+  "lauf": {
+   "modell": "intfloat/multilingual-e5-large"
+  },
+  "revision": "3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3",
+  "zahlen": 1024,
+  "passage": [
+   0.0058079375885427,
+   0.002878938103094697,
+   -0.02727862074971199,
+   -0.010316230356693268,
+   0.0481208972632885
+  ],
+  "frage": [
+   -0.0056157889775931835,
+   -0.007399810943752527,
+   -0.009447998367249966,
+   -0.030163569375872612,
+   0.026030993089079857
+  ],
+  "aehnlich": [
+   [
+    "passend",
+    "2026-07-01/p6/s2.5/5",
+    "nennt den Grund der Erhöhung von 1368.00",
+    0.8333
+   ],
+   [
+    "verwandt",
+    "2026-07-01/p4/s2.4/1",
+    "empfiehlt, die Auftragstaxe zu senken",
+    0.831
+   ],
+   [
+    "fremd",
+    "2026-07-01/p7/s3.1/3",
+    "lehnt einen Test auf Leberkrebs ab",
+    0.7744
+   ]
+  ],
+  "alle": [
+   31,
+   0.7727,
+   0.8645
+  ]
+ }
+}

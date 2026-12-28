@@ -1,0 +1,457 @@
+"""Tests of the notebook's helpers and of what is stored. No key, no network, no model is asked.
+
+    uv run --project services/ingestion --frozen --extra ai --with-requirements notebooks/ai-pipeline/requirements.txt \\
+        --with pytest pytest notebooks/ai-pipeline -q
+
+Most need nothing but the repository. The last one drives the product's real route for steps 6 to 8 with a scripted
+provider in place of Claude, to see its locks, cost books and run records at work on this system; it needs pdftotext,
+the BAG originals and the search model and is skipped without them. PIPELINE_ALLES=1 (the workflow) turns that skip
+into a failure.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+import os
+import re
+import subprocess
+import sys
+import threading
+from datetime import datetime
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import pipeline as p
+
+HERE = Path(__file__).resolve().parent
+NOTEBOOK = json.loads((HERE / "TarifHub_AI_Pipeline.ipynb").read_text(encoding="utf-8"))
+CODE = [c for c in NOTEBOOK["cells"] if c["cell_type"] == "code"]
+PROSE = "\n".join("".join(c["source"]) for c in NOTEBOOK["cells"] if c["cell_type"] == "markdown")
+README = (HERE / "README.md").read_text(encoding="utf-8")
+WORKFLOW = (p.ROOT / ".github/workflows/pipeline-notebook.yml").read_text(encoding="utf-8")
+STORED = {f.name: json.loads(f.read_text(encoding="utf-8")) for f in sorted(p.STORE.glob("*.json"))}
+EVERYTHING = p.Machine(
+    pdftotext="26.02.0", originals=(7, 7), e5=True, ollama=[p.READER_MODEL, p.AGENT_MODEL],
+    keys={"ANTHROPIC_API_KEY": True, "OPENAI_API_KEY": True},
+)
+
+
+@pytest.fixture(autouse=True)
+def _own_state(monkeypatch, tmp_path):
+    """Each test has its own state, environment and folder."""
+    before = dict(os.environ)
+    monkeypatch.setattr(p, "STATE", p._State(folder=tmp_path, run_id="nb-test", machine=EVERYTHING))
+    yield
+    os.environ.clear()
+    os.environ.update(before)
+
+
+@pytest.fixture
+def shown(monkeypatch) -> list[str]:
+    """What the helpers display, as plain text, in order."""
+    said: list[str] = []
+    monkeypatch.setattr(p, "emit", lambda markup, plain: said.append(plain))
+    return said
+
+
+def machine(**changes) -> p.Machine:
+    return p.Machine(**{**EVERYTHING.__dict__, **changes})
+
+
+# --- the label: stored never as computed, a failure never as a success ---------------------------------
+
+
+def test_a_computed_step_says_so_with_time_system_model_and_run(shown):
+    result = p.step("1", lambda: {"lauf": {"modell": "ein-modell", "run_id": "ca-1", "kosten_usd": 0.5}, "x": (1, 2)})
+    assert result.live and result.data["x"] == [1, 2]
+    first = shown[0]
+    assert first.startswith(p.LIVE) and p.STORED not in first
+    assert "Modell: ein-modell" in first and "Lauf-ID: ca-1" in first and "USD 0.5000" in first and p.system() in first
+
+
+def test_a_failure_is_said_and_then_the_stored_output_stands_under_its_own_label(shown):
+    def broken():
+        raise p.Failed("der Schlüssel wurde abgelehnt")
+
+    result = p.step("1", broken)
+    assert not result.live and result.data == p.stored("1").data
+    assert shown[0].startswith("Dieser Schritt ist jetzt gescheitert.") and "der Schlüssel wurde abgelehnt" in shown[0]
+    assert shown[1].startswith(p.STORED) and result.origin["run_id"] in shown[1]
+    assert not any(p.LIVE in s for s in shown)
+    assert not (p.STATE.folder / "ergebnisse").exists()  # nothing of a failed step is kept as a result
+
+
+def test_an_unexpected_error_is_a_failure_too(shown):
+    assert not p.step("10b", lambda: {}["fehlt"]).live
+    assert "KeyError" in shown[0]
+
+
+def test_what_follows_a_stored_step_is_stored_as_well(shown):
+    p.STATE.machine = machine(keys={"ANTHROPIC_API_KEY": False, "OPENAI_API_KEY": False}, ollama=None)
+    for before in ("2", "4"):
+        p.STATE.results[before] = p.Result(before, True, {}, {})
+    asked = []
+    results = [p.step(k, lambda: asked.append(1)) for k in p.MODEL_STEPS]
+    assert not asked and not any(r.live for r in results)
+    assert len({r.origin["run_id"] for r in results}) == 1  # one run, never parts of two
+    assert all(s.startswith(p.STORED) and "Nicht jetzt gerechnet, denn: kein Schlüssel für Claude" in s for s in shown)
+
+
+def test_a_step_does_not_run_before_the_one_it_needs(shown):
+    result = p.step("3", lambda: pytest.fail("must not run"))
+    assert not result.live and "Schritt 2 ist in diesem Kernel noch nicht gelaufen" in shown[0]
+
+
+def test_a_failed_local_run_shows_the_stored_local_run_and_names_its_model(shown):
+    p.STATE.way, p.STATE.results["4"] = "local", p.Result("4", True, {}, {})
+    result = p.step("6", lambda: (_ for _ in ()).throw(p.Failed("aus")))
+    assert result.origin["modell"] == p.AGENT_MODEL and p.AGENT_MODEL in shown[1]
+
+
+@pytest.mark.parametrize(
+    ("changes", "computed"),
+    [
+        ({}, set(p.STEPS)),
+        ({"keys": {"ANTHROPIC_API_KEY": False, "OPENAI_API_KEY": True}}, set(p.STEPS)),  # the local model answers
+        ({"keys": {"ANTHROPIC_API_KEY": False}, "ollama": None}, {"1", "2", "3", "4", "5", "9", "10a", "10b"}),
+        ({"e5": False}, {"1", "10b"}),
+        ({"originals": (6, 7)}, {"10b"}),
+        ({"pdftotext": None}, {"10b"}),
+    ],
+)
+def test_the_plan_names_exactly_the_steps_the_machine_can_run(changes, computed):
+    p.STATE.machine = machine(**changes)
+    assert {k for k in p.STEPS if p.blocked(k) is None} == computed
+
+
+def test_who_answers():
+    assert p.route() == ("claude", "")
+    p.STATE.machine = machine(keys={"ANTHROPIC_API_KEY": False})
+    assert p.route()[0] == "local"
+    p.STATE.way = "claude"
+    assert p.route()[0] is None and "nicht gesetzt" in p.route()[1]
+    p.STATE.way = "stored"
+    assert all(p.blocked(k) for k in p.STEPS)
+
+
+# --- settings, words, keys -----------------------------------------------------------------------------
+
+
+def test_no_foreign_setting_or_database_reaches_the_product(tmp_path):
+    os.environ.update(
+        TARIFHUB_DB_URL="sqlite:////fremd/al.db", TARIFHUB_EVIDENCE_APPROVALS="/fremd", OTEL_EXPORTER_OTLP_ENDPOINT="http://x",
+        TARIFHUB_ANALYST_OLLAMA="http://127.0.0.1:9", TARIFHUB_ANALYST_PROVIDER="claude",
+    )
+    p.settings(tmp_path)
+    mine = {k: v for k, v in os.environ.items() if k.startswith(("TARIFHUB_", "OTEL_"))}
+    assert not any("fremd" in v for v in mine.values()) and "OTEL_EXPORTER_OTLP_ENDPOINT" not in mine
+    assert "TARIFHUB_ANALYST_PROVIDER" not in mine and mine["TARIFHUB_ANALYST_OLLAMA"] == "http://127.0.0.1:9"
+    for name in ("TARIFHUB_DB_URL", "TARIFHUB_ANALYST_STORE_URL"):
+        assert mine[name].removeprefix("sqlite:///").startswith(tmp_path.as_posix())
+
+
+def test_an_error_shows_no_folder_and_no_key():
+    said = p.in_words(ValueError(f"{Path.home() / 'x'} {p.ROOT / 'y'} {'sk-' + 'ant-abcdefgh123456'}"))
+    assert str(Path.home()) not in said and "abcdefgh123456" not in said and "<Projekt>" in said
+
+
+def test_a_refused_key_is_said_in_plain_words():
+    class Response:
+        status_code = 200
+
+        @staticmethod
+        def json():
+            return {"outcome": "provider_error", "detail": "http_401", "answer": None, "run_id": "ca-1", "notice": None}
+
+    with pytest.raises(p.Failed, match="hat den Schlüssel abgelehnt"):
+        p.answered(Response)
+
+
+# --- what native Windows lacks -------------------------------------------------------------------------
+
+
+def test_the_file_lock_keeps_a_second_holder_out_and_lets_him_in_later(tmp_path):
+    locks, file = p._FileLocks(), tmp_path / "book.lock"
+    order = []
+    with file.open("a") as first, file.open("a") as second, (tmp_path / "other").open("a") as other:
+        locks.flock(first.fileno(), locks.LOCK_EX)
+        locks.flock(other.fileno(), locks.LOCK_EX | locks.LOCK_NB)  # another file is free
+        with pytest.raises(BlockingIOError):
+            locks.flock(second.fileno(), locks.LOCK_EX | locks.LOCK_NB)
+
+        def wait():
+            locks.flock(second.fileno(), locks.LOCK_EX)
+            order.append("second")
+            locks.flock(second.fileno(), locks.LOCK_UN)
+
+        thread = threading.Thread(target=wait)
+        thread.start()
+        order.append("first")
+        locks.flock(first.fileno(), locks.LOCK_UN)
+        thread.join(timeout=10)
+        assert order == ["first", "second"] and not thread.is_alive()
+        locks.flock(first.fileno(), locks.LOCK_EX | locks.LOCK_NB)  # free again
+
+
+def test_the_folder_lock_answers_as_the_products_own(tmp_path):
+    held = p._folder_lock()
+    with held(tmp_path / "a/ledger.jsonl") as one, held(tmp_path / "a/other.jsonl") as two, held(tmp_path / "b/ledger.jsonl") as three:
+        assert (one, two, three) == (True, False, True)
+    with held(tmp_path / "a/ledger.jsonl") as again:
+        assert again
+
+
+def test_the_product_modules_load_where_fcntl_is_missing(tmp_path):
+    """In a process of its own: without fcntl the replacements stand before the first product module."""
+    script = (
+        "import sys; sys.modules['fcntl'] = None; sys.path[:0] = [%r, %r]\n"
+        "import pipeline, pathlib; pipeline.replace_for_windows()\n"
+        "import agent_search, evidence_agent, generation\n"
+        "assert generation._ledger_lock.in_process and agent_search.fcntl.locks\n"
+        "folder = pathlib.Path(sys.argv[1])\n"
+        "with agent_search._locked(folder / 'x.lock'), generation._ledger_lock(folder / 'l.jsonl') as held: print(held)\n"
+    ) % (str(HERE), str(p.TOOLS))
+    done = subprocess.run([sys.executable, "-c", script, str(tmp_path)], capture_output=True, text=True, check=False)
+    assert done.stdout.strip() == "True", done.stderr[-800:]
+
+
+# --- the checks of step 8 ------------------------------------------------------------------------------
+
+
+def test_every_cause_of_the_gate_has_its_place_in_the_table():
+    sys.path.insert(0, str(p.TOOLS))
+    if os.name == "nt":
+        p.replace_for_windows()
+    import answer_gate  # noqa: PLC0415 - on Windows only after the replacements
+
+    assert set(p.CHECKS) == set(answer_gate.REASONS) - {"missing_evidence"}
+
+
+def test_a_row_says_which_check_decided_and_never_the_wording():
+    run = {
+        "answer": {"claims": [
+            {"index": 0, "name": "Aussage 1", "text": "sichtbar", "confirmed_by": "brief", "judged": True, "citations": []},
+            {"index": 2, "name": "Aussage 3", "text": "sichtbar", "confirmed_by": "judges", "judged": True, "citations": []},
+        ]},
+        "verification": {"source_check": {"status": "ran"}, "not_released": [
+            {"where": "claims", "index": 1, "name": "Aussage 2", "mark": "unconfirmed", "cause": "judge_partly", "reason": "nur teilweise"},
+            {"where": "missing_evidence", "index": 0, "name": "Fehlende Evidenz 1", "mark": "unchecked", "cause": "missing_evidence", "reason": "x"},
+        ]},
+    }
+    rows = p.statements(run)
+    assert [(r["code"], r["source"], r["second"], r["released"]) for r in rows] == [
+        ("bestätigt", "kein Einwand", "nicht gefragt", True),
+        ("kein Einwand", "bestätigt", "hält zurück", False),
+        ("kein Einwand", "bestätigt", "bestätigt", True),
+    ]
+    assert "sichtbar" not in json.dumps(rows)
+
+
+# --- what is stored ------------------------------------------------------------------------------------
+
+
+def test_every_step_is_stored_with_its_origin():
+    wanted = {p._file(k).name for k in p.STEPS} | {p._file(k, "local").name for k in p.MODEL_STEPS}
+    assert set(STORED) == wanted
+    for name, record in STORED.items():
+        origin = record["herkunft"]
+        assert record["schema"] == p.SCHEMA and p.STEPS[record["schritt"]][0] == record["titel"], name
+        assert datetime.fromisoformat(origin["zeit"]).tzinfo and origin["system"] and origin["run_id"], name
+        assert re.fullmatch(r"[0-9a-f]{40}", origin["commit"]), name
+        assert origin["versionen"]["pdftotext"] == p.PDFTOTEXT_VERSION, name
+
+
+def test_the_stored_outputs_and_the_notebook_come_from_this_code():
+    """An output made by other code than the one beside it would be a claim nobody can check."""
+    assert {r["herkunft"]["code_sha256"] for r in STORED.values()} == {p.code_sha256()}
+    claude = {r["herkunft"]["notebook_lauf"] for n, r in STORED.items() if "-lokal" not in n}
+    assert len(claude) == 1  # one run made all of them, and it is the committed notebook's
+    outputs = json.dumps([c["outputs"] for c in CODE], ensure_ascii=False)
+    assert claude.pop() in outputs
+
+
+@pytest.mark.parametrize(("ending", "model"), [("", "claude-opus-5-5"), ("-lokal", p.AGENT_MODEL)])
+def test_steps_6_to_8_are_one_run_under_its_own_model(ending, model):
+    six, seven, eight = (STORED[f"schritt-0{n}{ending}.json"] for n in (6, 7, 8))
+    assert len({r["herkunft"]["run_id"] for r in (six, seven, eight)}) == 1
+    assert six["herkunft"]["modell"] == seven["herkunft"]["modell"] == model
+    assert all(m.startswith("openai/") for m in eight["herkunft"]["modell"]) and eight["daten"]["ki_lief"]
+    rows = eight["daten"]["zeilen"]
+    assert len(rows) == seven["daten"]["aussagen"]
+    assert [r["name"] for r in rows if r["released"]] == [c["name"] for c in seven["daten"]["freigegeben"]]
+    # a withheld statement: its number, the checks and the reason, no other field
+    assert all(set(r) == {"index", "name", "released", "code", "source", "second", "reason"} for r in rows)
+    assert "seeking" not in json.dumps(six["daten"]["suchen"])
+
+
+def test_the_stored_values_are_the_projects_own():
+    approved = json.loads((p.ROOT / "docs/evidence/2026-12-20-evidence-answer/approvals.json").read_text(encoding="utf-8"))
+    assert STORED["schritt-04.json"]["daten"]["comparison_key"] == approved["comparison_key"]
+    recorded = json.loads((p.TOOLS / "results/2026-12-23-retrieval-transformers-5.25.1.json").read_text(encoding="utf-8"))
+    assert STORED["schritt-10a.json"]["daten"]["zeilen"] == [r for r in recorded["summary"] if r["mode"] == "edition_filter"]
+    assert STORED["schritt-10b.json"]["daten"] == {"saetze": 38, "unter": [[5, 16], [10, 29], [20, 38]]}
+    answer = STORED["schritt-09.json"]["daten"]["antwort"]
+    assert answer["model"] == "ohne Modell" and answer["search"]["state"] == "ausgeführt"
+    values = {
+        e["position"]: (e["from_value"], e["to_value"])
+        for position in answer["positions"] for e in position["elements"] if e["kind"] == "value"
+    }
+    assert values == {"4700.00": ("21.6", "16.6"), "1368.00": ("59.4", "64.4")}
+    for code, (before, after) in values.items():  # the table of the introduction says the same
+        assert re.search(rf"\| {re.escape(code)} \|[^\n]*\| {before} TP \| {after} TP \|", PROSE)
+
+
+# --- the committed notebook ----------------------------------------------------------------------------
+
+
+def _plain(output: dict) -> str:
+    found = output.get("data", {}).get("text/plain", output.get("text", ""))
+    return "".join(found)
+
+
+def test_the_committed_notebook_ran_from_its_first_cell_without_an_error():
+    assert [c["execution_count"] for c in CODE] == list(range(1, len(CODE) + 1))
+    assert not [o for c in CODE for o in c["outputs"] if o["output_type"] in ("error", "stream")]
+    assert (HERE / "TarifHub_AI_Pipeline.ipynb").stat().st_size <= 3_000_000
+
+
+def test_every_output_begins_with_one_of_the_two_labels_and_the_run_of_the_author_computed_all():
+    for cell in (c for c in CODE if c["outputs"]):
+        assert _plain(cell["outputs"][0]).startswith(p.LIVE), cell["id"]
+    last = "\n".join(_plain(o) for o in CODE[-1]["outputs"])
+    assert last.count("jetzt gerechnet") == len(p.STEPS) and "aus dem Speicher" not in last
+
+
+def test_the_first_paragraph_names_the_day_and_the_system_of_that_run():
+    origin = STORED["schritt-06.json"]["herkunft"]
+    day = datetime.fromisoformat(origin["zeit"])
+    assert f"vom {day.day}. Dezember {day.year}" in PROSE and origin["system"].split(",")[0] in PROSE
+
+
+def test_nothing_private_and_no_forbidden_sign():
+    files = [HERE / "README.md", HERE / "TarifHub_AI_Pipeline.ipynb", *p.STORE.glob("*.json"), *HERE.glob("*.py"), *p.PICTURES.glob("*.html")]
+    for file in files:
+        written = html.unescape(file.read_text(encoding="utf-8"))
+        assert not re.search(r"sk-(?:ant|proj)-[A-Za-z0-9]", written), file.name
+        if file.suffix != ".py":
+            assert not re.search(r"/Users/|/home/|/var/folders|[A-Z]:\\\\?Users", written), file.name
+        assert "\u2014" not in written, f"em-dash in {file.name}"
+        if file.suffix == ".ipynb":
+            assert "\u00df" not in PROSE, "Swiss spelling"
+
+
+def test_the_quoted_results_stand_in_the_chapter():
+    chapter = (p.ROOT / "docs/architecture/10-quality-and-evaluation.md").read_text(encoding="utf-8")
+    for quoted in ("36 of 36", "18 of 19", "21 December 2026", "29 November 2026", "It stays the default, and the agent stays selectable"):
+        assert quoted in chapter
+    for said in ("36 von 36", "18 von 19", "35 nach dem Urteil"):
+        assert said in PROSE
+
+
+def test_every_link_leads_somewhere():
+    for text in (PROSE, README):
+        for target in re.findall(r"\]\((?!https?:)([^)\s]+)\)", text):
+            path, _, anchor = target.partition("#")
+            file = (HERE / path).resolve()
+            assert file.exists(), target
+            if anchor:
+                heads = re.findall(r"^#+ (.+)$", file.read_text(encoding="utf-8"), re.MULTILINE)
+                assert anchor in {re.sub(r"[^\w\- ]", "", h.lower()).replace(" ", "-") for h in heads}, target
+
+
+def test_the_readme_the_helpers_and_the_workflow_give_the_same_commands():
+    for command in (p.PREPARE, p.START):
+        assert command in README
+    assert p.PREPARE in WORKFLOW
+    assert re.search(r"^permissions:\n  contents: read\n", WORKFLOW, re.MULTILINE) and "secrets." not in WORKFLOW
+
+
+# --- the real route with a scripted provider -----------------------------------------------------------
+
+
+def _parts_or_skip() -> None:
+    os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")  # before anything imports huggingface_hub
+    sys.path.insert(0, str(p.TOOLS))
+    pinned = p.poppler_folder()
+    if pinned is not None:
+        os.environ["PATH"] = str(pinned) + os.pathsep + os.environ["PATH"]
+    have, want = p.originals()
+    lacking = [n for n, there in (("pdftotext", p.pdftotext_version()), ("the originals", have == want), ("the search model", p.e5_present())) if not there]
+    if lacking:
+        (pytest.fail if os.environ.get("PIPELINE_ALLES") else pytest.skip)(f"missing: {', '.join(lacking)}")
+
+
+RELEASED = "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP."
+WITHHELD = "Die Position 4700.00 kostet neu 99.9 TP und gilt rückwirkend."
+
+
+def test_the_real_route_books_locks_and_records_a_scripted_run(tmp_path, monkeypatch):
+    """The product's own route, its API to its books, with the two calls of Claude answered by a script: one search,
+    then two statements, a true one in the fixed form and a false one. No model is asked and nothing is paid."""
+    _parts_or_skip()
+    import httpx  # noqa: PLC0415
+
+    os.environ.update(ANTHROPIC_API_KEY="ein-testwert-kein-schluessel", TARIFHUB_NOTEBOOK_ORDNER=str(tmp_path / "mit leerzeichen"))
+    os.environ.pop("OPENAI_API_KEY", None)
+    p.start("claude")
+    sent, refuse = [], []
+
+    def provider(request: httpx.Request) -> httpx.Response:
+        assert request.url.host == "api.anthropic.com"
+        body = json.loads(request.content)
+        if refuse:
+            return httpx.Response(401, json={"type": "error", "error": {"type": "authentication_error", "message": "invalid x-api-key"}})
+        if request.url.path.endswith("count_tokens"):
+            return httpx.Response(200, json={"input_tokens": 1500})
+        sent.append(body)
+        content, stop = [{"type": "tool_use", "id": "toolu_1", "name": "search_commentary", "input": {"query": "Auftragstaxe Begründung", "seeking": "geheim"}}], "tool_use"
+        if len(sent) > 1:
+            answer = {"status": "answered", "claims": [{"text": RELEASED, "citations": []}, {"text": WITHHELD, "citations": []}], "missing_evidence": []}
+            content, stop = [{"type": "text", "text": json.dumps(answer, ensure_ascii=False)}], "end_turn"
+        usage = {"input_tokens": 1500, "output_tokens": 100, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "service_tier": "standard"}
+        return httpx.Response(200, json={"id": "msg_1", "type": "message", "role": "assistant", "model": body["model"], "content": content, "stop_reason": stop, "usage": usage})
+
+    monkeypatch.setattr(httpx, "HTTPTransport", lambda *a, **k: httpx.MockTransport(provider))
+    import analyst_api  # noqa: PLC0415 - after start(): on Windows its modules need the replacements
+    import evidence_agent  # noqa: PLC0415
+    import evidence_search  # noqa: PLC0415
+    import generation  # noqa: PLC0415
+    from fastapi.testclient import TestClient  # noqa: PLC0415
+
+    imported = subprocess.run(
+        [sys.executable, str(p.TOOLS / "analyst_provision.py"), "--import-only", "--manifest", str(p.ROOT / "data/manifests/bag-al.json")],
+        capture_output=True, text=True, encoding="utf-8", check=False,
+    )
+    assert imported.returncode == 0, imported.stderr[-500:]
+    api = TestClient(analyst_api.app)
+    os.environ["TARIFHUB_ANALYST_PROVIDER"] = p.route()[0]
+    question = {"positions": ["4700.00"], "from": "2026-01-01", "to": "2026-07-01"}
+
+    run = p.answered(api.post("/api/v1/agent-runs", json=question))
+    # what the notebook prints as given to the model is what was sent
+    limits = evidence_search.SearchLimits(max_rounds=run["evidence"]["agent_search_rounds"])
+    assert sent[0]["system"] == f"{generation.SYSTEM_PROMPT}\n\n{evidence_agent.INSTRUCTION}"
+    assert sent[0]["tools"] == [evidence_agent.search_tool(tuple(run["editions"]), limits)]
+    assert run["searches"][0]["arguments"] == {"query": "Auftragstaxe Begründung"}
+    # one statement released, one withheld without its wording; the record on disk keeps it
+    rows = p.statements(run)
+    assert [r["released"] for r in rows] == [True, False] and run["answer"]["claims"][0]["text"] == RELEASED
+    assert WITHHELD not in json.dumps(run, ensure_ascii=False) and "geheim" not in json.dumps(run, ensure_ascii=False)
+    folder = p.STATE.folder
+    assert WITHHELD in (folder / "runs" / f"{run['run_id']}.json").read_text(encoding="utf-8")
+    import ausfuehren  # noqa: PLC0415 - the guard before anything is stored finds it
+
+    assert ausfuehren.leaks(f"x {WITHHELD} x", folder) == ["der Wortlaut einer zurückgehaltenen Aussage"]
+    # every call reserved before and settled after it, in the notebook's own books
+    book = [json.loads(line) for line in (folder / "books/analyst-claude-ledger.jsonl").read_text(encoding="utf-8").splitlines()]
+    assert [e["event"] for e in book if e["event"] in ("reserve", "settle")] == ["reserve", "settle"] * 2
+    assert run["cost_usd"] == pytest.approx(sum(e["cost_usd"] for e in book if e["event"] == "settle"))
+
+    # the lock is free again, and a refused key is a failure in words at no cost
+    refuse.append(True)
+    with pytest.raises(p.Failed, match="hat den Schlüssel abgelehnt"):
+        p.answered(api.post("/api/v1/agent-runs", json=question))

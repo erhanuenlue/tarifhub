@@ -1,0 +1,3 @@
+# Jupyter for this notebook, laid over the locked environment of services/ingestion by `uv run --with-requirements`.
+jupyterlab==4.7.0
+ipykernel==7.4.0

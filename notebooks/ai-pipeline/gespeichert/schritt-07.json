@@ -1,0 +1,102 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "7",
+ "titel": "Entwurf",
+ "herkunft": {
+  "zeit": "2026-12-28T01:58:41+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "3913b74955e62bcbb38878c29faefb3d979c1e75a06798ed189dbca32cc339cd",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": "claude-opus-5-5",
+  "run_id": "ca-20261228T005716Z-556b30b2",
+  "notebook_lauf": "nb-20261228T015536-0515e0",
+  "kosten_usd": 0.16668
+ },
+ "daten": {
+  "lauf": {
+   "modell": "claude-opus-5-5",
+   "run_id": "ca-20261228T005716Z-556b30b2",
+   "kosten_usd": 0.16668
+  },
+  "aufrufe": 2,
+  "tokens_ein": 17150,
+  "tokens_aus": 4904,
+  "dauer_s": 85.0,
+  "aussagen": 16,
+  "freigegeben": [
+   {
+    "name": "Aussage 1",
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 2",
+    "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 4",
+    "text": "Auch die Tarifänderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+    "passagen": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "name": "Aussage 6",
+    "text": "Das EDI hat diesen Vorschlag aufgenommen, die Umsetzung aber verursachergerechter gestaltet: Die Auftragstaxe wird um CHF 5.- gekürzt, was rund CHF 42,5 Millionen einspart. Zudem werden die Tarife der 10 umsatzstärksten Analysepositionen gekürzt, was ebenfalls rund CHF 42,5 Millionen einspart.",
+    "passagen": [
+     "2026-07-01/p4/s2.4/2",
+     "2026-07-01/p6/s2.5/4"
+    ]
+   },
+   {
+    "name": "Aussage 7",
+    "text": "Zur Kürzung der Auftragstaxe wird angegeben: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint eine Kürzung um CHF 5.- sachgerecht.",
+    "passagen": [
+     "2026-07-01/p5/s2.4/2"
+    ]
+   },
+   {
+    "name": "Aussage 8",
+    "text": "Wegen der Kürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 TP pro Tag angepasst.",
+    "passagen": [
+     "2026-07-01/p4/s2.4/3"
+    ]
+   },
+   {
+    "name": "Aussage 14",
+    "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik 2019 bei rund 86'000 und 2024 bei rund 78'000 Lebendgeburten. Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/4"
+    ]
+   },
+   {
+    "name": "Aussage 15",
+    "text": "Offener Prüfpunkt: Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+    "passagen": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "name": "Aussage 16",
+    "text": "Parallel läuft das Projekt transAL-2 planmässig weiter. Darin werden sämtliche Positionen der Analysenliste neu tarifiert, mit Ausnahme der Schnellen Analysen.",
+    "passagen": [
+     "2026-07-01/p5/s2.4/3"
+    ]
+   }
+  ]
+ }
+}

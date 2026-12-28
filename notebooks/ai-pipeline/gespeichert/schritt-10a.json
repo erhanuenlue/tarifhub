@@ -1,0 +1,75 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "10a",
+ "titel": "Messung der Suche",
+ "herkunft": {
+  "zeit": "2026-12-28T01:58:46+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "3913b74955e62bcbb38878c29faefb3d979c1e75a06798ed189dbca32cc339cd",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": "intfloat/multilingual-e5-large",
+  "run_id": "nb-20261228T015536-0515e0",
+  "notebook_lauf": "nb-20261228T015536-0515e0",
+  "kosten_usd": null
+ },
+ "daten": {
+  "lauf": {
+   "modell": "intfloat/multilingual-e5-large"
+  },
+  "faelle": 8,
+  "passagen": 40,
+  "zeilen": [
+   {
+    "method": "bm25",
+    "mode": "edition_filter",
+    "evidence_recall": 0.875,
+    "recall_cases": 6,
+    "mrr": 0.875,
+    "mrr_cases": 6,
+    "wrong_edition_rate": 0.0,
+    "wrong_edition_passages": 0,
+    "wrong_edition_retrieved": 35,
+    "wrong_edition_cases": 7,
+    "both_edition_coverage": 0.0,
+    "coverage_cases": 1
+   },
+   {
+    "method": "dense",
+    "mode": "edition_filter",
+    "evidence_recall": 0.75,
+    "recall_cases": 6,
+    "mrr": 0.7083333333333334,
+    "mrr_cases": 6,
+    "wrong_edition_rate": 0.0,
+    "wrong_edition_passages": 0,
+    "wrong_edition_retrieved": 35,
+    "wrong_edition_cases": 7,
+    "both_edition_coverage": 1.0,
+    "coverage_cases": 1
+   },
+   {
+    "method": "hybrid",
+    "mode": "edition_filter",
+    "evidence_recall": 0.8333333333333334,
+    "recall_cases": 6,
+    "mrr": 0.7222222222222222,
+    "mrr_cases": 6,
+    "wrong_edition_rate": 0.0,
+    "wrong_edition_passages": 0,
+    "wrong_edition_retrieved": 35,
+    "wrong_edition_cases": 7,
+    "both_edition_coverage": 1.0,
+    "coverage_cases": 1
+   }
+  ]
+ }
+}

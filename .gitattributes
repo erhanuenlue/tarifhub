@@ -1,0 +1,3 @@
+# Every file leaves and enters git byte for byte: several results pin the SHA-256 of files, and Git for Windows
+# would otherwise turn their line ends into CRLF.
+* -text
