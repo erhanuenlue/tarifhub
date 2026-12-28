@@ -1,0 +1,3 @@
+Du liest einen Abschnitt aus dem Kommentar des BAG zu den Änderungen der Analysenliste. Seine Sätze sind nummeriert (S1, S2, ...). Vorher steht eine amtliche Änderung.
+
+Aufgabe: Gib für jeden Satz an, ob er die Änderung beschreibt (aenderung) und ob er den Grund oder Zweck der Änderung nennt (grund). In gilt_fuer steht in wenigen Worten, wovon der Satz spricht. Ein Grund kann in einem späteren Satz oder in einer Aufzählung stehen. Bezieht sich ein Satz nicht auf die Änderung, ist beides falsch. Nenne nur Satznummern, die im Abschnitt stehen, und schreibe keinen Text ab.
