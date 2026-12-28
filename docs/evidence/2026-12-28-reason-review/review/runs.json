@@ -32,5 +32,39 @@
   },
   "result": "codex-recheck.txt",
   "log_sha256": "f8559e5c4eaa7b4becb4d838f7fdbb51080421917018e21644b4a8e88cc843ce"
+ },
+ {
+  "run": "recheck of the seven points left",
+  "base": "8973e6bdca3ec7acf95de3c5392e31e2cf9431a3",
+  "head": "9c584a6dad8a1924b5cfc2118ae9e683959c74e0",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "version": "codex-cli 0.180.0",
+  "sandbox": "read-only",
+  "start": "2026-12-28T22:23:23+01:00",
+  "end": "2026-12-28T22:26:45+01:00",
+  "findings": {
+   "P1": 0,
+   "P2": 1
+  },
+  "result": "codex-recheck-seven.txt",
+  "log_sha256": "5e1f39a0f0de12f7c6a9431dce39c7e459e22b7976d7562fffdba0c8249e7ae4"
+ },
+ {
+  "run": "recheck of the one finding of the run before",
+  "base": "9c584a6dad8a1924b5cfc2118ae9e683959c74e0",
+  "head": "54fd7b703fd86fa6280d5e1c536557872466a9dc",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "version": "codex-cli 0.180.0",
+  "sandbox": "read-only",
+  "start": "2026-12-28T22:28:11+01:00",
+  "end": "2026-12-28T22:29:16+01:00",
+  "findings": {
+   "P1": 0,
+   "P2": 0
+  },
+  "result": "codex-recheck-a3.txt",
+  "log_sha256": "dd118c1f26f8dc9b412a5af5684f94453ef02484df01f5c39ed4ff2694913ae8"
  }
 ]

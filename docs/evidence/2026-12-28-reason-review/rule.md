@@ -116,6 +116,9 @@ the runner compares it with the stored search and with that commit.
 The runner writes each answer once and never asks again for a stored one. No run is repeated for a nicer number. If all runs together reach
 USD 40, they stop, the local ones too.
 
+*28 December 2026: frozen a second time, before any arm had run and before the judgement came in, because a recheck had left seven points
+open in the code that sends, stores and reports, and correcting them changed five of the files below.*
+
 ## Limits known in advance
 
 - **One judge.** The author is the only judge, and he has read most of these commentaries for other questions.
@@ -143,13 +146,13 @@ SHA-256 of each file, from `python -m reason_review.freeze`:
 | `experiments/reason-review/reason_review/cases.py` | `03615c4ffd19ffbf91790587da5527545f6751aaf7f02a9e9177acbcf2a07b2f` |
 | `experiments/reason-review/reason_review/config.py` | `068d0b139eb995bd25c4b17474a98f04e87d960f16ca53ac97fdac31728fafd6` |
 | `experiments/reason-review/reason_review/flow.py` | `9e77438536638aa577926721c3ca21af593e4c88d0fb187f261d5ade2dbbd430` |
-| `experiments/reason-review/reason_review/freeze.py` | `d736ea9754ecc9957b0e8bf65b17618affc141782ca361ebd76ae9699a5128aa` |
+| `experiments/reason-review/reason_review/freeze.py` | `9d322d20c20d5f56c3364bfe630c63194e4cb6d4c2d4e29f340ae676e30941e5` |
 | `experiments/reason-review/reason_review/judgement.py` | `52ebc8997fcf05dcfafb8092d631e08a8dee6ee0c073f1c0820f406ba60401ad` |
-| `experiments/reason-review/reason_review/models.py` | `7054899ba4ab0ae74390ee7db504dad19ba30a26a18528a86579eea97cc02546` |
-| `experiments/reason-review/reason_review/optimise.py` | `a08f91dfc060179741ad804813776260c51ca1d63cd75cd09fc855f3e4b0dcfe` |
+| `experiments/reason-review/reason_review/models.py` | `965136326674c4322f8a0ee60e9f25cecfbdb2cb2fb8cb0ba9be80963f5d7ad9` |
+| `experiments/reason-review/reason_review/optimise.py` | `f1e3d8c746443c92dedd75b78d7a737deb22e502120da0ddeb7c6bea7ab961b8` |
 | `experiments/reason-review/reason_review/request.py` | `6d49f98d6bbb842ffafa93cb77d6e02aae1862b4fa9cc84e14e053a060bdc611` |
-| `experiments/reason-review/reason_review/runner.py` | `bef3e8ebf9d0f47bbe7f0925c011fe0e376d0098ec6e6cfd35135947e38a1e61` |
+| `experiments/reason-review/reason_review/runner.py` | `5eeb204f160e10ed899aaa176175a07a634451356a605d6495013a25e65ff46c` |
 | `experiments/reason-review/reason_review/trace.py` | `586d4bdf2f150789b9ca7f878f1fb41624a49c431cbaeb2e7b40f6932527d383` |
 | `experiments/reason-review/pyproject.toml` | `c6cb6dc4937a13216c0c2679b7235212feacd1c3d2e5b3a2f42fc7e0a9cbbe14` |
 | `experiments/reason-review/uv.lock` | `9a93f9a133dc7959a399b869c1868bdaebb23907ed9208f44f98aafcd3d24c37` |
-| `docs/evidence/2026-12-28-reason-review/score.py` | `527a1eaac1dce5f69c305892a281f04b3c0b457fa165d8a2c070dde4fa0d23fe` |
+| `docs/evidence/2026-12-28-reason-review/score.py` | `4f2e5d5dcf9031d30cb7bf7f06699de445552d94771f9eb5a547f36372239051` |
