@@ -1,0 +1,109 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "7",
+ "titel": "Entwurf",
+ "herkunft": {
+  "zeit": "2026-12-28T02:49:01+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": "claude-opus-5-5",
+  "run_id": "ca-20261228T014802Z-4e02a11d",
+  "notebook_lauf": "nb-20261228T024659-5e86c4",
+  "kosten_usd": 0.16074
+ },
+ "daten": {
+  "lauf": {
+   "modell": "claude-opus-5-5",
+   "run_id": "ca-20261228T014802Z-4e02a11d",
+   "kosten_usd": 0.16074
+  },
+  "aufrufe": 2,
+  "tokens_ein": 17035,
+  "tokens_aus": 4630,
+  "dauer_s": 59.2,
+  "aussagen": 17,
+  "freigegeben": [
+   {
+    "name": "Aussage 1",
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 2",
+    "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 3",
+    "text": "Hintergrund: Die Mitglieder des Runden Tisches zur Kostendämpfung und der Verband der medizinischen Laboratorien der Schweiz (FAMH) haben vereinbart, dass Laboratorien ab dem 1. Juli 2026 keine «fees for service» mehr an Ärztinnen und Ärzte im Zusammenhang mit Laboranalysen bezahlen. Damit sollen potenzielle Fehlanreize beseitigt werden.",
+    "passagen": [
+     "2026-07-01/p4/s2.4/1"
+    ]
+   },
+   {
+    "name": "Aussage 4",
+    "text": "In diesem Zusammenhang empfiehlt der Runde Tisch, den Tarif der Auftragstaxe zu überprüfen und anzupassen, etwa mittels einer Reduktion um CHF 10.-. So soll der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führen; jährlich sollen rund CHF 85 Millionen eingespart werden.",
+    "passagen": [
+     "2026-07-01/p4/s2.4/1",
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "name": "Aussage 6",
+    "text": "Begründung für die Kürzung der Auftragstaxe: Vorsichtig geschätzt wurde bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet. Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint deshalb eine Kürzung um CHF 5.- sachgerecht.",
+    "passagen": [
+     "2026-07-01/p5/s2.4/2"
+    ]
+   },
+   {
+    "name": "Aussage 7",
+    "text": "Wegen der Tarifkürzung der Auftragstaxe sinkt zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte pro Tag.",
+    "passagen": [
+     "2026-07-01/p4/s2.4/3"
+    ]
+   },
+   {
+    "name": "Aussage 9",
+    "text": "Ausgangslage beim Neugeborenen-Screening: Das Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor am Universitäts-Kinderspital Zürich angeboten. Dieses Labor führt nur diese Analyse durch. Deshalb konnte der am 1. Juli 2025 in Kraft getretene Tarif von 59.4 TP für die Position 1368.00 anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums kalkuliert werden.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/2"
+    ]
+   },
+   {
+    "name": "Aussage 11",
+    "text": "Mit Bezug auf die Medienmitteilung des Runden Tisches beantragte das Labor, den Tarif der Position 1368.00 zu erhöhen. Begründung: Bei einer Reduktion der Auftragstaxe um 10 TP könne der Fehlbetrag nicht gedeckt werden, und das Neugeborenen-Screening für die Schweiz und Liechtenstein könnte nicht weiter durchgeführt werden.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/3"
+    ]
+   },
+   {
+    "name": "Aussage 16",
+    "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation. Er muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) auf Basis des neuen Tarifmodells neu berechnet werden.",
+    "passagen": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   },
+   {
+    "name": "Aussage 17",
+    "text": "Die Änderung der Position 1368.00 tritt per 1. Juli 2026 in Kraft.",
+    "passagen": [
+     "2026-07-01/p7/s2.5/1"
+    ]
+   }
+  ]
+ }
+}

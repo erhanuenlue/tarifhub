@@ -1,0 +1,35 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "1",
+ "titel": "PDF",
+ "herkunft": {
+  "zeit": "2026-12-28T02:47:01+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": null,
+  "run_id": "nb-20261228T024659-5e86c4",
+  "notebook_lauf": "nb-20261228T024659-5e86c4",
+  "kosten_usd": null
+ },
+ "daten": {
+  "datei": "Kommentar zu den Änderungen des Anh. 3 KLV per 01.07.26_final.pdf",
+  "adresse": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+  "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+  "bytes": 206596,
+  "seiten": 8,
+  "auszug": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position\n1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das\nNeugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP\nauf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die\nBegründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des\nNeugeborenen-Screenings nicht zutreffen:",
+  "seite6": {
+   "datei": "schritt-01-seite6.png"
+  }
+ }
+}

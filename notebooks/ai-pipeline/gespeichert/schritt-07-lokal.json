@@ -1,0 +1,64 @@
+{
+ "schema": "ai-pipeline-notebook/1",
+ "schritt": "7",
+ "titel": "Entwurf",
+ "herkunft": {
+  "zeit": "2026-12-28T02:46:50+01:00",
+  "system": "macOS 15.8.3, arm64",
+  "commit": "529ef646d60f424a1375876fdee6476b88f635eb",
+  "code_sha256": "7e4cca09c91f66dbd5408166fc98ce68649abfa99e565eabe2cdd31702ff8dbe",
+  "versionen": {
+   "python": "3.13.12",
+   "pdftotext": "26.02.0",
+   "sentence-transformers": "5.6.1",
+   "transformers": "5.25.1",
+   "torch": "2.12.0",
+   "anthropic": "0.109.1",
+   "jupyterlab": "4.7.0"
+  },
+  "modell": "qwen3.5:9b-q4_K_M",
+  "run_id": "ca-20261228T014541Z-ad5c01cd",
+  "notebook_lauf": "nb-20261228T024439-cfcc2d",
+  "kosten_usd": 0.0
+ },
+ "daten": {
+  "lauf": {
+   "modell": "qwen3.5:9b-q4_K_M",
+   "run_id": "ca-20261228T014541Z-ad5c01cd",
+   "kosten_usd": 0.0
+  },
+  "aufrufe": 1,
+  "tokens_ein": 4421,
+  "tokens_aus": 565,
+  "dauer_s": 69.4,
+  "aussagen": 7,
+  "freigegeben": [
+   {
+    "name": "Aussage 1",
+    "text": "Die Position 4700.00 sinkt von 21.6 TP auf 16.6 TP.",
+    "passagen": []
+   },
+   {
+    "name": "Aussage 2",
+    "text": "Die Position 1368.00 steigt von 59.4 TP auf 64.4 TP.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 6",
+    "text": "Die gesamte Vergütung für das Neugeborenen-Screening Schweiz wird beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   },
+   {
+    "name": "Aussage 7",
+    "text": "Die Argumente zur Reduktion der Auftragstaxe treffen im spezifischen Falle des Neugeborenen-Screenings nicht zu.",
+    "passagen": [
+     "2026-07-01/p6/s2.5/5"
+    ]
+   }
+  ]
+ }
+}
