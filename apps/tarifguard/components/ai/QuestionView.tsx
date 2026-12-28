@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 
 import { AnswerStage, FROM_CODE } from "@/components/ai/AnswerStage";
 import { Chooser } from "@/components/ai/Chooser";
@@ -196,7 +196,12 @@ export function QuestionView({
       >
         <span className="flex items-center gap-2.5 text-[15px] text-body" data-testid="who-answers">
           {health ? <i aria-hidden className="h-[17px] w-[26px] flex-none rounded-[5px] border-2 border-dashed border-body" /> : null}
-          <span className="leading-5 [text-wrap:balance] wide:max-w-[228px]">{whoAnswers(health)}</span>
+          {/* the local model's words are the longest: beside the question they break after their comma */}
+          <span className={"leading-5 " + (health?.route === "local" ? "wide:w-min" : "")}>
+            {whoAnswers(health).split(/(?<=,) /).map((part, i) => (
+              <Fragment key={part}>{i ? " " : ""}<span className="whitespace-nowrap">{part}</span></Fragment>
+            ))}
+          </span>
         </span>
         <button
           type="button"
