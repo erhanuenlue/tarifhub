@@ -31,8 +31,8 @@ jobs:
       - uses: actions/cache@v6
         id: model
         with:
-          path: ~/.cache/huggingface/hub/models--intfloat--multilingual-e5-large
-          key: e5-3d7cfbda-${{ runner.os }}
+          path: ~/.cache/huggingface/hub # whole: the model's folder links to files beside it
+          key: e5-hub-3d7cfbda-${{ runner.os }}
       - name: Fetch what is missing (the README's second command), with the bytes received and the time
         run: |
           # the busiest network card: these machines count the same bytes on a second, virtual one
