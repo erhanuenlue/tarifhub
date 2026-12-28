@@ -970,7 +970,6 @@ _WHY = {
     "initial": "aus der Rangliste der Suche",
 }
 _TIMES = {1: "einmal", 2: "zweimal"}
-_FACT_LINES = 6  # of the facts beside the question: the changes and the fixed sentences for them
 
 
 def _brought(search: Mapping) -> str:
@@ -986,10 +985,14 @@ def _view_agent(result: Result) -> None:
     data, tool = result.data, result.data["werkzeug"]
     note = "" if data["weg"] == "claude" else "; der lokale Weg hängt noch einen Satz mit der Form der Antwort an"
     text(f"Das bekommt das Modell zuerst: der Systemtext (englisch, wie im Produkt{note})", data["system"])
-    lines = data["angaben"].splitlines()
+    more = data["weitere_zeilen"] - len(data["angaben"])
     text(
-        "Dazu die Frage und diese Angaben, von Code aus den amtlichen Dateien zusammengestellt",
-        "\n".join([data["frage"], "", *lines[:_FACT_LINES], f"[… {len(lines) - _FACT_LINES} weitere Zeilen: Fundstellen zu Inkrafttreten und Zusammenhang, Regeln zum Schreiben]"]),
+        "Dazu die Frage und die amtlichen Änderungen, von Code geprüft",
+        "\n".join([
+            data["frage"], "", *data["angaben"], "",
+            f"[Dazu {more} weitere Zeilen, hier nicht abgedruckt: für jede Änderung ein fertiger Satz, den das Modell wörtlich",
+            "übernehmen soll, Fundstellen zu Inkrafttreten und Zusammenhang und Regeln zum Schreiben.]",
+        ]),
     )
     table(
         [("Name", tool["name"]), ("Beschreibung mit den Grenzen", tool["beschreibung"]), ("Eingaben", ", ".join(tool["felder"]))],

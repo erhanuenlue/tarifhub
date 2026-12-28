@@ -11,12 +11,14 @@ into a failure.
 
 from __future__ import annotations
 
+import contextlib
 import html
 import json
 import os
 import re
 import shlex
 import socket
+import sqlite3
 import subprocess
 import sys
 import threading
@@ -384,6 +386,22 @@ def test_storing_the_local_run_never_asks_claude(monkeypatch, tmp_path):
     assert seen == [None]
 
 
+def test_the_guard_reads_a_sentence_of_the_commentary_as_the_bags_only_outside_the_model_steps(tmp_path):
+    import ausfuehren  # noqa: PLC0415
+
+    said = "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    (tmp_path / "runs").mkdir()
+    record = {"answer": {"claims": [{"text": said}, {"text": "Ein eigener, falscher Satz des Modells."}]}, "shown": {"answer": {"claims": []}}}
+    (tmp_path / "runs/ca-1.json").write_text(json.dumps(record), encoding="utf-8")
+    with contextlib.closing(sqlite3.connect(tmp_path / "store.db")) as db:
+        db.execute("CREATE TABLE analyst_index_v3_passage (text TEXT)")
+        db.execute("INSERT INTO analyst_index_v3_passage VALUES (?)", (f"2.2 Titel {said}",))
+        db.commit()
+    assert ausfuehren.leaks(said, tmp_path) == ["der Wortlaut einer zurückgehaltenen Aussage"]
+    assert ausfuehren.leaks(said, tmp_path, shows_commentary=True) == []
+    assert ausfuehren.leaks("x Ein eigener, falscher Satz des Modells. x", tmp_path, shows_commentary=True)
+
+
 # --- what is stored ------------------------------------------------------------------------------------
 
 
@@ -428,7 +446,8 @@ def test_steps_6_to_8_are_one_run_under_its_own_model(ending, model):
     # a withheld statement: its number, the checks and the reason, no other field
     assert all(set(r) == {"index", "name", "released", "code", "source", "second", "reason"} for r in rows)
     assert "seeking" not in json.dumps(six["daten"]["suchen"])
-    assert "Satz in fester Form" in six["daten"]["angaben"]  # what code gives the model beside the passages is shown
+    # what code gives the model beside the passages: the changes in full, the ready sentences only by name
+    assert any("21.6 → 16.6" in line for line in six["daten"]["angaben"]) and "in fester Form" not in json.dumps(six)
 
 
 def test_the_stored_values_are_the_projects_own():

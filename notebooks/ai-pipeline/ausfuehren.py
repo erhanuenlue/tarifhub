@@ -21,6 +21,7 @@ computer's or the user's name, a folder of this machine, or the wording of a sta
 from __future__ import annotations
 
 import argparse
+import contextlib
 import getpass
 import html
 import json
@@ -28,6 +29,7 @@ import os
 import platform
 import re
 import shutil
+import sqlite3
 import sys
 import tempfile
 from pathlib import Path
@@ -94,9 +96,19 @@ def withheld(folder: Path) -> list[str]:
     return [_flat(t) for t in found if len(_flat(t)) > 20]
 
 
-def leaks(text: str, folder: Path) -> list[str]:
+def official(folder: Path) -> str:
+    """The text of the BAG commentaries as the run indexed it. A model may repeat a sentence of it word for word; where
+    another step shows the commentary itself, that sentence is the BAG's and not the model's statement."""
+    if not (folder / "store.db").is_file():
+        return ""
+    with contextlib.closing(sqlite3.connect(folder / "store.db")) as db:
+        return "\n".join(_flat(text) for (text,) in db.execute("SELECT text FROM analyst_index_v3_passage"))
+
+
+def leaks(text: str, folder: Path, *, shows_commentary: bool = False) -> list[str]:
     """What an output holds that it must not; each finding is named without its content."""
     flat, found = _flat(text), []
+    quoted = official(folder) if shows_commentary else ""
     for name, value in os.environ.items():
         if re.search(r"KEY|TOKEN|SECRET", name) and len(value) >= 12 and value in text:
             found.append(f"der Wert von {name}")
@@ -106,7 +118,7 @@ def leaks(text: str, folder: Path) -> list[str]:
     found += ["ein Ordner dieses Rechners" for path in paths if path in text or path.replace("\\", "\\\\") in text]
     if re.search(r"\bsk-[A-Za-z0-9_-]{8,}", text):
         found.append("etwas, das wie ein Schlüssel aussieht")
-    found += ["der Wortlaut einer zurückgehaltenen Aussage" for held in withheld(folder) if held in flat]
+    found += ["der Wortlaut einer zurückgehaltenen Aussage" for held in withheld(folder) if held in flat and held not in quoted]
     return sorted(set(found))
 
 
@@ -148,7 +160,8 @@ def store(notebook: nbformat.NotebookNode, folder: Path, *, local: bool) -> list
     texts = {name: json.dumps(computed[name], ensure_ascii=False) for name in wanted}
     if not local:
         texts[NOTEBOOK.name] = _visible(notebook)
-    found = [f"{name}: {what}" for name, text in texts.items() for what in leaks(text, folder)]
+    strict = {pipeline._file(key, way).name for key in pipeline.MODEL_STEPS for way in ("claude", "local")}  # what a model wrote
+    found = [f"{name}: {what}" for name, text in texts.items() for what in leaks(text, folder, shows_commentary=name not in strict)]
     if found:
         return found
     if not local:
