@@ -14,6 +14,7 @@ const PAGES: [string, string][] = [
   ["/coding-check", "übernommene Basis (Commit 530f850)"],
   ["/tariffs/SL/7680565740013", "übernommene Basis (Commit 530f850)"],
   ["/change-analyst", "Projektarbeit"],
+  ["/change-analyst/alle-aenderungen", "Projektarbeit"],
   ["/change-analyst/vergleichsarm", "Projektarbeit"],
   ["/change-analyst/gespeichert", "Projektarbeit"],
   ["/change-analyst/gespeichert/P04", "Projektarbeit"],

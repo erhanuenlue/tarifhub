@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { ReadingNotesView } from "@/components/analyst/ReadingNotesView";
 import type { EvidenceAnswer } from "@/lib/evidence";
 import { parseReadingNotes, type ReadingNotes } from "@/lib/reading-notes";

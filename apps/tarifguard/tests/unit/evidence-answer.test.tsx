@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
 import { type EvidenceAnswer, EvidenceAnswerSchema, footnoteWords, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";

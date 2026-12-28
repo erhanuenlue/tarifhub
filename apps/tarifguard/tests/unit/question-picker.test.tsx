@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { QuestionPicker } from "@/components/analyst/QuestionPicker";
 import { parseQuestionList, type QuestionList, searchQuestions, SELECTIONS, shortDesignation } from "@/lib/evidence";
 

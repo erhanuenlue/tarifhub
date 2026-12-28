@@ -19,7 +19,7 @@ test("from the product page to the list and into a run of pair A, one of pair B 
     if (FRESH.some((p) => new URL(req.url()).pathname.startsWith(p))) fresh.push(req.url());
   });
 
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("page-origin")).toHaveText("Projektarbeit");
   await page.getByTestId("stored-link").getByRole("link", { name: "Gespeicherte Läufe" }).click();
   await expect(page).toHaveURL(/\/change-analyst\/gespeichert$/);

@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { AGENT_NOT_EVALUATED, AGENT_UNREADABLE, type AgentFacts, OUTCOMES, parseAgentFacts, usd } from "@/lib/agent-search";
 

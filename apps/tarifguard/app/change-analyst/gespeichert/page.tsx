@@ -59,7 +59,7 @@ export default function StoredRunsPage() {
           gezeigt, nicht jetzt erzeugt. Beim Öffnen wird kein Modell, kein Anbieter und keine Prüfung gefragt.
         </p>
         <p className="text-sm text-body">
-          <Link href="/change-analyst" className="text-blue underline underline-offset-2 hover:text-navy">
+          <Link href="/change-analyst/alle-aenderungen" className="text-blue underline underline-offset-2 hover:text-navy">
             Zur Produktseite
           </Link>
           {" · "}

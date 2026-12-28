@@ -182,8 +182,8 @@ export default function ComparisonArmPage() {
         <h1 className="text-xl font-semibold text-navy">Modell schreibt (Vergleichsweg)</h1>
         <p className="max-w-3xl text-sm font-medium leading-relaxed text-body" data-testid="comparison-notice">
           Vergleichsweg: hier schreibt ein Sprachmodell die Antwort (KI-Text, gekennzeichnet). Die Produktseite{" "}
-          <a href="/change-analyst" className="text-blue underline underline-offset-2 hover:text-navy">
-            Change Analyst
+          <a href="/change-analyst/alle-aenderungen" className="text-blue underline underline-offset-2 hover:text-navy">
+            Alle 174 Änderungen
           </a>{" "}
           zeigt die Belegantwort ohne Modelltext.
         </p>

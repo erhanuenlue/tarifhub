@@ -60,7 +60,7 @@ async function everySource(page: Page): Promise<number> {
 
 test("all twelve stored runs open on the real stack, labelled stored, with no model reachable", async ({ page }) => {
   const seen = watch(page);
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("mock-notice")).toHaveCount(0); // the real API, not the console's mock
   await page.getByTestId("stored-link").getByRole("link", { name: "Gespeicherte Läufe" }).click();
   await expect(page.getByTestId("stored-row")).toHaveCount(12);
