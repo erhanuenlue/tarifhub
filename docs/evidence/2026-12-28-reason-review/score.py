@@ -228,8 +228,14 @@ def count(cases: dict, tasks: dict, records: list[dict], search: dict | None) ->
         if first in arms and second in arms:
             comparisons[question] = compare(arms[first], arms[second], (first, second), section, go_on)
         elif question == "A3" and search:
-            kept = search["winner"] == 0  # known from the search alone, whatever has been measured
-            text = "Das Programm fand keine bessere Anweisung als die von Hand." if kept else "Die Anweisung vom Programm ist noch nicht gemessen."
+            if search["winner"] == 0:  # known from the search alone, whatever has been measured
+                text = "Das Programm fand keine bessere Anweisung als die von Hand."
+            elif "SG" not in started:
+                text = "Die Anweisung vom Programm ist noch nicht gemessen."
+            elif "S" not in started:
+                text = "Noch nicht verglichen: Der kleine Leser allein ist noch nicht gemessen."
+            else:
+                text = "Nicht verglichen: Kein Urteil zählt."
             comparisons["A3"] = {"satz": text}
         elif question == "A3" and "S" in arms:
             comparisons["A3"] = {"satz": "Nicht durchgeführt."}
