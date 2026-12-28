@@ -89,16 +89,16 @@ export const LEAD_LINK = "font-semibold text-blue underline decoration-[1.5px] u
 /** The question or title of a view, what it is about, and what stands on its right. */
 export function Head({ title, about, children }: { title: ReactNode; about: ReactNode; children?: ReactNode }) {
   return (
-    <section className="mt-3.5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 wide:min-h-[62px] wide:flex-nowrap">
+    <section className="relative mt-3.5 flex flex-wrap items-start justify-between gap-x-6 gap-y-3 wide:block wide:min-h-[62px]">
       <div className="min-w-0">
         {title}
         <p className="mt-1 text-base text-body">{about}</p>
       </div>
-      {children ? <div className="flex min-h-12 items-center gap-[26px]">{children}</div> : null}
+      {children ? <div className="flex min-h-12 items-center gap-[26px] wide:absolute wide:right-0 wide:top-0">{children}</div> : null}
     </section>
   );
 }
-export const TITLE = "text-[26px] font-semibold leading-[34px] tracking-[-0.02em] text-navy wide:text-[30px] wide:leading-10";
+export const TITLE = "text-[26px] font-semibold leading-[34px] tracking-[-0.02em] text-navy wide:leading-10 xl:text-[30px]";
 
 export interface Tile {
   id: string;
@@ -139,7 +139,7 @@ export function Rail({ tiles, chosen, onChoose, arrows, label }: { tiles: Tile[]
               <i className="h-full w-px bg-muted" />
             </span>
           ) : (
-            <span aria-hidden className={"relative hidden flex-none place-items-center wide:grid " + (arrows ? "w-5 xl:w-8" : "w-[12.6px]")}>
+            <span aria-hidden className={"relative hidden flex-none place-items-center wide:grid " + (arrows ? "w-4 xl:w-8" : "w-2 xl:w-[12.6px]")}>
               {arrows ? (
                 <svg viewBox="0 0 24 14" className="h-3.5 w-[9px] fill-navy">
                   <path d="M0 5.75h14v2.5H0zM13 0l11 7-11 7z" />
@@ -167,8 +167,8 @@ function TileButton({ tile, chosen, onChoose }: { tile: Tile; chosen: boolean; o
       data-state={state ?? "still"}
       data-look={tile.look}
       className={
-        "relative min-h-11 min-w-0 rounded-lg px-3 py-1.5 text-left transition-colors duration-300 disabled:cursor-default wide:flex-1 wide:px-2.5 xl:px-3.5 " + FOCUS + " " +
-        (filled ? "bg-navy text-white" : state === "running" ? "bg-card text-body" : LOOKS[tile.look]) +
+        "relative min-h-11 min-w-0 rounded-lg px-3 py-1.5 text-left transition-colors duration-300 disabled:cursor-default wide:flex-1 wide:px-2 xl:px-3.5 " + FOCUS + " " +
+        (filled ? "bg-navy text-white" : state === "running" && tile.look === "model" ? "bg-card text-body" : LOOKS[tile.look]) +
         " after:absolute after:inset-x-0 after:-bottom-[9px] after:h-[3px] after:origin-left after:rounded-sm after:bg-sky after:transition-transform after:duration-300 " +
         (chosen ? "after:scale-x-100" : "after:scale-x-0")
       }
@@ -195,7 +195,7 @@ function TileButton({ tile, chosen, onChoose }: { tile: Tile; chosen: boolean; o
 /** The foot of the page: what this view shows, and the ways out. */
 export function Footer({ children }: { children?: ReactNode }) {
   return (
-    <footer className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-3 pb-3.5 text-sm leading-[22px] text-body wide:absolute wide:inset-x-0 wide:bottom-0 wide:mt-0 wide:px-8 xl:px-16">
+    <footer className="mt-10 flex flex-wrap justify-between gap-x-6 gap-y-3 pb-3.5 text-sm leading-[22px] text-body wide:mt-auto wide:pt-3">
       <p className="min-w-0" data-testid="footer">{children}</p>
       <nav aria-label="Weitere Seiten" className="flex flex-wrap gap-x-[26px] gap-y-1">
         {[

@@ -72,10 +72,11 @@ export async function faults(page: Page): Promise<string[]> {
       const r = e.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden" && !e.closest(".sr-only,[hidden],[aria-hidden=true]");
     };
+    const LINES = "[data-testid=passage],[data-testid=search-words]";
     const name = (e: Element) => (e.getAttribute("data-testid") ?? e.tagName.toLowerCase()) + " «" + (e.textContent ?? "").trim().slice(0, 40) + "»";
     // texts that must stay whole: what ends in "…" on purpose is a passage's opening line or a second search on one line
     const texts = Array.from(document.querySelectorAll("[data-testid=ai-page] :is(h1,h2,h3,h4,p,dt,dd,td,th,button,a,li,span)")).filter(
-      (e) => seen(e) && Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent!.trim()) && !e.closest("[data-testid=passage],[data-testid=search-words]"),
+      (e) => seen(e) && Array.from(e.childNodes).some((n) => n.nodeType === 3 && n.textContent!.trim()) && !e.closest(LINES),
     );
     const column = document.querySelector("[data-testid=column-text]")?.getBoundingClientRect();
     const boxes = texts.map((e) => {
@@ -83,13 +84,16 @@ export async function faults(page: Page): Promise<string[]> {
       range.selectNodeContents(e);
       return { e, rects: Array.from(range.getClientRects()).filter((r) => r.width > 1 && r.height > 1) };
     });
+    // a passage's line and the box count as they are drawn, cut lines included
+    const drawn = Array.from(document.querySelectorAll(LINES)).filter(seen);
+    boxes.push(...drawn.map((e) => ({ e, rects: [e.getBoundingClientRect()] })));
     for (const { e, rects } of boxes) {
       const inColumn = e.closest("[data-testid=column-text]");
       for (const r of rects) {
         if (r.right > root.clientWidth + 1 || r.left < -1) out.push("past the window: " + name(e));
         if (inColumn && column && r.right > column.right + 1) out.push("past the column: " + name(e));
       }
-      if (e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== "visible") out.push("cut: " + name(e));
+      if (!drawn.includes(e) && e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).overflowX !== "visible") out.push("cut: " + name(e));
     }
     const inside = (a: DOMRect, r: DOMRect) => Math.min(a.right, r.right) - Math.max(a.left, r.left) > 1.5 && Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top) > 3;
     for (let i = 0; i < boxes.length; i++)

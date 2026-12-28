@@ -122,5 +122,5 @@ body {
   .ai-march, .ai-come, .ai-draw, .ai-slide, .ai-grow { animation: none; }
   .ai-draw { stroke-dasharray: none; }
   .ai-hop { display: none; }
-  .ai-page * { transition: none !important; }
+  .ai-page *, .ai-page *::before, .ai-page *::after { transition: none !important; }
 }

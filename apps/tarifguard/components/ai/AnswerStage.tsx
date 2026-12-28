@@ -29,7 +29,7 @@ export function AnswerStage({ answer, selection, onOpen }: { answer: EvidenceAns
       </div>
       {title ? (
         <h2
-          className={"mt-1 font-semibold tracking-[-0.02em] text-navy " + (title.length > 90 ? "text-[22px] leading-[30px]" : "text-[26px] leading-9 wide:text-[28px]")}
+          className={"font-semibold tracking-[-0.02em] text-navy " + (title.length > 90 ? "text-[22px] leading-[30px]" : "text-[22px] leading-8 wide:text-[26px]")}
           data-testid="answer-headline"
         >
           {title}
@@ -95,7 +95,7 @@ function ValueRow({ card, name }: { card: ValueCard | NewCard; name: string }) {
   const change = card.kind === "value" && card.state === "geändert";
   return (
     <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 border-b border-line pb-2.5" data-testid="answer-value" data-position={card.position}>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 basis-[210px]">
         <p className="text-lg leading-[26px]">{name}</p>
         <Records records={card.frozen} />
       </div>

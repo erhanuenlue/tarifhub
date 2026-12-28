@@ -202,7 +202,7 @@ export function QuestionView({
         </button>
       </Head>
       <Rail tiles={tiles} chosen={stage} onChoose={choose} arrows label="Schritte" />
-      <section className="relative mt-7 min-w-0 wide:mt-6 wide:min-h-[412px]" data-testid="stage" data-stage={stage ?? "none"} aria-label={STEPS.find((s) => s.id === stage)?.name ?? "Bühne"}>
+      <section className="relative mt-7 min-w-0 wide:mt-6" data-testid="stage" data-stage={stage ?? "none"} aria-label={STEPS.find((s) => s.id === stage)?.name ?? "Bühne"}>
         {missing ? (
           <p className="mb-6 text-base leading-6 text-body" data-testid="no-comparison">
             {missing}{" "}

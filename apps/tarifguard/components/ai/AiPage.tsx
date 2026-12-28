@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 
 import { Header, useRoom, type ViewId, VIEWS } from "@/components/ai/Frame";
+import { MeasurementView } from "@/components/ai/MeasurementView";
+import { PreparationView } from "@/components/ai/PreparationView";
 import { QuestionView } from "@/components/ai/QuestionView";
 import { useQuestion } from "@/components/ai/useQuestion";
 import { type Health, parseHealth } from "@/lib/ai-health";
@@ -24,7 +26,8 @@ async function load(url: string): Promise<{ status: number; body: unknown }> {
 
 /**
  * /change-analyst: how an AI system works, on one page, with the names its steps have in AI engineering (ADR-013, ADR-037, notes of
- * 28 December 2026). Three views, chosen in the address (?ansicht=): «Vorbereitung», «Frage» (without it) and «Messung». The run of
+ * 28 December 2026). Three views, chosen in the address (?ansicht=): «Vorbereitung», «Frage» (without it) and «Messung»; ?teil= names
+ * the step of «Vorbereitung» or «Messung» that is open, so that a link can lead to it. The run of
  * a question lives here, above the views, so that changing the view neither stops nor loses it.
  */
 export function AiPage() {
@@ -60,11 +63,11 @@ export function AiPage() {
 
   return (
     <div lang="de" className="ai-page min-h-screen bg-card" data-testid="ai-page" data-view={view}>
-      <div className="relative mx-auto max-w-[1280px] px-4 sm:px-8 wide:min-h-[720px] xl:px-16" style={{ zoom }}>
+      <div className="relative mx-auto flex max-w-[1280px] flex-col px-4 sm:px-8 wide:min-h-[720px] xl:px-16" style={{ zoom }}>
         <Header view={view} onView={(next) => show(next)} />
-        <main id="ansicht" role="tabpanel" aria-labelledby={"ansicht-" + view} className="wide:pb-12">
+        <main id="ansicht" role="tabpanel" aria-labelledby={"ansicht-" + view} className="flex min-w-0 flex-1 flex-col">
           {/* never taken away: its run, the chosen step and what is open stay while another view is looked at */}
-          <div hidden={view !== "frage"}>
+          <div hidden={view !== "frage"} className={view === "frage" ? "flex min-w-0 flex-1 flex-col" : undefined}>
             <QuestionView
               health={health}
               comparison={comparison}
@@ -83,6 +86,8 @@ export function AiPage() {
               go={show}
             />
           </div>
+          {view === "vorbereitung" ? <PreparationView step={params.get("teil")} onStep={(id) => show(view, id)} /> : null}
+          {view === "messung" ? <MeasurementView step={params.get("teil")} onStep={(id) => show(view, id)} /> : null}
         </main>
       </div>
     </div>

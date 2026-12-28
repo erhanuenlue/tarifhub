@@ -40,7 +40,7 @@ export function WhoWrites({
       <p className="text-xs text-muted" data-testid="why-code">
         Warum Code? Früher schrieb ein Modell die Antwort. Von {WHY_PANEL.pair_b.released} Aussagen, die unsere Prüfung durchliess,
         waren {NOT_FULL} nicht voll belegt (sechs Auswahlen von Positionen, Urteil des Autors, 19. Dezember 2026).{" "}
-        <Link href="/change-analyst/vergleichsarm" className="text-blue underline underline-offset-2 hover:text-navy">
+        <Link href="/change-analyst?ansicht=messung&teil=entwurf" className="text-blue underline underline-offset-2 hover:text-navy">
           Zur Messung
         </Link>
       </p>

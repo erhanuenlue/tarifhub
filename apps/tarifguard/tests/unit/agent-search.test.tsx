@@ -283,7 +283,7 @@ describe("who works, above the answer", () => {
     const answer = screen.getByTestId("evidence-answer");
     expect(answer.contains(lines)).toBe(false);
     expect(lines.compareDocumentPosition(answer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    expect(within(lines).getByRole("link", { name: "Zur Messung" }).getAttribute("href")).toBe("/change-analyst/vergleichsarm");
+    expect(within(lines).getByRole("link", { name: "Zur Messung" }).getAttribute("href")).toBe("/change-analyst?ansicht=messung&teil=entwurf");
   });
 
   it("«Agent»: what the model decides while it searches, and the link once its decision stands", async () => {
