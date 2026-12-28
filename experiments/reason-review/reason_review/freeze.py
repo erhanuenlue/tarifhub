@@ -5,9 +5,11 @@
 
 import fcntl
 import hashlib
+import os
 import re
 import subprocess
 from contextlib import contextmanager
+from pathlib import Path
 
 from . import config, judgement
 
@@ -34,15 +36,19 @@ class Refused(Exception):
 
 
 @contextmanager
-def alone(name: str):
-    """Only one process at a time works on an arm or the search: two would ask for the same answer twice."""
-    config.RUNS.mkdir(parents=True, exist_ok=True)
-    with (config.RUNS / f"{name}.lock").open("a") as file:
+def alone(folder: Path):
+    """Only one process at a time works on a folder of stored answers: two would ask for the same answer twice. The lock is
+    on the folder itself, so it is the same one wherever a process keeps its runs."""
+    folder.mkdir(parents=True, exist_ok=True)
+    handle = os.open(folder, os.O_RDONLY)
+    try:
         try:
-            fcntl.flock(file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
-            raise Refused(f"another process works on {name}") from None
+            raise Refused(f"another process works on {folder.name}") from None
         yield
+    finally:
+        os.close(handle)
 
 
 def sha256(path: str) -> str:

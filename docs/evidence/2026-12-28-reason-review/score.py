@@ -126,11 +126,15 @@ class Arm:
         return any(key[1:4] == (change, number, "critic") for key in self.used)
 
 
+def complete(name: str, stored: dict, sids: dict[str, list[str]]) -> None:
+    """Refuse an arm with a missing answer: for every change, also for one that is not counted."""
+    arm = Arm(name, stored, sids)
+    for change in sids:
+        for number in range(1, arm.passes + 1):
+            arm.shown(change, number)
+
+
 def count_arm(name: str, stored: dict, sids: dict[str, list[str]], judged: dict[str, list[str]], clear: set[str]) -> dict:
-    whole = Arm(name, stored, sids)
-    for change in sids:  # complete for every change, also for one that is not counted
-        for number in range(1, whole.passes + 1):
-            whole.shown(change, number)
     arm = Arm(name, stored, sids)
     per_change, unreadable, wrong, missed = {}, [], 0, 0
     for change, reasons in judged.items():
@@ -215,19 +219,20 @@ def count(cases: dict, tasks: dict, records: list[dict], search: dict | None) ->
             raise SystemExit(f"STOP: two answers for {key}")
         stored[key] = r
     present = {r["arm"] for r in records}  # an arm that started must be complete
-    arms = {name: count_arm(name, stored, sids, judged, clear) for name in (*ARMS, *DESCRIBED) if judged and name in present}
+    started = [name for name in (*ARMS, *DESCRIBED) if name in present]
+    for name in started:
+        complete(name, stored, sids)
+    arms = {name: count_arm(name, stored, sids, judged, clear) for name in started if judged}
     comparisons, go_on = {}, len(judged) >= MINIMUM
     for question, (first, second) in COMPARISONS.items():
         if first in arms and second in arms:
             comparisons[question] = compare(arms[first], arms[second], (first, second), section, go_on)
-        elif question == "A3" and "S" in arms:
-            if not search:
-                text = "Nicht durchgeführt."
-            elif search["winner"] == 0:
-                text = "Das Programm fand keine bessere Anweisung als die von Hand."
-            else:
-                text = "Die Anweisung vom Programm ist noch nicht gemessen."
+        elif question == "A3" and search:
+            kept = search["winner"] == 0  # known from the search alone, whatever has been measured
+            text = "Das Programm fand keine bessere Anweisung als die von Hand." if kept else "Die Anweisung vom Programm ist noch nicht gemessen."
             comparisons["A3"] = {"satz": text}
+        elif question == "A3" and "S" in arms:
+            comparisons["A3"] = {"satz": "Nicht durchgeführt."}
         go_on = comparisons.get(question, {}).get("shown", False)  # without a shown answer the next ones are hints
     result = {
         "judged": len(judged),

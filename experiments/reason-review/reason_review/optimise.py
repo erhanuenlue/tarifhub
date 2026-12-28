@@ -255,7 +255,7 @@ def main() -> None:
     train, select = judgement.reasons(tasks, "learn"), judgement.reasons(tasks, "select")
     if len(train) < NEEDED["learn"] or len(select) < NEEDED["select"]:
         raise SystemExit(f"NOT RUN: {len(train)} judged changes in learn, {len(select)} in select, needed {NEEDED}")
-    with freeze.alone("gepa"):
+    with freeze.alone(FOLDER):
         found = search(train, select, config.RUNS / "gepa")
     (FOLDER / "candidates.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     best = found["candidates"][found["winner"]]

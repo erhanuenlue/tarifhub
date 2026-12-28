@@ -24,8 +24,8 @@ def send(
     """Ask a model once and return its raw answer with model, stop reason, tokens, times and cost.
 
     ``change_id`` None is the writer of instructions, which may see the group learn only. The group is taken from the
-    change AND from the sentences found in the text itself. An untouched section passes only after freeze.check(), which is
-    asked again when the local model is free, because a request can wait long for it. An error that brings no answer is
+    change AND from the sentences found in the text itself. An untouched section passes only after freeze.check(). Freeze
+    and limit are checked again right before the request to the local model, because it can wait long for its turn. An error that brings no answer is
     raised and never repeated here.
     """
     if (model == config.WRITER) != (change_id is None):
@@ -33,9 +33,13 @@ def send(
     group = cases.changes()[change_id]["group"] if change_id else "learn"
     if stray := cases.groups_in(text) - {group}:
         raise freeze.Refused(f"the request holds sentences of another group: {', '.join(sorted(stray))}")
-    if spent() >= config.MAX_USD:
-        raise freeze.Refused(f"all runs together reached USD {config.MAX_USD:.0f}")
-    guard = freeze.check if group == "untouched" else lambda: None
+
+    def guard() -> None:
+        if spent() >= config.MAX_USD:
+            raise freeze.Refused(f"all runs together reached USD {config.MAX_USD:.0f}")
+        if group == "untouched":
+            freeze.check()
+
     guard()
     if model in config.USD_PER_MILLION:
         answer = _ask_claude(model, text, schema)
@@ -103,8 +107,8 @@ def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callabl
         waiting(True)
         fcntl.flock(lock, fcntl.LOCK_EX)
         waiting(False)
-        guard()
         digest = _digest(model)
+        guard()  # the last thing before the request
         started = time.time_ns()
         data = _ollama("/api/chat", body)
         ended = time.time_ns()

@@ -220,7 +220,8 @@ function spieler(draw, { pause }) {
       }, 400);
     },
   };
-  act.choose(START);
+  // start with a change that has a recording of this kind
+  act.choose(server.live || aufnahme(START, pause) ? START : runs.find((r) => aufnahme(r.change, pause))?.change ?? START);
 }
 
 /** The stored run of a change: one that was killed in between, or one that was not. */

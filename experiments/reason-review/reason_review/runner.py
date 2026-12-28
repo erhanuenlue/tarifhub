@@ -61,7 +61,8 @@ def source(arm: str, at: dict) -> str:
     return ARMS[arm].get(borrowed, arm) if at["round"] == 1 else arm
 
 
-def asker(arm: str, answers: Answers, send=models.send):
+def asker(arm: str, answers: Answers, send=models.send, errors: list | None = None):
+    """``errors`` holds the first error of the run: after it nothing more is sent, also not by a case already under way."""
     commit = freeze.commit()
 
     def ask(role, model, text, schema, change_id, seed, at) -> dict:
@@ -74,6 +75,8 @@ def asker(arm: str, answers: Answers, send=models.send):
             return stored
         if origin != arm:
             raise freeze.Refused(f"arm {origin} holds no answer {key}: run it first")
+        if errors:
+            raise freeze.Refused("stopped after an error")
         answer = send(model, text, schema, change_id=change_id, seed=seed)
         record = {"arm": arm, "change": change_id, **at, "request_sha256": request, "commit": commit, **answer}
         answers.write(arm, record)
@@ -84,7 +87,7 @@ def asker(arm: str, answers: Answers, send=models.send):
 
 
 def run(arm: str, folder: Path, send=models.send, say=print) -> None:
-    with freeze.alone(arm):
+    with freeze.alone(folder):
         _run(arm, Answers(folder), send, say)
 
 
@@ -98,21 +101,21 @@ def _run(arm: str, answers: Answers, send, say) -> None:
     files = {"cases": config.CASES, "rule": freeze.RULE, "reader": instruction, "critic": config.INSTRUCTIONS["critic"]}
     hashes = {name: hashlib.sha256(file.read_bytes()).hexdigest() for name, file in files.items()}
     answers.write(arm, {"arm": arm, "start": {"commit": freeze.commit(), "sha256": hashes, "switches": given}})
-    ask = asker(arm, answers, send)
+    errors: list[BaseException] = []
+    ask = asker(arm, answers, send, errors)
     names = ("reader", "critic", "instruction", "code_line", "reread")
     switches = {name: given[name] for name in names if name in given}
 
-    failed = threading.Event()  # the first error ends the run: nothing new is asked after it
 
     def one(job: tuple[int, str]) -> str:
         number, change_id = job
-        if failed.is_set():
+        if errors:
             return "not started"
         app = flow.build(ask, InMemorySaver())
         try:
             flow.advance(app, "run", change_id, switches | {"pass": number})
-        except BaseException:
-            failed.set()
+        except BaseException as error:
+            errors.append(error)
             raise
         done = flow.halt(app, "run")
         return f"{arm} pass {number} {change_id}: {'read' if done['readable'] else 'UNREADABLE'}"
@@ -120,8 +123,13 @@ def _run(arm: str, answers: Answers, send, say) -> None:
     jobs = [(n, i) for n in range(1, given.get("passes", 1) + 1) for i, c in cases.changes().items() if c["group"] == "untouched"]
     local = given["critic"] == "small" or (given["reader"] == "small" and ("reads" not in given or given.get("reread")))
     with ThreadPoolExecutor(1 if local else 4) as pool:
-        for count, line in enumerate(pool.map(one, jobs), 1):
-            say(f"{count}/{len(jobs)} {line}", flush=True)
+        try:
+            for count, line in enumerate(pool.map(one, jobs), 1):
+                say(f"{count}/{len(jobs)} {line}", flush=True)
+        except BaseException:
+            if errors:  # the error that came first, not the first case it stopped
+                raise errors[0] from None
+            raise
 
 
 if __name__ == "__main__":

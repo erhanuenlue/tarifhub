@@ -115,7 +115,7 @@ def test_the_runner_is_refused_when_the_freeze_is(tmp_path, monkeypatch):
 
 
 def test_a_second_process_on_the_same_arm_is_refused(tmp_path):
-    with freeze.alone("S"), pytest.raises(freeze.Refused, match="another process works on S"):
+    with freeze.alone(tmp_path), pytest.raises(freeze.Refused, match="another process works on"):
         go("S", tmp_path, Sender())
     go("S", tmp_path, Sender())
 
