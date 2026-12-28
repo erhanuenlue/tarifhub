@@ -255,13 +255,16 @@ const NEW = () => built(NEW_VIEW.comparison, 2);
 // PDF of the fixture, so the console's "Quelle weicht ab" state can be walked in the browser.
 const TAMPERED = new Set(["f".repeat(64), "d23c7fa737c34a37e84a6e722e99fc9f4aaf3d64f34caf407c03d92576007895"]);
 // The page image stand-in: a page-sized SVG that says it is the mock's, not a picture of the
-// original (issue #136). The console shows it in an <img>, as it shows the real API's PNG.
+// original (issue #136). The console shows it in an <img>, as it shows the real API's PNG. Every line
+// says it again: /change-analyst shows a strip of the page alone.
+const MOCK_LINES = Array.from({ length: 54 }, (_, i) => 48 + i * 14).filter((y) => y < 364 || y > 456)
+  .map((y) => `<text x="83" y="${y}" font-family="Inter, sans-serif" font-size="10" fill="#475569">Mock-Seitenbild, kein Bild des Originals</text>`).join("");
 const pageImage = (page) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="595" height="842" viewBox="0 0 595 842">` +
   `<rect width="595" height="842" fill="#ffffff" stroke="#E2E8F0" stroke-width="2"/>` +
   `<text x="297.5" y="400" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" fill="#0C4A6E">Mock-Seitenbild</text>` +
   `<text x="297.5" y="440" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#475569">Seite ${Number(page)}: kein Bild des Originals</text>` +
-  `</svg>`;
+  MOCK_LINES + `</svg>`;
 
 function send(res, status, body, type = "application/json") {
   res.writeHead(status, { "content-type": type });
