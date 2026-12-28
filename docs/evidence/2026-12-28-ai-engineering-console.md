@@ -60,8 +60,8 @@ gezeigten Text mit der Antwort der API.
 | kein Schlüssel | 4700.00 mit 1368.00 | nur die Antwort von Code | keine | | |
 
 Die gemeldeten Schritte mit ihren Zeiten stehen in [laeufe.json](2026-12-28-ai-engineering-console/laeufe.json). Der vierte Fall lief zweimal: Beim ersten Mal (2 von 14 Aussagen gezeigt) ragte die Seite über das Fenster
-hinaus, das ist korrigiert. Davor wurde er einmal abgelehnt, weil zwei Testdienste dasselbe Kostenbuch benutzten, ohne Modellaufruf. Ein weiterer Lauf mit Claude fand während des Baus statt (11 von 15 gezeigt, USD 0.76). Alle
-Läufe zusammen kosteten USD 2.20.
+hinaus, das ist korrigiert. Davor wurde er einmal abgelehnt, weil zwei Testdienste dasselbe Kostenbuch benutzten, ohne Modellaufruf. Ein weiterer Lauf mit Claude fand während des Baus statt (11 von 15 gezeigt, USD 0.76). Nach den
+Korrekturen aus der unabhängigen Prüfung lief 1012.00 mit 1745.00 am Endstand noch einmal: 30.9 s, USD 0.22, 2 von 4 gezeigt. Alle Läufe zusammen kosteten USD 2.41.
 
 Die Läufe zeigen, dass die Seite dem Server folgt. Sie sagen nichts über die Qualität eines Modells: Ein Lauf ist kein Vergleich.
 
@@ -93,3 +93,23 @@ weniger Bewegung. Zwei gleichzeitige Läufe sehen nichts voneinander.
 - **Bei mehr als 20 Aussagen** steht das Bild untereinander wie in einem schmalen Fenster, ohne Linien, und die Seite lässt sich nach unten schieben.
 - **Geprüft wurde in Chromium.** Andere Browser wurden nicht geprüft.
 - **Die Antworten der Live-Läufe liegen nicht im Repository,** nur die Bilder, die Tabelle und die gemeldeten Schritte.
+
+## Unabhängige Prüfung
+
+Codex prüfte den Diff `40690cf0..784bf627`, mit `gpt-6.3-astra`, Aufwand `ultra`, codex-cli 0.180.0, nur lesend: kein Punkt der Stufe P1, sechs der Stufe P2, zwei der Stufe P3.
+Es fand keine geänderte Anfrage an ein Modell, keine geänderte Freigabe und keine Aussage, die vor der ganzen Prüfung sichtbar wird. Die Commits stehen in PR #291.
+
+| Befund | Was daraus wurde |
+| --- | --- |
+| P2: Bei mehr als 32 Läufen zugleich verlor ein laufender Lauf seine Aufzeichnung, und ein anderer konnte seine Kennung übernehmen. | Ein laufender Lauf behält beides bis zu seinem Ende. |
+| P2: Nach einer leeren Antwort des Modells stand unter «Agent», die Stellen reichten ihm. | Ohne Suche und ohne Entwurf behauptet die Seite keinen Entscheid. |
+| P2: Scheiterte das Speichern, stand trotzdem, der Lauf sei vollständig verbucht. | Dann steht dort, dass er es nicht ist. |
+| P2: Bei einem veralteten Vergleich stand auf der Kachel «nur Werte», obwohl es keine gab. | Dort steht «nicht verfügbar». |
+| P2: Die API meldete ein lokales Modell als eingerichtet, das eine falsche Einstellung ablehnen würde. | Beide Stellen prüfen jetzt gleich. |
+| P2: Der Live-Test hätte nach einem Fehlschlag die Kennung in seiner Netzwerkaufnahme behalten. | Er macht keine Aufnahme mehr. |
+| P3: «sechs Auswahlen» stand fest im Text statt aus der Quelle. | Die Zahl kommt aus Kapitel 10. |
+| P3: «1. Trainingslauf» steht für ein Paar aus zwei trainierten Modellen. Die Quelle nennt die Paarung nach Startwert eine Konvention. | Offen: Die Wörter der Seite hat Erhan freigegeben, er entscheidet. |
+
+Danach prüfte Codex nur die Korrektur, den Diff `784bf627..b93ca6e8`, mit demselben Modell und Aufwand: Ein Punkt der Stufe P2 bleibt offen, weil eine Korrekturrunde vorgesehen war. Laufen schon 32 Läufe,
+bekommt ein weiterer keine Aufzeichnung, und seine Kennung ist nicht reserviert. Schickte ein späterer Lauf genau dieselbe Kennung, sähe die Seite des 33. dessen Schritte. Die Seite würfelt jede Kennung neu
+(UUID, 122 zufällige Bits), und mit der eigenen Kennung fragt nur sie selbst.
