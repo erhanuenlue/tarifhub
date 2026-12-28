@@ -8,7 +8,7 @@ import { expect, test } from "@playwright/test";
 test("a home page card leads to the Change Analyst", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("main").getByRole("link", { name: /Change Analyst/ }).click();
-  await expect(page).toHaveURL(/\/change-analyst\/alle-aenderungen$/);
+  await expect(page).toHaveURL(/\/change-analyst$/);
 });
 
 test("/explain: the deterministic explanation sits outside the AI surface", async ({ page }) => {

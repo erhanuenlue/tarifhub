@@ -17,6 +17,8 @@ import { problem, problemFromZod, upstreamProblem } from "@/lib/problem";
  *   comparisons/{key}/list-check (with one or more "position", any number in the BAG notation; the API checks them)
  *   comparisons/{key}/reading-notes (with the one or two "position" of an answer; the API checks them)
  *   sources/{sha256} · sources/{sha256}/cells · sources/{sha256}/pages/{n}[/image]
+ *   agent-runs/progress/{token} (what the agent run that sent this random UUID has done so far; the
+ *   token stands in no answer of this route and in no log line of the console)
  *   stored-runs · stored-runs/{cell} (the stored runs of 20 December 2026, read from committed
  *   files: no model, provider or judge is asked; cell P01 to P08 or V01 to V04 by its pattern)
  * Allowed POSTs: agent-runs (a fresh answer of the bounded agent), imports (start the import
@@ -43,11 +45,14 @@ const MAX_POSITIONS = 10;
 const KEY = /^[0-9a-f]{64}$/;
 const BAG_CODE = /^\d{4}\.\d{2}$/;
 const STORED_CELL = /^[PV]\d{2}$/;
+/** The page's token of one agent run: a random UUID (version 4), as run_progress.TOKEN asks for it. */
+const RUN_TOKEN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
 const TIMEOUT_MS = 300_000; // a cold brief on a CPU-only host can take a minute or more
 
 function allowed(path: string[]): boolean {
   const [head, sha, sub, page, last] = path;
   if (path.length === 1) return ["health", "editions", "brief", "comparisons", "imports", "stored-runs"].includes(head);
+  if (head === "agent-runs") return path.length === 3 && sha === "progress" && RUN_TOKEN.test(sub ?? "");
   if (head === "stored-runs") return path.length === 2 && STORED_CELL.test(sha ?? "");
   if (head === "imports") return path.length === 2 && sha === "latest";
   if (head === "comparisons") {
@@ -83,8 +88,9 @@ function baseUrl(): string | null {
 }
 
 export async function GET(req: NextRequest, context: { params: Promise<{ path: string[] }> }) {
-  const instance = req.nextUrl.pathname;
   const { path } = await context.params;
+  // a problem names the path it is about, but never the token of a run
+  const instance = path[0] === "agent-runs" ? "/api/analyst/agent-runs/progress" : req.nextUrl.pathname;
   if (!allowed(path)) {
     return problem({ status: 404, detail: "no such Change Analyst path", instance });
   }
@@ -142,6 +148,7 @@ const AgentRunBody = z.object({
   to: z.string().regex(ISO_DATE),
   brief_run_id: z.string().regex(/^ca-\d{8}T\d{6}Z-[0-9a-f]{8}$/).optional(),
   comparison: z.string().regex(KEY).optional(),
+  progress: z.string().regex(RUN_TOKEN).optional(),
 });
 const ImportBody = z.object({ edition: z.string().regex(ISO_DATE) });
 /** The evidence answer's question: exactly the comparison's key and one or two distinct positions. */

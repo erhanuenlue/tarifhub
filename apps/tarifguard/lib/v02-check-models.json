@@ -1,0 +1,11 @@
+{
+  "run_id": "ca-20261220T121856Z-0f986844",
+  "source": "docs/evidence/2026-12-20-agent-live/answers/V02.json",
+  "first": [
+    "gpt-6-luna",
+    "gpt-6.3-astra"
+  ],
+  "second": [
+    "gpt-6.3-astra"
+  ]
+}
