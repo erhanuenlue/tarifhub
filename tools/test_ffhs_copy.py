@@ -222,6 +222,7 @@ class Excluded(Case):
             ".claude/skills/grill/SKILL.md": "skill\n",
             "docs/diagrams/change-analyst-request-path.html": "<html></html>\n",
             "docs/diagrams/change-analyst-request-path.png": b"\x89PNG\r\n\x1a\n",
+            "docs/diagrams/ai-pipeline.svg": "<svg/>\n",
         })
         out = self.tmp / "out"
         out.mkdir()
@@ -229,8 +230,10 @@ class Excluded(Case):
         self.assertEqual(findings, [])
         self.assertFalse((out / ".claude/skills").exists())
         self.assertFalse((out / "docs/diagrams/change-analyst-request-path.html").exists())
-        self.assertTrue((out / "docs/diagrams/change-analyst-request-path.png").exists())
-        self.assertEqual({p: n for p, n in excluded.items() if n}, {".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1})
+        self.assertFalse((out / "docs/diagrams/change-analyst-request-path.png").exists())
+        self.assertTrue((out / "docs/diagrams/ai-pipeline.svg").exists())
+        self.assertEqual({p: n for p, n in excluded.items() if n}, {
+            ".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1, "docs/diagrams/change-analyst-request-path.png": 1})
 
     def test_a_folder_holding_an_exclusion_fails(self):
         copy = self.folder({".claude/skills/grill/SKILL.md": "skill\n", ".claude/agents/a.md": "agent\n"})
