@@ -13,6 +13,7 @@
  * forwards a fixed set of read-only paths to ANALYST_BASE_URL on the server, the Change Analyst API
  * started natively (docs/agents/change-analyst.md), so the page and any other client see one contract.
  */
+import { OUTCOMES } from "@/lib/agent-search";
 
 /** One change of a compared field, as the edition comparison reports it (decimal strings). */
 export interface Change {
@@ -985,12 +986,24 @@ export interface AgentAttempt {
   searches?: number;
 }
 
+/** Why the cost books refused an attempt, by the run's own code: the sentence of the product page (analyst_api._BOOKS_REFUSE). */
+const BOOKS_REFUSE: Partial<Record<string, string>> = {
+  budget: OUTCOMES.budget,
+  admission_budget: OUTCOMES.budget,
+  budget_changed: OUTCOMES.books_other_limit,
+  ledger_damaged: OUTCOMES.books_unreadable,
+  books_unreadable: OUTCOMES.books_unreadable,
+  locked: OUTCOMES.books_unwritable,
+};
+
 /** How an attempt ended, in plain words. */
 export function attemptOutcomeText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
   if (a.outcome === "answer") return "Antwort erhalten";
   if (a.outcome === "incomplete_generation" && a.detail === "stop_max_tokens")
     return "Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort";
   if (a.outcome === "invalid_answer" && a.detail === "empty_answer") return "leere Antwort";
+  const refused = a.outcome === "refused" && a.detail ? BOOKS_REFUSE[a.detail] : undefined;
+  if (refused) return refused;
   return a.outcome + (a.detail ? ` (${a.detail})` : "");
 }
 

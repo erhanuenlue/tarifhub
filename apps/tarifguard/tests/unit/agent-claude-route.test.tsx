@@ -53,6 +53,20 @@ describe("the Claude route's attempts and notice", () => {
     ]);
   });
 
+  it("says why the books refused an attempt, in the words of the product page", async () => {
+    const refused = (detail: string) => ({ effort: "low", outcome: "refused", detail, cost_usd: 0, searches: 0 });
+    await answer({ ...MOCK.low_retry, attempts: ["admission_budget", "budget", "budget_changed", "ledger_damaged", "books_unreadable", "locked", "already_run"].map(refused) });
+    expect(texts("agent-attempt")).toEqual([
+      "Versuch 1: Effort low · Kostengrenze erreicht: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 2: Effort low · Kostengrenze erreicht: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 3: Effort low · Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 4: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 5: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 6: Effort low · Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 7: Effort low · refused (already_run) · USD 0.0000",
+    ]);
+  });
+
   it("shows the notice instead of an empty answer", async () => {
     await answer(MOCK.empty);
     expect(screen.getByTestId("agent-notice").textContent).toBe(

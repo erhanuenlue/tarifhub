@@ -20,6 +20,7 @@ import sys
 import threading
 import time
 from collections.abc import Iterator
+from dataclasses import replace
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -1420,6 +1421,34 @@ def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_
     books = (tmp_path / "runs" / "books" / "analyst-claude-ledger.jsonl").read_text("utf-8")
     booked = [json.loads(line) for line in books.splitlines()]
     assert {e["case"] for e in booked if e["event"] == "settle"} == {run["run_id"]}
+    assert run["notice"] == "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf."
+
+
+@pytest.mark.parametrize(("detail", "says"), [
+    ("admission_budget", "Kostengrenze erreicht"), ("budget", "Kostengrenze erreicht"),
+    ("budget_changed", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte"),
+    ("ledger_damaged", "Kostenbücher nicht lesbar"), ("books_unreadable", "Kostenbücher nicht lesbar"),
+    ("locked", "Kostenbücher nicht beschreibbar"), ("already_run", None),
+])
+def test_a_run_its_books_refuse_says_so_in_the_words_of_the_product_page(api, monkeypatch, caplog, detail, says):
+    """The loop reads the books itself and ends with the outcome ``refused``: the reader gets the product
+    page's sentence, the server's log the cause. Any other refusal keeps its code."""
+    claude = ThinkingClaude(exhausted=set(), searches={})
+    _claude(monkeypatch, claude)
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "1")  # one attempt's worst case is USD 4.4352
+    call = analyst_api.evidence_agent.run_case
+
+    def refused(*args, **kwargs):
+        ended = call(*args, **kwargs)
+        assert (ended.outcome, ended.detail) == ("refused", "admission_budget")
+        return replace(ended, detail=detail)
+
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", refused)
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"], run["cost_usd"], claude.efforts) == ("refused", detail, 0, [])
+    assert run["notice"] == (says and f"Lauf verweigert: {says}: kein weiterer Modellaufruf.")
+    assert (f"The run was refused: {detail}" in caplog.text) == (says is not None)
 
 
 def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(

@@ -2559,6 +2559,8 @@ def _agent_run(
             "geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle "
             "Versuche sind verbucht."
         )
+    elif result.outcome == "refused" and result.detail in _BOOKS_REFUSE:
+        notice = f"Lauf verweigert: {_books_say(result.detail)}"
     response = FreshAgentRun(
         run_id=run_id,
         brief_run_id=body.brief_run_id,
@@ -3870,10 +3872,12 @@ def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> ag
     return _route(books, route).books(step)
 
 
-# why the books refuse a comparison run, by the word its refusal opens with, as the product page's model steps say it
+# why the books refuse a comparison run, by the word its refusal opens with or the detail of its outcome "refused", as the
+# product page's model steps say it; "locked": another process does not let go of the books
 _BOOKS_REFUSE = {
-    "books_unwritable": "books_unwritable", "books_unreadable": "books_unreadable",
-    "ledger_damaged": "books_unreadable", "budget_changed": "books_other_limit",
+    "books_unwritable": "books_unwritable", "locked": "books_unwritable", "books_unreadable": "books_unreadable",
+    "ledger_damaged": "books_unreadable", "budget_changed": "books_other_limit", "budget": "budget",
+    "admission_budget": "budget",
 }
 
 
