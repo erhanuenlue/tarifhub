@@ -118,9 +118,13 @@ scripts/analyst python -m pytest tools/commentary_rag/test_list_check.py -q
 With the API and a built console running:
 
 ```bash
-(cd apps/tarifguard && node ../../$N/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 1440)
-(cd apps/tarifguard && node ../../$N/scripts/look.mjs http://127.0.0.1:3000 ../../.scratch/shots 390)
+(cd apps/tarifguard && node ../../$N/scripts/look.mjs "http://127.0.0.1:3000/change-analyst/alle-aenderungen#" ../../.scratch/shots 1440)
+(cd apps/tarifguard && node ../../$N/scripts/look.mjs "http://127.0.0.1:3000/change-analyst/alle-aenderungen#" ../../.scratch/shots 390)
 ```
+
+*Since 28 December 2026* the product page stands at `/change-analyst/alle-aenderungen`, and `/change-analyst` is the main page. `look.mjs` is unchanged: it
+writes `/change-analyst` behind the address it is given. With the sign `#` at the end of the address the browser opens the product page and leaves the rest
+aside. For a console of a commit before that day the address is `http://127.0.0.1:3000`.
 
 The recordings before and after are made with `ask_all.py`, `unchanged_answers.py` and `page_text.mjs` of the [short answers](2026-12-25-short-answers.md), on the commit before this change and on this one.
 

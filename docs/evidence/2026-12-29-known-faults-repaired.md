@@ -89,7 +89,7 @@ The tests ask no model. So each page was used once in a browser with the real se
 - **«Modell ordnet» with Claude:** the answer moved by 0 pixels in every run. No sentence stood without the one it points back to. Two of the six runs repeat an earlier one, because the first look at the position came only after the order.
 - **The local model** gave no complete order. The page kept the fixed one and said so. In this run the answer moved, because the list above it came late: the fault in the table above. After the correction the first question after a start was asked again at both widths, without a model, and the answer stayed.
 - **The explained words, «Belege» and an original with «%»** open as described, at 4700.00 and 1368.00.
-- **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`.
+- **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`. Since the [follow-up](#follow-up-after-the-landing) it says it in German too.
 
 ## The review
 
@@ -101,10 +101,79 @@ The one recheck read these corrections alone and reported nine points, two of th
 are corrected with a test that failed before, and so are the six of the second class. **No reviewer has read these last corrections:** one recheck is all the review contract allows. The ninth point stays as it is. In a very tall window, where someone reads the list
 of the positions while the start of the answer is in the upper half, one of the two has to move by 32 pixels when the general change arrives, and it is the list.
 
+## Follow-up after the landing
+
+Added 29 December 2026. The corrections no reviewer had read were read and tried after the landing (commit `6925c886`), in a session of its own that had not written them. No fault of the highest class was found. Each of the six Python commits of that
+part was taken back once, and its tests failed. An index was built with the code before this change and opened with the code after it: the sealed document came out of no revision, a corrected one stayed readable. What that reading found,
+the two points left open above, and one fault another session met, are repaired:
+
+| What was wrong | What holds now | Test |
+| --- | --- | --- |
+| When the general change arrived between the list and the answer, one of the two moved by 32 pixels: the ninth point above, and in a window of common height the answer. | The line has its place from the start, so neither moves. | `e2e/agent-search.spec.ts`: «neither the list nor the answer moves when the general change arrives between them» |
+| When the cost books refuse a run, the main page and the comparison page showed the service's English text. For a cut line in the books it was the message of the JSON reader. | They say the sentence of the product page. The API's terminal names the cause. | `test_model_step_limit.py`: `test_a_comparison_whose_books_cannot_be_written_…`, `test_a_comparison_whose_books_are_damaged_…` |
+| Where the books stopped a run after it had begun, both pages showed a code: `refused (admission_budget)` where the limit left no room, `persistence_error (reservation_not_saved)` where a line could not be written. | They say «Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf.», or the sentence that fits, also in the list of attempts and at the end of the run's searches. Where a line could not be written they add that the run is not booked whole. | `test_analyst_api.py`: `test_a_run_its_books_refuse_says_so_…`; `agent-claude-route.test.tsx` |
+| While another process held the books, a question waited ten seconds for each hold that was still to be given back, not once. Two runs at once could write the same return twice. | It waits once: the holds are given back under the same lock as the booking that follows, and each once. A second attempt is not sent when the first could not reach the books at its end. | `test_model_step_limit.py`: `test_holds_that_wait_to_be_given_back_…`, `test_two_runs_at_once_…`; `test_analyst_api.py`: `test_a_second_attempt_does_not_wait_again_…` |
+| A hold older than 29 minutes counted as one of a service that had ended. Where the Mac slept or its clock was set, that could be the hold of a run that still ran. | A hold names its process, and it stays while that attempt or that process runs. | `test_model_step_limit.py`: `test_a_hold_of_a_run_that_still_runs_…`, `test_a_hold_whose_service_ended_…` |
+| Where the record of a run could not be saved, on a full disk, the page showed an error in place of the answer that was paid for, or of the reason why there was none. | The answer or the reason is shown, the API's terminal names the run, and no page says that it is recorded. | `test_analyst_api.py`: `test_a_run_whose_record_cannot_be_saved_…` |
+| A run that ended without giving its hold back could stop another one that was reading the open holds just then. | It cannot. | `test_model_step_limit.py`: `test_a_run_that_ends_while_another_reads_the_open_holds_…` |
+| A download from the BAG often lost its end. After three such attempts the installation gave up, on 29 December in a run of the notebook on Windows. The library behind it asks the server to close the connection after its answer. Of ten downloads of the list of 1 July 2026 (12.9 MB) that asked for it, six ended short, of ten that did not, none. | The request no longer asks for it. A cut download cannot be continued, because the server answers with the whole file again: each of the three attempts still begins anew, and a file counts only with its SHA-256. | `test_missing_originals.py`: `test_the_server_is_not_asked_to_close_the_connection_…` |
+
+Three tests of the judge runner turn red on a machine that stands still for a moment, because their clock was a hundred times as fast as the wall. One of them did in CI on 29 December, the other two when the pause was simulated. The clock moves only while the runner sleeps now. The runner itself is unchanged.
+
+The ten downloads each way were made from a machine in the cloud. On the author's Mac the same two commands were run in pairs later that day, and both ways brought the whole file every time. So the fault depends on the connection, and the request without the header is right for both.
+
+One independent read-only review by `gpt-6.3-astra` (effort `ultra`) read this follow-up and named one point of the highest class, six of the second and one of the third. The one of the highest class: an item of a numbered list in a test section could pass for the next chapter, in an invented text; no commentary has that form.
+The one recheck read the corrections alone and named five points of the second class. All thirteen are corrected, each with a test that failed before. **No reviewer has read the corrections of those last five.**
+
+### The training records
+
+[Issue #257](https://github.com/erhanuenlue/tarifhub/issues/257) names four causes of wrong labels in the code behind the training data of the LoRA experiment, and one rule for the next build. `tools/commentary_rag/extractor_records.py` is that build.
+It stands beside the one [data set V2](2026-12-23-z3-dataset-v2.md) and its predecessor were made with. The four scripts of that one, the split, the marks, the data sets, the adapters and every number stay as they are and can still be rebuilt.
+
+| What was wrong in the records | What the new build does |
+| --- | --- |
+| A sentence that runs over the end of a page ended at the page number. | It reads a commentary as one text, without the printed page numbers and the footnote links. |
+| Where the number of a heading stood on a line of its own, the sentence before it and the next section became one sentence. | Such a line begins a section, if its number goes on with the count. The report names every heading that the text or the contents page has alone. |
+| Only the German sheet of the list was compared, so a text changed in Italian alone counted as unchanged. | It compares all three sheets, and the record says in which languages the text changed. The amendment documents are German and print no such change, so it needs none. |
+| A new position was missed where the amendment document prints column heads before its code. | It knows these heads. |
+| A reason in the sentence became the label, also where it explains an earlier decision. | It looks at the date the statement names beside the reason. If that lies before the edition, the reason is set aside and marked for the author to judge. |
+| Some reasons carry no word such as «da» or «weil», and the rule did not see them. | A statement that the old text is «nicht korrekt» or «nicht gebräuchlich», or that something could not be done and a decision follows, is a reason too. |
+| The counts read every sentence and looked at its role afterwards. | It drops the sections of the test families before it cuts a sentence. The old build missed headings longer than a line, so the text behind them stands under the section before. A test section therefore reaches to the next heading the split knows, or to the next chapter. If the headings of such a commentary are not those of its contents page, nothing of it is cut. The title there also tells a chapter from the item of a list. |
+
+`test_extractor_records.py` builds one invented edition with both builds and shows the wrong record beside the right one. On the 132 training and development rows the author judged by hand, counted by the build with the 53 documents of `inputs.json`:
+
+| | Rows wrong in the old build | Wrong in the new build |
+| --- | --- | --- |
+| Sentence joined over a page or a heading | 17, 18, 22, 23 | none |
+| Kind of change | 98, 101, 130, 131, 132 | none |
+| Reason that explains an earlier decision | 83, 93 | none |
+| Reason the rule did not see | 5, 6, 115, 116, 130, 131, 132 | none |
+| Reason that is none of this change, for another cause than its date | 97 | 97, 98 |
+
+The first line counts the rows the author corrected or discarded for the join. Rows 15, 16, 59, 60, 65 and 93 stood in a joined sentence as well, with the right kind of change. The build looks for the footer of a page and the number of a heading inside every sentence: in the old build this finds these ten rows and no other of the 132, in the new one no sentence at all.
+
+Rows 97 and 98 stand in one sentence. Its clause with «um» says what a treatment is for, not why the position changed. The old build did not read row 98 as a change, so it had no reason there.
+
+**The count.** A record is one sentence and one position in it. The old build has 221 of training and development sentences, and the new build has a counterpart for each. In 158 the sentence is the same. In the other 63 it is cut in another way: a page number, a footnote or a heading stood in it, or it ran over a page. The labels are the same in 211 records and differ in 10:
+in 8 a text changed in French or Italian alone, in 2 the amendment document of 1778.01 is read now. The reason differs in 20: 11 explain an earlier decision, 7 carry no word the old rule knows, and 2 belonged to the other part of a sentence that was cut wrongly. No difference is left without a cause.
+
+**What the 53 documents showed.** The code was written before it had read them. Seven of their forms needed a correction, each with a test on invented text that failed first. What a reader of the records should know:
+
+- The list of 1 January 2021 has a German sheet alone. For the edition of 1 February 2021 a change in French or Italian alone cannot be seen, and the report says so.
+- The headings found are exactly those of the contents page, in every commentary that numbers them. The build compares them and says so.
+- In the first run text of the test families would have stood under a heading the split does not know. The second check, on their positions, kept it out and said so, and the reach of a test section was corrected. The new records share no sequence of six words with the sentences the split gives to the test families, apart from wording other sentences have too. A program counted that and printed numbers alone.
+
+On the commentary of 1 July 2026, which has no role in the split, all 178 records of the old build have the same labels in the new one. One of its sentences no longer ends with the footer of its page, and one sentence is there that the old build
+had taken for a table of contents, because it holds the word «Inhaltsverzeichnis».
+
+These records are no data set yet. Other cuts give other sentences, so they need a split version and marks of their own before anything is trained on them. No adapter was trained, and the result of the experiment does not change.
+
 ## Not repaired here
 
 The training data of the LoRA experiment were corrected by hand on 23 December, and the code still derives the old labels
 ([issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). This touches files a freeze holds and has no effect on the product. It gets a pull request of its own.
+
+Added 29 December 2026: that is this follow-up, and no frozen file changes ([the training records](#the-training-records)).
 
 ## Repeat
 
@@ -115,3 +184,11 @@ scripts/analyst python docs/evidence/2026-12-29-known-faults-repaired/marked_sig
 ```
 
 For the state before, run the same script in a worktree of commit cc96e0c7.
+
+The cut downloads show with curl, which says how many bytes arrived. Each way a few times, the second line is what the code sends now:
+
+```bash
+LIST='https://www.bag.admin.ch/dam/de/sd-web/LYXFfIIii4hE/Analysenliste%20per%201.%20Juli%202026.pdf'
+curl -sS --http1.1 -H 'Connection: close' -o /dev/null -w '%{size_download} of 12913141\n' "$LIST"
+curl -sS --http1.1 -o /dev/null -w '%{size_download} of 12913141\n' "$LIST"
+```

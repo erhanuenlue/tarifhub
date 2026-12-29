@@ -22,6 +22,7 @@ import {
   amendmentPages,
   answerProblemsText,
   attemptText,
+  booksText,
   checksRanText,
   confirmedText,
   gateNoticeText,
@@ -326,7 +327,7 @@ export function AgentPanel({
                 {byAttempt
                   ? `${run.evidence.agent_search_rounds} ${run.evidence.agent_search_rounds === 1 ? "Suche" : "Suchen"} des Modells je Versuch`
                   : `${run.evidence.agent_search_rounds} Suchen`}
-                ; Ende des Laufs: {run.outcome}
+                ; Ende des Laufs: {booksText(run) ?? run.outcome}
               </p>
             ) : null}
             {byAttempt ? (
@@ -486,7 +487,7 @@ function Answer({
             {unplaced.length === 1 ? "ist" : "sind"} hier nicht gezeigt.
           </p>
         ) : null}
-        <p className="text-xs text-muted" data-testid="agent-checks-ran">{checksRanText(v.source_check, run.replay, run.mock, v.second_check)}</p>
+        <p className="text-xs text-muted" data-testid="agent-checks-ran">{checksRanText(v.source_check, run.replay, run.mock, v.second_check, v.position_check)}</p>
       </div>
       {v.notice ? (
         <p className="rounded-md bg-warning/10 px-3 py-2 text-sm font-medium text-warning" role="status" data-testid="agent-gate-notice">
@@ -601,14 +602,14 @@ const refusedTone = (mark: StatementMark) => (mark === "confirmed" ? MARK_TONE.u
 /** What each mark used in this answer means, and who set it. */
 function Legend({ claims, verification }: { claims: AgentClaim[]; verification: AgentVerification }) {
   const marks = new Set(verification.not_released.map((s) => s.mark));
-  const mode = verification.second_check?.mode;
+  const [mode, third] = [verification.second_check?.mode, verification.position_check?.mode];
   const rows: [string, string, string][] = [
     ...(["judges", "brief"] as const)
       .filter((by) => claims.some((c) => c.confirmed_by === by))
-      .map((by): [string, string, string] => [by === "judges" ? "bestätigt (Prüfmodelle)" : "bestätigt (Code)", "text-success", markMeaning(by, mode)]),
+      .map((by): [string, string, string] => [by === "judges" ? "bestätigt (Prüfmodelle)" : "bestätigt (Code)", "text-success", markMeaning(by, mode, third)]),
     ...(["withheld", "unconfirmed", "unchecked"] as const)
       .filter((m) => marks.has(m))
-      .map((m): [string, string, string] => [MARK_LABEL[m], MARK_TONE[m], markMeaning(m, mode)]),
+      .map((m): [string, string, string] => [MARK_LABEL[m], MARK_TONE[m], markMeaning(m, mode, third)]),
   ];
   if (!rows.length) return null;
   return (

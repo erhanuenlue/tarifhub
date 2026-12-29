@@ -85,6 +85,8 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-28 | [Reader, critic and a rewritten instruction: which sentences give the reason?](2026-12-28-reason-review.md) |
 | 2026-12-29 | [Search with a context line: does it find the right passage earlier?](2026-12-29-context-search.md) |
 | 2026-12-29 | [29 December 2026 · Known faults repaired before the documentation is finished](2026-12-29-known-faults-repaired.md) |
+| 2026-12-29 | [Does the statement apply to the asked position? A third check, built and switched off](2026-12-29-position-check/README.md) |
+| 2026-12-29 | [Each judged reason says what the author found](2026-12-29-reason-marks.md) |
 
 <!-- evidence-records:end -->
 

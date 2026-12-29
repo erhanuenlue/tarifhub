@@ -131,3 +131,9 @@ def test_no_answer_holds_a_key(server, monkeypatch):
     monkeypatch.setenv("TARIFHUB_ANTHROPIC_KEY", "a-secret-value")
     answers = [ask(server, "GET", p)[1] for p in (*serve.FILES, "/api/state", "/x")]
     assert not any(b"a-secret-value" in a or b"TARIFHUB_ANTHROPIC_KEY" in a for a in answers)
+
+
+def test_the_page_claims_only_the_order_that_is_on_record():
+    """He wrote the questions the evening before the freeze. What is on record is when they came into the repository."""
+    text = (PAGE / "page.js").read_text(encoding="utf-8")
+    assert "bevor die Fragen ins Programm kamen" in text and "bevor die Fragen da waren" not in text

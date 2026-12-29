@@ -67,20 +67,20 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 
 | Ordner | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 66 | 23 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
+| `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 70 | 23 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
 | `.github/` | erweitert | 5 | 1 | 1 | 3 | 355 | 30 | CI |
-| `apps/` | erweitert | 314 | 51 | 32 | 231 | 151457 | 1128 | Konsole TarifGuard und zwei Platzhalter |
+| `apps/` | erweitert | 315 | 51 | 32 | 232 | 152179 | 1128 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1264 | 4 | 2 | 1258 | 1287671 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
-| `experiments/` | neu | 87 | 0 | 0 | 87 | 34981 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
-| `notebooks/` | neu | 175 | 0 | 0 | 175 | 122250 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
+| `docs/` | erweitert | 1261 | 4 | 2 | 1255 | 1294305 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `experiments/` | neu | 87 | 0 | 0 | 87 | 35001 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
+| `notebooks/` | neu | 175 | 0 | 0 | 175 | 122662 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
 | `praesentation/` | neu | 18 | 0 | 0 | 18 | 7646 | 0 |  |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
-| `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
-| `tools/` | erweitert | 411 | 2 | 3 | 406 | 273347 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 684 | 146 |  |
-| **Summe** | | 2462 | 174 | 83 | 2205 | 1886069 | 1648 | |
+| `services/` | erweitert | 157 | 113 | 31 | 13 | 6725 | 238 | Dienste der Plattform |
+| `tools/` | erweitert | 435 | 2 | 3 | 430 | 279236 | 3 | Werkzeuge; darin der Change Analyst |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 682 | 146 |  |
+| **Summe** | | 2484 | 173 | 84 | 2227 | 1899779 | 1649 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -88,25 +88,23 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `apps/kassenflow/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
 | `apps/meldepilot/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
-| `apps/tarifguard/` | erweitert | 282 | 29 | 22 | 231 | 150713 | 480 | Konsole; im Projekt die Seite `/change-analyst` |
-| `services/ingestion/` | erweitert | 84 | 53 | 19 | 12 | 5430 | 127 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
+| `apps/tarifguard/` | erweitert | 283 | 29 | 22 | 232 | 151435 | 480 | Konsole; im Projekt die Seite `/change-analyst` |
+| `services/ingestion/` | erweitert | 84 | 52 | 20 | 12 | 5461 | 128 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
 | `services/intelligence/` | übernommen, angepasst | 29 | 25 | 4 | 0 | 11 | 11 | TarifIQ, Regelprüfungen ohne Sprachmodell |
 | `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
 | `services/serving/` | erweitert | 34 | 29 | 4 | 1 | 1166 | 28 | Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu |
 | `tools/bench/` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 395 | 0 | 0 | 395 | 271093 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/commentary_rag/` | neu | 405 | 0 | 0 | 405 | 275069 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
 | `tools/docs_hook.py` | neu | 1 | 0 | 0 | 1 | 96 | 0 |  |
 | `tools/docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 456 | 0 |  |
-| `tools/embed_diagram_fonts.py` | neu | 1 | 0 | 0 | 1 | 91 | 0 |  |
+| `tools/drawings/` | neu | 17 | 0 | 0 | 17 | 2402 | 0 |  |
 | `tools/journey_numbers.json` | neu | 1 | 0 | 0 | 1 | 156 | 0 |  |
-| `tools/journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 322 | 0 |  |
-| `tools/measurement_charts.py` | neu | 1 | 0 | 0 | 1 | 455 | 0 |  |
+| `tools/journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 214 | 0 |  |
 | `tools/search_eval/` | übernommen, angepasst | 4 | 2 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
 | `tools/test_docs_hook.py` | neu | 1 | 0 | 0 | 1 | 162 | 0 |  |
 | `tools/test_docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 304 | 0 |  |
-| `tools/test_embed_diagram_fonts.py` | neu | 1 | 0 | 0 | 1 | 41 | 0 |  |
-| `tools/test_journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 113 | 0 |  |
-| `tools/test_measurement_charts.py` | neu | 1 | 0 | 0 | 1 | 55 | 0 |  |
+| `tools/test_drawings.py` | neu | 1 | 0 | 0 | 1 | 270 | 0 |  |
+| `tools/test_journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 104 | 0 |  |
 
 ## Nicht in diesem Ordner
 
@@ -120,9 +118,9 @@ Der Ablauf unter `.github/` läuft nur auf GitHub und ruft einige dieser Dateien
 | Skills, Einstellungen und Notizen der Programmieragenten | 46 | Arbeitsmittel der Entwicklungssitzungen, nicht Teil des Produkts. | `.claude/settings.json`, `.claude/skills/` (39), `LEARNINGS.md`, `apps/tarifguard/.claude/agent-memory/` (5) |
 | Nachweise früherer Läufe | 8 | Beschreiben Läufe oder Bausteine einer Installation, die am 13. Dezember 2026 entfernt wurde. | `docs/adr/022-locked-image-builds.md`, `docs/evidence/` (7) |
 | Hilfsskripte | 13 | Richten die Entwicklungsumgebung ein oder begleiten Sitzungen; weder das Produkt noch ein Test braucht sie. | `.graphifyignore`, `scripts/` (2), `tools/` (3), `tools/hooks/` (5), `tools/shipboard/` (2) |
-| Ungenutzte Bilder und Zeichnungen | 71 | Keine Seite dieses Ordners zeigt oder verlinkt sie. | `docs/brand/assets/` (4), `docs/diagrams/` (18), `docs/img/` (4), `docs/img/change-analyst-4700/` (14), `docs/img/change-analyst-import/` (10), `docs/img/change-analyst-search-args/` (3), `docs/img/console/` (7), `docs/img/diagrams/` (11) |
+| Ungenutzte Bilder und Zeichnungen | 76 | Keine Seite dieses Ordners zeigt oder verlinkt sie. | `docs/brand/assets/` (4), `docs/diagrams/` (23), `docs/img/` (4), `docs/img/change-analyst-4700/` (14), `docs/img/change-analyst-import/` (10), `docs/img/change-analyst-search-args/` (3), `docs/img/console/` (7), `docs/img/diagrams/` (11) |
 | Werkzeug, das diesen Ordner baut und prüft, mit Tests | 3 | Arbeitet am Repository selbst: baut daraus diesen Ordner und prüft beide. | `tools/` (3) |
-| **Summe** | 300 | | |
+| **Summe** | 305 | | |
 
 ## Nachprüfen
 

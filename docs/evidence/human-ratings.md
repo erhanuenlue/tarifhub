@@ -1051,8 +1051,8 @@ Erhan.
 - **Ergebnis:** 93 Gründe. Zu 47 von 56 Änderungen fand er mindestens einen Grund, 0 waren nicht entscheidbar. Bei den 30 Änderungen der Messung sind es 49 Gründe zu 26 von 30 Änderungen. Zu 29 Änderungen schrieb er eine
   Bemerkung.
 - **Folge:** Der Versuch misst an den 30 Änderungen der Messung, wie oft ein Modell genau die markierten Sätze zeigt: das grosse Modell bei 23 von 30 Änderungen, das kleine bei 7, das kleine mit einem Gegenleser bei 13. Am Produkt ändert sich nichts.
-- **Grenzen:** Ein Urteil, vom Autor. Die Änderungen hat ein Modell aus den Kommentaren entworfen, im Produkt kommen sie aus der amtlichen Liste. Er sah die gedruckte Seite, die Modelle nur die Sätze. Die Zeitangaben
-  des Exports, eine je Änderung, liegen alle innerhalb von neun Minuten. Was der Bogen damit festhält, ist nicht geklärt.
+- **Grenzen:** Ein Urteil, vom Autor. Die Änderungen hat ein Modell aus den Kommentaren entworfen, im Produkt kommen sie aus der amtlichen Liste. Er sah die gedruckte Seite, die Modelle nur die Sätze. Der Export enthält
+  je Änderung den Zeitpunkt der letzten Speicherung. Jedes Speichern überschreibt ihn, er zeigt also weder Beginn noch Dauer.
 
 ## Der Versuch mit der Kontextzeile
 

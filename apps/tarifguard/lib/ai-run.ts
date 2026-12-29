@@ -274,7 +274,8 @@ export function shownWithFound(view: RunView): { shown: number; withFound: numbe
 
 /** What the run cost, the check models included, as the response counts it. */
 export function costOf(run: AgentRunResponse): number {
-  return run.cost_usd + (run.verification.source_check?.cost_usd ?? 0) + (run.verification.second_check?.cost_usd ?? 0);
+  const { source_check: first, second_check: second, position_check: third } = run.verification;
+  return run.cost_usd + (first?.cost_usd ?? 0) + (second?.cost_usd ?? 0) + (third?.cost_usd ?? 0);
 }
 
 export const originOf = (run: Pick<AgentRunResponse, "mock" | "replay">): RunOrigin => (run.mock ? "MOCK" : run.replay ? "GESPEICHERT" : "LIVE");

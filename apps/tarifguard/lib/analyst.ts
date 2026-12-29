@@ -13,6 +13,7 @@
  * forwards a fixed set of read-only paths to ANALYST_BASE_URL on the server, the Change Analyst API
  * started natively (docs/agents/change-analyst.md), so the page and any other client see one contract.
  */
+import { OUTCOMES } from "@/lib/agent-search";
 
 /** One change of a compared field, as the edition comparison reports it (decimal strings). */
 export interface Change {
@@ -748,6 +749,8 @@ export interface AgentVerification {
   source_check: AgentSourceCheck;
   /** Absent in a run recorded before it existed: read as «baseline». */
   second_check?: AgentSecondCheck;
+  /** The third check: does a statement apply to the position asked about? There only where it decides what is shown. */
+  position_check?: AgentSecondCheck;
 }
 
 export const CHECK_LABEL: Record<string, string> = {
@@ -883,13 +886,14 @@ export function checksRanText(
   replay = false,
   mock = false,
   second?: AgentSecondCheck,
+  third?: AgentSecondCheck,
 ): string {
   if (mock)
     return "Mock-Antwort aus den Testdaten: kein Modell und keine Prüfung lief; die Markierungen sind die der Testdaten.";
   if (replay)
     return "Gespeicherte Antwort: die Prüfergebnisse sind die aufgezeichneten; bei der Wiedergabe lief keine Prüfung neu.";
   if (!source || source.status !== "ran") return "Nur Code-Prüfungen.";
-  return `Code-Prüfungen und Quellenprüfung durch ${source.judges} Prüfmodell${source.judges === 1 ? "" : "e"}${spentText(source)}.${secondCheckText(second)}`;
+  return `Code-Prüfungen und Quellenprüfung durch ${source.judges} Prüfmodell${source.judges === 1 ? "" : "e"}${spentText(source)}.${secondCheckText(second)}${thirdCheckText(third)}`;
 }
 
 /** How long a check took and what it cost, in brackets; "" when nobody measured it. */
@@ -905,6 +909,14 @@ function secondCheckText(second: AgentSecondCheck | undefined): string {
   if (second.status === "failed") return " Die zweite Prüfung lieferte kein verwertbares Ergebnis.";
   if (!second.asked) return " Für die zweite Prüfung blieb keine Aussage.";
   return ` Zweite Prüfung von ${second.asked} Aussage${second.asked === 1 ? "" : "n"}${spentText(second)}.`;
+}
+
+/** What the third check, on the position asked about, did for what is shown, as the sentence after the second one's. */
+function thirdCheckText(third: AgentSecondCheck | undefined): string {
+  if (third?.mode !== "enforced") return "";
+  if (third.status === "failed") return " Die dritte Prüfung lieferte kein verwertbares Ergebnis.";
+  if (!third.asked) return " Für die dritte Prüfung blieb keine Aussage.";
+  return ` Dritte Prüfung von ${third.asked} Aussage${third.asked === 1 ? "" : "n"}${spentText(third)}.`;
 }
 
 /** One fresh run of the bounded agent (generated text: shown on the labelled AI surface). */
@@ -974,13 +986,32 @@ export interface AgentAttempt {
   searches?: number;
 }
 
+/** Why the cost books refused or stopped a run, by its own code: the sentence of the product page (analyst_api._BOOKS_REFUSE). */
+const BOOKS_REFUSE: Partial<Record<string, string>> = {
+  budget: OUTCOMES.budget,
+  admission_budget: OUTCOMES.budget,
+  budget_changed: OUTCOMES.books_other_limit,
+  ledger_damaged: OUTCOMES.books_unreadable,
+  books_unreadable: OUTCOMES.books_unreadable,
+  locked: OUTCOMES.books_unwritable,
+  books_not_saved: OUTCOMES.books_unwritable,
+  reservation_not_saved: OUTCOMES.books_unwritable,
+  release_not_saved: OUTCOMES.books_unwritable,
+  settlement_not_saved: OUTCOMES.books_unwritable,
+};
+
+/** The sentence for a run or an attempt the cost books refused or stopped; undefined for any other end. */
+export function booksText(a: Pick<AgentAttempt, "outcome" | "detail">): string | undefined {
+  return (a.outcome === "refused" || a.outcome === "persistence_error") && a.detail ? BOOKS_REFUSE[a.detail] : undefined;
+}
+
 /** How an attempt ended, in plain words. */
 export function attemptOutcomeText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
   if (a.outcome === "answer") return "Antwort erhalten";
   if (a.outcome === "incomplete_generation" && a.detail === "stop_max_tokens")
     return "Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort";
   if (a.outcome === "invalid_answer" && a.detail === "empty_answer") return "leere Antwort";
-  return a.outcome + (a.detail ? ` (${a.detail})` : "");
+  return booksText(a) ?? a.outcome + (a.detail ? ` (${a.detail})` : "");
 }
 
 /** One attempt as one line: "Versuch 1: Effort high · Antwort erhalten · USD 0.0921". */
@@ -1040,8 +1071,18 @@ export const MARK_MEANING: Record<"judges" | "brief" | Exclude<StatementMark, "c
 };
 
 /** What a mark means in an answer: where the second check decides (#184), the judges' mark stands
- * for both checks, and a statement can be missing for the second one's sake. */
-export function markMeaning(mark: keyof typeof MARK_MEANING, mode?: AgentSecondCheck["mode"]): string {
+ * for both checks, and a statement can be missing for the second one's sake. The same holds for the
+ * third check, on the position asked about, where that one decides. */
+export function markMeaning(mark: keyof typeof MARK_MEANING, mode?: AgentSecondCheck["mode"], third?: AgentSecondCheck["mode"]): string {
+  const meaning = withSecondCheck(mark, mode);
+  if (third !== "enforced") return meaning;
+  if (mark === "judges") return meaning + " Eine dritte Prüfung hat bestätigt, dass die Aussage für die gefragte Position gilt.";
+  if (mark === "unconfirmed")
+    return meaning.replace(". Sie ist", ", oder die dritte Prüfung konnte nicht bestätigen, dass sie für die gefragte Position gilt. Sie ist");
+  return meaning;
+}
+
+function withSecondCheck(mark: keyof typeof MARK_MEANING, mode?: AgentSecondCheck["mode"]): string {
   const meaning = MARK_MEANING[mark];
   if (mode !== "enforced") return meaning;
   if (mark === "judges")

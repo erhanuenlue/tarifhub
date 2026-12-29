@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 
 import { MARK_MEANING } from "@/lib/analyst";
 
@@ -51,6 +51,35 @@ describe("the Claude route's attempts and notice", () => {
       "Versuch 1: Effort high · Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort · USD 0.6764",
       "Versuch 2: Effort low · Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort · USD 0.6764",
     ]);
+  });
+
+  it("says why the books refused an attempt, in the words of the product page", async () => {
+    const refused = (detail: string) => ({ effort: "low", outcome: "refused", detail, cost_usd: 0, searches: 0 });
+    await answer({ ...MOCK.low_retry, attempts: ["admission_budget", "budget", "budget_changed", "ledger_damaged", "books_unreadable", "locked", "already_run"].map(refused) });
+    expect(texts("agent-attempt")).toEqual([
+      "Versuch 1: Effort low · Kostengrenze erreicht: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 2: Effort low · Kostengrenze erreicht: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 3: Effort low · Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 4: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 5: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 6: Effort low · Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf · USD 0.0000",
+      "Versuch 7: Effort low · refused (already_run) · USD 0.0000",
+    ]);
+  });
+
+  it("says that the books could not be written, and so does the end of the run beside its searches", async () => {
+    const stopped = (detail: string) => ({ effort: "high", outcome: "persistence_error", detail, cost_usd: 0, searches: 0 });
+    const search = { source: "passage_index", revision: 1, database: "postgresql" };
+    const run = { ...MOCK.low_retry, evidence: { ...MOCK.low_retry.evidence, search } };
+    await answer({ ...run, outcome: "refused", detail: "admission_budget", answer: null, attempts: ["books_not_saved", "reservation_not_saved", "release_not_saved", "settlement_not_saved", "response_not_saved"].map(stopped) });
+    const says = "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf";
+    expect(texts("agent-attempt")).toEqual([
+      ...[1, 2, 3, 4].map((n) => `Versuch ${n}: Effort high · ${says} · USD 0.0000`), "Versuch 5: Effort high · persistence_error (response_not_saved) · USD 0.0000",
+    ]);
+    expect(screen.getByTestId("agent-search-source").textContent).toContain("Ende des Laufs: Kostengrenze erreicht: kein weiterer Modellaufruf");
+    cleanup();
+    await answer(run); // any other end keeps its word
+    expect(screen.getByTestId("agent-search-source").textContent).toMatch(/Ende des Laufs: answer$/);
   });
 
   it("shows the notice instead of an empty answer", async () => {

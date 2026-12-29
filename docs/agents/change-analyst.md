@@ -171,18 +171,20 @@ ends the run with the outcome `invalid_answer` and its failing checks by kind (`
 Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALYST_LIMIT_USD=25` and
 `ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). Without the
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
-were opened with: when the setting differs from it, no model is called, the product page says «Kostengrenze geändert, die
-Kostenbücher gelten noch für die alte», and the comparison page answers 409 with `budget_changed`. When the books cannot be
-written (a full disk, a folder without the right to write), no model is called either: the product page says «Kostenbücher nicht
-beschreibbar», the comparison page answers 409 with `books_unwritable`, and a call already sent stays booked at its reservation. The
+were opened with: when the setting differs from it, no model is called and the product page says «Kostengrenze geändert, die
+Kostenbücher gelten noch für die alte». When the books cannot be written (a full disk, a folder without the right to write), no model
+is called either: the product page says «Kostenbücher nicht beschreibbar», and a call already sent stays booked at its reservation.
+The main page and the comparison page say the same sentences, under «Lauf verweigert» (status 409) or, where a line cannot be written
+after a run has begun, as its end «Keine Antwort»; the API's terminal names the cause (for example `budget_changed`,
+`books_unwritable`, `ledger_damaged` or `reservation_not_saved`). The
 import's section reading still uses
 the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
 `qwen3:4b-instruct-2507-q4_K_M` and the network.
 
 Set the limit with the comparison page in mind. Before one attempt there is sent, its worst case must fit the limit: three calls
 of USD 1.4784 each, USD 4.4352 together (`CONDITIONS["agent"].calls` times `_ceiling` at `MAX_INPUT_TOKENS`, `evidence_agent.py`),
-beside everything the route's books hold already. With less, the attempt ends as `refused` with `admission_budget` and nothing is
-sent. A question whose answer is lost to thinking is asked a second time, and that attempt needs the same room again. All of a
+beside everything the route's books hold already. With less, the attempt ends as `refused` with `admission_budget`, nothing is
+sent, and both pages say «Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf.» A question whose answer is lost to thinking is asked a second time, and that attempt needs the same room again. All of a
 question's time together, the wait for an earlier run, the attempts and the checks, is 870 seconds from its arrival (`QUESTION_S`,
 `analyst_api.py`), less than the 900 the console waits; a question that spent it waiting is refused with 503 and books nothing. 25 is a
 workable value. The product page needs far less: a model step reserves one call at a time, at the input counted for it, so at most
@@ -342,6 +344,25 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
 - `second_check_replay.py --write <folder>` reads the measured answers back through the product (offline), against the tables in the same
   folder; `second_check_runs.py` exports and counts live runs. The order of all report commands is in
   [the tool's README](../../tools/commentary_rag/README.md).
+
+### The third check: does the statement apply to the position asked about? (both routes, off)
+
+Neither the judges nor the second check are told which position was asked. `position_check.py` is. `position_tie.py` first looks for the
+place where the commentary ties the cited passages to the asked position and completes the evidence with the rest of the cited sections
+and every place of the edition that prints the position. Where the cited section does not name the position at all, the statement is withheld
+without a call. Every other statement goes to gpt-6.3-astra (effort high) with one question, «gilt der Satz für die gefragte Position?», and passes only
+with «ja» and at least one quoted tie, every quoted tie found in the passage it names. It can only withhold.
+
+- **Both routes stand on `baseline`: it asks nothing and changes no answer.** Only a passed measurement on new statements that the author judges blind
+  switches a route on. Development, limits and the frozen rule: [2026-12-29](../evidence/2026-12-29-position-check/README.md).
+- Switch: the modes in `tools/commentary_rag/position_check.json`, or `TARIFHUB_ANALYST_POSITION_CHECK` in the API's environment for the route it
+  runs; the modes mean what they mean for the second check, except that in `shadow` the response does not mention it. No request can set it. An unknown value refuses the run with 503.
+- `enforced`, it is asked about every statement the judges released, at the same time as the second check and within the same time of the question. Where both withhold a
+  statement, the reader sees the second check's reason, and both count it. The response then carries `position_check` with the fields of `second_check`.
+- The run record keeps, under `position_check`, per statement the class of the tie, the passages that completed the evidence, the SHA-256 of the request, the outcome,
+  the model's answer and how each quote compared.
+- `position_check.py`, its settings without the keys `modes` and `decision`, its wording and the measuring scripts are frozen by SHA-256
+  (`freeze.json` beside the evidence page). A change to one of them needs a new development and a new freeze.
 
 ### The attribution (both routes, every mode)
 

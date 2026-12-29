@@ -102,6 +102,7 @@ def _no_judge_keys(monkeypatch) -> None:
         "GEMINI_API_KEY",
         "TARIFHUB_ANALYST_VERIFIER",
         "TARIFHUB_ANALYST_SECOND_CHECK",
+        "TARIFHUB_ANALYST_POSITION_CHECK",
     ):
         monkeypatch.delenv(name, raising=False)
 

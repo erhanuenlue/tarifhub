@@ -28,19 +28,40 @@ allowed). Never add `--disable-socket` to a shared configuration: the ingestion 
 
 ## diagram-design (CAS project diagrams)
 
-- **Convention:** every new or revised CAS project diagram is drawn with the official `cathrynlavery/diagram-design`
-  Claude plugin. Keep the editable HTML source beside the exported SVG in `docs/diagrams/` (`<name>.html`, `<name>.svg`). Export
-  the SVG with the plugin's own procedure and `--system-fonts`, then run `python3 tools/embed_diagram_fonts.py docs/diagrams/<name>.svg`:
-  it writes the three open fonts of `docs/diagrams/fonts/` into the file, so nothing loads from the network and every reader sees the
-  same letters. The canvas is 960 wide with its own light ground, and no text is under 11 pixels. Verify every label against the
-  documentation and the code, and look at the SVG as an image 900 pixels wide, on a light and on a dark page, before use. The drawings
-  made before 27 December 2026 keep their form. Delivered reports and their figures stay as they are.
+- **What was made with it:** five drawings of 22 November to 12 December 2026 that stay in `docs/diagrams/`
+  (`agent-search-answer-loop`, `architecture-overview`, `commentary-pilot-components`, `commentary-pilot-run`, `z4-evaluation`), with
+  the official `cathrynlavery/diagram-design` Claude plugin. They show the state of their day. Each keeps its form and its
+  editable HTML source beside the SVG. Delivered reports and their figures stay as they are. A new picture uses
+  `tools/drawings/` (next section).
 - **Pin:** commit `d7b0176` (version 2.6.170), installed at user scope from the local checkout
   `~/.local/share/claude-plugins-pinned/diagram-design`. A session that cannot load the plugin reads
   `skills/diagram-design/SKILL.md` from that checkout and says so. The skin is the plugin's default until Erhan chooses another.
 - **Inherited drawings:** the drawings of the base `530f850` (the `.eraser` files in `docs/diagrams/` with their `.svg`,
-  and `docs/img/diagrams/`) stay as they are, byte for byte. A new or revised drawing uses diagram-design or Archify,
-  never eraser.io.
+  and `docs/img/diagrams/`) stay as they are, byte for byte. A new or revised drawing uses `tools/drawings/` (next section),
+  diagram-design or Archify, never eraser.io.
+
+## Drawings of the AI steps (tools/drawings)
+
+- **What:** six pictures in `docs/diagrams/` (`ai-pipeline`, `pdf-to-vector`, `agent-decision`, `judge-models`,
+  `released-statements`, `agent-equal-passages`) and the two of the pipeline notebook (`schritte`, `datenmodell`). One
+  script per picture holds its layout, `kit.py` the common look: a white ground, blue for the one thing to see, Inter for
+  words and JetBrains Mono for values, no text under 13 pixels, 960 wide. A solid tile is code, a dashed one a language model.
+  Both fonts lie in `tools/drawings/fonts/` with their licences.
+- **Figures:** `evidence.py` reads every figure and quotation of a picture again from its evidence file. A figure
+  without evidence, or one that differs, is a finding, and nothing is written.
+  The finished picture is read back as well: the order of its texts, so that no two figures change places, and
+  what its points, boxes and curves show (`readback.py`). `looked_at.json` holds a checksum of each picture as
+  somebody last looked at it: any other word, place or colour is a finding until somebody has looked again.
+- **Commands,** from the repository root; uv fetches fonttools and brotli for the run, no service depends on them:
+
+  ```bash
+  uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py            # write the eight files
+  uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py --check    # write nothing, exit 1 on a finding
+  uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python -m unittest tools/test_drawings.py
+  ```
+
+- **After a change** look at the picture as an image 900 pixels wide, on a white and on a dark page. The notebook shows
+  PNG copies: `node tools/drawings/png.mjs` makes them, and the stored output of its cell takes the same file.
 
 ## Archify (interactive request-path drawing)
 
