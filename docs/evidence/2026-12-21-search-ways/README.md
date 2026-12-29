@@ -368,6 +368,25 @@ Ein Vorteil des Agenten liess sich dort nicht zeigen. Die [Messung vom 20. Dezem
 dokumentierte im Abschnitt «Suchentscheid» die Aufträge und Treffer auf der Produktseite.
 Der Vergleich mit der einfachen Suche stand noch aus. Keine dieser früheren Messungen zählt hier mit.
 
+## Nachtrag vom 29. Dezember 2026: gleich viele Stellen
+
+Der Agent bekam mehr zu lesen als die einfache Suche: mit Claude je Lauf 13 bis 22 verschiedene Passagen
+gegen zehn. Dieser Nachtrag gibt der einfachen Suche in jedem Lauf gleich viele Passagen wie dem Agenten.
+
+| Agent, je 18 Läufe | Passagen je Lauf | Einfache Suche, erste zehn | Agent | Einfache Suche, gleich viele | Einfache Suche, zwanzig |
+|---|---:|---:|---:|---:|---:|
+| Claude API, `claude-opus-5-5` | 13 bis 22, Median 17.5 | 87/114 | 112/114 | 109/114 | 114/114 |
+| Lokal, `qwen3:4b-instruct-2507-q4_K_M` | 11 bis 17, Median 13 | 87/114 | 87/114 | 99/114 | 114/114 |
+
+Der Unterschied zwischen 87 und 112 kommt also zum grössten Teil mit der Menge. Er belegt nicht, dass ein Modell
+besser sucht. H2 bleibt so bestätigt, wie sie festgelegt war, nämlich gegen die ersten zehn. Der Entscheid bleibt,
+er stützt sich auf H1.
+
+Gezählt wurde nachträglich aus den gespeicherten Läufen, ohne neuen Modellaufruf
+([equal_amount.py](scripts/equal_amount.py)). Es sind dieselben sechs Entwicklungsfragen, dreimal gezählt. Der
+durchsuchte Kommentar hat 31 Passagen, zwanzig sind also rund zwei Drittel davon. Wie viele Passagen der Agent liest,
+weiss man erst nach seinem Lauf.
+
 ## Offline nachrechnen
 
 Im Repository-Stamm mit Python ab 3.10 und seiner Standardbibliothek ausführen.
@@ -379,6 +398,7 @@ Zeiten stehen dort in Millisekunden. Die Tabellen zeigen Sekunden, auf drei Nach
 
 ```sh
 python3 docs/evidence/2026-12-21-search-ways/scripts/recount.py
+python3 docs/evidence/2026-12-21-search-ways/scripts/equal_amount.py
 python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 ```
 
@@ -390,7 +410,7 @@ python3 -m unittest discover -s docs/evidence/2026-12-21-search-ways/scripts -v
 | [passages.json](passages.json) | Text, Seite und Quelle der im Juli-Kommentar indexierten Passagen für den Bewertungsbogen |
 | `dry/` | Drei getrennt markierte Probeläufe mit der gelieferten Belegantwort, den angezeigten Einheiten, Zeiten und Nutzungsdaten |
 | `scripts/live/` | Kopie und Prüfung der Originale, Offline-Ranglisten, API- und Konsolenstart, Messplan und Playwright-Treiber |
-| `scripts/metrics.py`, `scripts/audit.py`, `scripts/recount.py` | Treffer, Entscheidungen, Gleichheit, Zeit und unabhängige Nachrechnung der Kosten |
+| `scripts/metrics.py`, `scripts/audit.py`, `scripts/recount.py`, `scripts/equal_amount.py` | Treffer, Entscheidungen, Gleichheit, Zeit, unabhängige Nachrechnung der Kosten und der Vergleich bei gleich vielen Passagen |
 | `scripts/sheet.py`, [sheet.md](sheet.md), [sheet-key.json](sheet-key.json) | Bewertungsbogen, Verfahren und Zuordnung der Urteile und Suchtreffer |
 | [Version 2](sheet-erhan.md), [Version 1](sheet-erhan-v1.md), [Nachtrag](evidenz-nachtrag-erhan-v2.md) | Erhans endgültige und erste Urteile sowie die Begründung der Änderungen und die Grenze von Teil C |
 | `scripts/test_*.py`, `scripts/fixtures/` | Tests mit erfundenen Beispieldaten |

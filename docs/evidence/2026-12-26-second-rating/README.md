@@ -151,7 +151,7 @@ Die Vermutung stammt aus denselben Zahlen, darum ist das kein unabhängiger Test
 - **Keine unabhängig ausgewählte Person.** Der Autor hat die Fachperson selbst angefragt, und die beiden kennen sich persönlich.
 - **Verschiedene Bedingungen.** Die Urteile des Autors zu den früheren 20 sind zwei Wochen älter als die der Fachperson. Bei den neuen 20 kannte er die veröffentlichten Summen des Laufs. Warum die zwei Gruppen so verschieden ausfallen, lässt sich aus diesen Zahlen nicht sagen.
 - **Keine gemeinsame Bereinigung.** Die Abweichungen wurden nicht besprochen. Die Bemerkungen auf den Bögen sind nicht ausgewertet.
-- **Nicht ausgewertet:** wie oft ein Prüfmodell die fünf neuen Antworten annahm, die beide mit «nein» beurteilten. Die Regel sah das nicht vor.
+- **Nicht ausgewertet:** wie oft ein Prüfmodell die fünf neuen Antworten annahm, die beide mit «nein» beurteilten. Die Regel sah das nicht vor. *Nachtrag vom 29. Dezember 2026:* Für astra ist es seit dem 28. Dezember ausgezählt. `gpt-6.2-astra` gab allen fünf ein «ja», `gpt-6.3-astra` in drei Durchgängen 4-, 3- und 3-mal ein «ja», sonst ein «teilweise» ([Nachmessung, auf Englisch](../2026-12-28-judge-remeasure/README.md#described-beside-it-deciding-nothing)).
 - **Nicht das heutige Produkt.** Beurteilt sind Antworten eines Sprachmodells vom Dezember. Was der Autor zu den heutigen Antworten der Produktseite urteilte, steht im [Inventar seiner Bewertungen](../human-ratings.md).
 
 ## Nachrechnen
