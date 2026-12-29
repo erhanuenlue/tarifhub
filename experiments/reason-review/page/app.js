@@ -346,14 +346,20 @@ function anweisung() {
   if (!suche) return zeige(kopf,
     h("p", { class: "jetzt" }, "Das Programm ist noch nicht gelaufen. Hier steht die Anweisung, mit der es beginnt."),
     h("div", { class: "block" }, h("h3", {}, "Anweisung von Hand"), h("div", { class: "anweisung" }, instructions.hand)));
-  const same = vergleich(teile(instructions.hand), teile(instructions.gepa ?? instructions.hand));
+  if (!instructions.gepa) return zeige(kopf,
+    h("p", { class: "jetzt" }, suche.candidates
+      ? `Das Programm schrieb ${suche.candidates - 1} neue Anweisungen. Keine war bei der Auswahl besser als die von Hand (${suche.hand_score.toFixed(2)} von 1.00 Punkten). Sie bleibt.`
+      : "Das Programm fand keine bessere Anweisung. Die von Hand bleibt."),
+    h("div", { class: "block" }, h("h3", {}, "Anweisung von Hand, unverändert"), h("div", { class: "anweisung" }, instructions.hand)),
+    h("p", { class: "klein" }, "Die Punkte dienten nur der Auswahl. Sie sind kein Ergebnis der Messung."));
+  const same = vergleich(teile(instructions.hand), teile(instructions.gepa));
   zeige(kopf,
     h("div", { class: "nebeneinander" },
       h("div", {}, h("h3", {}, "Vorher, von Hand"), h("p", { class: "klein" }, `Punkte bei der Auswahl: ${suche.hand_score.toFixed(2)} von 1.00. Durchgestrichen ist, was wegfiel.`),
         h("div", { class: "anweisung" }, markiert(instructions.hand, "del", same.alt))),
-      h("div", {}, h("h3", {}, instructions.gepa ? "Nachher, vom Programm" : "Nachher: unverändert"),
-        h("p", { class: "klein" }, instructions.gepa ? `Punkte bei der Auswahl: ${suche.best_score.toFixed(2)} von 1.00. Unterstrichen ist, was neu ist.` : "Das Programm fand keine bessere Anweisung."),
-        h("div", { class: "anweisung" }, markiert(instructions.gepa ?? instructions.hand, "ins", same.neu)))),
+      h("div", {}, h("h3", {}, "Nachher, vom Programm"),
+        h("p", { class: "klein" }, `Punkte bei der Auswahl: ${suche.best_score.toFixed(2)} von 1.00. Unterstrichen ist, was neu ist.`),
+        h("div", { class: "anweisung" }, markiert(instructions.gepa, "ins", same.neu)))),
     h("p", { class: "jetzt" }, "Diese Zahl diente zur Auswahl. Ob die Anweisung besser ist, zeigt nur «Die Messung»."));
 }
 
@@ -362,7 +368,7 @@ function anweisung() {
 const FRAGEN = [
   { id: "A1", frage: "Hilft ein grösseres Modell?", was: "Der Leser ist einmal ein grosses und einmal das kleine Modell, mit derselben Anweisung.", a: "grosser Leser", b: "kleiner Leser" },
   { id: "A2", frage: "Hilft der Gegenleser?", was: "Der Gegenleser prüft die Antworten des kleinen Lesers nach.", a: "kleiner Leser mit Gegenleser", b: "kleiner Leser allein" },
-  { id: "A3", frage: "Schreibt das Programm die bessere Anweisung?", was: "Der kleine Leser arbeitet einmal nach der neuen Anweisung und einmal nach der von Hand.", a: "Anweisung vom Programm", b: "Anweisung von Hand" },
+  { id: "A3", frage: "Schreibt das Programm die bessere Anweisung?", was: "Das Programm schreibt neue Anweisungen für den kleinen Leser. Ist eine bei der Auswahl besser als die von Hand, wird sie hier gegen diese gemessen.", a: "Anweisung vom Programm", b: "Anweisung von Hand" },
 ];
 function messung() {
   zeige(

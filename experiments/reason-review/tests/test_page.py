@@ -158,6 +158,11 @@ def test_views_three_and_four_say_that_nothing_is_measured_or_show_the_numbers(t
         for question, found in results["comparisons"].items():
             text = tab.inner_text(f"[data-frage={question}]")
             assert found["satz"] in text and ("n" not in found or f"{found['a']} von {found['n']}" in text)
+        if results["search"]["winner"] == 0:  # the search kept the instruction by hand: it is shown once, and no arm is promised
+            tab.goto(PAGE + "#anweisung")
+            text = tab.inner_text("main")
+            assert f"Das Programm schrieb {results['search']['candidates'] - 1} neue Anweisungen. Keine war bei der Auswahl besser" in text
+            assert text.count("Geh alle Sätze S1, S2, ...") == 1 and "Nachher" not in text and not tab.query_selector("del, ins")
 
 
 def test_invented_results_are_shown_as_they_are(browser):
