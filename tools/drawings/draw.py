@@ -4,11 +4,14 @@
     uv run --python 3.12 --no-project --with-requirements tools/drawings/requirements.txt python tools/drawings/draw.py --check    # write nothing, exit 1 on a finding
 
 Each script beside this file draws one picture. evidence.py reads every figure and quotation of it again from the evidence
-files; when one differs, nothing is written. Only the bytes of the embedded fonts are left out of the comparison: they
-depend on the version of the font library.
+files; when one differs, nothing is written. looked_at.json holds a checksum of each picture as somebody last looked at it:
+any other word, place, form or colour is a finding until somebody has looked again. Only the bytes of the embedded fonts
+are left out of the comparison: they depend on the version of the font library.
 """
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -40,6 +43,17 @@ def without_fonts(svg: str) -> str:
     return re.sub(r"base64,[A-Za-z0-9+/=]+", "base64,", svg)
 
 
+def checksum(svg: str) -> str:
+    return hashlib.sha256(without_fonts(svg).encode()).hexdigest()[:16]
+
+
+def unseen(rel: str, svg: str) -> list[str]:
+    """Whether this is the picture somebody looked at. evidence.py says whether its figures hold; this catches what no evidence
+    file knows, such as two labels of a script that trade places."""
+    seen, now = json.loads((ROOT / "tools/drawings/looked_at.json").read_text(encoding="utf-8")).get(rel), checksum(svg)
+    return [] if now == seen else [f"another picture: put {now} into looked_at.json, draw, and look at it"]
+
+
 def refused(svg: str) -> list[str]:
     """What keeps a drawing from showing whole and still wherever it is shown as an image."""
     body = without_fonts(svg)
@@ -66,6 +80,7 @@ def drawing(rel: str) -> tuple[str, list[str]]:
     return svg, [
         *evidence.FACTS[Path(rel).stem](script).faults(fig),
         *(f"too wide: {line}" for line in fig.wide),
+        *unseen(rel, svg),
         *refused(svg),
     ]
 

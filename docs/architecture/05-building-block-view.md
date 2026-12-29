@@ -6,25 +6,29 @@ Previous: [4. Solution strategy](04-solution-strategy.md) · [Contents](../index
 
 <!-- page-navigation-top:end -->
 
-This chapter names the parts of the project work, says what each one does and where its code stands. It starts with the whole, then opens the two pages that answer a question, the import, the API, the stores and the experiments that stand apart, and ends with a map of every module of the commentary tool. How an answer comes about step by step stands in [chapter 6](06-runtime-view.md), the reasons for the decisions in [chapter 4](04-solution-strategy.md).
+This chapter names the parts of the Change Analyst and says where the code of each one stands. Its AI steps form one pipeline: code cuts the official commentary into passages, a search model turns them into vectors, a language model decides whether to search further and writes a draft, and code and other models check each statement of it.
+
+What these steps were measured to do is modest, and each figure has its own path. The hybrid search of the product had all the evidence for 73 of 76 easy test questions among its first five passages; the first passages of the main page are picked by code and were not measured. The agent of the pilot, an earlier program on the command line, solved 18 of 19 test cases, as many as one fixed search with ten passages. On the comparison arm, the path on which a model writes and which the main page runs too, 36 of 71 statements that had passed every check were fully supported in the author's reading. One of four judge models, `gpt-6.2-astra`, agreed closely enough with him on 20 whole answers (kappa, the agreement beyond chance, 0.69, where 0.6 was required; 0.36 against a specialist). He had rated five other answers wrong, and neither this judge nor `gpt-6.3-astra`, the version in use today, recognised one of them as wrong. [The steps at a glance](06-runtime-view.md#the-steps-at-a-glance) has the table.
+
+The valid answer is therefore built by other parts, which hold no language model: code takes the official values and sentences of the commentary that the author approved ([ADR-037](../adr/037-evidence-answer.md)). The chapter starts with the whole, then opens the pages that show an answer, the import, the API, the stores and the experiments that stand apart, and ends with a map of every module of the commentary tool. How an answer comes about step by step stands in [chapter 6](06-runtime-view.md), the reasons for the decisions in [chapter 4](04-solution-strategy.md).
 
 ## Overview
 
-The Swiss list of laboratory analyses, the Analysenliste, appears in dated editions of the Federal Office of Public Health (BAG). The Change Analyst answers what changed between two of them, and what the BAG's own commentary says about it. Its parts stand in five places of the repository, beside or inside parts of the inherited base (commit 530f850).
+![A question on positions 4700.00 and 1368.00 in five steps: a stored run of a model and, apart from it, the answer by code. Code picks 5 of the 31 passages of the commentary. The model finds them not enough, searches by word and meaning in its own words and gets 5 more. It writes 15 statements, each tied to passages. Code and two judge models let 12 pass and hold 3 back. Apart from this draft, code builds the answer from the official values and from sentences a person approved.](../diagrams/ai-pipeline.svg)
+
+*A model searches and writes, code builds the answer. Left of the vertical line one run with Claude Opus 5.5 on the comparison arm, the loop that the main page runs too; source: [stored run V02](../evidence/2026-12-20-agent-live/README.md), 20 December 2026. Right of it the answer as code builds it; source: step 9 of the [notebook of the pipeline](../../notebooks/ai-pipeline/README.md), 28 December 2026.*
+
+The example is the Swiss list of laboratory analyses, the Analysenliste, which the Federal Office of Public Health (BAG) publishes in dated editions. The Change Analyst answers what changed between two of them, and what the BAG's own commentary says about it. Its parts stand in five places of the repository, beside or inside parts of the inherited base (commit 530f850). The picture leaves out the inherited base; the last column of the table says which part of it each part uses. The LoRA experiment stands outside every path to an answer ([below](#experiment-outside-the-answer-path)).
 
 | Part of the project work | Where | What it does | Which part of the inherited base it uses |
 |---|---|---|---|
 | Commentary tool | [`tools/commentary_rag/`](../../tools/commentary_rag/) | the whole Change Analyst outside the services: search, change brief, both ways to an answer, edition import, API, evaluation | the tariff store with its frozen records, and the embedding step |
 | Dated import and edition comparison | [`services/ingestion/src/tarifhub_ingest/ingestion/manifest.py`](../../services/ingestion/src/tarifhub_ingest/ingestion/manifest.py) and `edition_comparison.py` | brings dated editions into the tariff store and compares two of them by code | they are project work inside a service of the inherited base |
-| Console pages | [`apps/tarifguard/app/change-analyst/`](../../apps/tarifguard/app/change-analyst/) | the product page, the comparison page and the stored runs | the console TarifGuard around them |
+| Main page | [`apps/tarifguard/components/ai/`](../../apps/tarifguard/components/ai/) | shows the AI steps on a prepared question, how the index is made, and what each step was measured to do | none; it has a header of its own |
+| Other console pages | [`apps/tarifguard/app/change-analyst/`](../../apps/tarifguard/app/change-analyst/) | the product page, the comparison page and the stored runs | the console TarifGuard around them |
 | Manifests | [`data/manifests/`](../../data/manifests/) | date each edition and pin each original by SHA-256 | none |
-| Notebook | [`notebooks/z6-change-analyst/`](../../notebooks/z6-change-analyst/) | the executed notebook on cost, tokens, latency and traces, which reads recorded files and calls no model | none |
-
-The drawing shows these parts and the inherited base beside them.
-
-![Code builds the product page, models run where marked](../diagrams/project-overview.svg)
-
-*The parts of the project work from the sources of the Swiss Federal Office of Public Health (BAG) to the product page and the comparison page, with every place where a model runs in the application. The inherited base is one box, and the LoRA experiment stands outside both pages. State of 27 December 2026.*
+| Notebook of the pipeline | [`notebooks/ai-pipeline/`](../../notebooks/ai-pipeline/) | runs the pipeline in one process on the project's own code, in ten steps, and shows stored outputs of a real run where a step cannot run | none |
+| Notebook on cost and time | [`notebooks/z6-change-analyst/`](../../notebooks/z6-change-analyst/) | the executed notebook on cost, tokens, latency and traces, which reads recorded files and calls no model | none |
 
 Two directions matter when you read the code:
 
@@ -33,17 +37,34 @@ Two directions matter when you read the code:
 
 The tool has its own folder because the boundary tests of the services keep the commentary and the agent away from the path that serves tariff values ([ADR-030](../adr/030-change-analyst-api.md), [ADR-025](../adr/025-commentary-retrieval.md)). What was taken over, and how to check the boundary, stands in [chapter 2](02-constraints-and-boundary.md#inherited-base).
 
-The Change Analyst has two pages that answer a question, and they are built differently:
+The Change Analyst has three pages that show an answer:
 
-| | Product page | Comparison page |
-|---|---|---|
-| Address | `/change-analyst` | `/change-analyst/vergleichsarm` |
-| Who builds the answer | code, from official values and approved sentences | a model, and a release gate shows only its confirmed statements |
-| What it is for | the answer for a user | the comparison arm: the way in which a model writes, kept beside the product and labelled «Modell schreibt (Vergleichsweg)» |
+| | Main page | Product page | Comparison page |
+|---|---|---|---|
+| Address | `/change-analyst` | `/change-analyst/alle-aenderungen` | `/change-analyst/vergleichsarm` |
+| Its title in the console | «Change Analyst», with the views «Vorbereitung», «Frage» and «Messung» | «Alle 174 Änderungen» | «Modell schreibt (Vergleichsweg)» |
+| Who builds what | code builds the answer; a model writes a draft beside it, of which only the released statements are shown | code, from official values and approved sentences | a model, and a release gate shows only its confirmed statements |
+| What it is for | to see the AI system at work, step by step, on one of six prepared questions | the whole answer for every changed position | the comparison arm: the way in which a model writes, for any position of an imported comparison |
+
+**The three names.** Until 28 December 2026 the product page stood at `/change-analyst`; since that day the main page stands there, and the product page moved to `/change-analyst/alle-aenderungen`. Every chapter uses the names as in this table, and whatever was measured or judged "on the product page" before that day was measured and judged on the page that moved. One decision record uses the old name: the note of 28 December 2026 in [ADR-037](../adr/037-evidence-answer.md) says that "No sentence a model wrote reaches the reader on the product page" no longer holds. There "the product page" means the page at `/change-analyst`. With the names of this documentation the sentence stays true of the product page, and it does not hold for the main page.
+
+**Two agents.** The agent of the comparison arm, which also runs on the main page, starts with at most five passages chosen by code, may search and then writes. The agent of the product page, the choice «Agent», starts with the ten passages of the simple search and only searches. They are two modules, `evidence_agent.py` and `agent_search.py`.
+
+## Main page
+
+The main page runs both ways to an answer beside each other: the evidence answer of the product page, as an excerpt, and one run of the [comparison arm](#comparison-arm). It adds no search, no prompt and no check. New are only its display and what the server says about a run while it goes on ([28 December 2026, in German](../evidence/2026-12-28-ai-engineering-console.md)).
+
+| Module | What it does |
+|---|---|
+| `run_progress.py` | Records the steps of a run in memory, for the page that waits for it. It only listens: the requests to the models and the answer of the run are the same with and without it. What it can say is a closed list, `STEPS`, without the wording of a statement, a citation or a verdict. |
+| `console_preparation.py` | Writes what «Vorbereitung» shows, the real index of the edition of 1 July 2026, into [`preparation.json`](../../apps/tarifguard/lib/preparation.json). |
+| `console_rules.py` | Writes the lines of the prompts that the panel «Was das Modell bekommt» shows into [`model-rules.json`](../../apps/tarifguard/lib/model-rules.json). |
+
+In the console the components in [`apps/tarifguard/components/ai/`](../../apps/tarifguard/components/ai/) draw the page and the files `lib/ai-*.ts` decide what stands there. The view «Messung» reads its figures from [`measurements.json`](../../apps/tarifguard/lib/measurements.json), and a test finds each of them again in the evidence pages and in [chapter 10](10-quality-and-evaluation.md).
 
 ## Product page
 
-The product page shows the evidence answer (in German «Belegantwort»). Code builds it from stored, checked evidence. No model writes, checks or releases anything in it ([ADR-037](../adr/037-evidence-answer.md)).
+The product page `/change-analyst/alle-aenderungen` shows the evidence answer (in German «Belegantwort»). Code builds it from stored, checked evidence. No model writes, checks or releases anything in it ([ADR-037](../adr/037-evidence-answer.md)).
 
 **Scope.** The page answers for each of the 174 positions that changed between the edition of 1 January 2026 and the edition of 1 July 2026, and for two pairs of positions ([all changed positions](../evidence/2026-12-24-all-changed-positions.md)). That is one prepared comparison. Six prepared questions stand first: 4700.00, 1368.00, 1012.00, 1745.00, and the pairs 4700.00 with 1368.00 and 1012.00 with 1745.00. Below them the reader picks any other changed position.
 
@@ -70,7 +91,7 @@ These modules report or reorder. None of them decides which sentence is shown.
 |---|---|---|
 | `evidence_queries.py` | Holds the question vectors of the simple search («Einfache Suche», the default). They were recorded once, so the search ranks ten passages without running a model. The search then notes whether it found the approved sentences. | `POST /api/v1/evidence-answers/{answer_id}/search` |
 | `agent_search.py` | The choice «Agent»: a model sees the question and the passages of the simple search and decides whether to search again, and with which words, at most twice. Code runs each search and reports identifiers, counts, time and cost. The model's words are kept nowhere. | `POST /api/v1/evidence-answers/{answer_id}/agent` |
-| `evidence_order.py` | The choice «Modell ordnet»: a model may reorder approved sentences under the same position, or the same pair, and the same role. Code accepts only a complete reordering. Otherwise the fixed order («Feste Reihenfolge», the default) stays. | `POST /api/v1/evidence-answers/{answer_id}/order` |
+| `evidence_order.py` | The choice «Modell ordnet»: a model may reorder approved sentences under the same position, or the same pair, and the same role. Code binds a sentence that points back to the one before it, so the model orders pieces and not single sentences, and accepts only a complete reordering. Otherwise the fixed order («Feste Reihenfolge», the default) stays. | `POST /api/v1/evidence-answers/{answer_id}/order` |
 
 The agent of the product page has its own loop and its own definition of the search tool in `agent_search.py`. It does not use `evidence_search.py`, which belongs to the comparison arm, although both tools carry the name `search_commentary`. `AgentSearchView.tsx` and `OrderView.tsx` show what the two model steps did.
 
@@ -86,16 +107,16 @@ Three things stand next to an evidence answer since 25 December 2026. Code makes
 
 ## Comparison arm
 
-On the comparison page a model writes the answer. Until 20 December 2026 this was the way the product answered. It stays as the comparison arm, so that the two ways can be compared ([ADR-037](../adr/037-evidence-answer.md)). Its question is not limited to the prepared comparison: a reader selects a position or a pair of an imported comparison, or enters positions for a brief of their own.
+On the comparison arm a model writes the answer. Two pages show it: the comparison page, and the main page with its six prepared questions. Until 20 December 2026 this was the way the product answered. It stays as the comparison arm, so that the two ways can be compared ([ADR-037](../adr/037-evidence-answer.md)). On the comparison page the question is not limited to the prepared comparison: a reader selects a position or a pair of an imported comparison, or enters positions for a brief of their own.
 
 ### The loop and its evidence
 
-- **`product_evidence.py`** prepares what the model gets. It puts the passages that the change brief ties to each position first, lets code search for a position that no passage names, and writes the checked official changes beside the question. It also holds the code checks of the finished answer.
+- **`product_evidence.py`** prepares what the model gets. It puts the passages that the change brief ties to each position first, lets code search for a position that no passage names, and writes the checked official changes beside the question. It also holds the code checks of the finished answer. A passage of the chapter «Abgelehnte Anträge» (refused applications) carries that heading (`passage_links.py`).
 - **`evidence_agent.py`** is the loop: it sends the question and the passages to the model, lets it search again and accepts an answer only in the fixed schema and with citations of passages the model received ([ADR-026](../adr/026-commentary-evidence-search.md)).
 - **`evidence_search.py`** is the one tool of that loop. The model gives search words, what it is looking for and, if it likes, a narrower choice of editions. Code fixes the ranking and every limit. The tool only reads.
 - **`local_provider.py`** lets the same loop run on a local model: it translates the loop's calls for Ollama.
 
-The limits hold per attempt, not per question. [Chapter 6](06-runtime-view.md#search-loops-and-their-limits) gives them.
+Searches, passages and calls of the model are limited per attempt; one time of 870 seconds holds for the whole question. [Chapter 6](06-runtime-view.md#search-loops-and-their-limits) gives the limits.
 
 ### The release gate
 
@@ -111,15 +132,15 @@ A statement of the model reaches the reader only through one function, `gate` in
 | 6. Second check | `second_check.py`, with the judge of `judge_v2.py` | One stronger model reads each statement that would be shown on the judges' word (variant V1b). It can only withhold. |
 | 7. Attribution | `attribution.py` | Code reads the remaining statements in their order and withholds an explanation that stands beside the wrong position. It can only withhold. |
 
-A statement confirmed by code is not put to the second check, and the attribution leaves it alone. Only after these steps does the gate choose the reason that a reader sees for each withheld statement. That choice releases nothing.
+A statement confirmed by code is not put to the second check, and the attribution leaves it alone. Only after these steps does the gate choose the reason that a reader sees for each withheld statement. That choice releases nothing. A third check has its place behind these seven steps. It would be told the position asked about, and it is switched off on both routes; its setting stands in `position_check.json` ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 
 The gate fails closed: without a key for the judges, or when every judge fails, only statements confirmed by code are shown. Which judges run stands in `claim_verifier.json` (by default `openai/gpt-6-luna` and `openai/gpt-6.3-astra`), the setting of the second check in `second_check.json`. Passing the gate is no proof: the judges can agree on a wrong statement ([release gate](../agents/change-analyst.md)). What each check stops, with an example, stands in [chapter 8](08-crosscutting-concepts.md#what-each-check-stops).
 
 ### A line about the source
 
-`position_link.py` runs after the gate and decides nothing. Below each shown statement that cites a passage it writes one line, which begins with «Zur Quelle, nicht zur Aussage: ». The line says where the cited section names the position asked about, or that the code does not find it there. The module never reads the statement, so a false statement gets the same line as a true one that cites the same passage ([position link](../evidence/2026-12-26-position-link.md)). The judges are not told the position either.
+`position_link.py` runs after the gate and decides nothing. Below each shown statement of a new run that cites a passage it writes one line, on the comparison page and on the main page, which begins with «Zur Quelle, nicht zur Aussage: ». The line says where the cited section names the position asked about, or that the code does not find it there. The module never reads the statement, so a false statement gets the same line as a true one that cites the same passage ([position link](../evidence/2026-12-26-position-link.md)). The judges are not told the position either.
 
-`AgentPanel.tsx` draws the answer of this page, `WhyPanel.tsx` the fixed panel «Warum die Belegantwort», which says why the product page works in another way.
+`AgentPanel.tsx` draws the answer on the comparison page, `WhyPanel.tsx` the fixed panel «Warum die Belegantwort», which says why the product page works in another way.
 
 ## Edition comparison and import
 
@@ -142,33 +163,35 @@ Two modules of [`services/ingestion/`](../../services/ingestion/) bring dated ed
 
 Without a setting of your own, the section reader asks `qwen3:4b-instruct-2507-q4_K_M`, on the local route and on the Claude route. The other model steps of the local route changed to `qwen3.5:9b-q4_K_M` on 24 December 2026. The section reader kept its model, because the model's name is part of the key of the stored comparison to which the approvals are bound ([ADR-035](../adr/035-edition-import-section-reading.md), last note).
 
-What the section reader links appears only on the comparison page. The evidence answer does not use it. Measured against the author's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
+What the section reader links is shown on the comparison page only, and there every sentence the author judged says what he found. The same sentences stand first among the passages a model gets on the comparison arm, on the main page too. The evidence answer does not use them. Measured against the author's judgement its result is poor ([section reader](../evidence/2026-12-24-section-reader.md)). The figures stand in [chapter 10, "Section reader of the import"](10-quality-and-evaluation.md#section-reader-of-the-import).
 
 ## API and console
 
 ### The API
 
-`analyst_api.py` is one HTTP service for both pages. It calls the modules above and adds no tariff value of its own. It writes a tariff record only through the import, which runs the ingestion service in a process of its own.
+`analyst_api.py` is one HTTP service for all pages. It calls the modules above and adds no tariff value of its own. It writes a tariff record only through the import, which runs the ingestion service in a process of its own.
 
 | Routes under `/api/v1` | What they give |
 |---|---|
-| `/health`, `/editions` | the state of the service, and the editions of the manifest with what is stored |
+| `/health`, `/editions` | the state of the service with the route, the model and whether one is configured, and the editions of the manifest with what is stored |
 | `/brief` | the change brief for chosen positions and two editions |
 | `/sources/{sha256}`, with `/pages/{page}`, `/pages/{page}/image` and `/cells` | an original after its hash was checked, one page with the marked place, or a row of the workbook |
 | `/imports`, `/imports/latest` | start the edition import and follow it |
 | `/comparisons`, `/comparisons/{key}`, `/comparisons/{key}/positions/{code}` | the stored comparisons and the brief of each position |
 | `/comparisons/{key}/questions`, `/list-check`, `/reading-notes` | the list of questions, and what stands beside an evidence answer |
 | `/evidence-answers`, then `/{answer_id}/search`, `/agent` and `/order` | the evidence answer of the product page and its later steps |
-| `/agent-runs` | an answer of the comparison arm |
+| `/agent-runs` | an answer of the comparison arm, for the comparison page and for the main page |
+| `/agent-runs/progress/{token}` | the steps of a run that is going on |
 | `/stored-runs`, `/stored-runs/{cell}` | the stored runs of 20 December 2026 |
 
 `analyst_trace.py` records a trace of a run when an endpoint for traces is set. Without one it does nothing ([chapter 8](08-crosscutting-concepts.md#tracing)).
 
 ### The console pages
 
-| Page | What it shows | Main components in [`apps/tarifguard/components/analyst/`](../../apps/tarifguard/components/analyst/) |
+| Page | What it shows | Main components, in [`apps/tarifguard/components/analyst/`](../../apps/tarifguard/components/analyst/) unless a folder is named |
 |---|---|---|
-| `/change-analyst` | the product page with the evidence answer | `QuestionPicker.tsx`, `WhoWrites.tsx`, `EvidenceAnswerView.tsx`, `AgentSearchView.tsx`, `OrderView.tsx`, `ReadingNotesView.tsx`, `ListNotices.tsx`, `NumberLookup.tsx` |
+| `/change-analyst` | the main page with the views «Vorbereitung», «Frage» and «Messung» | the components in `apps/tarifguard/components/ai/`: `QuestionView.tsx`, `PreparationView.tsx`, `MeasurementView.tsx` |
+| `/change-analyst/alle-aenderungen` | the product page with the evidence answer | `QuestionPicker.tsx`, `WhoWrites.tsx`, `EvidenceAnswerView.tsx`, `AgentSearchView.tsx`, `OrderView.tsx`, `ReadingNotesView.tsx`, `ListNotices.tsx`, `NumberLookup.tsx` |
 | `/change-analyst/vergleichsarm` | the comparison page: import, stored comparison, brief, reasons and the answer a model writes | `ImportPanel.tsx`, `ComparisonOverview.tsx`, `PositionCard.tsx`, `ReasonPanel.tsx`, `AskWith.tsx`, `QuestionEvidence.tsx`, `AgentPanel.tsx`, `WhyPanel.tsx`, `SourceViewer.tsx` |
 | `/change-analyst/gespeichert` | the list of the stored runs | the page itself, [`apps/tarifguard/app/change-analyst/gespeichert/page.tsx`](../../apps/tarifguard/app/change-analyst/gespeichert/page.tsx) |
 | `/change-analyst/gespeichert/{cell}` and `/change-analyst/vergleichsarm/gespeichert/{cell}` | one stored run of the product page or of the comparison arm | `StoredRunView.tsx` |
@@ -177,14 +200,14 @@ What a model decided or wrote stands on a marked surface of its own, apart from 
 
 ### Stored runs of 20 December 2026
 
-Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
+Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date. The main page opens one of them, V02, for the pair 4700.00 and 1368.00. There the run comes from its file as everywhere; when a comparison is stored, code builds the answer beside it anew ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
 
 - `stored_runs.py` serves the runs and says when one is not shown, for example because a sentence in it is no longer approved as on that day.
 - `stored_shape.py` holds the form that the answers had on that day, so a later change of the product cannot alter them.
 
 ### Mock
 
-Route C starts the console with recorded or hand-written answers instead of the API, labelled as a mock; [chapter 7](07-deployment-view.md#three-routes) describes it beside the other two routes.
+Route C starts the console with recorded or hand-written answers instead of the API, labelled as a mock. For the six prepared questions it plays answers recorded with the author's approvals in force; nothing is approved, found or written while it runs, and of the main page's steps only the answer by code appears. [Chapter 7](07-deployment-view.md#three-routes) describes it beside the other two routes.
 
 ## Stores and manifests
 
@@ -196,6 +219,33 @@ Route C starts the console with recorded or hand-written answers instead of the 
 | Analyst store | `analyst_store.py` | import jobs, section readings, model calls of the import, stored comparisons and a brief for each affected position. Readings, model calls, comparisons and briefs are written once under their key, so after a complete import a second import of unchanged files adds none of them; each import adds its own job. A section whose reading failed is not kept and is read again, and a comparison whose reading failed is replaced by a later successful one. |
 | Product index | `product_index.py`, on the code of `passage_index.py` | the passages of the commentaries on the imported editions, with their vectors. Both ways to an answer search here when a stored comparison is asked about. |
 | Development index of goal Z1 | `passage_index.py` | the passages of the BAG commentaries from 2021 on and of the handbook, for measuring the search. The product does not read it. |
+
+![Code reads two PDFs with 13 pages and cuts them into 43 passages, each with its page and section. A search model turns each passage into 1,024 numbers. The index is searched by word and by meaning. Below, one real row of each table: document, passage, embedding and revision in store.db, and in al.db the tariff values, which are looked up by position number and never by similarity.](../diagrams/pdf-to-vector.svg)
+
+*From the PDF to the vector, with one passage followed through the tables. Source: the stored outputs of steps 2 to 5 of the [notebook of the pipeline](../../notebooks/ai-pipeline/README.md), 28 December 2026.*
+
+The picture keeps its date and shows seven of the tables. An installation has two files today and sixteen tables in them. The picture and the notebook call the files `al.db` and `store.db`; where they lie in an installation stands in [chapter 7](07-deployment-view.md#stores).
+
+| File | Table | What it is for |
+|---|---|---|
+| `al.db`, the tariff store of the inherited base | `tariff` | the frozen records: one row per position and version, with its tax points |
+| `al.db` | `audit_log` | what happened to each record, with its `record_hash` |
+| `store.db`, the analyst store | `import_job` | each start of an import, with its steps and its result |
+| `store.db` | `section_reading` | what the section reader answered for one section of the commentary |
+| `store.db` | `model_call` | the calls of a model during an import, with tokens and time |
+| `store.db` | `comparison` | one stored comparison of two editions, under its key |
+| `store.db` | `position_brief` | the change brief of each affected position of a comparison |
+| `store.db`, the product index, each name with the prefix `analyst_index_v3_` | `document` | each commentary, by the SHA-256 of its bytes, with its edition and address |
+| `store.db`, the same prefix | `page` | the pages of a document and whether each could be read |
+| `store.db`, the same prefix | `passage` | the text of each passage with its page, section and length in tokens |
+| `store.db`, the same prefix | `embedding` | the vector of each passage text, for one search model |
+| `store.db`, the same prefix | `revision` | each published state of the index, with its settings |
+| `store.db`, the same prefix | `revision_document` | which documents belong to a revision, and which of their parts were left out |
+| `store.db`, the same prefix | `revision_passage` | which passages belong to a revision |
+| `store.db`, the same prefix | `pointer` | which revision is in force |
+| `store.db`, the same prefix | `stated_date` | every effective date once stated for a document; the seal for sources from 1 January 2027 on judges by all of them |
+
+A tariff value is looked up by its position number and never by similarity. The index can also live in PostgreSQL with pgvector, with the same code ([ADR-031](../adr/031-passage-index.md)).
 
 The two indexes are kept in schemas of their own ([ADR-031](../adr/031-passage-index.md)). Two modules shape the product's passages:
 
@@ -250,12 +300,12 @@ It has run three times with models: a smoke run on an invented development set o
 
 ## Map of the commentary tool
 
-[`tools/commentary_rag/`](../../tools/commentary_rag/) holds 90 Python modules directly in the folder, counted on 27 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
+[`tools/commentary_rag/`](../../tools/commentary_rag/) holds 95 Python modules directly in the folder, counted on 29 December 2026 without the tests (`test_*.py`) and their set-up file `conftest.py`. Start with these five:
 
 - `change_brief.py`: what changed for a position, from official files and without a language model.
 - `evidence_answer.py`: the answer of the product page, built by code.
 - `retrieval.py`: the hybrid search, keywords and meaning in one ranking.
-- `evidence_agent.py`: the loop in which a model searches again and writes, on the comparison arm.
+- `evidence_agent.py`: the loop in which a model searches again and writes, on the comparison arm and the main page.
 - `analyst_api.py`: the HTTP service that brings these to the console.
 
 Each module stands once in the table. The third column shortens the first sentence of the module's own description. The groups are an ordering for the reader; the files lie side by side.
@@ -299,6 +349,8 @@ Each module stands once in the table. The third column shortens the first senten
 | Release gate and judges | `judge_v2.py` | the judge behind the second check: a verdict with quoted evidence |
 | Release gate and judges | `attribution.py` | whether a statement stands beside the position its passages are about |
 | Release gate and judges | `position_link.py` | where the commentary names the asked position; decides nothing |
+| Release gate and judges | `position_check.py` | the third check: whether a statement applies to the position asked about; off on both routes |
+| Release gate and judges | `position_tie.py` | where the commentary ties the cited passages to that position, for the third check; off on both routes |
 | Release gate and judges | `claim_calibration.py` | measurement: calibrates the source check on development data |
 | Release gate and judges | `judge_questions.py` | measurement of the second judge: its five new development questions |
 | Release gate and judges | `judge_runs.py` | measurement of the second judge: every statement through every variant |
@@ -348,6 +400,9 @@ Each module stands once in the table. The third column shortens the first senten
 | Evaluation and replays | `originals_check.py` | compares the product's passages with the two commentaries |
 | API and traces | `analyst_api.py` | the HTTP service of the Change Analyst |
 | API and traces | `analyst_trace.py` | traces of the API: one per run, named by its run ID |
+| API and traces | `run_progress.py` | what a run has done so far, for the page that waits for it |
+| API and traces | `console_preparation.py` | writes what the view «Vorbereitung» of the main page shows |
+| API and traces | `console_rules.py` | writes the rules of the model as the main page shows them |
 | API and traces | `stored_runs.py` | the twelve stored runs of 20 December 2026, from files in the repository |
 | API and traces | `stored_shape.py` | the frozen form of the product page's answers of that day |
 | API and traces | `build_console_fixture.py` | builds the console's test data from the tool's own code |
@@ -378,7 +433,7 @@ Decisions:
 - [ADR-034](../adr/034-change-extractor.md), change extractor
 - [ADR-035](../adr/035-edition-import-section-reading.md), edition import and section reader
 - [ADR-036](../adr/036-evaluation-data-and-judges.md), the evaluation Z4 and its data
-- [ADR-037](../adr/037-evidence-answer.md), the evidence answer
+- [ADR-037](../adr/037-evidence-answer.md), the evidence answer, with the note of 28 December 2026 on the main page
 
 Evidence and working pages:
 
@@ -390,11 +445,13 @@ Evidence and working pages:
 - [Second round, 25 December 2026](../evidence/2026-12-25-second-round-fixes.md)
 - [List notices, 25 December 2026](../evidence/2026-12-25-list-notices.md) and [position look-up, 25 December 2026](../evidence/2026-12-25-position-lookup.md)
 - [Position link, 26 December 2026](../evidence/2026-12-26-position-link.md)
+- [One page shows how the AI system works, 28 December 2026, in German](../evidence/2026-12-28-ai-engineering-console.md) and [known faults repaired, 29 December 2026](../evidence/2026-12-29-known-faults-repaired.md)
+- [The check on the asked position, 29 December 2026](../evidence/2026-12-29-position-check/README.md)
 - [Evaluation Z4, 11 December 2026](../evidence/2026-12-11-z4-primary-run.md)
 - [Change Analyst: start, routes, checks](../agents/change-analyst.md)
 - [CAS AI Engineering: the steps of the project work](../agents/cas-ai-engineering.md)
 
-Code and data named here: [`tools/commentary_rag/`](../../tools/commentary_rag/) with its [`README.md`](../../README.md), [`services/ingestion/src/tarifhub_ingest/ingestion/`](../../services/ingestion/src/tarifhub_ingest/ingestion/), [`apps/tarifguard/`](../../apps/tarifguard/), [`data/manifests/`](../../data/manifests/), [`notebooks/z6-change-analyst/README.md`](../../notebooks/z6-change-analyst/README.md) and [`ABGRENZUNG.md`](../../ABGRENZUNG.md).
+Code and data named here: [`tools/commentary_rag/`](../../tools/commentary_rag/) with its [`README.md`](../../tools/commentary_rag/README.md), [`services/ingestion/src/tarifhub_ingest/ingestion/`](../../services/ingestion/src/tarifhub_ingest/ingestion/), [`apps/tarifguard/`](../../apps/tarifguard/), [`data/manifests/`](../../data/manifests/), [`notebooks/ai-pipeline/README.md`](../../notebooks/ai-pipeline/README.md), [`notebooks/z6-change-analyst/README.md`](../../notebooks/z6-change-analyst/README.md) and [`ABGRENZUNG.md`](../../ABGRENZUNG.md).
 
 <!-- page-navigation-end:start -->
 

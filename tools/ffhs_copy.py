@@ -170,6 +170,8 @@ PICTURES = (
     "docs/diagrams/c4-container.html", "docs/diagrams/four-layer-architecture.html",
     *(f"docs/diagrams/{name}.{ending}" for name in ("agent-search-answer-loop", "commentary-pilot-components", "commentary-pilot-run")
       for ending in ("html", "svg")),
+    *(f"docs/diagrams/architecture-overview.{ending}" for ending in ("html", "png", "svg")),
+    "docs/diagrams/change-analyst-request-path.png", "docs/diagrams/change-analyst-request-path.workflow.json",
     "docs/img/com" + "pose-ps.png", "docs/img/eal_confidence_hist_2026-01-01.png", "docs/img/shipboard-overview.png",
     "docs/img/sl_confidence_hist_2026-06-01.png",
     "docs/img/console", "docs/img/diagrams",
