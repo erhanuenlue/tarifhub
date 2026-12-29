@@ -3,12 +3,14 @@ that nothing changes while it is off. Invented commentary, stand-ins for every m
 
 import json
 import threading
+from types import SimpleNamespace
 
 import httpx
 import pytest
 
 import analyst_api
 import answer_gate
+import decision_export
 import position_check as pc
 import second_check as sc
 from test_analyst_api import CitingOllama, _local
@@ -207,6 +209,10 @@ def test_the_api_asks_the_third_check_with_the_whole_commentary_and_keeps_what_i
     assert "Geheimwort" not in json.dumps(run)
     record = json.loads((analyst_api.runs_dir() / f"{run['run_id']}.json").read_text(encoding="utf-8"))
     assert record["position_check"]["statements"][0]["outcome"] in ("no", "by_code")
+    exported = decision_export.rows(SimpleNamespace(protocol=record), BODY["positions"])
+    held = [r for r in exported if r["cause"] == "position_unconfirmed"]
+    assert len(held) == entry["withheld"] > 0
+    assert {(r["group"], r["reason"]) for r in held} == {("position_unconfirmed", REASON)}
 
 
 @pytest.mark.parametrize("mode", ["", "baseline"])
