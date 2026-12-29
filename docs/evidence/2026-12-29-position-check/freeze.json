@@ -1,0 +1,36 @@
+{
+ "format": "tarifhub-position-check-freeze/1",
+ "question": "k1-v1",
+ "files": {
+  "tools/commentary_rag/position_tie.py": "d1e20d4b9e68a4a2bfefce8f6c02188e03dfece26a2904efbd648e9902a2045f",
+  "tools/commentary_rag/position_check.py": "1a705c5dcc91dd78f454e4f7fc1b978134a56c850391f1a74ef37f2d3a50035c",
+  "tools/commentary_rag/position_check.json": "840662990eac1593a2b2b3b01b924b2fae223ee2a2f27d2f83d0384b48c11d5b",
+  "docs/evidence/2026-12-29-position-check/wording/k1-v1.system.txt": "33e209324a39af4300fa1e46c327a0f8c7d7aca01f65a003c78d97ba7bb703ec",
+  "docs/evidence/2026-12-29-position-check/wording/k1.schema.json": "f69298a7c82dcd3af1f5041adad7cc3f69be9a42e203f68d0ed980b1031a4fa2",
+  "docs/evidence/2026-12-29-position-check/scripts/measure.py": "45a93a06a48506a4f025621d0663fd9701e39122f213704157ec043f779e0082",
+  "docs/evidence/2026-12-29-position-check/scripts/score.py": "46869cb833ad7403dc4a9dbdb25d41857c80fa3c21f68aaf484c7a9d81ecd4eb",
+  "docs/evidence/2026-12-29-position-check/scripts/runner.py": "df07d7d3ae8db44be283df39fa00c4192a226ebe1913af56b0a8696465f4895c",
+  "docs/evidence/2026-12-29-position-check/rule.md": "543c9e6ebfc60661828eb513c0142d9f39676f36bf864e7da902b63f049efa12",
+  "docs/evidence/2026-12-29-position-check/dev-cases.json": "d5a44c77593f374f5473ca35a11e9708b65dbfcf67383c3d6593e63154170d04",
+  "docs/evidence/2026-12-29-position-check/requests.json": "bdc07b1def7c184ef97df41b22f6b8f9cfe62e703bf1265bb5452e1e73ca0552"
+ },
+ "how_position_check_json_is_hashed": "without its keys modes and decision, as JSON with sorted keys, the separators , and :, no ASCII escapes, in UTF-8",
+ "requests": "requests.json holds the SHA-256 of the whole request of each known statement; measure.py and score.py build them anew and refuse when one differs",
+ "model": "gpt-6.3-astra",
+ "effort": "high",
+ "api": "Chat Completions v1",
+ "max_output_tokens": 32000,
+ "timeout_s": 600,
+ "retry": {
+  "on": "HTTP 429, HTTP 5xx and connection errors",
+  "at_most": 2,
+  "wait_s": [
+   5,
+   20
+  ]
+ },
+ "usd_per_million_tokens": {
+  "input": "8",
+  "output": "40"
+ }
+}

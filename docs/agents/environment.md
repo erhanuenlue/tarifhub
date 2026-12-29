@@ -60,6 +60,10 @@ are in `change-analyst.md`.
   `TARIFHUB_ANALYST_SECOND_CHECK` (`enforced`, `shadow` or `baseline`; unset, the route's mode in `second_check.json`, which is
   `enforced` for both routes; any other value refuses the run), and the key `OPENAI_API_KEY`. Without the key the check stays in
   force and only code-confirmed facts are shown. The commentary test suite deletes the variable too.
+- The third check of the agent's answer, on the position asked about (`tools/commentary_rag/position_check.py`, added 2026-12-29):
+  `TARIFHUB_ANALYST_POSITION_CHECK` (`enforced`, `shadow` or `baseline`; unset, the route's mode in `position_check.json`, which is
+  `baseline` for both routes, so it is off; any other value refuses the run), and the key `OPENAI_API_KEY`. The commentary test suite deletes the
+  variable too.
 - Second judge, the measurement (`tools/commentary_rag/judge_runs.py`, `judge_v0.py`, added 2026-12-16): `OPENAI_API_KEY` and
   `GEMINI_API_KEY`, named in `tools/commentary_rag/judge_v2.json`. The product never calls the Google variants.
 - Tests only: `PLAYWRIGHT_MOCK_ANALYST_PORT` (`apps/tarifguard/playwright.config.ts`), the `ANALYST_E2E_*` names

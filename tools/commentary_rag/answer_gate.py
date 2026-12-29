@@ -14,6 +14,12 @@ names: ``enforced`` shows a statement of the judges' path only with a usable «b
 judge. It can only withhold. ``gate`` has no default for it: a caller that names no mode gets no
 answer.
 
+Beside it, at the same time and over the same statements, runs the third check (``position_check``):
+does the statement apply to the asked position? It can only withhold too, and it is off until a route
+switches it on. Where both withhold a statement, the reader sees the second check's reason. It comes
+in behind everything the gate withholds without it, the attribution included, so nothing comes back
+because of it; then the attribution reads once more what is still shown.
+
 Last, over what is left and in the order a reader sees it, the attribution (``attribution``, issue
 #192): an explanation stands only beside the position its section is about. It runs in every mode.
 
@@ -37,6 +43,7 @@ from __future__ import annotations
 import os
 import re
 from collections.abc import Mapping, Sequence
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import attribution
@@ -44,6 +51,7 @@ import brief_confirmation
 import claim_verifier
 import number_guard
 import number_guard as reading  # the words of a reason: never swapped for another guard to measure
+import position_check
 import product_evidence
 import second_check
 
@@ -320,13 +328,15 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
     editions: Sequence[str],
     earlier: str | None,
     second: second_check.SecondCheck,
+    third: position_check.PositionCheck = position_check.BASELINE,
     judges: Sequence[claim_verifier.Judge] = (),
     off_reason: str | None = None,
     policy: str = "strict",
 ) -> Gated:
     """Run every check on ``answer`` and release only its confirmed claims. ``anchors`` are the
     positions' places in the official documents, ``editions`` the ones the question is about, and
-    ``second`` is the second check in its mode (``second_check.BASELINE``: none)."""
+    ``second`` is the second check in its mode (``second_check.BASELINE``: none), ``third`` the one on
+    the asked position: off unless the caller names it."""
     claims = list((answer or {}).get("claims") or [])
     read = [
         brief_confirmation.confirm(
@@ -433,16 +443,16 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
         }
         for n in range(len((answer or {}).get("missing_evidence") or []))
     ]
-    again = second.read(answer, [*rows, *gaps], passages)
-    rows = [_after(row, again) for row in rows]
-    foreign = attribution.withheld(claims, rows, positions, records)
-    rows = [_attributed(row, foreign.get(row["index"])) for row in rows]
+    again, tied = _both(second, third, answer, [*rows, *gaps], passages, positions, records)
+    rows = _in_place(claims, [_after(row, again) for row in rows], positions, records)
+    if tied.withheld:  # behind the gate without it: what that one withholds stays withheld
+        rows = _in_place(claims, [_tied(row, tied) for row in rows], positions, records)
     rows = [
         row | dict(zip(("reason", "basis"), _worded(row, claims, rows, checked, positions, records, guards), strict=True))
         for row in rows
     ]
     shown = [c for c in shown if rows[c["index"]]["released"]]
-    public = _public(checked, rows, len(gaps), off, again)
+    public = _public(checked, rows, len(gaps), off, again, tied)
     public["checks"] = product_evidence.position_checks(shown, positions, records, supplied)
     return Gated(
         answer=None if answer is None else {"claims": shown},
@@ -452,8 +462,41 @@ def gate(  # noqa: PLR0913 - one answer and everything it is checked against, by
             "verification": checked,
             "gate": {"versions": versions, "statements": [*rows, *gaps]},
             "second_check": again.protocol,
+            "position_check": tied.protocol,
         },
     )
+
+
+def _both(  # noqa: PLR0913 - the two checks and what each of them reads
+    second: second_check.SecondCheck,
+    third: position_check.PositionCheck,
+    answer: Mapping | None,
+    rows: Sequence[Mapping],
+    passages: Mapping[str, Mapping],
+    positions: Sequence[Mapping],
+    records: Mapping[str, Mapping],
+) -> tuple[second_check.Outcome, position_check.Outcome]:
+    """The second and the third check over the same decisions, side by side: neither learns what the other says, and the
+    answer waits for the slower one only."""
+    if third.mode == "baseline":
+        return second.read(answer, rows, passages), third.read(answer, rows, positions, records)
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        tied = pool.submit(third.read, answer, rows, positions, records)
+        return second.read(answer, rows, passages), tied.result()
+
+
+def _tied(row: dict, tied: position_check.Outcome) -> dict:
+    """A row with the third check's decision on it: only a released one can change, and only to one that is not. What the
+    second check withheld keeps its reason."""
+    if not row["released"] or (row["where"], row["index"]) not in tied.withheld:
+        return row
+    return row | {
+        "mark": "unconfirmed",
+        "released": False,
+        "confirmed_by": None,
+        "cause": position_check.UNCONFIRMED,
+        "reason": position_check.REASONS[position_check.UNCONFIRMED],
+    }
 
 
 def _after(row: dict, again: second_check.Outcome) -> dict:
@@ -473,6 +516,15 @@ def _after(row: dict, again: second_check.Outcome) -> dict:
         "cause": cause,
         "reason": reason,
     }
+
+
+def _in_place(
+    claims: Sequence[Mapping], rows: Sequence[dict], positions: Sequence[Mapping], records: Mapping[str, Mapping]
+) -> list[dict]:
+    """The rows with the attribution's decision over what is still shown. It only withholds; a row withheld before keeps
+    its cause."""
+    foreign = attribution.withheld(claims, rows, positions, records)
+    return [_attributed(row, foreign.get(row["index"]) if row["released"] else None) for row in rows]
 
 
 def _attributed(row: dict, held: attribution.Held | None) -> dict:
@@ -699,12 +751,13 @@ def _notice(
     )
 
 
-def _public(
+def _public(  # noqa: PLR0913 - the counts, and each check's own part
     checked: Mapping,
     rows: Sequence[Mapping],
     gaps: int,
     off: str | None,
     again: second_check.Outcome,
+    tied: position_check.Outcome,
 ) -> dict:
     """The verification as the response carries it: counts, names, marks and plain reasons."""
     source = checked["source_check"]
@@ -737,4 +790,5 @@ def _public(
             "versions": source["versions"],
         },
         "second_check": again.public,
+        **({"position_check": tied.public} if tied.public else {}),  # only where it decides
     }
