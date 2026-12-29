@@ -9,7 +9,7 @@
 | Material | 106 passages of nine editions of the BAG commentary, ranked by the product's own search, unchanged |
 | Unit | One question: how many passages must be read, from the top, until everything needed is there; more than 30 counts as 30 |
 | Questions | 59 of 60 count; Erhan alone judged which sentences an answer needs |
-| Rule | [rule.md](2026-12-29-context-search/rule.md), with the SHA-256 of every file that decides a number; last changed in commit `5d69927b`, on GitHub before the questions were in the repository |
+| Rule | [rule.md](2026-12-29-context-search/rule.md), with the SHA-256 of every file that decides a number; last changed in commit `5d69927b`, on GitHub before the questions were in the repository. The commits named on this page are those of pull request #294; main holds them as one |
 | Run | Once, on 29 December 2026, 08:41 to 08:42; every ranking is [stored](2026-12-29-context-search/rankings.json), every number counted from it ([score.py](2026-12-29-context-search/score.py), [results.json](2026-12-29-context-search/results.json)) |
 | Page and programs | [experiments/context-search](../../experiments/context-search/README.md) |
 
