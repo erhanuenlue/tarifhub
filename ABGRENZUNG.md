@@ -75,12 +75,12 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 | `docs/` | erweitert | 1261 | 4 | 2 | 1255 | 1294305 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
 | `experiments/` | neu | 87 | 0 | 0 | 87 | 35001 | 0 | Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung; ein zweiter Versuch misst die Suche mit einer Kontextzeile |
 | `notebooks/` | neu | 175 | 0 | 0 | 175 | 122662 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
-| `praesentation/` | neu | 18 | 0 | 0 | 18 | 7646 | 0 |  |
+| `praesentation/` | neu | 18 | 0 | 0 | 18 | 10433 | 0 |  |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 157 | 113 | 31 | 13 | 6725 | 238 | Dienste der Plattform |
 | `tools/` | erweitert | 435 | 2 | 3 | 430 | 279236 | 3 | Werkzeuge; darin der Change Analyst |
 | Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 682 | 146 |  |
-| **Summe** | | 2484 | 173 | 84 | 2227 | 1899779 | 1649 | |
+| **Summe** | | 2484 | 173 | 84 | 2227 | 1902566 | 1649 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
