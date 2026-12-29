@@ -451,7 +451,7 @@ Evidence and working pages:
 - [Change Analyst: start, routes, checks](../agents/change-analyst.md)
 - [CAS AI Engineering: the steps of the project work](../agents/cas-ai-engineering.md)
 
-Code and data named here: [`tools/commentary_rag/`](../../tools/commentary_rag/) with its [`README.md`](../../README.md), [`services/ingestion/src/tarifhub_ingest/ingestion/`](../../services/ingestion/src/tarifhub_ingest/ingestion/), [`apps/tarifguard/`](../../apps/tarifguard/), [`data/manifests/`](../../data/manifests/), [`notebooks/ai-pipeline/README.md`](../../notebooks/ai-pipeline/README.md), [`notebooks/z6-change-analyst/README.md`](../../notebooks/z6-change-analyst/README.md) and [`ABGRENZUNG.md`](../../ABGRENZUNG.md).
+Code and data named here: [`tools/commentary_rag/`](../../tools/commentary_rag/) with its [`README.md`](../../tools/commentary_rag/README.md), [`services/ingestion/src/tarifhub_ingest/ingestion/`](../../services/ingestion/src/tarifhub_ingest/ingestion/), [`apps/tarifguard/`](../../apps/tarifguard/), [`data/manifests/`](../../data/manifests/), [`notebooks/ai-pipeline/README.md`](../../notebooks/ai-pipeline/README.md), [`notebooks/z6-change-analyst/README.md`](../../notebooks/z6-change-analyst/README.md) and [`ABGRENZUNG.md`](../../ABGRENZUNG.md).
 
 <!-- page-navigation-end:start -->
 
