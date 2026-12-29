@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import subprocess
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
@@ -397,12 +398,86 @@ def test_the_shared_lock_is_taken_for_ten_answers_and_then_free_for_twenty_secon
         ("taken", 440.0), ("free", 500.0)]  # fmt: skip
 
 
-def test_a_block_ends_after_ten_minutes_at_the_latest_and_between_two_answers() -> None:
+def test_no_answer_begins_after_ten_minutes_and_one_that_has_begun_runs_to_its_end() -> None:
     assert _blocks([150.0] * 5) == [
         ("taken", 0.0), ("free", 600.0), ("wait", 20.0), ("taken", 620.0), ("free", 770.0)]  # fmt: skip
-    assert _blocks([10.0, 290.0, 10.0])[1] == ("free", 310.0)  # another one like the longest just fits
-    assert _blocks([10.0, 310.0, 10.0])[1] == ("free", 320.0)  # another one like the longest would not
-    assert _blocks([900.0, 10.0])[1] == ("free", 900.0)  # one long answer is never cut
+    assert _blocks([590.0, 300.0, 10.0])[1] == ("free", 890.0)
+    assert _blocks([900.0, 10.0])[1] == ("free", 900.0)
+
+
+def test_nobody_waits_for_ollama_while_holding_the_shared_lock(tmp_path: Path) -> None:
+    shared, seen = _Shared(), []
+    blocks = zm.Blocks(shared.take, shared.clock, shared.sleep)
+
+    def look() -> list[str]:
+        seen.append(blocks._held is None)
+        return ["python 7"]
+
+    turn = zm.Turn(tmp_path, look=look, wait=lambda: seen.append(blocks._held is None), release=blocks.release)
+    for _ in range(11):
+        turn.ready()
+        with blocks():
+            shared.now += 90.0  # seven answers fill ten minutes: the look falls inside the second block
+        turn.used()
+    assert seen == [True, True, True] and blocks._held is not None
+    assert [k for k, _ in shared.log] == ["taken", "free", "wait", "taken", "free", "wait", "taken"]
+
+
+OTHER_SESSION = """
+import fcntl, sys, time
+from pathlib import Path
+lock, folder = Path(sys.argv[1]), Path(sys.argv[2])
+with lock.open("w") as held:
+    (folder / "waits").write_text("")
+    fcntl.flock(held, fcntl.LOCK_EX)
+    (folder / "had-it").write_text("")
+    time.sleep(0.2)
+"""
+
+
+@contextlib.contextmanager
+def another_session(tmp_path: Path, monkeypatch):
+    """A real shared lock in a temporary file, blocks of three with a pause of one second, and another
+    process that waits for the lock from the first question on: ``seen`` says at each question
+    whether it had it already."""
+
+    lock, seen, started = tmp_path / "shared.lock", [], []
+    monkeypatch.setattr(zm, "SHARED_LOCK", lock)
+    monkeypatch.setattr(zm, "BLOCK_ANSWERS", 3)
+    monkeypatch.setattr(zm, "BLOCK_PAUSE_S", 1.0)
+
+    def at_a_question() -> None:
+        if not started:
+            started.append(subprocess.Popen([sys.executable, "-c", OTHER_SESSION, str(lock), str(tmp_path)]))
+            while not (tmp_path / "waits").exists():
+                time.sleep(0.01)
+            time.sleep(0.1)  # it stands at the lock now
+        seen.append((tmp_path / "had-it").exists())
+
+    yield at_a_question, seen
+    assert started[0].wait(10) == 0
+
+
+def test_a_block_runs_through_and_another_process_gets_the_lock_in_the_pause(tmp_path: Path, monkeypatch) -> None:
+    with another_session(tmp_path, monkeypatch) as (at_a_question, seen):
+
+        class Slow(Provider):
+            """The local model, with the other process at the lock."""
+
+            def handle_request(self, request):
+                """One reply."""
+                if json.loads(request.content)["options"]["num_predict"] != 1:
+                    at_a_question()
+                return super().handle_request(request)
+
+        writer = _writer(tmp_path, Slow(), 5, zm.LOCAL, lock=zm.Blocks())
+        writer.ledger.keep({"kind": "outage", "answer": "", "rows": []})  # so that the short call runs too
+        done = writer.run()
+    assert set(done.values()) == {zm.ANSWER} and len(done) == 5
+    # the short call and two answers are the first block; then the other process, then the rest
+    assert seen == [False, False, False, True, True, True]
+    with zm.heavy():  # and the lock is free at the end
+        pass
 
 
 def test_a_run_in_blocks_writes_every_answer_once_and_frees_the_lock_after_an_error(tmp_path: Path) -> None:

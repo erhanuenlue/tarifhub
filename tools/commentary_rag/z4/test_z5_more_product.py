@@ -19,6 +19,7 @@ import second_check
 import section_reader
 import z5_more as zm
 import z5_more_product as zp
+from test_z5_more import another_session
 
 PASSAGE = "2026-07-01/p3/s2.1/3"
 SELECTIONS = [{"id": f"p{n:02d}", "route": "local", "positions": ["1234.00"], "designation": "Erfunden"} for n in (1, 2, 3)]
@@ -104,6 +105,21 @@ def test_a_probe_takes_no_position_of_the_measurement(tmp_path: Path, monkeypatc
         (tmp_path / name).write_text('[{"id": "p01", "route": "local", "reserve": false, "positions": ["1234.00"]}]')
     assert zp.main(["ask", "--route", "local", "--probe", "1234.00"]) == 2
     assert "part of the measurement" in capsys.readouterr().out
+
+
+def test_the_questions_to_the_local_product_share_a_block_and_leave_the_pause_to_others(tmp_path: Path, monkeypatch) -> None:
+    chosen = [{**SELECTIONS[0], "id": f"p{n:02d}"} for n in range(1, 6)]
+    with another_session(tmp_path, monkeypatch) as (at_a_question, seen):
+
+        def one(selection):
+            at_a_question()
+            return _run(_protocol({}))
+
+        blocks = zm.Blocks()
+        zp.ask(chosen, one, tmp_path / "product", lock=blocks, say=lambda *a, **k: None)
+        blocks.release()
+    assert seen == [False, False, False, True, True]
+    assert set(zp.results(tmp_path / "product", chosen)) == {s["id"] for s in chosen}
 
 
 def test_a_run_that_is_not_finished_gives_no_results(tmp_path: Path) -> None:

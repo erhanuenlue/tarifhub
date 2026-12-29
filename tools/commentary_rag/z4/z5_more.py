@@ -109,6 +109,7 @@ FIRST, FIRST_OUT = 20, 2  # two of a generator's first 20 stop it
 MOST_OUT = 0.05  # more than this share at the end: find the cause
 REJECTED = (400, 401, 403, 404, 422)  # the request itself is refused: an error of this command
 ROUNDS = 10  # after so many questions, look who else asks Ollama
+SHARED_LOCK = Path("/tmp/tarifhub-schwere-laeufe.lock")
 BLOCK_ANSWERS, BLOCK_S, BLOCK_PAUSE_S = 10, 600.0, 20.0  # the shared lock (the author, 29 December 2026)
 
 
@@ -343,16 +344,16 @@ def pending_stop(rows: Sequence[Mapping], wanted: Sequence[Asked], supplied: Map
 def heavy() -> Iterator[None]:
     """The lock all sessions share for heavy local work, held for one question."""
 
-    with open("/tmp/tarifhub-schwere-laeufe.lock", "w") as held:
+    with SHARED_LOCK.open("w") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
         yield
 
 
 class Blocks:
-    """The same lock taken for a block of answers: at most ten in a row and at most ten minutes, then
-    it is free for twenty seconds, so that a waiting run of another session gets its turn. A block ends
-    between two answers: before one that, taking as long as the longest of the block, would pass the
-    ten minutes."""
+    """The same lock taken once for a block of answers: at most ten in a row, and none begins after ten
+    minutes. Then it is free for twenty seconds, so that a waiting run of another session gets its
+    turn. An answer that has begun runs to its end. Inside a block nothing takes the lock again: on a
+    new file handle this process would wait for itself for ever."""
 
     def __init__(self, take: Callable = heavy, clock: Callable[[], float] = time.monotonic,
                  sleep: Callable[[float], None] = time.sleep) -> None:  # fmt: skip
@@ -362,20 +363,23 @@ class Blocks:
     @contextlib.contextmanager
     def __call__(self) -> Iterator[None]:
         """One answer of the block."""
+        if self._held is not None and self._over():
+            self.release()
         if self._held is None:
             if self._free_since is not None:
                 self._sleep(max(0.0, BLOCK_PAUSE_S - (self._clock() - self._free_since)))
             held = self._take()
             held.__enter__()
-            self._held, self._began, self._written, self._longest = held, self._clock(), 0, 0.0
-        started = self._clock()
+            self._held, self._began, self._written = held, self._clock(), 0
         try:
             yield
         finally:
-            now = self._clock()
-            self._written, self._longest = self._written + 1, max(self._longest, now - started)
-            if self._written >= BLOCK_ANSWERS or now - self._began + self._longest > BLOCK_S:
+            self._written += 1
+            if self._over():
                 self.release()
+
+    def _over(self) -> bool:
+        return self._written >= BLOCK_ANSWERS or self._clock() - self._began >= BLOCK_S
 
     def release(self) -> None:
         """Ends the block, if there is one."""
@@ -415,13 +419,17 @@ def wait_until_free(
 
 class Turn:
     """This session's turn at the local model: free for six minutes before the first request, one
-    look after every ten questions."""
+    look after every ten questions. ``release`` gives the shared lock back before a look: whoever is
+    at Ollama may need it to finish, so nobody waits here while holding it."""
 
-    def __init__(self, folder: Path, look=others, wait=wait_until_free) -> None:
+    def __init__(self, folder: Path, look=others, wait=wait_until_free, release: Callable = lambda: None) -> None:
         self._mark, self._look, self._wait, self._asked = folder / "ollama-last-used", look, wait, 0
+        self._release = release
 
     def ready(self) -> None:
         """Before a question."""
+        if self._asked % ROUNDS == 0:
+            self._release()
         recent = self._mark.exists() and time.time() - self._mark.stat().st_mtime < 600
         if (self._asked == 0 and not recent) or (self._asked % ROUNDS == 0 and self._look()):
             self._wait()
@@ -677,8 +685,15 @@ class Writer:
         return True
 
     def run(self) -> dict[str, str]:
-        """Every question that is not finished, the ones without a reply once more at the end."""
+        """Every question that is not finished, the ones without a reply once more at the end. The
+        shared lock is free when it returns, however it ends."""
 
+        try:
+            return self._run()
+        finally:
+            getattr(self.lock, "release", lambda: None)()
+
+    def _run(self) -> dict[str, str]:
         ends = None if self.minutes is None else time.monotonic() + 60 * self.minutes
         self._outage()  # five in a row whose end an earlier process did not live to note
         if not self.ping():
@@ -771,7 +786,7 @@ def _live(name: str, ledger: str, wanted: Sequence[Asked], listed: Mapping, minu
     return Writer(
         name=name, wanted=wanted, kept=ranking(), listed=listed, ledger=Ledger(ledger),
         inner=httpx.HTTPTransport(), api_key="none" if local else key,
-        turn=Turn(RUN, wait=lambda: (blocks.release(), wait_until_free())) if local else None,
+        turn=Turn(RUN, release=blocks.release) if local else None,
         lock=blocks if local else contextlib.nullcontext, minutes=minutes,
     )  # fmt: skip
 

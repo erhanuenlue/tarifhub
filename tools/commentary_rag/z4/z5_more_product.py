@@ -202,7 +202,7 @@ def ask(  # noqa: PLR0913 - what is asked, whom, where it is kept and whose turn
             if begun.is_file() and runs is not None:
                 kept = recovered(selection, folder, runs, begun.read_text(encoding="utf-8").strip())
             if kept is None:
-                if turn:
+                if turn:  # the look at Ollama, and the wait, before the shared lock is taken
                     turn.ready()
                 folder.mkdir(parents=True, exist_ok=True)
                 begun.write_text(zm.zr._now() + "\n", encoding="utf-8")
@@ -567,13 +567,16 @@ def _ask(args: argparse.Namespace) -> None:
     with zm.heavy():  # the API loads e5 beside its start; the first question waits for it
         started = api(args.route, runs)
         client, pid = started.__enter__()
+    blocks = zm.Blocks()  # taken once for several questions; the start above has given the lock back
     try:
-        look, blocks = functools.partial(zm.others, [pid]), zm.Blocks()
-        turn = zm.Turn(zm.RUN, look=look, wait=lambda: (blocks.release(), zm.wait_until_free(look))) if local else None
+        look = functools.partial(zm.others, [pid])
+        turn = zm.Turn(zm.RUN, look=look, wait=functools.partial(zm.wait_until_free, look),
+                       release=blocks.release) if local else None  # fmt: skip
         one = functools.partial(_asked, client, comparison(client), runs)
         ask(chosen, one, folder, runs=runs, turn=turn, lock=blocks if local or args.probe else contextlib.nullcontext,
             minutes=args.minutes)  # fmt: skip
     finally:
+        blocks.release()
         started.__exit__(None, None, None)
     if args.probe:
         _show_probe(tries(folder, f"probe-{args.route}")[-1])
