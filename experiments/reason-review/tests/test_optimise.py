@@ -182,9 +182,11 @@ def test_a_search_under_another_call_starts_with_nothing_of_this_one(folder, mon
     before = len(send.asked)
     with pytest.raises(freeze.Refused, match="readings.jsonl holds answers of another call"):
         optimise.read("ANWEISUNG", LEARN[0], send)
-    with pytest.raises(freeze.Refused, match="writer.jsonl holds answers of another call"):
-        optimise.propose("ANWEISUNG", [], send)
     with pytest.raises(freeze.Refused, match="holds answers of another call"):
+        optimise.propose("ANWEISUNG", [], send)
+    (optimise.FOLDER / "readings.jsonl").unlink()  # the writer's book alone is refused as well
+    optimise._book.cache_clear()
+    with pytest.raises(freeze.Refused, match="writer.jsonl holds answers of another call"):
         optimise.check_books()
     assert len(send.asked) == before
 

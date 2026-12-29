@@ -66,5 +66,23 @@
   },
   "result": "codex-recheck-a3.txt",
   "log_sha256": "dd118c1f26f8dc9b412a5af5684f94453ef02484df01f5c39ed4ff2694913ae8"
+ },
+ {
+  "run": "recheck of the repaired model call",
+  "base": "fbfdb0d113ef63f39a4f79c064e0a277642e0af2",
+  "head": "7862ab35771b4b74738c8dd4109c3086afcd61c0",
+  "model": "gpt-6.3-astra",
+  "effort": "ultra",
+  "version": "codex-cli 0.180.0",
+  "sandbox": "read-only",
+  "start": "2026-12-29T01:32:55+01:00",
+  "end": "2026-12-29T01:40:38+01:00",
+  "findings": {
+   "P1": 4,
+   "P2": 1
+  },
+  "result": "codex-recheck-repair.txt",
+  "log_sha256": "b77db7e0985a4caa1e1c6ccae16b7735e2ca4cd752c52f8416c3985f6bfdf17e",
+  "note": "In the result the path of the reviewer's checkout is shortened to the repository. All five findings were corrected, each with a test that failed first; they were not rechecked again."
  }
 ]

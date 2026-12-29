@@ -107,12 +107,12 @@ def test_a_stored_answer_of_another_call_is_refused(tmp_path, monkeypatch):
     go("S", tmp_path, Sender())
     assert {r["call"] for r in records(tmp_path) if "raw" in r} == {freeze.sha256(str(freeze.CALL.relative_to(config.REPO)))}
     monkeypatch.setattr(freeze, "CALL", config.INSTRUCTIONS["hand"])  # the call changed after the first answer
-    with pytest.raises(freeze.Refused, match="or to another call"):
+    with pytest.raises(freeze.Refused, match="another call"):
         go("S", tmp_path, Sender())
     monkeypatch.setattr(freeze, "CALL", config.CASES)
     lines = [json.loads(line) for line in (tmp_path / "S.jsonl").read_text().splitlines()]
     (tmp_path / "S.jsonl").write_text("".join(json.dumps({k: v for k, v in line.items() if k != "call"}) + "\n" for line in lines))
-    with pytest.raises(freeze.Refused, match="or to another call"):  # an answer of the time before the repair
+    with pytest.raises(freeze.Refused, match="another call"):  # an answer of the time before the repair
         go("S", tmp_path, Sender())
 
 

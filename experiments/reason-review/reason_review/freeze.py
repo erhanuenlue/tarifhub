@@ -86,6 +86,11 @@ def commit() -> str:
     return git("rev-parse", "HEAD").stdout.strip()
 
 
+def call() -> str:
+    """The SHA-256 of call-v2.md: every stored answer carries it, and none made under another call is used."""
+    return sha256(str(CALL.relative_to(config.REPO)))
+
+
 def check() -> None:
     """Refuse while a frozen file differs, the judgement is missing or did not come in alone, the repaired call did not
     come in alone and before every stored answer, or the tree is dirty."""
@@ -112,8 +117,8 @@ def check() -> None:
         raise Refused("call-v2.md differs from the commit that brought it in")
     if files_of(came) != [call]:
         raise Refused("the commit that brought call-v2.md in changed other files too")
-    held = git("ls-tree", "-r", "--name-only", came, "--", stored)
-    if held.returncode or held.stdout.strip():  # the call may change only while no answer exists; this commit is its last change
+    held = git("log", "--full-history", "--format=%H", came, "--", stored)
+    if held.returncode or held.stdout.strip():  # no commit up to this one ever held an answer, also none that was taken away again
         raise Refused("call-v2.md came in after an answer was stored")
     status = git("status", "--porcelain", "--untracked-files=all", "--no-renames")
     dirty = [line[3:] for line in status.stdout.splitlines() if not line[3:].strip('"').startswith(stored)]

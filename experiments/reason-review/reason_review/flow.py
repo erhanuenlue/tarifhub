@@ -33,6 +33,7 @@ class Case(TypedDict, total=False):
     round: int  # 1, or 2 for the second reading
     tries: int  # unreadable answers of the reader in this round
     answer: dict  # the reader's last answer, as it came
+    answers: Annotated[list, operator.add]  # every answer of a model, whole and as it came; never shown and never traced
     marked: list | None  # sentences the reader calls a reason; None while its answer cannot be read
     rows: list  # the reader's answer per sentence, with the positions code found
     verdicts: Annotated[list, operator.add]  # one per answer of the critic
@@ -72,12 +73,13 @@ def result(case: Case) -> dict:
 def build(ask: Callable[..., dict], saver):
     """``ask(role, model, text, schema, change_id, seed, at)`` answers one request; ``at`` says where in the run it stands."""
 
-    def call(role: str, model: str, text: str, schema: dict, case: Case, at: dict) -> tuple[dict, dict]:
+    def call(role: str, model: str, text: str, schema: dict, case: Case, at: dict) -> tuple[dict, dict, dict]:
+        """The answer, what the page shows of the call, and the answer whole with its place in the run."""
         switches = case["switches"]
         full = {"role": role, "pass": switches["pass"], **at}
         answer = ask(role, config.MODELS[model], text, schema, case["change"], seed(switches, at["attempt"]), full)
         kept = ("model", "seconds", "waited_s", "input_tokens", "output_tokens", "cost_usd", "stop")
-        return answer, full | {key: answer[key] for key in kept}
+        return answer, full | {key: answer[key] for key in kept}, full | answer
 
     def reader(case: Case) -> dict:
         again = case.get("marked") is not None  # a readable reading lies behind us, so this is the second one
@@ -90,8 +92,8 @@ def build(ask: Callable[..., dict], saver):
         name = "Leser" if round_ == 1 else "Leser (zweiter Blick)"
         with _step(name, "invoke_agent", case, gen_ai__agent__name=name):
             schema = request.reader_schema(cases.sids(case["change"]))
-            answer, record = call("reader", case["switches"]["reader"], text, schema, case, {"round": round_, "attempt": attempt})
-        return {"round": round_, "answer": answer, "marked": None, "calls": [record], "path": [_at("reader")]}
+            answer, record, whole = call("reader", case["switches"]["reader"], text, schema, case, {"round": round_, "attempt": attempt})
+        return {"round": round_, "answer": answer, "answers": [whole], "marked": None, "calls": [record], "path": [_at("reader")]}
 
     def code(case: Case) -> dict:
         with _step("Satznummern prüfen", "execute_tool", case, gen_ai__tool__name="Satznummern prüfen"):
@@ -112,10 +114,10 @@ def build(ask: Callable[..., dict], saver):
         text = request.critic_text(config.instruction("critic"), case["change"], sid, switches["code_line"])
         with _step("Gegenleser", "invoke_agent", case, gen_ai__agent__name="Gegenleser", reason_review__sentence=sid):
             at = {"round": case["round"], "attempt": attempt, "sid": sid}
-            answer, record = call("critic", switches["critic"], text, request.CRITIC_SCHEMA, case, at)
+            answer, record, whole = call("critic", switches["critic"], text, request.CRITIC_SCHEMA, case, at)
         read, problem = request.read_critic(answer)
         verdict = {"sid": sid, "round": case["round"], "attempt": attempt, **(read or {"urteil": "unlesbar"})}
-        return {"verdicts": [verdict], "calls": [record], "path": [_at("critic", sid=sid, problem=problem)]}
+        return {"verdicts": [verdict], "answers": [whole], "calls": [record], "path": [_at("critic", sid=sid, problem=problem)]}
 
     def person(case: Case) -> dict:
         decision = interrupt({"change": case["change"], **result(case)})

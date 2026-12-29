@@ -65,8 +65,26 @@ def abort(error: Exception) -> None:
     os._exit(3)
 
 
+def call() -> str:
+    return freeze.call()
+
+
+def log_dir() -> Path:
+    """Where GEPA keeps its own state, from which it goes on after a stop: a folder per call, so that a search never goes on
+    from the state of a search under another call."""
+    return config.RUNS / f"gepa-{call()[:12]}"
+
+
+def check_books() -> None:
+    """Refuse stored answers of the search that were made under another call, or before answers carried their call."""
+    for book in ("readings", "writer"):
+        if any(record.get("call") != call() for record in _book(str(FOLDER / f"{book}.jsonl")).values()):
+            raise freeze.Refused(f"{book}.jsonl holds answers of another call: a search starts with none of them")
+
+
 def _stored(book: str, at: dict, model: str, text: str, schema: dict, change_id: str | None, seed: int, send: Callable) -> dict:
     key = hashlib.sha256(json.dumps([text, seed]).encode()).hexdigest()
+    check_books()
     found = _book(str(FOLDER / f"{book}.jsonl"))
     if key not in found:
         FOLDER.mkdir(parents=True, exist_ok=True)
@@ -75,7 +93,7 @@ def _stored(book: str, at: dict, model: str, text: str, schema: dict, change_id:
         except Exception as error:  # no answer came, or the request was refused
             abort(error)
             raise
-        found[key] = at | {"request_sha256": key} | answer
+        found[key] = at | {"request_sha256": key, "call": call()} | answer
         with (FOLDER / f"{book}.jsonl").open("a", encoding="utf-8") as file:
             file.write(json.dumps(found[key], ensure_ascii=False) + "\n")
     return found[key]
@@ -257,7 +275,11 @@ def main() -> None:
     if len(train) < NEEDED["learn"] or len(select) < NEEDED["select"]:
         raise SystemExit(f"NOT RUN: {len(train)} judged changes in learn, {len(select)} in select, needed {NEEDED}")
     with freeze.alone(FOLDER):
-        found = search(train, select, config.RUNS / "gepa")
+        try:
+            check_books()
+        except freeze.Refused as why:
+            raise SystemExit(f"REFUSED: {why}") from None
+        found = search(train, select, log_dir())
     (FOLDER / "candidates.json").write_text(json.dumps(found, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     best = found["candidates"][found["winner"]]
     if found["winner"]:

@@ -31,7 +31,7 @@ search started again, and before any arm read an untouched change.
 
 - `readings.jsonl`: every answer of the small reader, one line each. Only changes of the groups learn and select.
 - `writer.jsonl`: every answer of the writer of new instructions (`claude-opus-5-6`). It saw changes of the group learn only.
-- `gepa.log`: what the search printed.
+- `gepa.log`: what the search printed. In its last line the path of a local folder is shortened to `~`.
 
 The instructions are numbered here in the order in which the writer returned them, 0 being the one written by hand. GEPA's own
 numbers in the log differ, because it does not keep every instruction. The old call kept the text of an answer only (`raw`), not

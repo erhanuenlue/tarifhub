@@ -63,7 +63,7 @@ def source(arm: str, at: dict) -> str:
 
 def asker(arm: str, answers: Answers, send=models.send, errors: list | None = None):
     """``errors`` holds the first error of the run: after it nothing more is sent, also not by a case already under way."""
-    commit, call = freeze.commit(), freeze.sha256(str(freeze.CALL.relative_to(config.REPO)))
+    commit, call = freeze.commit(), freeze.call()
 
     def ask(role, model, text, schema, change_id, seed, at) -> dict:
         origin = source(arm, at)
@@ -94,6 +94,8 @@ def run(arm: str, folder: Path, send=models.send, say=print) -> None:
 def _run(arm: str, answers: Answers, send, say) -> None:
     given = ARMS[arm]
     freeze.check()
+    if strangers := sorted({key[0] for key, record in answers.found.items() if record.get("call") != freeze.call()}):
+        raise freeze.Refused(f"stored answers of {', '.join(strangers)} belong to another call")  # of any arm, borrowed or not
     if given.get("instruction") == "gepa":
         optimise.check_winner()
     answers.folder.mkdir(parents=True, exist_ok=True)
