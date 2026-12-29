@@ -139,7 +139,7 @@ models, each for its own work:
 | Work | Model without a setting | Settings of the request |
 |---|---|---|
 | the agent, «Modell ordnet» and the comparison page | `qwen3.5:9b-q4_K_M` | `think` false, at most 8192 output tokens, temperature 0, seed 0 |
-| the section reading of an import | `qwen3:4b-instruct-2507-q4_K_M` | `think` not sent, temperature 0, seed 0 |
+| the section reading of an import | `qwen3:4b-instruct-2507-q4_K_M` | `/api/generate`, `think` false, at most 4096 output tokens, temperature 0, seed 0 |
 
 - `TARIFHUB_ANALYST_AGENT_MODEL` changes the first line alone.
 - `TARIFHUB_ANALYST_LOCAL_MODEL` changes both lines. It then also changes the section reader, whose name is part of the comparison key: an

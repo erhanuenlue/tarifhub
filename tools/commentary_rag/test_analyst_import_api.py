@@ -132,14 +132,14 @@ def test_the_section_reader_keeps_its_model_because_the_approvals_hang_on_its_na
 
     def ollama(request: httpx.Request) -> httpx.Response:
         asked.append(json.loads(request.content))
-        return httpx.Response(200, json={"message": {"content": "{}"}, "prompt_eval_count": 9})
+        return httpx.Response(200, json={"response": "{}", "prompt_eval_count": 9})
 
     reader = REAL_READER()
     reader._client = httpx.Client(transport=httpx.MockTransport(ollama))
     reader("Abschnitt")
     (request,) = asked
-    assert request["model"] == local_provider.DEFAULT_MODEL and "think" not in request
-    assert request["options"] == {"temperature": 0, "seed": 0, "num_ctx": 16384}
+    assert request["model"] == local_provider.DEFAULT_MODEL and request["think"] is False
+    assert request["options"] == {"temperature": 0, "seed": 0, "num_ctx": 16384, "num_predict": 4096}
 
 
 def test_a_fresh_import_s_key_is_the_one_of_before_the_agent_s_switch(api, monkeypatch):

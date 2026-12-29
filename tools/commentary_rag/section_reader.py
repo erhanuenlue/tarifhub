@@ -626,6 +626,10 @@ SCHEMA = {
     },
     "required": ["zuordnungen"],
 }
+# The names in alphabetical order, as Ollama 0.40.10 hands a schema of /api/chat to the model. /api/generate
+# hands it on as it comes, so without this the model would write each entry in another order than before.
+_FORMAT = json.loads(json.dumps(SCHEMA, sort_keys=True))
+NUM_PREDICT = 4096  # output tokens; a reading of the 2026 commentaries takes fewer than 200
 
 _INSTRUCTIONS = (
     "Du liest einen Abschnitt aus dem Kommentar des BAG zu den Änderungen der Analysenliste. "
@@ -799,9 +803,12 @@ def parse(
 
 
 class OllamaReader:
-    """The local model behind the reading: Ollama's chat API with the answer's JSON schema,
-    temperature 0 and a fixed seed. A prompt that does not fit the context is an error, never
-    truncated."""
+    """The local model behind the reading: Ollama's /api/generate with the answer's JSON schema,
+    temperature 0 and a fixed seed. Ollama builds the prompt from the model's own chat template, as
+    /api/chat does. /api/chat is not used: there Ollama 0.40.10 lets this model write a free block
+    before the answer, also with ``think`` false, and a whole answer can end in the thinking field.
+    On /api/generate the schema holds from the first token. A prompt that does not fit the context
+    and an answer that is empty or cut are errors with their cause, never used."""
 
     def __init__(
         self,
@@ -826,14 +833,20 @@ class OllamaReader:
         """The model's answer to ``text`` and its usage (tokens, seconds)."""
         started = time.perf_counter()
         response = self._client.post(
-            f"{self.url}/api/chat",
+            f"{self.url}/api/generate",
             json={
                 "model": self.model,
-                "messages": [{"role": "user", "content": text}],
+                "prompt": text,
                 "stream": False,
-                "format": SCHEMA,
+                "think": False,
+                "format": _FORMAT,
                 "keep_alive": "30m",
-                "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx},
+                "options": {
+                    "temperature": 0,
+                    "seed": 0,
+                    "num_ctx": self.num_ctx,
+                    "num_predict": NUM_PREDICT,
+                },
             },
         )
         response.raise_for_status()
@@ -848,7 +861,13 @@ class OllamaReader:
                 f"the prompt took {usage['prompt_tokens']} of {self.num_ctx} context tokens: "
                 "it may have been cut, so the answer is not used"
             )
-        return data["message"]["content"], usage
+        answer, thought = data["response"], len(data.get("thinking") or "")
+        if data.get("done_reason") == "length" or not answer.strip():
+            raise ValueError(
+                f"the answer is {'cut' if answer.strip() else 'empty'} (stop {data.get('done_reason')}, "
+                f"{usage['output_tokens']} tokens, {thought} characters in the thinking field)"
+            )
+        return answer, usage
 
 
 def candidates(

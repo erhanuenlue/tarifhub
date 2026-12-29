@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
+import httpx
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -366,6 +367,41 @@ def test_a_reading_retries_an_unusable_answer_and_a_failed_one_says_why() -> Non
     )
     assert failed.status == "failed" and failed.links == ()
     assert failed.cache_key == reading.cache_key  # the same section, groups and model
+
+
+def test_the_model_answers_in_the_schema_from_the_first_token_and_a_lost_answer_is_named() -> None:
+    """Ollama 0.40.10 on /api/chat lets the reader's model write a free block before the answer, also
+    with ``think`` false; the whole answer can then end in the thinking field. /api/generate holds the
+    schema from the first token. The names of the schema go out in the order /api/chat gave them."""
+    asked, replies = [], [
+        {"response": "", "thinking": "Satz fuer Satz", "done_reason": "length"},
+        {"response": '{"zuordnungen": []}', "done_reason": "stop"},
+        {"response": '{"zuordnungen": [', "done_reason": "length"},
+        {"response": " ", "done_reason": "stop"},
+    ]
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        asked.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(200, json={"eval_count": 7, **replies[len(asked) - 1]})
+
+    reader = sr.OllamaReader("http://ollama.test", "m", transport=httpx.MockTransport(ollama))
+    groups = sr.change_groups(_comparison(), {}, _bag)
+    second, failed = (
+        sr.read_section(_section(), groups, reader, model=reader.model_id, edition_label="x")
+        for _ in range(2)
+    )
+    path, body = asked[0]
+    assert path == "/api/generate" and body["think"] is False and "messages" not in body
+    assert body["prompt"] == sr.prompt("x", _section(), groups)
+    assert body["format"] == sr.SCHEMA
+    entry = body["format"]["properties"]["zuordnungen"]["items"]["properties"]
+    assert list(entry) == ["aenderung", "grund", "gruppen"]
+    assert body["options"]["num_predict"] == 4096
+    assert (second.status, second.attempts) == ("read", 2)
+    assert "empty (stop length, 7 tokens, 14 characters in the thinking field)" in second.problems[0]
+    assert failed.status == "failed"
+    assert "cut (stop length, 7 tokens, 0 characters" in failed.problems[0]
+    assert "empty (stop stop, 7 tokens, 0 characters" in failed.problems[1]
 
 
 def test_the_prompt_lists_the_groups_before_the_section_and_names_the_numbered_ones() -> (
