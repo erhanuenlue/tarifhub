@@ -75,7 +75,7 @@ from collections.abc import Callable, Iterator, Sequence
 from urllib.parse import quote
 
 import httpx
-from anyio import CapacityLimiter, WouldBlock, to_thread
+from anyio import CapacityLimiter, WouldBlock, move_on_after, to_thread
 from fastapi import Body, FastAPI, Query, Request
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -1906,7 +1906,7 @@ async def agent_run(body: AgentRunRequest) -> FreshAgentRun:
     per run, its root span named by the run ID. Runs wait for each other in threads of their own
     (_RUN_THREADS): however many there are, each is heard from its arrival, and every other route
     still answers."""
-    run_id = new_run_id()
+    run_id, arrived = new_run_id(), time.monotonic()
     try:
         heard = _PROGRESS.open(body.progress)
     except run_progress.TokenTaken:
@@ -1916,21 +1916,24 @@ async def agent_run(body: AgentRunRequest) -> FreshAgentRun:
             _RUN_THREADS.acquire_on_behalf_of_nowait(run_id)
         except WouldBlock:
             heard.add("waiting")
-            await _RUN_THREADS.acquire_on_behalf_of(run_id)
+            with move_on_after(_waits_at_most(arrived)) as waited:
+                await _RUN_THREADS.acquire_on_behalf_of(run_id)
+            if waited.cancelled_caught:
+                raise _waited_too_long() from None
         try:
-            return await to_thread.run_sync(_traced_run, body, run_id, heard, limiter=CapacityLimiter(1))
+            return await to_thread.run_sync(_traced_run, body, run_id, heard, arrived, limiter=CapacityLimiter(1))
         finally:
             _RUN_THREADS.release_on_behalf_of(run_id)
 
 
-def _traced_run(body: AgentRunRequest, run_id: str, heard: run_progress.Silent) -> FreshAgentRun:
+def _traced_run(body: AgentRunRequest, run_id: str, heard: run_progress.Silent, arrived: float) -> FreshAgentRun:
     """The run of ``agent_run`` in its own thread, under its one trace."""
     with trace.span(
         "analyst.agent_run",
         "AGENT",
         **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
     ) as root:
-        response, raw = _agent_run(body, run_id, heard)
+        response, raw = _agent_run(body, run_id, heard, arrived)
         trace.annotate(
             root,
             **{
@@ -2038,6 +2041,11 @@ def _waited_too_long() -> _Refusal:
     )
 
 
+def _waits_at_most(arrived: float) -> float:
+    """The seconds a question that came at ``arrived`` can still wait before too little is left to ask it."""
+    return max(0.0, QUESTION_S - CHECK_S - ATTEMPT_MIN_S - (time.monotonic() - arrived))
+
+
 @contextlib.contextmanager
 def _generating(heard: run_progress.Silent, within_s: float) -> Iterator[None]:
     """The one generation at a time, waited for at most ``within_s`` seconds."""
@@ -2049,11 +2057,12 @@ def _generating(heard: run_progress.Silent, within_s: float) -> Iterator[None]:
 
 
 def _agent_run(
-    body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT
+    body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT, arrived: float | None = None
 ) -> tuple[FreshAgentRun, evidence_agent.CaseResult]:
     """The response behind the release gate, and the loop's own result for the trace. ``heard`` is told
-    each step where the page asked for the run's progress; it decides nothing."""
-    arrived = time.monotonic()
+    each step where the page asked for the run's progress; it decides nothing. ``arrived`` is when the
+    question came, by time.monotonic: its time runs from there, also while it waited for its thread."""
+    arrived = time.monotonic() if arrived is None else arrived
     started = time.perf_counter()
 
     def left() -> float:
@@ -2133,7 +2142,7 @@ def _agent_run(
         }
     (provider, client, config, books), (judges, unjudged), second = configured
     index = None
-    with _generating(heard, left() - CHECK_S - ATTEMPT_MIN_S):
+    with _generating(heard, _waits_at_most(arrived)):
         if heard.on and not _search_model_ready():
             heard.add("loading")
         with _E5_LOCK:

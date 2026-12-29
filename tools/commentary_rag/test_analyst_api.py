@@ -20,6 +20,7 @@ import time
 from pathlib import Path
 from types import SimpleNamespace
 
+import anyio
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -1163,6 +1164,44 @@ def test_a_run_behind_another_one_waits_no_longer_than_its_question_has_time(api
         refused = api.post("/api/v1/agent-runs", json=ASKED)
     assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
     assert claude.efforts == []
+
+
+@pytest.mark.parametrize("held_s", [None, 100])
+def test_the_time_of_a_question_runs_while_it_waits_for_its_thread(api, monkeypatch, held_s):
+    """Every thread of the runs is taken, longer than the question has or for 100 seconds of a stand-in clock: nothing is asked after its time,
+    and what it waited is missing from the attempt."""
+    claude, given, shift = ThinkingClaude(exhausted=set()), [], [0.0]
+    _claude(monkeypatch, claude)
+    call = analyst_api.evidence_agent.run_case
+
+    class Taken:
+        """The runs' threads, none of them free."""
+
+        def acquire_on_behalf_of_nowait(self, _):
+            raise analyst_api.WouldBlock
+
+        async def acquire_on_behalf_of(self, _):
+            if held_s is None:
+                await anyio.sleep(10)  # far beyond this question's time, and an end where nobody watches it
+            shift[0] = held_s or 0.0
+
+        def release_on_behalf_of(self, _):
+            """Nothing."""
+
+    monkeypatch.setattr(analyst_api, "_RUN_THREADS", Taken())
+    monkeypatch.setattr(analyst_api, "time", SimpleNamespace(monotonic=lambda: time.monotonic() + shift[0], perf_counter=time.perf_counter))
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda *a, **k: given.append(k["within_s"]) or call(*a, **k))
+    if held_s is None:
+        monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    asked = time.monotonic()
+    answered = api.post("/api/v1/agent-runs", json=ASKED)
+    if held_s is None:
+        assert time.monotonic() - asked < 9  # it did not wait for a thread any longer than its time
+        assert (answered.status_code, answered.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+        assert claude.efforts == given == []
+    else:
+        assert (answered.status_code, claude.efforts) == (200, ["high"])
+        assert 600 < given[0] <= analyst_api.QUESTION_S - analyst_api.CHECK_S - held_s
 
 
 def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_shown(

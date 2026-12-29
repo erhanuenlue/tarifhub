@@ -450,8 +450,8 @@ def test_a_running_run_keeps_its_token_however_many_follow_and_however_long_it_t
 
 def test_however_many_runs_wait_each_is_heard_and_every_other_route_answers(api, monkeypatch):  # noqa: F811
     """More runs than the server has threads, behind one that holds the model."""
-    def behind(body, run_id, heard):
-        with run_progress.one_at_a_time(analyst_api._AGENT_LOCK, heard):
+    def behind(body, run_id, heard, arrived):
+        with run_progress.one_at_a_time(analyst_api._AGENT_LOCK, heard, 60):
             raise analyst_api._Refusal(503, "Nur die Reihenfolge", "no model is asked in this test")
 
     monkeypatch.setattr(analyst_api, "_agent_run", behind)
