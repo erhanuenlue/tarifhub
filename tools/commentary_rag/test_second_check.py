@@ -274,6 +274,28 @@ def test_no_time_left_asks_nobody_for_long_and_shows_nothing_on_the_judges_word(
     assert all("Zeitlimit überschritten" in row["reason"] for row in gated.verification["not_released"])
 
 
+@pytest.mark.parametrize(("left", "asked"), [(-5.0, 0), (4.0, 1), (10.0, 2), (30.0, 3)])
+def test_a_busy_judge_is_asked_again_only_within_the_questions_time(left, asked):
+    """It is asked again after 5 and after 20 seconds. A call sent after the question's end would be paid and read by nobody."""
+    sent, slept = [], []
+
+    def busy(request: httpx.Request) -> httpx.Response:
+        sent.append(request.url.path)
+        return httpx.Response(503, json={"error": {"message": "overloaded"}})
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(busy)),
+                           sleep=slept.append, left=lambda: left)
+    replies = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})
+    if left > 0:
+        for _ in range(100):  # nobody waits for a call past the question's time, here the stand-in's own
+            if len(sent) >= asked and len(slept) >= asked - 1:
+                break
+            time.sleep(0.01)
+    assert (len(sent), slept) == (asked, [5, 20][: max(0, asked - 1)])
+    assert replies["a"].verdict.answer is None
+    assert replies["a"].verdict.error == ("timeout" if asked < 3 else "busy")
+
+
 def test_an_error_nobody_foresaw_is_no_verdict_either(monkeypatch):
     def raises(*args, **by):
         raise RuntimeError("unforeseen")

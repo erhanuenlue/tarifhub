@@ -226,6 +226,10 @@ def configured(
     return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep, left), about)
 
 
+class _Over(Exception):
+    """The question's time is over: a verdict would come too late to be read."""
+
+
 @dataclass(frozen=True)
 class _Judge:
     """The chosen variant behind its key: one call per statement, side by side. Whatever goes wrong
@@ -239,7 +243,7 @@ class _Judge:
 
     def __call__(self, calls: Sequence[jv.Call], envelopes: Mapping[str, str]) -> dict[str, Asked]:
         """What came back per statement by the time the question's own is over: a call not begun by
-        then is never sent, one still on its way has no verdict, and nobody waits for it."""
+        then is never sent, nor is a busy judge asked again after it; one still on its way has no verdict, and nobody waits for it."""
         pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
         try:
             replies = {call.id: pool.submit(self._one, call, envelopes) for call in calls}
@@ -255,13 +259,26 @@ class _Judge:
         if self.key is None:
             return self._failed("no_key")
         try:
+            self._within(0.0)
             attempts = jv.ask(
-                self.variant, self.key, self.client, call, envelopes, sleep=self.sleep
+                self.variant, self.key, self.client, call, envelopes, sleep=self._wait
             )
+        except _Over:
+            return self._failed("timeout")
         except Exception:  # noqa: BLE001 - a failed call is no verdict, never raised
             return self._failed("call_failed")
         last = attempts[-1]  # one that found the provider out of credit or busy has no verdict
         return Asked(last.verdict or self._failed(last.error).verdict, tuple(attempts))
+
+    def _within(self, seconds: float) -> None:
+        """Nothing more is sent when the question's time is over so many seconds from now."""
+        if self.left is not None and self.left() <= seconds:
+            raise _Over
+
+    def _wait(self, seconds: float) -> None:
+        """The wait before a busy judge is asked again."""
+        self._within(seconds)
+        self.sleep(seconds)
 
     def _failed(self, error: str) -> Asked:
         return Asked(jv.read(None, error, self.variant.form, {}))
