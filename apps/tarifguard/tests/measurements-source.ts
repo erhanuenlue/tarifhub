@@ -115,6 +115,16 @@ function remeasured(read: Read, answers: number, least: number): Measurements["c
   return { model: found.judge.model.split("/").pop()!, day: found.day, kappas: three(kappas), meets };
 }
 
+/** The author's «nein» that no pass of either model called «nein». One that did would make the page's sentence false, so it stops. */
+function missed(read: Read, wrong: number): Measurements["check"]["missed"] {
+  type Judged = { author_nein: { answers: number; ja: number; teilweise: number; nein: number }; all_40: { table: number[][] } };
+  const found = JSON.parse(read(REMEASURED)) as { judge: { model: string }; december: Judged & { model: string }; passes: Judged[] };
+  for (const { author_nein: n, all_40 } of [found.december, ...found.passes]) {
+    if (n.answers !== wrong || n.ja + n.teilweise !== wrong || n.nein !== 0 || all_40.table[2].join() !== [n.ja, n.teilweise, n.nein].join()) throw new Error("re-measurement: the author's wrong answers");
+  }
+  return { answers: wrong, models: [found.december.model.split("/").pop()!, found.judge.model.split("/").pop()!] };
+}
+
 function check(read: Read): Measurements["check"] {
   const z4 = read(Z4);
   const [answers] = numbers(z4, /\| Human reference E1 \| (\d+) answers,/, "E1");
@@ -152,7 +162,7 @@ function check(read: Read): Measurements["check"] {
   if (entry.split("Accepted by").length !== 2) throw new Error("b45: accepted by another check as well");
   const one = only(causal, /luna \(`([^`]+)`\) and astra \(`([^`]+)`, low effort\)/, "causal models");
   return {
-    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) }, remeasured: remeasured(read, answers, least),
+    answers, least, judges: named, specialist: { model: best[1], kappa: Number(best[2]) }, remeasured: remeasured(read, answers, least), missed: missed(read, author[2]),
     claude: { answers: sum(author), author, specialist },
     statements: { falseOnes, falseThrough: passes(product[1])[0], trueOnes, trueHeld: passes(product[2])[0], passes: passes(product[1]).length, models: [one[1], one[2]] },
     alone: { model: one[2], passes: b45[2].split(",").length, of: passes(product[1]).length, text: b45[1] },

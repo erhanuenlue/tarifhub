@@ -113,3 +113,17 @@ Es fand keine geänderte Anfrage an ein Modell, keine geänderte Freigabe und ke
 Danach prüfte Codex nur die Korrektur, den Diff `784bf627..b93ca6e8`, mit demselben Modell und Aufwand: Ein Punkt der Stufe P2 bleibt offen, weil eine Korrekturrunde vorgesehen war. Laufen schon 32 Läufe,
 bekommt ein weiterer keine Aufzeichnung, und seine Kennung ist nicht reserviert. Schickte ein späterer Lauf genau dieselbe Kennung, sähe die Seite des 33. dessen Schritte. Die Seite würfelt jede Kennung neu
 (UUID, 122 zufällige Bits), und mit der eigenen Kennung fragt nur sie selbst.
+
+## Nachtrag vom 28. Dezember 2026
+
+Nach der Landung behoben, je mit einem Test, der vorher rot war:
+
+- **Der offene Punkt der Stufe P2 (33. Lauf zugleich).** Ursache: Die Obergrenze von 32 Aufzeichnungen zählte auch die laufenden Läufe. Jetzt hat jeder Lauf mit Kennung seine Aufzeichnung, vom Eingang bis zum Ende, und
+  seine Kennung ist reserviert. Die Obergrenze gilt nur noch für beendete Läufe. Mit 33 Läufen zugleich zeigten vorher 32 ihren Fortschritt, jetzt alle 33.
+- **Ein zweiter Fehler dahinter.** Ein wartender Lauf belegte einen der 40 Threads, mit denen der Server auch alle übrigen synchronen Routen beantwortet. Bei 45 wartenden Läufen antwortete `/api/v1/health` innert 5 Sekunden nicht,
+  und 13 Läufe blieben ohne Fortschritt. Jetzt warten die Läufe in eigenen Threads: Alle 45 melden sich, und `/api/v1/health` antwortet. Weiterhin rechnet immer nur ein Lauf.
+- **Der offene Punkt der Stufe P3.** Erhan hat am 28. Dezember entschieden: Unter «Finetuning» steht «1. Paar» statt «1. Trainingslauf».
+- **Die Zeile zur Quelle.** Die API liefert mit jedem neuen Lauf, ob die zitierte Stelle die gefragte Position nennt («Zur Quelle, nicht zur Aussage: …»). Die Vergleichsseite zeigte es, die Hauptseite nicht. Jetzt zeigen es beide.
+- **Der Mock.** `npm run dev:mock` zeigt die Antworten mit den geltenden Freigaben und die Zahl der Stellen aus dem heutigen Index (31 statt 29).
+- **Die Kopfzeile unter 1280 Pixeln Breite.** Das Zeichen des Modells lag bei 1000 Pixeln auf dem Pfeil der Frageliste. Jetzt bleibt immer ein Abstand.
+- **«Messung», Schritt «Prüfung».** Dort steht jetzt auch, was die Kappa-Werte nicht zeigen: Die 5 falschen Antworten erkannte kein astra-Modell als falsch ([Beleg](2026-12-28-judge-remeasure/README.md)).

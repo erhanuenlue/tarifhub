@@ -12,6 +12,7 @@ import { createRequire } from "node:module";
 
 process.env.MOCK_PORT ??= "8789";
 process.env.MOCK_ANALYST_PORT ??= "8788";
+process.env.MOCK_EVIDENCE ??= "real"; // a reader sees the answers with the author's approvals, not those made for the tests
 await import("./mock-serving.mjs");
 await import("./mock-analyst.mjs");
 

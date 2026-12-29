@@ -75,6 +75,7 @@ from collections.abc import Iterator, Sequence
 from urllib.parse import quote
 
 import httpx
+from anyio import CapacityLimiter, WouldBlock, to_thread
 from fastapi import Body, FastAPI, Query, Request
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -1411,6 +1412,7 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
 # --------------------------------------------------------------------------- #
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
+_RUN_THREADS = CapacityLimiter(40)  # the runs' own threads, beside the 40 the server has for its other routes
 _PROGRESS = run_progress.Registry()  # what the runs a page follows have done so far, in memory alone
 logging.getLogger("uvicorn.access").addFilter(run_progress.NoToken())
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
@@ -1821,23 +1823,36 @@ def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
         503: {"model": Problem},
     },
 )
-def agent_run(body: AgentRunRequest) -> FreshAgentRun:
+async def agent_run(body: AgentRunRequest) -> FreshAgentRun:
     """Rank the brief's question afresh (fixed top 5), let the agent search within its bounds and
     answer, book every call in the product books, record the run under its own run ID; one trace
-    per run, its root span named by the run ID."""
+    per run, its root span named by the run ID. Runs wait for each other in threads of their own
+    (_RUN_THREADS): however many there are, each is heard from its arrival, and every other route
+    still answers."""
     run_id = new_run_id()
     try:
         heard = _PROGRESS.open(body.progress)
     except run_progress.TokenTaken:
         raise _Refusal(409, "Lauf verweigert", "this progress token names another run") from None
-    with (
-        run_progress.ending(heard, _failure_code),
-        trace.span(
-            "analyst.agent_run",
-            "AGENT",
-            **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
-        ) as root,
-    ):
+    with run_progress.ending(heard, _failure_code):
+        try:
+            _RUN_THREADS.acquire_on_behalf_of_nowait(run_id)
+        except WouldBlock:
+            heard.add("waiting")
+            await _RUN_THREADS.acquire_on_behalf_of(run_id)
+        try:
+            return await to_thread.run_sync(_traced_run, body, run_id, heard, limiter=CapacityLimiter(1))
+        finally:
+            _RUN_THREADS.release_on_behalf_of(run_id)
+
+
+def _traced_run(body: AgentRunRequest, run_id: str, heard: run_progress.Silent) -> FreshAgentRun:
+    """The run of ``agent_run`` in its own thread, under its one trace."""
+    with trace.span(
+        "analyst.agent_run",
+        "AGENT",
+        **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
+    ) as root:
         response, raw = _agent_run(body, run_id, heard)
         trace.annotate(
             root,

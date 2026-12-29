@@ -15,8 +15,9 @@ byte for byte what it is without a recorder.
 probability, no word of a check model, no percentage and no expected total. The model's own search words are
 the one text of a model in it; the page shows them on the AI surface, as the run's response does.
 
-The records live in memory alone: at most ``MAX_RUNS``, each dropped ``MAX_AGE_S`` after its last step. The
-token is in no run record, response, log or trace.
+The records live in memory alone. A run that goes on always has its record, however many there are; of the
+finished ones the last ``MAX_ENDED`` stay, each for ``MAX_AGE_S`` after its last step. The token is in no run
+record, response, log or trace.
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ import httpx
 
 TOKEN = r"^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"  # a random UUID
 ADDRESS = "/api/v1/agent-runs/progress"  # without the token: what a refusal names
-MAX_RUNS = 32
+MAX_ENDED = 32
 MAX_AGE_S = 1800.0
 MAX_STEPS = 400  # of one run; a run of today has fewer than a hundred
 # every step a record can hold, with the fields beside its time; test_run_progress.py holds the code to it
@@ -98,13 +99,14 @@ class Recorder(Silent):
         self.last = self._started
 
     def add(self, step: str, **facts: Any) -> None:
-        """One step with its time. After the end, or beyond the bound, nothing is added."""
+        """One step with its time. After the end, or beyond the bound, nothing is added, and a run that waits
+        already does not say so twice."""
         if tuple(sorted(facts)) != tuple(sorted(STEPS[step])):
             raise ValueError(f"step {step} takes {STEPS[step]}")
         with self._lock:
             now = self._clock()
-            ended = bool(self._steps) and self._steps[-1]["step"] in ENDS
-            if ended or (len(self._steps) >= MAX_STEPS and step not in ENDS):
+            last = self._steps[-1]["step"] if self._steps else None
+            if last in ENDS or step == last == "waiting" or (len(self._steps) >= MAX_STEPS and step not in ENDS):
                 return
             self._steps.append({"step": step, "at_ms": round((now - self._started) * 1000), **facts})
             self.last = now
@@ -206,7 +208,7 @@ class _Counting:
 
 
 class Registry:
-    """The records of the runs that sent a token, bounded in number and age."""
+    """The records of the runs that sent a token: every run that goes on, and the last finished ones."""
 
     def __init__(self, clock: Callable[[], float] = time.monotonic) -> None:
         self._clock = clock
@@ -214,21 +216,16 @@ class Registry:
         self._lock = threading.Lock()
 
     def open(self, token: str | None) -> Silent:
-        """A new record under ``token``; without one, no recorder. The oldest finished record makes room.
-        A run that goes on keeps its record, and with it its token, to its end: else a second run could
-        take the token and tell its steps to the first one's page. While ``MAX_RUNS`` runs go on, a
-        further one goes unheard."""
+        """A new record under ``token``; without one, no recorder. A run that goes on has its record, and with
+        it its token, from here to its end: else its page would hear nothing, or a second run could take the
+        token and tell its steps to the first one's page. How many go on is bounded by the requests that wait
+        for their response, not here."""
         if token is None:
             return SILENT
         with self._lock:
             self._drop_old()
             if token in self._runs:
                 raise TokenTaken
-            while len(self._runs) >= MAX_RUNS:
-                over = next((t for t, r in self._runs.items() if r.ended), None)
-                if over is None:
-                    return SILENT
-                del self._runs[over]
             recorder = self._runs[token] = Recorder(self._clock)
             return recorder
 
@@ -241,8 +238,10 @@ class Registry:
 
     def _drop_old(self) -> None:
         now = self._clock()
-        for token in [t for t, r in self._runs.items() if r.ended and now - r.last > MAX_AGE_S]:
-            del self._runs[token]
+        ended = sorted(((r.last, t) for t, r in self._runs.items() if r.ended), reverse=True)
+        for place, (last, token) in enumerate(ended):
+            if place >= MAX_ENDED or now - last > MAX_AGE_S:
+                del self._runs[token]
 
 
 @contextlib.contextmanager

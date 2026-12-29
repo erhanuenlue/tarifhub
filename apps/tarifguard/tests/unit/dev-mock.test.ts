@@ -9,6 +9,9 @@ import { networkInterfaces } from "node:os";
 
 import { afterAll, beforeAll, expect, it } from "vitest";
 
+import preparation from "@/lib/preparation.json";
+import approved from "../fixtures/evidence/real-pair-a.json";
+
 /**
  * `npm run dev:mock`, the start the repository README gives a reader who has no backend: the
  * console with data. It is started here as that reader starts it, with the mock APIs on the
@@ -84,6 +87,24 @@ it("reaches the mock Change Analyst API, which says it is the mock (the console'
   const response = await fetch(`${base}/api/analyst/health`);
   expect(response.status).toBe(200);
   expect(await response.json()).toEqual({ status: "ok", api_version: "1", warm: true, mock: true });
+}, 60_000);
+
+it("answers the first question with the author's approvals, and counts the passages of today's index", async () => {
+  const api = async (path: string, body?: object) => {
+    const response = await fetch(`${base}/api/analyst/${path}`, body && { method: "POST", headers: { "content-type": "application/json", origin: base }, body: JSON.stringify(body) });
+    expect(response.ok, path).toBe(true);
+    return response.json();
+  };
+  await api("imports", { edition: "2026-07-01" });
+  for (let polls = 0; polls < 3; polls++) await api("imports/latest");
+  const [comparison] = await api("comparisons");
+  const passages = (documents: { edition: string; passages: number }[]) => documents.map((d) => [d.edition, d.passages]);
+  expect(passages(comparison.summary.index.coverage.documents)).toEqual(passages(preparation.documents));
+
+  const answer = await api("evidence-answers", { comparison: comparison.comparison_key, positions: ["1368.00", "4700.00"] });
+  expect(answer.mode).toBe("Mock");
+  expect(answer.overview.statements).toEqual(approved[0].overview.statements);
+  expect(JSON.stringify(answer.overview.statements)).toContain("Die Erhöhung gleicht die tiefere Auftragstaxe aus");
 }, 60_000);
 
 it.skipIf(outside.length === 0)(

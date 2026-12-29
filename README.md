@@ -120,8 +120,8 @@ You need [Node.js](https://nodejs.org/) 22 with npm 10.
 
 A banner that begins with «Mock-Modus:» stands above every page. Nothing you see was made just now:
 
-- The six prepared questions show answers recorded from the real API with approvals made for the tests, not with the author's.
-- 19 other changed positions show answers recorded with the author's approvals, for example 1779.00 and 1762.00. The rest of the list answers «Antwort unbekannt».
+- The six prepared questions and 19 other changed positions, for example 1779.00 and 1762.00, show answers recorded from the real API with the author's approvals.
+- The rest of the list answers «Antwort unbekannt».
 - Of a number outside the 174 the mock knows a few, for example 1021.00 and 1999.00. Of any other it says that it could not be checked.
 - `/search`, `/explain`, `/coding-check` and `/review` show invented example records.
 

@@ -39,9 +39,10 @@ export interface CodeSearch {
   passages: string[];
 }
 
-/** One statement after the gate: a released one with its words and sources, a withheld one with its reason alone. */
+/** One statement after the gate: a released one with its words and sources, a withheld one with its reason alone. `links` are
+ * the service's own lines about the cited section, whether it names the asked position, never about the statement. */
 export type Statement =
-  | { number: number; released: true; text: string; sources: ReadPassage[]; amendment: Anchor | null }
+  | { number: number; released: true; text: string; sources: ReadPassage[]; amendment: Anchor | null; links: string[] }
   | { number: number; released: false; reason: string };
 
 export type StepId = "suche" | "agent" | "entwurf" | "pruefung";
@@ -196,6 +197,7 @@ export function runFromResponse(run: AgentRunResponse): RunView {
 function statementsOf(run: AgentRunResponse): Statement[] {
   const byId = new Map(run.passages.map((p) => [p.passage_id, p]));
   const claims = new Map((run.answer?.claims ?? []).map((c) => [c.index, c]));
+  const links = new Map((run.position_links ?? []).map((l) => [l.index, l.lines.map((line) => line.text)]));
   const reasons = new Map(run.verification.not_released.filter((n) => n.where === "claims").map((n) => [n.index, n.reason]));
   return Array.from({ length: run.verification.statements }, (_, index): Statement => {
     const claim: AgentClaim | undefined = claims.get(index);
@@ -207,6 +209,7 @@ function statementsOf(run: AgentRunResponse): Statement[] {
       text: claim.text,
       sources: claim.citations.flatMap((id) => byId.get(id) ?? []).map(read),
       amendment: claim.anchors.find((a) => a.document_sha256 && a.page) ?? null,
+      links: links.get(index) ?? [],
     };
   });
 }
