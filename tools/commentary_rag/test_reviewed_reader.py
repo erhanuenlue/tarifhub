@@ -128,6 +128,23 @@ def test_a_critic_without_a_verdict_is_unusable():
             rr.read_critic(rr.Answer(raw, stop))
 
 
+@pytest.mark.parametrize("raw", [
+    _entries(S1="")[:-1] + ', "extra": {}}',
+    _entries(S1="")[:-2] + ', "extra": false}}',
+    _entries(S1="")[:-2] + ', "grund": true}}',
+])
+def test_reader_rejects_extra_or_repeated_fields(raw):
+    with pytest.raises(rr.Unusable):
+        rr.read_reader(rr.Answer(raw, "end_turn"), ["S1"])
+
+
+@pytest.mark.parametrize("extra", ['"extra": false', '"urteil": "bleibt"'])
+def test_critic_cannot_override_a_verdict_or_add_fields(extra):
+    raw = _verdict("weg")[:-1] + ", " + extra + "}"
+    with pytest.raises(rr.Unusable):
+        rr.read_critic(rr.Answer(raw, "end_turn"))
+
+
 # --- reader and critic ---------------------------------------------------------------------------
 
 HEAD = "Position 1234.00 Test: Anpassung"
@@ -272,6 +289,15 @@ def _message(text: str, stop: str = "end_turn"):
     )
 
 
+def test_preserve_all_text_blocks_before_validating_the_answer():
+    message = _message(_verdict("bleibt"))
+    message.content.insert(1, SimpleNamespace(type="text", text=_verdict("weg")))
+    answer = rr.Claude("no key", limit_usd=1.0, client=_Client(message)).ask("critic", "", {}, "S1", 1)
+    assert answer.raw == _verdict("weg") + _verdict("bleibt")
+    with pytest.raises(rr.Unusable):
+        rr.read_critic(answer)
+
+
 def test_the_request_holds_the_measured_settings_and_nothing_else():
     client = _Client(_message(_verdict("weg")))
     claude = rr.Claude("no key", limit_usd=1.0, client=client)
@@ -298,3 +324,12 @@ def test_no_connection_and_the_limit_stop_the_reading():
     claude.ask("reader", "", {}, "", 1)
     with pytest.raises(rr.Unavailable, match="limit"):
         claude.ask("reader", "", {}, "", 1)
+
+
+def test_provider_error_cannot_echo_a_key_into_the_measurement_log():
+    key = "synthetic-test-value"
+    response = httpx.Response(401, request=httpx.Request("POST", rr.BASE_URL))
+    error = anthropic.AuthenticationError(f"invalid key {key}", response=response, body=None)
+    with pytest.raises(rr.Unavailable, match="AuthenticationError") as stopped:
+        rr.Claude(key, limit_usd=1.0, client=_Client(error)).ask("reader", "", {}, "", 1)
+    assert key not in stopped.value.detail

@@ -8,16 +8,13 @@ Read from the two stores, without a model, for 4700.00, for 1368.00 and for both
 
 - **wrong role**: a sentence shown as a reason that the author filed on his approval sheet as earlier history
   («vorgeschichte») or as not to be shown («nicht zeigen»), by the same matching as on 24 December;
-- **missing**: a passage that holds a sentence he approved as the reason of the position's change, that the agent starts
+- **missing**: a passage that holds a sentence he approved in any role for the position, that the agent starts
   from today, and that it would not start from with the reviewed reading.
 
 Either one stops the switch, and the last line says so.
 
-The rule says that none of the passages he released may be missing. The agent starts from five passages, and today some of
-them hold a sentence he approved in another role (earlier history, context). A reader that gave exactly his own judgement
-of July 2026 puts the reasons of 4700.00 in their place and would be stopped by those words. So only passages with an
-approved reason stop, and every other approved passage that goes is named as ``other_approved_gone``. This was tried out with
-that judgement and written down before a model had read a case and before his answers of 29 December were opened here.
+The agent starts from five passages. Losing an approved passage stops the switch even when another approved passage
+takes its place. Losses outside the reasons are also listed separately under ``other_approved_gone``.
 Named without stopping, too: reasons he filed under another word or on no sheet, and approved reasons the agent starts
 from under neither reader. The passages are those of the selection in code (product_evidence.seed and assemble); where
 they are fewer than five, a search by similarity fills up, which neither reader changes.
@@ -138,6 +135,7 @@ def compare(today: Path, reviewed: Path) -> dict:
             "reasons_in_neither": sorted(reasons - {*now, *new}),
         }
         out["stops"] += [f"{name}: the agent no longer starts from {pid}, which holds an approved reason" for pid in gone if pid in reasons]
+        out["stops"] += [f"{name}: the agent no longer starts from {pid}, approved in another role" for pid in out["starts"][name]["other_approved_gone"]]
     return out
 
 

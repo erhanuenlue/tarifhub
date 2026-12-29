@@ -69,8 +69,7 @@ KEPT, UNREADABLE = "bleibt", "unlesbar"
 
 class Unavailable(RuntimeError):
     """A request brought no answer, or the limit is reached. The reading stops; it is no failed
-    reading, and what was read before stays. The message is a class or a code; ``detail``, the
-    provider's words, is for a person at a terminal and goes into no record."""
+    reading, and what was read before stays. Only the error class and HTTP status may reach the log."""
 
     def __init__(self, code: str, detail: str = "") -> None:
         super().__init__(code)
@@ -263,18 +262,26 @@ def _object(answer: Answer) -> _Pairs:
     return data
 
 
+def _fields(pairs: _Pairs, schema: dict) -> dict:
+    """Require the exact schema keys before collapsing pairs into a dictionary."""
+    if not isinstance(pairs, _Pairs) or len(pairs) != len(schema["required"]):
+        raise Unusable("nicht im verlangten Format")
+    fields = dict(pairs)
+    if fields.keys() != schema["properties"].keys():
+        raise Unusable("nicht im verlangten Format")
+    return fields
+
+
 def read_reader(answer: Answer, sids: Sequence[str]) -> tuple[list[str], list[str]]:
     """The sentences the reader calls a reason and those it says describe the change. Every
     sentence must be there exactly once and none invented (Unusable otherwise)."""
     entries: dict[str, dict] = {}
     for key, value in _object(answer):
-        if not re.fullmatch(r"S\d+", key):
-            continue  # a field beyond the schema
         if key not in sids:
             raise Unusable("nennt Sätze, die es nicht gibt")
         if key in entries:
             raise Unusable(f"nennt Sätze doppelt: {key}")
-        entry = dict(value) if isinstance(value, _Pairs) else {}
+        entry = _fields(value, _ENTRY)
         if not (
             isinstance(entry.get("gilt_fuer"), str)
             and isinstance(entry.get("grund"), bool)
@@ -289,7 +296,7 @@ def read_reader(answer: Answer, sids: Sequence[str]) -> tuple[list[str], list[st
 
 def read_critic(answer: Answer) -> str:
     """The critic's verdict: bleibt, weg or unklar (Unusable otherwise)."""
-    data = dict(_object(answer))
+    data = _fields(_object(answer), CRITIC_SCHEMA)
     for key, spec in CRITIC_SCHEMA["properties"].items():
         if not isinstance(data.get(key), str) or data[key] not in spec.get("enum", [data[key]]):
             raise Unusable("nicht im verlangten Format")
@@ -330,10 +337,11 @@ class Claude:
                 },
             )
         except anthropic.APIError as exc:
-            raise Unavailable(type(exc).__name__, str(exc)[:500]) from None
+            detail = f"HTTP {exc.status_code}" if isinstance(exc, anthropic.APIStatusError) else ""
+            raise Unavailable(type(exc).__name__, detail) from None
         texts = [block.text for block in message.content if block.type == "text"]
         answer = Answer(
-            raw=texts[-1] if texts else "",
+            raw="".join(texts),
             stop=message.stop_reason,
             input_tokens=message.usage.input_tokens,
             output_tokens=message.usage.output_tokens,

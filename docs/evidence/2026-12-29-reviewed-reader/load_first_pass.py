@@ -28,15 +28,28 @@ JOB = "first-pass-of-2026-12-29"  # the readings name where they come from
 
 
 def load(store: Path) -> tuple[int, int]:
-    """How many readings were written and how many were there."""
+    """How many readings were written and how many identical readings were there."""
     kept = json.loads(FIRST_PASS.read_text(encoding="utf-8"))
     if kept["identity"] != reviewed_reader.identity():
         raise SystemExit("STOP: the readings are of another model, setting or instruction")
     if not store.is_file():  # sqlite would make an empty one
         raise SystemExit(f"STOP: no store at {store}")
     readings = [section_reader.Reading.from_json(r) for r in kept["readings"]]
+    if any(r.status != "read" for r in readings):
+        raise SystemExit("STOP: an unread pair in the first pass would require a new request")
     with analyst_store.Store(f"sqlite:///{store.resolve()}") as db:
-        missing = [r for r in readings if r.status == "read" and db.reading(r.cache_key) is None]
+        # A complete reviewed comparison already in the store would survive the import.
+        for comparison in db.comparisons():
+            stored = comparison["summary"].get("reading") or {}
+            if comparison["to_edition"] == kept.get("edition") and stored.get("reader") == kept["identity"] and stored.get("readings") != kept["readings"]:
+                raise SystemExit("STOP: the stored comparison has a different reading")
+        missing = []
+        for reading in readings:
+            cached = db.reading(reading.cache_key)
+            if cached is None:
+                missing.append(reading)
+            elif cached != reading:
+                raise SystemExit("STOP: the cache holds a different reading under the same key")
         for reading in missing:
             db.save_reading(reading, JOB)
     return len(missing), len(readings) - len(missing)
@@ -45,4 +58,4 @@ def load(store: Path) -> tuple[int, int]:
 if __name__ == "__main__":
     if len(sys.argv) != 2:
         raise SystemExit(__doc__)
-    print("%d readings written, %d there already or unread" % load(Path(sys.argv[1])))
+    print("%d readings written, %d identical readings there already" % load(Path(sys.argv[1])))

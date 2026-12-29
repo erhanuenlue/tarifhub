@@ -2692,7 +2692,7 @@ def _agent_run(
     except OSError as exc:  # a full disk: the reader still gets the answer that is paid for, or why there is none
         _TERMINAL.warning("The record of the run %s cannot be saved: %s", run_id, type(exc).__name__)
         if result.answer is None and notice is None:  # the page would say that the run is recorded
-            told = f"Keine Antwort: {_ended(result.outcome)}. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+            told = f"Keine Antwort: {_ended(result.outcome, result.detail)}. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
             response = response.model_copy(update={"notice": told})
     return response, result
 
@@ -3903,7 +3903,7 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
     that could not be given back when its attempt ended is given back by the route's next booking or
     reading, under its one lock, also after a restart: no attempt lasts as long as twice a question's time.
     By the wall clock one may, where the machine slept or its clock was set, so a hold of a process that
-    still runs stays."""
+    still runs stays for up to one day. After that only this process can vouch for its own live holds."""
     ledgers = _route_ledgers(books, route)
 
     def ended() -> dict[str, set[str]]:
@@ -3964,11 +3964,25 @@ def _books_say(refused: str) -> str:
     return agent_search.OUTCOMES[outcome] + "."
 
 
-def _ended(outcome: str) -> str:
+def _ended(outcome: str, detail: str | None) -> str:
     """Why a run whose record cannot be saved has no answer, in the page's words (``endText`` in lib/analyst.ts)."""
-    said = {"deadline": "timeout", "provider_error": "provider_error", "incomplete_generation": "incomplete",
-            "invalid_answer": "protocol_error", "protocol_error": "protocol_error"}.get(outcome)
-    return agent_search.OUTCOMES[said] if said else "Lauf nicht aufgezeichnet: kein weiterer Modellaufruf"
+    ends = {
+        "deadline": "timeout", "provider_error": "provider_error", "incomplete_generation": "incomplete",
+        "invalid_answer": "protocol_error", "protocol_error": "protocol_error",
+        "model_mismatch": "model_mismatch", "timeout": "timeout", "stop_refusal": "refused_by_model",
+        "input_over_limit": "input_too_long", "unreadable_count": "protocol_error", "unreadable_response": "protocol_error",
+    }
+    if said := ends.get(detail) or ends.get(outcome):
+        return agent_search.OUTCOMES[said]
+    if outcome == "spending_stop":
+        return "Aufruf teurer als vorgesehen: kein weiterer Modellaufruf"
+    if detail in ("already_run", "call_id_taken"):
+        return "Lauf schon verbucht: kein weiterer Modellaufruf"
+    if detail == "case_redefined":
+        return "Lauf schon mit einer anderen Frage verbucht: kein weiterer Modellaufruf"
+    if detail == "time_budget_changed":
+        return "Zeitlimit geändert, die Kostenbücher gelten noch für das alte: kein weiterer Modellaufruf"
+    return "Lauf nicht aufgezeichnet: kein weiterer Modellaufruf"
 
 
 @contextlib.contextmanager

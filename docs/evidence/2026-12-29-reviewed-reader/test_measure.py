@@ -95,6 +95,35 @@ def test_the_readings_have_the_form_the_count_reads(here, monkeypatch):
         assert beside[name]["refuses everything"]["precision"] is None
 
 
+def test_an_unjudged_pair_is_counted_only_for_completion(here, monkeypatch):
+    monkeypatch.setattr(measure, "_model", Model)
+    measure.run()
+    cases = score.load(here / "cases.json")
+    sheet = {"tasks": {}}
+    first_cases = score.load(score.FIRST_CASES)
+    first, known = score.load(score.FIRST / "judgement.json"), score.load(score.KNOWN)
+    small = score.load(score.FIRST / "results.json")
+
+    def count():
+        return score.count(cases, sheet, first_cases, first, small, known, here / "readings")
+
+    complete = count()
+    done = measure.read("reviewed-1", None, measure.units())
+    beside = score.load(here / "readings/beside-1.json")["readings"][0]
+    unit = f"{beside['edition']}/s{beside['section']}/{beside['group']}"
+    done[unit] = rr.Review("failed")
+    measure._keep(measure.reviewed_files(1, done), compare=False)
+    failed = count()
+    assert failed["unread"] == {1: 1, 2: 0, 3: 0}
+    assert not failed["conditions"]["R nothing left unread"]
+    assert failed["counts"] == complete["counts"]
+    assert failed["cases"] == complete["cases"]
+
+
+def test_freeze_includes_request_and_matching_helpers():
+    assert {"corpus.py", "change_brief.py"} <= {p.name for p in measure.FROZEN}
+
+
 def test_many_unusable_answers_halt_the_run(here, monkeypatch):
     monkeypatch.setattr(measure, "_model", lambda: Model(broken="ABSCHNITT"))
     with pytest.raises(SystemExit, match="HALT"):
@@ -114,6 +143,31 @@ def test_an_answer_of_another_request_is_refused(here, monkeypatch):
     monkeypatch.setattr(rr, "reader_text", lambda _: "something else")
     with pytest.raises(SystemExit, match="another request"):
         measure.read("x", Model(), {unit: case})
+
+
+def test_a_complete_last_answer_without_a_newline_is_not_asked_again(here):
+    unit, case = next(iter(measure.units().items()))
+    measure.read("x", Model(), {unit: case})
+    path = here / "answers/x.jsonl"
+    original = path.read_bytes()
+    path.write_bytes(original[:-1])
+    again = Model()
+    measure.read("x", again, {unit: case})
+    assert not again.asked
+    assert path.read_bytes() == original
+
+
+def test_replay_refuses_duplicate_and_unused_answers(here):
+    unit, case = next(iter(measure.units().items()))
+    measure.read("x", Model(), {unit: case})
+    path = here / "answers/x.jsonl"
+    original = path.read_bytes()
+    path.write_bytes(original + original)
+    with pytest.raises(measure.Stop, match="second answer"):
+        measure.read("x", None, {unit: case})
+    path.write_bytes(original)
+    with pytest.raises(measure.Stop, match="unused"):
+        measure.read("x", None, {})
 
 
 def test_a_changed_file_breaks_the_freeze(tmp_path, monkeypatch):

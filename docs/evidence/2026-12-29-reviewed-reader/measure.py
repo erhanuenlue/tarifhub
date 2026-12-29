@@ -7,7 +7,7 @@
     python measure.py local      today's local reader once, described only (needs Ollama)
     python measure.py readings   builds readings/ from answers/ again and compares; no model
 
-``run`` needs TARIFHUB_ANTHROPIC_KEY. Every answer is written to answers/ as it came, before it is read, and
+``run`` needs TARIFHUB_ANTHROPIC_KEY. Every answer's text and stop reason are written to answers/ before parsing and
 is never asked for again. A request that brings no answer stops the run. The passes know no judgement:
 ``run`` refuses while judgement.json is there and a pass is not finished.
 """
@@ -47,7 +47,7 @@ MAX_USD = 40.0  # all runs together: a guard against a loop
 TOO_MANY = 5  # unread readings: then the call is broken, not the model
 FROZEN = (  # what an answer or a reading depends on
     *(HERE / n for n in ("rule.md", "cases.json", "score.py", "describe.py", "demo_passages.py", "inputs.json", "measure.py")),
-    *(TOOLS / n for n in ("reviewed_reader.py", "reviewed_change.py", "section_reader.py", "change_evidence.py")),
+    *(TOOLS / n for n in ("reviewed_reader.py", "reviewed_change.py", "section_reader.py", "change_evidence.py", "corpus.py", "change_brief.py")),
     *(TOOLS / f"reviewed_{n}_instruction.txt" for n in ("reader", "critic")),
     FIRST_CASES,
 )
@@ -123,17 +123,34 @@ def check_cases() -> None:
 class Answers:
     """One file of answers, append-only: name of the change, role, sentence and attempt say which."""
 
-    def __init__(self, name: str) -> None:
+    def __init__(self, name: str, *, resume: bool = False) -> None:
         self.path = HERE / "answers" / f"{name}.jsonl"
         self._lock = threading.Lock()
         self.found: dict[tuple, dict] = {}
         if self.path.is_file():
             raw = self.path.read_bytes()
             whole = raw[: raw.rfind(b"\n") + 1]
-            if whole != raw:  # the machine stopped in the middle of a line: that answer is lost
-                self.path.write_bytes(whole)
-            for row in map(json.loads, whole.decode().splitlines()):
-                self.found[self._key(row)] = row
+            if whole != raw:
+                if not resume:
+                    raise Stop(f"STOP: unfinished line in {self.path.name}")
+                # Preserve a complete answer even if only its newline is missing. Never rewrite
+                # the earlier answers when recovering from a crash in the middle of a write.
+                with self.path.open("r+b") as file:
+                    try:
+                        json.loads(raw[len(whole):])
+                    except (ValueError, UnicodeError):
+                        file.truncate(len(whole))
+                    else:
+                        file.seek(0, os.SEEK_END)
+                        file.write(b"\n")
+                        whole = raw + b"\n"
+                    file.flush()
+                    os.fsync(file.fileno())
+            for row in map(json.loads, whole.splitlines()):
+                key = self._key(row)
+                if key in self.found:
+                    raise Stop(f"STOP: a second answer for {key}")
+                self.found[key] = row
 
     @staticmethod
     def _key(row: dict) -> tuple:
@@ -185,7 +202,7 @@ class Answers:
 
 def _spent() -> float:
     folder = HERE / "answers"
-    return sum(Answers(p.stem).usd() for p in sorted(folder.glob("*.jsonl")) if p.stem != "local-1")
+    return sum(Answers(p.stem, resume=True).usd() for p in sorted(folder.glob("*.jsonl")) if p.stem != "local-1")
 
 
 def _model() -> rr.Claude:
@@ -197,7 +214,7 @@ def _model() -> rr.Claude:
 
 def read(name: str, model: rr.Claude | None, cases: dict[str, rr.Case], say: Callable[[str], None] = print) -> dict[str, rr.Review]:
     """One file of answers, completed where one is missing, as reviews."""
-    answers, stop = Answers(name), threading.Event()
+    answers, stop = Answers(name, resume=model is not None), threading.Event()
     done: dict[str, rr.Review] = {}
 
     def one(item: tuple[str, rr.Case]) -> None:
@@ -222,6 +239,8 @@ def read(name: str, model: rr.Claude | None, cases: dict[str, rr.Case], say: Cal
         raise Stop(f"STOPPED: {name} has {len(done)} of {len(cases)} changes; run it again to go on") from None
     unread = [u for u, r in done.items() if r.status != "read"]
     calls = sum(len(r.calls) for r in done.values())
+    if calls != len(answers.found):
+        raise Stop(f"STOP: unused answers in {answers.path.name}")
     say(f"{name}: {len(done)} changes, {calls} calls, {len(unread)} unread{': ' + ', '.join(unread) if unread else ''}, USD {answers.usd():.2f}")
     return {unit: done[unit] for unit in cases}
 
@@ -278,6 +297,9 @@ def reviewed_files(number: int, done: dict[str, rr.Review]) -> dict[str, str]:
     for section, group in pairs().values():
         if (section.edition, section.number, group.gid) not in named:
             state = status(section.edition, section.number, group.gid)
+            # R counts every reading. Unjudged pairs have no ticks and enter no accuracy
+            # calculation. Keep their status in the file score.py counts and their roles beside it.
+            rows.append({"case": section.key + "/" + group.gid, "group": group.gid, "status": state})
             found = shown[section.edition][section.number, group.gid]
             beside.append({"edition": section.edition, "section": section.number, "group": group.gid, "positions": list(group.positions), "status": state, **found})
     for case in _first("untouched"):

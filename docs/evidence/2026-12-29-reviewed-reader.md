@@ -84,6 +84,7 @@ the marks of 24 December hold them by their bytes. A reader that gets the repair
   before, in the [experiment of 28 December](2026-12-28-reason-review.md), and the combination was picked after that result was known.
 - The import of July 2026 asks about four pairs that are no case of the rule, among them the two of the demo question (4700.00 and 1368.00 in section 2.5).
   They are read with the others and stand in `readings/beside-<pass>.json`. Nobody judged the sentences of these pairs as such.
+  Their status also appears in `reviewed-<pass>.json` so the check for unread pairs (R) covers every request to the reader.
 - The workbook of 1 July 2025 was admitted by the author for this measurement only. The product does not import or show it.
 
 ## Files and commands
@@ -94,7 +95,7 @@ All in [docs/evidence/2026-12-29-reviewed-reader/](2026-12-29-reviewed-reader/ru
 |---|---|
 | [`rule.md`](2026-12-29-reviewed-reader/rule.md), [`cases.json`](2026-12-29-reviewed-reader/cases.json), [`score.py`](2026-12-29-reviewed-reader/score.py) | the rule, the cases and the count that decides, fixed before the judgement |
 | [`inputs.json`](2026-12-29-reviewed-reader/inputs.json), [`inputs.py`](2026-12-29-reviewed-reader/inputs.py) | the changes and sections as the import builds them, and the program that builds them from the BAG originals |
-| [`measure.py`](2026-12-29-reviewed-reader/measure.py) | the runs. Every answer is written down whole before it is read, and is never asked for again |
+| [`measure.py`](2026-12-29-reviewed-reader/measure.py) | the runs. Before validation the program stores all returned text, the stop reason, model and message IDs, request hash, time, token counts and calculated cost. It does not store thinking blocks or the full provider response. A stored answer is never requested again |
 | [`describe.py`](2026-12-29-reviewed-reader/describe.py) | hit rates per sentence, wished by the author after he had filled in the sheet and written before his answers were opened here. It decides nothing |
 | [`demo_passages.py`](2026-12-29-reviewed-reader/demo_passages.py), [`same_answers.py`](2026-12-29-reviewed-reader/same_answers.py), [`load_first_pass.py`](2026-12-29-reviewed-reader/load_first_pass.py) | the checks before switching on |
 | [`one_import.py`](2026-12-29-reviewed-reader/one_import.py) | one import through a running API: time, model calls and cost |

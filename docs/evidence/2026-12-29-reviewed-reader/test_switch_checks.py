@@ -59,6 +59,18 @@ def test_another_reading_starts_from_other_passages(today, records):
     assert demo_passages.starts(other, records, ("4700.00",)) != demo_passages.starts(today, records, ("4700.00",))
 
 
+def test_a_missing_approved_passage_stops_the_switch_even_if_it_is_context(monkeypatch):
+    codes = demo_passages.QUESTIONS[-1]
+    row = {"status": "approved", "role": "context", "target": [codes[0]], "segments": [{"passage_id": "P"}]}
+    monkeypatch.setattr(demo_passages, "_load", lambda _: {"comparison_key": "k", "rows": [row]})
+    monkeypatch.setattr(demo_passages, "read", lambda name, key: ({"reader": name == "new"}, name, {}, {}))
+    monkeypatch.setattr(demo_passages, "starts", lambda name, records, asked: ["P"] if name == "old" else [])
+    filed = {code: {"shown_reasons": []} for code in codes}
+    monkeypatch.setattr(demo_passages, "_first_score", lambda: type("Score", (), {"part_b": lambda *_: filed}))
+    result = demo_passages.compare("old", "new")
+    assert len(result["stops"]) == 2
+
+
 def test_two_records_are_compared_answer_by_answer(tmp_path, capsys):
     def record(name: str, answers: dict) -> Path:
         sums = {n: same_answers.hashlib.sha256(same_answers._text(v).encode()).hexdigest() for n, v in answers.items()}
@@ -103,10 +115,27 @@ def test_the_first_pass_is_loaded_once_and_only_into_a_store_that_is_there(tmp_p
         load_first_pass.load(store)
     assert not store.exists()
     sqlite3.connect(store).close()
-    assert load_first_pass.load(store) == (1, 1)
-    assert load_first_pass.load(store) == (0, 2)
+    with pytest.raises(SystemExit, match="unread"):
+        load_first_pass.load(store)
+    kept["readings"] = [reading.to_json()]
+    file.write_text(json.dumps(kept), encoding="utf-8")
+    assert load_first_pass.load(store) == (1, 0)
+    assert load_first_pass.load(store) == (0, 1)
     file.write_text(json.dumps(kept | {"identity": {"model": "another"}}), encoding="utf-8")
     with pytest.raises(SystemExit, match="another model"):
+        load_first_pass.load(store)
+
+
+def test_first_pass_refuses_a_trial_answer_under_the_same_key(tmp_path, monkeypatch):
+    reading = sr.Reading(f"{JULY}/s2.4", "k", rr.MODEL_ID, rr.PROMPT_VERSION, "read", offered=("G1",), review={"struck": [], "calls": 1, "cost_usd": 0.01})
+    file, store = tmp_path / "first.json", tmp_path / "store.db"
+    sqlite3.connect(store).close()
+    monkeypatch.setattr(load_first_pass, "FIRST_PASS", file)
+    file.write_text(json.dumps({"identity": rr.identity(), "readings": [reading.to_json()]}))
+    load_first_pass.load(store)
+    other = dataclasses.replace(reading, links=(sr.Link("G1", (), ("S1",)),))
+    file.write_text(json.dumps({"identity": rr.identity(), "readings": [other.to_json()]}))
+    with pytest.raises(SystemExit, match="different reading"):
         load_first_pass.load(store)
 
 

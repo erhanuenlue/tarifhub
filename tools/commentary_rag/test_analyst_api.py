@@ -1481,6 +1481,16 @@ def test_a_second_attempt_does_not_wait_again_for_books_the_first_could_not_reac
     assert (claude.efforts, len(waited)) == (["high"], 1)
 
 
+@pytest.mark.parametrize(("outcome", "detail", "expected"), [
+    ("provider_error", "model_mismatch", analyst_api.agent_search.OUTCOMES["model_mismatch"]),
+    ("incomplete_generation", "stop_refusal", analyst_api.agent_search.OUTCOMES["refused_by_model"]),
+    ("refused", "input_over_limit", analyst_api.agent_search.OUTCOMES["input_too_long"]),
+    ("spending_stop", "cost_above_reservation", "Aufruf teurer als vorgesehen: kein weiterer Modellaufruf"),
+])
+def test_missing_record_does_not_hide_the_actual_end(outcome, detail, expected):
+    assert analyst_api._ended(outcome, detail) == expected
+
+
 @pytest.mark.parametrize(("limit", "fails", "outcome", "notice"), [
     ("25", False, "answer", None),  # it is paid for and whole
     ("1", False, "refused", "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf."),
