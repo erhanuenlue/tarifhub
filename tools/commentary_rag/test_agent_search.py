@@ -9,6 +9,7 @@ writes to its ledger, never its internals. Expected costs are worked by hand fro
 from __future__ import annotations
 
 import contextlib
+import fcntl
 import json
 import resource
 import sys
@@ -462,6 +463,21 @@ def test_books_that_cannot_be_written_admit_no_call_and_stay_as_they_are(tmp_pat
 
 def opened_again(books: agent_search.Books) -> agent_search.Books:
     return agent_search.Books(path=books.path, limit_usd=books.limit_usd)
+
+
+def test_books_another_process_does_not_let_go_admit_no_call_and_keep_nobody_waiting(tmp_path, monkeypatch):
+    books = opened(tmp_path)
+    monkeypatch.setattr(agent_search, "LOCK_WAIT_S", 0.2, raising=False)
+    with books._lock().open("a") as other:
+        fcntl.flock(other.fileno(), fcntl.LOCK_EX)
+        letting_go = threading.Timer(3, lambda: fcntl.flock(other.fileno(), fcntl.LOCK_UN))
+        letting_go.start()
+        began = time.monotonic()
+        refused = books.book("as-later", 1, 1.0)
+        took = time.monotonic() - began
+        letting_go.cancel()
+    assert refused == "books_unwritable" and took < 2
+    assert books.book("as-later", 1, 1.0) is None
 
 
 def test_new_books_that_cannot_be_written_are_not_left_behind_empty(tmp_path):

@@ -530,15 +530,20 @@ _TERMINAL = logging.getLogger("uvicorn.error")  # the server's own log, in the t
 
 
 class _Serialized:
-    """A retriever whose rankings take the e5 lock (the agent's searches run inside the loop)."""
+    """A retriever whose rankings take the e5 lock (the agent's searches run inside the loop), waited for
+    no longer than ``left`` says, where a question's time is counted."""
 
-    def __init__(self, retriever) -> None:
-        self._retriever = retriever
+    def __init__(self, retriever, left: Callable[[], float] | None = None) -> None:
+        self._retriever, self._left = retriever, left
 
     def rank(self, *args, **kwargs):
         """The wrapped retriever's ranking, under the e5 lock."""
-        with _E5_LOCK:
+        if not _E5_LOCK.acquire(timeout=-1 if self._left is None else max(0.0, self._left())):
+            raise _waited_too_long()
+        try:
             return self._retriever.rank(*args, **kwargs)
+        finally:
+            _E5_LOCK.release()
 
 
 def _load_search_model() -> None:
@@ -2122,6 +2127,10 @@ def _agent_run(
         """The seconds of the question's time that are left."""
         return QUESTION_S - (time.monotonic() - arrived)
 
+    def to_ask() -> float:
+        """The seconds until the question's last model call has to be over: the rest is the checks'."""
+        return left() - CHECK_S
+
     created = datetime.now(UTC).isoformat(timespec="seconds")
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
         raise _Refusal(
@@ -2219,7 +2228,7 @@ def _agent_run(
                     index.close()
                     raise _Refusal(409, "Brief verweigert", refused)
                 retriever = _Serialized(
-                    product_index.IndexRetriever(index, revision, lock=split_lock)
+                    product_index.IndexRetriever(index, revision, lock=split_lock), to_ask
                 )
                 records = product_index.records(index, revision, lock=split_lock)
                 searched = {
@@ -2247,7 +2256,7 @@ def _agent_run(
                 raise _Refusal(409, "Passagen veraltet", stale)
             if retriever is None:  # it embeds every passage when it is built: under the lock
                 retriever = _Serialized(
-                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
+                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5)), to_ask
                 )
         records = _for_a_model(records, approved)
         condition = evidence_agent.CONDITIONS["agent"]
@@ -2351,15 +2360,14 @@ def _agent_run(
         efforts = CLAUDE_EFFORTS if provider["route"] == "claude" else (None,)
         attempts: list[tuple[str | None, evidence_agent.CaseResult]] = []
 
-        def time_for_one() -> float | None:
-            """The seconds an attempt may take now; None when a lost answer is not asked again for want of time,
-            which the notice says. A question that never got to ask is refused."""
-            within = left() - CHECK_S
-            if within >= ATTEMPT_MIN_S:
-                return within
+        def time_for_one() -> bool:
+            """Whether an attempt still has time now; a lost answer that has none is not asked again, which the
+            notice says. A question that never got to ask is refused."""
+            if to_ask() >= ATTEMPT_MIN_S:
+                return True
             if not attempts:
                 raise _waited_too_long()
-            return None
+            return False
 
         try:
             for effort in efforts:
@@ -2367,15 +2375,14 @@ def _agent_run(
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
                 attempt = config if effort is None else replace(config, effort=effort)
-                if time_for_one() is None:
+                if not time_for_one():
                     break
                 with (
                     _comparison_hold(books, provider["route"], case, attempt) as steps,
                     trace.searches(evidence_search, attempt=len(attempts) + 1),
                     heard.searches(evidence_search, records),
                 ):
-                    within = time_for_one()  # read again: another process may have held the books' lock until now
-                    if within is None:
+                    if not time_for_one():  # read again: another process may have held the books' lock until now
                         break
                     if attempts:
                         heard.add("again")
@@ -2396,7 +2403,7 @@ def _agent_run(
                         matrix_rest_usd=steps,
                         limits=limits,
                         product=books,
-                        within_s=within,
+                        until=arrived + QUESTION_S - CHECK_S,
                     )
                 attempts.append((effort, result))
                 if (result.outcome, result.detail) != LOST_TO_THINKING:
@@ -3828,7 +3835,7 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
     """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
     one lock: the product ledger, each model step's ledger and the comparison page's hold. A hold
     that could not be given back when its attempt ended is given back here, once the books can be
-    written again."""
+    written again, also after a restart: no attempt lasts as long as twice a question's time."""
     kept = agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
         lock=_route_lock(books, route),
@@ -3836,7 +3843,10 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
         ledgers=_route_ledgers(books, route),
         product=lambda: agent_search.product_books(books),
     )
-    for ledger, case in [h for h in _NOT_GIVEN_BACK if h[0] == kept.ledgers[_HOLD]]:
+    ledger = kept.ledgers[_HOLD]
+    ended = {case for held, case in _NOT_GIVEN_BACK if held == ledger}
+    ended |= agent_search.unsettled(ledger, older_than_s=2 * QUESTION_S)  # of a process that is gone
+    for case in ended:
         if kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
             _NOT_GIVEN_BACK.discard((ledger, case))
     return kept

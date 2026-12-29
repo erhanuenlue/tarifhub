@@ -525,9 +525,12 @@ def _ask(  # noqa: PLR0913 - one answer, its judge, its books and which call it 
     ``checked`` is the packet's SHA-256: the books name a call by it, so under other bytes the
     same request could be booked, and sent, a second time."""
 
-    parsed, packet_sha256 = zp._packet(packet)
-    if packet_sha256 != checked:
+    held = packet.read_bytes()
+    if hashlib.sha256(held).hexdigest() != checked:
         raise Refused("the packet is not the one that was checked: nothing was sent")
+    packet = folder / "packet-in-use.json"  # the checked bytes, for ``run_judge`` reads them itself
+    packet.write_bytes(held)
+    parsed, packet_sha256 = zp._packet(packet)
     cell = f"{packet_sha256[:16]}/{answer}/{judge.model}" + (f"/r{repeat}" if repeat > 1 else "")
     wire.expect(digest, lambda kind, what: _keep(folder, "replies", {"cell": cell, kind: what}))
     sent_at = zr._now()

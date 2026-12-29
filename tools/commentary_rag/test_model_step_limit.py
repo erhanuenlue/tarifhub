@@ -15,6 +15,7 @@ import json
 import sys
 import threading
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -218,6 +219,21 @@ def test_a_comparison_that_has_its_answer_keeps_it_when_its_hold_cannot_be_given
     monkeypatch.setattr(analyst_api.agent_search, "_append", write)
     assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
     assert [e["event"] for e in map(json.loads, (claude / "analyst-claude-comparison-hold-ledger.jsonl").read_text().splitlines())] == ["reserve", "settle"]
+
+
+@pytest.mark.parametrize(("hours", "held"), [(0, 4.4352), (1, 0.0)])
+def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(api, claude, monkeypatch, hours, held):  # noqa: F811 - the fixture imported above
+    """A new process knows nothing of it. One that another process may still need stays."""
+    product = analyst_api._provider()[3]
+    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", set())
+    config = generation.Config(model="claude-opus-5-5")
+    entered = analyst_api._comparison_hold(product, "claude", "c1", config)
+    entered.__enter__()  # and the process ends here
+    ledger = claude / "analyst-claude-comparison-hold-ledger.jsonl"
+    (line,) = map(json.loads, ledger.read_text().splitlines())
+    line["at"] = (datetime.fromisoformat(line["at"]) - timedelta(hours=hours)).isoformat()
+    ledger.write_text(json.dumps(line) + "\n")
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == held
 
 
 def test_books_that_carry_two_limits_admit_nothing_under_either(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above

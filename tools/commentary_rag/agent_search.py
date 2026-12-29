@@ -32,6 +32,7 @@ import html
 import json
 import math
 import os
+import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -85,7 +86,8 @@ Outcome = Literal[
 ]
 # Why the books admit no call: the call does not fit the limit, they are kept under another limit
 # than the configured one, they cannot be read (damaged books included), or they cannot be written
-# (a full disk, a folder without the right to write, a lock that cannot be opened).
+# (a full disk, a folder without the right to write, a lock that cannot be opened or that another
+# process does not let go).
 Refusal = Literal["budget", "books_other_limit", "books_unreadable", "books_unwritable"]
 # One search's status: a closed list, each with its fixed text.
 SEARCH_STATUS = {
@@ -210,12 +212,24 @@ class Settings:
     window: int = WINDOW
 
 
+LOCK_WAIT_S = 10.0  # the books' lock is held for one read and one line: longer, and they cannot be written
+
+
 @contextlib.contextmanager
 def _locked(lock: Path) -> Iterator[None]:
-    """An exclusive file lock, across threads and processes."""
+    """An exclusive file lock, across threads and processes; ``TimeoutError``, an ``OSError``, when
+    another holder does not let go within ``LOCK_WAIT_S``."""
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        until = time.monotonic() + LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= until:
+                    raise TimeoutError("another process holds the lock of the books") from None
+                time.sleep(0.02)
         try:
             yield
         finally:
@@ -268,6 +282,22 @@ def _committed(events: list[dict]) -> float:
         else:
             settled[key] = float(event["cost_usd"])
     return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
+
+
+def unsettled(path: Path, *, older_than_s: float) -> set[str]:
+    """The runs whose first step a ledger reserved so long ago and never settled; none where the ledger
+    cannot be read, which every booking refuses by itself."""
+    try:
+        events = _ledger(path, pinned=False)[1]
+        settled = {e["run"] for e in events if e["event"] == "settle"}
+        now = datetime.now(UTC)
+        return {
+            e["run"]
+            for e in events
+            if e["run"] not in settled and (now - datetime.fromisoformat(e["at"])).total_seconds() > older_than_s
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
 
 
 def _append(path: Path, event: dict) -> None:

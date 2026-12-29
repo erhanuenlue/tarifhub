@@ -321,6 +321,27 @@ def test_a_wait_that_takes_longer_than_it_should_sends_nothing_after_the_questio
     assert sent == [0.0] and replies["a"].verdict.error == "timeout"
 
 
+def test_a_call_that_was_about_to_be_sent_when_the_question_ended_is_not_named_as_sent(caplog):
+    """Its thread runs already, and finds that the time is over."""
+    sent, main, asked, ended = [], threading.current_thread(), threading.Event(), threading.Event()
+
+    def left() -> float:
+        if threading.current_thread() is main:
+            asked.wait(5)
+            return 0.05
+        asked.set()
+        ended.wait(5)
+        return -1.0
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(sent.append)),
+                           sleep=lambda s: None, left=left)
+    threading.Timer(0.5, ended.set).start()
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        reply = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})["a"]
+        time.sleep(0.6)
+    assert (reply.verdict.error, reply.attempts, sent, caplog.records) == ("timeout", (), [], [])
+
+
 def test_a_verdict_that_comes_after_the_questions_end_releases_nothing_and_its_cost_is_kept():
     now = [0.0]
 

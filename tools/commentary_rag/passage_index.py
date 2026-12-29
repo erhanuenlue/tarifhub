@@ -53,6 +53,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
+from itertools import pairwise
 from pathlib import Path
 from typing import Annotated, Any, Literal, Protocol
 
@@ -1313,6 +1314,8 @@ class Coverage(BaseModel):
 
 # --- storage ----------------------------------------------------------------------------------
 
+_AFTER_EVERY_SEAL = "9999-12-31"  # stands for a date an earlier index lost (_date_earlier_documents)
+
 _DDL = """
 CREATE TABLE IF NOT EXISTS {p}document (
     document_sha256 TEXT PRIMARY KEY,
@@ -1638,7 +1641,7 @@ class PassageIndex:
         except BaseException:
             db.close()
             raise
-        return cls(
+        index = cls(
             db,
             embedder=embedder,
             count_passage_tokens=count_passage_tokens,
@@ -1647,6 +1650,8 @@ class PassageIndex:
             clock=clock,
             pdftotext=pdftotext,
         )
+        index._date_earlier_documents()
+        return index
 
     def close(self) -> None:
         """Close the database connection."""
@@ -1860,22 +1865,50 @@ class PassageIndex:
             dates.update(json.loads(row["effective_dates"]))
         return dates
 
-    def _withdrawn(self, revision: int) -> set[str]:
-        """The documents of an earlier development revision that a lock has taken out since: the
-        current one holds neither them nor a later file of the same address. An index made before the
-        stated dates were kept lost the date that sealed them, but not this."""
+    def _date_earlier_documents(self) -> None:
+        """Once per index made before the stated dates were kept: the dates of its documents' rows, and
+        for a document a lock had taken out by then a date after every seal. The date that sealed it is
+        lost there, but the revisions tell that it went and that no later file of its address took its
+        place. Such a document comes back under a seal only in a new index."""
 
-        current = self.current_revision("development")
-        if current in (None, revision) or self._revision(revision)["kind"] != "development":
-            return set()
-        rows = self._db.rows(
-            "SELECT m.document_sha256 FROM {p}revision_document m WHERE m.revision_id = %s "
-            "AND m.document_sha256 NOT IN (SELECT document_sha256 FROM {p}revision_document "
-            "WHERE revision_id = %s) AND m.document_sha256 NOT IN "
-            "(SELECT supersedes FROM {p}document WHERE supersedes IS NOT NULL)",
-            (revision, current),
-        )
-        return {r["document_sha256"] for r in rows}
+        undated = {
+            r["document_sha256"]: r
+            for r in self._db.rows(
+                "SELECT d.document_sha256, d.effective_dates FROM {p}document d WHERE NOT EXISTS "
+                "(SELECT 1 FROM {p}stated_date s WHERE s.document_sha256 = d.document_sha256)"
+            )
+        }
+        if not undated:
+            return
+        members: dict[int, set[str]] = {
+            r["revision_id"]: set()
+            for r in self._db.rows(
+                "SELECT revision_id FROM {p}revision WHERE kind = 'development' ORDER BY revision_id"
+            )
+        }
+        for r in self._db.rows("SELECT revision_id, document_sha256 FROM {p}revision_document"):
+            if r["revision_id"] in members:
+                members[r["revision_id"]].add(r["document_sha256"])
+        replaces = {
+            r["document_sha256"]: r["supersedes"]
+            for r in self._db.rows(
+                "SELECT document_sha256, supersedes FROM {p}document WHERE supersedes IS NOT NULL"
+            )
+        }
+        held = list(members.values())
+        gone = {
+            sha
+            for earlier, later in pairwise(held)
+            for sha in earlier - later - {replaces.get(new) for new in later - earlier}
+        } - (held[-1] if held else set())
+        dates = {(sha, d) for sha, r in undated.items() for d in json.loads(r["effective_dates"])}
+        dates |= {(sha, _AFTER_EVERY_SEAL) for sha in gone & undated.keys()}
+        with self._db.transaction():
+            self._db.executemany(
+                "INSERT INTO {p}stated_date (document_sha256, effective_date) VALUES (%s, %s) "
+                "ON CONFLICT DO NOTHING",
+                sorted(dates),
+            )
 
     def _every_date(self, document: dict[str, Any]) -> tuple[str, ...]:
         """The dates a lock judges a stored document by, in every revision that holds it: those of its
@@ -2452,12 +2485,10 @@ class PassageIndex:
             "{p}document d ON d.document_sha256 = p.document_sha256 WHERE m.revision_id = %s",
             (revision,),
         )
-        withdrawn = self._withdrawn(revision)
         return sorted(
             r["document_sha256"]
             for r in rows
-            if r["document_sha256"] not in withdrawn
-            and permitted(r["document_sha256"], r["edition"], self._every_date(r))
+            if permitted(r["document_sha256"], r["edition"], self._every_date(r))
         )
 
     def counts(self) -> dict[str, int]:
@@ -2727,7 +2758,6 @@ class PassageIndex:
         for d in documents.values():
             starts_of.setdefault(d["role"], set()).add(json.loads(d["effective_dates"])[0])
         settings_sha = self._revision(revision)["settings_sha256"]
-        withdrawn = self._withdrawn(revision) if permitted is not None else set()
         out = []
         for sha, d in sorted(
             documents.items(),
@@ -2738,9 +2768,7 @@ class PassageIndex:
             ),
         ):
             dates = json.loads(d["effective_dates"])
-            if permitted is not None and (
-                sha in withdrawn or not permitted(sha, d["edition"], self._every_date(d))
-            ):
+            if permitted is not None and not permitted(sha, d["edition"], self._every_date(d)):
                 continue  # decided from its metadata: none of its rows is read
             later = sorted(s for s in starts_of[d["role"]] if s > max(dates))
             pages = [

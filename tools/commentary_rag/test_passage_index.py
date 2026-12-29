@@ -698,11 +698,20 @@ def test_an_index_made_before_the_dates_were_kept_hands_out_no_withdrawn_documen
     before = index.current_revision()
     index.ingest([january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL)
     index._db.execute("DELETE FROM {p}stated_date", ())
+    index = open_index()  # opened by today's code for the first time
     seen = lambda sha256, edition, dates: max(dates) < SEALED  # noqa: E731 - the seal, as a reader asks it
 
     assert {h.edition for h in index.search("Position Tarif", k=20, revision=before, permitted=seen).hits} == {JAN}
     assert {row["edition"] for row in index.passages(before, permitted=seen)} == {JAN}
     assert [d.edition for d in index.coverage(before, permitted=seen).documents] == [JAN]
+
+    # neither the same bytes with the first date alone nor a new file of the address bring it back
+    again = index.ingest([january, july], exclusions=SEAL)
+    assert [(d.edition, d.action) for d in again.documents] == [(JAN, "duplicate"), (JUL, "skipped_locked")]
+    (corrected,) = sources(tmp_path, "b.json", (JUL, JULY_CORRECTED, "Kommentar v2.pdf"))
+    index.ingest([january, corrected], exclusions=SEAL)
+    held = {row["document_sha256"] for row in index.passages(before, permitted=seen)}
+    assert held == {january.sha256}
 
 
 def test_a_seal_set_later_withdraws_a_document_by_a_date_only_an_ingest_stated(open_index, tmp_path):

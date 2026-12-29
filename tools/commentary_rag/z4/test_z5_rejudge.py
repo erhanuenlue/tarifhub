@@ -414,6 +414,26 @@ def test_a_packet_with_other_bytes_and_the_same_answers_is_not_sent_either(paths
     assert model.asked == ["probe"]
 
 
+def test_the_books_name_every_call_by_the_checked_packet_whatever_happens_to_the_file(paths, monkeypatch) -> None:
+    """The packet changes after the last look at it, before the judge's own code reads it again."""
+
+    packet, judged = paths.parent / "z4-runs/primary/paket.json", rj.zj.run_judge
+    checked = zp.sha256_file(packet)[:16]
+
+    def meddling(path, *args, **more) -> dict:
+        kept = packet.read_bytes()
+        packet.write_bytes(kept + b"\n")
+        try:
+            return judged(path, *args, **more)
+        finally:
+            packet.write_bytes(kept)
+
+    monkeypatch.setattr(rj.zj, "run_judge", meddling)
+    _run(paths, 1, _new())
+    booked = {e["cell"].split("/")[0] for e in zb.read(next((_local(paths) / "books").glob("*.jsonl"))) if e["event"] == "reserve" and "/X01/" not in e["cell"]}
+    assert checked in booked and len(booked) == 2  # the packet of the 40 and the one of the control
+
+
 def test_a_second_run_with_a_copy_of_the_path_list_is_refused(paths, monkeypatch) -> None:
     """Both are started at the same moment: the second one begins before the first has its folder."""
 

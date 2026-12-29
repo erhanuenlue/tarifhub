@@ -1273,6 +1273,50 @@ def test_an_import_that_holds_a_lock_keeps_no_question_past_its_time(api, monkey
     assert took < 2 and claude.efforts == []
 
 
+def test_a_ranking_waits_for_the_search_model_only_as_long_as_the_question_has_time():
+    held, go = threading.Event(), threading.Event()
+
+    def importing():
+        with analyst_api._E5_LOCK:
+            held.set()
+            go.wait(4)
+
+    other = threading.Thread(target=importing)
+    other.start()
+    held.wait(5)
+    began = time.monotonic()
+    with pytest.raises(analyst_api._Refusal, match="nichts verbucht"):
+        analyst_api._Serialized(SimpleNamespace(rank=lambda *a, **k: []), lambda: 0.2).rank("q")
+    took = time.monotonic() - began
+    go.set()
+    other.join()
+    assert took < 2
+
+
+@pytest.mark.parametrize(("late", "ends"), [(False, ("answer", None)), (True, ("persistence_error", "settlement_not_saved"))])
+def test_an_unsettled_answer_goes_on_only_when_nothing_else_is_wrong_with_it(api, monkeypatch, late, ends):
+    """An answer that comes after its limit ends as before: what could not be saved is named, not the time."""
+    now, _, _ = _timed(monkeypatch, 1)
+    claude = ThinkingClaude(exhausted=set())
+
+    def slow(request: httpx.Request) -> httpx.Response:
+        if late and not request.url.path.endswith("/count_tokens"):
+            now[0] += 700
+        return claude(request)
+
+    _claude(monkeypatch, slow)
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"]) == ends
+
+
 def test_a_paid_answer_stays_when_its_settlement_cannot_be_written(api, monkeypatch, tmp_path):
     """The books keep the call at its reservation, the higher amount, and the reader gets what was paid for."""
     monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
@@ -1342,7 +1386,7 @@ def test_the_time_of_a_question_runs_while_it_waits_for_its_thread(api, monkeypa
 
     monkeypatch.setattr(analyst_api, "_RUN_THREADS", Taken())
     monkeypatch.setattr(analyst_api, "time", SimpleNamespace(monotonic=lambda: time.monotonic() + shift[0], perf_counter=time.perf_counter))
-    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda *a, **k: given.append(k["within_s"]) or call(*a, **k))
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda *a, **k: given.append(k["until"] - analyst_api.time.monotonic()) or call(*a, **k))
     if held_s is None:
         monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
     asked = time.monotonic()

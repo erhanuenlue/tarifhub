@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import json
 import logging
+import threading
 import time
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import Future, ThreadPoolExecutor, wait
@@ -254,17 +255,27 @@ class _Judge:
     def __call__(self, calls: Sequence[jv.Call], envelopes: Mapping[str, str]) -> dict[str, Asked]:
         """What came back per statement by the time the question's own is over: a call not begun by
         then is never sent, nor is a busy judge asked again after it; one still on its way has no verdict, and nobody waits for it."""
-        began = time.monotonic()
+        began, sending, turn = time.monotonic(), set(), threading.Lock()
+
+        def begin(statement: str) -> None:
+            """Under one lock with the look at who is on the way: past the end nobody sets out."""
+            with turn:
+                self._within(0.0)
+                sending.add(statement)
+
         pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
         try:
-            replies = {call.id: pool.submit(self._one, call, envelopes) for call in calls}
+            replies = {call.id: pool.submit(self._one, call, envelopes, begin) for call in calls}
             wait(replies.values(), timeout=None if self.left is None else max(0.0, self.left()))
+            with turn:
+                under_way = set(sending)
             out = {}
             for key, reply in replies.items():
-                if reply.cancel():  # never begun
-                    out[key] = self._failed("timeout")
-                elif reply.done():
+                if reply.done() and not reply.cancelled():
                     out[key] = reply.result()
+                elif key not in under_way:  # never begun, or its thread finds the time over
+                    reply.cancel()
+                    out[key] = self._failed("timeout")
                 else:  # on its way: sent, so the record holds it; the log says what it cost
                     sent = jv.Attempt(1, "timeout", None, True, False, round(time.monotonic() - began, 3), None, None)
                     out[key] = replace(self._failed("timeout"), attempts=(sent,))
@@ -273,11 +284,11 @@ class _Judge:
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
-    def _one(self, call: jv.Call, envelopes: Mapping[str, str]) -> Asked:
+    def _one(self, call: jv.Call, envelopes: Mapping[str, str], begin: Callable[[str], None]) -> Asked:
         if self.key is None:
             return self._failed("no_key")
         try:
-            self._within(0.0)
+            begin(call.id)
             attempts = jv.ask(
                 self.variant, self.key, self.client, call, envelopes, sleep=self._wait
             )
