@@ -15,8 +15,8 @@ export function WhyPanel({ panel = WHY_PANEL }: { panel?: Panel }) {
     <section className="space-y-3 rounded-lg border border-line bg-card p-5 text-sm text-body" data-testid="why-panel" lang="de">
       <h2 className="text-base font-semibold text-navy">Warum die Belegantwort</h2>
       <p>
-        Die Produktseite zeigt keinen Satz, den ein Modell geschrieben hat. Diese Seite zeigt den Weg, in dem ein Modell
-        die Antwort schreibt und ein Freigabeschritt Aussagen durchlässt. Gemessen wurde er so:
+        Die Seite «Alle 174 Änderungen» zeigt keinen Satz, den ein Modell geschrieben hat. Diese Seite zeigt den Weg, in dem
+        ein Modell die Antwort schreibt und ein Freigabeschritt Aussagen durchlässt. Gemessen wurde er so:
       </p>
 
       <div className="space-y-2" data-testid="why-z4">

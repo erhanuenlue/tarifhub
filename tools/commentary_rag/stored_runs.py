@@ -57,7 +57,7 @@ DAY = "stored/approvals-2026-12-20.json"
 READERS = ("tools/commentary_rag/stored_shape.py", "apps/tarifguard/lib/stored-shape.ts")
 ORIGIN = "GESPEICHERT"
 STEPS = ("answer", "search", "agent", "order")
-FIXTURE_CELLS = ("P04", "P05", "V01")  # what the console's offline journey opens
+FIXTURE_CELLS = ("P04", "P05", "V01", "V02")  # what the console's offline journeys open
 CONSOLE = REPO / "apps" / "tarifguard" / "tests" / "fixtures" / "stored-runs"
 InEffect = Callable[[str], Mapping]  # from a comparison's key to the approvals in effect, all files joined
 

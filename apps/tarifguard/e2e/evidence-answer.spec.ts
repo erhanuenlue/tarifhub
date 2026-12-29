@@ -152,8 +152,8 @@ async function noModelSentence(page: Page) {
 }
 
 async function openPage(page: Page) {
-  await page.goto("/change-analyst");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Change Analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Alle 174 Änderungen");
   await expect(page.getByLabel("Vorbereiteter Vergleich")).toBeEnabled();
 }
 

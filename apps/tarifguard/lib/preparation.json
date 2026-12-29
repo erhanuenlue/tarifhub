@@ -1,0 +1,46 @@
+{
+ "documents": [
+  {
+   "edition": "2026-01-01",
+   "sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+   "pages": 5,
+   "passages": 12
+  },
+  {
+   "edition": "2026-07-01",
+   "sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+   "pages": 8,
+   "passages": 31
+  }
+ ],
+ "shown": {
+  "passage_id": "2026-07-01/p6/s2.5/5",
+  "edition": "2026-07-01",
+  "page": 6,
+  "section": "2.5",
+  "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird. Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:"
+ },
+ "coloured": [
+  "2026-07-01/p6/s2.5/1",
+  "2026-07-01/p6/s2.5/2",
+  "2026-07-01/p6/s2.5/3",
+  "2026-07-01/p6/s2.5/4",
+  "2026-07-01/p6/s2.5/5",
+  "2026-07-01/p6/s2.5/fn4"
+ ],
+ "vector": {
+  "model": "intfloat/multilingual-e5-large",
+  "positions": [
+   "1368.00",
+   "4700.00"
+  ],
+  "question": "Was hat sich zum 1. Juli 2026 bei den Positionen 1368.00 und 4700.00 geändert? Erkläre den dokumentierten Zusammenhang und zeige Belege, Gültigkeit und offene Prüfpunkte.",
+  "dimensions": 1024,
+  "full": 0.0657188817858696,
+  "values": "7vbzwTTR+X9h7lgEtuqQ1yNvCORg5BEUBeXVsv7D1wq26tYtWGuzBg9Oz8gSBVXiwzko+hDz0UaT9bfYvyQJ0bTvYSaWJfs73e/GGz8QGZp/2kqwGkUwG00U5zI5xsc3FSUmBC/kQ7jxM1k4JiI3Xxyywyva5dcmQfkS1wT7XUX6VVVe4PygwoO7zjMGX2S98JDXKcMIAdLjGQ716kMV8YeBwJspxBZJCe/elDSBuBopGQzBAh5n3hIcBxsXN0wT4jyrZjZD753uMrEYCNbXuyG5nRE7Qtqm0sQ7xN1dAFouAi9HbTsZ6JbkF+SXAWI34A0z+fn8Nbc522Zk1e41HQXb/8ob8MY9EiAa3OOfv+G5/wAyzPwzDA2/HJAiDwbY+NM7Bn9ODRm9gZM3p406/6ebBfuB9ncaHtDZ99RF5xbgC6oJZuUt3wDGXuftf8Ppq2RC4inynPQstUbjXPPr6xIYwX8txvPZaedXys6/4+fG2TAPDyDu4oHHALXZ2SrB24F/GFa08hgeF0kgl/s202pxV09VG3/GO2CBwxJTtzDAEZUMLFcMzkRDtfWxIu9CY/ucJyZeB72n3LvR3BQ0xPvtMvyxy7Hbw9uxLSfxrEAR/xLA6wd44CQz4D0+TulhI+n5TOP/0CnYrNfQ/CYF3zQoErBDKDAFEifbJbJ/9mfjrFseHvHfIx7wfsPJVNVSxCQIERPHqPYq0kAh45UX9iDUwNQpf2ZsmP0nJMrNLEEU8QklpxjN9i7vtDD44NVGvn+j8bbpCR7s1emX7wj11Ak3QUD6yTj1E1V4ZUHEFA4GyJuqNfHrqw+v6qSdyGsFIdUh3fj58iy+6GQwCtQ7f9TbI+iXsz4D4+/CGDnJ7MFDpOzGPkTJgqi8yVoFCxVulS7kt+Iv2RC9gdPPx/Mou5v3whr9FzhHFJ8yN9IYV/XRWpL08xcTGGRQ8REK55ok2KzLyfOmlgE87Gng5/S907BQDg2Zet1AEgvn8+rPviq9JqQ77v+p4Mo+qg0ADROrwPjWDSEWQHLCWcDugS36vcDFxB0dziAPQhLsLDcNDhUDquQPfyYwCqmB4PLnBtxNzQYBArYunRLCbPLYDfzE+RpNOEFkyVNhL7XE7eQErg/pKtfXLBZlpd0eJjX2yBvp//2/sa4+gUEUCtoJmeTv+fDxGSQzIWnJFsK3wq8OgRfXM8zwnKZZvifqN8jpgSSyQjHbCjV/3iLEu8kHwif9rcnxC+HpHDdA6tclFPTFq1fbjiT54AIfF5BwOQ09BDpFJSIWKxhdFwq6TNsDlGR8BOPdCg9k+TXc38DhHxNAUMUiM/BEVODVUVwl0BDZFtdM+LcmDQoqzPDwvecPGcq12Q=="
+ },
+ "pictures": {
+  "titelseite.png": "11ee3fe438aa8f851aec4231ae4501744c4ad496b9be542bfd09abf4f577df86",
+  "seite-6.png": "fdf99d4a0b187579143652c2b01205ca4cccc5ad72889926be0561c42e155f11"
+ }
+}

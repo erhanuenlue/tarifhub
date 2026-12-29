@@ -3,7 +3,7 @@ import path from "node:path";
 
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { OrderView } from "@/components/analyst/OrderView";
 import type { EvidenceAnswer } from "@/lib/evidence";
 import { ORDER_EVALUATION, ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";

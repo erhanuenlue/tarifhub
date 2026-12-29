@@ -29,8 +29,7 @@ export function MockNotice() {
     <div className="border-b border-line bg-warning/10" role="status" data-testid="mock-notice">
       <p className="mx-auto max-w-5xl px-4 py-2 text-sm text-body">
         <span className="font-semibold text-warning">Mock-Modus:</span> Diese Konsole zeigt Mock-Daten
-        (Fixtures der Tests, keine Live-Dienste). Antworten des Agenten sind gespeicherte Läufe, die
-        wiedergegeben werden, nicht neu erzeugt.
+        (Fixtures der Tests, keine Live-Dienste). Antworten sind aufgezeichnet oder erfunden, kein Modell läuft.
       </p>
     </div>
   );

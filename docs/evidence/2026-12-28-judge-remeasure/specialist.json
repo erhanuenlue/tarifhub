@@ -1,0 +1,73 @@
+{
+ "format": "tarifhub-z5-rejudge/1",
+ "december": {
+  "model": "openai/gpt-6.2-astra",
+  "e1": {
+   "answers": 20,
+   "same": 13,
+   "raw_agreement": 0.65,
+   "kappa": 0.36363636363636365,
+   "no_judgement": 0
+  },
+  "all_40": {
+   "answers": 40,
+   "same": 24,
+   "raw_agreement": 0.6,
+   "kappa": 0.20792079207920788,
+   "no_judgement": 0
+  }
+ },
+ "passes": [
+  {
+   "pass": 1,
+   "e1": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.3488372093023256,
+    "no_judgement": 0
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 24,
+    "raw_agreement": 0.6,
+    "kappa": 0.20792079207920788,
+    "no_judgement": 0
+   }
+  },
+  {
+   "pass": 2,
+   "e1": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.36363636363636365,
+    "no_judgement": 0
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 24,
+    "raw_agreement": 0.6,
+    "kappa": 0.23076923076923075,
+    "no_judgement": 0
+   }
+  },
+  {
+   "pass": 3,
+   "e1": {
+    "answers": 20,
+    "same": 13,
+    "raw_agreement": 0.65,
+    "kappa": 0.36363636363636365,
+    "no_judgement": 0
+   },
+   "all_40": {
+    "answers": 40,
+    "same": 24,
+    "raw_agreement": 0.6,
+    "kappa": 0.23076923076923075,
+    "no_judgement": 0
+   }
+  }
+ ]
+}

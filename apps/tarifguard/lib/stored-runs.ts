@@ -250,7 +250,7 @@ export interface StoredProductView {
 }
 
 /**
- * The answer the product page ended with, by its own rules (app/change-analyst/page.tsx): revision 1,
+ * The answer the product page ended with, by its own rules (app/change-analyst/alle-aenderungen/page.tsx): revision 1,
  * then the search's or the agent's revision 2 if it replaces it, then the model's order if it is a
  * later revision that says exactly the same.
  */

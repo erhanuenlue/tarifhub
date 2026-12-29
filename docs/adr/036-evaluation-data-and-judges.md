@@ -145,6 +145,16 @@ Until then the status read: Proposed, implemented and used (state on 2026-12-19:
 - Whether the freeze record's `shown_to` takes further readers of the material: the reviewing model session of `z4-primary-v1` is named in this ADR only, its record lists the author and the drafting model.
 - One sentence in `BEWERTUNGSANLEITUNG.md` for a question without required statements: whether supported context beside an abstention counts as an answer ("eine Auskunft").
 
+## The same task with gpt-6.3-astra (28 Dec 2026)
+
+The product uses `gpt-6.3-astra` for its check of single statements; the December run was judged by `gpt-6.2-astra`. On 28 December 2026, after all results of December were known, `gpt-6.3-astra` judged 60 of its answers again: the 20 of the reference E1, the 20 of the control and the 20 further answers Erhan rated on 26 December. Instruction, schema, effort (`xhigh`) and output allowance were those of December; the rule was pushed before the first paid call.
+
+**Result.** Cohen's kappa against E1 is 0.83, 0.69 and 0.69 in three passes. On the control the judge said `ja` to no answer and `teilweise` to 1, 2 and 1 of 20. It meets both thresholds in 3 of 3 passes. The five further answers Erhan rated `nein` got a `nein` in no pass, and from `gpt-6.2-astra` neither.
+
+**What follows.** The decision stays, with its judges, its thresholds, its reference and every figure of December. The new figures stand beside them and replace none. They do not show that one model judges better than the other, and they say nothing about the product's check, whose settings stay as they are.
+
+Evidence, tables and limits: [re-measurement](../evidence/2026-12-28-judge-remeasure/README.md).
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-037: The answer on the product page is built by code from checked evidence and approved sentences](037-evidence-answer.md)

@@ -5,6 +5,8 @@
 module.exports = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
+    // Tailwind's own widths, in order, and the one from which /change-analyst stands side by side (components/ai/Frame.tsx, WIDE)
+    screens: { sm: "640px", md: "768px", wide: "1000px", lg: "1024px", xl: "1280px", "2xl": "1536px" },
     extend: {
       colors: {
         sky: "#0EA5E9", // brand signal: accents, highlights — not a text carrier

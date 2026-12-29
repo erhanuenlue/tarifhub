@@ -2,7 +2,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import { readFileSync } from "node:fs";
 import path from "node:path";
 
-import ChangeAnalystPage from "@/app/change-analyst/page";
+import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { GeneralChangeView } from "@/components/analyst/GeneralChangeView";
 import { ListNotices } from "@/components/analyst/ListNotices";
 import { type ListCheck, notComparedAll, parseListCheck } from "@/lib/list-check";

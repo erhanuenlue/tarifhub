@@ -61,18 +61,19 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 
 | Ordner | Einordnung | Dateien | übernommen, unverändert | übernommen, geändert | neu | Zeilen hinzu | Zeilen weg | Inhalt |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 63 | 21 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
-| `.github/` | übernommen, angepasst | 2 | 1 | 1 | 0 | 217 | 30 | CI |
-| `apps/` | erweitert | 267 | 52 | 31 | 184 | 143618 | 1125 | Konsole TarifGuard und zwei Platzhalter |
+| `.claude/` | übernommen, angepasst | 4 | 0 | 4 | 0 | 65 | 22 | Agenten-Einrichtung der Entwicklungssitzungen (Vorbereitung und Wartung) |
+| `.github/` | erweitert | 3 | 1 | 1 | 1 | 286 | 30 | CI |
+| `apps/` | erweitert | 312 | 51 | 32 | 229 | 150929 | 1128 | Konsole TarifGuard und zwei Platzhalter |
 | `data/` | neu | 8 | 0 | 0 | 8 | 805 | 0 | datierte Manifeste der BAG-Dokumente mit SHA-256 |
 | `db/` | übernommen, angepasst | 3 | 0 | 3 | 0 | 8 | 10 | Datenbankschema |
-| `docs/` | erweitert | 1044 | 4 | 2 | 1038 | 1244186 | 22 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
-| `notebooks/` | neu | 149 | 0 | 0 | 149 | 113429 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
+| `docs/` | erweitert | 1211 | 4 | 2 | 1205 | 1270274 | 65 | Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder |
+| `notebooks/` | neu | 175 | 0 | 0 | 175 | 122250 | 0 | ausgeführtes Notebook Z6 mit seinen Eingaben |
+| `praesentation/` | neu | 18 | 0 | 0 | 18 | 7646 | 0 |  |
 | `scripts/` | erweitert | 4 | 1 | 2 | 1 | 105 | 6 | Startskripte |
 | `services/` | erweitert | 157 | 114 | 30 | 13 | 6694 | 237 | Dienste der Plattform |
-| `tools/` | erweitert | 390 | 2 | 3 | 385 | 266188 | 3 | Werkzeuge; darin der Change Analyst |
-| Dateien im Wurzelverzeichnis | erweitert | 11 | 1 | 6 | 4 | 606 | 143 |  |
-| **Summe** | | 2039 | 175 | 82 | 1782 | 1775919 | 1597 | |
+| `tools/` | erweitert | 410 | 2 | 3 | 405 | 271296 | 3 | Werkzeuge; darin der Change Analyst |
+| Dateien im Wurzelverzeichnis | erweitert | 12 | 1 | 6 | 5 | 677 | 146 |  |
+| **Summe** | | 2317 | 174 | 83 | 2060 | 1831035 | 1647 | |
 
 ## Module unter `tools/`, `services/` und `apps/`
 
@@ -80,14 +81,25 @@ von sieben Dokumenten des BAG und `QUELLE.md` mit ihrer Herkunft; sie sind Fremd
 |---|---|---:|---:|---:|---:|---:|---:|---|
 | `apps/kassenflow/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
 | `apps/meldepilot/` | übernommen, angepasst | 16 | 11 | 5 | 0 | 372 | 324 |  |
-| `apps/tarifguard/` | erweitert | 235 | 30 | 21 | 184 | 142874 | 477 | Konsole; im Projekt die Seite `/change-analyst` |
+| `apps/tarifguard/` | erweitert | 280 | 29 | 22 | 229 | 150185 | 480 | Konsole; im Projekt die Seite `/change-analyst` |
 | `services/ingestion/` | erweitert | 84 | 53 | 19 | 12 | 5430 | 127 | Import und Einfrieren; im Projekt datierter Import mehrerer Ausgaben und Ausgabenvergleich |
 | `services/intelligence/` | übernommen, angepasst | 29 | 25 | 4 | 0 | 11 | 11 | TarifIQ, Regelprüfungen ohne Sprachmodell |
 | `services/mcp/` | übernommen, angepasst | 10 | 7 | 3 | 0 | 87 | 71 | MCP-Server mit lesenden Werkzeugen |
 | `services/serving/` | erweitert | 34 | 29 | 4 | 1 | 1166 | 28 | Lese-API (REST, FHIR R4) mit der semantischen Suche; übernommen: am Code unter `src/` änderte sich nichts, nur an README, Abhängigkeiten (`pyproject.toml`, `uv.lock`) und zwei Testdateien, eine davon neu |
 | `tools/bench/` | übernommen, angepasst | 1 | 0 | 1 | 0 | 1 | 1 | Messung der Antwortzeit der semantischen Suche |
-| `tools/commentary_rag/` | neu | 385 | 0 | 0 | 385 | 266185 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/commentary_rag/` | neu | 394 | 0 | 0 | 394 | 269042 | 0 | Change Analyst: Änderungsbericht, Suche in den BAG-Kommentaren, Belegagent, API, Auswertung |
+| `tools/docs_hook.py` | neu | 1 | 0 | 0 | 1 | 96 | 0 |  |
+| `tools/docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 456 | 0 |  |
+| `tools/embed_diagram_fonts.py` | neu | 1 | 0 | 0 | 1 | 91 | 0 |  |
+| `tools/journey_numbers.json` | neu | 1 | 0 | 0 | 1 | 156 | 0 |  |
+| `tools/journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 322 | 0 |  |
+| `tools/measurement_charts.py` | neu | 1 | 0 | 0 | 1 | 455 | 0 |  |
 | `tools/search_eval/` | übernommen, angepasst | 4 | 2 | 2 | 0 | 2 | 2 | Auswertung der semantischen Suche |
+| `tools/test_docs_hook.py` | neu | 1 | 0 | 0 | 1 | 162 | 0 |  |
+| `tools/test_docs_navigation.py` | neu | 1 | 0 | 0 | 1 | 304 | 0 |  |
+| `tools/test_embed_diagram_fonts.py` | neu | 1 | 0 | 0 | 1 | 41 | 0 |  |
+| `tools/test_journey_numbers.py` | neu | 1 | 0 | 0 | 1 | 113 | 0 |  |
+| `tools/test_measurement_charts.py` | neu | 1 | 0 | 0 | 1 | 55 | 0 |  |
 
 ## Nicht in diesem Ordner
 

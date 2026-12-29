@@ -48,7 +48,7 @@ test.afterAll(async () => {
  * then lists a newer one. */
 async function open(page: Page) {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   const comparison = /\nVergleich\n([0-9a-f]{64})\n/.exec(RECORDED["4700.00"])![1];
   await page.getByLabel("Vorbereiteter Vergleich").selectOption(comparison);
 }

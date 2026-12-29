@@ -45,7 +45,7 @@ for (const width of [1280, 390]) {
   test.describe(`at ${width} px`, () => {
     test.beforeEach(async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto("/change-analyst");
+      await page.goto("/change-analyst/alle-aenderungen");
       await expect(page.getByTestId("picker-list")).toBeVisible();
     });
 
@@ -167,7 +167,7 @@ for (const width of [1280, 390]) {
 }
 
 test("the list is used with the keyboard alone", async ({ page }) => {
-  await page.goto("/change-analyst");
+  await page.goto("/change-analyst/alle-aenderungen");
   await expect(page.getByTestId("picker-list")).toHaveValue(""); // nothing is chosen yet
   await page.getByTestId("picker-search").focus();
   await page.keyboard.type("placental growth factor (plgf)");
