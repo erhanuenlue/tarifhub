@@ -51,6 +51,7 @@ from __future__ import annotations
 
 import collections
 import contextlib
+import contextvars
 import hashlib
 import io
 import json
@@ -71,10 +72,12 @@ from datetime import UTC, date, datetime
 from functools import partial
 from pathlib import Path
 from typing import Annotated, Literal
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
+from concurrent.futures import Future
 from urllib.parse import quote
 
 import httpx
+from anyio import CapacityLimiter, WouldBlock, move_on_after, to_thread
 from fastapi import Body, FastAPI, Query, Request
 from fastapi import Path as PathParam
 from fastapi.responses import FileResponse, JSONResponse, Response
@@ -477,6 +480,25 @@ def _documented(records: dict[str, dict], passages) -> dict[str, dict]:
     return {pid: {**r, "document_sha256": of[pid]} for pid, r in records.items()}
 
 
+_HEADINGS: dict[str, tuple[section_reader.Heading, ...]] = {}  # per document SHA-256, read once
+
+
+def _for_a_model(records: dict[str, dict], approved: holdout.Approved) -> dict[str, dict]:
+    """The records as a model is given them: those of a chapter of refused applications say so
+    (passage_links.under_refused). The headings are read from the checked bytes of the document each
+    passage was cut from; where those cannot be had, the server's log says so and the passages of
+    that document are given as they stand."""
+    for sha256 in {r["document_sha256"] for r in records.values()} - _HEADINGS.keys():
+        try:
+            data, _ = DOCUMENTS.verified(sha256, approved)
+        except _Refusal as exc:
+            _TERMINAL.warning("Headings of the document %s not read, a chapter of refused applications "
+                              "is not named to the model: %s", sha256[:12], exc.title)
+            continue
+        _HEADINGS[sha256] = tuple(section_reader.headings(data))
+    return passage_links.under_refused(records, _HEADINGS)
+
+
 def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
     """Why the passages cannot be cited, if one of them names a document this installation does
     not serve (an earlier file of its edition): a citation opens the page of its own document."""
@@ -508,15 +530,20 @@ _TERMINAL = logging.getLogger("uvicorn.error")  # the server's own log, in the t
 
 
 class _Serialized:
-    """A retriever whose rankings take the e5 lock (the agent's searches run inside the loop)."""
+    """A retriever whose rankings take the e5 lock (the agent's searches run inside the loop), waited for
+    no longer than ``left`` says, where a question's time is counted."""
 
-    def __init__(self, retriever) -> None:
-        self._retriever = retriever
+    def __init__(self, retriever, left: Callable[[], float] | None = None) -> None:
+        self._retriever, self._left = retriever, left
 
     def rank(self, *args, **kwargs):
         """The wrapped retriever's ranking, under the e5 lock."""
-        with _E5_LOCK:
+        if not _E5_LOCK.acquire(timeout=-1 if self._left is None else max(0.0, self._left())):
+            raise _waited_too_long()
+        try:
             return self._retriever.rank(*args, **kwargs)
+        finally:
+            _E5_LOCK.release()
 
 
 def _load_search_model() -> None:
@@ -1080,10 +1107,20 @@ def mark_text(
     ``occurrence`` (F05 of the review of 352d7ce): of the equally long first runs, in the order of
     the page, the one the brief counted; when the page holds fewer, nothing is found or marked.
     None takes the first, as before.
+
+    A sign that stands alone («%», «≥») is marked with the words beside it (``_signs``). It decides
+    neither where the quote stands nor whether it is found; a text of signs alone is found where the
+    page prints them one after the other.
     """
     wanted = _tokens(text)
     if not wanted:
-        return False, []
+        return _marked_signs(words, text.split(), occurrence or 0)
+    signs, before = [], 0  # each sign of the quote that stands alone, with the count of words before it
+    for part in text.split():
+        spelled = len(_tokens(part))
+        if not spelled:
+            signs.append((before, part))
+        before += spelled
     flat: list[
         tuple[str, Word, bool]
     ] = []  # token, its word, the word ends with a hyphen
@@ -1091,10 +1128,11 @@ def mark_text(
         for token in _tokens(word[0]):
             flat.append((token, word, word[0].endswith("-")))
     marked: list[Word] = []
+    beside: list[Word] = []
     numbers_marked: set[int] = set()
     matched, j, first = 0, 0, True
     while j < len(wanted):
-        best: tuple[int, int, list[Word], list[int]] = (0, j, [], [])
+        best: tuple[int, int, list[Word], dict[int, tuple[Word, Word]]] = (0, j, [], {})
         # a run starts where the page spells the word, whole or broken at a line's end ("Emp-"
         # + "fehlungen"): the pair B ticket's sentence of section 2.2 starts so on page 3
         runs = [
@@ -1117,32 +1155,70 @@ def mark_text(
         first = False
         matched, j = matched + best[0], best[1]
         marked += best[2]
+        beside += _signs(words, signs, best[3])
         if best[0] >= 2 or len(wanted) <= 2:
             numbers_marked |= set(best[3])
     numbers = {n for n, token in enumerate(wanted) if token[:1].isdigit()}
-    unique = list(dict.fromkeys(marked))
+    unique = list(dict.fromkeys(marked + beside))
     found = matched >= 0.8 * len(wanted) and numbers <= numbers_marked
     return found, [(w[1], w[2], w[3], w[4]) for w in unique]
 
 
+def _signs(words: list[Word], signs: list[tuple[int, str]], hit: dict[int, tuple[Word, Word]]) -> list[Word]:
+    """The page's signs that stand alone in the quote: each between the two words the quote prints it
+    between, or where the page has only one of them beside it, directly at that one."""
+    place = {w: i for i, w in enumerate(words)}
+    out: list[Word] = []
+    for before, sign in signs:
+        left, right = hit.get(before - 1), hit.get(before)
+        if left is None and right is None:
+            continue
+        start = place[left[1]] + 1 if left else place[right[0]]
+        end = place[right[0]] if right else place[left[1]] + 1
+        while not left and start and not _tokens(words[start - 1][0]):
+            start -= 1
+        while not right and end < len(words) and not _tokens(words[end][0]):
+            end += 1
+        near = [w for w in words[start:end] if w[0] == sign and w not in out]
+        if near:
+            out.append(min(near, key=lambda w: _gap(w, left and left[1], right and right[0])))
+    return out
+
+
+def _gap(sign: Word, left: Word | None, right: Word | None) -> float:
+    """How far a sign stands from the word before or after it on its line."""
+    gaps = [sign[1] - left[3]] if left and left[2] < sign[4] and sign[2] < left[4] else []
+    gaps += [right[1] - sign[3]] if right and right[2] < sign[4] and sign[2] < right[4] else []
+    return min((abs(g) for g in gaps), default=float("inf"))
+
+
+def _marked_signs(words: list[Word], signs: list[str], occurrence: int) -> tuple[bool, list[Rect]]:
+    """The occurrence of the signs, one after the other as the page prints them."""
+    size = len(signs)
+    runs = [words[i : i + size] for i in range(len(words) - size + 1) if [w[0] for w in words[i : i + size]] == signs]
+    if not signs or occurrence >= len(runs):
+        return False, []
+    return True, [(w[1], w[2], w[3], w[4]) for w in runs[occurrence]]
+
+
 def _run(
     flat: list[tuple[str, Word, bool]], wanted: list[str], i: int, j: int
-) -> tuple[int, int, list[Word], list[int]]:
+) -> tuple[int, int, list[Word], dict[int, tuple[Word, Word]]]:
     """The quote's words from wanted[j] matched in order from flat[i], allowing three slips:
-    the number of words matched, the index of wanted after the last match, the words marked and
-    the indices of wanted that were matched."""
+    the number of words matched, the index of wanted after the last match, the words marked and,
+    per index of wanted that was matched, the first and the last word of the page that spell it."""
     marked: list[Word] = []
-    hit: list[int] = []
+    hit: dict[int, tuple[Word, Word]] = {}
     matched, skips, after = 0, 0, j
     while i < len(flat) and j < len(wanted) and skips <= 3:
         token, word, hyphen = flat[i]
         if token == wanted[j]:
             marked.append(word)
-            hit.append(j)
+            hit[j] = (word, word)
             matched, i, j, after = matched + 1, i + 1, j + 1, j + 1
         elif hyphen and i + 1 < len(flat) and token + flat[i + 1][0] == wanted[j]:
             marked += [word, flat[i + 1][1]]
-            hit.append(j)
+            hit[j] = (word, flat[i + 1][1])
             matched, i, j, after = matched + 1, i + 2, j + 1, j + 1
         elif i + 1 < len(flat) and flat[i + 1][0] == wanted[j]:
             i, skips = i + 1, skips + 1
@@ -1411,14 +1487,23 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
 # --------------------------------------------------------------------------- #
 
 _AGENT_LOCK = threading.Lock()  # one generation at a time
+_RUN_THREADS = CapacityLimiter(40)  # the runs' own threads, beside the 40 the server has for its other routes
 _PROGRESS = run_progress.Registry()  # what the runs a page follows have done so far, in memory alone
 logging.getLogger("uvicorn.access").addFilter(run_progress.NoToken())
 _LOADED: dict[tuple, object] = {}  # the verified corpus and e5, per manifest and holdout lock
-# The deadline in seconds. On the comparison page the Claude route may ask a question twice
-# (CLAUDE_EFFORTS below): the deadline is that of one attempt, not of the question (pinned with the
-# product books), and so are the two searches, the service's own counted in those of each attempt.
-# On the product page it is that of one run of each model step, the search and the ordering.
+# The deadline in seconds of one attempt (pinned with the product books), and on the product page of
+# one run of each model step, the search and the ordering. The two searches are those of each attempt,
+# the service's own counted in them.
 AGENT_BUDGET_S = 600.0
+# The time of a whole question on the comparison page, from its arrival to the end of its checks, below
+# the 900 seconds the console waits (AGENT_TIMEOUT_MS in the console's Analyst route): the wait for an
+# earlier run, every attempt (the Claude route may ask twice, CLAUDE_EFFORTS below) and the checks share
+# it (ADR-026, note of 29 December 2026; decided by Erhan on 28 December). CHECK_S of it is kept for the
+# checks; a first attempt that waited for nothing has its 600 seconds, the second what is left. An
+# attempt that would have less than ATTEMPT_MIN_S is not begun: it would pay for a call it cannot read.
+QUESTION_S = 870.0
+CHECK_S = 120.0
+ATTEMPT_MIN_S = 60.0
 # The Claude route's efforts, in order (#179). Claude Opus 5.5 takes no thinking budget
 # (``budget_tokens`` is a 400): effort is its only control, and thinking counts toward
 # ``max_tokens``, a limit the model is not told about. At the research settings' uncapped ``max``
@@ -1595,12 +1680,13 @@ def answer_problems(outcome: str, responses: list, supplied: list) -> dict[str, 
 
 
 def _configured(
-    heard: run_progress.Silent = run_progress.SILENT,
+    heard: run_progress.Silent = run_progress.SILENT, left: Callable[[], float] | None = None
 ) -> tuple[tuple, tuple, second_check.SecondCheck]:
     """The provider, the source check's judges (#176) and the second check (#184) in the mode the
     server sets for the provider's route; no request can set it. A wrong switch is refused here,
     before any model call. Where the page asked for the run's progress, the provider's client and one
-    wrapper of the checks' shared client report to ``heard``."""
+    wrapper of the checks' shared client report to ``heard``. ``left`` is what is left of the
+    question's time, which the second check keeps to."""
     provider = _provider(heard) if heard.on else _provider()
     listening = heard.client(claim_verifier.shared_client)  # nothing without a recorder
     try:
@@ -1608,7 +1694,7 @@ def _configured(
     except ValueError as exc:
         raise _Refusal(503, "Quellenprüfung falsch eingestellt", str(exc)) from None
     try:
-        second = second_check.configured(os.environ, provider[0]["route"], **listening)
+        second = second_check.configured(os.environ, provider[0]["route"], left=left, **listening)
     except ValueError as exc:
         raise _Refusal(503, "Zweite Prüfung falsch eingestellt", str(exc)) from None
     return provider, judges, second
@@ -1646,6 +1732,42 @@ def _local_model() -> str:
     )
 
 
+class _WholeCall(httpx.BaseTransport):
+    """The limit a call is given holds for the call as a whole. httpx bounds each phase by it (the
+    connection, the sending, every single read), so a connection that hangs, or an answer that comes in
+    drops, could take it several times over, and with it the time of a question (QUESTION_S). A call
+    over its limit ends as a time-out; what was under way is left to end by itself, unread."""
+
+    def __init__(self, inner: httpx.BaseTransport) -> None:
+        self._inner = inner
+
+    def handle_request(self, request: httpx.Request) -> httpx.Response:
+        """The whole response, or the time-out."""
+        limit = (request.extensions.get("timeout") or {}).get("read")
+        reply: Future[httpx.Response] = Future()
+
+        def call() -> None:
+            try:
+                response = self._inner.handle_request(request)
+                body = b"".join(response.stream)
+                response.close()
+            except BaseException as error:  # noqa: BLE001 - raised again where the call was made
+                reply.set_exception(error)
+            else:
+                reply.set_result(httpx.Response(response.status_code, headers=response.headers, content=body))
+
+        worker = threading.Thread(target=contextvars.copy_context().run, args=(call,), daemon=True)
+        worker.start()
+        worker.join(limit)
+        if not reply.done():
+            raise httpx.ReadTimeout("the time of this call is over", request=request)
+        return reply.result()
+
+    def close(self) -> None:
+        """Close the wrapped transport."""
+        self._inner.close()
+
+
 def _provider(
     heard: run_progress.Silent = run_progress.SILENT,
 ) -> tuple[dict, object, generation.Config, evidence_agent.ProductBooks]:
@@ -1674,7 +1796,7 @@ def _provider(
             limit_usd=limit,
             pricing=evidence_agent._prices(config),
         )
-        transport: httpx.BaseTransport = httpx.HTTPTransport()
+        transport: httpx.BaseTransport = _WholeCall(httpx.HTTPTransport())
         if wrap is not None:
             transport = wrap(transport)
         client = generation.client(
@@ -1713,7 +1835,11 @@ def _provider(
         ledger=folder / "analyst-local-ledger.jsonl", limit_usd=0.0, pricing=free
     )
     client = local_provider.client(
-        url, num_ctx=num_ctx, schema_hint=hint, wrap=wrap, **sampling
+        url,
+        num_ctx=num_ctx,
+        schema_hint=hint,
+        wrap=_WholeCall if wrap is None else lambda inner: wrap(_WholeCall(inner)),
+        **sampling,
     )
     provider = {
         "route": "local",
@@ -1821,24 +1947,40 @@ def _loaded(approved: holdout.Approved, permitted: tuple[str, ...]):
         503: {"model": Problem},
     },
 )
-def agent_run(body: AgentRunRequest) -> FreshAgentRun:
+async def agent_run(body: AgentRunRequest) -> FreshAgentRun:
     """Rank the brief's question afresh (fixed top 5), let the agent search within its bounds and
     answer, book every call in the product books, record the run under its own run ID; one trace
-    per run, its root span named by the run ID."""
-    run_id = new_run_id()
+    per run, its root span named by the run ID. Runs wait for each other in threads of their own
+    (_RUN_THREADS): however many there are, each is heard from its arrival, and every other route
+    still answers."""
+    run_id, arrived = new_run_id(), time.monotonic()
     try:
         heard = _PROGRESS.open(body.progress)
     except run_progress.TokenTaken:
         raise _Refusal(409, "Lauf verweigert", "this progress token names another run") from None
-    with (
-        run_progress.ending(heard, _failure_code),
-        trace.span(
-            "analyst.agent_run",
-            "AGENT",
-            **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
-        ) as root,
-    ):
-        response, raw = _agent_run(body, run_id, heard)
+    with run_progress.ending(heard, _failure_code):
+        try:
+            _RUN_THREADS.acquire_on_behalf_of_nowait(run_id)
+        except WouldBlock:
+            heard.add("waiting")
+            with move_on_after(_waits_at_most(arrived)) as waited:
+                await _RUN_THREADS.acquire_on_behalf_of(run_id)
+            if waited.cancelled_caught:
+                raise _waited_too_long() from None
+        try:
+            return await to_thread.run_sync(_traced_run, body, run_id, heard, arrived, limiter=CapacityLimiter(1))
+        finally:
+            _RUN_THREADS.release_on_behalf_of(run_id)
+
+
+def _traced_run(body: AgentRunRequest, run_id: str, heard: run_progress.Silent, arrived: float) -> FreshAgentRun:
+    """The run of ``agent_run`` in its own thread, under its one trace."""
+    with trace.span(
+        "analyst.agent_run",
+        "AGENT",
+        **{"tarifhub.run_id": run_id, "tarifhub.brief_run_id": body.brief_run_id},
+    ) as root:
+        response, raw = _agent_run(body, run_id, heard, arrived)
         trace.annotate(
             root,
             **{
@@ -1937,12 +2079,58 @@ def _search_model_ready() -> bool:
     return bool(embedder._cached_embedder.cache_info().currsize)
 
 
+def _waited_too_long() -> _Refusal:
+    """The refusal of a question whose time went by before a model was asked: nothing is booked."""
+    return _Refusal(
+        503,
+        "Zu lange gewartet, das Modell wurde nicht gefragt",
+        "Die Frage kann neu gestellt werden. Es ist nichts verbucht.",
+    )
+
+
+def _waits_at_most(arrived: float) -> float:
+    """The seconds a question that came at ``arrived`` can still wait before too little is left to ask it."""
+    return max(0.0, QUESTION_S - CHECK_S - ATTEMPT_MIN_S - (time.monotonic() - arrived))
+
+
+@contextlib.contextmanager
+def _in_time(lock: threading.Lock | threading.RLock, arrived: float) -> Iterator[None]:
+    """``lock``, which an import may hold, waited for no longer than the question that came at ``arrived`` can."""
+    if not lock.acquire(timeout=_waits_at_most(arrived)):
+        raise _waited_too_long()
+    try:
+        yield
+    finally:
+        lock.release()
+
+
+@contextlib.contextmanager
+def _generating(heard: run_progress.Silent, within_s: float) -> Iterator[None]:
+    """The one generation at a time, waited for at most ``within_s`` seconds."""
+    try:
+        with run_progress.one_at_a_time(_AGENT_LOCK, heard, within_s):
+            yield
+    except run_progress.StillHeld:
+        raise _waited_too_long() from None
+
+
 def _agent_run(
-    body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT
+    body: AgentRunRequest, run_id: str, heard: run_progress.Silent = run_progress.SILENT, arrived: float | None = None
 ) -> tuple[FreshAgentRun, evidence_agent.CaseResult]:
     """The response behind the release gate, and the loop's own result for the trace. ``heard`` is told
-    each step where the page asked for the run's progress; it decides nothing."""
+    each step where the page asked for the run's progress; it decides nothing. ``arrived`` is when the
+    question came, by time.monotonic: its time runs from there, also while it waited for its thread."""
+    arrived = time.monotonic() if arrived is None else arrived
     started = time.perf_counter()
+
+    def left() -> float:
+        """The seconds of the question's time that are left."""
+        return QUESTION_S - (time.monotonic() - arrived)
+
+    def to_ask() -> float:
+        """The seconds until the question's last model call has to be over: the rest is the checks'."""
+        return left() - CHECK_S
+
     created = datetime.now(UTC).isoformat(timespec="seconds")
     if not 1 <= len(body.positions) <= _MAX_POSITIONS:
         raise _Refusal(
@@ -1982,14 +2170,14 @@ def _agent_run(
         positions, excerpts, revision, quotes, places = _persisted(
             body.comparison, bags, body, approved
         )
-        configured = _configured(heard)
+        configured = _configured(heard, left)
     else:
-        configured = _configured(heard)  # a fresh brief runs the e5 model: a wrong switch is refused first
+        configured = _configured(heard, left)  # a fresh brief runs the e5 model: a wrong switch is refused first
         quotes = []
         try:
             with (
-                _BUILD_LOCK,
-                _E5_LOCK,
+                _in_time(_BUILD_LOCK, arrived),
+                _in_time(_E5_LOCK, arrived),
                 trace.span(
                     "change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}
                 ),
@@ -2016,10 +2204,10 @@ def _agent_run(
         }
     (provider, client, config, books), (judges, unjudged), second = configured
     index = None
-    with run_progress.one_at_a_time(_AGENT_LOCK, heard):
+    with _generating(heard, _waits_at_most(arrived)):
         if heard.on and not _search_model_ready():
             heard.add("loading")
-        with _E5_LOCK:
+        with _in_time(_E5_LOCK, arrived):
             loaded = _loaded(approved, split_lock.permitted(dates))
             try:
                 run_question._checked(loaded, question, editions)
@@ -2040,7 +2228,7 @@ def _agent_run(
                     index.close()
                     raise _Refusal(409, "Brief verweigert", refused)
                 retriever = _Serialized(
-                    product_index.IndexRetriever(index, revision, lock=split_lock)
+                    product_index.IndexRetriever(index, revision, lock=split_lock), to_ask
                 )
                 records = product_index.records(index, revision, lock=split_lock)
                 searched = {
@@ -2068,8 +2256,9 @@ def _agent_run(
                 raise _Refusal(409, "Passagen veraltet", stale)
             if retriever is None:  # it embeds every passage when it is built: under the lock
                 retriever = _Serialized(
-                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
+                    retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5)), to_ask
                 )
+        records = _for_a_model(records, approved)
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -2162,7 +2351,6 @@ def _agent_run(
             max_rounds=evidence_search.SearchLimits().max_rounds - len(follow_ups)
         )
         folder = runs_dir() / "agent" / run_id
-        books.ledger.parent.mkdir(parents=True, exist_ok=True)
         spending = evidence_agent.Spending(
             ledger=books.ledger, baseline=None, baseline_sha256=None, artifacts=folder
         )
@@ -2171,19 +2359,33 @@ def _agent_run(
         # run's own ID; the local route has no effort and asks once
         efforts = CLAUDE_EFFORTS if provider["route"] == "claude" else (None,)
         attempts: list[tuple[str | None, evidence_agent.CaseResult]] = []
+
+        def time_for_one() -> bool:
+            """Whether an attempt still has time now; a lost answer that has none is not asked again, which the
+            notice says. A question that never got to ask is refused."""
+            if to_ask() >= ATTEMPT_MIN_S:
+                return True
+            if not attempts:
+                raise _waited_too_long()
+            return False
+
         try:
             for effort in efforts:
                 case = (
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
                 attempt = config if effort is None else replace(config, effort=effort)
-                if attempts:
-                    heard.add("again")
+                if not time_for_one():
+                    break
                 with (
                     _comparison_hold(books, provider["route"], case, attempt) as steps,
                     trace.searches(evidence_search, attempt=len(attempts) + 1),
                     heard.searches(evidence_search, records),
                 ):
+                    if not time_for_one():  # read again: another process may have held the books' lock until now
+                        break
+                    if attempts:
+                        heard.add("again")
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
                         client=client,
@@ -2201,6 +2403,7 @@ def _agent_run(
                         matrix_rest_usd=steps,
                         limits=limits,
                         product=books,
+                        until=arrived + QUESTION_S - CHECK_S,
                     )
                 attempts.append((effort, result))
                 if (result.outcome, result.detail) != LOST_TO_THINKING:
@@ -2324,8 +2527,14 @@ def _agent_run(
         if effort is not None
     ]
     notice = None
-    if (result.outcome, result.detail) == LOST_TO_THINKING and len(tried) > 1:
-        allowance = f"{config.max_tokens:,}".replace(",", "'")
+    allowance = f"{config.max_tokens:,}".replace(",", "'")
+    if (result.outcome, result.detail) == LOST_TO_THINKING and len(tried) == 1:
+        notice = (
+            f"Keine Antwort: Claude hat das Ausgabelimit von {allowance} Tokens mit Nachdenken "
+            "ausgeschöpft, bevor die Antwort vollständig war. Für einen zweiten Versuch reichte die "
+            "Zeit nicht. Der Versuch ist verbucht."
+        )
+    elif (result.outcome, result.detail) == LOST_TO_THINKING and tried:
         efforts_tried = ", dann ".join(a["effort"] for a in tried)
         notice = (
             f"Keine Antwort: Claude hat das Ausgabelimit von {allowance} Tokens in "
@@ -3610,6 +3819,7 @@ def _evidence_order(
 
 _MODEL_STEPS = ("agent-search", "evidence-order")  # the product page's model steps, one ledger each
 _HOLD = "comparison-hold"  # the comparison page's running worst case, where the model steps see it
+_NOT_GIVEN_BACK: set[tuple[Path, str]] = set()  # holds of ended attempts whose books could not be written: tried again
 
 
 def _route_ledgers(books: evidence_agent.ProductBooks, route: str) -> dict[str, Path]:
@@ -3623,14 +3833,23 @@ def _route_lock(books: evidence_agent.ProductBooks, route: str) -> Path:
 
 def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route:
     """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
-    one lock: the product ledger, each model step's ledger and the comparison page's hold."""
-    return agent_search.Route(
+    one lock: the product ledger, each model step's ledger and the comparison page's hold. A hold
+    that could not be given back when its attempt ended is given back here, once the books can be
+    written again, also after a restart: no attempt lasts as long as twice a question's time."""
+    kept = agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
         lock=_route_lock(books, route),
         limit_usd=books.limit_usd,
         ledgers=_route_ledgers(books, route),
         product=lambda: agent_search.product_books(books),
     )
+    ledger = kept.ledgers[_HOLD]
+    ended = {case for held, case in _NOT_GIVEN_BACK if held == ledger}
+    ended |= agent_search.unsettled(ledger, older_than_s=2 * QUESTION_S)  # of a process that is gone
+    for case in ended:
+        if kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            _NOT_GIVEN_BACK.discard((ledger, case))
+    return kept
 
 
 def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.RouteBooks:
@@ -3647,7 +3866,9 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     as it is held, which the loop's admission holds back beside its own worst case. The hold is
     given back when the attempt ends; a free route holds nothing and reads the steps' ledgers
     under the route's lock. Books the route refuses (damaged, or kept under another limit than
-    the configured one) raise ``ValueError`` before anything is written, which refuses the run."""
+    the configured one, or not writable) raise ``ValueError`` before anything is written, which
+    refuses the run. A hold that cannot be given back stays booked, the higher amount, until the
+    books can be written again (``_route``): the run's answer goes on, and the server's log names it."""
     kept = _route(books, route)
     worst = evidence_agent.CONDITIONS["agent"].calls * evidence_agent._ceiling(
         books.pricing, evidence_agent.MAX_INPUT_TOKENS, config) / 1_000_000
@@ -3658,7 +3879,10 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     try:
         yield beside
     finally:
-        kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None)
+        if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            _NOT_GIVEN_BACK.add((kept.ledgers[_HOLD], case))
+            _TERMINAL.warning("The books cannot be written: USD %s held for %s stay booked in %s",
+                              worst, case, kept.ledgers[_HOLD].name)
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:
@@ -3745,7 +3969,7 @@ def _agent_search(
             question=change_brief.brief_question(current, date.fromisoformat(inputs["end"])),
             editions=editions,
             initial=initial,
-            records=inputs["records"],
+            records=_for_a_model(inputs["records"], approved),
             rank=rank,
             send=agent_search.sender(client),
             count=agent_search.counter(client),

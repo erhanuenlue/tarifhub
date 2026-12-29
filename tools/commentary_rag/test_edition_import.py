@@ -312,6 +312,23 @@ def test_a_comparison_names_the_index_schema_it_was_built_on(installation, monke
     assert edition_import.comparison_key(approved, *days, 1, "stand-in") != new
 
 
+def test_the_reading_says_which_sections_stand_under_the_refused_applications(installation, monkeypatch):
+    env = installation
+    chapter = section_reader.Heading(1, "2", "2. Abgelehnte Anträge")
+    monkeypatch.setattr(section_reader, "headings", lambda data: [chapter])
+    prompts, answer = [], reader
+    monkeypatch.setitem(globals(), "reader", lambda prompt: prompts.append(prompt) or answer(prompt))
+    store = Store(f"sqlite:///{env['tmp'] / 'store.db'}")
+    index = product_index.open_index(f"sqlite:///{env['tmp'] / 'index.db'}", env["e5"])
+    try:
+        run_job(env, store, index)
+    finally:
+        index.close()
+        store.close()
+    asked = [line for prompt in prompts for line in prompt.splitlines() if line.startswith("ABSCHNITT 2.")]
+    assert asked and all("«Abgelehnte Anträge: " in line for line in asked)
+
+
 def test_the_reading_takes_the_sections_of_the_evaluation_parser(installation, monkeypatch):
     """The product index holds each footnote apart; the section reading moves the footnotes itself
     and needs them where the parser left them. Its sections, and with them the keys of the stored

@@ -15,6 +15,7 @@ import json
 import sys
 import threading
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -171,6 +172,68 @@ def test_on_the_free_route_the_comparison_reads_the_step_ledgers_only_once_a_ste
         seen["refused"] = str(exc)
     step.join(5)
     assert seen == {"steps": 0.0}
+
+
+@pytest.mark.parametrize("cause", ["lock", "ledger", "folder"])
+def test_a_comparison_whose_books_cannot_be_written_is_refused_before_anything_is_sent(
+    api, claude, monkeypatch, cause,  # noqa: F811 - the fixture imported above
+):
+    asked: list[str] = []
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda task, **_: asked.append(task.case_id))
+    before = books_of(claude)
+    if cause == "lock":
+        (claude / "analyst-claude-model-steps.lock").mkdir()
+    elif cause == "ledger":
+        def full(path, event):
+            raise OSError(28, "No space left on device")
+        monkeypatch.setattr(analyst_api.agent_search, "_append", full)
+    else:  # the folder the books are configured in is a file
+        (claude.parent / "a-file").write_text("")
+        monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(claude.parent / "a-file"))
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (409, "Lauf verweigert")
+    assert refused.json()["detail"] == "books_unwritable: the route's books cannot be written"
+    assert asked == []
+    assert {k: v for k, v in books_of(claude).items() if k in before} == before
+
+
+def test_a_comparison_that_has_its_answer_keeps_it_when_its_hold_cannot_be_given_back(api, claude, monkeypatch, caplog):  # noqa: F811 - the fixture imported above
+    """The hold stays booked, the higher amount, and the server's log says so."""
+    product = analyst_api._provider()[3]
+    write = analyst_api.agent_search._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(analyst_api.agent_search, "_append", full)
+    config = generation.Config(model="claude-opus-5-5")
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        with analyst_api._comparison_hold(product, "claude", "c1", config):
+            answer = "paid"
+    assert answer == "paid"
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 4.4352
+    assert "c1" in caplog.text and "4.4352" in caplog.text
+    # once the books can be written the hold is given back: else it would narrow the limit for good
+    monkeypatch.setattr(analyst_api.agent_search, "_append", write)
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
+    assert [e["event"] for e in map(json.loads, (claude / "analyst-claude-comparison-hold-ledger.jsonl").read_text().splitlines())] == ["reserve", "settle"]
+
+
+@pytest.mark.parametrize(("hours", "held"), [(0, 4.4352), (1, 0.0)])
+def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(api, claude, monkeypatch, hours, held):  # noqa: F811 - the fixture imported above
+    """A new process knows nothing of it. One that another process may still need stays."""
+    product = analyst_api._provider()[3]
+    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", set())
+    config = generation.Config(model="claude-opus-5-5")
+    entered = analyst_api._comparison_hold(product, "claude", "c1", config)
+    entered.__enter__()  # and the process ends here
+    ledger = claude / "analyst-claude-comparison-hold-ledger.jsonl"
+    (line,) = map(json.loads, ledger.read_text().splitlines())
+    line["at"] = (datetime.fromisoformat(line["at"]) - timedelta(hours=hours)).isoformat()
+    ledger.write_text(json.dumps(line) + "\n")
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == held
 
 
 def test_books_that_carry_two_limits_admit_nothing_under_either(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above

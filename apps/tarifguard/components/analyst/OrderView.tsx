@@ -1,6 +1,26 @@
 import { AiContent } from "@/components/brand";
 import { ROUTE_LABELS, usd } from "@/lib/agent-search";
-import { ORDER_EVALUATION, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
+import { ORDER_EVALUATION, ORDER_SINCE, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
+
+/**
+ * The one line above a live answer: who ordered its sentences, with the way to the facts below it. It is one line high before the
+ * order of a model arrives and after, so the answer under it never moves while it is read.
+ */
+export function OrderLine({ facts }: { facts: OrderFacts | null }) {
+  return (
+    <p className="text-xs text-muted" data-testid={facts ? "order-line" : "order-origin"} data-origin={facts?.origin ?? "fixed"} lang="de">
+      {facts?.origin_text ?? ORIGINS.fixed}
+      {facts ? (
+        <>
+          {" · "}
+          <a href="#reihenfolge" className="text-blue underline underline-offset-2 hover:text-navy">
+            Einzelheiten
+          </a>
+        </>
+      ) : null}
+    </p>
+  );
+}
 
 /**
  * Where the order of the answer's sentences comes from. Without facts (no ordering asked) the
@@ -19,7 +39,7 @@ export function OrderView({ facts }: { facts: OrderFacts | null }) {
   const step = facts.steps[0];
   return (
     <AiContent className="ai-content-compact space-y-1 text-xs">
-      <div data-testid="order-facts" data-status={facts.status} lang="de">
+      <div id="reihenfolge" className="scroll-mt-16" data-testid="order-facts" data-status={facts.status} lang="de">
         <p className="font-semibold" data-testid="order-origin" data-origin={facts.origin}>
           {facts.origin_text}
         </p>
@@ -39,6 +59,7 @@ export function OrderView({ facts }: { facts: OrderFacts | null }) {
           </p>
         ) : null}
         <p data-testid="order-evaluation">{ORDER_EVALUATION}</p>
+        <p data-testid="order-since">{ORDER_SINCE}</p>
         <p className="font-mono" data-testid="order-content" title={facts.content_sha256}>
           Inhalt SHA-256 {facts.content_sha256.slice(0, 16)}…
         </p>

@@ -626,6 +626,10 @@ SCHEMA = {
     },
     "required": ["zuordnungen"],
 }
+# The names in alphabetical order, as Ollama 0.40.10 hands a schema of /api/chat to the model. /api/generate
+# hands it on as it comes, so without this the model would write each entry in another order than before.
+_FORMAT = json.loads(json.dumps(SCHEMA, sort_keys=True))
+NUM_PREDICT = 4096  # output tokens; a reading of the 2026 commentaries takes fewer than 200
 
 _INSTRUCTIONS = (
     "Du liest einen Abschnitt aus dem Kommentar des BAG zu den Änderungen der Analysenliste. "
@@ -798,10 +802,21 @@ def parse(
     return links, problems
 
 
+class LostAnswer(ValueError):
+    """The model computed, and its answer is empty, cut or not to be trusted: with its usage."""
+
+    def __init__(self, said: str, usage: dict) -> None:
+        super().__init__(said)
+        self.usage = usage
+
+
 class OllamaReader:
-    """The local model behind the reading: Ollama's chat API with the answer's JSON schema,
-    temperature 0 and a fixed seed. A prompt that does not fit the context is an error, never
-    truncated."""
+    """The local model behind the reading: Ollama's /api/generate with the answer's JSON schema,
+    temperature 0 and a fixed seed. Ollama builds the prompt from the model's own chat template, as
+    /api/chat does. /api/chat is not used: there Ollama 0.40.10 lets this model write a free block
+    before the answer, also with ``think`` false, and a whole answer can end in the thinking field.
+    On /api/generate the schema holds from the first token. A prompt that does not fit the context
+    and an answer that is empty or cut are errors with their cause, never used."""
 
     def __init__(
         self,
@@ -826,14 +841,20 @@ class OllamaReader:
         """The model's answer to ``text`` and its usage (tokens, seconds)."""
         started = time.perf_counter()
         response = self._client.post(
-            f"{self.url}/api/chat",
+            f"{self.url}/api/generate",
             json={
                 "model": self.model,
-                "messages": [{"role": "user", "content": text}],
+                "prompt": text,
                 "stream": False,
-                "format": SCHEMA,
+                "think": False,
+                "format": _FORMAT,
                 "keep_alive": "30m",
-                "options": {"temperature": 0, "seed": 0, "num_ctx": self.num_ctx},
+                "options": {
+                    "temperature": 0,
+                    "seed": 0,
+                    "num_ctx": self.num_ctx,
+                    "num_predict": NUM_PREDICT,
+                },
             },
         )
         response.raise_for_status()
@@ -844,11 +865,19 @@ class OllamaReader:
             "seconds": round(time.perf_counter() - started, 1),
         }
         if usage["prompt_tokens"] >= self.num_ctx - 256:
-            raise ValueError(
+            raise LostAnswer(
                 f"the prompt took {usage['prompt_tokens']} of {self.num_ctx} context tokens: "
-                "it may have been cut, so the answer is not used"
+                "it may have been cut, so the answer is not used",
+                usage,
             )
-        return data["message"]["content"], usage
+        answer, thought = data["response"], len(data.get("thinking") or "")
+        if data.get("done_reason") == "length" or not answer.strip():
+            raise LostAnswer(
+                f"the answer is {'cut' if answer.strip() else 'empty'} (stop {data.get('done_reason')}, "
+                f"{usage['output_tokens']} tokens, {thought} characters in the thinking field)",
+                usage,
+            )
+        return answer, usage
 
 
 def candidates(
@@ -898,16 +927,20 @@ def read_section(  # noqa: PLR0913 - the section, its groups, the model and keyw
     tokens = [0, 0]
     seconds = 0.0
     for attempt in range(1, attempts + 1):
+        answer, usage = None, None
         try:
             answer, usage = reader(text)
         except (httpx.HTTPError, ValueError, KeyError) as exc:
+            usage = getattr(exc, "usage", None)  # a lost answer was computed too
             problems.append(
                 f"Versuch {attempt}: {type(exc).__name__}: {str(exc)[:200]}"
             )
+        if usage is not None:
+            tokens[0] += usage["prompt_tokens"]
+            tokens[1] += usage["output_tokens"]
+            seconds += usage["seconds"]
+        if answer is None:
             continue
-        tokens[0] += usage["prompt_tokens"]
-        tokens[1] += usage["output_tokens"]
-        seconds += usage["seconds"]
         try:
             links, dropped = parse(answer, section, groups)
         except ValueError as exc:  # json.JSONDecodeError is a ValueError

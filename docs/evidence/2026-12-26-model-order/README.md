@@ -176,3 +176,8 @@ Welche Teile ein Modell ordnen darf, zählt [count_groups.py](count_groups.py) m
 
 Für neue Anfragen braucht es die API aus `docs/agents/change-analyst.md`, einmal je Route, und für Claude einen Schlüssel. [ask_orders.py](ask_orders.py) fragt je Route die drei Zellen und druckt
 nur Anzahlen. Ein Modell kann bei einer neuen Anfrage anders ordnen.
+
+*Nachtrag vom 29. Dezember 2026:* Bei diesem Vergleich durfte das Modell auch Sätze trennen, die aufeinander verweisen, zum Beispiel «Die Begründung dafür ist …» von dem Satz davor. In jedem der drei
+Vergleiche tat es das mindestens einmal. Seither bleiben solche Sätze zusammen ([Belegseite](../2026-12-29-known-faults-repaired.md)). Keine der drei Reihenfolgen entstünde heute so, und die Konsole sagt es neben dem Ergebnis.
+Die Urteile gelten den damaligen Reihenfolgen und bleiben unverändert, ebenso alle Zahlen dieser Seite. Ob die neue Regel das Lesen erleichtert, ist nicht gemessen. `count_groups.py` zählt am heutigen Stand Teile
+statt Sätze.

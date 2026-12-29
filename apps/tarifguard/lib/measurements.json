@@ -144,6 +144,13 @@
    ],
    "meets": 3
   },
+  "missed": {
+   "answers": 5,
+   "models": [
+    "gpt-6.2-astra",
+    "gpt-6.3-astra"
+   ]
+  },
   "claude": {
    "answers": 40,
    "author": [

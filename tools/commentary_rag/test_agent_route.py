@@ -36,6 +36,7 @@ import evidence_queries
 import generation
 import run_question
 import second_check
+import section_reader
 from test_analyst_import_api import api, wait_for_job  # noqa: F401 - the shared fixtures
 from test_change_brief import (
     JUL,
@@ -143,6 +144,22 @@ def test_the_agent_searches_by_code_and_its_words_reach_no_field_trace_or_ledger
     for text in (response.text, ledger, json.dumps(traced, ensure_ascii=False, default=str)):
         assert "99.9" not in text and "rückwirkend" not in text
     assert provider.bodies[0]["tool_choice"] == {"type": "auto", "disable_parallel_tool_use": True}
+
+
+def test_the_agent_is_told_which_passages_stand_under_the_refused_applications(api, asked, monkeypatch, tmp_path):  # noqa: F811
+    """The agent reads the chapter's heading; the answer's cards keep the section's own title."""
+    provider = Provider(searching("Auftragstaxe", "toolu_1"), searching("Tarif", "toolu_2"))
+    monkeypatch.setattr(analyst_api, "_provider", provider.configured(tmp_path))
+    first = asked(["4700.00", "1368.00"])
+    simple = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    chapter = section_reader.Heading(1, "2", "2. Abgelehnte Anträge")
+    monkeypatch.setattr(section_reader, "headings", lambda data: [chapter] if b"2.5 Position" in data else [])
+    response = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent")
+    assert response.status_code == 200, response.text
+    said = json.dumps(provider.bodies, ensure_ascii=False)
+    assert "Abgelehnte Anträge: " in said
+    assert response.json()["answer"]["positions"] == simple["positions"] and "Abgelehnte" not in response.text
 
 
 def test_without_a_provider_the_cards_stand_and_the_agent_says_so(api, asked, monkeypatch):  # noqa: F811
@@ -311,6 +328,7 @@ NOT_ADMITTED = {  # the reason's code, its text without the step's own end, tech
     "budget": ("Kostengrenze erreicht", False),
     "books_other_limit": ("Kostengrenze geändert, die Kostenbücher gelten noch für die alte", True),
     "books_unreadable": ("Kostenbücher nicht lesbar", True),
+    "books_unwritable": ("Kostenbücher nicht beschreibbar", True),
     "input_too_long": ("Anfrage zu lang", False),
 }
 
@@ -318,7 +336,8 @@ NOT_ADMITTED = {  # the reason's code, its text without the step's own end, tech
 @pytest.mark.parametrize(
     ("route", "reason"),
     # the local route costs nothing: nothing is counted there and no amount is too much
-    [("claude", r) for r in NOT_ADMITTED] + [("local", "books_other_limit"), ("local", "books_unreadable")],
+    [("claude", r) for r in NOT_ADMITTED] 
+    + [("local", r) for r in ("books_other_limit", "books_unreadable", "books_unwritable")],
 )
 def test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_or_booked(  # noqa: PLR0913 - four fixtures and the case
     api, asked, monkeypatch, tmp_path, route, reason,  # noqa: F811 - the fixture imported above
@@ -352,7 +371,11 @@ def test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_o
         monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "11")
     if reason == "books_unreadable":
         (books / f"analyst-{route}-evidence-order-ledger.jsonl").write_text("not a line of the books\n", encoding="utf-8")
-    before = {p.name: p.read_bytes() for p in books.iterdir()}
+    if reason == "books_unwritable":  # nobody can open the route's lock, whatever the user's rights
+        lock = books / f"analyst-{route}-model-steps.lock"
+        lock.unlink()
+        lock.mkdir()
+    before = {p.name: p.read_bytes() for p in books.iterdir() if p.is_file()}
 
     searched = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent").json()
     doubled = test_evidence_order.doubled("pair-a").model_copy(update={"answer_id": first["answer_id"], "revision": 3})
@@ -370,7 +393,7 @@ def test_each_reason_a_model_step_is_not_admitted_is_named_and_nothing_is_sent_o
         # no amount, path or exception text
         assert not any(word in said for word in ("USD", "limit_usd", str(tmp_path), "ledger", "budget_changed", "ValueError"))
     assert sent == []
-    assert {p.name: p.read_bytes() for p in books.iterdir()} == before
+    assert {p.name: p.read_bytes() for p in books.iterdir() if p.is_file()} == before
 
 
 # --------------------------------------------------------------------------- #

@@ -482,16 +482,18 @@ def _in_cells(file: File, position: str, *cells: str) -> ea.SourceRef:
 
 def marked(page: Sequence[Word], wanted: Sequence[Word], mark: Mark) -> tuple[str, int] | None:
     """The words to look for on the page and which of their occurrences to mark, so that the viewer's own marking
-    (analyst_api.mark_text) marks exactly the wanted words and nothing else; None where it cannot."""
+    (analyst_api.mark_text) marks the wanted words and nothing else; None where it cannot. A sign that stands alone is
+    marked with the words beside it; where it is all that is wanted, it is marked itself."""
     find = " ".join(w[0] for w in wanted)
-    boxes = {w[1:] for w in wanted if re.search(r"\w", w[0])}  # it marks no sign that stands alone
+    boxes = {w[1:] for w in wanted}
+    spelled = {w[1:] for w in wanted if re.search(r"\w", w[0])} or boxes
     if not boxes or len(find) > _MOST_MARKED:
         return None
     for occurrence in range(_SAME_WORDS):
         found, at = mark(list(page), find, occurrence)
         if not at:
             return None
-        if found and set(at) == boxes:
+        if found and spelled <= set(at) <= boxes:
             return find, occurrence
     return None
 

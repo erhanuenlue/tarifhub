@@ -10,6 +10,7 @@ synthetic corpus, the stand-in clock and the scripted Anthropic provider.
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import json
 import sys
@@ -83,6 +84,7 @@ def run(  # noqa: PLR0913 - keyword-only options of one run
     the_task=None,
     condition="agent",
     client=None,
+    **more,
 ):
     retriever, passages, _ = world()
     return evidence_agent.run_case(
@@ -95,7 +97,7 @@ def run(  # noqa: PLR0913 - keyword-only options of one run
         spending=spending,
         config=config,
         condition=condition,
-        product=books,
+        **{"product": books} | more,
     )
 
 
@@ -116,6 +118,48 @@ def priced(pricing_model: str) -> generation.Pricing:
             )
         }
     )
+
+
+@pytest.mark.parametrize(("within", "outcome", "named"), [
+    (250.0, ("deadline", "after_generation"), {"within_s": 250.0}),
+    (600.0, ("answer", None), {}),  # as much as the attempt's own: the record is the one of before
+    (900.0, ("answer", None), {}),
+])
+def test_a_shared_time_ends_an_attempt_earlier_and_leaves_the_pinned_budget(
+    tmp_path, books_folder, within, outcome, named
+):
+    books, spending = product(tmp_path, pricing=priced(generation.MODEL))
+    provider = Provider(Clock(), (300, final(("Die Pauschale gilt.", ["jul/k"]))))
+    result = run(provider, books, spending, until=provider.clock() + within)
+    assert (result.outcome, result.detail) == outcome
+    assert result.record["budget_s"] == ledger(books)[0]["time_budget_s"] == 600.0
+    assert {k: v for k, v in result.record.items() if k == "within_s"} == named
+
+
+def test_what_passes_before_the_attempt_begins_is_missing_from_it(tmp_path, books_folder, monkeypatch):
+    """The end is a time of the clock: preparing the attempt and its lock do not move it."""
+    books, spending = product(tmp_path, pricing=priced(generation.MODEL))
+    provider = Provider(Clock(), (300, final(("Die Pauschale gilt.", ["jul/k"]))))
+    lock = generation._ledger_lock
+
+    @contextlib.contextmanager
+    def slow(path):
+        with lock(path) as held:
+            provider.clock.advance(40)
+            yield held
+
+    monkeypatch.setattr(generation, "_ledger_lock", slow)
+    run(provider, books, spending, until=provider.clock() + 250.0)
+    assert max(limit for _, limit in provider.timeouts) <= 210.0
+
+
+@pytest.mark.parametrize("within", [float("nan"), float("inf"), True])
+def test_a_shared_time_is_a_time_of_the_clock_and_belongs_to_the_product_books(tmp_path, books_folder, within):
+    books, spending = product(tmp_path)
+    with pytest.raises(ValueError, match="a shared time"):
+        run(Provider(Clock()), books, spending, until=within)
+    with pytest.raises(ValueError, match="a shared time"):  # a research cell keeps its whole budget
+        run(Provider(Clock()), books, spending, until=10.0, product=None)
 
 
 def test_a_product_run_books_only_its_own_ledger_and_pins_it(tmp_path, books_folder):

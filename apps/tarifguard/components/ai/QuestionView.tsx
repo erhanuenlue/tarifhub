@@ -194,11 +194,11 @@ export function QuestionView({
           </span>
         }
       >
-        <span className="flex items-center gap-2.5 text-[15px] text-body" data-testid="who-answers">
+        <span className="flex items-center gap-2.5 text-[15px] text-body wide:max-xl:gap-1.5" data-testid="who-answers">
           {health ? <i aria-hidden className="h-[17px] w-[26px] flex-none rounded-[5px] border-2 border-dashed border-body" /> : null}
-          {/* the local model's words are the longest: beside the question they break after their comma */}
-          <span className={"leading-5 " + (health?.route === "local" ? "wide:w-min" : "")}>
-            {whoAnswers(health).split(/(?<=,) /).map((part, i) => (
+          {/* beside the question the words break once where there is little room; the local model's are the longest and always do */}
+          <span className={"leading-5 " + (health?.route === "local" ? "wide:w-min" : "wide:max-xl:w-min")}>
+            {whoAnswers(health).split(/(?<=,) | (?=eingerichtet)/).map((part, i) => (
               <Fragment key={part}>{i ? " " : ""}<span className="whitespace-nowrap">{part}</span></Fragment>
             ))}
           </span>

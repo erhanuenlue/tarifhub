@@ -55,6 +55,7 @@ import change_brief
 import corpus
 import holdout
 import passage_index as pi
+import passage_links
 import product_index
 import section_reader
 from analyst_store import TABLES, Store
@@ -795,6 +796,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             )
             notes = section_reader.footnotes(data)
             sections, problems = section_reader.sections(uncut, notes)
+            sections = passage_links.sections_under_refused(sections, section_reader.headings(data))
             offered = section_reader.candidates(sections, groups)
             hits = 0
             for n, section in enumerate(sections, start=1):

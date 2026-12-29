@@ -81,10 +81,10 @@ def opened(position: str, column: dict) -> list[str]:
         boxes = [(b["x0"] * view["width"], b["y0"] * view["height"], b["x1"] * view["width"], b["y1"] * view["height"]) for b in view["boxes"]]
         shown = " ".join("".join(p["text"] for p in w) for w in one["windows"]).split()
         mine = [w for w in words if w.page == ref["page"] and any(all(abs(a - b) < 0.01 for a, b in zip(w.word[1:], box, strict=True)) for box in boxes)]
-        if not view["found"] or len(mine) != len(boxes) or [w.word[0] for w in mine] != [s for s in shown if re.search(r"\w", s)]:
+        if not view["found"] or len(mine) != len(boxes) or [w.word[0] for w in mine] != shown:
             problems.append(f"{position} {column['column']}, page {ref['page']}: the mark is not on the place shown")
         seen |= {(w.page, w.word) for w in mine}
-    if missing := {w for w in differ if re.search(r"\w", w[1][0])} - seen:
+    if missing := differ - seen:
         problems.append(f"{position} {column['column']}: {len(missing)} differing words carry no mark")
     return problems
 
