@@ -14,6 +14,8 @@ from __future__ import annotations
 import contextlib
 import fcntl
 import json
+import os
+import subprocess
 import sys
 import threading
 import time
@@ -239,19 +241,43 @@ def test_a_comparison_that_has_its_answer_keeps_it_when_its_hold_cannot_be_given
     assert [e["event"] for e in map(json.loads, (claude / "analyst-claude-comparison-hold-ledger.jsonl").read_text().splitlines())] == ["reserve", "settle"]
 
 
-@pytest.mark.parametrize(("hours", "held"), [(0, 4.4352), (1, 0.0)])
-def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(api, claude, monkeypatch, hours, held):  # noqa: F811 - the fixture imported above
-    """A new process knows nothing of it. One that another process may still need stays."""
+def _older(ledger, hours, **more):
+    """The one line of the hold as if it had been booked so many hours ago."""
+    (line,) = map(json.loads, ledger.read_text().splitlines())
+    line = {**line, "at": (datetime.fromisoformat(line["at"]) - timedelta(hours=hours)).isoformat(), **more}
+    ledger.write_text(json.dumps({k: v for k, v in line.items() if v is not None}) + "\n")
+
+
+@pytest.mark.parametrize(("hours", "whose", "held"), [
+    (0, "ended", 4.4352), (1, "ended", 0.0), (1, "unknown", 0.0), (1, "own", 0.0), (1, "running", 4.4352),
+])
+def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(  # noqa: PLR0913 - one row per process
+    api, claude, monkeypatch, hours, whose, held,  # noqa: F811 - the fixture imported above
+):
+    """A new process knows nothing of it. One that another process still runs stays, however old the clock says it is;
+    a line of before 29 December names no process; and a restarted service may get the number of the ended one."""
     product = analyst_api._provider()[3]
     monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", set())
     config = generation.Config(model="claude-opus-5-5")
     entered = analyst_api._comparison_hold(product, "claude", "c1", config)
     entered.__enter__()  # and the process ends here
-    ledger = claude / "analyst-claude-comparison-hold-ledger.jsonl"
-    (line,) = map(json.loads, ledger.read_text().splitlines())
-    line["at"] = (datetime.fromisoformat(line["at"]) - timedelta(hours=hours)).isoformat()
-    ledger.write_text(json.dumps(line) + "\n")
+    monkeypatch.setattr(analyst_api, "_RUNNING_HOLDS", set(), raising=False)
+    over = subprocess.Popen([sys.executable, "-c", ""])
+    over.wait()
+    process = {"ended": over.pid, "unknown": None, "own": os.getpid(), "running": os.getppid()}[whose]
+    _older(claude / "analyst-claude-comparison-hold-ledger.jsonl", hours, pid=process)
     assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == held
+
+
+def test_a_hold_of_a_run_that_still_runs_stays_when_the_clock_jumps(api, claude):  # noqa: F811 - the fixture imported above
+    """The Mac slept for an hour, or its clock was set: the run's own time stood still meanwhile."""
+    product = analyst_api._provider()[3]
+    ledger = claude / "analyst-claude-comparison-hold-ledger.jsonl"
+    with analyst_api._comparison_hold(product, "claude", "c1", generation.Config(model="claude-opus-5-5")):
+        _older(ledger, 1)
+        assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 4.4352
+    assert [e["event"] for e in map(json.loads, ledger.read_text().splitlines())] == ["reserve", "settle"]
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
 
 
 def _waiting_holds(product, monkeypatch, *cases):

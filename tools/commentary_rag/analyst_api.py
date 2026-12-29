@@ -2374,8 +2374,12 @@ def _agent_run(
                 raise _waited_too_long()
             return False
 
+        ledger, case = _route_ledgers(books, provider["route"])[_HOLD], run_id
         try:
             for effort in efforts:
+                if attempts and (ledger, case) in _NOT_GIVEN_BACK:
+                    # the books let nobody write when the first attempt ended: its question waits for them no second time
+                    raise ValueError("books_unwritable: the route's books cannot be written")
                 case = (
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
@@ -2630,8 +2634,7 @@ def _agent_run(
         attempts=tried,
         notice=notice,
     )
-    folder.mkdir(parents=True, exist_ok=True)
-    (runs_dir() / f"{run_id}.json").write_text(
+    record = (
         json.dumps(
             {
                 "kind": "agent",
@@ -2651,9 +2654,17 @@ def _agent_run(
             indent=1,
             default=str,
         )
-        + "\n",
-        encoding="utf-8",
+        + "\n"
     )
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        (runs_dir() / f"{run_id}.json").write_text(record, encoding="utf-8")
+    except OSError as exc:  # a full disk: the reader still gets the answer that is paid for, or why there is none
+        _TERMINAL.warning("The record of the run %s cannot be saved: %s", run_id, type(exc).__name__)
+        if result.answer is None and notice is None:  # the page would say that the run is recorded
+            ended = result.outcome + (f" ({result.detail})" if result.detail else "")
+            told = f"Keine Antwort: {ended}. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+            response = response.model_copy(update={"notice": told})
     return response, result
 
 
@@ -3838,6 +3849,7 @@ def _evidence_order(
 _MODEL_STEPS = ("agent-search", "evidence-order")  # the product page's model steps, one ledger each
 _HOLD = "comparison-hold"  # the comparison page's running worst case, where the model steps see it
 _NOT_GIVEN_BACK: set[tuple[Path, str]] = set()  # holds of ended attempts whose books could not be written: tried again
+_RUNNING_HOLDS: set[tuple[Path, str]] = set()  # holds of this process whose attempt still runs
 
 
 def _route_ledgers(books: evidence_agent.ProductBooks, route: str) -> dict[str, Path]:
@@ -3853,12 +3865,15 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
     """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
     one lock: the product ledger, each model step's ledger and the comparison page's hold. A hold
     that could not be given back when its attempt ended is given back by the route's next booking or
-    reading, under its one lock, also after a restart: no attempt lasts as long as twice a question's time."""
+    reading, under its one lock, also after a restart: no attempt lasts as long as twice a question's time.
+    By the wall clock one may, where the machine slept or its clock was set, so a hold of a process that
+    still runs stays."""
     ledgers = _route_ledgers(books, route)
 
     def ended() -> dict[str, set[str]]:
         waiting = {case for held, case in tuple(_NOT_GIVEN_BACK) if held == ledgers[_HOLD]}  # a copy: another run may add one
-        return {_HOLD: waiting | agent_search.unsettled(ledgers[_HOLD], older_than_s=2 * QUESTION_S)}
+        old = agent_search.unsettled(ledgers[_HOLD], older_than_s=2 * QUESTION_S)
+        return {_HOLD: waiting | {case for case, pid in old.items() if not _still_held(ledgers[_HOLD], case, pid)}}
 
     return agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
@@ -3868,6 +3883,21 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
         product=lambda: agent_search.product_books(books),
         ended=ended,
     )
+
+
+def _still_held(ledger: Path, case: str, pid: int | None) -> bool:
+    """Whether an attempt that holds may still run: one of this process, or any of another process that runs."""
+    if (ledger, case) in _RUNNING_HOLDS:
+        return True
+    if pid is None or pid == os.getpid():  # a line that names no process, or a service that had this number before
+        return False
+    try:
+        os.kill(pid, 0)  # asks whether the process is there, and sends it nothing
+    except ProcessLookupError:
+        return False
+    except OSError:  # it is another user's
+        return True
+    return True
 
 
 def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.RouteBooks:
@@ -3913,13 +3943,16 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
         yield kept.committed(_MODEL_STEPS)
         return
     beside = kept.hold(_HOLD, case, 0, worst, _MODEL_STEPS)
+    held = (kept.ledgers[_HOLD], case)
+    _RUNNING_HOLDS.add(held)
     try:
         yield beside
     finally:
         if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
-            _NOT_GIVEN_BACK.add((kept.ledgers[_HOLD], case))
+            _NOT_GIVEN_BACK.add(held)
             _TERMINAL.warning("The books cannot be written: USD %s held for %s stay booked in %s",
                               worst, case, kept.ledgers[_HOLD].name)
+        _RUNNING_HOLDS.discard(held)  # after its return is written, so nobody else writes one
 
 
 def _shown(answer: evidence_answer.EvidenceAnswer) -> list[tuple[str, frozenset[str]]]:

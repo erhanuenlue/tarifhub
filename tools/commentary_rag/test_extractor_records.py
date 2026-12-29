@@ -57,6 +57,8 @@ PAGES = [
     "Die seit dem 1. Juli 2021 geltende Limitation der Position 2222.05 wird geändert, da sie veraltet ist. "
     "Neu ist die Position 2222.04 mit\n2 Analysen je Jahr.\n\n2\n",
     f"2.4 Verborgenes\n\n{HIDDEN} Noch ein {HIDDEN}\n\n3 Schluss\n\nDie Position 1234.56 bleibt.\n\n3\n",
+    "Inhaltsverzeichnis\n\n1 Einleitung\n\n2 Änderungen\n\n2.1 Position\n\n2.2\n\nLange Bezeichnung\n\n"
+    "2.3 Weitere Positionen\n\n2.4 Verborgenes\n\n3 Schluss\n",
 ]
 AMENDMENTS = [
     "Pos. Nr. 1234.56 TP 20 Limitationen keine\n",
@@ -224,6 +226,19 @@ def test_a_sentence_that_holds_a_footer_or_a_heading_inside_is_joined(
     assert er.joined(sentence) is joined
 
 
+@pytest.mark.parametrize("sentence", ["Position 1234:56. 2 Tarife", "Position 1234:56. 2. Tarife Sie gilt."])
+def test_a_chapter_heading_inside_a_sentence_is_known_by_its_title_on_the_contents_page(
+    sentence: str,
+) -> None:
+    pages = ["Inhaltsverzeichnis\n\n1.\n\nEins ..... 3\n\n2 Tarife ..... 4\n", f"1 Eins\n\n{sentence}\n"]
+
+    assert er.joined(sentence, er._chapters(pages))
+    assert not er.joined("Es gilt: 2 Positionen werden neu. 2 Tarife", er._chapters(pages[1:]))
+    # the title is in the middle of the line here, so it is no heading for the build either: it says so
+    whole, _ = er.sentences(pages)
+    assert [s.joined for s in whole] == [False] * (len(whole) - 1) + [True]
+
+
 def test_the_title_page_does_not_run_into_the_text_behind_the_contents_page() -> None:
     """A commentary without a numbered heading, as those of February and July 2021."""
 
@@ -267,7 +282,7 @@ def test_a_heading_that_was_not_seen_is_named_in_the_report(
 
     contents = (
         "Inhaltsverzeichnis\n\n1.\n\nEinleitung\n\n3\n\n2 Änderungen\n\n2.1 Position\n\n2.4 Verborgenes\n\n"
-        "3.\n\n3.1\n\nEnde\n\n4 Anhang\n\nStand\n\n1. Juli 2024\n"
+        "3.\n\nSchluss\n\n3.1\n\nEnde\n\n4 Anhang\n\nStand\n\n1. Juli 2024\n"
     )
     pages = [contents, PAGES[0], PAGES[1].replace("2.2\n", ""), PAGES[2]]
     monkeypatch.setitem(globals(), "PAGES", pages)
@@ -465,13 +480,12 @@ def test_a_test_section_reaches_to_the_next_heading_the_split_knows_or_the_next_
             for role, titles in {"test": ["2.1 Eins", "4 Vier"], "train": ["2.3 Drei"]}.items()
         ]
     }
-    page = "".join(
-        f"{number} Abschnitt\n\nSatz aus {number}.\n\n"
-        for number in ("1", "2", "2.1", "2.2", "2.3", "2.4", "3", "4", "4.1", "5")
-    )
+    numbers = ("1", "2", "2.1", "2.2", "2.3", "2.4", "3", "4", "4.1", "5")
+    page = "".join(f"{number} Abschnitt\n\nSatz aus {number}.\n\n" for number in numbers)
+    contents = "Inhaltsverzeichnis\n\n" + "\n\n".join(f"{number} Abschnitt" for number in numbers)
 
     test = er.Withheld.of(EDITION, split)
-    kept, _ = er.sentences([page], test)
+    kept, _ = er.sentences([contents, page], test)
     assert [s.section for s in kept] == ["1", "2", "2.3", "2.4", "3", "5"]
 
 
@@ -494,9 +508,11 @@ def test_a_position_of_a_test_family_on_its_page_is_left_out_under_any_heading()
 def test_a_numbered_list_in_a_test_section_is_read_as_a_list_and_no_sentence_of_it_is_cut(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """Item 3 looks like the heading of chapter 3. It runs over a page and also names other positions."""
+    """Item 3 looks like the heading of chapter 3. It runs over a page and also names other positions. The
+    title on the contents page tells them apart; without that page nothing is cut."""
 
     pages = [
+        "Inhaltsverzeichnis\n\n2.1 Verborgenes\n\n3.\n\nSchluss\n\n2\n",
         "2.1 Verborgenes\n\nEs gilt:\n\n1. Alpha.\n\n2. beta.\n\n3. Verborgene Positionen gelten:\n\n1\n",
         "8888.01, 1234.56. Verborgen bleibt auch 1234.56.\n\n3 Schluss\n\nDie Position 1234.56 bleibt.\n\n2\n",
     ]
@@ -507,11 +523,25 @@ def test_a_numbered_list_in_a_test_section_is_read_as_a_list_and_no_sentence_of_
         return cut(text)
 
     monkeypatch.setattr(ce, "split_sentences", unread)
-    kept, left = er.sentences(pages, er.Withheld(frozenset({"2.1"}), frozenset({"8888.01"})))
+    test = er.Withheld(frozenset({"2.1"}), frozenset({"8888.01"}))
+    with pytest.raises(ds.RoleRefused, match="contents page"):
+        er.sentences(pages[1:], test)
+    kept, left = er.sentences(pages, test)
     assert ([(s.section, s.text) for s in kept], left) == (
         [("3", "3 Schluss Die Position 1234.56 bleibt.")],
         0,
     )
+
+
+@pytest.mark.parametrize(
+    "before", ["1. Erster Punkt.\n\n2. Zweiter Punkt.\n\n", "1. Juli 2026.\n\n2. Es gilt mehr.\n\n"]
+)
+@pytest.mark.parametrize("contents", ["Inhaltsverzeichnis\n\n2 Zwei\n\n3. Anhang\n", ""])
+def test_a_chapter_behind_a_list_is_a_chapter(before: str, contents: str) -> None:
+    pages = [page for page in (contents, f"2 Zwei\n\n{before}3. Anhang\n\nDas gilt.\n") if page]
+
+    whole, _ = er.sentences(pages)
+    assert [s.text for s in whole if s.section == "3"] == ["3. Anhang Das gilt."]
 
 
 CONTENTS = "Inhaltsverzeichnis\n\n1.\n\nEins\n\n3\n\n1.1 Verborgenes\n\n2 Zwei\n"
@@ -549,7 +579,7 @@ def test_the_records_go_outside_the_repository_and_an_old_folder_stays(
 
 def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone() -> None:
     def made(sentence: str, code: str, page: int = 1, **more: object) -> dict:
-        base = {"source": EDITION, "page": page, "sentence": sentence, "code": code}
+        base = {"source": EDITION, "page": page, "sentence": sentence, "code": code, "verbunden": False}
         return base | {"labels": [], "grund": None, "grund_frueher": False} | more
 
     def judged(row: int, sentence: str, code: str, v2: dict | None, page: int = 1) -> dict:
@@ -586,7 +616,7 @@ def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone
         made("Acht 1111.19 und der Rest 1111.19.", "1111.19", grund=(0, 4), **label),
         made("2.2 Zehn", "1111.20", **label),
         made("Elf und Technik.", "1111.20", **label),
-        made("Zwölf. 2.3 Position 1111.21", "1111.21", **label),  # cut in another way, joined again
+        made("Zwölf. 2.3 Position 1111.21", "1111.21", verbunden=True, **label),  # joined again
     ]
 
     assert er.against_v2(rows, built) == {

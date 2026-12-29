@@ -284,20 +284,21 @@ def _committed(events: list[dict]) -> float:
     return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
 
 
-def unsettled(path: Path, *, older_than_s: float) -> set[str]:
-    """The runs whose first step a ledger reserved so long ago and never settled; none where the ledger
-    cannot be read, which every booking refuses by itself."""
+def unsettled(path: Path, *, older_than_s: float) -> dict[str, int | None]:
+    """The runs whose first step a ledger reserved so long ago and never settled, each with the process that
+    holds it (None where the line names none); none where the ledger cannot be read, which every booking
+    refuses by itself."""
     try:
         events = _ledger(path, pinned=False)[1]
         settled = {e["run"] for e in events if e["event"] == "settle"}
         now = datetime.now(UTC)
         return {
-            e["run"]
+            e["run"]: e.get("pid")
             for e in events
             if e["run"] not in settled and (now - datetime.fromisoformat(e["at"])).total_seconds() > older_than_s
         }
     except (OSError, ValueError, KeyError, TypeError):
-        return set()
+        return {}
 
 
 def _append(path: Path, event: dict) -> None:
@@ -428,7 +429,8 @@ class Route:
         with self._held():
             recorded, committed = self._check()
             self._open(recorded)
-            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
+            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount,
+                                         "pid": os.getpid()})
             return round(sum(committed[n] for n in beside), 6)
 
     def committed(self, names: Sequence[str]) -> float:
@@ -454,7 +456,7 @@ class Route:
         finds nothing open. What cannot be written stays booked, the higher amount, until the next time."""
         for name, runs in self.ended().items():
             with contextlib.suppress(OSError):
-                for run in sorted(unsettled(self.ledgers[name], older_than_s=-math.inf).intersection(runs)):
+                for run in sorted(set(unsettled(self.ledgers[name], older_than_s=-math.inf)).intersection(runs)):
                     _append(self.ledgers[name], {"event": "settle", "run": run, "step": 0, "cost_usd": 0.0,
                                                  "basis": "freigegeben", "usage": None})
 
