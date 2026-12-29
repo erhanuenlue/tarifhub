@@ -228,9 +228,10 @@ def test_a_reply_is_kept_whole_and_an_error_without_the_key():
     http, _ = client(chat("not readable"))
     (reply,) = pc.ask(pc.prepare(case(), RECORDS), "sk-x", http)
     assert json.loads(reply.raw)["choices"][0]["message"]["content"] == "not readable"
-    http, _ = client(refusal(401, "Incorrect API key provided: sk-abcdef1234 for org-77"))
-    (reply,) = pc.ask(pc.prepare(case(), RECORDS), "sk-abcdef1234", http)
-    assert "sk-abc" not in reply.raw
+    own = KEY["OPENAI_API_KEY"]
+    http, _ = client(refusal(401, f"Incorrect API key provided: {own} for org-77"))
+    (reply,) = pc.ask(pc.prepare(case(), RECORDS), own, http)
+    assert own not in reply.raw
     assert "org-77" not in reply.raw
 
 
