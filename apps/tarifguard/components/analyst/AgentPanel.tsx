@@ -22,9 +22,9 @@ import {
   amendmentPages,
   answerProblemsText,
   attemptText,
-  booksText,
   checksRanText,
   confirmedText,
+  endText,
   gateNoticeText,
   hasPlace,
   longDate,
@@ -253,8 +253,7 @@ export function AgentPanel({
           {stored ? null : attempts}
           {run.outcome !== "answer" && !run.notice ? (
             <p className="rounded-md bg-warning/10 px-3 py-2 text-sm text-warning" data-testid="agent-outcome">
-              Keine angenommene Antwort: {run.outcome}
-              {run.detail ? " (" + run.detail + ")" : ""}. Der Lauf ist trotzdem vollständig verbucht und
+              Keine angenommene Antwort: {endText(run)}. Der Lauf ist {run.outcome === "persistence_error" ? "nicht" : "trotzdem"} vollständig verbucht und
               aufgezeichnet.
               {answerProblemsText(run.answer_problems) ? (
                 <span className="block" data-testid="agent-answer-problems">
@@ -327,7 +326,7 @@ export function AgentPanel({
                 {byAttempt
                   ? `${run.evidence.agent_search_rounds} ${run.evidence.agent_search_rounds === 1 ? "Suche" : "Suchen"} des Modells je Versuch`
                   : `${run.evidence.agent_search_rounds} Suchen`}
-                ; Ende des Laufs: {booksText(run) ?? run.outcome}
+                ; Ende des Laufs: {endText(run)}
               </p>
             ) : null}
             {byAttempt ? (

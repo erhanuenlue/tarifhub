@@ -2,7 +2,8 @@
 today's release gate (``answer_gate``), in the mode the server sets for its route.
 
 * ``baseline``: the second judge is not called, today's gate decides alone.
-* ``shadow``: it is asked, and what it would have done goes into the run record only.
+* ``shadow``: it is asked, and what it would have done goes into the run record only; the response
+  adds how the check ended, how long it took and what it cost.
 * ``enforced``: a statement the judges of the source check released is shown only with a usable
   «belegt» of the second judge. No key, an error, a timeout, an answer cut off or outside the
   schema, a quote that is not in the cited passage: each withholds it. So does a verdict that is
@@ -140,8 +141,8 @@ class SecondCheck:
             "failed": sum(a.verdict.answer is None for a in asked.values()),
             "statements": [_kept(row, decided[row["where"], row["index"]], asked) for row in rows],
         }
-        if self.mode == "shadow":  # the response says the mode's name and nothing else
-            return Outcome(protocol, public)
+        if self.mode == "shadow":  # what is shown stays baseline's; the page counts what it cost and how long it took
+            return Outcome(protocol, public | {k: measured[k] for k in ("status", "latency_s", "cost_usd")})
         return Outcome(protocol, public | measured, decided, unusable)
 
 

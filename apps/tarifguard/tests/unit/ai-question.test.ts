@@ -11,10 +11,10 @@ const failed = (more: object) =>
 describe("a run without a draft", () => {
   it("is booked and recorded, unless exactly that failed", () => {
     expect(failed({ outcome: "refused", detail: "locked" })).toMatchObject({
-      state: "failed", title: "Keine angenommene Antwort: refused (locked)", detail: "Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet.",
+      state: "failed", title: "Keine angenommene Antwort: Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf", detail: "Der Lauf ist trotzdem vollständig verbucht und aufgezeichnet.",
     });
     expect(failed({ outcome: "persistence_error", detail: "settlement_not_saved" })).toMatchObject({
-      state: "failed", title: "Keine angenommene Antwort: persistence_error (settlement_not_saved)", detail: "Der Lauf ist nicht vollständig verbucht und aufgezeichnet.",
+      state: "failed", title: "Keine angenommene Antwort: Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf", detail: "Der Lauf ist nicht vollständig verbucht und aufgezeichnet.",
     });
   });
 

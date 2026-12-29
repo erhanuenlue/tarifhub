@@ -600,6 +600,9 @@ def test_the_claude_route_needs_a_key_and_a_limit(api, monkeypatch):
     )
     assert response.status_code == 503
     assert response.json()["title"] == "Claude nicht freigegeben"
+    assert response.json()["detail"] == (
+        "Es braucht einen Schlüssel für Claude (ANTHROPIC_API_KEY) und eine Kostengrenze über 0 (TARIFHUB_ANALYST_LIMIT_USD)."
+    )
 
 
 def run_record(tmp_path: Path, run: dict) -> dict:
@@ -1481,7 +1484,7 @@ def test_a_second_attempt_does_not_wait_again_for_books_the_first_could_not_reac
 @pytest.mark.parametrize(("limit", "fails", "outcome", "notice"), [
     ("25", False, "answer", None),  # it is paid for and whole
     ("1", False, "refused", "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf."),
-    ("25", True, "provider_error", "Keine Antwort: provider_error (http_500). Der Lauf ist nicht vollständig verbucht und aufgezeichnet."),
+    ("25", True, "provider_error", "Keine Antwort: Modell nicht erreichbar. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."),
 ])
 def test_a_run_whose_record_cannot_be_saved_still_says_how_it_ended(  # noqa: PLR0913 - one row per way a run ends
     api, monkeypatch, caplog, limit, fails, outcome, notice
@@ -1493,6 +1496,7 @@ def test_a_run_whose_record_cannot_be_saved_still_says_how_it_ended(  # noqa: PL
 
     def full(path, *args, **kwargs):
         if path.parent == analyst_api.runs_dir() and path.name.startswith("ca-"):
+            write(path, args[0][:40], **kwargs)  # the disk takes the beginning
             raise OSError(28, "No space left on device")
         return write(path, *args, **kwargs)
 
@@ -1500,6 +1504,7 @@ def test_a_run_whose_record_cannot_be_saved_still_says_how_it_ended(  # noqa: PL
     with caplog.at_level("WARNING", logger="uvicorn.error"):
         answered = api.post("/api/v1/agent-runs", json=ASKED)
     assert answered.status_code == 200
+    assert [p.name for p in analyst_api.runs_dir().iterdir() if p.is_file()] == []  # no half record
     run = answered.json()
     assert (run["outcome"], run["notice"]) == (outcome, notice)
     assert f"The record of the run {run['run_id']} cannot be saved" in caplog.text

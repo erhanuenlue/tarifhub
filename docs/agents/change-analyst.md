@@ -343,7 +343,7 @@ confirmed, one already withheld, one without a citation, or an entry on missing 
 | Mode | What it does |
 | --- | --- |
 | `enforced` | the committed mode of both routes: such a statement is shown only with the overall verdict «belegt» and at least one quote, every quote found in the cited passage it names. No key, an HTTP error after the retries, a timeout, an answer cut off or outside the schema, a quote that is not there: the statement is withheld with its cause, and the notice says that the check did not run |
-| `shadow` | it is asked, the run record keeps what it would have done, and the response is that of `baseline` apart from the mode's name |
+| `shadow` | it is asked, the run record keeps what it would have done, and the response is that of `baseline` apart from the mode's name and how the check ended, how long it took and what it cost; «Trace und Kosten» shows that as a row of its own |
 | `baseline` | it is not called: today's gate alone |
 
 - Switch: `TARIFHUB_ANALYST_SECOND_CHECK` in the API's environment sets the mode for the route the API runs; unset, the route's mode

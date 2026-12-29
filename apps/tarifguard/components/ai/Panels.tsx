@@ -114,7 +114,7 @@ export function traceRows(run: AgentRunResponse): TraceRow[] {
       tokens: DASH, time: time(first.latency_s), cost: cost(first.cost_usd),
     });
   if (second?.status === "ran" || second?.status === "failed")
-    checks.push({ name: "Zweite Prüfung, je Aussage", model: known ? listed(known.second) : "ein Prüfmodell", tokens: DASH, time: time(second.latency_s), cost: cost(second.cost_usd) });
+    checks.push({ name: second.mode === "shadow" ? "Zweite Prüfung, nur zur Beobachtung" : "Zweite Prüfung, je Aussage", model: known ? listed(known.second) : "ein Prüfmodell", tokens: DASH, time: time(second.latency_s), cost: cost(second.cost_usd) });
   if (third?.status === "ran" || third?.status === "failed")
     checks.push({ name: "Dritte Prüfung, gefragte Position", model: "ein Prüfmodell", tokens: DASH, time: time(third.latency_s), cost: cost(third.cost_usd) });
   return [...calls, ...checks];

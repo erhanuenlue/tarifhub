@@ -428,10 +428,10 @@ def test_the_second_judge_s_yes_never_confirms_what_today_s_gate_withholds():
 # --- shadow and baseline --------------------------------------------------------------------------
 
 
-def without_mode(gated) -> dict:
-    """The response of a gate without the name of its mode."""
+def without_check(gated) -> dict:
+    """The response of a gate without what it says of the check itself."""
     shown = public(gated)
-    del shown[1]["second_check"]["mode"]
+    del shown[1]["second_check"]
     return shown
 
 
@@ -446,8 +446,12 @@ def test_shadow_shows_what_baseline_shows_whatever_the_second_judge_does(case):
 
     gated, before = gate(second), gate(check("baseline"))
 
-    assert without_mode(gated) == without_mode(before)
-    assert gated.verification["second_check"]["mode"] == "shadow"
+    assert without_check(gated) == without_check(before)
+    ran = gated.protocol["second_check"]
+    assert gated.verification["second_check"] == {  # how long it took and what it cost, not what it found
+        "mode": "shadow", "status": ran["status"], "asked": None, "withheld": None,
+        "latency_s": ran["latency_s"], "cost_usd": ran["cost_usd"],
+    }  # fmt: skip
     assert gated.protocol["gate"] == before.protocol["gate"]
     kept = gated.protocol["second_check"]["statements"]
     assert [s["released_before"] for s in kept] == [True, True, True]

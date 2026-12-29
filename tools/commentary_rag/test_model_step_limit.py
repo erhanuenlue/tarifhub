@@ -250,11 +250,12 @@ def _older(ledger, hours, **more):
 
 @pytest.mark.parametrize(("hours", "whose", "held"), [
     (0, "ended", 4.4352), (1, "ended", 0.0), (1, "unknown", 0.0), (1, "own", 0.0), (1, "running", 4.4352),
+    (25, "running", 0.0),
 ])
 def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(  # noqa: PLR0913 - one row per process
     api, claude, monkeypatch, hours, whose, held,  # noqa: F811 - the fixture imported above
 ):
-    """A new process knows nothing of it. One that another process still runs stays, however old the clock says it is;
+    """A new process knows nothing of it. One that another process still runs stays, for a day: by then its number may be another program's;
     a line of before 29 December names no process; and a restarted service may get the number of the ended one."""
     product = analyst_api._provider()[3]
     monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", set())

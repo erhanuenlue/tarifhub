@@ -56,6 +56,9 @@ describe("the source check in the agent panel", () => {
     await answered(second({ mode: "shadow", ...silent }));
     expect(texts("agent-checks-ran")).toEqual([TODAY + " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts."]);
     document.body.innerHTML = "";
+    await answered(second({ mode: "shadow", ...silent, status: "ran", latency_s: 14, cost_usd: 0.5239 }));
+    expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY + " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts (14.0 s, USD 0.5239)."]);
+    document.body.innerHTML = "";
     await answered(second({ mode: "baseline", ...silent }));
     expect(texts("agent-checks-ran").slice(-1)).toEqual([TODAY]);
     document.body.innerHTML = "";

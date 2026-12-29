@@ -274,8 +274,8 @@ test("a run that ends without a draft says so in the service's words and slides 
 });
 
 for (const [name, tile, why] of [
-  ["uncalled", "nicht gelaufen", "refused (locked)"],
-  ["silent", "kein Entscheid", "timeout"],
+  ["uncalled", "nicht gelaufen", "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf"],
+  ["silent", "kein Entscheid", "Zeitlimit erreicht"],
 ])
   test(`a run that ends before the model chose («${name}») claims no decision of the model`, async ({ page }) => {
     await live(name);
