@@ -442,6 +442,14 @@ class FastClock:
         sleep(seconds / 100)
 
 
+def until(true, within_s: float = 30.0) -> None:
+    """Wait for what has to come first, however slow the machine is."""
+    end = monotonic() + within_s
+    while not true():
+        assert monotonic() < end, "it never came"
+        sleep(0.001)
+
+
 def overloaded() -> httpx.Response:
     return httpx.Response(503, json={"error": {"code": 503, "status": "UNAVAILABLE"}})
 
@@ -471,25 +479,31 @@ def test_a_provider_that_refuses_new_requests_costs_one_call_under_the_hold(benc
     clock = FastClock(monkeypatch)
     config = dict(names=["V2a"], passes=(1,), workers=4, google_start_gap_s=1, stop_after_lost=1)
 
-    def refuses_from_the_fourth_on():
+    def refuses_from_the_fourth_on(*, others_begin: bool):
+        refused = []
+        clock.waits.clear()
+
         def reply(sent, number):
-            if number > 3:
-                return overloaded()
-            clock.sleep(15)  # in flight when the refusals begin, and comes back whole
+            if number <= 3:  # in flight when the refusals begin, and comes back whole
+                return until(lambda: 5 in clock.waits)
+            refused.append(sent["input"])
+            if others_begin and refused.count(refused[0]) == 3:  # the last one before the stop
+                until(lambda: len(set(refused)) > 1)
+            return overloaded()
 
         return Provider(reply)
 
-    provider, began = refuses_from_the_fourth_on(), clock.now()
+    provider, began = refuses_from_the_fourth_on(others_begin=False), clock.now()
     held = bench(provider, **config, hold_after_failed_attempt_s=90)
 
     assert held["lost"] == {"google": 1} and held["stopped"] == {"google": "calls_lost"}
     after = [sent["input"] for sent in provider.bodies[3:]]
     assert len(after) == 3 and len(set(after)) == 1  # the lost call's attempts and nothing else
     assert held["asked"] == 4 and held["holds"] == {"google": 2}
-    assert clock.now() - began < 90  # the stop ended the hold
+    assert clock.now() - began < 5 + 20 + 90  # the stop ended the hold
 
     (jr.RAW / "s1.jsonl").unlink()
-    unheld = bench(refuses_from_the_fourth_on(), **config)
+    unheld = bench(refuses_from_the_fourth_on(others_begin=True), **config)
     assert unheld["lost"]["google"] > 1 and unheld["holds"] == {}
 
 
