@@ -1,0 +1,1580 @@
+{
+ "decision": "reviewed",
+ "conditions": {
+  "N new cases": true,
+  "U1 better than the small reader": true,
+  "U2 hardly a wrong sentence": true,
+  "K known cases": true,
+  "R nothing left unread": true
+ },
+ "counts": {
+  "new": {
+   "1": {
+    "cases": 16,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 9,
+    "reasons_found": 5.5,
+    "error_free": 13
+   },
+   "2": {
+    "cases": 16,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 9,
+    "reasons_found": 5.25,
+    "error_free": 13
+   },
+   "3": {
+    "cases": 16,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 9,
+    "reasons_found": 4.25,
+    "error_free": 12
+   }
+  },
+  "new_without_repeated": {
+   "1": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 0,
+    "reasons_found": 0,
+    "error_free": 11
+   },
+   "2": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 0,
+    "reasons_found": 0,
+    "error_free": 11
+   },
+   "3": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 0,
+    "reasons_found": 0,
+    "error_free": 11
+   }
+  },
+  "untouched": {
+   "1": {
+    "cases": 30,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 49,
+    "reasons_found": 37.0,
+    "error_free": 18
+   },
+   "2": {
+    "cases": 30,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 49,
+    "reasons_found": 37.0,
+    "error_free": 19
+   },
+   "3": {
+    "cases": 30,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 49,
+    "reasons_found": 38.0,
+    "error_free": 20
+   }
+  },
+  "known_july": {
+   "1": {
+    "cases": 10,
+    "cases_wrong": 1,
+    "sentences_wrong": 1,
+    "reasons_ticked": 10,
+    "reasons_found": 8.3,
+    "error_free": 8
+   },
+   "2": {
+    "cases": 10,
+    "cases_wrong": 1,
+    "sentences_wrong": 1,
+    "reasons_ticked": 10,
+    "reasons_found": 8.4,
+    "error_free": 8
+   },
+   "3": {
+    "cases": 10,
+    "cases_wrong": 1,
+    "sentences_wrong": 1,
+    "reasons_ticked": 10,
+    "reasons_found": 8.1,
+    "error_free": 8
+   }
+  },
+  "known_january": {
+   "1": {
+    "cases": 3,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 8,
+    "reasons_found": 7.0,
+    "error_free": 2
+   },
+   "2": {
+    "cases": 3,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 8,
+    "reasons_found": 8.0,
+    "error_free": 3
+   },
+   "3": {
+    "cases": 3,
+    "cases_wrong": 0,
+    "sentences_wrong": 0,
+    "reasons_ticked": 8,
+    "reasons_found": 7.0,
+    "error_free": 2
+   }
+  }
+ },
+ "untouched": {
+  "error_free": 19,
+  "small_reader_error_free": 7,
+  "only_reviewed": 12,
+  "only_small": 0,
+  "p": 0.00049
+ },
+ "unread": {
+  "1": 0,
+  "2": 0,
+  "3": 0
+ },
+ "left_out": {},
+ "cases": {
+  "1": {
+   "N01": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N05": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N06": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N07": {
+    "wrong": [],
+    "found": {
+     "S2": 0.75,
+     "S5": 0.75
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N08": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0,
+     "S4": 1.0,
+     "S5": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N09": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "N10": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "N11": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N12": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N13": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N14": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N15": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N16": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c003": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c005": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c006": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c007": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c008": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c009": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c014": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c015": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c016": {
+    "wrong": [],
+    "found": {
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c017": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c018": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c019": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c020": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c021": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c024": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c025": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c026": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c028": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0,
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c029": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c030": {
+    "wrong": [],
+    "found": {
+     "S12": 1.0,
+     "S14": 0.0,
+     "S4": 1.0,
+     "S7": 1.0,
+     "S8": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c031": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c032": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c033": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c034": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c035": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c036": {
+    "wrong": [],
+    "found": {
+     "S11": 0.0,
+     "S15": 1.0,
+     "S16": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c037": {
+    "wrong": [],
+    "found": {
+     "S17": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c040": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c041": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0,
+     "S8": 1.0,
+     "S9": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c044": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c051": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0,
+     "S3": 0.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c052": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c053": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0,
+     "S8": 1.0,
+     "S9": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A01": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A05": {
+    "wrong": [
+     "S4"
+    ],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A06": {
+    "wrong": [],
+    "found": {
+     "S10": 1.0,
+     "S11": 0.0,
+     "S12": 0.3,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A07": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A08": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A09": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A10": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   }
+  },
+  "2": {
+   "N01": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N05": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N06": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N07": {
+    "wrong": [],
+    "found": {
+     "S2": 0.75,
+     "S5": 0.5
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N08": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0,
+     "S4": 1.0,
+     "S5": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N09": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "N10": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "N11": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N12": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N13": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N14": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N15": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N16": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c003": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c005": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c006": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c007": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c008": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c009": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c014": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c015": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c016": {
+    "wrong": [],
+    "found": {
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c017": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c018": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c019": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c020": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c021": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c024": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c025": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c026": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c028": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0,
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c029": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c030": {
+    "wrong": [],
+    "found": {
+     "S12": 1.0,
+     "S14": 0.0,
+     "S4": 1.0,
+     "S7": 1.0,
+     "S8": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c031": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c032": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c033": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c034": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c035": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c036": {
+    "wrong": [],
+    "found": {
+     "S11": 0.0,
+     "S15": 1.0,
+     "S16": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c037": {
+    "wrong": [],
+    "found": {
+     "S17": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c040": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c041": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0,
+     "S8": 1.0,
+     "S9": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c044": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c051": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0,
+     "S3": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c052": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c053": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0,
+     "S8": 1.0,
+     "S9": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A01": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A05": {
+    "wrong": [
+     "S4"
+    ],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A06": {
+    "wrong": [],
+    "found": {
+     "S10": 1.0,
+     "S11": 0.0,
+     "S12": 0.4,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A07": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A08": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A09": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A10": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   }
+  },
+  "3": {
+   "N01": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N05": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N06": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N07": {
+    "wrong": [],
+    "found": {
+     "S2": 0.5,
+     "S5": 0.75
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N08": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0,
+     "S4": 1.0,
+     "S5": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N09": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N10": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "N11": {
+    "wrong": [],
+    "found": {
+     "S2": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "N12": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N13": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N14": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N15": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "N16": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c003": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c005": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c006": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c007": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c008": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c009": {
+    "wrong": [],
+    "found": {
+     "S1": 0.0,
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c014": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c015": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c016": {
+    "wrong": [],
+    "found": {
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c017": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0,
+     "S2": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c018": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c019": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c020": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c021": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c024": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c025": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c026": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c028": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0,
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c029": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c030": {
+    "wrong": [],
+    "found": {
+     "S12": 1.0,
+     "S14": 1.0,
+     "S4": 1.0,
+     "S7": 1.0,
+     "S8": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c031": {
+    "wrong": [],
+    "found": {
+     "S4": 0.0,
+     "S5": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c032": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c033": {
+    "wrong": [],
+    "found": {
+     "S6": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c034": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c035": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "c036": {
+    "wrong": [],
+    "found": {
+     "S11": 0.0,
+     "S15": 1.0,
+     "S16": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c037": {
+    "wrong": [],
+    "found": {
+     "S17": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c040": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c041": {
+    "wrong": [],
+    "found": {
+     "S7": 1.0,
+     "S8": 1.0,
+     "S9": 0.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c044": {
+    "wrong": [],
+    "found": {
+     "S1": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c051": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0,
+     "S3": 0.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "c052": {
+    "wrong": [],
+    "found": {
+     "S3": 1.0,
+     "S4": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "c053": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0,
+     "S8": 1.0,
+     "S9": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A01": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0,
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A02": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A03": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A04": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A05": {
+    "wrong": [
+     "S4"
+    ],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A06": {
+    "wrong": [],
+    "found": {
+     "S10": 1.0,
+     "S11": 0.0,
+     "S12": 0.1,
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": false
+   },
+   "A07": {
+    "wrong": [],
+    "found": {
+     "S6": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A08": {
+    "wrong": [],
+    "found": {},
+    "unread": 0,
+    "error_free": true
+   },
+   "A09": {
+    "wrong": [],
+    "found": {
+     "S2": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   },
+   "A10": {
+    "wrong": [],
+    "found": {
+     "S5": 1.0
+    },
+    "unread": 0,
+    "error_free": true
+   }
+  }
+ },
+ "today_described": null
+}

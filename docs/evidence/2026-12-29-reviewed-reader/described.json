@@ -1,0 +1,308 @@
+{
+ "N": {
+  "reviewed 1": {
+   "cases": 16,
+   "sentences_ticked": 9,
+   "hits": 5.5,
+   "wrong": 0,
+   "missed": 3.5,
+   "precision": 1.0,
+   "recall": 0.611,
+   "f1": 0.759,
+   "without_a_reason": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 5,
+    "cases_with_every_reason": 2,
+    "hits": 5.5,
+    "wrong": 0,
+    "missed": 3.5,
+    "precision": 1.0,
+    "recall": 0.611,
+    "f1": 0.759
+   }
+  },
+  "reviewed 2": {
+   "cases": 16,
+   "sentences_ticked": 9,
+   "hits": 5.25,
+   "wrong": 0,
+   "missed": 3.75,
+   "precision": 1.0,
+   "recall": 0.583,
+   "f1": 0.737,
+   "without_a_reason": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 5,
+    "cases_with_every_reason": 2,
+    "hits": 5.25,
+    "wrong": 0,
+    "missed": 3.75,
+    "precision": 1.0,
+    "recall": 0.583,
+    "f1": 0.737
+   }
+  },
+  "reviewed 3": {
+   "cases": 16,
+   "sentences_ticked": 9,
+   "hits": 4.25,
+   "wrong": 0,
+   "missed": 4.75,
+   "precision": 1.0,
+   "recall": 0.472,
+   "f1": 0.642,
+   "without_a_reason": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 5,
+    "cases_with_every_reason": 1,
+    "hits": 4.25,
+    "wrong": 0,
+    "missed": 4.75,
+    "precision": 1.0,
+    "recall": 0.472,
+    "f1": 0.642
+   }
+  },
+  "refuses everything": {
+   "cases": 16,
+   "sentences_ticked": 9,
+   "hits": 0.0,
+   "wrong": 0,
+   "missed": 9.0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "without_a_reason": {
+    "cases": 11,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 5,
+    "cases_with_every_reason": 0,
+    "hits": 0.0,
+    "wrong": 0,
+    "missed": 9.0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ },
+ "U": {
+  "reviewed 1": {
+   "cases": 30,
+   "sentences_ticked": 49,
+   "hits": 37.0,
+   "wrong": 0,
+   "missed": 12.0,
+   "precision": 1.0,
+   "recall": 0.755,
+   "f1": 0.86,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 26,
+    "cases_with_every_reason": 14,
+    "hits": 37.0,
+    "wrong": 0,
+    "missed": 12.0,
+    "precision": 1.0,
+    "recall": 0.755,
+    "f1": 0.86
+   }
+  },
+  "reviewed 2": {
+   "cases": 30,
+   "sentences_ticked": 49,
+   "hits": 37.0,
+   "wrong": 0,
+   "missed": 12.0,
+   "precision": 1.0,
+   "recall": 0.755,
+   "f1": 0.86,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 26,
+    "cases_with_every_reason": 15,
+    "hits": 37.0,
+    "wrong": 0,
+    "missed": 12.0,
+    "precision": 1.0,
+    "recall": 0.755,
+    "f1": 0.86
+   }
+  },
+  "reviewed 3": {
+   "cases": 30,
+   "sentences_ticked": 49,
+   "hits": 38.0,
+   "wrong": 0,
+   "missed": 11.0,
+   "precision": 1.0,
+   "recall": 0.776,
+   "f1": 0.874,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 26,
+    "cases_with_every_reason": 16,
+    "hits": 38.0,
+    "wrong": 0,
+    "missed": 11.0,
+    "precision": 1.0,
+    "recall": 0.776,
+    "f1": 0.874
+   }
+  },
+  "refuses everything": {
+   "cases": 30,
+   "sentences_ticked": 49,
+   "hits": 0.0,
+   "wrong": 0,
+   "missed": 49.0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 26,
+    "cases_with_every_reason": 0,
+    "hits": 0.0,
+    "wrong": 0,
+    "missed": 49.0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ },
+ "K": {
+  "reviewed 1": {
+   "cases": 10,
+   "sentences_ticked": 10,
+   "hits": 8.3,
+   "wrong": 1,
+   "missed": 1.7,
+   "precision": 0.892,
+   "recall": 0.83,
+   "f1": 0.86,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 6,
+    "cases_with_every_reason": 5,
+    "hits": 8.3,
+    "wrong": 1,
+    "missed": 1.7,
+    "precision": 0.892,
+    "recall": 0.83,
+    "f1": 0.86
+   }
+  },
+  "reviewed 2": {
+   "cases": 10,
+   "sentences_ticked": 10,
+   "hits": 8.4,
+   "wrong": 1,
+   "missed": 1.6,
+   "precision": 0.894,
+   "recall": 0.84,
+   "f1": 0.866,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 6,
+    "cases_with_every_reason": 5,
+    "hits": 8.4,
+    "wrong": 1,
+    "missed": 1.6,
+    "precision": 0.894,
+    "recall": 0.84,
+    "f1": 0.866
+   }
+  },
+  "reviewed 3": {
+   "cases": 10,
+   "sentences_ticked": 10,
+   "hits": 8.1,
+   "wrong": 1,
+   "missed": 1.9,
+   "precision": 0.89,
+   "recall": 0.81,
+   "f1": 0.848,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 6,
+    "cases_with_every_reason": 5,
+    "hits": 8.1,
+    "wrong": 1,
+    "missed": 1.9,
+    "precision": 0.89,
+    "recall": 0.81,
+    "f1": 0.848
+   }
+  },
+  "refuses everything": {
+   "cases": 10,
+   "sentences_ticked": 10,
+   "hits": 0.0,
+   "wrong": 0,
+   "missed": 10.0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "without_a_reason": {
+    "cases": 4,
+    "cases_wrong": 0,
+    "sentences_wrong": 0
+   },
+   "with_a_reason": {
+    "cases": 6,
+    "cases_with_every_reason": 0,
+    "hits": 0.0,
+    "wrong": 0,
+    "missed": 10.0,
+    "precision": null,
+    "recall": 0.0,
+    "f1": 0.0
+   }
+  }
+ }
+}
