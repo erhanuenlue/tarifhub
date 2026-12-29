@@ -18,13 +18,16 @@ because its message may quote a row.
   books hold a pot of USD 25. It refuses unless ``check`` holds, the tree is clean, the commit is on
   GitHub and holds ``rule.md`` with the digests of everything used, and the pass is not complete yet.
   The folder has a fixed place and is found by its name, never given, so no pass can be started
-  afresh beside a first one. Every request is compared with the checked digest before it leaves.
-* ``count`` writes ``results.json`` and, apart from it, ``specialist.json``: sums only.
+  afresh beside a first one, and one run at a time holds the lock beside it. Every request is
+  compared before it leaves with the digest that ``check`` found in the December ledgers.
+* ``count`` writes ``results.json`` and, apart from it, ``specialist.json``: sums only. It also counts
+  a run made with an earlier version of this file, if that version lies in ``as-measured/`` beside
+  ``rule.md`` and is the one the rule lists.
 
 A call without a reply (time-out, connection, 429, 5xx, access refused) failed technically: it is made
 once more at the end of its pass. A reply that is cut, refused, invalid or from another model, and a
-request the provider rejects, is a missing judgement and is not asked again. A reply is kept before
-anything is done with it, so a process that ends right after it leaves nothing to ask again.
+request the provider rejects, is a missing judgement and is not asked again. A reply or an error is
+kept before anything is done with it, so a process that ends right after it leaves nothing to ask again.
 """
 
 from __future__ import annotations
@@ -68,6 +71,7 @@ REPO = Path(__file__).resolve().parents[3]
 GITHUB = "https://github.com/erhanuenlue/tarifhub"
 RUNS = Path.home() / "Documents" / "Tarif" / "z4-runs"  # the one place of the local run folders
 RULE = "docs/evidence/*-judge-remeasure/rule.md"
+AS_MEASURED = "as-measured"  # beside rule.md: this file as it ran, when it was corrected afterwards
 JUDGES = Path(__file__).with_name("judges-remeasure.json")
 MODULES = ("z5_judge.py", "z5_reasoning.py", "z5_agreement.py", "z5_rejudge.py")
 OLD = "openai/gpt-6.2-astra"
@@ -80,6 +84,7 @@ GROUP = 20  # the reference E1, the author's 20 further answers and the control 
 LEFT_OUT = "X58"
 FORMAT = "tarifhub-z5-rejudge/1"
 FOLDER = "judge-remeasure-"
+LOCK = "judge-remeasure.lock"  # beside the run folders
 POT_USD = Decimal("25")
 INPUT_CAP = 80_000  # tokens of one request, as in December
 PASSES = (1, 2, 3)
@@ -309,10 +314,10 @@ def _requests(material: Material) -> dict[str, str]:
     return digests
 
 
-def _same_requests(material: Material) -> dict[str, int]:
+def _same_requests(material: Material, now: Mapping[str, str]) -> dict[str, int]:
     """How many of the 40 and of the 20 requests are, by digest, those of December."""
 
-    now, same = _requests(material), {}
+    same = {}
     for group, packet, ledger, answers in (
         ("answers", "packet", "ledger", material.first),
         ("control", "control_packet", "control_ledger", material.control),
@@ -357,12 +362,14 @@ def _shown(verdicts: Mapping[str, str | None], material: Material) -> tuple[dict
     )
 
 
-def check(material: Material, say: Callable[..., None] = print) -> dict[str, int]:
-    """Both proofs that only the model differs; refused when one does not hold."""
+def check(material: Material, say: Callable[..., None] = print) -> dict[str, str]:
+    """Both proofs that only the model differs; refused when one does not hold. Returns the digest
+    of each request, which is December's: the packets are not read again to say what is checked."""
 
     judge = _judge_config()
     say(f"files: {len(FILES)} of {len(FILES)} have the SHA-256 of paths.json")
-    same = _same_requests(material)
+    requests = _requests(material)
+    same = _same_requests(material, requests)
     for group, answers in (("answers", material.first), ("control", material.control)):
         say(f"same requests as {OLD} in December, {group}: {same[group]} of {len(answers)}")
     shown = _shown(_december(material), material)
@@ -373,7 +380,7 @@ def check(material: Material, say: Callable[..., None] = print) -> dict[str, int
     if shown != (DECEMBER, DECEMBER_SPECIALIST):
         raise Refused("the arithmetic does not return the published figures of December")
     say(f"both proofs hold; the judge is {judge['model']}, effort {judge['effort']}")
-    return same
+    return requests
 
 
 def listed(material: Material) -> dict[str, str]:
@@ -394,14 +401,18 @@ def listed(material: Material) -> dict[str, str]:
     }
 
 
-def rule(material: Material) -> Path:
-    """rule.md, once it lists every input and module as it is now."""
+def rule(material: Material, *, finished: bool = False) -> Path:
+    """rule.md, once it lists every input and module as it is now. For a finished run this file may
+    be a later version: the one that ran, kept beside rule.md, is then held against the rule."""
 
     found = sorted(REPO.glob(RULE))
     if len(found) != 1:
         raise Refused(f"{len(found)} files {RULE}: exactly one is needed")
     rows = found[0].read_text(encoding="utf-8").splitlines()
-    for name, value in listed(material).items():
+    values, name = listed(material), Path(__file__).name
+    if finished and (ran := found[0].parent / AS_MEASURED / name).is_file():
+        values[name] = zp.sha256_file(ran)
+    for name, value in values.items():
         if f"| {name} | `{value}` |" not in rows:
             raise Refused(f"rule.md does not list «{name}» as it is now")
     return found[0]
@@ -430,16 +441,28 @@ def published(rule_path: Path) -> str:
 # --- run ---------------------------------------------------------------------------------------
 
 
+@contextlib.contextmanager
+def _alone() -> Iterator[None]:
+    """One run at a time, whichever file names its paths: the lock lies where the run folders do."""
+
+    with (RUNS / LOCK).open("a", encoding="utf-8") as held:
+        try:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as taken:
+            raise Refused("another run is going on") from taken
+        yield
+
+
 class Wire:
     """``litellm.completion`` with a memory of its last call: the reply, or what it raised.
     ``run_judge`` swallows an exception, so its class is kept here; its message is not."""
 
     def __init__(self, call: Callable) -> None:
         self._call = call
-        self.expect("", lambda reply: None)
+        self.expect("", lambda kind, what: None)
 
-    def expect(self, digest: str, keep: Callable[[dict], None]) -> None:
-        """The only request the next call may send, and where its reply is kept at once."""
+    def expect(self, digest: str, keep: Callable[[str, dict], None]) -> None:
+        """The only request the next call may send, and where its reply or failure is kept at once."""
         self._digest, self._keep = digest, keep
         self.reply: dict | None = None
         self.failure: dict | None = None
@@ -461,6 +484,7 @@ class Wire:
                 "status": status if isinstance(status, int) else None,
                 "technical": status not in (400, 422),  # these two reject the request itself
             }
+            self._keep("failure", self.failure)
             raise
         choice = (getattr(response, "choices", None) or [None])[0]
         self.reply = {
@@ -469,7 +493,7 @@ class Wire:
             "finish_reason": getattr(choice, "finish_reason", None),
             "content": getattr(getattr(choice, "message", None), "content", None),
         }
-        self._keep(self.reply)
+        self._keep("reply", self.reply)
         return response
 
 
@@ -492,7 +516,7 @@ def _ask(  # noqa: PLR0913 - one answer, its judge, its books and which call it 
 
     parsed, packet_sha256 = zp._packet(packet)
     cell = f"{packet_sha256[:16]}/{answer}/{judge.model}" + (f"/r{repeat}" if repeat > 1 else "")
-    wire.expect(digest, lambda reply: _keep(folder, "replies", {"cell": cell, "reply": reply}))
+    wire.expect(digest, lambda kind, what: _keep(folder, "replies", {"cell": cell, kind: what}))
     sent_at = zr._now()
     done = zj.run_judge(
         packet,
@@ -512,14 +536,15 @@ def _ask(  # noqa: PLR0913 - one answer, its judge, its books and which call it 
     reply, failure = wire.reply, wire.failure
     (call,) = record["calls"] or [None]
     if record["not_run"]:  # booked by a process that ended before its pass kept the row
-        kept = [row["reply"] for row in _rows(folder, "replies") if row["cell"] == cell]
+        kept = [row for row in _rows(folder, "replies") if row["cell"] == cell]
         if kept:
-            (item,) = [i for i in parsed["items"] if i["answer_id"] == answer]
-            reply, call = kept[-1], _booked(books, cell)
-            if _withheld(reply, judge.model) is None:
-                judgement = zj.parse_judgement(reply["content"], item)
+            reply, failure = kept[-1].get("reply"), kept[-1].get("failure")
+            call = _booked(books, cell)
         else:
             failure = {"class": "Interrupted", "status": None, "technical": True}
+        if reply is not None and _withheld(reply, judge.model) is None:
+            (item,) = [i for i in parsed["items"] if i["answer_id"] == answer]
+            judgement = zj.parse_judgement(reply["content"], item)
     if judgement is not None:
         outcome, reason = JUDGED, None
     elif reply is not None:
@@ -644,20 +669,15 @@ def run(
 ) -> None:
     """One pass over the 60 answers, continued where a stopped one ended."""
 
-    with Path(paths_file).open(encoding="utf-8") as held:
-        try:
-            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except BlockingIOError as taken:
-            raise Refused("another run holds paths.json") from taken
+    with _alone():
         material = load(paths_file)
-        check(material, say)
+        checked = check(material, say)
         rule_path = rule(material)
         head = published(rule_path)
         config, settings = zrun.load_judges(JUDGES), _judge_config()
         if f"litellm=={version}" != zrun.LITELLM:
             raise Refused(f"LiteLLM {version} is installed; December ran {zrun.LITELLM}")
         folder = _opened(material, _folder(), number, head, rule_path)
-        checked = _requests(material)
         wire = Wire(completion)
         judge = zrun.live_judges(wire, config, version=version)["reasoning"][settings["name"]]
         ask = functools.partial(
@@ -743,10 +763,10 @@ def _calls(rows: Sequence[Mapping]) -> dict:
         "models_returned": dict(sorted(Counter(row["reply"]["model"] for row in replied).items())),
         "input_tokens": sum(u.get("input_tokens") or 0 for u in usage),
         "output_tokens": sum(u.get("output_tokens") or 0 for u in usage),
-        "seconds": {
-            "median": round(statistics.median(seconds), 1),
-            "max": round(max(seconds), 1),
-            "sum": round(sum(seconds)),
+        "seconds": {  # None: no call of the pass has a measured time
+            "median": round(statistics.median(seconds), 1) if seconds else None,
+            "max": round(max(seconds), 1) if seconds else None,
+            "sum": round(sum(seconds)) if seconds else None,
         },
         "cost_micro_usd": sum(row["call"]["cost_micro_usd"] for row in replied),
     }
@@ -756,8 +776,8 @@ def count(paths_file: Path, out: Path, say: Callable[..., None] = print) -> list
     """results.json and specialist.json from the stored judgements of three complete passes."""
 
     material = load(paths_file)
-    same = check(material, say)
-    rule_path, folder = rule(material), _folder()
+    same = _same_requests(material, check(material, say))
+    rule_path, folder = rule(material, finished=True), _folder()
     if folder is None:
         raise Refused("no pass has run")
     begun = _same_rule(folder, zp.sha256_file(rule_path))

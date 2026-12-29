@@ -701,9 +701,12 @@ scripts/analyst python tools/commentary_rag/z4/z5_rejudge.py count <paths.json> 
 - **`check`** sends nothing: every request is by its digest the one of December, and the counting
   code returns the published figures of `gpt-6.2-astra`.
 - **`run`** refuses unless `check` holds, the tree is clean and the commit on GitHub holds a
-  `rule.md` with the digests of everything used. A complete pass is not run twice. A call without
-  a reply is made once more at the end of its pass; an unusable reply is a missing judgement.
-- **`count`** writes `results.json` and, apart from it, `specialist.json`.
+  `rule.md` with the digests of everything used. One run at a time, and a complete pass is not run
+  twice. A call without a reply is made once more at the end of its pass; an unusable reply or a
+  rejected request is a missing judgement.
+- **`count`** writes `results.json` and, apart from it, `specialist.json`. The command was corrected
+  after the run of 28 December 2026. The version that ran lies in `as-measured/` beside `rule.md`,
+  and `count` holds that one against the rule. `run` needs a rule that lists the command as it is.
 
 Result, rule and limits of 28 December 2026:
 [`docs/evidence/2026-12-28-judge-remeasure/`](../../../docs/evidence/2026-12-28-judge-remeasure/README.md).
