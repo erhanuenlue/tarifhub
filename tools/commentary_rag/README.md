@@ -1,5 +1,7 @@
 # commentary_rag: retrieval and cited answers over the BAG commentaries (RAG pilot)
 
+**New here? Read five files, in this order:** [`retrieval.py`](retrieval.py) (the search), [`evidence_search.py`](evidence_search.py) (the search as a tool of the model), [`evidence_agent.py`](evidence_agent.py) (the agent's loop), [`generation.py`](generation.py) (what the model is told), [`answer_gate.py`](answer_gate.py) (which statements a reader may see). What each step does and how it was measured: [How the AI works](../../README.md#how-the-ai-works). To run the steps one after the other: the [pipeline notebook](../../notebooks/ai-pipeline/README.md). The rest of this page is the reference.
+
 This folder ranks passages of the two BAG commentaries on the changes to the Analysenliste
 (editions 2026-01-01 and 2026-07-01) with BM25, the repository's multilingual-e5 embedder and
 their reciprocal rank fusion, evaluates the rankings on eight dev cases, and sends each case's
