@@ -12,6 +12,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import answer_gate
 import second_check
 import z5_more as zm
 import z5_more_product as zp
@@ -222,7 +223,7 @@ def test_the_real_gate_takes_an_answer_without_a_brief() -> None:
     answer = {"status": "answered", "missing_evidence": ["Der Tarif."], "claims": [
         {"text": "Die Position 1474.10 kann nicht mehr für PlGF verrechnet werden.", "citations": [PASSAGE]},
         {"text": "Ohne Beleg.", "citations": []}]}  # fmt: skip
-    protocol = zp.through_gate(answer, one, kept, [], second_check.BASELINE)
+    protocol = zp.through_gate(answer, one, "1474.10", kept, [], second_check.BASELINE)
     read = zp.readings(protocol)
     assert [r["shown_today"] for r in read] == [False, False] and not any(r["code_confirmed"] for r in read)
 
@@ -242,3 +243,28 @@ def test_the_counts_hold_calls_failures_and_cost_and_nothing_of_what_the_checks_
     assert found["checks of the main answers"]["statements"] == 2
     assert zp.spent(run) == pytest.approx(3 * 0.53 + 0.03)
     assert "shown" not in json.dumps(found) and "withheld" not in json.dumps(found)
+
+
+def test_an_explanation_is_read_with_the_asked_position(monkeypatch) -> None:
+    """The gate alone does not know which position was asked about: its last step is made again with it."""
+    text = "Die Kosten sind nicht mehr gedeckt, weil der Tarif linear gekürzt wurde."
+    passage = {"passage_id": "a", "edition": "2026-07-01", "page": 3, "page_label": "3", "section": "2.5", "text": text,
+               "section_title": "Position 1368.00 «Neugeborenen-Screening»", "document_title": "", "context": None}  # fmt: skip
+    kept = {"passages": {"a": passage, "b": {**passage, "edition": "2022-07-01"}}, "rankings": {"a": ["a"]}}
+    row = {"where": "claims", "index": 0, "mark": "withheld", "released": False, "confirmed_by": None,
+           "cause": "unclear_reason", "reason": "x", "brief": {"positions": []}, "diagnosis": {},
+           "attribution": {"released_before": "judges", "subject": [], "sections": {}}}  # fmt: skip
+    seen = {}
+
+    def gate(answer, **given):
+        seen.update(given)
+        return answer_gate.Gated(None, {}, {"gate": {"statements": [dict(row)]}})
+
+    monkeypatch.setattr(answer_gate, "gate", gate)
+    answer = {"claims": [{"text": text, "citations": ["a"]}]}
+    one = zm.Asked("main-a", "Frage?", ("2026-07-01",), "local")
+    own = zp.through_gate(answer, one, "1368.00", kept, [], None)["gate"]["statements"][0]
+    assert own["released"] and own["confirmed_by"] == "judges" and own["cause"] is None
+    assert set(seen["records"]) == {"a"}  # the asked commentary alone
+    other = zp.through_gate(answer, one, "1779.00", kept, [], None)["gate"]["statements"][0]
+    assert not other["released"] and other["cause"] == "foreign_reason"

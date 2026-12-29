@@ -11,8 +11,8 @@
 * ``check`` sends the statements of the 72 main answers whose question names a position through the
   same release gate (``answer_gate``) with the product's own judges, as they are configured for the
   route. These questions have no stored brief, so the gate compares nothing with the official lists;
-  its other code checks, the source check and the second check run as in the product. A call without a
-  usable reply is repeated once.
+  its other code checks, the source check, the second check and the attribution to the asked position
+  run as in the product. A call without a usable reply is repeated once.
 * ``numbers`` writes the further numbers of the sheet and, for this session alone, the closed list of
   statements with their check results. The same text with the same citations and positions stands once
   per route.
@@ -270,16 +270,39 @@ def named_answers(held: Mapping) -> dict[str, dict]:
     return zm.written(ledgers, wanted, zm._supplied(wanted))
 
 
-def through_gate(answer: Mapping, one: zm.Asked, kept: Mapping, judges, second) -> dict:
-    """One answer through the product's release gate, with the passages it was given and no brief."""
+def through_gate(  # noqa: PLR0913 - an answer, its question and who checks it
+    answer: Mapping, one: zm.Asked, position: str, kept: Mapping, judges, second
+) -> dict:
+    """One answer through the product's release gate, with the passages it was given. There is no brief
+    of the asked position, so the gate gets none and compares nothing with the official lists. Its last
+    step, whether an explanation belongs to the asked position, needs only the position's number: it is
+    made again with it."""
 
     import answer_gate  # noqa: PLC0415 - only this step needs the product's checks
+    import attribution  # noqa: PLC0415
 
-    gated = answer_gate.gate(
-        answer, positions=[], records=kept["passages"], supplied=kept["rankings"][zm._ranked_as(one)][:10],
+    records = {k: p for k, p in kept["passages"].items() if p["edition"] in one.editions}
+    protocol = answer_gate.gate(
+        answer, positions=[], records=records, supplied=kept["rankings"][zm._ranked_as(one)][:10],
         excerpts=None, anchors=[], editions=list(one.editions), earlier=None, judges=judges, second=second,
-    )  # fmt: skip
-    return gated.protocol
+    ).protocol  # fmt: skip
+    rows = [_before_attribution(row) for row in protocol["gate"]["statements"]]
+    claims = [row for row in rows if row["where"] == "claims"]
+    held = attribution.withheld(answer["claims"], claims, [{"bag_code": position}], records)
+    protocol["gate"]["statements"] = [
+        answer_gate._attributed(row, held.get(row["index"]) if row["where"] == "claims" else None) for row in rows
+    ]
+    return protocol
+
+
+def _before_attribution(row: dict) -> dict:
+    """A row of the gate as it stood before its last step."""
+    held = row.get("attribution")
+    if held is None:
+        return row
+    kept = {k: v for k, v in row.items() if k not in ("attribution", "diagnosis")}
+    return kept | {"mark": "confirmed", "released": True, "confirmed_by": held["released_before"],
+                   "cause": None, "reason": None}  # fmt: skip
 
 
 def merged(first: Sequence[Mapping], again: Sequence[Mapping]) -> list[dict]:
@@ -296,6 +319,7 @@ def _check(_args: argparse.Namespace) -> None:
     held, kept = zm.cases(), zm.ranking()
     answers = named_answers(held)
     wanted = [w for w in zm.asked(held) if w.question_id in answers]
+    position = {f"main-{c['id']}": c["position"] for c in held["cases"]}
     done = zm.Ledger("main-checks.jsonl")
     ready = {row["answer"] for row in done.rows}
     judges, off = claim_verifier.configured({**os.environ, "TARIFHUB_ANALYST_VERIFIER": "auto"})
@@ -305,7 +329,8 @@ def _check(_args: argparse.Namespace) -> None:
         if one.question_id in ready:
             continue
         second = second_check.configured({"OPENAI_API_KEY": os.environ["OPENAI_API_KEY"]}, one.generator)
-        run = functools.partial(through_gate, answers[one.question_id], one, kept, judges, second)
+        run = functools.partial(
+            through_gate, answers[one.question_id], one, position[one.question_id], kept, judges, second)  # fmt: skip
         protocols = [run()]
         read = readings(protocols[0])
         if any(r["no_reply"] for r in read):
