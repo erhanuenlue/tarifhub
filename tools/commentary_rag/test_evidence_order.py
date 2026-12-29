@@ -115,8 +115,13 @@ def openings(answer: evidence_answer.EvidenceAnswer, role: str) -> list[str]:
     ("real-1368.00", "vorgeschichte",
      ["Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening", "Der Runde",
       "Bezugnehmend auf", "Nicht alle", "Ein erhöhter", "Ebenso weisen", "Die Geburtenzahlen", "Mit sinkenden"],
-     ["Mit sinkenden", "Die Geburtenzahlen", "Ein erhöhter", "Ebenso weisen", "Nicht alle", "Der Runde", "Bezugnehmend auf",
+     # «Nicht alle geforderten Tariferhöhungen» speaks of the demand in the sentence before it
+     ["Mit sinkenden", "Die Geburtenzahlen", "Ein erhöhter", "Ebenso weisen", "Der Runde", "Bezugnehmend auf", "Nicht alle",
       "Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening"]),
+    # «Der Fehler wird ... behoben»: which error, no other sentence of this role says
+    ("changed-6500.56", "beschreibung",
+     ["Die aktualisierten", "Neu sind", "Patienten und", "Auch der", "In der", "Der Fehler"],
+     ["Patienten und", "Auch der", "In der", "Der Fehler", "Neu sind", "Die aktualisierten"]),
     # the first two lean on what stands above them («In diesem Zusammenhang», «Mit dieser Massnahme»): they keep their place
     ("real-4700.00", "vorgeschichte",
      ["In diesem", "Mit dieser", "Das Neugeborenen-Screening", "Der Runde"],
@@ -135,6 +140,19 @@ def test_a_sentence_that_points_back_stays_behind_the_one_it_speaks_of(name, rol
     (group,) = [g for g in said if g["role"] == role]
     whole = [e.text for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
     assert " ".join(whole).endswith(" ".join(i["text"] for i in group["items"]))
+
+
+def test_a_word_inside_a_sentence_points_back_as_well():
+    """4700.00 under «Folge»: «Die Kosteneinsparungen ... werden in Zukunft ebenfalls monitorisiert werden» says not what else is, so it stays
+    behind the sentence before it, and «Gleichzeitig ...» with it. «Aufgrund der Tarifkürzung ... wird zudem ...» names what it adds to and
+    may move."""
+    answer = recorded("real-4700.00")
+    assert openings(answer, "folge") == ["Aufgrund der", "Die Kosteneinsparungen", "Gleichzeitig läuft", "Basierend auf"]
+    units = {g["role"]: [len(unit) for unit in g["units"]] for g in evidence_order.groups(answer)}
+    assert units["folge"] == [3, 1]
+    # «..., was ebenfalls zu Einsparungen ... führt» adds to its own sentence, not to the one before
+    assert "Nach Anhören" in openings(answer, "grund")
+    assert units["grund"] == [2, 1, 1]
 
 
 def test_none_of_the_three_orders_the_author_compared_could_be_made_today():
