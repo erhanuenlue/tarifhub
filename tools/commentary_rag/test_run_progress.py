@@ -404,7 +404,7 @@ class Clock:
         return self.now
 
 
-def test_a_record_is_bounded_in_age_and_number_and_makes_room_with_finished_ones_first():
+def test_finished_records_are_bounded_in_age_and_number():
     clock = Clock()
     registry = run_progress.Registry(clock)
     old, active = token(), token()
@@ -416,13 +416,13 @@ def test_a_record_is_bounded_in_age_and_number_and_makes_room_with_finished_ones
     assert registry.view(old) is None  # expired
     assert registry.view(active) is not None
 
-    finished = token()
-    registry.open(finished).add("done")
-    for _ in range(run_progress.MAX_RUNS - 2):
-        registry.open(token())
-    assert registry.view(finished) is not None
-    registry.open(token())
-    assert registry.view(finished) is None and registry.view(active) is not None
+    finished = [token() for _ in range(run_progress.MAX_ENDED + 1)]
+    for t in finished:
+        clock.now += 1
+        registry.open(t).add("done")
+    kept = [registry.view(t) is not None for t in finished]
+    assert kept == [False] + [True] * run_progress.MAX_ENDED  # the oldest finished one goes, and no running one
+    assert registry.view(active) is not None
 
     registry, taken = run_progress.Registry(clock), token()
     registry.open(taken)
@@ -437,16 +437,48 @@ def test_a_running_run_keeps_its_token_however_many_follow_and_however_long_it_t
     running = registry.open(first)
     running.add("call", may_search=True)
 
-    unheard = [token() for _ in range(run_progress.MAX_RUNS)]
-    recorders = [registry.open(t) for t in unheard]
+    later = [token() for _ in range(3 * run_progress.MAX_ENDED)]
+    for t in later:
+        registry.open(t).add("waiting")
 
-    assert recorders[-1] is run_progress.SILENT and registry.view(unheard[-1]) is None  # no room: unheard, not unsafe
+    assert all(registry.view(t)["steps"] for t in later)  # each of them is heard, however many go on
     clock.now += 2 * run_progress.MAX_AGE_S
     with pytest.raises(run_progress.TokenTaken):  # nobody else writes into the first run's record
         registry.open(first)
     assert [s["step"] for s in registry.view(first)["steps"]] == ["call"]
-    running.add("done")
-    assert registry.open(token()).on  # its end makes room
+
+
+def test_however_many_runs_wait_each_is_heard_and_every_other_route_answers(api, monkeypatch):  # noqa: F811
+    """More runs than the server has threads, behind one that holds the model."""
+    def behind(body, run_id, heard, arrived):
+        with run_progress.one_at_a_time(analyst_api._AGENT_LOCK, heard, 60):
+            raise analyst_api._Refusal(503, "Nur die Reihenfolge", "no model is asked in this test")
+
+    monkeypatch.setattr(analyst_api, "_agent_run", behind)
+    waiting, health = [token() for _ in range(45)], []
+
+    def said(found: str) -> list[str] | None:
+        response = api.get(ADDRESS + found)
+        return names(response.json()["steps"]) if response.status_code == 200 else None
+
+    with api:  # one event loop for all requests, as in the server
+        threads = [threading.Thread(target=ask, args=(api, t), daemon=True) for t in waiting]
+        with analyst_api._AGENT_LOCK:
+            for thread in threads:
+                thread.start()
+            for _ in range(200):
+                if all(said(t) == ["waiting"] for t in waiting):
+                    break
+                threading.Event().wait(0.05)
+            heard = [said(t) for t in waiting]
+            other = threading.Thread(target=lambda: health.append(api.get("/api/v1/health").status_code), daemon=True)
+            other.start()
+            other.join(10)
+            in_time = list(health)
+        for thread in [*threads, other]:
+            thread.join(60)
+    assert heard == [["waiting"]] * len(waiting)
+    assert in_time == [200]
 
 
 def test_a_record_takes_only_its_own_steps_and_none_after_its_end():

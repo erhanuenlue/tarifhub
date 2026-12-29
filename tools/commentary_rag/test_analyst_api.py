@@ -12,14 +12,19 @@ the fixture figures and the generated documents, never recomputed by the code un
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import re
 import sys
+import threading
 import time
+from collections.abc import Iterator
 from pathlib import Path
 from types import SimpleNamespace
 
+import anthropic
+import anyio
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -35,6 +40,8 @@ import claim_verifier
 import generation
 import local_provider
 import product_evidence
+import second_check
+import section_reader
 from test_change_brief import JAN, JUL, _tree
 from test_change_brief import brief as cli_brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -292,6 +299,65 @@ def test_a_quote_whose_first_word_is_broken_at_a_line_end_is_marked_where_it_sta
     assert [w for w in PAGE_3 if w[2] == 701.0 and w[1:] in boxes] == [broken]
 
 
+# page 5 of the commentary of July 2026 as printed, and two entries of the list's PDF
+PAGE_5 = [
+    *_line("Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranaly-", 100.0),
+    *_line("sen um 22,0 % respektive 28,5 % zu. Dies zeigt", 113.0),
+    *_line("• eine Senkung um 10 % mit Ausnahme", 126.0),
+]
+PRINTED_SIGNS = [
+    *_line("bei Patienten und Patientinnen ≥ 65 Jahre", 100.0),
+    *_line("Referenz ≤ 0.03 nmol/l", 200.0),
+    *_line("bei ≥ 400 gesunden Probanden", 300.0),
+]
+
+
+def _marked(words, text, occurrence=None):
+    found, boxes = analyst_api.mark_text(words, text, occurrence=occurrence)
+    assert len(boxes) == len(set(boxes))
+    return found, [(w[0], w[2]) for w in words if w[1:] in boxes]
+
+
+@pytest.mark.parametrize(
+    ("words", "text"),
+    [
+        (PAGE_5, "Von 2019 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranaly- sen um 22,0 % respektive 28,5 % zu."),
+        (PAGE_5, "um 22,0 % respektive 28,5 %"),  # the quote ends with the sign
+        (PAGE_5, "% respektive 28,5 % zu."),  # and begins with it
+        (PAGE_5, "• eine Senkung um 10 % mit Ausnahme"),
+        (PRINTED_SIGNS, "Patientinnen ≥ 65 Jahre"),
+        (PRINTED_SIGNS, "≤ 0.03 nmol/l"),
+        (PRINTED_SIGNS, "bei ≥ 400 gesunden"),
+    ],
+)
+def test_a_sign_that_stands_alone_is_marked_with_the_words_beside_it(words, text):
+    found, marked = _marked(words, text)
+    assert found and [w for w, _ in marked] == text.split()
+
+
+def test_a_sign_is_marked_only_where_the_quote_prints_it():
+    """Not the page's other signs, not one the quote leaves out, and none the page does not print there."""
+    assert _marked(PAGE_5, "respektive 28,5 % zu.")[1] == [("respektive", 113.0), ("28,5", 113.0), ("%", 113.0), ("zu.", 113.0)]
+    assert [w for w, _ in _marked(PAGE_5, "um 22,0 respektive 28,5 zu.")[1]] == ["um", "22,0", "respektive", "28,5", "zu."]
+    assert [w for w, _ in _marked(PAGE_5, "um 22,0 % ≥ respektive 28,5 % zu.")[1]] == "um 22,0 % respektive 28,5 % zu.".split()
+
+
+def test_a_sign_decides_neither_whether_a_quote_is_found_nor_where():
+    twice = [*_line("um 10 zu", 50), *_line("um 10 % zu", 80)]
+    assert _marked(twice, "um 10 % zu") == (True, [("um", 50), ("10", 50), ("zu", 50)])
+    assert _marked(twice, "um 10 % zu", 1) == (True, [("um", 80), ("10", 80), ("%", 80), ("zu", 80)])
+
+
+@pytest.mark.parametrize(("occurrence", "y"), [(None, 100.0), (0, 100.0), (1, 300.0), (2, None)])
+def test_a_text_of_signs_alone_is_marked_at_its_occurrence(occurrence, y):
+    assert _marked(PRINTED_SIGNS, "≥", occurrence) == ((True, [("≥", y)]) if y else (False, []))
+
+
+@pytest.mark.parametrize("text", ["", " ", "§", "≥ ≤"])
+def test_signs_the_page_does_not_print_so_are_not_found(text):
+    assert _marked(PRINTED_SIGNS, text) == (False, [])
+
+
 def test_a_quote_continued_in_a_footnote_is_marked_in_both_regions():
     sentence = "Die Argumente treffen im Falle des Screenings nicht zu".split()
     footnote = "Medienmitteilung Runder Tisch einigt sich".split()
@@ -485,6 +551,44 @@ def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
     assert ledger[0]["event"] == "books" and ledger[0]["budget_usd"] == 0.0
     assert {e["event"] for e in ledger[1:]} == {"reserve", "settle"}
     assert record["kind"] == "agent" and record["record"]["outcome"] == "answer"
+
+
+def test_a_passage_under_the_refused_applications_reaches_the_model_and_the_page_with_that_heading(
+    api, monkeypatch
+):
+    """The chapter's heading stands with one passage of the chapter or, as here, with none: the model
+    read of a refused application like of a change (passage_links.under_refused)."""
+    ollama = CitingOllama()
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    chapter = section_reader.Heading(1, "2", "2. Abgelehnte Anträge")
+    monkeypatch.setattr(section_reader, "headings", lambda data: [chapter] if b"2.5 Position" in data else [])
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(url, upstream=httpx.MockTransport(ollama), **options),
+    )
+    run = api.post("/api/v1/agent-runs", json={"positions": ["1368.00"], "from": JAN, "to": JUL}).json()
+    assert run["outcome"] == "answer"
+    given = re.findall(r'<passage id="([^"]+)"[^>]*abschnittstitel="([^"]*)"', ollama.requests[-1]["messages"][1]["content"])
+    of_july = [title for pid, title in given if pid.startswith(JUL)]
+    assert of_july and all(title.startswith("Abgelehnte Anträge: ") for title in of_july)
+    assert not any("Abgelehnte" in title for pid, title in given if pid.startswith(JAN))
+    assert {p["section_title"] for p in run["passages"] if p["passage_id"].startswith(JUL)} <= set(of_july)
+
+
+def test_the_headings_of_a_document_that_cannot_be_read_stop_no_run_and_the_log_says_so(monkeypatch, caplog):
+    def gone(sha256, approved):
+        raise analyst_api._Refusal(503, "Quelle nicht verfügbar", "k.pdf is not on this installation")
+
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", SimpleNamespace(verified=gone))
+    records = {"p": {"document_sha256": "ab" * 32, "section": "3.1", "section_title": "GAAD", "text": "Kein Nutzen."}}
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        assert analyst_api._for_a_model(records, None)["p"] is records["p"]
+    assert "abababababab" in caplog.text and "Quelle nicht verfügbar" in caplog.text
+    assert analyst_api._HEADINGS == {}  # read at the next question
 
 
 def test_the_claude_route_needs_a_key_and_a_limit(api, monkeypatch):
@@ -957,41 +1061,343 @@ def test_a_run_with_one_attempt_keeps_its_numbers_and_its_trace_line(api, monkey
     )
 
 
-@pytest.mark.parametrize(
-    ("seconds", "searches", "ends", "took", "asked"),
-    [
-        (400, {}, ("answer", None), 800, 0),
-        (150, {"high": 2, "low": 2}, ("answer", None), 900, 4),
-        # the second attempt alone passes 600 seconds: its own deadline ends it
-        (250, {"high": 1, "low": 2}, ("deadline", "after_generation"), 1250, 3),
-    ],
-)
-def test_the_deadline_and_the_two_searches_hold_for_each_attempt_and_not_for_the_question(  # noqa: PLR0913 - two fixtures and the case
-    api, monkeypatch, seconds, searches, ends, took, asked
-):
-    """Audit of 22 December 2026, B1, pinned as it is: a question asked again after an answer lost to
-    thinking gets AGENT_BUDGET_S (600 seconds) and two searches anew (ADR-026, addendum)."""
-    now = [0.0]
+def _timed(monkeypatch, seconds: float, *, searches: dict[str, int] | None = None, before: float = 0.0):
+    """Claude lost to thinking at ``high``, every generation call taking ``seconds`` of a stand-in clock
+    that shows ``before`` seconds once the request is in; the clock, the model and what each call was
+    allowed to take."""
+    now, allowed = [0.0], []
     claude = ThinkingClaude(exhausted={"high"}, searches=searches)
 
     def slow(request: httpx.Request) -> httpx.Response:
-        """The scripted model, every generation call of which takes ``seconds``."""
-        if not request.url.path.endswith("/count_tokens"):
-            now[0] += seconds
+        """The scripted model; a call allowed less than it takes ends at its limit."""
+        if request.url.path.endswith("/count_tokens"):
+            return claude(request)
+        limit = request.extensions["timeout"]["read"]
+        allowed.append(limit)
+        now[0] += min(seconds, limit)
+        if seconds > limit:
+            raise httpx.ReadTimeout("the stand-in's limit", request=request)
         return claude(request)
 
     _claude(monkeypatch, slow)
+    ticks = iter([0.0])  # the first reading is the request's arrival
     monkeypatch.setattr(
-        analyst_api, "time", SimpleNamespace(monotonic=lambda: now[0], perf_counter=time.perf_counter)
+        analyst_api,
+        "time",
+        SimpleNamespace(monotonic=lambda: next(ticks, before + now[0]), perf_counter=time.perf_counter),
     )
-    run = api.post(
-        "/api/v1/agent-runs", json={"positions": ["4700.00"], "from": JAN, "to": JUL}
-    ).json()
-    assert analyst_api.AGENT_BUDGET_S == 600.0 < took
+    return now, claude, allowed
+
+
+ASKED = {"positions": ["4700.00"], "from": JAN, "to": JUL}
+
+
+@pytest.mark.parametrize(
+    ("seconds", "searches", "ends", "took", "allowed"),
+    [
+        # the first attempt keeps its 600 seconds; the second gets what is left of the question's 750
+        (300, {}, ("answer", None), 600, [600, 450]),
+        (120, {"high": 2, "low": 2}, ("answer", None), 720, [600, 480, 360, 390, 270, 150]),
+        (400, {}, ("deadline", "after_generation"), 750, [600, 350]),
+        # nothing was lost to thinking: a first attempt over its own deadline is not asked again
+        (700, {}, ("deadline", "after_generation"), 600, [600]),
+    ],
+)
+def test_one_deadline_holds_for_the_whole_question_and_the_two_searches_for_each_attempt(  # noqa: PLR0913 - two fixtures and the case
+    api, monkeypatch, seconds, searches, ends, took, allowed
+):
+    """Audit of 22 December 2026, B1: a question asked again after an answer lost to thinking had
+    another 600 seconds, more than the console waits for. The searches stay those of each attempt."""
+    now, claude, given = _timed(monkeypatch, seconds, searches=searches)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
     assert (run["outcome"], run["detail"]) == ends, run
-    assert now[0] == took
-    assert claude.efforts == [e for e in ("high", "low") for _ in range(searches.get(e, 0) + 1)]
-    assert len(claude.efforts) - 2 == asked
+    assert (now[0], given) == (took, allowed)
+    asked = {e: claude.efforts.count(e) - 1 for e in set(claude.efforts)}
+    assert all(asked[e] <= searches.get(e, 0) for e in asked)
+    # the deadline pinned with the books is the attempt's, as before: earlier books stay valid
+    assert all(r["budget_s"] == 600.0 for r in _records(run))
+
+
+def _records(run: dict) -> list[dict]:
+    """The loop's own record of every attempt, from the run record."""
+    kept = json.loads((analyst_api.runs_dir() / f"{run['run_id']}.json").read_text(encoding="utf-8"))
+    return [*kept["earlier_records"], kept["record"]]
+
+
+def test_the_console_waits_longer_than_a_question_can_take():
+    """The question's time holds the checks too; what is left over is for the way there and back."""
+    route = Path(analyst_api.__file__).parents[2] / "apps/tarifguard/app/api/analyst/[...path]/route.ts"
+    (waits,) = re.findall(r"^const AGENT_TIMEOUT_MS = ([\d_]+);", route.read_text(encoding="utf-8"), re.MULTILINE)
+    assert analyst_api.QUESTION_S + 30 <= int(waits.replace("_", "")) / 1000
+    assert analyst_api.AGENT_BUDGET_S < analyst_api.QUESTION_S - analyst_api.CHECK_S
+    # the checks' own time holds one full call of the second check beside the source check
+    slowest = max(j.timeout_s for j in claim_verifier.configured({"OPENAI_API_KEY": "k", "TYPESAFE_API_KEY": "k"})[0])
+    assert slowest + claim_verifier.GRACE + second_check.variant().timeout_s <= analyst_api.CHECK_S
+
+
+BODY = {"model": "m", "max_tokens": 9, "messages": [{"role": "user", "content": "x"}]}
+FORM = {"type": "object", "properties": {"status": {"type": "string"}}, "required": ["status"], "additionalProperties": False}
+
+
+@pytest.mark.parametrize("route", ["claude", "local"])
+def test_the_limit_of_a_call_holds_for_the_whole_call_and_not_for_each_phase_of_it(api, monkeypatch, route):
+    """httpx bounds the connection and every single read by it, so a call that hangs in one phase and then in the next
+    could take the time of a question several times over: here a transport that keeps to no limit at all."""
+    held, asked = threading.Event(), []
+
+    class Hanging(httpx.BaseTransport):
+        """A connection on which nothing comes for five seconds."""
+
+        def handle_request(self, request: httpx.Request) -> httpx.Response:
+            """Late."""
+            asked.append(request.url.path)
+            held.wait(5)
+            return httpx.Response(200, json={"input_tokens": 1, "prompt_eval_count": 1})
+
+    monkeypatch.setenv("TARIFHUB_ANALYST_PROVIDER", route)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-a-secret")
+    monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "25")
+    if route == "claude":
+        monkeypatch.setattr(analyst_api.httpx, "HTTPTransport", Hanging)
+    else:
+        original = local_provider.client
+        monkeypatch.setattr(local_provider, "client", lambda url, **o: original(url, upstream=Hanging(), **o))
+    client = analyst_api._provider()[1]
+    began = time.monotonic()
+    with pytest.raises(anthropic.APITimeoutError):
+        client.messages.count_tokens(model="m", messages=BODY["messages"], timeout=0.2)
+    assert time.monotonic() - began < 3
+    assert len(asked) == 1
+    held.set()
+
+
+def test_the_local_model_keeps_to_the_limit_of_its_call_over_both_passes_and_between_two_words():
+    """The transport to Ollama had 900 seconds of its own for each pass, whatever the caller allowed."""
+    given, slow = [], [False]
+
+    def words() -> Iterator[bytes]:
+        """Each chunk comes in time, the answer as a whole does not."""
+        for _ in range(100):
+            time.sleep(0.05)
+            yield json.dumps({"message": {"content": " "}, "done": False}).encode() + b"\n"
+
+    def ollama(request: httpx.Request) -> httpx.Response:
+        given.append(request.extensions["timeout"]["read"])
+        if slow[0]:
+            return httpx.Response(200, content=words())
+        time.sleep(0.2)
+        said = {"message": {"content": "kein JSON" if len(given) == 1 else '{"status": "answered"}'}, "done": True, "done_reason": "stop"}
+        return httpx.Response(200, content=json.dumps({**said, "prompt_eval_count": 1, "eval_count": 1}).encode() + b"\n")
+
+    client = local_provider.client("http://ollama.test", upstream=httpx.MockTransport(ollama))
+    asked = {
+        **BODY,
+        "tools": [{"name": "search_commentary", "description": "d", "input_schema": {"type": "object"}}],
+        "tool_choice": {"type": "auto"},
+        "extra_body": {"output_config": {"format": {"type": "json_schema", "schema": FORM}}},
+    }
+    assert client.messages.create(**asked, timeout=30).stop_reason == "end_turn"
+    first, second = given  # the answer was off its form, so it was asked again within what was left
+    assert first <= 30 and second <= first - 0.2
+    slow[0], began = True, time.monotonic()
+    with pytest.raises(anthropic.APITimeoutError):
+        client.messages.create(**asked, timeout=0.5)
+    assert time.monotonic() - began < 3
+
+
+def test_a_second_attempt_without_time_for_it_is_not_sent_and_the_page_is_told(api, monkeypatch):
+    """The answer lost to thinking came after 595 seconds of a question that had waited for 100."""
+    now, claude, given = _timed(monkeypatch, 595, before=100)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"]) == ("incomplete_generation", "stop_max_tokens")
+    assert (claude.efforts, given) == (["high"], [600])
+    assert [a["effort"] for a in run["attempts"]] == ["high"]
+    assert run["notice"] == (
+        "Keine Antwort: Claude hat das Ausgabelimit von 32'000 Tokens mit Nachdenken ausgeschöpft, bevor die "
+        "Antwort vollständig war. Für einen zweiten Versuch reichte die Zeit nicht. Der Versuch ist verbucht."
+    )
+
+
+def test_a_question_whose_time_went_by_waiting_is_refused_before_anything_is_sent_or_booked(api, monkeypatch, tmp_path):
+    books = tmp_path / "books"
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(books))
+    _, claude, given = _timed(monkeypatch, 1, before=700)
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert refused.json()["detail"] == "Die Frage kann neu gestellt werden. Es ist nichts verbucht."
+    assert (claude.efforts, given) == ([], [])
+    assert not books.exists() or not [p for p in books.iterdir() if not p.name.endswith(".lock")]
+
+
+@pytest.mark.parametrize(("waited", "allowed"), [(500, [250]), (700, None)])
+def test_waiting_for_the_books_counts_as_time_of_the_question(api, monkeypatch, waited, allowed):
+    """Another process may hold the route's lock: what is left is read once the lock is there, not before."""
+    now, claude, given = _timed(monkeypatch, 1)
+    claude.exhausted = set()
+    hold = analyst_api._comparison_hold
+
+    @contextlib.contextmanager
+    def slow(*args):
+        with hold(*args) as beside:
+            now[0] += waited
+            yield beside
+
+    monkeypatch.setattr(analyst_api, "_comparison_hold", slow)
+    answered = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (given or None) == allowed
+    if allowed is None:
+        assert (answered.status_code, answered.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+
+
+@pytest.mark.parametrize("lock", ["_BUILD_LOCK", "_E5_LOCK"])
+def test_an_import_that_holds_a_lock_keeps_no_question_past_its_time(api, monkeypatch, lock):
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, claude)
+    monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    held, go = threading.Event(), threading.Event()
+
+    def importing():
+        with getattr(analyst_api, lock):
+            held.set()
+            go.wait(4)
+
+    other = threading.Thread(target=importing)
+    other.start()
+    held.wait(5)
+    began = time.monotonic()
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    took = time.monotonic() - began
+    go.set()
+    other.join()
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert took < 2 and claude.efforts == []
+
+
+def test_a_ranking_waits_for_the_search_model_only_as_long_as_the_question_has_time():
+    held, go = threading.Event(), threading.Event()
+
+    def importing():
+        with analyst_api._E5_LOCK:
+            held.set()
+            go.wait(4)
+
+    other = threading.Thread(target=importing)
+    other.start()
+    held.wait(5)
+    began = time.monotonic()
+    with pytest.raises(analyst_api._Refusal, match="nichts verbucht"):
+        analyst_api._Serialized(SimpleNamespace(rank=lambda *a, **k: []), lambda: 0.2).rank("q")
+    took = time.monotonic() - began
+    go.set()
+    other.join()
+    assert took < 2
+
+
+@pytest.mark.parametrize(("late", "ends"), [(False, ("answer", None)), (True, ("persistence_error", "settlement_not_saved"))])
+def test_an_unsettled_answer_goes_on_only_when_nothing_else_is_wrong_with_it(api, monkeypatch, late, ends):
+    """An answer that comes after its limit ends as before: what could not be saved is named, not the time."""
+    now, _, _ = _timed(monkeypatch, 1)
+    claude = ThinkingClaude(exhausted=set())
+
+    def slow(request: httpx.Request) -> httpx.Response:
+        if late and not request.url.path.endswith("/count_tokens"):
+            now[0] += 700
+        return claude(request)
+
+    _claude(monkeypatch, slow)
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"]) == ends
+
+
+def test_a_paid_answer_stays_when_its_settlement_cannot_be_written(api, monkeypatch, tmp_path):
+    """The books keep the call at its reservation, the higher amount, and the reader gets what was paid for."""
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
+    _claude(monkeypatch, ThinkingClaude(exhausted=set()))
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert run["outcome"] == "answer", run
+    ledger = (tmp_path / "books" / "analyst-claude-ledger.jsonl").read_text("utf-8").splitlines()
+    assert [json.loads(line)["event"] for line in ledger] == ["books", "reserve"]
+
+
+def test_a_search_whose_call_cannot_be_settled_sends_no_other_call(api, monkeypatch, tmp_path):
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
+    claude = ThinkingClaude(exhausted=set(), searches={"high": 1})
+    _claude(monkeypatch, claude)
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"], claude.efforts) == ("persistence_error", "settlement_not_saved", ["high"])
+
+
+def test_a_run_behind_another_one_waits_no_longer_than_its_question_has_time(api, monkeypatch):
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, claude)
+    # 0.2 seconds to wait, then an attempt would have less than it needs
+    monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    with analyst_api._AGENT_LOCK:
+        refused = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert claude.efforts == []
+
+
+@pytest.mark.parametrize("held_s", [None, 100])
+def test_the_time_of_a_question_runs_while_it_waits_for_its_thread(api, monkeypatch, held_s):
+    """Every thread of the runs is taken, longer than the question has or for 100 seconds of a stand-in clock: nothing is asked after its time,
+    and what it waited is missing from the attempt."""
+    claude, given, shift = ThinkingClaude(exhausted=set()), [], [0.0]
+    _claude(monkeypatch, claude)
+    call = analyst_api.evidence_agent.run_case
+
+    class Taken:
+        """The runs' threads, none of them free."""
+
+        def acquire_on_behalf_of_nowait(self, _):
+            raise analyst_api.WouldBlock
+
+        async def acquire_on_behalf_of(self, _):
+            if held_s is None:
+                await anyio.sleep(10)  # far beyond this question's time, and an end where nobody watches it
+            shift[0] = held_s or 0.0
+
+        def release_on_behalf_of(self, _):
+            """Nothing."""
+
+    monkeypatch.setattr(analyst_api, "_RUN_THREADS", Taken())
+    monkeypatch.setattr(analyst_api, "time", SimpleNamespace(monotonic=lambda: time.monotonic() + shift[0], perf_counter=time.perf_counter))
+    monkeypatch.setattr(analyst_api.evidence_agent, "run_case", lambda *a, **k: given.append(k["until"] - analyst_api.time.monotonic()) or call(*a, **k))
+    if held_s is None:
+        monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    asked = time.monotonic()
+    answered = api.post("/api/v1/agent-runs", json=ASKED)
+    if held_s is None:
+        assert time.monotonic() - asked < 9  # it did not wait for a thread any longer than its time
+        assert (answered.status_code, answered.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+        assert claude.efforts == given == []
+    else:
+        assert (answered.status_code, claude.efforts) == (200, ["high"])
+        assert 600 < given[0] <= analyst_api.QUESTION_S - analyst_api.CHECK_S - held_s
 
 
 def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_shown(

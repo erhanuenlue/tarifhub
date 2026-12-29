@@ -22,6 +22,7 @@ export const ORDER_STATUS = {
   budget: "Kostengrenze erreicht: feste Reihenfolge",
   books_other_limit: "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge",
   books_unreadable: "Kostenbücher nicht lesbar: feste Reihenfolge",
+  books_unwritable: "Kostenbücher nicht beschreibbar: feste Reihenfolge",
   input_too_long: "Anfrage zu lang: feste Reihenfolge",
   timeout: "Zeitlimit erreicht: feste Reihenfolge",
   late: "Ergebnis nach dem Zeitlimit: feste Reihenfolge",
@@ -41,6 +42,7 @@ const TECHNICAL: ReadonlySet<OrderStatus> = new Set<OrderStatus>([
   "model_mismatch",
   "books_other_limit",
   "books_unreadable",
+  "books_unwritable",
 ]);
 export const ORIGINS = { model: "Reihenfolge vom Modell geordnet", fixed: "Feste Reihenfolge (Code)" } as const;
 
@@ -131,5 +133,9 @@ export const ORDER_WAYS: { id: OrderWay; label: string }[] = [
  * (docs/evidence/2026-12-26-model-order/result.json; a test holds the sentence to it). */
 export const ORDER_EVALUATION =
   "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.";
+
+/** What changed after that comparison: the sentences a model may move are bound to the ones they point back to, and each of the
+ * three compared orders parted some of them (test_evidence_order.py holds the sentence to orders.json). */
+export const ORDER_SINCE = "Seither bleiben Sätze zusammen, die aufeinander verweisen. Keine der drei Reihenfolgen entstünde heute so.";
 
 export const ORDER_UNREADABLE = "Reihenfolge nicht übernommen: die Antwort entspricht nicht dem Format evidence-order/1 oder ändert mehr als die Reihenfolge";

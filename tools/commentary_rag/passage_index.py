@@ -53,6 +53,7 @@ from collections.abc import Callable, Iterator, Sequence
 from contextlib import contextmanager
 from dataclasses import dataclass, field, replace
 from datetime import UTC, date, datetime
+from itertools import pairwise
 from pathlib import Path
 from typing import Annotated, Any, Literal, Protocol
 
@@ -1313,6 +1314,8 @@ class Coverage(BaseModel):
 
 # --- storage ----------------------------------------------------------------------------------
 
+_AFTER_EVERY_SEAL = "9999-12-31"  # stands for a date an earlier index lost (_date_earlier_documents)
+
 _DDL = """
 CREATE TABLE IF NOT EXISTS {p}document (
     document_sha256 TEXT PRIMARY KEY,
@@ -1384,6 +1387,11 @@ CREATE TABLE IF NOT EXISTS {p}revision_passage (
 CREATE TABLE IF NOT EXISTS {p}pointer (
     kind TEXT PRIMARY KEY CHECK (kind IN ('development', 'evaluation')),
     revision_id INTEGER NOT NULL REFERENCES {p}revision (revision_id)
+);
+CREATE TABLE IF NOT EXISTS {p}stated_date (
+    document_sha256 TEXT NOT NULL,
+    effective_date TEXT NOT NULL,
+    PRIMARY KEY (document_sha256, effective_date)
 );
 CREATE INDEX IF NOT EXISTS passage_document ON {p}passage (document_sha256)
 """
@@ -1633,7 +1641,7 @@ class PassageIndex:
         except BaseException:
             db.close()
             raise
-        return cls(
+        index = cls(
             db,
             embedder=embedder,
             count_passage_tokens=count_passage_tokens,
@@ -1642,6 +1650,8 @@ class PassageIndex:
             clock=clock,
             pdftotext=pdftotext,
         )
+        index._date_earlier_documents()
+        return index
 
     def close(self) -> None:
         """Close the database connection."""
@@ -1730,6 +1740,7 @@ class PassageIndex:
         with self._db.transaction():
             self._check_stored_dates(unlocked)  # again under the lock: another ingest may have
             locks = self._locks(sources, exclusions)  # recorded these bytes since the first check
+            self._store_dates(sources)
             return self._publish_development(
                 sources, locks, parsed, exclusions, note, embedded
             )
@@ -1781,6 +1792,7 @@ class PassageIndex:
         )
         with self._db.transaction():
             self._check_stored_dates(sources)  # again under the lock, as in ingest
+            self._store_dates(sources)
             return self._publish_evaluation(
                 sources, reasons, parsed, exclusions, frozen_sha, note, embedded
             )
@@ -1832,12 +1844,88 @@ class PassageIndex:
         stated: dict[str, set[str]] = {}
         for s in sources:
             stated.setdefault(s.sha256, set()).update(s.effective_dates)
-        for sha, dates in stated.items():
-            for row in self._db.rows(
-                "SELECT effective_dates FROM {p}document WHERE document_sha256 = %s", (sha,)
-            ):
-                dates.update(json.loads(row["effective_dates"]))
-        return {sha: exclusions.lock(sha, sorted(dates)) for sha, dates in stated.items()}
+        return {
+            sha: exclusions.lock(sha, sorted(dates | self._stored_dates(sha)))
+            for sha, dates in stated.items()
+        }
+
+    def _stored_dates(self, sha: str) -> set[str]:
+        """Every effective date the index knows for these bytes: those of the document row and those
+        any ingest has stated, also of a document that a lock kept out."""
+
+        dates = {
+            r["effective_date"]
+            for r in self._db.rows(
+                "SELECT effective_date FROM {p}stated_date WHERE document_sha256 = %s", (sha,)
+            )
+        }
+        for row in self._db.rows(
+            "SELECT effective_dates FROM {p}document WHERE document_sha256 = %s", (sha,)
+        ):
+            dates.update(json.loads(row["effective_dates"]))
+        return dates
+
+    def _date_earlier_documents(self) -> None:
+        """Once per index made before the stated dates were kept: the dates of its documents' rows, and
+        for a document a lock had taken out by then a date after every seal. The date that sealed it is
+        lost there, but the revisions tell that it went and that no later file of its address took its
+        place. Such a document comes back under a seal only in a new index."""
+
+        undated = {
+            r["document_sha256"]: r
+            for r in self._db.rows(
+                "SELECT d.document_sha256, d.effective_dates FROM {p}document d WHERE NOT EXISTS "
+                "(SELECT 1 FROM {p}stated_date s WHERE s.document_sha256 = d.document_sha256)"
+            )
+        }
+        if not undated:
+            return
+        members: dict[int, set[str]] = {
+            r["revision_id"]: set()
+            for r in self._db.rows(
+                "SELECT revision_id FROM {p}revision WHERE kind = 'development' ORDER BY revision_id"
+            )
+        }
+        for r in self._db.rows("SELECT revision_id, document_sha256 FROM {p}revision_document"):
+            if r["revision_id"] in members:
+                members[r["revision_id"]].add(r["document_sha256"])
+        replaces = {
+            r["document_sha256"]: r["supersedes"]
+            for r in self._db.rows(
+                "SELECT document_sha256, supersedes FROM {p}document WHERE supersedes IS NOT NULL"
+            )
+        }
+        held = list(members.values())
+        gone = {
+            sha
+            for earlier, later in pairwise(held)
+            for sha in earlier - later - {replaces.get(new) for new in later - earlier}
+        } - (held[-1] if held else set())
+        dates = {(sha, d) for sha, r in undated.items() for d in json.loads(r["effective_dates"])}
+        dates |= {(sha, _AFTER_EVERY_SEAL) for sha in gone & undated.keys()}
+        with self._db.transaction():
+            self._db.executemany(
+                "INSERT INTO {p}stated_date (document_sha256, effective_date) VALUES (%s, %s) "
+                "ON CONFLICT DO NOTHING",
+                sorted(dates),
+            )
+
+    def _every_date(self, document: dict[str, Any]) -> tuple[str, ...]:
+        """The dates a lock judges a stored document by, in every revision that holds it: those of its
+        row in their order, then those stated since."""
+
+        own = json.loads(document["effective_dates"])
+        return (*own, *sorted(self._stored_dates(document["document_sha256"]) - set(own)))
+
+    def _store_dates(self, sources: Sequence[Source]) -> None:
+        """Keep the effective dates this ingest states, beside the document row, which is written once:
+        a date can be added, and no later ingest takes one back."""
+
+        self._db.executemany(
+            "INSERT INTO {p}stated_date (document_sha256, effective_date) VALUES (%s, %s) "
+            "ON CONFLICT DO NOTHING",
+            sorted({(s.sha256, d) for s in sources for d in s.effective_dates}),
+        )
 
     def _check_stored_dates(self, sources: Sequence[Source]) -> None:
         """Refuse when the index holds another publication date for a source's bytes.
@@ -2078,9 +2166,7 @@ class PassageIndex:
             if action == "added" and stored is not None:
                 new_documents[sha] = stored
         for sha, document in sorted(members.items()):
-            lock = locks.get(sha) or exclusions.lock(
-                sha, json.loads(document["effective_dates"])
-            )
+            lock = locks.get(sha) or exclusions.lock(sha, sorted(self._stored_dates(sha)))
             if lock is not None and sha not in removed:
                 removed.add(sha)
                 outcomes = [o for o in outcomes if o.document_sha256 != sha]
@@ -2402,7 +2488,7 @@ class PassageIndex:
         return sorted(
             r["document_sha256"]
             for r in rows
-            if permitted(r["document_sha256"], r["edition"], json.loads(r["effective_dates"]))
+            if permitted(r["document_sha256"], r["edition"], self._every_date(r))
         )
 
     def counts(self) -> dict[str, int]:
@@ -2682,7 +2768,7 @@ class PassageIndex:
             ),
         ):
             dates = json.loads(d["effective_dates"])
-            if permitted is not None and not permitted(sha, d["edition"], dates):
+            if permitted is not None and not permitted(sha, d["edition"], self._every_date(d)):
                 continue  # decided from its metadata: none of its rows is read
             later = sorted(s for s in starts_of[d["role"]] if s > max(dates))
             pages = [
@@ -3076,12 +3162,12 @@ class PassageIndex:
         documents, _ = self._snapshot(revision)
         return [
             HeldDocument(
-                document_sha256=sha,
+                document_sha256=d["document_sha256"],
                 role=d["role"],
                 edition=d["edition"],
-                effective_dates=tuple(json.loads(d["effective_dates"])),
+                effective_dates=self._every_date(d),
             )
-            for sha, d in sorted(documents.items())
+            for _, d in sorted(documents.items())
         ]
 
     def coverage(self, revision: int | None = None, permitted=None) -> Coverage:

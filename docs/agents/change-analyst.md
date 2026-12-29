@@ -139,7 +139,7 @@ models, each for its own work:
 | Work | Model without a setting | Settings of the request |
 |---|---|---|
 | the agent, «Modell ordnet» and the comparison page | `qwen3.5:9b-q4_K_M` | `think` false, at most 8192 output tokens, temperature 0, seed 0 |
-| the section reading of an import | `qwen3:4b-instruct-2507-q4_K_M` | `think` not sent, temperature 0, seed 0 |
+| the section reading of an import | `qwen3:4b-instruct-2507-q4_K_M` | `/api/generate`, `think` false, at most 4096 output tokens, temperature 0, seed 0 |
 
 - `TARIFHUB_ANALYST_AGENT_MODEL` changes the first line alone.
 - `TARIFHUB_ANALYST_LOCAL_MODEL` changes both lines. It then also changes the section reader, whose name is part of the comparison key: an
@@ -172,14 +172,19 @@ Start the API of step 3 with `TARIFHUB_ANALYST_PROVIDER=claude`, `TARIFHUB_ANALY
 `ANTHROPIC_API_KEY`, the key only from your local, git-ignored env file through `scripts/analyst --env-file .env start` (passed to uv). Without the
 key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". The route's cost books keep the limit they
 were opened with: when the setting differs from it, no model is called, the product page says «Kostengrenze geändert, die
-Kostenbücher gelten noch für die alte», and the comparison page answers 409 with `budget_changed`. The import's section reading still uses
+Kostenbücher gelten noch für die alte», and the comparison page answers 409 with `budget_changed`. When the books cannot be
+written (a full disk, a folder without the right to write), no model is called either: the product page says «Kostenbücher nicht
+beschreibbar», the comparison page answers 409 with `books_unwritable`, and a call already sent stays booked at its reservation. The
+import's section reading still uses
 the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
 `qwen3:4b-instruct-2507-q4_K_M` and the network.
 
 Set the limit with the comparison page in mind. Before one attempt there is sent, its worst case must fit the limit: three calls
 of USD 1.4784 each, USD 4.4352 together (`CONDITIONS["agent"].calls` times `_ceiling` at `MAX_INPUT_TOKENS`, `evidence_agent.py`),
 beside everything the route's books hold already. With less, the attempt ends as `refused` with `admission_budget` and nothing is
-sent. A question whose answer is lost to thinking is asked a second time, and that attempt needs the same room again. 25 is a
+sent. A question whose answer is lost to thinking is asked a second time, and that attempt needs the same room again. All of a
+question's time together, the wait for an earlier run, the attempts and the checks, is 870 seconds from its arrival (`QUESTION_S`,
+`analyst_api.py`), less than the 900 the console waits; a question that spent it waiting is refused with 503 and books nothing. 25 is a
 workable value. The product page needs far less: a model step reserves one call at a time, at the input counted for it, so at most
 USD 1.4784. To set another limit, name a new folder in `TARIFHUB_ANALYST_BOOKS` as well, because the limit is pinned with the books.
 
@@ -232,6 +237,11 @@ The facts sent beside the question (`product_evidence.facts`) help the model to 
 change as one sentence the code confirms, the supplied passage that dates the change with its own sentence, and rules on
 sources, restrictions and reasons. Their version is in the run's evidence (`facts_version`), with the positions whose dating
 passage found no place among the five starting passages (`dates_without_place`).
+
+Every model that reads a passage of a chapter of refused applications («Abgelehnte Anträge») is told so: where the passage's own
+text does not hold the chapter's heading, the heading stands before the section's title (`passage_links.under_refused`, read from
+the headings the document prints). The index, its ranking and every other passage stay byte for byte what they were. The section
+reading of an import gets the same title, so the one section concerned is read once more at the next import.
 
 The rest is "Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
 model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the
@@ -428,8 +438,12 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
 - `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
   worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
   any model step it shows nothing of a model but keeps the place, and above an answer withheld whole it stands not at all. The block opts out of the browser's
-  scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Known limit: someone who scrolled back up while the model
-  still orders sees it move down (101 px at 1280 px width), as before 27 December. Erhan approved the words: change none without asking him.
+  scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Erhan approved the words: change none without asking him.
+- The line on the order above a live answer is one line high from the start (`OrderLine`); its facts stand below the answer (`OrderView`). Put nothing above the answer that grows when
+  the order arrives: until 28 December it moved the answer by 101 px at 1280 px width, by 181 at 320. What loads into the form above the answer (the list of positions, the
+  general change) is drawn through `above` in the page, which keeps the answer in its place.
+- «Auftragstaxe», «Evaluation», «transAL-2» and «Freigabebogen» are buttons in the page's own texts and headings, each with one sentence under it (`components/analyst/terms.tsx`, with the
+  sources). The text itself stays the same character by character. Never put them into a sentence of the BAG that Erhan approved in its exact form. A new word needs a source and his yes.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
   milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
 
@@ -468,8 +482,8 @@ own cards, the console draws them and computes nothing. A stored answer has no `
   block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. In a pair whose part «Beide Positionen» quotes the
   BAG, a position that quotes more than three sentences (`SHORT_PART`) closes its other roles as well, each under its own heading with the number of its
   sentences: what joins the two stands above, and the page of that pair was 6278 px high instead of 4177. Of the prepared questions that is
-  4700.00 with 1368.00 alone. Values, texts, notices, the state of the sheet and the version and `record_hash` chips are never closed, and the original of a
-  sentence always stands with it. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
+  4700.00 with 1368.00 alone. Values, texts, notices and the state of the sheet are never closed, and the original of a
+  sentence always stands with it. The version and `record_hash` chips stand under «Belege» of their value, one click away. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
   [2026-12-27](../evidence/2026-12-27-plain-console.md).
 
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
@@ -511,7 +525,7 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
   [section 2.5](../evidence/2026-12-23-section-2-5.md), [two of its rows decided again](../evidence/2026-12-23-two-sentences.md)).
 - The page says what was measured of the two model steps: `AGENT_NOT_EVALUATED` (`lib/agent-search.ts`) at every search decision, `ORDER_EVALUATION`
-  (`lib/evidence-order.ts`) at every order a model was asked for, `NOT_MEASURED` (`lib/evidence.ts`) beside every position outside the six questions. Unit tests hold the first two to the
+  (`lib/evidence-order.ts`) at every order a model was asked for, with `ORDER_SINCE` on what a model may no longer part, `NOT_MEASURED` (`lib/evidence.ts`) beside every position outside the six questions. Unit tests hold the first two to the
   recorded files. Erhan confirmed the wording: after a new measurement ask him, and never set a count of Claude beside one of another day.
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
@@ -547,7 +561,8 @@ SHA-256 `analyst_api._EVIDENCE_APPROVALS_CHANGED_SHA256` pins: after a new decis
   everything but the role (`REPLACEABLE`). Anything else voids the whole file (`second_problem`), and a test fails while the committed one is void.
 - A row binds the change before and after (`bound`: values, or the SHA-256 of both texts, null for an empty cell). `needs` names the rows and
   notices it may not stand without: Q16 (F09's sentence with footnote 3), F10 and F11 together and in their order (`in_order`, so «Modell ordnet» answers
-  «Nichts zu ordnen»), and a note about the files with both its sentences. `superseded_by` names the later question; its row alone is then shown and counted.
+  «Nichts zu ordnen»), and a note about the files with both its sentences. A sentence that points back («Auch ...», «Diese Eigenheiten ...») needs no such
+  mark: `evidence_order.groups` offers it to a model only together with the sentence before it, and one that opens its role, or speaks of a sentence of another section, keeps its place. `superseded_by` names the later question; its row alone is then shown and counted.
 - A refusal of sheet 48b has no link and says `counted: false`: it decides the sentence for the position in `evidence_coverage.py` and stands in no count of the
   page. `remark` is Erhan's own record and never reaches an answer.
 - The reach of a sentence is proven per sentence: through footnote 1, the section's title, a number or an approved neighbour. The same section or a similar
@@ -619,6 +634,7 @@ changed ones (`NumberLookup.tsx`).
   without a printed page that needs it: a wrong reading must not look like two equal texts.
 - The first request after a start reads the PDFs of both editions (about 3 s each); what was read is kept by the file's SHA-256, a failed reading is not kept. That the files
   are there with their SHA-256 is checked on every request, those of the general change as well.
+- What is marked in a printed page is found by its words (`mark_text` in `analyst_api.py`); the signs that stand alone get their boxes afterwards and never decide a match.
 - The texts of the notice and of the general change are Erhan's (`lib/list-check.ts`, `GENERAL` in `list_check.py`). To change a word, ask him.
 
 ```bash

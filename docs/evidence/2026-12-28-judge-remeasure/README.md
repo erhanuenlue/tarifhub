@@ -118,7 +118,7 @@ No call failed, none was repeated, and no judgement is missing. Every reply name
 
 The author decided what is measured and what decides. An AI session of this project (Claude Opus 5.6 in Claude Code) wrote the rule, the command and this page. It saw sums only: the questions, the answers and the single verdicts were read by the command alone, and the raw replies stay in a local folder outside Git.
 
-Before the first call one independent read-only review by `gpt-6.3-astra` (effort `ultra`) read the command and the rule. It reported 8 points, 4 of them P1: a commit looked up on the configured remote instead of on GitHub, a packet that could change after the check, a reply that could be lost and asked again when the process ended, and the published number of one excluded answer in the rule. All were corrected; in the code that number stays, as a guard that keeps the answer out. The one recheck found no P1 and four P2, which stay open:
+Before the first call one independent read-only review by `gpt-6.3-astra` (effort `ultra`) read the command and the rule. It reported 8 points, 4 of them P1: a commit looked up on the configured remote instead of on GitHub, a packet that could change after the check, a reply that could be lost and asked again when the process ended, and the published number of one excluded answer in the rule. All were corrected; in the code that number stays, as a guard that keeps the answer out. The one recheck found no P1 and four P2, which were open while the passes ran:
 
 - a packet that changes in the seconds between the check and the first call would be sent as changed;
 - a request the provider rejects would be asked again if the process ended before the rejection was kept;
@@ -126,6 +126,16 @@ Before the first call one independent read-only review by `gpt-6.3-astra` (effor
 - the count fails if not one call of a pass has a measured time.
 
 None of the four occurred: the 13 local files had their SHA-256 again after the run, no call was rejected or cut off, there is one run folder, and every call has its time.
+
+**Corrected on 28 December 2026, after the measurement.** `z5_rejudge.py` no longer has any of the four, and each correction has tests that fail on the version before:
+
+- a request leaves only with the digest that the check found in the ledgers of December; the packets are not read again in between;
+- a rejection is kept the moment it arrives, like a reply, and a pass that goes on later reads it there;
+- the lock lies beside the run folders and no longer on the path list, so a second run is refused whichever list it names;
+- a pass without one measured time is counted, with `null` in place of its seconds.
+- the books name a call by the packet that was checked: under other bytes nothing is sent.
+
+No figure of this page changes: no answer was judged again, and `rule.md`, `results.json` and `specialist.json` are as they were. The version that measured is kept byte for byte as [as-measured/z5_rejudge.py](as-measured/z5_rejudge.py), and its SHA-256 is the one `rule.md` lists. The corrected `count` holds that file against the rule and gives the same bytes for the three passes. `run` holds itself against the rule, so it sends nothing any more under this one: another measurement needs a rule of its own. On 29 December one independent read-only review by `gpt-6.3-astra` (effort `ultra`) read this correction: the last point of the list is its finding, and it noted that a call whose process ends before the reply is written is made once more, which is what `rule.md` says of it.
 
 ## Repeat
 
@@ -140,3 +150,9 @@ UV_PROJECT_ENVIRONMENT="${TMPDIR:-/tmp}/tarifhub-commentary-venv" uv run --proje
 ```
 
 `check` and `count` ask no model; run twice, `count` gives the same bytes. `paths.json` names the 13 local files, each with its SHA-256; they hold protected questions, answers and verdicts and are not in the repository. `run` refuses a pass that is complete, so these three passes cannot be run again.
+
+To count with the version that measured, put it in the place of the corrected one first; every other file the rule lists is unchanged:
+
+```bash
+cp docs/evidence/2026-12-28-judge-remeasure/as-measured/z5_rejudge.py tools/commentary_rag/z4/z5_rejudge.py
+```

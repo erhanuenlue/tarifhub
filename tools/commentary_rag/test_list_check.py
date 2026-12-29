@@ -234,6 +234,15 @@ def word(page: int, old: str, new: str | None):
     return change
 
 
+def test_a_sign_that_stands_alone_is_found_and_opened_like_a_word() -> None:
+    """With words beside it, and alone, at the occurrence that is wanted."""
+    page = [(w, 10.0 * i, 10.0, 10.0 * i + 8, 20.0) for i, w in enumerate("bei Personen ≥ 65 Jahre oder ≥ 80".split())]
+    for wanted, expected in ((page[1:5], ("Personen ≥ 65 Jahre", 0)), (page[2:3], ("≥", 0)), (page[6:7], ("≥", 1))):
+        find, occurrence = lc.marked(page, wanted, analyst_api._marks)
+        assert (find, occurrence) == expected
+        assert set(analyst_api.mark_text(page, find, occurrence=occurrence)[1]) == {w[1:] for w in wanted}
+
+
 def test_one_letter_in_the_pdf_gives_a_notice_and_what_does_not_count_gives_none() -> None:
     assert columns(check("1368.00")) == {}
     (at,) = {c.page for c in PRINTED.entries["1368.00"].columns.values()}

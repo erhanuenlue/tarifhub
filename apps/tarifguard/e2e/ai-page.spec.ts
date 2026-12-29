@@ -114,6 +114,13 @@ test("one click: the steps run, the picture grows with them, and the check opens
   await expectTheCitations(page, RUN.answer.claims, RUN.passages, 15);
   await expect(page.getByTestId("statement-detail")).toContainText("Aussage 13: bestanden");
   await expect(page.getByTestId("statement-text")).toHaveText(WORDING[9]);
+  const line = page.getByTestId("statement-link");
+  await expect(line).toHaveText("Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 und 1368.00 an der zitierten Stelle.");
+  await page.getByTestId("statement").nth(4).click(); // two sections: the service's two lines, what they speak of said once
+  await expect(line).toHaveText("Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe». Abschnitt 2.5 (S. 6) nennt 1368.00 an der zitierten Stelle.");
+  await page.getByTestId("statement").nth(2).click(); // withheld
+  await expect(page.getByTestId("statement-detail")).toHaveAttribute("data-state", "withheld");
+  await expect(line).toHaveCount(0);
   await expect(page.getByTestId("footer")).toHaveText(/^LIVELauf von \d{2}:\d{2} Uhr, \d+\.\d Sekunden, USD 0\.76\. Trace und Kosten$/);
   await expect(page.getByTestId("announce")).toHaveText("Prüfung: 12 von 15");
 });

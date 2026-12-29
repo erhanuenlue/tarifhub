@@ -19,10 +19,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import change_brief
 import corpus
 import evidence_search
+import generation
 import passage_index
 import passage_links
 import product_index
 import product_passages
+import section_reader
 from retrieval import Hit
 from test_change_brief import StandInE5
 from test_section_reader import BODY, HEAD, NOTE, PAGES, styled_pdf
@@ -146,6 +148,52 @@ def record(pid: str, text: str, title: str = "Tarifanpassung") -> dict:
 
 def written(*passages: tuple) -> dict[str, dict]:
     return {f"{JUL}/{pid}": record(f"{JUL}/{pid}", *rest) for pid, *rest in passages}
+
+
+# A commentary with a chapter of refused applications: its heading stands above section 3.1 on the
+# first page, or alone at that page's foot, and the section runs on to the second page.
+REFUSED = [
+    [("2.1 Position 1779.00", HEAD, 0), ("Der Tarif sinkt, weil die Analyse seit Jahren viel weniger Aufwand macht.", BODY, 0),
+     ("3.", HEAD, 0), ("Abgelehnte Anträge", HEAD, 0),
+     ("3.1 GAAD zur Früherkennung", HEAD, 0), ("Der Antrag betraf den Score der Früherkennung.", BODY, 0)],
+    [("Der Nutzen des Scores ist für die Patientinnen und Patienten nicht belegt.", BODY, 0),
+     ("4.", HEAD, 0), ("Redaktionelle Anpassungen", HEAD, 0), ("4.1 Diverse", HEAD, 0),
+     ("Die Schreibweise mehrerer Bezeichnungen ändert.", BODY, 0)],
+]
+AT_THE_FOOT = [[*REFUSED[0][:4]], [*REFUSED[0][4:], *REFUSED[1]]]
+
+
+@pytest.mark.parametrize(
+    ("pages", "named"),
+    [(REFUSED, {f"{JUL}/p2/s3.1/1"}), (AT_THE_FOOT, {f"{JUL}/p2/s3.1/1"})],
+    ids=["heading above its section", "heading at the foot of the page before"],
+)
+def test_a_model_is_told_that_a_passage_stands_under_the_refused_applications(pages, named) -> None:
+    """A passage says that its application was refused only in its chapter's heading, which the parser
+    leaves with one passage or with none."""
+    passages, data = parsed(pages)
+    records = {p.passage_id: {**asdict(p)} for p in passages}
+    sha = passages[0].document_sha256
+    silent = {pid for pid, r in records.items() if r["section"] == "3.1" and "Abgelehnte" not in r["text"]}
+    assert silent == named  # what is repaired
+
+    given = passage_links.under_refused(records, {sha: section_reader.headings(data)})
+
+    title = "GAAD zur Früherkennung"
+    assert {pid: r["section_title"] for pid, r in given.items() if pid in named} == {pid: f"Abgelehnte Anträge: {title}" for pid in named}
+    assert all(f'abschnittstitel="Abgelehnte Anträge: {title}"' in generation._passage(given[pid]) for pid in named)
+    # every other passage is the record itself, so what a model is given of it stays byte for byte
+    assert all(given[pid] is records[pid] for pid in records.keys() - named)
+    assert records.keys() == given.keys() and all(records[pid]["section_title"] == title for pid in named)
+
+
+def test_a_section_the_import_reads_names_its_chapter_of_refused_applications() -> None:
+    passages, data = parsed(REFUSED)
+    sections, _ = section_reader.sections(passages, [])
+    assert not any("Abgelehnte" in text for s in sections for text in (s.title, *(x.text for x in s.sentences)))  # what is repaired
+    given = {s.number: s for s in passage_links.sections_under_refused(sections, section_reader.headings(data))}
+    assert given["3.1"].title == "Abgelehnte Anträge: GAAD zur Früherkennung"
+    assert all(given[s.number] is s for s in sections if s.number != "3.1")
 
 
 @pytest.mark.parametrize(

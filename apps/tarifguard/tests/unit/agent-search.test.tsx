@@ -98,7 +98,7 @@ describe("the strict schema of the agent's facts", () => {
   });
 
   it("knows each outcome with its fixed text", () => {
-    expect(Object.keys(OUTCOMES)).toHaveLength(15);
+    expect(Object.keys(OUTCOMES)).toHaveLength(16);
     expect(usd(0.0274)).toBe("USD 0.0274");
     expect(usd(0)).toBe("USD 0.00");
   });
@@ -173,6 +173,8 @@ describe("the view of the agent's facts", () => {
     ["local", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
     ["claude", "books_unreadable", "Kostenbücher nicht lesbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
     ["local", "books_unreadable", "Kostenbücher nicht lesbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["claude", "books_unwritable", "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_unwritable", "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf (technischer Fehler, kein Ergebnis)"],
     ["claude", "input_too_long", "Anfrage zu lang: kein weiterer Modellaufruf"],
   ] as const)("on the route %s says why no call was admitted: %s", (route, outcome, text) => {
     const facts = factsFor(FIXTURES["test-1368.00"][1]);

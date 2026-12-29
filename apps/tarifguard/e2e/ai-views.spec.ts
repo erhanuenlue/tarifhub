@@ -106,6 +106,8 @@ test("«Vorbereitung» shows the real index, and «Messung» the committed numbe
     await expect(page.getByTestId("source-path")).toContainText("Nachweis: docs/evidence/");
   }
   await expect(page.getByTestId("training-run")).toHaveText(["2 → 0", "0 → 7", "1 → 10"]);
+  // a row is two models, each trained on its own data, not one training before and after
+  for (const pair of [1, 2, 3]) await expect(page.getByTestId("training")).toContainText(`${pair}. Paar`);
 });
 
 test("the links between the views lead to the step they speak of", async ({ page }) => {
@@ -179,6 +181,20 @@ test("everything works by keyboard with a visible focus", async ({ page }) => {
   expect(await page.evaluate(() => !!document.activeElement?.closest("[data-testid=side-panel]"))).toBe(true);
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("open-trace")).toBeFocused();
+});
+
+test("who answers never covers the arrow of the question list, whatever is set up", async ({ page }) => {
+  const setUps = [null, { route: "claude" }, { route: "local" }, { configured: false }] as const;
+  for (const setUp of setUps) {
+    await live(setUp && "v02", setUp ?? {});
+    await openPage(page);
+    await expect(page.getByTestId("who-answers").locator("i")).toBeVisible();
+    for (const width of [1000, 1024, 1100, 1279, 1280, 1440]) {
+      await page.setViewportSize({ width, height: 768 });
+      const [arrow, sign] = await Promise.all([page.getByTestId("chooser").locator("svg").boundingBox(), page.getByTestId("who-answers").locator("i").boundingBox()]);
+      expect(sign!.x - arrow!.x - arrow!.width, `${JSON.stringify(setUp)} at ${width}`).toBeGreaterThanOrEqual(8);
+    }
+  }
 });
 
 test("a long statement is shown whole: its column scrolls, also by keyboard", async ({ page }) => {

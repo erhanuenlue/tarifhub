@@ -73,7 +73,7 @@ describe("the words of the page", () => {
     expect(of(5)).toBe("Aussage 5, bestanden, Beleg Seite 4 und Seite 6");
     expect(of(9)).toBe("Aussage 9, zurückgehalten");
     expect(numberLabel(2, undefined)).toBe("Aussage 2, noch nicht geprüft");
-    expect(numberLabel(1, { number: 1, released: true, text: "x", sources: [], amendment: null })).toBe("Aussage 1, bestanden, Beleg im Änderungsdokument");
+    expect(numberLabel(1, { number: 1, released: true, text: "x", sources: [], amendment: null, links: [] })).toBe("Aussage 1, bestanden, Beleg im Änderungsdokument");
   });
 });
 

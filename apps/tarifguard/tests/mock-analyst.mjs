@@ -19,6 +19,12 @@ const FIXTURE = JSON.parse(readFileSync(new URL("./fixtures/analyst-brief.json",
 // import runs at a time: a POST while one runs is refused (409), and GET /imports lists every job,
 // newest first.
 const IMPORT = JSON.parse(readFileSync(new URL("./fixtures/analyst-comparison.json", import.meta.url), "utf8"));
+// That import cut the two commentaries into 11 and 29 passages; the index has cut them into 12 and 31 since. The page
+// «Vorbereitung» shows today's index (lib/preparation.json), so the comparison names its counts too: one document, one number.
+const INDEXED = JSON.parse(readFileSync(new URL("../lib/preparation.json", import.meta.url), "utf8")).documents;
+for (const d of IMPORT.view.comparison.summary.index.coverage.documents) {
+  d.passages = INDEXED.find((i) => i.sha256 === d.document_sha256).passages;
+}
 // A synthetic answer for 4700.00 in the comparison: hand-written claims with effective dates, no
 // model call, whose verification is the service's own check (tools/commentary_rag/
 // test_answer_check.py builds this file with product_evidence.verify and fails when it differs).
@@ -65,7 +71,7 @@ const PAGES = { ...FIXTURE.pages, [AMENDMENT.page.sha256 + "/" + AMENDMENT.page.
 // only [revision 1]). "test-*" were recorded with TEST approvals, "empty-*" with none,
 // "stale-comparison" is an answer whose comparison is stale (one notice), "stale-position" the pair
 // 1368.00 + 4700.00 with 1368.00 stale, "missing-position" the same pair with no brief of 1368.00.
-// "real-*" are the two pairs with the approvals in effect, "changed-*" one position of each kind of the other
+// "real-*" are the six questions with the approvals in effect, "changed-*" one position of each kind of the other
 // 170 changed ones: a single position outside the six is answered from there in every variant.
 // The mock serves them under a fresh answer ID per question,
 // as the API mints one, with mode "Mock" (the console shows the server's mode, never its own) and
@@ -76,6 +82,8 @@ const EVIDENCE = Object.fromEntries(
     .filter((name) => name.endsWith(".json"))
     .map((name) => [name.slice(0, -5), JSON.parse(readFileSync(new URL(name, EVIDENCE_DIR), "utf8"))]),
 );
+/** The service's own lines about the passages V02 cites (test_position_link.py), for the runs of mock-live.mjs. */
+const SOURCE_LINES = JSON.parse(readFileSync(new URL("./fixtures/analyst-source-lines.json", import.meta.url), "utf8")).lines;
 // The stored runs of 20 December 2026 as the real API serves them (tools/commentary_rag/stored_runs.py
 // fixture; test_stored_runs.py fails when they differ): the list of the twelve runs and four runs
 // the offline journeys open (P04, P05, V01, V02). Served as they are: their labels are the API's.
@@ -104,9 +112,12 @@ const statusOf = (position) =>
 const comparedFiles = (position) =>
   LIST_CHECK.positions[position] ?? LOOKUP.positions[position] ?? { position, state: "nicht verglichen", columns: [] };
 const EVIDENCE_VARIANTS = ["test", "empty", "real", "stale-comparison", "stale-position", "missing-position"];
+// The variant of a question while no test has set one: "test" for the browser tests, "real" for `npm run dev:mock`.
+const DEFAULT_VARIANT = process.env.MOCK_EVIDENCE ?? "test";
+if (!EVIDENCE_VARIANTS.includes(DEFAULT_VARIANT)) throw new Error("MOCK_EVIDENCE: unknown variant " + DEFAULT_VARIANT);
 const PAIR_A_ONLY = ["stale-comparison", "stale-position", "missing-position"];
 const PAIRS = { "1368.00+4700.00": "pair-a", "1012.00+1745.00": "pair-b" };
-/** The recorded answer of a question in a variant ("test" when the tests set none). */
+/** The recorded answer of a question in a variant. */
 function evidenceFixture(variant, positions) {
   const asked = [...positions].sort().join("+");
   const selection = PAIRS[asked] ?? asked;
@@ -190,7 +201,7 @@ const state = {
 /** The runs of the switch: each POST plays the script once, a step every `stepMs`, or by hand (PUT /api/v1/mock/live-step). */
 function startLive(req, res, body) {
   const { name, stepMs } = state.live;
-  const { steps, response, problem: refused, silent } = liveRun(name, STORED.V02);
+  const { steps, response, problem: refused, silent } = liveRun(name, STORED.V02, SOURCE_LINES);
   const run = { steps, told: [], silent, from: Date.now() };
   if (typeof body.progress === "string") state.runs.set(body.progress, run);
   run.next = () => {
@@ -432,7 +443,7 @@ createServer((req, res) => {
       const question = evidenceQuestion(body);
       const refused = "name a stored comparison (64 hex digits) and one or two positions in the BAG notation";
       if (!question) return problem(res, 422, "Auswahl nicht möglich", refused);
-      const recorded = evidenceFixture(state.evidence?.variant ?? "test", question.positions);
+      const recorded = evidenceFixture(state.evidence?.variant ?? DEFAULT_VARIANT, question.positions);
       if (!recorded) return problem(res, 404, "Kein Mock-Fall", question.positions.join("+"));
       state.answerSeq += 1;
       const id = "ea-" + state.answerSeq.toString(16).padStart(16, "0");
@@ -494,7 +505,7 @@ createServer((req, res) => {
   // "search_delay_ms": n, "fail": {"on": "answer" | "search" | "agent", "status", "title", "detail"},
   // "agent_runs": status, "agent": "searched" | "finished" | "not_configured" | "injected",
   // "live_runs": true, "order": "tampered"}.
-  // null goes back to the default ("test", no failure).
+  // null goes back to the default (DEFAULT_VARIANT, no failure).
   if (req.method === "PUT" && url.pathname === "/api/v1/mock/evidence-case") {
     return readBody(req, (body) => {
       const variant = body?.variant ?? null;

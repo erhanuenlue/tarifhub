@@ -427,3 +427,8 @@ Die Tests des Dienstes laufen im Stammordner des Repositorys mit diesem Befehl:
 ```bash
 scripts/analyst python -m pytest tools/commentary_rag/test_analyst_api.py tools/commentary_rag/test_agent_route.py tools/commentary_rag/test_agent_search.py tools/commentary_rag/test_evidence_order.py -q
 ```
+
+*Nachtrag vom 29. Dezember 2026:* Was bei B1 offen blieb, ist behoben. Eine Frage endet jetzt 870 Sekunden nach ihrem Eingang, Warten, beide Versuche und
+Prüfung zusammen. Der erste Versuch behält seine 600 Sekunden, der zweite bekommt den Rest. Entscheid von Erhan am 28. Dezember
+([ADR-026](../adr/026-commentary-evidence-search.md), Notiz vom 29. Dezember). Der Test bei B1 heisst jetzt
+`test_one_deadline_holds_for_the_whole_question_and_the_two_searches_for_each_attempt`.
