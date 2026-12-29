@@ -39,9 +39,13 @@ evaluation index of the real commentaries (USD 18.23), and the control of plante
 | `z5_reasoning.py` | The reasoning judges through LiteLLM (`openai/gpt-6.2-sol`, `gemini/gemini-4-neon`): one rubric verdict with a written rationale per answer. |
 | `z5_typed.py` | The typed judges through LiteLLM (`openai/gpt-6-luna` over the Decisions API, `typesafe/jev-1.14.0`): small yes/no and choice questions with raw probabilities, all wording in one place. |
 | `z5_rejudge.py` | A finished packet judged again by another judge: `check` (only the model differs), `run` (one pass) and `count` (sums only); section below. |
+| `z5_more.py` | 100 further answers, the author's verdicts on them and the judges against those verdicts: `answers`, `probe`, `sheet`, `judge` and `count`; section below. Its file is frozen in the rule of 29 December 2026. |
+| `z5_more_product.py` | The product's own answers for the same sheet, and the product's checks on the statements of the answers to questions with a position: `ask`, `check` and `numbers`. |
 | `judges.json` | The four judges as recorded: model IDs, effort, output allowance and the prices read on 2026-12-08 with their sources. |
 | `judges-protected.json` | The judges of a protected run unless `--judges` names another file: the two typed judges as recorded and two frontier reasoning judges (`openai/gpt-6.2-astra` at effort `xhigh`, `gemini/gemini-4-carbon` at effort `high`, both with 32,000 output tokens, as Erhan decided on 2026-12-10), prices read on 2026-12-08 with their sources. Both judged the protected run of 9 and 10 December 2026 and the control of 11 December 2026. |
 | `judges-remeasure.json` | The one judge of `z5_rejudge.py`: `openai/gpt-6.3-astra` with the settings of `gpt-6.2-astra` in `judges-protected.json`, prices read on 2026-12-28. |
+| `judges-more.json` | The three judges of `z5_more.py`: `openai/gpt-6.3-astra` as in `judges-remeasure.json`, the two typed judges as in `judges-protected.json`, prices read on 2026-12-29. |
+| `instruction-v1.json` | The one bullet that V1 adds to the instruction of `z5_judge.py`: the criterion for a question without required statements. |
 | `CALIBRATION.md` | The judge protocol. |
 | `BEWERTUNGSANLEITUNG.md`, `beispiel/` | The instruction sheet for the reference person (German) with a filled example on invented data. |
 | `test_z4_*.py`, `test_z5_*.py` | The offline tests (pilot suite, network blocked). |
@@ -710,6 +714,34 @@ scripts/analyst python tools/commentary_rag/z4/z5_rejudge.py count <paths.json> 
 
 Result, rule and limits of 28 December 2026:
 [`docs/evidence/2026-12-28-judge-remeasure/`](../../../docs/evidence/2026-12-28-judge-remeasure/README.md).
+
+### 100 more answers, rated once
+
+`z5_more.py` writes new answers to 100 open questions, holds the author's export against the sheet he
+rated them on, has the judges read the same answers and counts by a rule that was frozen before he
+saw the first one. It imports the modules above and changes none:
+
+```bash
+scripts/analyst python tools/commentary_rag/z4/z5_more.py answers --rank      # then --requests
+scripts/analyst python tools/commentary_rag/z4/z5_more.py answers --generator claude   # then local; paid
+scripts/analyst python tools/commentary_rag/z4/z5_more.py sheet --read <part 1> <part 2>
+scripts/analyst --no-offline --with 'litellm==1.112.2' python tools/commentary_rag/z4/z5_more.py \
+  judge --judge astra-6.3 --instruction v0 --pass 1                           # paid
+scripts/analyst python tools/commentary_rag/z4/z5_more.py count --out <folder>
+```
+
+- **`answers`** sends a request only when its digest stands on the list written before the first
+  answer, and appends every raw reply to a ledger outside Git before anything can refuse it. No
+  question is asked twice that has a reply. **`probe`** tries a generator or a judge on invented
+  material first.
+- **`judge`** refuses before the author's last export is on GitHub, with a changed rule or export,
+  with a dirty tree and when a pass is complete. One process per judge and instruction.
+- **`count`** writes `results.json` and `judgements.json`, the same bytes when run twice. A missing
+  judgement counts as a disagreement for kappa and as accepted for false acceptance.
+- The ledgers, the raw replies of the judges and the books stay in `.scratch/64/run/`, outside Git.
+
+Result, rule and limits of 29 December 2026:
+[`docs/evidence/2026-12-29-judge-more-answers/`](../../../docs/evidence/2026-12-29-judge-more-answers/README.md).
 
 ## Open decisions (Erhan)
 

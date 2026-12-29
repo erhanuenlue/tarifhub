@@ -8,11 +8,17 @@ from pathlib import Path
 
 import pytest
 
-HERE = Path(__file__).resolve()
-SCRIPT = HERE.parents[3] / "docs/evidence/2026-12-29-judge-more-answers/afterwards.py"
-_spec = importlib.util.spec_from_file_location("more_afterwards", SCRIPT)
-af = importlib.util.module_from_spec(_spec)
-_spec.loader.exec_module(af)
+PAGE = Path(__file__).resolve().parents[3] / "docs/evidence/2026-12-29-judge-more-answers"
+
+
+def _loaded(name: str):
+    spec = importlib.util.spec_from_file_location(f"more_{name}", PAGE / f"{name}.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+af = _loaded("afterwards")
 
 
 def _answer(ident: str, kind: str, texts: list[str], position: bool = True, missing: tuple = ()) -> dict:
@@ -162,3 +168,31 @@ def test_a_row_that_does_not_fit_its_answer_is_refused(folder):
 def test_the_committed_files_are_what_the_script_counts(capsys):
     assert af.main(["--check"]) == 0
     assert capsys.readouterr().out.count("the same") == 2
+
+
+# --- the tables of the page -------------------------------------------------------------------------------
+
+
+def test_the_tables_of_the_page_are_the_counted_ones(capsys):
+    assert _loaded("tables").main(["--check"]) == 0
+    assert capsys.readouterr().out.count("every table is the one counted") == 2
+
+
+def test_a_figure_changed_by_hand_shows(monkeypatch):
+    tb = _loaded("tables")
+    pages = {name: (PAGE / name).read_text(encoding="utf-8") for name in tb.PAGES}
+    first = tb.BLOCK.search(pages["README.md"])[0]
+    typed = pages | {"README.md": pages["README.md"].replace(first, first.replace("1", "2"))}
+    assert tb.filled(typed) == pages != typed
+
+
+def test_a_table_missing_on_the_pages_is_an_error():
+    tb = _loaded("tables")
+    with pytest.raises(ValueError, match="outcome"):
+        tb.filled({"README.md": ""})
+
+
+def test_no_minus_before_a_zero():
+    tb = _loaded("tables")
+    assert (tb.num(-0.001), tb.num(0.605), tb.num(None), tb.span([-0.004, 0.2])) == ("0.00", "0.60", "none", "0.00 to 0.20")
+    assert tb.cells([[1, 2, 3, 0, 0], [0, 0, 0, 1, 2]]) == ["1 / 2 / 3", "0 / 0 / 0 (pruefen 1) (none 2)"]

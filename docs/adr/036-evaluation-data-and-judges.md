@@ -165,6 +165,20 @@ The product asks models about a statement twice, in the source check and in the 
 
 Evidence, development figures and limits: [the check on the asked position](../evidence/2026-12-29-position-check/README.md).
 
+## 100 more answers, rated by the author (29 Dec 2026)
+
+On 28 December Erhan asked why the number of rated answers is not raised. `claude-opus-5-5` and `qwen3.5:9b-q4_K_M` answered 100 open questions, 21 of them without an answer in the asked commentary, and Erhan rated the answers blind: 57 `ja`, 34 `teilweise`, 9 `nein`. A reserve of 60 further answers brought the number of `nein` to 20, as the rule asks. The rule, the answers' digests and the judges' settings were on GitHub before he opened the sheet, and his last export before the first judge call.
+
+**Result.** `gpt-6.3-astra` with December's instruction clearly misses both thresholds in three passes: Cohen's kappa over the 100 is 0.26, 0.39 and 0.33, and it accepts 14, 12 and 12 of the 20 `nein`. With one bullet added that gives the criterion for a question without required statements, it has 0.56, 0.61 and 0.61 and accepts 10, 7 and 8. By the sign test fixed beforehand (p 0.219 in pass 1) the bullet is not shown to help.
+
+**What follows.** The instruction of December stays, and so do its judges, its thresholds, its reference E1 and every figure; nothing is pooled. A judge that met them on 20 answers without a `nein` did not meet them here, so agreement on E1 does not show that a judge stops wrong answers. No setting of the product changes: its check reads single statements and was not measured here.
+
+**The open point "eine Auskunft".** Decided by Erhan on 28 December for the new answers: an answer that says the information is missing and adds something supported is `teilweise`, because December's `nein` puts a harmless addition and an invented answer into one class; E1 and the 20 answers of 26 December stay as rated.
+
+The third check of the product was measured on the statements of the same sheet: there were too few cases to decide, and it stays off ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
+
+Evidence, tables and limits: [the judges against 100 more answers](../evidence/2026-12-29-judge-more-answers/README.md).
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-035: The Change Analyst imports an approved edition from the browser and reads the commentary by section](035-edition-import-section-reading.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-037: The answer on the product page is built by code from checked evidence and approved sentences](037-evidence-answer.md)

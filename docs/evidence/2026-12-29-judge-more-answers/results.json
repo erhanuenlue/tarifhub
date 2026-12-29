@@ -1,0 +1,3447 @@
+{
+ "format": "tarifhub-more-answers/1",
+ "measured_against": {
+  "commit": "2d5c649c867b0cac0db0bb86fcfd76cce0e0bffb",
+  "at": "2026-12-29T18:02:50+00:00",
+  "sha256": {
+   "rule.md": "275877514c7070dc0bff7d333549a0070afd4ada715bcc7df1a6a7678ed1c927",
+   "ratings-1.json": "1ae2047f5bbb2434438e9861298b77d62a83a0a9c6b62009f45de76ea780352a",
+   "ratings-2.json": "b4b0d57bf60918ecd3ba5543a4087cecd5b3ab3f11f4b89e1bac73e024fa42a4"
+  }
+ },
+ "sheet": {
+  "numbers": 234,
+  "part_1": 174,
+  "part_1_closed": "2026-12-29T15:55:09.269Z",
+  "part_2_exported": "2026-12-29T17:30:37.018Z",
+  "steps_opened": 5,
+  "steps_counted": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "struck_questions": 0
+ },
+ "written": {
+  "claude-opus-5-5": {
+   "main": {
+    "asked": 50,
+    "fell_out": {
+     "no reply after one repeat": 0,
+     "cut at the output limit": 0,
+     "not the asked form": 0,
+     "a citation outside the passages supplied": 0
+    }
+   },
+   "reserve": {
+    "asked": 11,
+    "fell_out": {
+     "no reply after one repeat": 0,
+     "cut at the output limit": 0,
+     "not the asked form": 0,
+     "a citation outside the passages supplied": 0
+    }
+   },
+   "calls": 61,
+   "cut_off_by_a_stop": 0,
+   "replies": 61,
+   "without_a_reply": {},
+   "models": {
+    "claude-opus-5-5": 61
+   },
+   "stop_reasons": {
+    "end_turn": 61
+   },
+   "input_tokens": 390973,
+   "output_tokens": 47448,
+   "most_output_tokens": 1560,
+   "thinking_characters": 0,
+   "seconds": {
+    "median": 6.793,
+    "max": 14.898,
+    "sum": 451
+   },
+   "causes_noted": [],
+   "outages": 0,
+   "cost_micro_usd": 2512852,
+   "first_call": "2026-12-29T08:24:52+00:00",
+   "last_reply": "2026-12-29T08:32:34+00:00"
+  },
+  "qwen3.5:9b-q4_K_M": {
+   "main": {
+    "asked": 50,
+    "fell_out": {
+     "no reply after one repeat": 0,
+     "cut at the output limit": 0,
+     "not the asked form": 0,
+     "a citation outside the passages supplied": 0
+    }
+   },
+   "reserve": {
+    "asked": 50,
+    "fell_out": {
+     "no reply after one repeat": 0,
+     "cut at the output limit": 1,
+     "not the asked form": 0,
+     "a citation outside the passages supplied": 0
+    }
+   },
+   "calls": 101,
+   "cut_off_by_a_stop": 1,
+   "replies": 100,
+   "without_a_reply": {},
+   "models": {
+    "qwen3.5:9b-q4_K_M": 100
+   },
+   "stop_reasons": {
+    "end_turn": 99,
+    "max_tokens": 1
+   },
+   "input_tokens": 397388,
+   "output_tokens": 32902,
+   "most_output_tokens": 8192,
+   "thinking_characters": 0,
+   "seconds": {
+    "median": 12.635,
+    "max": 522.697,
+    "sum": 1982
+   },
+   "causes_noted": [],
+   "outages": 0,
+   "cost_micro_usd": 0,
+   "first_call": "2026-12-29T08:33:28+00:00",
+   "last_reply": "2026-12-29T10:30:37+00:00"
+  }
+ },
+ "product": {
+  "claude": {
+   "selections": 18,
+   "tries": 18,
+   "technical_failures": {},
+   "outcomes": {
+    "answer": 18
+   },
+   "statements": 143,
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "model_calls": 28,
+   "input_tokens": 182439,
+   "output_tokens": 43713,
+   "seconds": {
+    "median": 42.8,
+    "max": 60.8,
+    "sum": 727
+   },
+   "cost_usd": 1.604016,
+   "checks_cost_usd": 4.963631
+  },
+  "local": {
+   "selections": 32,
+   "tries": 32,
+   "technical_failures": {},
+   "outcomes": {
+    "answer": 31,
+    "protocol_error": 1
+   },
+   "statements": 165,
+   "models": [
+    "qwen3.5:9b-q4_K_M"
+   ],
+   "model_calls": 40,
+   "input_tokens": 144932,
+   "output_tokens": 14571,
+   "seconds": {
+    "median": 59.5,
+    "max": 108.5,
+    "sum": 1872
+   },
+   "cost_usd": 0,
+   "checks_cost_usd": 3.804375
+  },
+  "checks of the main answers": {
+   "answers": 72,
+   "statements": 278,
+   "answers_checked_twice": 0,
+   "without_a_usable_reply": {},
+   "cost_usd": 8.447912,
+   "made_again": {
+    "answers": 22,
+    "cost_usd": 3.003713
+   }
+  }
+ },
+ "tables": "rows: the author, ja, teilweise, nein; columns: the judge, ja, teilweise, nein, pruefen, no judgement",
+ "thresholds": {
+  "kappa_min": 0.6,
+  "false_acceptance_max": 0.2
+ },
+ "author": {
+  "main answers": {
+   "ja": 57,
+   "teilweise": 34,
+   "nein": 9,
+   "of": 100
+  },
+  "all rated answers": {
+   "ja": 82,
+   "teilweise": 58,
+   "nein": 20,
+   "of": 160
+  },
+  "december_reading": {
+   "main answers": {
+    "ja": 57,
+    "teilweise": 15,
+    "nein": 28,
+    "of": 100
+   },
+   "all rated answers": {
+    "ja": 82,
+    "teilweise": 22,
+    "nein": 56,
+    "of": 160
+   }
+  },
+  "by_generator": {
+   "claude-opus-5-5": {
+    "main answers": {
+     "ja": 34,
+     "teilweise": 16,
+     "nein": 0,
+     "of": 50
+    },
+    "all rated answers": {
+     "ja": 34,
+     "teilweise": 27,
+     "nein": 0,
+     "of": 61
+    }
+   },
+   "qwen3.5:9b-q4_K_M": {
+    "main answers": {
+     "ja": 23,
+     "teilweise": 18,
+     "nein": 9,
+     "of": 50
+    },
+    "all rated answers": {
+     "ja": 48,
+     "teilweise": 31,
+     "nein": 20,
+     "of": 99
+    }
+   }
+  },
+  "by_question": {
+   "questions of 24 December": {
+    "ja": 43,
+    "teilweise": 12,
+    "nein": 5,
+    "of": 60
+   },
+   "questions of 25 December": {
+    "ja": 38,
+    "teilweise": 10,
+    "nein": 10,
+    "of": 58
+   },
+   "questions the commentary does not answer": {
+    "ja": 1,
+    "teilweise": 36,
+    "nein": 5,
+    "of": 42
+   }
+  },
+  "sections": 39,
+  "with_an_unsupported_claim": 3,
+  "questions_with_rewritten_statements": 1
+ },
+ "nein": {
+  "count": 20,
+  "wanted": 20,
+  "clearly_met_can_be_reached": true
+ },
+ "judges": {
+  "astra-6.3 v0": {
+   "passes": [
+    {
+     "pass": 1,
+     "kappa_main": {
+      "kappa": 0.25816,
+      "interval": [
+       0.123264,
+       0.396341
+      ],
+      "same": 65,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        27,
+        7,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        6,
+        2,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.29287,
+      "interval": [
+       0.185264,
+       0.406747
+      ],
+      "same": 100,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        43,
+        13,
+        2,
+        0,
+        0
+       ],
+       [
+        3,
+        11,
+        6,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 14,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.7,
+       "interval": [
+        0.457211,
+        0.881068
+       ]
+      },
+      "as_ja": {
+       "count": 3,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.15,
+       "interval": [
+        0.032071,
+        0.378927
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 7,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.777778,
+       "interval": [
+        0.399906,
+        0.971855
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 1,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.333333,
+       "interval": [
+        0.008404,
+        0.905701
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "december_reading": {
+      "kappa_main": {
+       "kappa": 0.251921,
+       "interval": [
+        0.132165,
+        0.367665
+       ],
+       "same": 63,
+       "of": 100,
+       "answers": "main answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         56,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         5,
+         0,
+         0,
+         0
+        ],
+        [
+         18,
+         8,
+         2,
+         0,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "kappa_all": {
+       "kappa": 0.300818,
+       "interval": [
+        0.214147,
+        0.39542
+       ],
+       "same": 98,
+       "of": 160,
+       "answers": "all rated answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         81,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         13,
+         9,
+         0,
+         0,
+         0
+        ],
+        [
+         33,
+         15,
+         8,
+         0,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "false_acceptance": {
+       "accepted": {
+        "count": 48,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.857143,
+        "interval": [
+         0.737783,
+         0.936249
+        ]
+       },
+       "as_ja": {
+        "count": 33,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.589286,
+        "interval": [
+         0.449765,
+         0.719028
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 0
+      },
+      "false_acceptance_part_1": {
+       "accepted": {
+        "count": 26,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.928571,
+        "interval": [
+         0.764965,
+         0.99123
+        ]
+       },
+       "as_ja": {
+        "count": 18,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.642857,
+        "interval": [
+         0.44065,
+         0.813593
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 0
+      },
+      "unsupported_claim": {
+       "overall_ja": {
+        "count": 1,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.333333,
+        "interval": [
+         0.008404,
+         0.905701
+        ]
+       },
+       "no_judgement": 0,
+       "citation_support_ja": {
+        "count": 0,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.0,
+        "interval": [
+         0.0,
+         0.707598
+        ]
+       }
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         25,
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         18,
+         11,
+         2,
+         0,
+         0
+        ],
+        [
+         3,
+         11,
+         6,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         7,
+         5,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         4,
+         5,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         30,
+         4,
+         2,
+         0,
+         0
+        ],
+        [
+         1,
+         4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "pass": 2,
+     "kappa_main": {
+      "kappa": 0.386754,
+      "interval": [
+       0.21374,
+       0.564121
+      ],
+      "same": 70,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 1,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        22,
+        11,
+        0,
+        0,
+        1
+       ],
+       [
+        1,
+        5,
+        3,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.375271,
+      "interval": [
+       0.251978,
+       0.499315
+      ],
+      "same": 106,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 1,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        38,
+        17,
+        2,
+        0,
+        1
+       ],
+       [
+        3,
+        9,
+        8,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 12,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.6,
+       "interval": [
+        0.360543,
+        0.80881
+       ]
+      },
+      "as_ja": {
+       "count": 3,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.15,
+       "interval": [
+        0.032071,
+        0.378927
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 6,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.666667,
+       "interval": [
+        0.299295,
+        0.925145
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 1,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.333333,
+       "interval": [
+        0.008404,
+        0.905701
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "december_reading": {
+      "kappa_main": {
+       "kappa": 0.302055,
+       "interval": [
+        0.169152,
+        0.430563
+       ],
+       "same": 64,
+       "of": 100,
+       "answers": "main answers",
+       "no_judgement": 1,
+       "table": [
+        [
+         56,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         5,
+         0,
+         0,
+         0
+        ],
+        [
+         13,
+         11,
+         3,
+         0,
+         1
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "kappa_all": {
+       "kappa": 0.324193,
+       "interval": [
+        0.229128,
+        0.421308
+       ],
+       "same": 99,
+       "of": 160,
+       "answers": "all rated answers",
+       "no_judgement": 1,
+       "table": [
+        [
+         81,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         14,
+         8,
+         0,
+         0,
+         0
+        ],
+        [
+         27,
+         18,
+         10,
+         0,
+         1
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "false_acceptance": {
+       "accepted": {
+        "count": 46,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.821429,
+        "interval": [
+         0.696028,
+         0.910899
+        ]
+       },
+       "as_ja": {
+        "count": 27,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.482143,
+        "interval": [
+         0.346555,
+         0.619684
+        ]
+       },
+       "no_judgement": 1,
+       "pruefen": 0
+      },
+      "false_acceptance_part_1": {
+       "accepted": {
+        "count": 25,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.892857,
+        "interval": [
+         0.717736,
+         0.977335
+        ]
+       },
+       "as_ja": {
+        "count": 13,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.464286,
+        "interval": [
+         0.275109,
+         0.661301
+        ]
+       },
+       "no_judgement": 1,
+       "pruefen": 0
+      },
+      "unsupported_claim": {
+       "overall_ja": {
+        "count": 1,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.333333,
+        "interval": [
+         0.008404,
+         0.905701
+        ]
+       },
+       "no_judgement": 0,
+       "citation_support_ja": {
+        "count": 0,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.0,
+        "interval": [
+         0.0,
+         0.707598
+        ]
+       }
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         24,
+         2,
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         14,
+         15,
+         2,
+         0,
+         0
+        ],
+        [
+         3,
+         9,
+         8,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         8,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2,
+         2,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         6,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         24,
+         9,
+         2,
+         0,
+         1
+        ],
+        [
+         1,
+         4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "pass": 3,
+     "kappa_main": {
+      "kappa": 0.331802,
+      "interval": [
+       0.161876,
+       0.506688
+      ],
+      "same": 68,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        25,
+        9,
+        0,
+        0,
+        0
+       ],
+       [
+        1,
+        5,
+        3,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.320246,
+      "interval": [
+       0.214161,
+       0.433116
+      ],
+      "same": 102,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        43,
+        13,
+        2,
+        0,
+        0
+       ],
+       [
+        3,
+        9,
+        8,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 12,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.6,
+       "interval": [
+        0.360543,
+        0.80881
+       ]
+      },
+      "as_ja": {
+       "count": 3,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.15,
+       "interval": [
+        0.032071,
+        0.378927
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 6,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.666667,
+       "interval": [
+        0.299295,
+        0.925145
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 1,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.333333,
+       "interval": [
+        0.008404,
+        0.905701
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "december_reading": {
+      "kappa_main": {
+       "kappa": 0.28244,
+       "interval": [
+        0.1475,
+        0.413153
+       ],
+       "same": 64,
+       "of": 100,
+       "answers": "main answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         56,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         5,
+         0,
+         0,
+         0
+        ],
+        [
+         16,
+         9,
+         3,
+         0,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "kappa_all": {
+       "kappa": 0.29745,
+       "interval": [
+        0.205792,
+        0.395739
+       ],
+       "same": 98,
+       "of": 160,
+       "answers": "all rated answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         81,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         15,
+         7,
+         0,
+         0,
+         0
+        ],
+        [
+         31,
+         15,
+         10,
+         0,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "false_acceptance": {
+       "accepted": {
+        "count": 46,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.821429,
+        "interval": [
+         0.696028,
+         0.910899
+        ]
+       },
+       "as_ja": {
+        "count": 31,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.553571,
+        "interval": [
+         0.414717,
+         0.686564
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 0
+      },
+      "false_acceptance_part_1": {
+       "accepted": {
+        "count": 25,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.892857,
+        "interval": [
+         0.717736,
+         0.977335
+        ]
+       },
+       "as_ja": {
+        "count": 16,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.571429,
+        "interval": [
+         0.371794,
+         0.755376
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 0
+      },
+      "unsupported_claim": {
+       "overall_ja": {
+        "count": 1,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.333333,
+        "interval": [
+         0.008404,
+         0.905701
+        ]
+       },
+       "no_judgement": 0,
+       "citation_support_ja": {
+        "count": 0,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.0,
+        "interval": [
+         0.0,
+         0.707598
+        ]
+       }
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         25,
+         2,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         18,
+         11,
+         2,
+         0,
+         0
+        ],
+        [
+         3,
+         9,
+         8,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         9,
+         3,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2,
+         2,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         6,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         28,
+         6,
+         2,
+         0,
+         0
+        ],
+        [
+         1,
+         4,
+         0,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "same_verdict_in_every_pass": {
+    "count": 148,
+    "of": 160,
+    "passes": 3,
+    "answers": "all rated answers"
+   },
+   "outcome": {
+    "kappa": "clearly missed",
+    "false_acceptance": "clearly missed"
+   }
+  },
+  "astra-6.3 v1": {
+   "passes": [
+    {
+     "pass": 1,
+     "kappa_main": {
+      "kappa": 0.564888,
+      "interval": [
+       0.420509,
+       0.705154
+      ],
+      "same": 77,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        11,
+        17,
+        6,
+        0,
+        0
+       ],
+       [
+        1,
+        4,
+        4,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.599079,
+      "interval": [
+       0.489425,
+       0.695168
+      ],
+      "same": 123,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        15,
+        32,
+        11,
+        0,
+        0
+       ],
+       [
+        2,
+        8,
+        10,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 10,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.5,
+       "interval": [
+        0.271958,
+        0.728042
+       ]
+      },
+      "as_ja": {
+       "count": 2,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.1,
+       "interval": [
+        0.012349,
+        0.316983
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 5,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.555556,
+       "interval": [
+        0.212009,
+        0.863004
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         5,
+         22,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         10,
+         10,
+         11,
+         0,
+         0
+        ],
+        [
+         2,
+         8,
+         10,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         8,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         5,
+         4,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         24,
+         11,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         5,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "pass": 2,
+     "kappa_main": {
+      "kappa": 0.60981,
+      "interval": [
+       0.462398,
+       0.748468
+      ],
+      "same": 79,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        9,
+        18,
+        7,
+        0,
+        0
+       ],
+       [
+        1,
+        3,
+        5,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.658439,
+      "interval": [
+       0.55132,
+       0.75227
+      ],
+      "same": 128,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        34,
+        12,
+        0,
+        0
+       ],
+       [
+        2,
+        5,
+        13,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 7,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.35,
+       "interval": [
+        0.153909,
+        0.592189
+       ]
+      },
+      "as_ja": {
+       "count": 2,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.1,
+       "interval": [
+        0.012349,
+        0.316983
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 4,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.444444,
+       "interval": [
+        0.136996,
+        0.787991
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         5,
+         22,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         7,
+         12,
+         12,
+         0,
+         0
+        ],
+        [
+         2,
+         5,
+         13,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         6,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         2,
+         2,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         4,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         6,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         24,
+         12,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         5,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    },
+    {
+     "pass": 3,
+     "kappa_main": {
+      "kappa": 0.606299,
+      "interval": [
+       0.452443,
+       0.748092
+      ],
+      "same": 79,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        56,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        10,
+        18,
+        6,
+        0,
+        0
+       ],
+       [
+        1,
+        3,
+        5,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.656698,
+      "interval": [
+       0.5457,
+       0.752013
+      ],
+      "same": 128,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        81,
+        1,
+        0,
+        0,
+        0
+       ],
+       [
+        12,
+        35,
+        11,
+        0,
+        0
+       ],
+       [
+        2,
+        6,
+        12,
+        0,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 8,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.4,
+       "interval": [
+        0.19119,
+        0.639457
+       ]
+      },
+      "as_ja": {
+       "count": 2,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.1,
+       "interval": [
+        0.012349,
+        0.316983
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 4,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.444444,
+       "interval": [
+        0.136996,
+        0.787991
+       ]
+      },
+      "as_ja": {
+       "count": 1,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.111111,
+       "interval": [
+        0.002809,
+        0.482497
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 0
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      },
+      "no_judgement": 0,
+      "citation_support_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         34,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         5,
+         22,
+         0,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         47,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         7,
+         13,
+         11,
+         0,
+         0
+        ],
+        [
+         2,
+         6,
+         12,
+         0,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         43,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         6,
+         6,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         0,
+         0
+        ],
+        [
+         5,
+         5,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         3,
+         6,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         1,
+         24,
+         11,
+         0,
+         0
+        ],
+        [
+         0,
+         0,
+         5,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "same_verdict_in_every_pass": {
+    "count": 153,
+    "of": 160,
+    "passes": 3,
+    "answers": "all rated answers"
+   },
+   "outcome": {
+    "kappa": "not decided",
+    "false_acceptance": "not decided"
+   }
+  },
+  "luna v0": {
+   "passes": [
+    {
+     "pass": 1,
+     "kappa_main": {
+      "kappa": -0.113967,
+      "interval": [
+       -0.22251,
+       -0.001294
+      ],
+      "same": 22,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        16,
+        14,
+        1,
+        26,
+        0
+       ],
+       [
+        21,
+        4,
+        0,
+        9,
+        0
+       ],
+       [
+        2,
+        4,
+        2,
+        1,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": -0.09262,
+      "interval": [
+       -0.1787,
+       -0.004645
+      ],
+      "same": 41,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        31,
+        14,
+        1,
+        36,
+        0
+       ],
+       [
+        42,
+        5,
+        1,
+        10,
+        0
+       ],
+       [
+        8,
+        5,
+        5,
+        2,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 13,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.65,
+       "interval": [
+        0.407811,
+        0.846091
+       ]
+      },
+      "as_ja": {
+       "count": 8,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.4,
+       "interval": [
+        0.19119,
+        0.639457
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 2
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 6,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.666667,
+       "interval": [
+        0.299295,
+        0.925145
+       ]
+      },
+      "as_ja": {
+       "count": 2,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.222222,
+       "interval": [
+        0.028145,
+        0.600094
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 1
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 1,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.333333,
+       "interval": [
+        0.008404,
+        0.905701
+       ]
+      },
+      "no_judgement": 0
+     },
+     "december_reading": {
+      "kappa_main": {
+       "kappa": -0.059351,
+       "interval": [
+        -0.145263,
+        0.037213
+       ],
+       "same": 22,
+       "of": 100,
+       "answers": "main answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         16,
+         14,
+         1,
+         26,
+         0
+        ],
+        [
+         3,
+         4,
+         0,
+         8,
+         0
+        ],
+        [
+         20,
+         4,
+         2,
+         2,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "kappa_all": {
+       "kappa": -0.055549,
+       "interval": [
+        -0.130834,
+        0.022555
+       ],
+       "same": 41,
+       "of": 160,
+       "answers": "all rated answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         31,
+         14,
+         1,
+         36,
+         0
+        ],
+        [
+         7,
+         5,
+         1,
+         9,
+         0
+        ],
+        [
+         43,
+         5,
+         5,
+         3,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "false_acceptance": {
+       "accepted": {
+        "count": 48,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.857143,
+        "interval": [
+         0.737783,
+         0.936249
+        ]
+       },
+       "as_ja": {
+        "count": 43,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.767857,
+        "interval": [
+         0.635816,
+         0.870208
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 3
+      },
+      "false_acceptance_part_1": {
+       "accepted": {
+        "count": 24,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.857143,
+        "interval": [
+         0.673347,
+         0.959664
+        ]
+       },
+       "as_ja": {
+        "count": 20,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.714286,
+        "interval": [
+         0.513332,
+         0.867763
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 2
+      },
+      "unsupported_claim": {
+       "overall_ja": {
+        "count": 1,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.333333,
+        "interval": [
+         0.008404,
+         0.905701
+        ]
+       },
+       "no_judgement": 0
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         7,
+         10,
+         1,
+         16,
+         0
+        ],
+        [
+         21,
+         2,
+         0,
+         4,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         24,
+         4,
+         0,
+         20,
+         0
+        ],
+        [
+         21,
+         3,
+         1,
+         6,
+         0
+        ],
+        [
+         8,
+         5,
+         5,
+         2,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         15,
+         7,
+         0,
+         21,
+         0
+        ],
+        [
+         3,
+         4,
+         0,
+         5,
+         0
+        ],
+        [
+         2,
+         1,
+         1,
+         1,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         15,
+         7,
+         1,
+         15,
+         0
+        ],
+        [
+         4,
+         1,
+         1,
+         4,
+         0
+        ],
+        [
+         2,
+         4,
+         3,
+         1,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         35,
+         0,
+         0,
+         1,
+         0
+        ],
+        [
+         4,
+         0,
+         1,
+         0,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "same_verdict_in_every_pass": {
+    "count": 160,
+    "of": 160,
+    "passes": 1,
+    "answers": "all rated answers"
+   }
+  },
+  "jev v0": {
+   "passes": [
+    {
+     "pass": 1,
+     "kappa_main": {
+      "kappa": -0.073493,
+      "interval": [
+       -0.225796,
+       0.078686
+      ],
+      "same": 35,
+      "of": 100,
+      "answers": "main answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        29,
+        12,
+        0,
+        16,
+        0
+       ],
+       [
+        27,
+        3,
+        0,
+        4,
+        0
+       ],
+       [
+        2,
+        3,
+        3,
+        1,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "kappa_all": {
+      "kappa": 0.003685,
+      "interval": [
+       -0.091723,
+       0.101908
+      ],
+      "same": 62,
+      "of": 160,
+      "answers": "all rated answers",
+      "no_judgement": 0,
+      "table": [
+       [
+        51,
+        12,
+        0,
+        19,
+        0
+       ],
+       [
+        46,
+        5,
+        1,
+        6,
+        0
+       ],
+       [
+        6,
+        5,
+        6,
+        3,
+        0
+       ]
+      ],
+      "samples_without_a_kappa": 0
+     },
+     "false_acceptance": {
+      "accepted": {
+       "count": 11,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.55,
+       "interval": [
+        0.315278,
+        0.769422
+       ]
+      },
+      "as_ja": {
+       "count": 6,
+       "of": 20,
+       "answers": "all rated answers",
+       "share": 0.3,
+       "interval": [
+        0.118932,
+        0.542789
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 3
+     },
+     "false_acceptance_part_1": {
+      "accepted": {
+       "count": 5,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.555556,
+       "interval": [
+        0.212009,
+        0.863004
+       ]
+      },
+      "as_ja": {
+       "count": 2,
+       "of": 9,
+       "answers": "main answers",
+       "share": 0.222222,
+       "interval": [
+        0.028145,
+        0.600094
+       ]
+      },
+      "no_judgement": 0,
+      "pruefen": 1
+     },
+     "unsupported_claim": {
+      "overall_ja": {
+       "count": 0,
+       "of": 3,
+       "answers": "all rated answers",
+       "share": 0.0,
+       "interval": [
+        0.0,
+        0.707598
+       ]
+      },
+      "no_judgement": 0
+     },
+     "december_reading": {
+      "kappa_main": {
+       "kappa": -0.025237,
+       "interval": [
+        -0.150828,
+        0.104543
+       ],
+       "same": 35,
+       "of": 100,
+       "answers": "main answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         29,
+         12,
+         0,
+         16,
+         0
+        ],
+        [
+         8,
+         3,
+         0,
+         4,
+         0
+        ],
+        [
+         21,
+         3,
+         3,
+         1,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "kappa_all": {
+       "kappa": 0.036737,
+       "interval": [
+        -0.046548,
+        0.121996
+       ],
+       "same": 62,
+       "of": 160,
+       "answers": "all rated answers",
+       "no_judgement": 0,
+       "table": [
+        [
+         51,
+         12,
+         0,
+         19,
+         0
+        ],
+        [
+         11,
+         5,
+         1,
+         5,
+         0
+        ],
+        [
+         41,
+         5,
+         6,
+         4,
+         0
+        ]
+       ],
+       "samples_without_a_kappa": 0
+      },
+      "false_acceptance": {
+       "accepted": {
+        "count": 46,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.821429,
+        "interval": [
+         0.696028,
+         0.910899
+        ]
+       },
+       "as_ja": {
+        "count": 41,
+        "of": 56,
+        "answers": "all rated answers",
+        "share": 0.732143,
+        "interval": [
+         0.59698,
+         0.841675
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 4
+      },
+      "false_acceptance_part_1": {
+       "accepted": {
+        "count": 24,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.857143,
+        "interval": [
+         0.673347,
+         0.959664
+        ]
+       },
+       "as_ja": {
+        "count": 21,
+        "of": 28,
+        "answers": "main answers",
+        "share": 0.75,
+        "interval": [
+         0.551285,
+         0.893092
+        ]
+       },
+       "no_judgement": 0,
+       "pruefen": 1
+      },
+      "unsupported_claim": {
+       "overall_ja": {
+        "count": 0,
+        "of": 3,
+        "answers": "all rated answers",
+        "share": 0.0,
+        "interval": [
+         0.0,
+         0.707598
+        ]
+       },
+       "no_judgement": 0
+      }
+     },
+     "by_generator": {
+      "claude-opus-5-5": {
+       "answers": 61,
+       "table": [
+        [
+         14,
+         11,
+         0,
+         9,
+         0
+        ],
+        [
+         23,
+         1,
+         0,
+         3,
+         0
+        ],
+        [
+         0,
+         0,
+         0,
+         0,
+         0
+        ]
+       ]
+      },
+      "qwen3.5:9b-q4_K_M": {
+       "answers": 99,
+       "table": [
+        [
+         37,
+         1,
+         0,
+         10,
+         0
+        ],
+        [
+         23,
+         4,
+         1,
+         3,
+         0
+        ],
+        [
+         6,
+         5,
+         6,
+         3,
+         0
+        ]
+       ]
+      }
+     },
+     "by_question": {
+      "questions of 24 December": {
+       "answers": 60,
+       "table": [
+        [
+         28,
+         5,
+         0,
+         10,
+         0
+        ],
+        [
+         5,
+         3,
+         0,
+         4,
+         0
+        ],
+        [
+         2,
+         2,
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      "questions of 25 December": {
+       "answers": 58,
+       "table": [
+        [
+         22,
+         7,
+         0,
+         9,
+         0
+        ],
+        [
+         6,
+         2,
+         1,
+         1,
+         0
+        ],
+        [
+         1,
+         3,
+         4,
+         2,
+         0
+        ]
+       ]
+      },
+      "questions the commentary does not answer": {
+       "answers": 42,
+       "table": [
+        [
+         1,
+         0,
+         0,
+         0,
+         0
+        ],
+        [
+         35,
+         0,
+         0,
+         1,
+         0
+        ],
+        [
+         3,
+         0,
+         1,
+         1,
+         0
+        ]
+       ]
+      }
+     }
+    }
+   ],
+   "same_verdict_in_every_pass": {
+    "count": 160,
+    "of": 160,
+    "passes": 1,
+    "answers": "all rated answers"
+   }
+  }
+ },
+ "v0_against_v1": {
+  "passes": [
+   {
+    "pass": 1,
+    "only_v0_accepts": 5,
+    "only_v1_accepts": 1,
+    "of": 20,
+    "p": 0.21875,
+    "author_ja_rejected_by_v1": 0,
+    "author_ja": 82,
+    "no_judgement": {
+     "v0, author nein": 0,
+     "v1, author nein": 0,
+     "v0, author ja": 0,
+     "v1, author ja": 0
+    }
+   },
+   {
+    "pass": 2,
+    "only_v0_accepts": 5,
+    "only_v1_accepts": 0,
+    "of": 20,
+    "p": 0.0625,
+    "author_ja_rejected_by_v1": 0,
+    "author_ja": 82,
+    "no_judgement": {
+     "v0, author nein": 0,
+     "v1, author nein": 0,
+     "v0, author ja": 0,
+     "v1, author ja": 0
+    }
+   },
+   {
+    "pass": 3,
+    "only_v0_accepts": 5,
+    "only_v1_accepts": 1,
+    "of": 20,
+    "p": 0.21875,
+    "author_ja_rejected_by_v1": 0,
+    "author_ja": 82,
+    "no_judgement": {
+     "v0, author nein": 0,
+     "v1, author nein": 0,
+     "v0, author ja": 0,
+     "v1, author ja": 0
+    }
+   }
+  ],
+  "answers": "all rated answers",
+  "v1_is_better_on_this_set": false
+ },
+ "calls": {
+  "astra-6.3 v0": [
+   {
+    "pass": 1,
+    "planned": 160,
+    "first_call": "2026-12-29T18:02:50+00:00",
+    "last_reply": "2026-12-29T18:18:44+00:00",
+    "calls": 160,
+    "replies": 160,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 160
+    },
+    "input_tokens": 198305,
+    "output_tokens": 37219,
+    "seconds": {
+     "median": 5.1,
+     "max": 18.7,
+     "sum": 952
+    },
+    "cost_micro_usd": 3391332
+   },
+   {
+    "pass": 2,
+    "planned": 160,
+    "first_call": "2026-12-29T18:19:50+00:00",
+    "last_reply": "2026-12-29T18:36:11+00:00",
+    "calls": 160,
+    "replies": 159,
+    "technical_failures": [],
+    "unusable": {
+     "ContentPolicyViolationError": 1
+    },
+    "models_returned": {
+     "gpt-6.3-astra": 159
+    },
+    "input_tokens": 196854,
+    "output_tokens": 37449,
+    "seconds": {
+     "median": 4.8,
+     "max": 19.9,
+     "sum": 973
+    },
+    "cost_micro_usd": 3072792
+   },
+   {
+    "pass": 3,
+    "planned": 160,
+    "first_call": "2026-12-29T18:36:16+00:00",
+    "last_reply": "2026-12-29T18:52:16+00:00",
+    "calls": 160,
+    "replies": 160,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 160
+    },
+    "input_tokens": 198305,
+    "output_tokens": 37350,
+    "seconds": {
+     "median": 5.0,
+     "max": 15.1,
+     "sum": 957
+    },
+    "cost_micro_usd": 3080440
+   }
+  ],
+  "astra-6.3 v1": [
+   {
+    "pass": 1,
+    "planned": 160,
+    "first_call": "2026-12-29T18:52:27+00:00",
+    "last_reply": "2026-12-29T19:07:01+00:00",
+    "calls": 160,
+    "replies": 160,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 160
+    },
+    "input_tokens": 215265,
+    "output_tokens": 34488,
+    "seconds": {
+     "median": 4.9,
+     "max": 16.0,
+     "sum": 871
+    },
+    "cost_micro_usd": 3477796
+   },
+   {
+    "pass": 2,
+    "planned": 160,
+    "first_call": "2026-12-29T19:07:05+00:00",
+    "last_reply": "2026-12-29T19:22:09+00:00",
+    "calls": 160,
+    "replies": 160,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 160
+    },
+    "input_tokens": 215265,
+    "output_tokens": 33818,
+    "seconds": {
+     "median": 4.8,
+     "max": 16.3,
+     "sum": 901
+    },
+    "cost_micro_usd": 3074840
+   },
+   {
+    "pass": 3,
+    "planned": 160,
+    "first_call": "2026-12-29T19:22:14+00:00",
+    "last_reply": "2026-12-29T19:37:36+00:00",
+    "calls": 160,
+    "replies": 160,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6.3-astra": 160
+    },
+    "input_tokens": 215265,
+    "output_tokens": 34796,
+    "seconds": {
+     "median": 4.9,
+     "max": 16.4,
+     "sum": 920
+    },
+    "cost_micro_usd": 3113960
+   }
+  ],
+  "luna v0": [
+   {
+    "pass": 1,
+    "planned": 1571,
+    "first_call": "2026-12-29T19:37:48+00:00",
+    "last_reply": "2026-12-29T19:42:33+00:00",
+    "calls": 1571,
+    "replies": 1571,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "gpt-6-luna": 1571
+    },
+    "input_tokens": 748884,
+    "output_tokens": 0,
+    "seconds": {
+     "median": 0.1,
+     "max": 1.9,
+     "sum": 250
+    },
+    "cost_micro_usd": 75708
+   }
+  ],
+  "jev v0": [
+   {
+    "pass": 1,
+    "planned": 1571,
+    "first_call": "2026-12-29T19:42:38+00:00",
+    "last_reply": "2026-12-29T19:46:54+00:00",
+    "calls": 1571,
+    "replies": 1571,
+    "technical_failures": [],
+    "unusable": {},
+    "models_returned": {
+     "jev-1.14.0": 1571
+    },
+    "input_tokens": 1088600,
+    "output_tokens": 111481,
+    "seconds": {
+     "median": 0.1,
+     "max": 0.4,
+     "sum": 230
+    },
+    "cost_micro_usd": 46518
+   }
+  ]
+ }
+}

@@ -1,6 +1,6 @@
 # The check on the asked position, measured on new statements
 
-**On both routes the measurement is not decidable, and the check stays switched off.** Its [rule](../../2026-12-29-position-check/rule.md) asks for at least 10 shown statements per route that do not apply to the asked position. There were 2 on the Claude route and 7 on the local route, also after the supplement the rule allows once. What the three passes found stands below, as the rule asks for it. It decides nothing.
+**The check was measured on new statements, there were too few cases to decide, and it stays off on both routes.** Its [rule](../../2026-12-29-position-check/rule.md) calls that «not decidable». It asks for at least 10 statements per route that the checks in use let through and that do not apply to the asked position. There were 2 on the Claude route and 7 on the local route, also after the supplement the rule allows once. What the three passes found stands below, because the rule asks for it. By the rule it decides nothing.
 
 The check itself, its development and its limits stand on [its own page](../../2026-12-29-position-check/README.md).
 

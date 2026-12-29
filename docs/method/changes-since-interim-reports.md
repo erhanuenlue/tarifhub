@@ -107,7 +107,7 @@ The Change Analyst's release gate reads every statement after the code checks (`
 
 *Added on 26 December 2026:* neither the source check nor the second check is told the position that was asked about, so no model checks whether a statement holds for it, and why this stays a reasoned limit stands on [the page about the line below each statement](../evidence/2026-12-26-position-link.md#limits).
 
-*Added on 29 December 2026:* a third check that is told the position is built and switched off; it was not measured on new statements ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
+*Added on 29 December 2026:* a third check that is told the position is built and switched off, because its measurement on new statements had too few cases to decide ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)).
 
 | Sheet, route | Statements Erhan did not judge fully supported, released: source check alone · V1b alone | `belegt` withheld: source check alone · V1b alone |
 |---|---|---|
