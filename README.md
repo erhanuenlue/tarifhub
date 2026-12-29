@@ -83,7 +83,7 @@ A search model, which turns text into numbers and writes nothing, makes the PDF 
 | 5 **Search** (hybrid retrieval) | Code and the search model rank passages by words (BM25) and meaning; code joins both. | all marked evidence among the first five for 73 of 76 easy questions ([evidence](docs/evidence/2026-12-25-search-questions/README.md)). The main page's first passages (step 6) were not measured |
 | 6 **Agent** (tool use) | A language model gets the question and up to five passages chosen by code (position, date), decides whether something is missing and searches in its own words; code allows two searches, ten passages per attempt. | in the pilot, one run, the ranking choosing the first passages: 18 of 19 cases solved, as many as a fixed search with ten passages; no advantage shown ([chapter 10](docs/architecture/10-quality-and-evaluation.md#phase-4-extension)) |
 | 7 **Draft** (generation) | The same model writes single statements, each with its passages. | on the comparison arm (a model writes the answer there; the main page runs it too), with Claude and the local model of that time: 36 of 71 statements that passed every check were fully supported, 35 not; six selections, 19 December 2026 ([entry 14, in German](docs/evidence/human-ratings.md), [chapter 10](docs/architecture/10-quality-and-evaluation.md#release-gate-of-the-comparison-arm)) |
-| 8 **Check** (LLM-as-a-judge) | Code compares numbers, dates and positions; models of another provider read the statements beside their passages. If code cannot confirm a statement, those models must, or it is withheld and its wording hidden. Without a key for them only code's confirmations are shown. | none of 40 made-up reasons passed; but 2 of 11 true reasons were withheld too ([evidence](docs/evidence/2026-12-25-causal-judges.md)). Passing is no proof (step 7) |
+| 8 **Check** (LLM-as-a-judge) | Code compares numbers, dates and positions; models of another provider, two checks in a row, read the statements beside their passages. A statement code cannot confirm needs their yes; otherwise it is withheld, its wording hidden. Without their key only code-confirmed statements show. | none of 40 made-up reasons passed; but 2 of 11 true reasons were withheld too ([evidence](docs/evidence/2026-12-25-causal-judges.md)). Passing is no proof (step 7) |
 | 9 **Answer** | Code builds it from official values and from sentences of the Federal Office of Public Health (BAG) that the author approved; no model writes it. | a second program sharing no code agreed with 174 of 174 answers on values, wording and places ([evidence](docs/evidence/2026-12-25-second-round-fixes.md)); the author judged whole answers on samples; nobody judged the main page's shorter excerpt |
 | 10 **Measurement** (evaluation) | Code counts, people and judge models rate, judges are measured against people. | of four judge models one, `gpt-6.2-astra`, agrees closely enough with the author on 20 whole answers: kappa (agreement beyond chance, 1 is full) 0.69, but 0.36 against a second person ([first run](docs/evidence/2026-12-11-z4-primary-run.md), [second rating](docs/evidence/2026-12-26-second-rating/README.md)). Of five further answers the author rated wrong, it called none wrong ([evidence](docs/evidence/2026-12-28-judge-remeasure/README.md)) |
 
@@ -109,7 +109,7 @@ All in [`tools/commentary_rag/`](tools/commentary_rag/), in this order:
 
 ## Start
 
-**Start with the notebook** to see the AI work; ask questions in the console.
+**Start with the notebook** to see the AI work. In the console, the main page shows it live, the product page the whole answer, the comparison page a model's answer.
 
 | | Notebook | Mock mode | Local route | Claude API route |
 |---|---|---|---|---|
@@ -138,9 +138,9 @@ You need [Node.js](https://nodejs.org/) 22 with npm 10.
 
 1. Open <http://localhost:3000/change-analyst>: «Vorbereitung» and «Messung» show committed data, and at 4700.00 with 1368.00 «Früheren Lauf ansehen, ohne Modellaufruf» opens a stored real run with Claude Opus 5.5 of 20 December 2026.
 2. The main page says «Noch kein vorbereiteter Vergleich gespeichert.» At <http://localhost:3000/change-analyst/vergleichsarm> choose «Fassung 1. Juli 2026 importieren»: a recorded import plays back in a few seconds.
-3. On the main page choose «Fragen»: the answer by code appears, with the reason the author approved; the four tiles before it say «nicht gelaufen».
+3. On the main page choose «Fragen»: the answer by code appears, with the reason the author approved; the four step boxes before it say «nicht gelaufen».
 
-A «Mock-Modus:» banner stands above every page; nothing you see was made just now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the product page the rest of the list answers «Antwort unbekannt»; of numbers outside the 174 changed ones it knows a few (1021.00, 1999.00), others it says it could not check. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
+A «Mock-Modus:» banner stands above every page; nothing you see was made just now. The six prepared questions and 19 other changed positions (1779.00, 1762.00) show answers recorded from the real API with the author's approvals. On the product page the rest of the list answers «Antwort unbekannt»; of other numbers it knows a few (1021.00, 1999.00) and says it could not check the rest. `/change-analyst/gespeichert` lists twelve stored runs; four open (P04, P05, V01, V02). `/search`, `/explain`, `/coding-check` and `/review` show invented records. Ctrl-C stops it.
 
 ### Before a real start
 
@@ -158,7 +158,7 @@ Both real routes need, once:
    curl -fsS http://127.0.0.1:11434/api/version
    ```
 
-   The first model reads the commentary in every import, the second serves the local route:
+   The first model reads the commentary when a page imports an edition, the second serves the local route:
 
    ```bash
    ollama pull qwen3:4b-instruct-2507-q4_K_M
@@ -169,7 +169,7 @@ Both real routes need, once:
 
 **Memory and download.** The API holds about 3.8 GB for its search model, the local language model needs its own (M1 Pro, 32 GB). Download: about 2.5 and 6.6 GB (Ollama), 2.1 GB (search model), plus packages.
 
-**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` first), the API needs WSL 2. The LoRA experiment needs a Mac with Apple silicon.
+**Other systems.** The console was not tried on Windows: mock mode needs only Node.js (in PowerShell change into `apps/tarifguard` and run both npm commands there), the API needs WSL 2. The LoRA experiment needs a Mac with Apple silicon.
 
 ### Local route: no key, no cost
 
@@ -288,7 +288,7 @@ The steps of [How the AI works](#how-the-ai-works) by page; how they run: [chapt
 - **Product page** ([ADR-037](docs/adr/037-evidence-answer.md)): step 9, then the simple search of step 5 beside it. «Agent» lets a model decide whether to search again; it writes nothing. «Modell ordnet» lets a model reorder sentences. At 135 of the 174 positions there is something to order, and at the ten lowered analyses no model is asked. Both were measured on the prepared questions only.
 - **Comparison page:** steps 1 to 4 at an edition's import, then 5 to 8 for a question about any position.
 
-The author approved the prepared questions' sentences one by one, and for the other 170 positions sentences and forms for groups of them; code proves for each answer why a sentence belongs to the position ([evidence, in German](docs/evidence/2026-12-20-evidence-answer.md)). The limits from which a judge model's score counts as support were chosen on judged development examples, one per model; whether a score of 0.9 is right in nine of ten cases was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
+The author approved the prepared questions' sentences one by one, and for the other 170 positions sentences and forms for groups of them; code proves for each answer why a sentence belongs to the position ([evidence, in German](docs/evidence/2026-12-20-evidence-answer.md)). Each judge model's support threshold was chosen on judged development examples; whether 0.9 is right nine times in ten was not examined ([evidence](docs/evidence/2026-12-14-claim-verifier-calibration.md)).
 
 ### How the judges were measured (Z4)
 
@@ -350,11 +350,11 @@ Neither check is told which position the question is about. A third check that a
 | **Operation** |
 | Time of a look-up | 12 tasks, 6 by hand, 6 on the product page; one person, the builder | less time with TarifHub in five of six pairs; all 12 answers right | single times; a first run discarded after its times were seen | [evidence](docs/evidence/2026-12-26-lookup-time.md) |
 | Local model since 24 December | 32 questions, four limits fixed before | all four held: 31 of 32 valid, slowest of 40 warm runs 110.5 s of 300 allowed, no swap growth, the six prepared answers unchanged; median 54.2 s on the comparison arm, 12.8 s for a step of «Agent» on the product page | one computer; better support than before not measured | [evidence](docs/evidence/2026-12-24-local-model-switch.md) |
-| Z6, operation | cost, tokens, latency, traces, with Z4 and Z5; four runs of 26 December call by call | executed notebook with data; outputs name origin and model | the four runs compare no routes | [notebook](notebooks/z6-change-analyst/README.md), [four runs](docs/evidence/2026-12-26-model-traces/README.md) |
+| Z6, operation | cost, tokens, latency, traces, with Z4 and Z5; four runs of 26 December call by call | executed notebook; outputs name origin and exact model | the four runs compare no routes | [notebook](notebooks/z6-change-analyst/README.md), [four runs](docs/evidence/2026-12-26-model-traces/README.md) |
 
 A few cases checked by one person (40 Z4 answers also by a second), no estimates for other questions; [ratings](docs/evidence/human-ratings.md) (German).
 
-**Not evaluated:** whether all 174 answers are complete and useful, or whether somebody without previous knowledge understands the main page or the excerpt it shows (the ratings belong to the whole answer on the product page); «Agent» and «Modell ordnet» beyond the prepared questions; another pair of editions; and, in the project work, the inherited base's field proposals and semantic search. All limits: [chapter 11](docs/architecture/11-risks-and-limits.md) and the [limitations of the commentary tool](tools/commentary_rag/README.md#limitations).
+**Not evaluated:** whether all 174 answers are complete and useful, or whether somebody without previous knowledge understands the main page or the excerpt it shows (the ratings belong to the whole answer on the product page); «Agent» and «Modell ordnet» beyond the prepared questions; another pair of editions; and, in the project work, the inherited base's field proposals and semantic search. All limits: [chapter 11](docs/architecture/11-risks-and-limits.md), [the tool's limitations](tools/commentary_rag/README.md#limitations).
 
 ## Tests
 
@@ -383,7 +383,7 @@ On Linux the browser needs `npx playwright install --with-deps chromium`. Result
 | `apps/tarifguard`, browser tests (Playwright), in four parts | 221 passed, 28 skipped |
 | the same database code against PostgreSQL 16 with pgvector | 130 passed, none skipped |
 
-The skipped Python tests need a PostgreSQL server; the skipped browser tests take screenshots or compare pixels with an original that GitHub does not hold. The folder on the university's server holds it: there the 27 pixel tests run, on the reference pictures' Mac, browser and processor only. CI also checks style, secrets and vulnerabilities; the `npm` ones that stay, and why: [`apps/tarifguard/SECURITY.md`](apps/tarifguard/SECURITY.md).
+Skipped: Python tests needing a PostgreSQL server, browser tests taking screenshots or comparing pixels with an original GitHub lacks. The university's folder holds it: there those 27 pixel tests run, on the reference pictures' Mac, browser and processor only. CI also checks style, secrets and vulnerabilities; the `npm` ones that stay, and why: [`apps/tarifguard/SECURITY.md`](apps/tarifguard/SECURITY.md).
 
 ## Documentation
 
