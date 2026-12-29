@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 638" width="960" height="638" role="img" aria-labelledby="t d"><title id="t">One of four judge models agrees closely enough with the author</title><desc id="d">Agreement on 20 answers, Cohen's kappa, required at least 0.6. Against the author: astra 0.69, carbon 0.41, jev 0.26, luna 0.13. Against a second person: astra 0.36, carbon 0.30. Planted errors accepted at least partly, allowed at most 20 percent: astra 2 of 20, carbon 0 of 17, jev 4 of 20, luna 4 of 20. Measured later, on 28 December 2026, with the same answers: gpt-6.3-astra, kappa 0.83, 0.69 and 0.69 in three passes, planted errors accepted 1, 2 and 1 times. Neither measure shows this: of five further answers that the author rated wrong, neither version of astra called one wrong.</desc><style>@font-face{font-family:"Inter";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"Inter";font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}@font-face{font-family:"JetBrains Mono";font-weight:400;src:url(data:font/woff2;base64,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) format("woff2")}text{font-family:"Inter",system-ui,sans-serif;font-weight:400}.m{font-family:"JetBrains Mono",ui-monospace,monospace}.b{font-weight:600}path{fill:none;stroke-linecap:round;stroke-linejoin:round}.ground{fill:#FFFFFF}.f-ground{fill:#FFFFFF}.s-ground{stroke:#FFFFFF}.ink{fill:#0C4A6E}.f-ink{fill:#0C4A6E}.s-ink{stroke:#0C4A6E}.text{fill:#475569}.f-text{fill:#475569}.s-text{stroke:#475569}.quiet{fill:#64748B}.f-quiet{fill:#64748B}.s-quiet{stroke:#64748B}.line{fill:#CBD5E1}.f-line{fill:#CBD5E1}.s-line{stroke:#CBD5E1}.hair{fill:#E2E8F0}.f-hair{fill:#E2E8F0}.s-hair{stroke:#E2E8F0}.fill{fill:#E6F4FD}.f-fill{fill:#E6F4FD}.s-fill{stroke:#E6F4FD}.half{fill:#BAE6FD}.f-half{fill:#BAE6FD}.s-half{stroke:#BAE6FD}.mark{fill:#0EA5E9}.f-mark{fill:#0EA5E9}.s-mark{stroke:#0EA5E9}</style><rect class="f-ground" width="960" height="638"/>
+<text class="ink b" x="40" y="60" font-size="26" letter-spacing="-0.4">One of four judge models agrees closely enough with the author</text>
+<text class="text" x="40" y="87" font-size="15">Measured against a second person, even that one misses the limit.</text>
+<text class="ink b" x="40" y="134" font-size="15">Agreement on 20 answers</text>
+<text class="text" x="40" y="154" font-size="13.5">Cohen's kappa: 0 is chance, 1 is the same every time</text>
+<text class="ink b" x="620" y="134" font-size="15">Planted errors let through</text>
+<text class="text" x="620" y="154" font-size="13.5">one error each, judged partly right</text>
+<path class="s-line" d="M170 221V469" stroke-width="1"/>
+<text class="quiet" x="170" y="486" font-size="13" text-anchor="middle">0</text>
+<path class="s-line" d="M560 221V469" stroke-width="1"/>
+<text class="quiet" x="560" y="486" font-size="13" text-anchor="middle">1</text>
+<path class="s-ink" d="M404.0 190V486" stroke-width="1.25"/>
+<text class="ink b" x="404" y="183" font-size="13" text-anchor="middle">required: 0.6</text>
+<path class="s-ink" d="M669.1 190V486" stroke-width="1.25"/>
+<text class="ink b" x="669.1" y="183" font-size="13" text-anchor="middle">allowed: 20 %</text>
+<text class="ink b" x="40" y="227" font-size="14.5">astra</text>
+<text class="quiet m" x="40" y="244" font-size="13">gpt-6.2-astra</text>
+<path class="s-line" d="M170 226H560" stroke-width="1"/>
+<path class="s-ink" d="M310.4 226H439.1" stroke-width="1.5"/>
+<circle class="f-ground s-ink" cx="310.4" cy="226" r="5.5" stroke-width="1.5"/>
+<text class="ink b" x="310.4" y="213" font-size="14" text-anchor="middle">0.36</text>
+<circle class="f-ink" cx="439.1" cy="226" r="6"/>
+<text class="ink b" x="439.1" y="213" font-size="14" text-anchor="middle">0.69</text>
+<rect class="f-ink" x="620" y="219" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="632.6" y="219" width="10" height="14" rx="2"/>
+<rect class="f-ground s-line" x="645.7" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="658.3" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="670.9" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="683.5" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="696.1" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="708.7" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="721.3" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="733.9" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="746.5" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="759.1" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="771.7" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="784.3" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="796.9" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="809.5" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="822.1" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="834.7" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="847.3" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="859.9" y="219.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<text class="ink m" x="882" y="231" font-size="13.5">2/20</text>
+<text class="ink b" x="40" y="283" font-size="14.5">carbon</text>
+<text class="quiet m" x="40" y="300" font-size="13">gemini-4-carbon</text>
+<path class="s-line" d="M170 282H560" stroke-width="1"/>
+<path class="s-ink" d="M287.0 282H329.9" stroke-width="1.5"/>
+<circle class="f-ground s-ink" cx="287" cy="282" r="5.5" stroke-width="1.5"/>
+<text class="ink" x="287" y="269" font-size="14" text-anchor="middle">0.30</text>
+<circle class="f-ink" cx="329.9" cy="282" r="6"/>
+<text class="ink" x="329.9" y="269" font-size="14" text-anchor="middle">0.41</text>
+<rect class="f-ground s-line" x="620.5" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="633.1" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="645.7" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="658.3" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="670.9" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="683.5" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="696.1" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="708.7" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="721.3" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="733.9" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="746.5" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="759.1" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="771.7" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="784.3" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="796.9" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="809.5" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="822.1" y="275.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<text class="ink m" x="882" y="287" font-size="13.5">0/17</text>
+<text class="ink b" x="40" y="339" font-size="14.5">jev</text>
+<text class="quiet m" x="40" y="356" font-size="13">jev-1.14.0</text>
+<path class="s-line" d="M170 338H560" stroke-width="1"/>
+<circle class="f-ink" cx="271.4" cy="338" r="6"/>
+<text class="ink" x="271.4" y="325" font-size="14" text-anchor="middle">0.26</text>
+<rect class="f-ink" x="620" y="331" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="632.6" y="331" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="645.2" y="331" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="657.8" y="331" width="10" height="14" rx="2"/>
+<rect class="f-ground s-line" x="670.9" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="683.5" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="696.1" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="708.7" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="721.3" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="733.9" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="746.5" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="759.1" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="771.7" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="784.3" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="796.9" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="809.5" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="822.1" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="834.7" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="847.3" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="859.9" y="331.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<text class="ink m" x="882" y="343" font-size="13.5">4/20</text>
+<text class="ink b" x="40" y="395" font-size="14.5">luna</text>
+<text class="quiet m" x="40" y="412" font-size="13">gpt-6-luna</text>
+<path class="s-line" d="M170 394H560" stroke-width="1"/>
+<circle class="f-ink" cx="220.7" cy="394" r="6"/>
+<text class="ink" x="220.7" y="381" font-size="14" text-anchor="middle">0.13</text>
+<rect class="f-ink" x="620" y="387" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="632.6" y="387" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="645.2" y="387" width="10" height="14" rx="2"/>
+<rect class="f-ink" x="657.8" y="387" width="10" height="14" rx="2"/>
+<rect class="f-ground s-line" x="670.9" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="683.5" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="696.1" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="708.7" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="721.3" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="733.9" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="746.5" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="759.1" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="771.7" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="784.3" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="796.9" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="809.5" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="822.1" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="834.7" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="847.3" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="859.9" y="387.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<text class="ink m" x="882" y="399" font-size="13.5">4/20</text>
+<path class="s-line" d="M40 427H920" stroke-width="1"/>
+<text class="ink b" x="40" y="465" font-size="14.5">measured later</text>
+<text class="quiet m" x="40" y="482" font-size="13">gpt-6.3-astra</text>
+<path class="s-line" d="M170 464H560" stroke-width="1"/>
+<path class="s-ink" d="M439.1 454V474" stroke-width="1.25"/>
+<path class="s-ink" d="M439.1 454V474" stroke-width="1.25"/>
+<circle class="f-ink" cx="493.7" cy="464" r="6"/>
+<text class="ink" x="493.7" y="450" font-size="14" text-anchor="middle">0.83</text>
+<rect class="f-ink" x="620" y="457" width="10" height="14" rx="2"/>
+<rect class="f-ground s-line" x="633.1" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="645.7" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="658.3" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="670.9" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="683.5" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="696.1" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="708.7" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="721.3" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="733.9" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="746.5" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="759.1" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="771.7" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="784.3" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="796.9" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="809.5" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="822.1" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="834.7" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="847.3" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<rect class="f-ground s-line" x="859.9" y="457.5" width="9" height="13" rx="1.6" stroke-width="1"/>
+<text class="ink m" x="882" y="469" font-size="13.5">1/20</text>
+<circle class="f-ink" cx="46" cy="511" r="6"/>
+<text class="text" x="60" y="516" font-size="13.5">against the author</text>
+<circle class="f-ground s-ink" cx="196" cy="511" r="5.5" stroke-width="1.5"/>
+<text class="text" x="210" y="516" font-size="13.5">against a second person with tariff experience (astra and carbon only)</text>
+<path class="s-ink" d="M680.6 503V519" stroke-width="1.25"/>
+<text class="text" x="689.552" y="516" font-size="13.5">passes 2 and 3</text>
+<text class="quiet" x="40" y="552" font-size="13">20 answers to 20 frozen questions. The author builds the system. The two people agree on 14 of 20, kappa 0.45. No judge called a planted</text>
+<text class="quiet" x="40" y="571" font-size="13">error fully right. carbon gave no verdict on three. jev asked for a review of one more, counted as well it is 5/20. 11 and 26 December 2026.</text>
+<text class="quiet" x="40" y="590" font-size="13">gpt-6.3-astra judged them on 28 December 2026, with the four values known. Three passes: 0.83, 0.69, 0.69, errors let through: 1, 2, 1.</text>
+<text class="ink" x="40" y="613" font-size="13.5">Neither measure shows this: of five further answers that the author rated wrong, neither version of astra called one wrong.</text>
+</svg>

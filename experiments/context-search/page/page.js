@@ -319,7 +319,7 @@ const OTHERS = {
 /** How many of the questions count, and that the rule came first. */
 function counting({ tasks, counted: valid }) {
   const struck = tasks - valid;
-  return `Die Regel stand fest, bevor die Fragen da waren. Von ${tasks} Fragen zählen ${valid}` + (struck ? `, ${struck === 1 ? "eine wurde" : `${struck} wurden`} gestrichen.` : ".");
+  return `Die Regel stand fest, bevor die Fragen ins Programm kamen. Von ${tasks} Fragen zählen ${valid}` + (struck ? `, ${struck === 1 ? "eine wurde" : `${struck} wurden`} gestrichen.` : ".");
 }
 
 function rule(sheet) {

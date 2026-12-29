@@ -284,3 +284,4 @@ python3 docs/evidence/2026-12-26-model-traces/scripts/run.py local-warm comparis
 
 Für die Claude-Route heisst der Ordner der API `claude/runs`, dazu kommen `TARIFHUB_ANALYST_PROVIDER=claude` und `TARIFHUB_ANALYST_LIMIT_USD=25`. Die Läufe heissen
 `claude-agent agent` und `claude-comparison comparison`. `scripts/reduce.py` macht aus dem privaten Ordner die Dateien unter `runs/` und ersetzt dabei die vorhandenen.
+Seit dem 28. Dezember 2026 liegt die Produktseite unter `/change-analyst/alle-aenderungen`. `run.py` gibt dem Treiber für `agent` seither diese Adresse, der Treiber selbst ist unverändert.

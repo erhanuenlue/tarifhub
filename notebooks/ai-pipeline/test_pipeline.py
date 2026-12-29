@@ -17,6 +17,7 @@ import json
 import os
 import re
 import shlex
+import shutil
 import socket
 import sqlite3
 import subprocess
@@ -336,6 +337,12 @@ def test_both_stored_runs_say_why(shown):
     assert all("kein Schlüssel" in why for why in _column(shown, "Nicht jetzt gerechnet, denn"))
 
 
+def test_no_model_is_said_to_answer_when_the_search_model_is_missing(shown):
+    p.STATE.machine = machine(e5=False, keys={"ANTHROPIC_API_KEY": False, "OPENAI_API_KEY": False})
+    p.show_two_runs()  # the local model is there, but step 6 cannot run
+    assert _column(shown, "Nicht jetzt gerechnet, denn") == ["das Suchmodell fehlt", "das Suchmodell fehlt"]
+
+
 def test_a_lost_attempt_and_a_refused_search_are_no_part_of_the_draft(shown):
     six = p.stored("6")
     six.data |= {"versuche": 2, "suchen": [
@@ -357,7 +364,38 @@ def test_no_paid_run_is_announced_when_the_steps_come_from_store(shown):
 def test_who_imported_names_only_what_has_just_worked():
     assert p.who_imported(["intfloat/x", p.READER_MODEL]) == "Code, das Suchmodell und das kleine lokale Sprachmodell"
     assert p.who_imported(["intfloat/x"]) == p.STEPS["4"][1]
-    assert "schon da" in p.who_imported([])
+    # nothing new, or no Ollama: the sentence below the tables says which of the two
+    assert p.who_imported([]) == "Code; ein KI-Modell trug diesmal nichts bei"
+
+
+@pytest.mark.parametrize(("later", "said"), [([], ("fünfzehn", "acht")), ([*p._LATER], ("sechzehn", "neun"))])
+def test_step_4_knows_the_tables_with_and_without_the_one_that_came_later(later, said, tmp_path, monkeypatch, shown):
+    """The index got a table after the stored run: step 4 counts both states, and a table nobody described stays an error."""
+    columns = {name: list(dict.fromkeys([*what[2], "id", "code", "edition", "locator", "indexed_sha256"])) for name, what in p.SAMPLES.items()}
+    row = {"tariff_code": "1368", "version": 2, "code": "1368.00", "edition": "2026-07-01", "locator": p._SHOWN_PASSAGE}
+
+    def write(file: str, names: list[str]) -> None:
+        with contextlib.closing(sqlite3.connect(tmp_path / file)) as db:
+            for name in names:
+                own = columns.get(name, ["id"])
+                db.execute(f'CREATE TABLE "{name}" ({", ".join(own)})')
+                db.execute(f'INSERT INTO "{name}" VALUES ({", ".join("?" * len(own))})', [row.get(c, "1") for c in own])
+            db.commit()
+
+    monkeypatch.setattr(p.STATE, "folder", tmp_path)
+    monkeypatch.setattr(p, "png", lambda data, width, words: shown.append(words))
+    write("al.db", ["tariff", "audit_log"])
+    write("store.db", [n for n in (*p.SAMPLES, *p.OTHERS, *later) if n not in ("tariff", "audit_log")])
+    counts, rows = p.sample_rows()
+    assert set(rows) == {*p.SAMPLES} and set(counts) == {*p.SAMPLES, *p.OTHERS, *later}
+    four = p.stored("4")
+    four.data |= {"anzahl": counts, "zeilen": rows}
+    four.show()
+    assert f"mit {said[0]} Tabellen" in shown[0] and any(f"Die übrigen {said[1]} Tabellen" in text for text in shown)
+    assert all(any(name in text for text in shown) for name in later)
+    write("store.db", ["unbekannt"])
+    with pytest.raises(p.Failed, match="andere Tabellen als beschrieben"):
+        p.sample_rows()
 
 
 def test_a_named_folder_is_never_written_to_itself(tmp_path, monkeypatch):
@@ -402,7 +440,80 @@ def test_the_guard_reads_a_sentence_of_the_commentary_as_the_bags_only_outside_t
     assert ausfuehren.leaks("x Ein eigener, falscher Satz des Modells. x", tmp_path, shows_commentary=True)
 
 
+@pytest.mark.parametrize(("cell", "stored"), [("passagen", True), ("entwurf", False), ("zwei-laeufe", False)])
+def test_the_guard_reads_every_cell_of_the_notebook_by_what_it_shows(cell, stored, tmp_path, monkeypatch):
+    """The checks withheld a sentence the model had copied from the commentary: step 2 may show it, a model's step not."""
+    import ausfuehren  # noqa: PLC0415
+
+    said, run = "Ein Satz, den der Kommentar des BAG genau so enthält.", tmp_path / "lauf"
+    (run / "runs").mkdir(parents=True)
+    record = {"answer": {"claims": [{"text": said}]}, "shown": {"answer": {"claims": []}}}
+    (run / "runs/ca-1.json").write_text(json.dumps(record), encoding="utf-8")
+    with contextlib.closing(sqlite3.connect(run / "store.db")) as db:
+        db.execute("CREATE TABLE analyst_index_v3_passage (text TEXT)")
+        db.execute("INSERT INTO analyst_index_v3_passage VALUES (?)", (said,))
+        db.commit()
+    shutil.copytree(p.STORE, run / "ergebnisse")
+    notebook = ausfuehren.nbformat.read(HERE / "TarifHub_AI_Pipeline.ipynb", as_version=4)
+    shows = next(c for c in notebook.cells if c["id"] == cell)
+    shows.outputs.append(ausfuehren.nbformat.v4.new_output("display_data", {"text/html": f"<p>{said}</p>"}))
+    monkeypatch.setattr(ausfuehren, "NOTEBOOK", tmp_path / "neu.ipynb")
+    monkeypatch.setattr(p, "STORE", tmp_path / "gespeichert")
+    found = ausfuehren.store(notebook, run, local=False)
+    assert found == ([] if stored else [f"neu.ipynb, Zelle {cell}: der Wortlaut einer zurückgehaltenen Aussage"])
+    assert (tmp_path / "neu.ipynb").is_file() is stored
+
+
 # --- what is stored ------------------------------------------------------------------------------------
+
+# Corrections of pipeline.py after the stored runs of 28 December 2026, now and then: two sentences for rare cases that
+# did not occur in them, the type every output goes out as, and the table the index got later. The tests below hold that
+# nothing else changed and that the notebook shows exactly what this code makes of the stored steps. The next stored run
+# empties this table.
+CORRECTED_SINCE = (
+    ('"Code; ein KI-Modell trug diesmal nichts bei"', '"Code; Vektoren und Lesungen waren schon da"'),
+    (
+        '''    if (why := blocked("6")) is None and chosen not in (None, way):
+        why = "in diesem Lauf antwortet das andere Modell"
+    why = why or (six.reason if six else None) or "die Schritte 6 bis 8 liefen in diesem Kernel nicht als ein Lauf"
+''',
+        '''    if chosen not in (None, way):
+        why = "in diesem Lauf antwortet das andere Modell"
+    else:
+        why = blocked("6") or (six.reason if six else None) or "die Schritte 6 bis 8 liefen in diesem Kernel nicht als ein Lauf"
+''',
+    ),
+    (
+        '''    """One output: HTML and its text. The HTML goes out as Markdown, which may hold it, because GitLab puts text/html
+    into a box of 150 pixels and cuts a longer table off. In one line, so that an empty line does not end the block."""
+    from IPython.display import display  # noqa: PLC0415 - the tests read the helpers without a kernel
+
+    display({"text/markdown": markup.replace("\\n", "&#10;"), "text/plain": plain}, raw=True)
+''',
+        '''    """One output: HTML and its text."""
+    from IPython.display import display  # noqa: PLC0415 - the tests read the helpers without a kernel
+
+    display({"text/html": markup, "text/plain": plain}, raw=True)
+''',
+    ),
+    (
+        '''# Came to the product after the stored run of 28 December 2026, which therefore has fifteen tables and not sixteen.
+_LATER = {f"{_INDEX}stated_date": "jedes Datum, das je für ein Dokument angegeben wurde"}
+''',
+        "",
+    ),
+    ("    if set(counts) - {*_LATER} != {*SAMPLES, *OTHERS}:\n", "    if set(counts) != {*SAMPLES, *OTHERS}:\n"),
+    (
+        '''    others = OTHERS | {name: what for name, what in _LATER.items() if name in counts}
+    all_of_them, rest = ("sechzehn", "neun") if len(others) > len(OTHERS) else ("fünfzehn", "acht")
+    drawing("datenmodell", f"Das Datenmodell: zwei SQLite-Dateien mit {all_of_them} Tabellen;''',
+        '''    drawing("datenmodell", "Das Datenmodell: zwei SQLite-Dateien mit fünfzehn Tabellen;''',
+    ),
+    (
+        '''for name, what in others.items()], ("Tabelle", "Wozu", "Zeilen"), f"Die übrigen {rest} Tabellen")''',
+        '''for name, what in OTHERS.items()], ("Tabelle", "Wozu", "Zeilen"), "Die übrigen acht Tabellen")''',
+    ),
+)
 
 
 def test_every_step_is_stored_with_its_origin():
@@ -416,13 +527,52 @@ def test_every_step_is_stored_with_its_origin():
         assert origin["versionen"]["pdftotext"] == p.PDFTOTEXT_VERSION, name
 
 
-def test_the_stored_outputs_and_the_notebook_come_from_this_code():
+def test_the_stored_outputs_and_the_notebook_come_from_this_code(tmp_path, monkeypatch):
     """An output made by other code than the one beside it would be a claim nobody can check."""
+    source = Path(p.__file__).read_text(encoding="utf-8")
+    for now, then in CORRECTED_SINCE:
+        assert source.count(now) == 1
+        source = source.replace(now, then)
+    (tmp_path / "pipeline.py").write_text(source, encoding="utf-8", newline="\n")
+    monkeypatch.setattr(p, "__file__", str(tmp_path / "pipeline.py"))
     assert {r["herkunft"]["code_sha256"] for r in STORED.values()} == {p.code_sha256()}
     claude = {r["herkunft"]["notebook_lauf"] for n, r in STORED.items() if "-lokal" not in n}
     assert len(claude) == 1  # one run made all of them, and it is the committed notebook's
     outputs = json.dumps([c["outputs"] for c in CODE], ensure_ascii=False)
     assert claude.pop() in outputs
+
+
+def _without_the_moment(label: dict[str, str]) -> dict[str, str]:
+    """A label without its time, system and run ID, which are those of the process that made it."""
+    moment = r"\d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr \(UTC[+-]\d\d:\d\d\) · [^·<\n]+?(?= · )"
+    return {kind: re.sub(r"Lauf-ID: [\w-]+", "Lauf-ID", re.sub(moment, "Zeit · System", text)) for kind, text in label.items()}
+
+
+def test_the_notebook_shows_exactly_what_this_code_makes_of_the_stored_steps(monkeypatch):
+    """Every label, table, text and picture, byte for byte, in the state of the author's kernel."""
+    import IPython.display  # noqa: PLC0415
+
+    made: list[dict] = []
+    monkeypatch.setattr(IPython.display, "display", lambda data, **_: made.append(data))
+    p.STATE.results = {k: p.Result(k, True, p.stored(k).origin, p.stored(k).data) for k in p.STEPS}
+    compared = []
+    for cell in CODE:
+        made.clear()
+        saved = [{kind: "".join(text) for kind, text in o["data"].items()} for o in cell["outputs"]]
+        if step := re.search(r'\bp\.step\("(\w+)"', "".join(cell["source"])):
+            p.label(p.STATE.results[step[1]])
+            p.STATE.results[step[1]].show()
+        elif cell["id"] == "zwei-laeufe":
+            p.show_two_runs()
+            made[0], saved[0] = _without_the_moment(made[0]), _without_the_moment(saved[0])
+        else:  # the start and the end say what this very process sees
+            assert not any("text/html" in s for s in saved), cell["id"]
+            continue
+        assert made == saved, cell["id"]
+        compared.append(cell["id"])
+    assert len(compared) == len(p.STEPS) + 1
+    four = STORED["schritt-04.json"]["daten"]
+    assert p.who_imported(four["lauf"]["modell"]) == four["wer"]
 
 
 @pytest.mark.parametrize("name", sorted(STORED))
@@ -495,7 +645,7 @@ def test_the_first_paragraph_names_the_day_and_the_system_of_that_run():
 
 
 def test_nothing_private_and_no_forbidden_sign():
-    files = [HERE / "README.md", HERE / "TarifHub_AI_Pipeline.ipynb", *p.STORE.glob("*.json"), *HERE.glob("*.py"), *p.PICTURES.glob("*.html")]
+    files = [HERE / "README.md", HERE / "TarifHub_AI_Pipeline.ipynb", *p.STORE.glob("*.json"), *HERE.glob("*.py"), *p.PICTURES.glob("*.svg")]
     for file in files:
         written = html.unescape(file.read_text(encoding="utf-8"))
         assert not re.search(r"sk-(?:ant|proj)-[A-Za-z0-9]", written), file.name

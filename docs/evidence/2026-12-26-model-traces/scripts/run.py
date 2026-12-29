@@ -20,6 +20,7 @@ REPO = Path(__file__).resolve().parents[4]
 EVIDENCE = REPO / "docs" / "evidence"
 CODES = ("4700.00", "1368.00")
 OLLAMA = "http://127.0.0.1:11434"
+PRODUCT_PAGE = "/change-analyst/alle-aenderungen#"  # moved here on 28 December 2026; the driver writes the old path behind it
 
 
 def get(url: str) -> object:
@@ -41,7 +42,7 @@ def main(name: str, way: str, console: str, private: Path) -> None:
     route = name.partition("-")[0]
     if way == "agent":
         found = get(f"{console}/api/analyst/comparisons")[0]["comparison_key"]
-        command = ["node", str(EVIDENCE / "2026-12-24-local-model-switch/scripts/product-page.cjs"), console, str(out), "pair-a", "agent", "fest", found, name]
+        command = ["node", str(EVIDENCE / "2026-12-24-local-model-switch/scripts/product-page.cjs"), console + PRODUCT_PAGE, str(out), "pair-a", "agent", "fest", found, name]
     else:
         driver = EVIDENCE / "2026-12-20-agent-live/scripts/live/comparison-page.cjs"
         command = ["node", str(driver), console, str(out), str(private / route / "runs"), name, *CODES]

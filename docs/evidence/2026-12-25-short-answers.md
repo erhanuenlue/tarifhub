@@ -162,8 +162,12 @@ python3 docs/evidence/human-ratings/recount.py
 The comparison with the day before needs both recordings of commit `cb954a80` as well: `ask_all.py` of the folder of 24 December and `page_text.mjs` against a built console of that commit.
 
 ```bash
-(cd apps/tarifguard && node ../../$N/scripts/page_text.mjs http://127.0.0.1:3000 ../../.scratch/page.json)
+(cd apps/tarifguard && node ../../$N/scripts/page_text.mjs "http://127.0.0.1:3000/change-analyst/alle-aenderungen#" ../../.scratch/page.json)
 python3 $N/scripts/display.py .scratch/before/answers.json .scratch/before/page.json .scratch/answers.json .scratch/page.json
 scripts/analyst python $N/scripts/unchanged_answers.py capture .scratch/after
 scripts/analyst python $N/scripts/unchanged_answers.py compare .scratch/before/ten .scratch/after
 ```
+
+*Since 28 December 2026* the product page stands at `/change-analyst/alle-aenderungen`, and `/change-analyst` is the main page. `page_text.mjs` is
+unchanged: it writes `/change-analyst` behind the address it is given. With the sign `#` at the end of the address the browser opens the product page and
+leaves the rest aside. For a console of a commit before that day, such as `cb954a80`, the address is `http://127.0.0.1:3000`.

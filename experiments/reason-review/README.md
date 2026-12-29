@@ -71,6 +71,20 @@ The first two refuse to send anything of an untouched section while a frozen fil
 judgement is missing or the tree is dirty.
 The last one needs no model: it recounts every number from the stored answers.
 
+On `main`, and in any copy without the history of pull request #292, the first two commands always refuse. The pull request landed as one
+commit, and the lock checks that the judgement and the repaired call each came in by a commit of its own. To repeat the measurement, use
+the history of the pull request in a clone from GitHub. Move the stored answers away first, because a stored answer is never asked for again:
+
+```bash
+git fetch origin refs/pull/292/head
+git worktree add --detach ../tarifhub-292 FETCH_HEAD
+cd ../tarifhub-292/experiments/reason-review
+mkdir ../../../answers-292
+mv ../../docs/evidence/2026-12-28-reason-review/answers/*.jsonl ../../../answers-292/
+uv sync --frozen
+uv run --no-sync python -m reason_review.runner S
+```
+
 ## What is where
 
 | Path | What it is |

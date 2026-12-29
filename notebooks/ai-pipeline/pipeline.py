@@ -703,10 +703,11 @@ class ByModel(str):
 
 
 def emit(markup: str, plain: str) -> None:
-    """One output: HTML and its text."""
+    """One output: HTML and its text. The HTML goes out as Markdown, which may hold it, because GitLab puts text/html
+    into a box of 150 pixels and cuts a longer table off. In one line, so that an empty line does not end the block."""
     from IPython.display import display  # noqa: PLC0415 - the tests read the helpers without a kernel
 
-    display({"text/html": markup, "text/plain": plain}, raw=True)
+    display({"text/markdown": markup.replace("\n", "&#10;"), "text/plain": plain}, raw=True)
 
 
 def when(stamp: str) -> str:
@@ -843,13 +844,15 @@ OTHERS = {
     f"{_INDEX}revision_passage": "welche Passagen zu einem Stand gehören",
     f"{_INDEX}pointer": "welcher Stand gerade gilt",
 }
+# Came to the product after the stored run of 28 December 2026, which therefore has fifteen tables and not sixteen.
+_LATER = {f"{_INDEX}stated_date": "jedes Datum, das je für ein Dokument angegeben wurde"}
 
 
 def who_imported(models: Sequence[str]) -> str:
     """Who worked in step 4, from the models the import has just used."""
     small = "das kleine lokale Sprachmodell"
     names = ["Code", *(small if m == READER_MODEL else "das Suchmodell" for m in models)]
-    return " und ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else "Code; Vektoren und Lesungen waren schon da"
+    return " und ".join([", ".join(names[:-1]), names[-1]]) if len(names) > 1 else "Code; ein KI-Modell trug diesmal nichts bei"
 
 
 def sample_rows() -> tuple[dict, dict]:
@@ -864,7 +867,7 @@ def sample_rows() -> tuple[dict, dict]:
                     _, where, columns = SAMPLES[name]
                     row = db.execute(f'SELECT {", ".join(columns)} FROM "{name}" WHERE {where} LIMIT 1').fetchone()
                     rows[name] = {c: _shortened(v) for c, v in zip(columns, row, strict=True)}
-    if set(counts) != {*SAMPLES, *OTHERS}:
+    if set(counts) - {*_LATER} != {*SAMPLES, *OTHERS}:
         raise Failed("die beiden Dateien haben andere Tabellen als beschrieben")
     return counts, rows
 
@@ -925,13 +928,15 @@ def _view_vectors(result: Result) -> None:
 
 def _view_index(result: Result) -> None:
     data, counts, reader = result.data, result.data["anzahl"], result.data["leser"]
-    drawing("datenmodell", "Das Datenmodell: zwei SQLite-Dateien mit fünfzehn Tabellen; sieben davon stehen unten mit einer echten Zeile.")
+    others = OTHERS | {name: what for name, what in _LATER.items() if name in counts}
+    all_of_them, rest = ("sechzehn", "neun") if len(others) > len(OTHERS) else ("fünfzehn", "acht")
+    drawing("datenmodell", f"Das Datenmodell: zwei SQLite-Dateien mit {all_of_them} Tabellen; sieben davon stehen unten mit einer echten Zeile.")
     table(
         [(name, counts[name], SAMPLES[name][0], "\n".join(f"{c}: {v}" for c, v in data["zeilen"][name].items())) for name in SAMPLES],
         ("Tabelle", "Zeilen", "Was sie enthält", "Eine echte Zeile, gekürzt"),
         "Der Weg eines Tarifwerts und einer Passage",
     )
-    table([(name, what, counts[name]) for name, what in OTHERS.items()], ("Tabelle", "Wozu", "Zeilen"), "Die übrigen acht Tabellen")
+    table([(name, what, counts[name]) for name, what in others.items()], ("Tabelle", "Wozu", "Zeilen"), f"Die übrigen {rest} Tabellen")
     read = []
     if reader["eben"]:
         read.append(f"Das kleine lokale Modell {reader['modell']} hat eben {reader['eben']} von {reader['abschnitte']} Abschnitten gelesen.")
@@ -1232,8 +1237,7 @@ def _one_run(way: str) -> dict[str, Result]:
     if (now := _one_run_now(way)) is not None:
         return now
     chosen, six = route()[0], STATE.results.get("6")
-    if chosen not in (None, way):
+    if (why := blocked("6")) is None and chosen not in (None, way):
         why = "in diesem Lauf antwortet das andere Modell"
-    else:
-        why = blocked("6") or (six.reason if six else None) or "die Schritte 6 bis 8 liefen in diesem Kernel nicht als ein Lauf"
+    why = why or (six.reason if six else None) or "die Schritte 6 bis 8 liefen in diesem Kernel nicht als ein Lauf"
     return {k: stored(k, way, why) for k in MODEL_STEPS}
