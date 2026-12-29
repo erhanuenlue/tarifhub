@@ -207,14 +207,14 @@ def bare(lines: list[str]) -> list[str]:
     return [re.sub(r"\s+", "", line) for line in lines]
 
 
-def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
-    """Every (first, last) line where the quote stands. A quote of one line is a substring; one of several lines
-    is an excerpt: whole lines without regard to white space, `…` for lines left out."""
+def stretches(lines: list[str], quote: str) -> list[list[tuple[int, int]]]:
+    """Every place where the quote stands, as the (first, last) line of each of its parts. A quote of one line is a
+    substring; one of several lines is an excerpt: whole lines without regard to white space, `…` for lines left out."""
     if "\n" not in quote:
         # a number at an edge of the quote has to begin or end there in the source too: 521 is not a part of 5210
         edge = r"(?<!\d)(?<!\d[.,:])" if quote[:1].isdigit() else ""
         whole = re.compile(edge + re.escape(quote) + (r"(?!\d)(?![.,:]\d)" if quote[-1:].isdigit() else ""))
-        return [(n, n) for n, line in enumerate(lines, 1) if whole.search(line)]
+        return [[(n, n)] for n, line in enumerate(lines, 1) if whole.search(line)]
     chunks: list[list[str]] = [[]]
     for line in quote.split("\n"):
         if line.strip().strip("# ") == CUT:
@@ -226,13 +226,32 @@ def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
         if have[start : start + len(wanted[0])] != wanted[0]:
             continue
         at = start + len(wanted[0])
+        parts = [(start + 1, at)]
         for chunk in wanted[1:]:
-            at = next((i + len(chunk) for i in range(at, len(have)) if have[i : i + len(chunk)] == chunk), -1)
-            if at < 0:
+            begin = next((i for i in range(at, len(have)) if have[i : i + len(chunk)] == chunk), -1)
+            if begin < 0:
                 break
+            at = begin + len(chunk)
+            parts.append((begin + 1, at))
         else:
-            found.append((start + 1, at))
+            found.append(parts)
     return found
+
+
+def places(lines: list[str], quote: str) -> list[tuple[int, int]]:
+    """Every (first, last) line where the quote stands."""
+    return [(parts[0][0], parts[-1][1]) for parts in stretches(lines, quote)]
+
+
+def line_names(root: Path, source: dict) -> str:
+    """«Zeile 3», «Zeilen 1 bis 4» or, where the excerpt leaves lines out, every part: «Zeilen 1 und 3 bis 4».
+    A quote that no longer stands there keeps the two numbers of the ledger; check_sources reports it."""
+    path, span = root / source["path"], (source["line"], source.get("end", source["line"]))
+    lines = path.read_text(encoding="utf-8").split("\n") if path.is_file() else []
+    parts = next((p for p in stretches(lines, source["quote"]) if (p[0][0], p[-1][1]) == span), [span])
+    *first, last = [f"{a}" if a == b else f"{a} bis {b}" for a, b in parts]
+    word = "Zeile" if not first and parts[0][0] == parts[0][1] else "Zeilen"
+    return f"{word} {', '.join(first) + ' und ' if first else ''}{last}"
 
 
 def where(source: dict) -> str:
@@ -717,8 +736,7 @@ def generated(root: Path, name: str, slide: dict, ledger: dict) -> str:
         return dots_svg(entry, next(g for g in slide["dots"] if g["entry"] == name[7:]))
     if name.startswith("code:"):
         source = next(e for e in ledger["entries"] if e["id"] == name[5:])["sources"][0]
-        return html.escape(f"{source['path']}, Zeilen {source['line']} bis {source.get('end', source['line'])}".replace(
-            f", Zeilen {source['line']} bis {source['line']}", f", Zeile {source['line']}"))
+        return html.escape(f"{source['path']}, {line_names(root, source)}")
     raise SystemExit(f"folien.html: unknown generated part {name}")
 
 

@@ -22,7 +22,7 @@ Das gehört nicht zu den 11:45.
 ### Am Abend davor
 
 1. Starte den Mac neu.
-2. Starte die API für den Weg mit Claude, im Ordner des Repositorys:
+2. Ist die Demo auf diesem Mac schon eingerichtet, starte sie wie gewohnt und mach bei 5 weiter. Sonst starte die API für den Weg mit Claude, im Ordner des Repositorys:
 
    ```bash
    TARIFHUB_ANALYST_BOOKS="$(mktemp -d)" TARIFHUB_ANALYST_PROVIDER=claude TARIFHUB_ANALYST_LIMIT_USD=25 scripts/analyst --env-file .env start
@@ -146,19 +146,19 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** links die Punkte, dann die drei offenen, dann «Die Fragen waren leicht», dann rechts die drei Reihen von oben nach unten, zuletzt unten rechts «kein Vorteil gezeigt».
 
-> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half der Suche bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Mit zehn festen Stellen lagen dem Modell elf vor, mit dem Agenten alle 13, bei höchstens gleich vielen Stellen. Zwei grössere Messungen, mit 19 und mit 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was die Frage verlangt und was davon noch fehlt. Und an der Antwort, die Code baut, änderte ein nur suchender Agent in 36 von 36 Läufen nichts, er war langsamer. Darum bleibt dort die einfache Suche.
+> Funktioniert das auch? Was die Suche nicht findet, kann kein Modell belegen. Zu 76 Fragen habe ich vorher die Belegsätze markiert. Bei 73 standen alle unter den ersten fünf Treffern. Die Fragen waren aber leicht. Für schwierigere, über neun Kommentare, gibt es einen Versuch neben dem Produkt: Ein Modell schreibt zu jeder Stelle, wovon sie handelt. Das half der Suche bei 25 von 59 Fragen, bei 7 schadete es. Und der Agent? Vier andere Fragen brauchten zusammen 13 Belege. Mit zehn festen Stellen lagen dem Modell elf vor, mit dem Agenten alle 13, bei höchstens gleich vielen Stellen. Zwei grössere Messungen, mit 19 und 20 Fragen, zeigten aber keinen Vorteil. Bei den 19 auch nicht mit einem erweiterten Agenten, der zuerst aufschreibt, was die Frage verlangt und was fehlt. An der Antwort, die Code baut, änderte ein Agent, der nur sucht, in 36 von 36 Läufen nichts, er war langsamer. Darum ist bei den 174 Änderungen die einfache Suche voreingestellt.
 
 ## Folie 8 · 8:10 bis 9:15 · Die Prüfmodelle
 
 **Zeigen:** links die vier Zeilen und die Linie «verlangt: 0.6», dann den Punkt von astra rechts der Linie, dann unten den fetten Satz zu den fünf falschen, dann die Zeile der neueren Version, dann rechts die 14 von 20, zuletzt die offenen Punkte links der Linie.
 
-> Kann ein Modell die Antworten prüfen? Claude hatte 20 Fragen je dreimal beantwortet, noch ohne Prüfung danach. 40 davon beurteilte ich: 29 waren richtig und belegt, 6 hatten Lücken, 5 waren falsch oder irreführend. An den ersten 20 habe ich vier Prüfmodelle gemessen. Nur eines urteilte ähnlich genug wie ich. Die fünf falschen waren nicht darunter, und ihnen allen gab es ein «ja». Auch seine neuere Version, nachgemessen bei bekannten Ergebnissen, nannte keine davon falsch. Es sind nur fünf Antworten, aber ein Prüfmodell allein reicht nicht. Eine Fachperson mit Tariferfahrung hat die ersten 20 blind beurteilt, bei 14 gleich wie ich, sonst strenger. Gemessen an ihr genügt keine der beiden Versionen. 20 Fragen sind wenig, es sind Fallstudien. Geplant waren 30, aber nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen.
+> Kann ein Modell ganze Antworten prüfen? Claude hatte 20 Fragen je dreimal beantwortet, noch ohne Prüfung danach. 40 davon beurteilte ich: 29 waren richtig und belegt, 6 hatten Lücken, 5 waren falsch oder irreführend. An den ersten 20 habe ich vier Prüfmodelle gemessen. Nur eines urteilte ähnlich genug wie ich. Die fünf falschen waren nicht darunter, und ihnen allen gab es ein «ja». Auch seine neuere Version nannte keine davon falsch. Es sind nur fünf Antworten, aber ein Prüfmodell allein reicht nicht. Eine Fachperson mit Tariferfahrung hat die ersten 20 blind beurteilt, bei 14 gleich wie ich, sonst strenger. Gemessen an ihr genügt keine der beiden Versionen. 20 Fragen sind wenig, es sind Fallstudien. Geplant waren 30, aber nur fünf Themen hatte noch kein aufgezeichneter Lauf gesehen.
 
 ## Folie 9 · 9:15 bis 10:05 · Was beim Nutzer ankommt
 
 **Zeigen:** links die 35 und die zwei Gruppen von Kästchen, dann rechts die Runden von oben nach unten.
 
-> Und was kommt beim Nutzer an? Hier ist die Zahl von vorhin. Früher schrieb ein Modell die Antwort. Von 71 Aussagen aus sechs Auswahlen waren 35 nicht voll belegt, trotz aller Prüfungen. Meist blieb der Bezug zur gefragten Position offen. Heute baut Code die Antwort. Eine Stichprobe ganzer Antworten habe ich am Original beurteilt, in drei Runden: Ist sie korrekt, vollständig und brauchbar? In der ersten hatte ich an acht von 20 etwas auszusetzen, eine davon war irreführend. In der zweiten fehlten bei zehn Antworten zwei Sätze. Nach der Korrektur fand ich bei diesen zehn keine Lücke mehr. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
+> Was kommt beim Nutzer an? Hier ist die Zahl von vorhin. Früher galt der Entwurf als Antwort. Von 71 Aussagen aus sechs Auswahlen waren 35 nicht voll belegt, trotz aller Prüfungen. Meist blieb der Bezug zur gefragten Position offen. Heute baut Code die Antwort. Eine Stichprobe ganzer Antworten beurteilte ich am Original, in drei Runden: korrekt, vollständig, brauchbar? In der ersten hatte ich an acht von 20 etwas auszusetzen, eine war irreführend. In der zweiten fehlten bei zehn Antworten zwei Sätze. Nach der Korrektur fand ich dort keine Lücke mehr. Die Auswahl war bewusst, über alle 174 sagt sie nichts.
 
 ## Folie 10 · 10:05 bis 10:40 · LoRA
 
@@ -166,13 +166,13 @@ Wurde nichts zurückgehalten, fällt der letzte Satz weg.
 
 **Zeigen:** oben die Regel, dann die Reihen von Modell 2 und 3, links vor und rechts nach der Korrektur, dann die leere Reihe von Modell 1, zuletzt unten den Satz zum Produkt.
 
-> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere? Zwei von drei Modellen fanden danach deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
+> Ein getrenntes Experiment, neben dem Produkt: Ein kleines Modell bekam ein Nachtraining, LoRA genannt, damit es Änderungen aus dem Kommentar herausliest. Hilft es, wenn ich die Trainingsdaten von Hand korrigiere und neu trainiere? Zwei von drei Modellen fanden danach deutlich mehr, eines fand gar keine mehr. Meine vorher festgelegte Regel verlangt einen Gewinn bei allen dreien, darum ist das Ergebnis nicht entscheidbar. Das Produkt verwendet kein nachtrainiertes Modell.
 
 ## Folie 11 · 10:40 bis 11:35 · Was schwierig war, was bleibt
 
 **Zeigen:** die vier Spalten von links nach rechts: «Schwierig» beim ersten Satz, «Gelernt» bei «zuerst die Eingabe», «Grenze» bei «Das Urteil hängt von der Person ab», «Versuch» bei «In einem Versuch neben dem Produkt».
 
-> Kann KI also amtliche PDFs erklären, ohne etwas zu erfinden? Allein nicht: Modelle schrieben mehr, als belegt war, und auch Prüfer muss man prüfen. Darum baut Code die gültige Antwort, aus amtlichen Werten und freigegebenen Sätzen. Gelernt habe ich: zuerst die Eingabe ansehen, dann das Modell wechseln. Und amtliche Dateien können voneinander abweichen. Die Grenzen: Das Urteil hängt von der Person ab, und nicht jede der 174 Antworten hat jemand beurteilt. In einem Versuch neben dem Produkt lesen zwei Agenten: Ein kleines Modell sucht im Kommentar den Grund einer Änderung, ein grosses streicht, was nicht passt. Bei vier von 30 fand ich keinen. Das kleine nannte trotzdem einen, das grosse strich ihn.
+> Kann KI amtliche PDFs erklären, ohne etwas zu erfinden? Allein nicht: Modelle schrieben mehr, als belegt war, und auch Prüfer muss man prüfen. Darum baut Code die Antwort, aus amtlichen Werten und freigegebenen Sätzen. Gelernt habe ich: zuerst die Eingabe ansehen, dann das Modell wechseln. Und amtliche Dateien können voneinander abweichen. Die Grenzen: Das Urteil hängt von der Person ab, und nicht jede der 174 Antworten hat jemand beurteilt. In einem Versuch neben dem Produkt lesen zwei Agenten: Ein kleines Modell sucht im Kommentar den Grund einer Änderung, ein grosses streicht, was nicht passt. Bei vier von 30 fand ich keinen. Das kleine nannte trotzdem einen, das grosse strich ihn.
 
 ## Folie 12 · 11:35 bis 11:45 · Hilfsmittel, Quellen, Fragen
 

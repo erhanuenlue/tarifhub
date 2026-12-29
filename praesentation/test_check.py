@@ -197,6 +197,24 @@ def test_a_number_the_source_does_not_hold_needs_a_reason(deck, capsys):
     assert run(deck) == 0
 
 
+@pytest.mark.parametrize(
+    ("quote", "line", "end", "names"),
+    [
+        ("a = 1\n…\nc = 3", 1, 3, "Zeilen 1 und 3"),
+        ("a = 1\n…\nc = 3\nd = 4", 1, 4, "Zeilen 1 und 3 bis 4"),
+        ("a = 1\n…\nc = 3\n…\ne = 5", 1, 5, "Zeilen 1, 3 und 5"),
+        ("a = 1\nb = 2\nc = 3", 1, 3, "Zeilen 1 bis 3"),
+        ("b = 2", 2, 2, "Zeile 2"),
+        ("gone = 0\n…\nc = 3", 1, 3, "Zeilen 1 bis 3"),
+    ],
+)
+def test_the_generator_names_every_part_of_an_excerpt(tmp_path, quote, line, end, names):
+    write(tmp_path, "tools/a.py", "a = 1\nb = 2\nc  =  3\nd = 4\ne = 5\n")
+    source = {"path": "tools/a.py", "line": line, "end": end, "quote": quote}
+    books = {"entries": [{"id": "c2", "sources": [source]}]}
+    assert check.generated(tmp_path, "code:c2", {}, books) == f"tools/a.py, {names}"
+
+
 def test_a_changed_source_with_the_figure_in_place_only_warns(deck, capsys):
     with (deck / "docs/e.md").open("a") as f:
         f.write("more\n")

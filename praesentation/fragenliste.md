@@ -82,7 +82,7 @@ Quelle: [Auftrag an das Modell](../tools/commentary_rag/generation.py), [product
 
 ## F71 · Im gespeicherten Lauf kamen 12 von 15 Aussagen durch. Welche davon ist falsch?
 
-In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten: aus sechs Auswahlen, trotz aller Prüfungen, beurteilt am 19. Dezember. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
+In diesem Lauf keine: Ich habe alle 12 am Original gelesen und jede als belegt beurteilt. Bei zwei davon habe ich nicht angekreuzt, dass sie zur Frage passen. Die 35 von 71 stammen aus anderen Antworten: aus sechs Auswahlen, trotz aller Prüfungen, beurteilt am 19. Dezember. Nicht voll belegt heisst nicht falsch: 31 davon waren teilweise belegt, 4 nicht. Der gespeicherte Lauf zeigt, wie die Seite arbeitet, nicht, wie oft eine Prüfung etwas übersieht.
 
 Quelle: [Bogen zu den Läufen vom 20. Dezember, Block A12](../docs/evidence/2026-12-20-agent-live/sheet-erhan.md), [Bewertungen, Einträge 14 und 15](../docs/evidence/human-ratings.md)
 
@@ -440,7 +440,7 @@ Quelle: [lib/analyst.ts](../apps/tarifguard/lib/analyst.ts), [product_evidence.p
 
 ## F50 · Was zeigt das LoRA-Experiment, und warum ist es nicht entscheidbar?
 
-Ich wollte wissen, ob ein kleines Modell mit Nachtraining Änderungen besser aus dem Kommentar liest. Mit den Trainingsdaten, die ich von Hand korrigiert habe, fanden die drei Läufe 0, 7 und 10 von 17 Änderungen, mit den alten Daten 2, 0 und 1. Zwei gewannen also deutlich, einer verlor. Meine Regel stand vor dem Training fest und verlangt einen Gewinn bei allen dreien. Darum heisst das Ergebnis «nicht entscheidbar». Die Regel kannte drei Ausgänge. Für «nicht besser» hätte bei einem der zwei Masse der Mittelwert nicht steigen dürfen, beide stiegen aber. Für «besser» hätten unter anderem alle drei gewinnen müssen, und einer verlor. Nach den Läufen hat Codex die gespeicherten Antworten mit einem eigenen Skript nachgezählt und kam auf dieselben Zahlen und dasselbe Ergebnis.
+Ich wollte wissen, ob ein kleines Modell mit Nachtraining Änderungen besser aus dem Kommentar liest. Mit den Trainingsdaten, die ich von Hand korrigiert habe, fanden die drei Läufe 0, 7 und 10 von 17 Änderungen, mit den alten Daten 2, 0 und 1. Zwei gewannen also deutlich, einer verlor. Meine Regel stand vor dem Training fest und verlangt einen Gewinn bei allen dreien. Darum heisst das Ergebnis «nicht entscheidbar». Die Regel kannte drei Ausgänge. Gemessen habe ich zweierlei: wie viele Änderungen ein Lauf fand und wie genau er die Belegstelle traf. Für «nicht besser» hätte bei einem der beiden der Mittelwert nicht steigen dürfen, beide stiegen aber. Für «besser» hätten unter anderem alle drei gewinnen müssen, und einer verlor. Nach den Läufen hat Codex die gespeicherten Antworten mit einem eigenen Skript nachgezählt und kam auf dieselben Zahlen und dasselbe Ergebnis.
 
 Quelle: [LoRA, V2](../docs/evidence/2026-12-23-z3-dataset-v2.md)
 
