@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
+import { useTerms } from "@/components/analyst/terms";
 import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
@@ -258,6 +259,7 @@ function StatementView({
   about?: string;
   onOpen: (source: SourceRef) => void;
 }) {
+  const { mark, note } = useTerms();
   return (
     <div
       className="space-y-1"
@@ -277,17 +279,20 @@ function StatementView({
       >
         {about ? <span className="font-medium">{about}: </span> : null}
         {/* the numbers of the earlier forms are official values; a position number or a computed result is none */}
-        {(APPROVED_FORMS.includes(statement.form) ? [statement.text] : statementParts(statement.text)).map((part, i) =>
-          i % 2 ? (
-            <span key={i} className="value-certified">
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )}{" "}
+        {APPROVED_FORMS.includes(statement.form)
+          ? statement.text
+          : statementParts(statement.text).map((part, i) =>
+              i % 2 ? (
+                <span key={i} className="value-certified">
+                  {part}
+                </span>
+              ) : (
+                <Fragment key={i}>{mark(part)}</Fragment>
+              ),
+            )}{" "}
         {statement.label ? <span className="chip-version whitespace-nowrap">{statement.label}</span> : null}
       </p>
+      {note}
       {statement.before !== undefined ? (
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base" data-testid="statement-editions">
           <dt className="text-muted">{EARLIER}</dt>
@@ -300,9 +305,8 @@ function StatementView({
       {statement.heading ? (
         <Sources sources={statement.sources} live onOpen={onOpen} />
       ) : (
-        <ClosedSources sources={statement.sources} onOpen={onOpen} />
+        <ClosedSources sources={statement.sources} records={statement.frozen} onOpen={onOpen} />
       )}
-      <FrozenRecords records={statement.frozen} />
     </div>
   );
 }
@@ -317,14 +321,24 @@ function NoteView({ note, onOpen }: { note: FileNote; onOpen: (source: SourceRef
   );
 }
 
-/** The originals behind one line of the overview, closed: the cards below show theirs open. */
-function ClosedSources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: SourceRef) => void }) {
-  if (!sources.length) return null;
+/** What one line of the overview rests on, closed: its originals, and under them the frozen records its official values come
+ * from (Erhan, 2026-12-23: the version codes belong under «Belege»). The cards below show their originals open. */
+function ClosedSources({
+  sources,
+  records,
+  onOpen,
+}: {
+  sources: SourceRef[];
+  records: FrozenRecord[];
+  onOpen: (source: SourceRef) => void;
+}) {
+  if (!sources.length && !records.length) return null;
   return (
     <details data-testid="overview-sources">
-      <summary className="cursor-pointer text-xs text-blue">{sources.length === 1 ? "Beleg" : `Belege (${sources.length})`}</summary>
-      <div className="mt-2">
+      <summary className="cursor-pointer text-xs text-blue">{sources.length > 1 ? `Belege (${sources.length})` : "Beleg"}</summary>
+      <div className="mt-2 space-y-2">
         <Sources sources={sources} live onOpen={onOpen} />
+        <FrozenRecords records={records} />
       </div>
     </details>
   );
@@ -411,7 +425,8 @@ function Closed({ role, count, children }: { role: Role; count: number; children
   );
 }
 
-/** The frozen records official values come from: per edition the version and the record hash, always visible. */
+/** The frozen records official values come from: per edition the version and the record hash. A live answer holds them under
+ * «Belege» of the value, a stored one shows them beside it. */
 function FrozenRecords({ records }: { records: FrozenRecord[] }) {
   if (!records.length) return null;
   return (
@@ -440,11 +455,13 @@ function FrozenRecords({ records }: { records: FrozenRecord[] }) {
  * it stands closed under it. */
 function NameView({ name }: { name: PositionName }) {
   const long = name.text.length > LONG_NAME;
+  const { mark, note } = useTerms();
   return (
     <>
       <h4 className="text-sm font-semibold text-navy" data-testid="position-name">
-        {long ? shortDesignation(name.text) : name.text} <span className="font-mono font-normal">({name.position})</span>
+        {mark(long ? shortDesignation(name.text) : name.text)} <span className="font-mono font-normal">({name.position})</span>
       </h4>
+      {note}
       {long ? (
         <details data-testid="whole-name">
           <summary className="cursor-pointer text-xs text-blue">{WHOLE_NAME}</summary>
@@ -455,8 +472,8 @@ function NameView({ name }: { name: PositionName }) {
   );
 }
 
-/** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
- * chips of the frozen records, always visible, last. */
+/** `name` is what the position is called, in the overview. In a live answer the originals and the
+ * chips of the frozen records stand closed. */
 function ValueView({
   card,
   name,
@@ -468,7 +485,6 @@ function ValueView({
   live: boolean;
   onOpen: (source: SourceRef) => void;
 }) {
-  const frozen = <FrozenRecords records={card.frozen} />;
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -488,7 +504,7 @@ function ValueView({
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.from_edition)} → Fassung {longDate(card.to_edition)}
       </p>
-      {live ? null : frozen}
+      {live ? null : <FrozenRecords records={card.frozen} />}
       {card.difference !== null ? (
         <p className="text-sm text-body" data-testid="value-difference">
           Differenz <span className="font-mono text-navy">{card.difference} {card.unit}</span>
@@ -496,11 +512,10 @@ function ValueView({
         </p>
       ) : null}
       {live ? (
-        <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+        <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} records={card.frozen} onOpen={onOpen} />
       ) : (
         <Sources sources={card.sources} live={false} onOpen={onOpen} />
       )}
-      {live ? frozen : null}
     </article>
   );
 }
@@ -525,7 +540,7 @@ function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; o
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.to_edition)}
       </p>
-      <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+      <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} records={card.frozen} onOpen={onOpen} />
       {card.cells ? (
         <details data-testid="row-cells">
           <summary className="cursor-pointer text-xs text-blue">
@@ -546,7 +561,6 @@ function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; o
           </dl>
         </details>
       ) : null}
-      <FrozenRecords records={card.frozen} />
     </article>
   );
 }
@@ -874,6 +888,7 @@ function NoticeCard({ notice, onOpen }: { notice: Notice | AnyNotice; onOpen: (s
  * count that is not zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the
  * server), and with the counts the line that this does not say whether the answer is complete. */
 function CheckView({ check }: { check: Check }) {
+  const { mark, note } = useTerms();
   const counts = check.counts;
   const shown = counts
     ? (Object.keys(CHECK_COUNTS) as CheckCountKey[]).filter((k) => k === "found" || counts[k] > 0)
@@ -885,7 +900,8 @@ function CheckView({ check }: { check: Check }) {
       data-kind="check"
       data-check={check.state}
     >
-      <p className="text-xs font-medium text-muted">{CHECK_HEADING}</p>
+      <p className="text-xs font-medium text-muted">{mark(CHECK_HEADING)}</p>
+      {note}
       <p className="text-body" data-testid="check-text">
         {check.text}
       </p>

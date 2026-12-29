@@ -80,7 +80,8 @@ lost connection, an error response, missing or unreadable usage, another model o
 at its whole reservation, kept as committed exposure, not an invoice. A cost above the
 reservation (usage beyond the margin) is recorded in full and ends the case before any further
 call. Settling is separate from accepting: a late, invalid or rejected response is settled all
-the same and still never accepted. A failed write stops the case; a call that was sent, or whose
+the same and still never accepted. A failed write stops the case, but for one: a whole final answer to a product
+question goes on to its reader when only its settlement could not be written (``settled`` false in its call). A call that was sent, or whose
 release could not be saved, stays reserved, and the record claims a settlement or release only
 once the ledger holds it. A write error raised only after the whole line reached the ledger (on
 closing the file) leaves that line in force, a truthful settlement or release, while the case
@@ -977,7 +978,8 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
              config: generation.Config | None = None,
              limits: evidence_search.SearchLimits | None = None,
              condition: str = "agent", matrix_rest_usd: float = 0.0,
-             repetition: int | None = None, product: ProductBooks | None = None) -> CaseResult:
+             repetition: int | None = None, product: ProductBooks | None = None,
+             until: float | None = None) -> CaseResult:
     """Run one question under one condition (``CONDITIONS``) to an outcome within ``budget_s``
     seconds of ``clock``, every call accounted in ``spending``'s ledger. ``matrix_rest_usd``
     is the worst case of a comparison's cells still to run after this one: the admission, under
@@ -988,7 +990,9 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
     (``case_record``: codes, counts and hashes, the same fields the record holds) for a caller
     that keeps what the books confirm of the cell (the Phase 4 runner); nothing else changes.
     ``product`` books the question in the Change Analyst's own books instead (no repetition, no
-    research books touched), with the prices it names; the settings may differ only by model."""
+    research books touched), with the prices it names; the settings may differ only by model.
+    ``until``, a time of ``clock``, ends a product question's attempt earlier than ``budget_s``, which stays
+    the budget pinned with the books: the end of a time the question's attempts share."""
 
     config = config or generation.Config()
     limits = limits or evidence_search.SearchLimits()
@@ -1009,6 +1013,8 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
     # from another folder must not move the folder lock away from the books it guards.
     if product is not None and repetition is not None:
         raise ValueError("a question is booked in the product books or in a Phase 4 repetition")
+    if until is not None and (product is None or isinstance(until, bool) or not math.isfinite(until)):
+        raise ValueError("a shared time ends at a time of the clock, for the product books only")
     spending = (_product_spending(spending, chosen, config, product) if product is not None
                 else _phase3_spending(spending, chosen, config) if repetition is None
                 else _phase4_spending(spending, condition, repetition, config))
@@ -1034,7 +1040,7 @@ def run_case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mappi
                          clock=clock, budget_s=budget_s, spending=spending, pricing=pricing,
                          config=config, limits=limits, held=held, chosen=chosen, asked=asked,
                          rest=_micro(matrix_rest_usd), repetition=repetition, trace=trace,
-                         product=product)
+                         product=product, until=until)
     except BaseException as error:  # the same error goes on; what the cell recorded rides on it
         with contextlib.suppress(AttributeError, TypeError):
             error.case_record = trace.get("record")  # codes, counts and hashes, as recorded
@@ -1120,9 +1126,11 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
           pricing: generation.Pricing, config: generation.Config,
           limits: evidence_search.SearchLimits, held: bool, chosen: Condition,
           asked: tuple[str, list[str]], rest: int, repetition: int | None,
-          trace: dict, product: ProductBooks | None = None) -> CaseResult:
+          trace: dict, product: ProductBooks | None = None,
+          until: float | None = None) -> CaseResult:
     started = clock()
-    deadline = started + budget_s
+    shared = until is not None and until < started + budget_s  # less is left than an attempt may take
+    deadline = until if shared else started + budget_s
     first = generation.request({"question": task.question, "editions": list(task.editions),
                                 "passages": list(task.passages)}, config)
     system = f"{first['system']}\n\n{COVERAGE_INSTRUCTION if chosen.coverage else INSTRUCTION}"
@@ -1135,6 +1143,8 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
     ident = {"repetition": repetition} if phase4 else {}  # Phase 4: part of the cell's identity
     record = {"case": task.case_id, "condition": chosen.name, **ident, "budget_s": budget_s,
               "generation_calls": 0, "calls": [], "searches": []}
+    if shared:
+        record["within_s"] = round(until - started, 3)
     local = {"requests": [], "responses": [], "searches": [], "errors": []}
     if chosen.coverage:  # D's coverage decisions: codes and counts here, the record itself local
         record["coverage"], local["coverage"] = [], []
@@ -1160,7 +1170,11 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
             return False
         return True
 
+    unsettled: list[str] = []  # the product call that is paid and whole, its settlement not saved
+
     def end(outcome: str, detail: str | None = None, answer: dict | None = None) -> CaseResult:
+        if unsettled and outcome != "answer":  # only an answer that is accepted goes on without it
+            outcome, detail = "persistence_error", "settlement_not_saved"
         record.update(outcome=outcome, detail=detail, elapsed_s=clock() - started,
                       supplied=list(state.supplied))
         return CaseResult(outcome=outcome, status=answer["status"] if answer else None,
@@ -1330,8 +1344,11 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
                 "condition": chosen.name, **ident, "sent": True,
                 "cost_usd": cost, "cost_basis": basis, "above_reservation": above,
                 "usage": usage, "response_sha256": entry["response_sha256"],
-                "at": generation._now()})):
-            return end("persistence_error", "settlement_not_saved")  # stays reserved
+                "at": generation._now()})):  # stays reserved
+            if product is None or not isinstance(data, dict) or data.get("stop_reason") != "end_turn":
+                return end("persistence_error", "settlement_not_saved")
+            entry["settled"] = False  # a product answer that is paid and whole goes on to its reader
+            unsettled.append(attempt)
         entry.update(usage=usage, cost_usd=cost, cost_basis=basis, above_reservation=above)
         if error is not None:
             return failed(error, "after_generation")

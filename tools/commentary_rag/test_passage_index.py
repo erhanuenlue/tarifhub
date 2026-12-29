@@ -654,6 +654,78 @@ def test_a_document_locked_by_its_new_dates_leaves_the_next_revision_unread(open
     assert index.resolve(1, cited.passage_key).note == "entfernt in Revision 2"
 
 
+@pytest.mark.parametrize("indexed_before", [True, False])
+def test_a_date_once_stated_is_not_taken_back_by_a_later_ingest(open_index, tmp_path, indexed_before):
+    """The later ingest brings the same bytes with the earlier dates alone, as an older dates file would."""
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january, july] if indexed_before else [january], exclusions=SEAL)
+    index.ingest([january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL)
+
+    report = index.ingest([january, july], exclusions=SEAL)
+
+    assert [(d.edition, d.action, d.reason) for d in report.documents] == [
+        (JAN, "duplicate", None),
+        (JUL, "skipped_locked", "sealed"),
+    ]
+    assert {h.edition for h in index.search("Position Tarif", k=20).hits} == {JAN}
+
+
+def test_a_document_sealed_by_a_later_stated_date_is_read_in_no_earlier_revision_either(open_index, tmp_path):
+    """A stored comparison reads the revision it was built on. That revision still holds the document, whose row keeps the dates of
+    the first ingest: what may be read is decided by every date stated since."""
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january, july], exclusions=SEAL)
+    before = index.current_revision()
+    seen = lambda sha256, edition, dates: max(dates) < SEALED  # noqa: E731 - the seal, as a reader asks it
+    assert {h.edition for h in index.search("Position Tarif", k=20, revision=before, permitted=seen).hits} == {JAN, JUL}
+    index.ingest([january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL)
+
+    assert {h.edition for h in index.search("Position Tarif", k=20, revision=before, permitted=seen).hits} == {JAN}
+    assert {row["edition"] for row in index.passages(before, permitted=seen)} == {JAN}
+    assert [d.edition for d in index.coverage(before, permitted=seen).documents] == [JAN]
+    assert {d.edition: d.effective_dates for d in index.held(before)} == {JAN: (JAN,), JUL: (JUL, SEALED)}
+    # how long a document was in force is read as before
+    assert [(d.edition, d.valid_from, d.valid_to) for d in index.coverage(before).documents] == [(JAN, JAN, JUL), (JUL, JUL, None)]
+
+
+def test_an_index_made_before_the_dates_were_kept_hands_out_no_withdrawn_document(open_index, tmp_path):
+    """Such an index lost the later date, but not that a lock has taken the document out since."""
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january, july], exclusions=SEAL)
+    before = index.current_revision()
+    index.ingest([january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL)
+    index._db.execute("DELETE FROM {p}stated_date", ())
+    index = open_index()  # opened by today's code for the first time
+    seen = lambda sha256, edition, dates: max(dates) < SEALED  # noqa: E731 - the seal, as a reader asks it
+
+    assert {h.edition for h in index.search("Position Tarif", k=20, revision=before, permitted=seen).hits} == {JAN}
+    assert {row["edition"] for row in index.passages(before, permitted=seen)} == {JAN}
+    assert [d.edition for d in index.coverage(before, permitted=seen).documents] == [JAN]
+
+    # neither the same bytes with the first date alone nor a new file of the address bring it back
+    again = index.ingest([january, july], exclusions=SEAL)
+    assert [(d.edition, d.action) for d in again.documents] == [(JAN, "duplicate"), (JUL, "skipped_locked")]
+    (corrected,) = sources(tmp_path, "b.json", (JUL, JULY_CORRECTED, "Kommentar v2.pdf"))
+    index.ingest([january, corrected], exclusions=SEAL)
+    held = {row["document_sha256"] for row in index.passages(before, permitted=seen)}
+    assert held == {january.sha256}
+
+
+def test_a_seal_set_later_withdraws_a_document_by_a_date_only_an_ingest_stated(open_index, tmp_path):
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january, july], exclusions=NONE)
+    index.ingest([replace(july, effective_dates=(JUL, SEALED))], exclusions=NONE)
+
+    report = index.ingest([january], exclusions=SEAL)
+
+    assert [(d.edition, d.action) for d in report.documents] == [(JAN, "duplicate"), (JUL, "withdrawn_locked")]
+    assert {h.edition for h in index.search("Position Tarif", k=20).hits} == {JAN}
+
+
 @pytest.mark.parametrize("sealed_first", [True, False])
 def test_one_batch_that_states_a_locked_date_for_the_same_bytes_adds_nothing(
     open_index, tmp_path, sealed_first

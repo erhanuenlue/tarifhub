@@ -179,8 +179,12 @@ async function held(page: Page, step: "agent" | "order", status?: number): Promi
 }
 
 for (const width of [1280, 320]) {
-  for (const [name, step, status] of [["the decision", "agent"], ["a failed search", "agent", 503], ["the order", "order"]] as const) {
-    test(`the answer stays where it is read when ${name} arrives, at ${width} px`, async ({ page }) => {
+  for (const [name, step, status, up] of [
+    ["the decision", "agent"], ["a failed search", "agent", 503], ["the order", "order"],
+    // someone who scrolled back up past the start of the answer: the window no longer holds it in place
+    ["the decision", "agent", undefined, 200], ["the order", "order", undefined, 200], ["a failed order", "order", 503, 200],
+  ] as const) {
+    test(`the answer stays where it is read when ${name} arrives, at ${width} px${up ? ", scrolled up" : ""}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 720 });
       const go = await held(page, step, status);
       await page.goto("/change-analyst/alle-aenderungen");
@@ -192,6 +196,7 @@ for (const width of [1280, 320]) {
       const answer = page.getByTestId("evidence-answer");
       await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", step === "agent" ? "searching" : "ordering");
       await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+      if (up) await page.evaluate((by) => window.scrollBy(0, -by), up);
       const top = () => answer.evaluate((e) => Math.round(e.getBoundingClientRect().top));
       const before = await top();
       expect(before).toBeGreaterThan(0); // the page went to it
@@ -203,6 +208,83 @@ for (const width of [1280, 320]) {
     });
   }
 }
+
+/** The answer as soon as it stands, while the list of the changed positions and the general change above it are still held back: as for
+ * the first question after a start of the API, which then reads the BAG's files. */
+for (const width of [1280, 320]) {
+  for (const [name, up, linked] of [["after the jump", 0, false], ["scrolled up", 200, false], ["asked by a link of the main page", 0, true]] as const) {
+    test(`the answer stays where it is read when the list above it arrives late, ${name}, at ${width} px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 720 });
+      const go: Record<string, () => void> = {};
+      for (const step of ["questions", "list-check"]) {
+        const gate = new Promise<void>((resolve) => (go[step] = resolve));
+        await page.route(new RegExp(`/comparisons/[0-9a-f]+/${step}`), async (route) => {
+          await gate;
+          await route.continue();
+        });
+      }
+      await page.goto("/change-analyst/alle-aenderungen" + (linked ? "?frage=pair-a" : ""));
+      if (!linked) await page.getByTestId("ask").click();
+      await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+      await expect(page.getByTestId("reading-notes-phase")).toHaveAttribute("data-phase", "done");
+      await expect(page.getByTestId("picker-loading")).toBeAttached();
+      if (up) await page.evaluate((by) => window.scrollBy(0, -by), up);
+      const top = () => page.getByTestId("evidence-answer").evaluate((e) => Math.round(e.getBoundingClientRect().top));
+      const settled = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await settled();
+      const before = await top();
+      expect(before).toBeGreaterThan(0);
+      expect(before).toBeLessThan(720);
+      go["questions"]();
+      await expect(page.getByTestId("picker-list")).toBeAttached();
+      await settled();
+      expect(Math.abs((await top()) - before), "the list").toBeLessThanOrEqual(1);
+      go["list-check"]();
+      await expect(page.getByTestId("list-check-phase")).toHaveAttribute("data-phase", "done");
+      await expect(page.getByTestId("general-change")).toBeAttached();
+      await settled();
+      expect(Math.abs((await top()) - before), "the general change").toBeLessThanOrEqual(1);
+    });
+  }
+}
+
+test("someone who reads the list keeps it in view when the general change arrives below it", async ({ page }) => {
+  let go = () => undefined as void;
+  const gate = new Promise<void>((resolve) => (go = resolve));
+  await page.route(/\/comparisons\/[0-9a-f]+\/list-check/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/change-analyst/alle-aenderungen");
+  await expect(page.getByTestId("picker-list")).toBeVisible();
+  await page.getByTestId("ask").click();
+  await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+  await page.getByTestId("picker").evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top + 20)); // its first line is out of the window
+  const top = () => page.getByTestId("picker-list").evaluate((e) => Math.round(e.getBoundingClientRect().top));
+  const before = await top();
+  go();
+  await expect(page.getByTestId("general-change")).toBeAttached();
+  await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+  expect(await top()).toBe(before);
+});
+
+test("someone still at the form keeps it in view when the list arrives", async ({ page }) => {
+  let go = () => undefined as void;
+  const gate = new Promise<void>((resolve) => (go = resolve));
+  await page.route(/\/comparisons\/[0-9a-f]+\/questions/, async (route) => {
+    await gate;
+    await route.continue();
+  });
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto("/change-analyst/alle-aenderungen");
+  await page.getByTestId("ask").click();
+  await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  go();
+  await expect(page.getByTestId("picker-list")).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
 
 /* ---------------------------------------------------------------------------------------------
  * The order of the answer's sentences
@@ -228,6 +310,10 @@ test("asked to order, the page shows the order's origin and facts on the labelle
   await expect(page.getByTestId("answer-phase")).toHaveAttribute("data-phase", "done");
   const facts = page.getByTestId("order-facts");
   await expect(facts).toHaveAttribute("data-status", "nothing_to_order");
+  // the line above the answer leads to the facts below it
+  await expect(page.getByTestId("order-line")).toHaveText("Feste Reihenfolge (Code) · Einzelheiten");
+  await page.getByTestId("order-line").getByRole("link").click();
+  await expect(facts).toBeInViewport();
   await expect(facts.getByTestId("order-origin")).toHaveText("Feste Reihenfolge (Code)");
   await expect(facts.getByTestId("order-status")).toHaveText("Nichts zu ordnen: feste Reihenfolge");
   await expect(facts.getByTestId("order-evaluation")).toHaveText(
