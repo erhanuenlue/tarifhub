@@ -440,7 +440,8 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
   any model step it shows nothing of a model but keeps the place, and above an answer withheld whole it stands not at all. The block opts out of the browser's
   scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Erhan approved the words: change none without asking him.
 - The line on the order above a live answer is one line high from the start (`OrderLine`); its facts stand below the answer (`OrderView`). Put nothing above the answer that grows when
-  the order arrives: until 28 December it moved the answer by 101 px at 1280 px width, by 181 at 320.
+  the order arrives: until 28 December it moved the answer by 101 px at 1280 px width, by 181 at 320. What loads into the form above the answer (the list of positions, the
+  general change) is drawn through `above` in the page, which keeps the answer in its place.
 - «Auftragstaxe», «Evaluation», «transAL-2» and «Freigabebogen» are buttons in the page's own texts and headings, each with one sentence under it (`components/analyst/terms.tsx`, with the
   sources). The text itself stays the same character by character. Never put them into a sentence of the BAG that Erhan approved in its exact form. A new word needs a source and his yes.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in

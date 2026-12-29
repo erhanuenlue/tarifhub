@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { AgentSearchView } from "@/components/analyst/AgentSearchView";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
@@ -147,6 +148,19 @@ export default function ChangeAnalystPage() {
   const chosenKey = useRef(key);
   chosenKey.current = key;
 
+  const result = useRef<HTMLDivElement>(null);
+  const place = useRef<HTMLDivElement>(null);
+  /** Draws what loads into the form above the answer: the list of positions and the general change. After a start of the API they can
+   * come later than the answer. For someone who has gone past that place the page scrolls by what was added, so the answer stays where
+   * it is read; someone still at the form sees them come in below. */
+  const above = useCallback((draw: () => void) => {
+    const top = () => result.current?.getBoundingClientRect().top ?? 0;
+    const past = result.current !== null && (place.current?.getBoundingClientRect().top ?? 0) < 0;
+    const before = top();
+    flushSync(draw);
+    if (past && top() !== before) window.scrollBy(0, top() - before);
+  }, []);
+
   useEffect(() => {
     let live = true;
     call("/api/analyst/comparisons").then((outcome) => {
@@ -174,29 +188,30 @@ export default function ChangeAnalystPage() {
     call("/api/analyst/comparisons/" + key + "/questions").then((outcome) => {
       if (!live) return;
       const found = outcome.kind === "body" ? parseQuestionList(outcome.body) : null;
-      if (found && found.comparison_key === key) setList(found);
-      else setListTitle(outcome.kind === "problem" ? problemTitle(outcome.status) : UNREADABLE_LIST);
+      above(() => {
+        if (found && found.comparison_key === key) setList(found);
+        else setListTitle(outcome.kind === "problem" ? problemTitle(outcome.status) : UNREADABLE_LIST);
+      });
     });
     setGeneral(null);
     checkList(key, []).then((found) => {
-      if (live && found.edition) setGeneral(found.general_change); // one that failed says nothing of it, and a later one may have brought it
+      if (live && found.edition) above(() => setGeneral(found.general_change)); // one that failed says nothing of it, and a later one may have brought it
     });
     return () => {
       live = false;
     };
-  }, [key]);
+  }, [key, above]);
 
   /** The same check for positions of the comparison on screen. Every readable response says of the general change as well whether its
    * files still print it, so the page never shows one that is gone. */
   async function checkPositions(comparison: string, positions: string[]): Promise<ListCheck> {
     const found = await checkList(comparison, positions);
-    if (found.edition && comparison === chosenKey.current) setGeneral(found.general_change);
+    if (found.edition && comparison === chosenKey.current) above(() => setGeneral(found.general_change));
     return found;
   }
 
   // Once per question: what came of it, the answer or why there is none, is brought into view. The later revisions keep the
   // answer's ID, and the notes and the check of the list are other states, so none of them scrolls. The focus stays where it was.
-  const result = useRef<HTMLDivElement>(null);
   const came = answer?.answer_id ?? failure;
   useEffect(() => {
     if (came) result.current?.scrollIntoView({ block: "start" });
@@ -414,7 +429,7 @@ export default function ChangeAnalystPage() {
         >
           Fragen
         </button>
-        <div className="min-w-0 sm:col-span-2">
+        <div ref={place} className="min-w-0 sm:col-span-2">
           {list ? <QuestionPicker key={key} list={list} picked={picked} onPick={pick} onOpen={setOpen} lookUp={(position) => checkPositions(key, [position])} /> : null}
           {key && !list && !listTitle ? (
             <p className="text-sm text-muted" role="status" data-testid="picker-loading">
