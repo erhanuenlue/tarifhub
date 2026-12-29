@@ -702,9 +702,13 @@ class Reading:
     seconds: float = 0.0
     attempts: int = 1
     offered: tuple[str, ...] = ()  # the groups the section was asked about
+    # of the reviewed reader only (reviewed_reader.py), which reads a section once per change: the
+    # sentences its critic struck, the number of calls and their cost
+    review: dict | None = None
 
     def to_json(self) -> dict:
-        """A JSON-ready dict of the reading."""
+        """A JSON-ready dict of the reading; a local reading's as before, byte for byte."""
+        more = {} if self.review is None else {"review": self.review}
         return {
             "section": self.section,
             "cache_key": self.cache_key,
@@ -721,6 +725,7 @@ class Reading:
             "seconds": self.seconds,
             "attempts": self.attempts,
             "offered": list(self.offered),
+            **more,
         }
 
     @classmethod
@@ -742,6 +747,7 @@ class Reading:
             seconds=data["seconds"],
             attempts=data.get("attempts", 1),
             offered=tuple(data.get("offered", ())),
+            review=data.get("review"),
         )
 
 
@@ -1263,13 +1269,32 @@ _LINK_TEXT = {
 }
 
 
+def _struck(places: Sequence[str]) -> str:
+    """What is said of the sentences the critic did not let stand: numbers, no model text."""
+    if len(places) == 1:
+        return f"der Gegenleser hat einen Satz als Grund gestrichen ({places[0]})"
+    return f"der Gegenleser hat {len(places)} Sätze als Grund gestrichen ({', '.join(places)})"
+
+
 def reasons(
-    groups: Sequence[ChangeGroup], found: Sequence[Section], readings: Sequence[Reading]
+    groups: Sequence[ChangeGroup],
+    found: Sequence[Section],
+    readings: Sequence[Reading],
+    *,
+    hold: Callable[..., tuple[str, list[str]] | str] | None = None,
+    role_of: Callable[..., dict[str, list[tuple[str, str]]]] | None = None,
 ) -> dict[str, list[ChangeReason]]:
-    """Per position (BAG notation), one :class:`ChangeReason` per change group it belongs to."""
+    """Per position (BAG notation), one :class:`ChangeReason` per change group it belongs to.
+
+    ``hold`` and ``role_of`` are the rules of the reader the readings come from: link_basis and
+    roles for the local model, those of reviewed_reader.py for the reviewed one."""
+    hold, role_of = hold or link_basis, role_of or roles
     by_key = {s.key: s for s in found}
     common = common_words(found)
-    failed = {r.section: set(r.offered) for r in readings if r.status != "read"}
+    failed: dict[str, set[str]] = {}
+    for r in readings:  # the reviewed reader has several readings of one section
+        if r.status != "read":
+            failed.setdefault(r.section, set()).update(r.offered)
     out: dict[str, list[ChangeReason]] = {}
     for group in groups:
         proposed = [
@@ -1279,9 +1304,18 @@ def reasons(
             for link in r.links
             if link.gid == group.gid
         ]
+        reviewed = [
+            (by_key[r.section].number, r.review["struck"])
+            for r in readings
+            if r.review is not None
+            and r.status == "read"
+            and r.section in by_key
+            and group.gid in r.offered
+        ]
+        struck = [f"{number}/{sid}" for number, sids in reviewed for sid in sids]
         held, dropped = [], []
         for section, link in proposed:
-            basis = link_basis(group, section, link, common)
+            basis = hold(group, section, link, common)
             if isinstance(basis, tuple):
                 held.append((section, link, basis))
             else:
@@ -1293,7 +1327,7 @@ def reasons(
             item.dropped = [f"Zuordnung verworfen: {why}" for why in dropped]
             ways: list[tuple[str, list[str]]] = []
             for section, link, (how, words) in held:
-                assigned = roles(group, section, link, common)
+                assigned = role_of(group, section, link, common)
                 item.dropped += [why for _, why in assigned["dropped"]]
                 kept = False
                 for role in ("statements", "reasons", "background", "validity"):
@@ -1344,12 +1378,19 @@ def reasons(
                     "ein zugeordneter Abschnitt hielt der Prüfung im Code nicht stand: "
                     + "; ".join(item.dropped)
                 )
+            elif reviewed:
+                item.detail = (
+                    "der Kommentar nennt keinen Grund dieser Änderung und beschreibt sie nicht; "
+                    "gelesen: Abschnitt " + ", ".join(number for number, _ in reviewed)
+                )
             else:
                 item.detail = (
                     "kein Abschnitt des Kommentars bezieht sich auf diese Änderung"
                 )
             if item.status in ("documented", "described") and item.dropped:
                 item.detail += "; " + "; ".join(item.dropped)
+            if struck and item.status != "error":
+                item.detail += "; " + _struck(struck)
             out.setdefault(bag, []).append(item)
     return out
 

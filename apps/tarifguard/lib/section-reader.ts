@@ -52,6 +52,23 @@ export function reasonMark(
 }
 
 /**
+ * Whether the author judged the sentences shown as a reason at a position and confirmed none of
+ * them. `only` narrows it to the sentences of one change.
+ */
+export function unconfirmed(
+  judged: boolean | undefined,
+  position: string,
+  only?: { section: string; sid: string }[],
+  r: SectionReaderResult = SECTION_READER,
+): boolean {
+  if (judged !== true) return false;
+  const marks = only
+    ? only.map((quote) => reasonMark(judged, position, quote, r))
+    : r.marks.filter((m) => m.positions.includes(position)).flatMap((m) => Object.values(m.sentences));
+  return marks.length > 0 && marks.every((mark) => mark !== undefined && mark !== "confirmed");
+}
+
+/**
  * The sentence under a reading. `judged` is the API's answer for the whole stored comparison, by its
  * content: the same comparison key can hold another reading, and beside that one no count stands.
  */

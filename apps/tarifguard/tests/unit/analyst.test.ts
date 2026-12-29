@@ -220,6 +220,15 @@ describe("analyst helpers", () => {
     expect(stepSummary({ step: "reading", label: "", status: "running", counts: { section: 3, sections: 10 } })).toBe(
       "Abschnitt 3 von 10",
     );
+    // the reviewed reader is asked per section and change
+    expect(stepSummary({ step: "reading", label: "", status: "running", counts: { pair: 3, pairs: 25, current: "2026-07-01/s2.1" } })).toBe(
+      "Lesung 3 von 25",
+    );
+    const read = { sections: 10, model_calls: 60, cache_hits: 2, failed: [] };
+    expect(stepSummary({ step: "reading", label: "", status: "done", counts: { ...read, pairs: 25 } })).toBe(
+      "10 Abschnitte, 25 Lesungen: 60 Modellaufrufe, 2 aus dem Speicher",
+    );
+    expect(stepSummary({ step: "reading", label: "", status: "done", counts: read })).toBe("10 Abschnitte: 60 Modellaufrufe, 2 aus dem Speicher");
     expect(stepSummary({ step: "reasons", label: "", status: "already_present", counts: {} })).toBe("nichts neu geschrieben");
   });
 

@@ -63,7 +63,7 @@ describe("the Claude route's attempts and notice", () => {
       "Versuch 4: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
       "Versuch 5: Effort low · Kostenbücher nicht lesbar: kein weiterer Modellaufruf · USD 0.0000",
       "Versuch 6: Effort low · Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf · USD 0.0000",
-      "Versuch 7: Effort low · refused (already_run) · USD 0.0000",
+      "Versuch 7: Effort low · Lauf schon verbucht: kein weiterer Modellaufruf · USD 0.0000",
     ]);
   });
 
@@ -74,12 +74,17 @@ describe("the Claude route's attempts and notice", () => {
     await answer({ ...run, outcome: "refused", detail: "admission_budget", answer: null, attempts: ["books_not_saved", "reservation_not_saved", "release_not_saved", "settlement_not_saved", "response_not_saved"].map(stopped) });
     const says = "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf";
     expect(texts("agent-attempt")).toEqual([
-      ...[1, 2, 3, 4].map((n) => `Versuch ${n}: Effort high · ${says} · USD 0.0000`), "Versuch 5: Effort high · persistence_error (response_not_saved) · USD 0.0000",
+      ...[1, 2, 3, 4].map((n) => `Versuch ${n}: Effort high · ${says} · USD 0.0000`), "Versuch 5: Effort high · Lauf nicht aufgezeichnet: kein weiterer Modellaufruf · USD 0.0000",
     ]);
     expect(screen.getByTestId("agent-search-source").textContent).toContain("Ende des Laufs: Kostengrenze erreicht: kein weiterer Modellaufruf");
     cleanup();
-    await answer(run); // any other end keeps its word
-    expect(screen.getByTestId("agent-search-source").textContent).toMatch(/Ende des Laufs: answer$/);
+    await answer(run);
+    expect(screen.getByTestId("agent-search-source").textContent).toMatch(/Ende des Laufs: Antwort erhalten$/);
+    cleanup();
+    await answer({ ...run, outcome: "persistence_error", detail: "request_not_saved", answer: null });
+    expect(screen.getByTestId("agent-outcome").textContent).toBe(
+      "Keine angenommene Antwort: Lauf nicht aufgezeichnet: kein weiterer Modellaufruf. Der Lauf ist nicht vollständig verbucht und aufgezeichnet.",
+    );
   });
 
   it("shows the notice instead of an empty answer", async () => {

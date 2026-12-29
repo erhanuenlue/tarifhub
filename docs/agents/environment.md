@@ -42,6 +42,11 @@ are in `change-analyst.md`.
 - The local agent's own settings, added on 2026-12-13 (`_provider()` in `analyst_api.py`; unset, the values of the default model hold, since
   2026-12-24 `AGENT_DEFAULT_MODEL` and `_OWN_DEFAULTS` in `local_provider.py`): `TARIFHUB_ANALYST_AGENT_MODEL`, `TARIFHUB_ANALYST_THINK`, `TARIFHUB_ANALYST_MAX_OUTPUT`,
   `TARIFHUB_ANALYST_TEMPERATURE`, `TARIFHUB_ANALYST_SEED`.
+- The reader of the import (`tools/commentary_rag/import_reader.py`, added 2026-12-29): `TARIFHUB_ANALYST_IMPORT_READER` (`local` or
+  `reviewed`; unset, `decision` in `import_reader.json`, which is `local`; any other value fails the import before it reads). With `reviewed`
+  Claude reads only where the API runs the Claude route, with `ANTHROPIC_API_KEY`, and `TARIFHUB_ANALYST_LIMIT_USD` is then the guard of each
+  import by itself. The commentary test suite deletes the variable. The measurement
+  (`docs/evidence/2026-12-29-reviewed-reader/measure.py`) reads `TARIFHUB_ANTHROPIC_KEY`.
 - Console (`apps/tarifguard/lib/analyst.ts`, `apps/tarifguard/app/api/analyst/[...path]/route.ts`): `ANALYST_BASE_URL`,
   `CONSOLE_ALLOWED_HOSTS`.
 - The evidence answer (`_evidence_approvals()` in `analyst_api.py`, added 2026-12-20): `TARIFHUB_EVIDENCE_APPROVALS`, one

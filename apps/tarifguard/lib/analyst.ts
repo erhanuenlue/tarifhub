@@ -279,6 +279,8 @@ export interface ComparisonSummary {
   reading: {
     model: string;
     prompt_version: string;
+    /** Who the reviewed reader was (reviewed_reader.identity); absent where the local model has read. */
+    reader?: { reader: string; model: string; critic_model: string };
     sections: { key: string; title: string; pages: number[]; sentences: number }[];
     readings: ReadingRecord[];
     problems: string[];
@@ -327,6 +329,10 @@ export interface ReasonQuote {
   document_sha256: string;
   source_url: string | null;
   names_position: boolean;
+  /** The sentence without the rest of a heading and without footnote digits, and the title without them and
+   * with " …" where its heading goes on (shown_sentence.py); absent where the stored text is already what is shown. */
+  shown?: string;
+  shown_title?: string;
   /** Why the sentence has its role (German, set by code); absent before 2026-12-03. */
   rule?: string;
   /** How its section is linked to the change: named, designation, content or context. */
@@ -366,6 +372,8 @@ export interface PositionReason {
   changes: ChangeReason[];
   /** The derivation that built it (edition_import.BRIEF_VERSION); absent before 2026-12-03. */
   brief_version?: number;
+  /** Who has read; absent for the local model. */
+  reader?: keyof typeof READERS;
 }
 
 export interface PositionView {
@@ -388,6 +396,9 @@ export interface PositionView {
  * The section reading's labels (Erhan's decision of 2026-12-03). The statuses and links are the
  * local model's assignments checked in code: AI output, shown only on the labelled AI surface.
  * -------------------------------------------------------------------------------------------- */
+
+/** Who assigned the sentences to the changes, as the page names it (import_reader.py). */
+export const READERS = { local: "lokales Modell", reviewed: "Claude mit Gegenleser" } as const;
 
 /** The reason statuses in the API's order (section_reader.STATUSES), then mixed. */
 export const REASON_ORDER = ["documented", "described", "not_found", "conflicting", "error", "mixed"] as const;
@@ -595,10 +606,10 @@ export function stepSummary(step: ImportStep): string {
     case "briefs":
       return step.status === "already_present" ? "Vergleich schon gespeichert: keine neuen Briefs" : c.positions !== undefined ? `${c.positions} Positionen` : "";
     case "reading":
-      if (step.status === "running") return `Abschnitt ${c.section} von ${c.sections}`;
+      if (step.status === "running") return c.pairs === undefined ? `Abschnitt ${c.section} von ${c.sections}` : `Lesung ${c.pair} von ${c.pairs}`;
       return c.sections === undefined
         ? ""
-        : `${c.sections} Abschnitte: ${n("model_calls")} Modellaufrufe, ${n("cache_hits")} aus dem Speicher` +
+        : `${c.sections} Abschnitte${c.pairs === undefined ? "" : `, ${c.pairs} Lesungen`}: ${n("model_calls")} Modellaufrufe, ${n("cache_hits")} aus dem Speicher` +
             ((c.failed as string[] | undefined)?.length ? `, nicht gelesen: ${(c.failed as string[]).join(", ")}` : "");
     case "reasons":
       return step.status === "already_present"
@@ -712,8 +723,9 @@ export interface AgentSourceCheck {
 }
 
 /** The second check (#184) in the mode the server set for its route: «baseline» (none), «shadow» (it
- * runs and only the run record sees it) or «enforced» (a statement of the judges is shown only when
- * it finds it fully supported). The counts stand there only when it decides what is shown. */
+ * runs, and only the run record sees what it would have done) or «enforced» (a statement of the judges
+ * is shown only when it finds it fully supported). The counts stand there only when it decides what is
+ * shown; status, time and cost whenever it ran. */
 export interface AgentSecondCheck {
   mode: "baseline" | "shadow" | "enforced";
   status: "ran" | "failed" | "not_asked" | null;
@@ -904,7 +916,7 @@ function spentText({ latency_s, cost_usd }: Pick<AgentSourceCheck, "latency_s" |
 
 /** What the second check did for what is shown, as the sentence after the source check's. */
 function secondCheckText(second: AgentSecondCheck | undefined): string {
-  if (second?.mode === "shadow") return " Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts.";
+  if (second?.mode === "shadow") return ` Eine zweite Prüfung läuft zur Beobachtung mit und entscheidet hier nichts${spentText(second)}.`;
   if (second?.mode !== "enforced") return "";
   if (second.status === "failed") return " Die zweite Prüfung lieferte kein verwertbares Ergebnis.";
   if (!second.asked) return " Für die zweite Prüfung blieb keine Aussage.";
@@ -1001,17 +1013,49 @@ const BOOKS_REFUSE: Partial<Record<string, string>> = {
 };
 
 /** The sentence for a run or an attempt the cost books refused or stopped; undefined for any other end. */
-export function booksText(a: Pick<AgentAttempt, "outcome" | "detail">): string | undefined {
+function booksText(a: Pick<AgentAttempt, "outcome" | "detail">): string | undefined {
   return (a.outcome === "refused" || a.outcome === "persistence_error") && a.detail ? BOOKS_REFUSE[a.detail] : undefined;
 }
 
-/** How an attempt ended, in plain words. */
+const NOT_RECORDED = "Lauf nicht aufgezeichnet: kein weiterer Modellaufruf";
+const BOOKED = "Lauf schon verbucht: kein weiterer Modellaufruf";
+
+/** Every other end the loop knows (evidence_agent.py), by its own detail or else by its outcome. */
+const ENDS: Partial<Record<string, string>> = {
+  answer: "Antwort erhalten",
+  empty_answer: "leere Antwort",
+  stop_refusal: OUTCOMES.refused_by_model,
+  timeout: OUTCOMES.timeout,
+  model_mismatch: OUTCOMES.model_mismatch,
+  unreadable_count: OUTCOMES.protocol_error,
+  unreadable_response: OUTCOMES.protocol_error,
+  input_over_limit: OUTCOMES.input_too_long,
+  time_budget_changed: "Zeitlimit geändert, die Kostenbücher gelten noch für das alte: kein weiterer Modellaufruf",
+  case_redefined: "Lauf schon mit einer anderen Frage verbucht: kein weiterer Modellaufruf",
+  already_run: BOOKED,
+  call_id_taken: BOOKED,
+  baseline_not_saved: NOT_RECORDED,
+  request_not_saved: NOT_RECORDED,
+  response_not_saved: NOT_RECORDED,
+  deadline: OUTCOMES.timeout,
+  provider_error: OUTCOMES.provider_error,
+  incomplete_generation: OUTCOMES.incomplete,
+  invalid_answer: OUTCOMES.protocol_error,
+  protocol_error: OUTCOMES.protocol_error,
+  spending_stop: "Aufruf teurer als vorgesehen: kein weiterer Modellaufruf",
+};
+
+/** How a run or one of its attempts ended, in plain words; the run record keeps the code. */
+export function endText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
+  const status = /^http_(\d+)$/.exec(a.detail ?? "")?.[1]; // the number says whether a key was refused or the provider was busy
+  return booksText(a) ?? ENDS[a.detail ?? ""] ?? (ENDS[a.outcome] ?? a.outcome) + (status ? ` (HTTP ${status})` : "");
+}
+
+/** How an attempt ended: only the route that thinks has attempts, and only there the limit goes to thinking. */
 export function attemptOutcomeText(a: Pick<AgentAttempt, "outcome" | "detail">): string {
-  if (a.outcome === "answer") return "Antwort erhalten";
   if (a.outcome === "incomplete_generation" && a.detail === "stop_max_tokens")
     return "Ausgabelimit mit Nachdenken ausgeschöpft, keine Antwort";
-  if (a.outcome === "invalid_answer" && a.detail === "empty_answer") return "leere Antwort";
-  return booksText(a) ?? a.outcome + (a.detail ? ` (${a.detail})` : "");
+  return endText(a);
 }
 
 /** One attempt as one line: "Versuch 1: Effort high · Antwort erhalten · USD 0.0921". */

@@ -88,6 +88,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-29 | [29 December 2026 · Known faults repaired before the documentation is finished](2026-12-29-known-faults-repaired.md) |
 | 2026-12-29 | [Does the statement apply to the asked position? A third check, built and switched off](2026-12-29-position-check/README.md) |
 | 2026-12-29 | [Each judged reason says what the author found](2026-12-29-reason-marks.md) |
+| 2026-12-29 | [A larger reader with a critic in the import: measured before it may read](2026-12-29-reviewed-reader.md) |
 
 <!-- evidence-records:end -->
 

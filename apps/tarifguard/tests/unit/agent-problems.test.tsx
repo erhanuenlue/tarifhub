@@ -28,7 +28,7 @@ describe("the failing checks of a refused answer", () => {
   it("are named by kind and count under the 'no accepted answer' label", async () => {
     await answer(refused);
     const outcome = screen.getByTestId("agent-outcome");
-    expect(outcome.textContent).toContain("Keine angenommene Antwort: invalid_answer (schema_invalid)");
+    expect(outcome.textContent).toContain("Keine angenommene Antwort: Modellantwort nicht verwertbar. Der Lauf ist trotzdem vollständig");
     const problems = screen.getByTestId("agent-answer-problems");
     expect(outcome.contains(problems)).toBe(true);
     expect(problems.textContent).toBe(

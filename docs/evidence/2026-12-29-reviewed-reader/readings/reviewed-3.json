@@ -1,0 +1,821 @@
+{
+ "schema": "reviewed-reader-readings/1",
+ "arm": "reviewed",
+ "pass": 3,
+ "readings": [
+  {
+   "case": "N01",
+   "group": "G50",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G34",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G35",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G36",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G39",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N03",
+   "group": "G42",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N04",
+   "group": "G43",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N05",
+   "group": "G46",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N06",
+   "group": "G47",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N07",
+   "group": "G34",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N07",
+   "group": "G35",
+   "status": "read",
+   "reasons": [
+    "S2",
+    "S5"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N07",
+   "group": "G36",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N07",
+   "group": "G39",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N08",
+   "group": "G42",
+   "status": "read",
+   "reasons": [
+    "S4"
+   ],
+   "statements": [
+    "S2",
+    "S4"
+   ]
+  },
+  {
+   "case": "N09",
+   "group": "G43",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N10",
+   "group": "G46",
+   "status": "read",
+   "reasons": [
+    "S3"
+   ],
+   "statements": [
+    "S3"
+   ]
+  },
+  {
+   "case": "N11",
+   "group": "G47",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "N12",
+   "group": "G38",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N13",
+   "group": "G40",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N14",
+   "group": "G50",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N15",
+   "group": "G52",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N16",
+   "group": "G23",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "c051",
+   "group": "G52",
+   "status": "read",
+   "reasons": [
+    "S6",
+    "S2"
+   ],
+   "statements": [
+    "S6"
+   ]
+  },
+  {
+   "case": "c052",
+   "group": "G1",
+   "status": "read",
+   "reasons": [
+    "S4",
+    "S3"
+   ],
+   "statements": []
+  },
+  {
+   "case": "c053",
+   "group": "G33",
+   "status": "read",
+   "reasons": [
+    "S6",
+    "S8",
+    "S9"
+   ],
+   "statements": [
+    "S15"
+   ]
+  },
+  {
+   "case": "A01",
+   "group": "G13",
+   "status": "read",
+   "reasons": [
+    "S6",
+    "S5"
+   ],
+   "statements": [
+    "S6",
+    "S7",
+    "S10"
+   ]
+  },
+  {
+   "case": "A02",
+   "group": "G20",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S10"
+   ]
+  },
+  {
+   "case": "A03",
+   "group": "G21",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S11"
+   ]
+  },
+  {
+   "case": "A04",
+   "group": "G24",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S12"
+   ]
+  },
+  {
+   "case": "A05",
+   "group": "G14",
+   "status": "read",
+   "reasons": [
+    "S2",
+    "S4"
+   ],
+   "statements": []
+  },
+  {
+   "case": "A05",
+   "group": "G16",
+   "status": "read",
+   "reasons": [
+    "S2",
+    "S4"
+   ],
+   "statements": []
+  },
+  {
+   "case": "A05",
+   "group": "G17",
+   "status": "read",
+   "reasons": [
+    "S2",
+    "S4"
+   ],
+   "statements": []
+  },
+  {
+   "case": "A06",
+   "group": "G1",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G2",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G3",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G5",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10",
+    "S12"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G6",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G7",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G8",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G9",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G10",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G11",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S10"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A07",
+   "group": "G19",
+   "status": "read",
+   "reasons": [
+    "S6"
+   ],
+   "statements": [
+    "S6"
+   ]
+  },
+  {
+   "case": "A08",
+   "group": "G18",
+   "status": "not_asked",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "A09",
+   "group": "G22",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "A10",
+   "group": "G23",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S5"
+   ]
+  },
+  {
+   "case": "2026-07-01/s2.2/G15",
+   "group": "G15",
+   "status": "read"
+  },
+  {
+   "case": "2026-07-01/s2.4/G12",
+   "group": "G12",
+   "status": "read"
+  },
+  {
+   "case": "2026-07-01/s2.5/G4",
+   "group": "G4",
+   "status": "read"
+  },
+  {
+   "case": "2026-07-01/s2.5/G12",
+   "group": "G12",
+   "status": "read"
+  },
+  {
+   "case": "c003",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S4"
+   ],
+   "statements": [
+    "S5"
+   ]
+  },
+  {
+   "case": "c005",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S5"
+   ]
+  },
+  {
+   "case": "c006",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S5"
+   ]
+  },
+  {
+   "case": "c007",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1",
+    "S2"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "c008",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S3"
+   ],
+   "statements": [
+    "S3"
+   ]
+  },
+  {
+   "case": "c009",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S3"
+   ],
+   "statements": [
+    "S3"
+   ]
+  },
+  {
+   "case": "c014",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S5",
+    "S6"
+   ],
+   "statements": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "case": "c015",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S2",
+    "S8"
+   ]
+  },
+  {
+   "case": "c016",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S4",
+    "S5"
+   ],
+   "statements": [
+    "S3",
+    "S5"
+   ]
+  },
+  {
+   "case": "c017",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1",
+    "S2",
+    "S4"
+   ],
+   "statements": [
+    "S4"
+   ]
+  },
+  {
+   "case": "c018",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1"
+   ],
+   "statements": [
+    "S1",
+    "S2"
+   ]
+  },
+  {
+   "case": "c019",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S3"
+   ],
+   "statements": [
+    "S3"
+   ]
+  },
+  {
+   "case": "c020",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S4"
+   ]
+  },
+  {
+   "case": "c021",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1"
+   ],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "c024",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1"
+   ],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "c025",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "c026",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "c028",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S7"
+   ],
+   "statements": [
+    "S8",
+    "S9"
+   ]
+  },
+  {
+   "case": "c029",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S12"
+   ]
+  },
+  {
+   "case": "c030",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S4",
+    "S7",
+    "S8",
+    "S12",
+    "S14"
+   ],
+   "statements": [
+    "S14",
+    "S15"
+   ]
+  },
+  {
+   "case": "c031",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S10"
+   ]
+  },
+  {
+   "case": "c032",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S5"
+   ],
+   "statements": [
+    "S8"
+   ]
+  },
+  {
+   "case": "c033",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S9"
+   ]
+  },
+  {
+   "case": "c034",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S4",
+    "S5"
+   ],
+   "statements": [
+    "S3",
+    "S4"
+   ]
+  },
+  {
+   "case": "c035",
+   "group": "",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S19"
+   ]
+  },
+  {
+   "case": "c036",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S15",
+    "S16"
+   ],
+   "statements": [
+    "S17",
+    "S20"
+   ]
+  },
+  {
+   "case": "c037",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S17"
+   ],
+   "statements": [
+    "S17",
+    "S20"
+   ]
+  },
+  {
+   "case": "c040",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S7"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "c041",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S7",
+    "S8"
+   ],
+   "statements": [
+    "S11"
+   ]
+  },
+  {
+   "case": "c044",
+   "group": "",
+   "status": "read",
+   "reasons": [
+    "S1"
+   ],
+   "statements": [
+    "S2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "unit": "One (case, sentence ID) per pass, across all groups of the case. For the unjudged pairs one (section, group, sentence ID). Count statements independently of reasons.",
+ "passes": {
+  "reviewed-1": {
+   "N": {
+    "cases_or_pairs": 16,
+    "with_description": 5,
+    "sentences": 6
+   },
+   "K": {
+    "cases_or_pairs": 10,
+    "with_description": 8,
+    "sentences": 8
+   },
+   "January": {
+    "cases_or_pairs": 3,
+    "with_description": 2,
+    "sentences": 2
+   },
+   "U": {
+    "cases_or_pairs": 30,
+    "with_description": 30,
+    "sentences": 41
+   },
+   "beside": {
+    "cases_or_pairs": 4,
+    "with_description": 4,
+    "sentences": 6
+   }
+  },
+  "reviewed-2": {
+   "N": {
+    "cases_or_pairs": 16,
+    "with_description": 5,
+    "sentences": 6
+   },
+   "K": {
+    "cases_or_pairs": 10,
+    "with_description": 9,
+    "sentences": 11
+   },
+   "January": {
+    "cases_or_pairs": 3,
+    "with_description": 2,
+    "sentences": 2
+   },
+   "U": {
+    "cases_or_pairs": 30,
+    "with_description": 30,
+    "sentences": 39
+   },
+   "beside": {
+    "cases_or_pairs": 4,
+    "with_description": 4,
+    "sentences": 6
+   }
+  },
+  "reviewed-3": {
+   "N": {
+    "cases_or_pairs": 16,
+    "with_description": 5,
+    "sentences": 6
+   },
+   "K": {
+    "cases_or_pairs": 10,
+    "with_description": 8,
+    "sentences": 10
+   },
+   "January": {
+    "cases_or_pairs": 3,
+    "with_description": 2,
+    "sentences": 2
+   },
+   "U": {
+    "cases_or_pairs": 30,
+    "with_description": 30,
+    "sentences": 39
+   },
+   "beside": {
+    "cases_or_pairs": 4,
+    "with_description": 4,
+    "sentences": 6
+   }
+  },
+  "local-1": {
+   "N": {
+    "cases_or_pairs": 16,
+    "with_description": 0,
+    "sentences": 0
+   },
+   "K": {
+    "cases_or_pairs": 10,
+    "with_description": 9,
+    "sentences": 9
+   },
+   "January": {
+    "cases_or_pairs": 3,
+    "with_description": 1,
+    "sentences": 1
+   }
+  }
+ }
+}

@@ -1,0 +1,7 @@
+Ein Leseprogramm behauptet, der mit >>> markierte Satz sei der GRUND für eine Tarifänderung. Du bist der Gegenleser und versuchst, diese Behauptung zu widerlegen.
+
+Prüfe der Reihe nach:
+1. gilt_fuer: Von welcher Position, welchem Tarif oder welcher Sache spricht der markierte Satz? (wenige Worte)
+2. trifft_zu: Gehört die Änderung zu dem, wovon der Satz spricht? Ein Satz über eine andere Position gehört nicht dazu. Ein Satz über eine ganze Gruppe gehört dazu, wenn die Position zur Gruppe zählt.
+3. erklaert_warum: Sagt der Satz, warum die Änderung erfolgt ist? Wer nur wiederholt, was geändert wurde, oder nur Bedingungen und Hintergrund nennt, erklärt nichts.
+4. urteil: "bleibt", wenn 2 und 3 ja sind. "weg", wenn 2 oder 3 klar nein ist. "unklar", wenn der Text es nicht hergibt.

@@ -2,7 +2,7 @@ import { writeFileSync } from "node:fs";
 import path from "node:path";
 
 import { reasonBadgeText, reasonLabel, ROLE_TITLES } from "@/lib/analyst";
-import { judgedText, MARK_TEXTS, reasonMark, SECTION_READER } from "@/lib/section-reader";
+import { judgedText, MARK_TEXTS, reasonMark, SECTION_READER, unconfirmed } from "@/lib/section-reader";
 
 import { readSectionReader } from "../section-reader-source";
 
@@ -51,6 +51,20 @@ describe("the count of confirmed reasons and the labels of the section reading",
     expect(both.flatMap((m) => m.positions)).toHaveLength(12);
     expect(fresh.marks).toHaveLength(18);
     expect(fresh.not_confirmed_positions).toBe(13); // these twelve and 1779.00
+  });
+
+  it("a position counts as unconfirmed only where he judged its reasons and confirmed none", () => {
+    const all = fresh.marks.flatMap((m) => m.positions);
+    // the twelve of section 2.4 and 4700.00; 1368.00 and 1779.00 each have one confirmed sentence
+    expect(all.filter((p) => unconfirmed(true, p))).toHaveLength(13);
+    expect([unconfirmed(true, "4700.00"), unconfirmed(true, "1779.00"), unconfirmed(true, "1368.00")]).toEqual([true, false, false]);
+    expect(unconfirmed(false, "1006.00")).toBe(false);
+    expect(unconfirmed(undefined, "1006.00")).toBe(false);
+    expect(unconfirmed(true, "9999.99")).toBe(false);
+    // one change of the position: its own sentences decide, and one nobody judged leaves it open
+    expect(unconfirmed(true, "1006.00", [{ section: "2.4", sid: "S3" }])).toBe(true);
+    expect(unconfirmed(true, "1006.00", [{ section: "2.4", sid: "S3" }, { section: "2.4", sid: "S4" }])).toBe(false);
+    expect(unconfirmed(true, "1006.00", [])).toBe(false);
   });
 
   it("no mark stands beside another reading or a sentence nobody judged", () => {

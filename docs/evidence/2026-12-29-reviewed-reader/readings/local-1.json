@@ -1,0 +1,417 @@
+{
+ "schema": "reviewed-reader-readings/1",
+ "arm": "local",
+ "pass": 1,
+ "readings": [
+  {
+   "case": "N01",
+   "group": "G50",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G34",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G35",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G36",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N02",
+   "group": "G39",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N03",
+   "group": "G42",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N04",
+   "group": "G43",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N05",
+   "group": "G46",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N06",
+   "group": "G47",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N07",
+   "group": "G34",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N07",
+   "group": "G35",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N07",
+   "group": "G36",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N07",
+   "group": "G39",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N08",
+   "group": "G42",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N09",
+   "group": "G43",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N10",
+   "group": "G46",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N11",
+   "group": "G47",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N12",
+   "group": "G38",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N13",
+   "group": "G40",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N14",
+   "group": "G50",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N15",
+   "group": "G52",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "N16",
+   "group": "G23",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "c051",
+   "group": "G52",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "c052",
+   "group": "G1",
+   "status": "read",
+   "reasons": [
+    "S3"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "c053",
+   "group": "G33",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "A01",
+   "group": "G13",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S5"
+   ],
+   "statements": [
+    "S6"
+   ]
+  },
+  {
+   "case": "A02",
+   "group": "G20",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S10"
+   ]
+  },
+  {
+   "case": "A03",
+   "group": "G21",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S11"
+   ]
+  },
+  {
+   "case": "A04",
+   "group": "G24",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S12"
+   ]
+  },
+  {
+   "case": "A05",
+   "group": "G14",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "A05",
+   "group": "G16",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "A05",
+   "group": "G17",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S1"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G1",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G2",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G3",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G5",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G6",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G7",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G8",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G9",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G10",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A06",
+   "group": "G11",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S7"
+   ]
+  },
+  {
+   "case": "A07",
+   "group": "G19",
+   "status": "read",
+   "reasons": [
+    "S3",
+    "S9"
+   ],
+   "statements": [
+    "S6"
+   ]
+  },
+  {
+   "case": "A08",
+   "group": "G18",
+   "status": "read",
+   "reasons": [],
+   "statements": []
+  },
+  {
+   "case": "A09",
+   "group": "G22",
+   "status": "read",
+   "reasons": [
+    "S2"
+   ],
+   "statements": [
+    "S2"
+   ]
+  },
+  {
+   "case": "A10",
+   "group": "G23",
+   "status": "read",
+   "reasons": [],
+   "statements": [
+    "S5"
+   ]
+  }
+ ]
+}

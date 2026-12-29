@@ -1,0 +1,158 @@
+{
+ "reasons": {
+  "today": {
+   "1368.00": [
+    [
+     "2.5/S4",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S8",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S9",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S13",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S16",
+     "grund"
+    ]
+   ],
+   "4700.00": [
+    [
+     "2.5/S8",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S16",
+     "nicht zeigen"
+    ]
+   ]
+  },
+  "reviewed": {
+   "1368.00": [
+    [
+     "2.5/S17",
+     "grund"
+    ],
+    [
+     "2.5/S9",
+     "vorgeschichte"
+    ],
+    [
+     "2.5/S18",
+     "grund"
+    ],
+    [
+     "2.5/S19",
+     "grund"
+    ],
+    [
+     "2.5/S20",
+     "grund"
+    ]
+   ],
+   "4700.00": [
+    [
+     "2.4/S5",
+     "grund"
+    ],
+    [
+     "2.4/S9",
+     "grund"
+    ],
+    [
+     "2.4/S3",
+     "vorgeschichte"
+    ],
+    [
+     "2.4/S8",
+     "grund"
+    ],
+    [
+     "2.5/S8",
+     "vorgeschichte"
+    ]
+   ]
+  }
+ },
+ "starts": {
+  "4700.00": {
+   "today": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "reviewed": [
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "other_approved_gone": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "reasons_in_neither": []
+  },
+  "1368.00": {
+   "today": [
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/4",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1"
+   ],
+   "reviewed": [
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p6/s2.5/1"
+   ],
+   "other_approved_gone": [],
+   "reasons_in_neither": []
+  },
+  "4700.00 and 1368.00": {
+   "today": [
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p6/s2.5/2",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "reviewed": [
+    "2026-07-01/p4/s2.4/2",
+    "2026-07-01/p6/s2.5/5",
+    "2026-07-01/p7/s2.5/1",
+    "2026-07-01/p6/s2.5/3",
+    "2026-07-01/p5/s2.4/3"
+   ],
+   "other_approved_gone": [
+    "2026-07-01/p6/s2.5/2"
+   ],
+   "reasons_in_neither": [
+    "2026-07-01/p4/s2.4/1",
+    "2026-07-01/p5/s2.4/2",
+    "2026-07-01/p6/s2.5/4"
+   ]
+  }
+ },
+ "stops": [
+  "1368.00: 2.5/S9 stands as a reason, filed as «vorgeschichte»",
+  "4700.00: 2.4/S3 stands as a reason, filed as «vorgeschichte»",
+  "4700.00: 2.5/S8 stands as a reason, filed as «vorgeschichte»",
+  "4700.00: the agent no longer starts from 2026-07-01/p6/s2.5/5, approved in another role",
+  "4700.00: the agent no longer starts from 2026-07-01/p7/s2.5/1, approved in another role",
+  "1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/4, which holds an approved reason",
+  "4700.00 and 1368.00: the agent no longer starts from 2026-07-01/p6/s2.5/2, approved in another role"
+ ]
+}

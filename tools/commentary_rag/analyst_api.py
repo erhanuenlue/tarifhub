@@ -101,6 +101,7 @@ import evidence_questions
 import evidence_search
 import generation
 import holdout
+import import_reader
 import judged_reading
 import list_check
 import local_provider
@@ -115,6 +116,7 @@ import run_progress
 import run_question
 import second_check
 import section_reader
+import shown_sentence
 import stored_runs
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
@@ -498,6 +500,23 @@ def _for_a_model(records: dict[str, dict], approved: holdout.Approved) -> dict[s
             continue
         _HEADINGS[sha256] = tuple(section_reader.headings(data))
     return passage_links.under_refused(records, _HEADINGS)
+
+
+_PRINTED: dict[str, shown_sentence.Printed] = {}  # per document SHA-256, read once
+
+
+def _printed(sha256: str) -> shown_sentence.Printed | None:
+    """The headings and footnote calls of a commentary, from its checked bytes; None, with a line in the
+    server's log, where they cannot be had: its sentences are then shown as they are stored."""
+    if sha256 not in _PRINTED:
+        try:
+            data, _ = DOCUMENTS.verified(sha256)
+            _PRINTED[sha256] = shown_sentence.printed(data)
+        except (_Refusal, OSError, subprocess.SubprocessError, ET.ParseError) as exc:
+            _TERMINAL.warning("Word boxes of the document %s not read, its sentences are shown as stored: %s",
+                              sha256[:12], getattr(exc, "title", type(exc).__name__))
+            return None
+    return _PRINTED[sha256]
 
 
 def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
@@ -1475,9 +1494,19 @@ def _record(response: BriefResponse, manifest_sha256: str) -> None:
         ],
         "anchors": len(response.anchors),
     }
-    (folder / f"{response.run_id}.json").write_text(
-        json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
-    )
+    _save(folder / f"{response.run_id}.json", json.dumps(record, ensure_ascii=False, indent=1) + "\n")
+
+
+def _save(path: Path, record: str) -> None:
+    """A run's record, whole or not at all: on a full disk half a file would stop whoever reads the records."""
+    aside = path.with_suffix(".part")
+    try:
+        aside.write_text(record, encoding="utf-8")
+        aside.replace(path)
+    except OSError:
+        with contextlib.suppress(OSError):
+            aside.unlink()
+        raise
 
 
 # --------------------------------------------------------------------------- #
@@ -1594,7 +1623,8 @@ class AgentRunResponse(BaseModel):
     # released of statements, summary, notice (why only code-confirmed claims are shown),
     # not_released (where, index, name, mark, cause and reason: no wording), missing_evidence (a
     # count), checks per position, source_check (without judge names and probabilities) and
-    # second_check (its mode; when enforced also how many statements were asked and withheld)
+    # second_check (its mode; where it ran how it ended, its time and cost; when enforced also how
+    # many statements were asked and withheld)
     verification: dict
     cost_usd: float
     elapsed_ms: int
@@ -1793,7 +1823,7 @@ def _provider(
             raise _Refusal(
                 503,
                 "Claude nicht freigegeben",
-                "the Claude route needs a key and TARIFHUB_ANALYST_LIMIT_USD above 0",
+                "Es braucht einen Schlüssel für Claude (ANTHROPIC_API_KEY) und eine Kostengrenze über 0 (TARIFHUB_ANALYST_LIMIT_USD).",
             )
         config = generation.Config(effort=CLAUDE_EFFORTS[0])
         books = evidence_agent.ProductBooks(
@@ -2658,12 +2688,11 @@ def _agent_run(
     )
     try:
         folder.mkdir(parents=True, exist_ok=True)
-        (runs_dir() / f"{run_id}.json").write_text(record, encoding="utf-8")
+        _save(runs_dir() / f"{run_id}.json", record)
     except OSError as exc:  # a full disk: the reader still gets the answer that is paid for, or why there is none
         _TERMINAL.warning("The record of the run %s cannot be saved: %s", run_id, type(exc).__name__)
         if result.answer is None and notice is None:  # the page would say that the run is recorded
-            ended = result.outcome + (f" ({result.detail})" if result.detail else "")
-            told = f"Keine Antwort: {ended}. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+            told = f"Keine Antwort: {_ended(result.outcome, result.detail)}. Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
             response = response.model_copy(update={"notice": told})
     return response, result
 
@@ -2942,6 +2971,10 @@ def _run_import(job_id: str, edition: date) -> None:
                 e5 = _embedder()
             index = _open_index(e5)
             reader = _reader()
+            answering = _answering()
+            chosen = import_reader.chosen(
+                os.environ, claude_ready=answering["route"] == "claude" and answering["configured"]
+            )
             started = True
             report = edition_import.run(
                 job_id,
@@ -2954,6 +2987,7 @@ def _run_import(job_id: str, edition: date) -> None:
                 model=reader.model_id,
                 payloads=_payloads,
                 e5_lock=_E5_LOCK,
+                chosen=chosen,
             )
             trace.annotate(root, **{"output.value": report.get("added")})
         except Exception as exc:  # noqa: BLE001 - recorded in the job; the thread ends
@@ -3154,7 +3188,9 @@ def comparison_position(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
     code: Annotated[str, PathParam(pattern=r"^\d{4}\.\d{2}$")],
 ) -> PositionView:
-    """The brief the import stored for one position (BAG notation)."""
+    """The brief the import stored for one position (BAG notation). A sentence of the commentary that holds
+    the rest of a heading or a footnote's digit carries beside its stored text what the page shows
+    (shown_sentence)."""
     with _store() as store, store.snapshot():
         found = store.comparison(key)
         _refuse_locked(found)
@@ -3169,7 +3205,7 @@ def comparison_position(
         anchors=payload["anchors"],
         records=payload["records"],
         excerpts=[tuple(x) for x in payload["excerpts"]],
-        reason=payload["reason"],
+        reason=shown_sentence.with_shown(payload["reason"], _printed),
         from_edition=payload["from"],
         to_edition=payload["to"],
         current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,
@@ -3867,13 +3903,16 @@ def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route
     that could not be given back when its attempt ended is given back by the route's next booking or
     reading, under its one lock, also after a restart: no attempt lasts as long as twice a question's time.
     By the wall clock one may, where the machine slept or its clock was set, so a hold of a process that
-    still runs stays."""
+    still runs stays for up to one day. After that only this process can vouch for its own live holds."""
     ledgers = _route_ledgers(books, route)
 
     def ended() -> dict[str, set[str]]:
         waiting = {case for held, case in tuple(_NOT_GIVEN_BACK) if held == ledgers[_HOLD]}  # a copy: another run may add one
         old = agent_search.unsettled(ledgers[_HOLD], older_than_s=2 * QUESTION_S)
-        return {_HOLD: waiting | {case for case, pid in old.items() if not _still_held(ledgers[_HOLD], case, pid)}}
+        # after a day the number says nothing any more: another program may have it by now
+        long_ago = agent_search.unsettled(ledgers[_HOLD], older_than_s=86_400)
+        return {_HOLD: waiting | {case for case, pid in old.items()
+                                  if not _still_held(ledgers[_HOLD], case, None if case in long_ago else pid)}}
 
     return agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
@@ -3923,6 +3962,27 @@ def _books_say(refused: str) -> str:
         return refused
     _TERMINAL.warning("The books stopped a run: %s", refused)
     return agent_search.OUTCOMES[outcome] + "."
+
+
+def _ended(outcome: str, detail: str | None) -> str:
+    """Why a run whose record cannot be saved has no answer, in the page's words (``endText`` in lib/analyst.ts)."""
+    ends = {
+        "deadline": "timeout", "provider_error": "provider_error", "incomplete_generation": "incomplete",
+        "invalid_answer": "protocol_error", "protocol_error": "protocol_error",
+        "model_mismatch": "model_mismatch", "timeout": "timeout", "stop_refusal": "refused_by_model",
+        "input_over_limit": "input_too_long", "unreadable_count": "protocol_error", "unreadable_response": "protocol_error",
+    }
+    if said := ends.get(detail) or ends.get(outcome):
+        return agent_search.OUTCOMES[said]
+    if outcome == "spending_stop":
+        return "Aufruf teurer als vorgesehen: kein weiterer Modellaufruf"
+    if detail in ("already_run", "call_id_taken"):
+        return "Lauf schon verbucht: kein weiterer Modellaufruf"
+    if detail == "case_redefined":
+        return "Lauf schon mit einer anderen Frage verbucht: kein weiterer Modellaufruf"
+    if detail == "time_budget_changed":
+        return "Zeitlimit geändert, die Kostenbücher gelten noch für das alte: kein weiterer Modellaufruf"
+    return "Lauf nicht aufgezeichnet: kein weiterer Modellaufruf"
 
 
 @contextlib.contextmanager

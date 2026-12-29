@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 import { type Health } from "@/lib/ai-health";
 import { originOf, runFromResponse, runFromSteps, type RunOrigin, type RunView } from "@/lib/ai-run";
-import { type AgentRunResponse, answerProblemsText, type ComparisonInfo, type Problem } from "@/lib/analyst";
+import { type AgentRunResponse, answerProblemsText, type ComparisonInfo, endText, type Problem } from "@/lib/analyst";
 import { answersQuestion, type EvidenceAnswer, parseEvidenceAnswer, problemTitle, type Selection, UNREADABLE } from "@/lib/evidence";
 import { ASK_EVERY_MS, parseProgress, SILENT_AFTER } from "@/lib/run-progress";
 import { parseStoredRun, RUN_UNREADABLE, STATE_TEXTS } from "@/lib/stored-runs";
@@ -59,7 +59,7 @@ function withoutDraft(run: AgentRunResponse): { title: string; detail: string | 
   if (run.notice) return { title: what ?? run.notice, detail: why ?? null };
   const problems = answerProblemsText(run.answer_problems);
   return {
-    title: `Keine angenommene Antwort: ${run.outcome}${run.detail ? ` (${run.detail})` : ""}`,
+    title: `Keine angenommene Antwort: ${endText(run)}`,
     // where the saving itself failed, the books or the record lack something of this run
     detail: `Der Lauf ist ${run.outcome === "persistence_error" ? "nicht" : "trotzdem"} vollständig verbucht und aufgezeichnet.` + (problems ? " " + problems : ""),
   };

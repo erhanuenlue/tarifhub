@@ -88,6 +88,13 @@ describe("trace and cost", () => {
     expect(costOf(RUN).toFixed(2)).toBe("0.76");
   });
 
+  it("count a second check that only watches, in a row that says so", () => {
+    const watching = { ...RUN.verification.second_check!, mode: "shadow" as const, asked: null, withheld: null };
+    const run = { ...RUN, verification: { ...RUN.verification, second_check: watching } };
+    expect(Object.values(traceRows(run).at(-1)!).join(" | ")).toBe("Zweite Prüfung, nur zur Beobachtung | gpt-6.3-astra | – | 14.0 s | 0.524");
+    expect(costOf(run)).toBe(costOf(RUN));
+  });
+
   it("name no check model of a run whose record names none", () => {
     const other = { ...RUN, run_id: "ca-20261228T000000Z-00000000" };
     expect(traceRows(other).slice(2).map((r) => r.model)).toEqual(["zwei Prüfmodelle", "ein Prüfmodell"]);

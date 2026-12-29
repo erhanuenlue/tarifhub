@@ -1,0 +1,843 @@
+{
+ "schema": "reviewed-readings/1",
+ "edition": "2026-07-01",
+ "identity": {
+  "reader": "reviewed",
+  "model": "anthropic/claude-sonnet-5-6",
+  "critic_model": "anthropic/claude-sonnet-5-6",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "tries": 2,
+  "prompt_version": "reviewed-reader-1",
+  "instruction_sha256": "8f55324740fd77e1d2763122b338e7c7df728f85e281504b4788c5ebd75d46ad",
+  "critic_instruction_sha256": "5a632c11939bccdb23b8a193c7567079ba449dad2d75cf9c1b545df253dfca84"
+ },
+ "readings": [
+  {
+   "section": "2026-07-01/s2.1",
+   "cache_key": "604f5b2bb2c30172f6b50fdd8e1bf8a72e5fcddd6f7744d2d92b50d94044f2a8",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G13",
+     "change": [
+      "S6"
+     ],
+     "reason": [
+      "S5",
+      "S6"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 7510,
+   "output_tokens": 1575,
+   "seconds": 11.4,
+   "attempts": 1,
+   "offered": [
+    "G13"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 3,
+    "cost_usd": 0.03077
+   }
+  },
+  {
+   "section": "2026-07-01/s2.1",
+   "cache_key": "1ecb8c0e2398d1aa2cf20b934b78d40ad2ae4301a6e351df8c0e3258415a4850",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G20",
+     "change": [
+      "S10"
+     ],
+     "reason": []
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 6126,
+   "output_tokens": 1438,
+   "seconds": 10.0,
+   "attempts": 1,
+   "offered": [
+    "G20"
+   ],
+   "review": {
+    "struck": [
+     "S10"
+    ],
+    "calls": 2,
+    "cost_usd": 0.026632
+   }
+  },
+  {
+   "section": "2026-07-01/s2.1",
+   "cache_key": "0356dd7b120be46dc98734f628ee94b1a21a50dc464a8912a4b4d00e5107a2cf",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G21",
+     "change": [
+      "S11"
+     ],
+     "reason": []
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 6268,
+   "output_tokens": 1397,
+   "seconds": 9.7,
+   "attempts": 1,
+   "offered": [
+    "G21"
+   ],
+   "review": {
+    "struck": [
+     "S12"
+    ],
+    "calls": 2,
+    "cost_usd": 0.026506
+   }
+  },
+  {
+   "section": "2026-07-01/s2.1",
+   "cache_key": "b2a172693c2646352cb046322cce84548af55d4dd48a0671ffa1043802d8d514",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G24",
+     "change": [
+      "S12"
+     ],
+     "reason": []
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 4650,
+   "output_tokens": 1202,
+   "seconds": 7.9,
+   "attempts": 1,
+   "offered": [
+    "G24"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 1,
+    "cost_usd": 0.02132
+   }
+  },
+  {
+   "section": "2026-07-01/s2.2",
+   "cache_key": "b5e8fac83c3acada0f18b938fcfc678a636ba4ff4bd834a7a35045b746fb315a",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G15",
+     "change": [
+      "S1",
+      "S2"
+     ],
+     "reason": [
+      "S2"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 3427,
+   "output_tokens": 836,
+   "seconds": 7.3,
+   "attempts": 1,
+   "offered": [
+    "G15"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 2,
+    "cost_usd": 0.015214
+   }
+  },
+  {
+   "section": "2026-07-01/s2.3",
+   "cache_key": "4087aad4e583e3f4d8361b41c6625ba6729705b16e5f0156edaf6c06cd6ed2c7",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G14",
+     "change": [
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S4"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 6563,
+   "output_tokens": 1549,
+   "seconds": 12.4,
+   "attempts": 1,
+   "offered": [
+    "G14"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 3,
+    "cost_usd": 0.028616
+   }
+  },
+  {
+   "section": "2026-07-01/s2.3",
+   "cache_key": "81cdc1fd00a2478c2e89271a0898dfb08a31c1850b0fcb8af82ef9c4a8204101",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G16",
+     "change": [
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S4"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 6607,
+   "output_tokens": 1484,
+   "seconds": 11.1,
+   "attempts": 1,
+   "offered": [
+    "G16"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 3,
+    "cost_usd": 0.028054
+   }
+  },
+  {
+   "section": "2026-07-01/s2.3",
+   "cache_key": "1510559f077bfab6675d8389b31e8ee6274b3f477f80f324d5cf57fa158f1600",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G17",
+     "change": [
+      "S8"
+     ],
+     "reason": [
+      "S2",
+      "S4"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 6325,
+   "output_tokens": 1930,
+   "seconds": 14.4,
+   "attempts": 1,
+   "offered": [
+    "G17"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 3,
+    "cost_usd": 0.03195
+   }
+  },
+  {
+   "section": "2026-07-01/s2.3",
+   "cache_key": "5ef2fdfe3f57653744ed9cd4bc63cbc8552aeb2ce59a3affbab2af77ef04af99",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [],
+   "problems": [],
+   "prompt_tokens": 3370,
+   "output_tokens": 598,
+   "seconds": 3.9,
+   "attempts": 1,
+   "offered": [
+    "G23"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 1,
+    "cost_usd": 0.01272
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "731cb4db919ea29c237304f804bfbbe79c55291d022a696ee6f2a3aa4697e3b4",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G1",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13071,
+   "output_tokens": 2750,
+   "seconds": 19.6,
+   "attempts": 1,
+   "offered": [
+    "G1"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.053642
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "6bbf24c945743be5f7a02a77ee76d38bfa397dfade7a2631d6eaa1e74f1c9b23",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G2",
+     "change": [
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10",
+      "S12"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13101,
+   "output_tokens": 2885,
+   "seconds": 21.2,
+   "attempts": 1,
+   "offered": [
+    "G2"
+   ],
+   "review": {
+    "struck": [
+     "S11"
+    ],
+    "calls": 5,
+    "cost_usd": 0.055052
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "a4cd9f1dbd3cac87e8d22dd1edf5b3886cc057a95c8a46e03e5d55a942711dd9",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G3",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10",
+      "S12"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13066,
+   "output_tokens": 2889,
+   "seconds": 20.9,
+   "attempts": 1,
+   "offered": [
+    "G3"
+   ],
+   "review": {
+    "struck": [
+     "S11"
+    ],
+    "calls": 5,
+    "cost_usd": 0.055022
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "9d7154bd52e9a356dcf619d121855e81b78dbe88c49f8078032687eb317fd690",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G5",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13516,
+   "output_tokens": 3171,
+   "seconds": 23.5,
+   "attempts": 1,
+   "offered": [
+    "G5"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.058742
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "23dcd336198a27a22359254ca7aa9694769b435f2e66d32b69d0adaf26c875d7",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G6",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13331,
+   "output_tokens": 2904,
+   "seconds": 21.4,
+   "attempts": 1,
+   "offered": [
+    "G6"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.055702
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "800acf5e872880b1eb4023ad38324c2a608c1c8f81200096d5e9d19c20363b39",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G7",
+     "change": [
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10",
+      "S12"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13101,
+   "output_tokens": 2880,
+   "seconds": 21.2,
+   "attempts": 1,
+   "offered": [
+    "G7"
+   ],
+   "review": {
+    "struck": [
+     "S11"
+    ],
+    "calls": 5,
+    "cost_usd": 0.055002
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "c710ecb6f6f0b58ff8f03ab6c24a25ba1aa51b959ef817751937b9630b95eade",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G8",
+     "change": [
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13121,
+   "output_tokens": 2620,
+   "seconds": 20.3,
+   "attempts": 1,
+   "offered": [
+    "G8"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.052442
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "dbeb72b7235c288eaa0057df5a0f1769659e9208d1ce8e9245399ad32c23b2d4",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G9",
+     "change": [
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13121,
+   "output_tokens": 3036,
+   "seconds": 22.2,
+   "attempts": 1,
+   "offered": [
+    "G9"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.056602
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "f6d6b13b93f1763a3a99e44ee165f1bc2ebc22775f378ce1b7d42f57a5ef4fa9",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G10",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13146,
+   "output_tokens": 2645,
+   "seconds": 19.7,
+   "attempts": 1,
+   "offered": [
+    "G10"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.052742
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "156a41fff8ef957b3ba257c5f2cc73ed3c2b3aae75cd865a62772a02d4a2a954",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G11",
+     "change": [
+      "S5",
+      "S7"
+     ],
+     "reason": [
+      "S5",
+      "S10"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 13171,
+   "output_tokens": 2618,
+   "seconds": 21.0,
+   "attempts": 1,
+   "offered": [
+    "G11"
+   ],
+   "review": {
+    "struck": [
+     "S11",
+     "S12"
+    ],
+    "calls": 5,
+    "cost_usd": 0.052522
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "31367584bbb9e38c90a6da7a6df6cfbbf2c0af3ca6993c5ac295c0199b61ce9a",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G12",
+     "change": [
+      "S5",
+      "S9"
+     ],
+     "reason": [
+      "S3",
+      "S5",
+      "S8",
+      "S9"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 15074,
+   "output_tokens": 3049,
+   "seconds": 24.0,
+   "attempts": 1,
+   "offered": [
+    "G12"
+   ],
+   "review": {
+    "struck": [
+     "S1"
+    ],
+    "calls": 6,
+    "cost_usd": 0.060638
+   }
+  },
+  {
+   "section": "2026-07-01/s2.4",
+   "cache_key": "8112feb25749121d42000d3f4de4e09025fc628f35464da0530530cb74ae901f",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G19",
+     "change": [
+      "S6"
+     ],
+     "reason": [
+      "S6"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 8219,
+   "output_tokens": 1114,
+   "seconds": 7.4,
+   "attempts": 1,
+   "offered": [
+    "G19"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 2,
+    "cost_usd": 0.027578
+   }
+  },
+  {
+   "section": "2026-07-01/s2.5",
+   "cache_key": "04c4e79be15e84d281f9f8222fe552ad901c516930c58edca74b861eb1cb56cc",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G4",
+     "change": [
+      "S17"
+     ],
+     "reason": [
+      "S9",
+      "S17",
+      "S18",
+      "S19",
+      "S20"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 16416,
+   "output_tokens": 3431,
+   "seconds": 24.5,
+   "attempts": 1,
+   "offered": [
+    "G4"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 6,
+    "cost_usd": 0.067142
+   }
+  },
+  {
+   "section": "2026-07-01/s2.5",
+   "cache_key": "fc11d59443f1721bd232eb74c2a449ee78fa748deb34c60a145b7d7c5aacd85e",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G12",
+     "change": [
+      "S16",
+      "S17"
+     ],
+     "reason": [
+      "S8"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 8959,
+   "output_tokens": 2000,
+   "seconds": 13.2,
+   "attempts": 1,
+   "offered": [
+    "G12"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 2,
+    "cost_usd": 0.037918
+   }
+  },
+  {
+   "section": "2026-07-01/s4.1",
+   "cache_key": "a4ee37b42afd234ef5afd9b67120656f7c3fa7298cd642bf9b8926a103ea04ef",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G22",
+     "change": [
+      "S2"
+     ],
+     "reason": [
+      "S2"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 4069,
+   "output_tokens": 607,
+   "seconds": 5.7,
+   "attempts": 1,
+   "offered": [
+    "G22"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 2,
+    "cost_usd": 0.014208
+   }
+  },
+  {
+   "section": "2026-07-01/s4.1",
+   "cache_key": "ea247011bf359ac18449668685647dc4152fd2cc70e7101c4bf1aa1ddfafae8f",
+   "model": "anthropic/claude-sonnet-5-6",
+   "prompt_version": "reviewed-reader-1",
+   "status": "read",
+   "links": [
+    {
+     "gid": "G23",
+     "change": [
+      "S5",
+      "S6"
+     ],
+     "reason": [
+      "S5"
+     ]
+    }
+   ],
+   "problems": [],
+   "prompt_tokens": 4149,
+   "output_tokens": 801,
+   "seconds": 6.3,
+   "attempts": 1,
+   "offered": [
+    "G23"
+   ],
+   "review": {
+    "struck": [],
+    "calls": 2,
+    "cost_usd": 0.016308
+   }
+  }
+ ]
+}

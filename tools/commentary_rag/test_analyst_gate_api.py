@@ -274,14 +274,16 @@ def test_in_shadow_the_response_is_baseline_s_and_the_record_holds_the_rest(
 
     run = api.post("/api/v1/agent-runs", json=BODY).json()
 
-    assert run["verification"]["second_check"] == {
-        **before["verification"]["second_check"], "mode": "shadow",
+    record = _record(tmp_path, run)["second_check"]
+    assert record["cost_usd"] > 0
+    assert run["verification"]["second_check"] == {  # the page counts what it cost
+        **before["verification"]["second_check"], "mode": "shadow", "status": "ran",
+        "latency_s": record["latency_s"], "cost_usd": record["cost_usd"],
     }  # fmt: skip
     for shown in (before, run):
         shown["verification"].pop("second_check")
         shown["verification"]["source_check"].pop("latency_s")
     assert (run["answer"], run["verification"]) == (before["answer"], before["verification"])
-    record = _record(tmp_path, run)["second_check"]
     assert (record["mode"], record["asked"], record["withheld"]) == ("shadow", 2, 1)
 
 

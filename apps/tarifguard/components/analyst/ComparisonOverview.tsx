@@ -14,9 +14,11 @@ import {
   reasonBadgeText,
   reasonLabel,
   reasonTotals,
+  READERS,
   STATUS_LABELS,
 } from "@/lib/analyst";
-import { judgedText } from "@/lib/section-reader";
+import { modelName } from "@/lib/ai-words";
+import { judgedText, unconfirmed } from "@/lib/section-reader";
 
 /** The three positions the presentation walks through; the rest of the edition is one click away. */
 export const EXAMPLES = ["4700.00", "1368.00", "6107.35"];
@@ -60,7 +62,9 @@ export function ComparisonOverview({
     [view.positions, reason, kind, text],
   );
   const read = s.reading.readings;
-  const failed = read.filter((r) => r.status !== "read");
+  const failed = [...new Set(read.filter((r) => r.status !== "read").map((r) => r.section))];
+  // the reviewed reader has one reading per section and change; a section counts once, and only whole
+  const whole = new Set(read.map((r) => r.section).filter((section) => !failed.includes(section))).size;
   const calls = read.reduce((sum, r) => sum + r.prompt_tokens + r.output_tokens, 0);
 
   return (
@@ -86,7 +90,7 @@ export function ComparisonOverview({
         </Card>
         <div data-testid="reason-totals">
           <AiContent className="h-full space-y-2 text-xs">
-            <p>Begründungen · KI-Zuordnung (lokales Modell), je Status</p>
+            <p>Begründungen · KI-Zuordnung ({READERS[s.reading.reader ? "reviewed" : "local"]}), je Status</p>
             <ul className="space-y-1">
               {reasonTotals(s).map((t) => (
                 <li key={t.status} className="flex flex-col items-start gap-0.5" data-testid={"reason-total-" + t.status}>
@@ -101,9 +105,13 @@ export function ComparisonOverview({
             <p data-testid="reading-judged">{judgedText(view.reading_judged)}</p>
           </AiContent>
         </div>
-        <Card title="Kommentar gelesen" value={read.length - failed.length + " von " + s.reading.sections.length + " Abschnitten"}>
-          lokales Modell {s.reading.model.replace("ollama/", "")}, {calls.toLocaleString("de-CH")} Tokens
-          {failed.length ? ", nicht gelesen: " + failed.map((r) => r.section).join(", ") : ""}
+        <Card title="Kommentar gelesen" value={whole + " von " + s.reading.sections.length + " Abschnitten"}>
+          {s.reading.reader
+            ? modelName(s.reading.model.replace("anthropic/", "")) + " mit Gegenleser, " + read.length + " Lesungen"
+            : "lokales Modell " + s.reading.model.replace("ollama/", "")}
+          , {calls.toLocaleString("de-CH")} Tokens
+          {failed.length ? ", nicht gelesen: " + failed.join(", ") : ""}
+          {s.reading.reader && whole + failed.length < s.reading.sections.length ? ". Die übrigen Abschnitte nennen keine Änderung." : ""}
         </Card>
       </div>
 
@@ -231,7 +239,7 @@ export function ComparisonOverview({
                 </td>
                 <td className="py-1.5">
                   <AiContent className="ai-content-compact">
-                    <ReasonBadge status={p.reason_status} counts={p.reason_counts} />
+                    <ReasonBadge status={p.reason_status} counts={p.reason_counts} unconfirmed={unconfirmed(view.reading_judged, p.code)} />
                     {changes(p.reason_counts) > 1 ? <span className="ml-1 text-xs">{changeCount(changes(p.reason_counts))}</span> : null}
                   </AiContent>
                 </td>
@@ -273,12 +281,15 @@ export const REASON_TONES: Record<string, string> = {
 
 /**
  * A reason status: the local model's assignment, checked in code (AI output). Render it only on
- * the labelled AI surface (AiContent); a mixed position shows its counts.
+ * the labelled AI surface (AiContent); a mixed position shows its counts. A reason the author
+ * judged and did not confirm (`unconfirmed`) never stands as named, in words and in colour.
  */
-export function ReasonBadge({ status, counts }: { status: string; counts?: Record<string, number> }) {
+export function ReasonBadge({ status, counts, unconfirmed }: { status: string; counts?: Record<string, number>; unconfirmed?: boolean }) {
+  const held = unconfirmed === true && status === "documented";
+  const tone = held ? REASON_TONES.not_found : (REASON_TONES[status] ?? "bg-bg text-muted");
   return (
-    <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-medium " + (REASON_TONES[status] ?? "bg-bg text-muted")} data-testid="reason-badge">
-      {reasonBadgeText(status, counts)}
+    <span className={"inline-flex rounded-full px-2 py-0.5 text-xs font-medium " + tone} data-testid="reason-badge">
+      {held ? "Grund nicht bestätigt" : reasonBadgeText(status, counts)}
     </span>
   );
 }

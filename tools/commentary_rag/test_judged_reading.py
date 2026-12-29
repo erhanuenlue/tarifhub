@@ -118,6 +118,19 @@ def test_the_digest_is_that_of_the_committed_reading() -> None:
     groups, changes = judged()
     assert (len(groups), len(changes), sum(len(c) for c in changes.values())) == (24, 174, 187)
     assert judged_reading.digest(groups, changes) == judged_reading.JUDGED
+    assert judged_reading.digest(groups, changes, numbered=True) == judged_reading.JUDGED_NUMBERED
+
+
+def test_the_same_sentences_under_other_numbers_are_not_the_judged_reading(asked) -> None:
+    """The console finds a mark by the sentence's number. A reading that says the same but counts
+    the sentences of a section otherwise would put Erhan's judgement beside the wrong one."""
+    groups, changes = judged()
+    for change in (c for own in changes.values() for c in own):
+        for quote in (q for role in judged_reading.ROLES for q in change[role]):
+            if quote["section"] == "2.4":  # its first sentence was cut off the heading: one less
+                quote["sid"] = f"S{int(quote['sid'][1:]) - 1}"
+    assert judged_reading.digest(groups, changes) == judged_reading.JUDGED  # word for word the same
+    assert asked(groups, changes, "1006.00", "1779.00") == {False}
 
 
 def test_the_judged_reading_is_known_at_every_position_also_one_not_judged(asked) -> None:

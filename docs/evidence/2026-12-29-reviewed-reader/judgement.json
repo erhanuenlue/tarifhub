@@ -1,0 +1,151 @@
+{
+ "schema": "reviewed-reader-answers/1",
+ "sheet": "leser-8efeda543565",
+ "cases_sha256": "d95dc768f1f9031af955220a9d2d9c4175d5439fa751e5a2ccd132c5d65df813",
+ "judge": "Erhan",
+ "exported": "2026-12-29T19:31:21.510Z",
+ "tasks": {
+  "N01": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 5 nennt die Angleichung von Rechtszitaten. Das passt zum Ausschreiben von «Art.» und «Bst.» in Artikel 12d Buchstabe f KLV.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:22:15.656Z"
+  },
+  "N02": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 2 zur Korrektur des GUMV-Verweises bei seltenen genetischen Krankheiten und Satz 5 zur Angleichung der Rechtszitate.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:22:40.281Z"
+  },
+  "N03": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 4 zur Abstimmung der Anmerkungen von 6206.60 mit denjenigen anderer Gewebe. Satz 2 betrifft den GUMV-Verweis, Satz 5 die Formatierung der Aufzählung.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:22:45.624Z"
+  },
+  "N04": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 2 zur Korrektur des GUMV-Verweises und Satz 5 zur einheitlichen Zitierweise und Rechtschreibung («Hochdurchsatz-Sequenzierung»).",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:22:49.634Z"
+  },
+  "N05": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 3 zur Angleichung der Regelung für ausländische Laboratorien bei 6604.50.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:22:54.368Z"
+  },
+  "N06": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 2 zur Korrektur des GUMV-Verweises bei seltenen genetischen Krankheiten.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:23:07.969Z"
+  },
+  "N07": {
+   "grund": [
+    "S2",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Den Wechsel von b und c auf c und d ordne ich der GUMV-Korrektur in Satz 2 zu, die ausgeschriebenen Rechtszitate Satz 5. Die 34 Positionen sind im Abschnitt nicht einzeln aufgeführt.",
+   "zeit": "2026-12-29T08:23:36.446Z"
+  },
+  "N08": {
+   "grund": [
+    "S2",
+    "S4",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 4 nennt das Ziel der Abstimmung mit anderen Geweben. Satz 2 betrifft den GUMV-Verweis, Satz 5 die Formatierung von a) und b). Die einzelnen Tarifbestandteile werden hier nicht begründet.",
+   "zeit": "2026-12-29T08:23:41.754Z"
+  },
+  "N09": {
+   "grund": [
+    "S2",
+    "S5"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 betrifft die Verweiskorrektur. Satz 5 deckt die ausgeschriebenen Rechtszitate und den Tippfehler in «Hochdurchsatz-sSequenzierung» ab.",
+   "zeit": "2026-12-29T08:23:47.652Z"
+  },
+  "N10": {
+   "grund": [
+    "S3"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 3 begründet die Angleichung der Auslandsregelung für 6604.50. Der Zusatz «klinisch relevante» wird im Abschnitt nicht eigens erklärt.",
+   "zeit": "2026-12-29T08:23:52.696Z"
+  },
+  "N11": {
+   "grund": [
+    "S2"
+   ],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Satz 2 betrifft den GUMV-Verweis bei seltenen erblichen Tumorkrankheiten. Für die ausführlicheren Datenschutzvorgaben wird kein eigener Grund genannt.",
+   "zeit": "2026-12-29T08:23:58.558Z"
+  },
+  "N12": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 5 nennt die Angleichung von Rechtszitaten und Grammatikkorrekturen. Das passt zum Ausschreiben der Abkürzungen und zu «Absätze».",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:24:04.586Z"
+  },
+  "N13": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 5 zur Angleichung von Rechtszitaten. Hier wird «Art. 16 Abs. 1» im Verweis auf das Epidemiengesetz ausgeschrieben.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:24:09.252Z"
+  },
+  "N14": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 4, Abschnitt 3.1, Satz 5 nennt die Angleichung von Rechtszitaten. Das passt zum Ausschreiben von «Art.» und «Bst.» in Artikel 12d Buchstabe f KLV.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:24:13.736Z"
+  },
+  "N15": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "Kommentar per 1. Januar 2026, S. 3, Abschnitt 2.1. Satz 6 verknüpft die Limitationen mit der Änderung von Artikel 12e Buchstabe d KLV. Sätze 1 und 2 erläutern die Anhebung des Höchstalters von 69 auf 74 Jahre.",
+   "bemerkung": "",
+   "zeit": "2026-12-29T08:24:18.452Z"
+  },
+  "N16": {
+   "grund": [],
+   "gelesen": true,
+   "nicht_entscheidbar": false,
+   "anderswo": "",
+   "bemerkung": "Im Vorher-Text steht «Pharmakologie und und Toxikologie». Es entfällt nur das doppelte «und». Abschnitt 2.3 erklärt die Aktualisierung der «Bonnes Pratiques». Keiner der neun Sätze begründet die Korrektur der Doppelung.",
+   "zeit": "2026-12-29T08:24:46.216Z"
+  }
+ }
+}

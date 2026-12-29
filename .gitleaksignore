@@ -40,3 +40,53 @@ docs/evidence/2026-12-24-local-model-switch/hashes.json:generic-api-key:8
 
 # An invented key in a test of commit d1d00068, reworded in the next commit. The squash commit on main does not hold it.
 d1d00068a6d0bd8198751181f7d17506c16383b8:tools/commentary_rag/test_position_check.py:generic-api-key:231
+
+# The frozen cases of the reviewed reader contain ChangeGroup.key() digests from inputs.json.
+# The comparison check uses the fixed public comparison identifier from ADR-035.
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:12
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:38
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:42
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:46
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:50
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:100
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:117
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:134
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:151
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:168
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:172
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:176
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:180
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:230
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:247
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:264
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:281
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:298
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:319
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:337
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:363
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:381
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:402
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:414
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:426
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:438
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:450
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:462
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:474
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:486
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:490
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:494
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:506
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:510
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:514
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:518
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:522
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:526
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:530
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:534
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:538
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:542
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:554
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:566
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:578
+docs/evidence/2026-12-29-reviewed-reader/cases.json:generic-api-key:590
+docs/evidence/2026-12-29-reviewed-reader/same_answers.py:generic-api-key:27
