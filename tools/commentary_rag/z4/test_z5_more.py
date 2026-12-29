@@ -876,9 +876,29 @@ def test_the_judge_probe_takes_invented_answers_only(frozen, capsys) -> None:
     assert frozen.judge() == 0
     for packet, kind in ((frozen.files / "run/packet.json", "more-answers"), (frozen.files / "x.json", "invented")):
         made = json.loads((frozen.files / "run/packet.json").read_text()) | {"set_id": kind}
-        packet.write_text(json.dumps(made)) if kind == "invented" else None
+        if kind == "invented":
+            for item in made["items"]:
+                item["question"] = "Eine neue Frage?"  # the answers are still those of the measurement
+            packet.write_text(json.dumps(made))
         assert zm.main(["probe", "--judge", "astra-6.3", "--packet", str(packet)]) == 2
         assert "invented answers only" in capsys.readouterr().out
+
+
+def test_a_refused_pass_binds_nothing_and_a_noted_cause_ends_well(frozen, capsys) -> None:
+    _deliver(frozen, 1, frozen.sheet.export(1, {}))
+    frozen.land()
+    _says(frozen, capsys, "pass 1 is not complete", "--judge", "astra-6.3", "--instruction", "v0", "--pass", "2")
+    assert not (frozen.files / "run/begun.json").exists()
+    _deliver(frozen, 1, frozen.sheet.export(1, {"main-a": "nein"}))  # no judge was called: he may still correct
+    frozen.land()
+    frozen.judges.script["n004"] = "kein JSON"  # the last call: 1 of 4 is more than 5 %
+    assert frozen.judge() == 2
+    assert "find the cause" in capsys.readouterr().out
+    first = ("--judge", "astra-6.3", "--instruction", "v0", "--pass", "1")
+    assert frozen.judge(*first, "--cause", "the model declines it") == 0
+    assert len(frozen.judges.asked) == 4
+    assert frozen.judge("--judge", "astra-6.3", "--instruction", "v0", "--pass", "2") == 2  # stopped by its own
+    assert len(frozen.judges.asked) == 8
 
 
 def test_a_changed_rule_or_file_stops_every_pass(frozen, capsys) -> None:

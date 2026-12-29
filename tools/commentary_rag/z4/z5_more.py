@@ -1291,8 +1291,9 @@ class Bench:
         """What was noted about its passes: a discarded one, or a cause after which it went on."""
         return rj._rows(self.folder, "notes")
 
-    def run(self, path: Path, number: int, head: str) -> None:
-        """One pass over the packet, continued where a stopped one ended."""
+    def run(self, path: Path, number: int, head: str, begin: Callable[[], object] = dict) -> None:
+        """One pass over the packet, continued where a stopped one ended. ``begin`` is called once
+        nothing refuses the pass any more, before its first call."""
 
         units, name, silent = self.units(path), f"pass-{number}", 0
         for n in range(1, number):
@@ -1301,6 +1302,8 @@ class Bench:
             self._may_go_on(n, len(units))
         if (rows := rj._rows(self.folder, name)) and rj._complete(rows, list(units)):
             raise Refused(f"pass {number} is complete: no pass is run twice")
+        self._may_go_on(number, len(units))
+        begin()
         again = ANEW * sum(n["pass"] == number and n["what"] == "discarded" for n in self.notes())
         for attempt in (1, 2):
             for unit in rj._pending(rj._rows(self.folder, name), list(units), attempt):
@@ -1474,19 +1477,24 @@ def _judge(args: argparse.Namespace) -> None:
     rows, one, two = material(rule_path.parent)
     if spent() >= ALL_BOOKS_USD:
         raise Refused(f"the books hold USD {spent()}: no further call")
-    bound(rule_path.parent, head)
+    begun = (RUN / "begun.json").is_file()
+    if begun:
+        bound(rule_path.parent)
     path = RUN / "packet.json"
     made = rj.zp.render(packet(rows, rj.zp.sha256_file(_found("cases.json")), (two or one)["erstellt"]))
-    if path.is_file() and path.read_bytes() != made:
+    if begun and path.read_bytes() != made:
         raise Refused("the answers for the judges are not those of the first pass")
     path.write_bytes(made)
     bench = _bench(args.judge, args.instruction)
     if args.discard or args.cause:
         bench.note(args.number, "discarded" if args.discard else "went on", args.discard or args.cause,
                    len(bench.units(path)))  # fmt: skip
+        if rj._complete(rj._rows(bench.folder, f"pass-{args.number}"), list(bench.units(path))):
+            print(f"noted; pass {args.number} was complete already")
+            return
     with rj.silenced() as say:
         bench.say = say
-        bench.run(path, args.number, head)
+        bench.run(path, args.number, head, begin=lambda: bound(rule_path.parent, head))
 
 
 def _bench(judge: str, name: str, root: Path | None = None) -> Bench:
@@ -1506,7 +1514,14 @@ def _judge_probe(args: argparse.Namespace) -> None:
     path = args.packet
     items = {i["answer_id"]: i for i in rj.zp._packet(path)[0]["items"]}
     asked_for_real = {c["question"] for c in json.loads(_found("cases.json").read_text(encoding="utf-8"))["cases"]}
-    if rj.zp._packet(path)[0]["set_id"] != "invented" or asked_for_real & {i["question"] for i in items.values()}:
+    file = _found("answers.json")
+    real = json.loads(file.read_text(encoding="utf-8"))["answers"] if file.is_file() else []
+    said_for_real = {c["text"] for a in real for c in a["claims"]}
+    if (
+        rj.zp._packet(path)[0]["set_id"] != "invented"
+        or asked_for_real & {i["question"] for i in items.values()}
+        or said_for_real & {c["text"] for i in items.values() for c in i["answer"]["claims"]}
+    ):
         raise Refused("the probe takes invented answers only")
     bench = _bench(args.judge, args.instruction, RUN / "judge-probe")
     units = bench.units(path)
