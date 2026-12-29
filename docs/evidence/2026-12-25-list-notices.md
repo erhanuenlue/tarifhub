@@ -125,4 +125,4 @@ With the API and a built console running:
 The recordings before and after are made with `ask_all.py`, `unchanged_answers.py` and `page_text.mjs` of the [short answers](2026-12-25-short-answers.md), on the commit before this change and on this one.
 
 *Note of 29 December 2026:* a differing sign that stands alone («≥») is now marked in the viewer. The words found, their order and the sources of the 83 places are the same as above
-([the page of the repaired faults](2026-12-29-known-faults-repaired.md)). `scripts/check.py` compares words and belongs to the commit of this page.
+([the page of the repaired faults](2026-12-29-known-faults-repaired.md)). Since then `scripts/check.py` asks for every sign of a place, not only for its words.
