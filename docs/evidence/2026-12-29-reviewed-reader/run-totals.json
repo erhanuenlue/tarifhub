@@ -1,0 +1,264 @@
+{
+ "sources": [
+  "answers/probe.jsonl",
+  "answers/reviewed-1.jsonl",
+  "answers/reviewed-2.jsonl",
+  "answers/reviewed-3.jsonl"
+ ],
+ "timing": "Elapsed time covers the three passes together, from the UTC start and end of measure.py run. Summed request seconds overlap across concurrent changes.",
+ "probe": {
+  "calls": 8,
+  "input_tokens": 18795,
+  "output_tokens": 4060,
+  "cost_usd": 0.07819,
+  "summed_request_seconds": 31.126,
+  "attempts": {
+   "1": 8
+  },
+  "stops": {
+   "end_turn": 8
+  },
+  "models": {
+   "claude-sonnet-5-6": 8
+  },
+  "by_role": {
+   "reader": {
+    "calls": 3,
+    "input_tokens": 10233,
+    "output_tokens": 2088,
+    "cost_usd": 0.041346,
+    "summed_request_seconds": 14.526,
+    "attempts": {
+     "1": 3
+    },
+    "stops": {
+     "end_turn": 3
+    },
+    "models": {
+     "claude-sonnet-5-6": 3
+    }
+   },
+   "critic": {
+    "calls": 5,
+    "input_tokens": 8562,
+    "output_tokens": 1972,
+    "cost_usd": 0.036844,
+    "summed_request_seconds": 16.6,
+    "attempts": {
+     "1": 5
+    },
+    "stops": {
+     "end_turn": 5
+    },
+    "models": {
+     "claude-sonnet-5-6": 5
+    }
+   }
+  }
+ },
+ "passes": {
+  "1": {
+   "calls": 213,
+   "input_tokens": 508420,
+   "output_tokens": 109129,
+   "cost_usd": 2.10813,
+   "summed_request_seconds": 838.113,
+   "attempts": {
+    "1": 213
+   },
+   "stops": {
+    "end_turn": 213
+   },
+   "models": {
+    "claude-sonnet-5-6": 213
+   },
+   "by_role": {
+    "reader": {
+     "calls": 79,
+     "input_tokens": 287366,
+     "output_tokens": 60024,
+     "cost_usd": 1.174972,
+     "summed_request_seconds": 411.868,
+     "attempts": {
+      "1": 79
+     },
+     "stops": {
+      "end_turn": 79
+     },
+     "models": {
+      "claude-sonnet-5-6": 79
+     }
+    },
+    "critic": {
+     "calls": 134,
+     "input_tokens": 221054,
+     "output_tokens": 49105,
+     "cost_usd": 0.933158,
+     "summed_request_seconds": 426.245,
+     "attempts": {
+      "1": 134
+     },
+     "stops": {
+      "end_turn": 134
+     },
+     "models": {
+      "claude-sonnet-5-6": 134
+     }
+    }
+   }
+  },
+  "2": {
+   "calls": 214,
+   "input_tokens": 511359,
+   "output_tokens": 109751,
+   "cost_usd": 2.120228,
+   "summed_request_seconds": 829.655,
+   "attempts": {
+    "1": 214
+   },
+   "stops": {
+    "end_turn": 214
+   },
+   "models": {
+    "claude-sonnet-5-6": 214
+   },
+   "by_role": {
+    "reader": {
+     "calls": 79,
+     "input_tokens": 287366,
+     "output_tokens": 58680,
+     "cost_usd": 1.161532,
+     "summed_request_seconds": 395.885,
+     "attempts": {
+      "1": 79
+     },
+     "stops": {
+      "end_turn": 79
+     },
+     "models": {
+      "claude-sonnet-5-6": 79
+     }
+    },
+    "critic": {
+     "calls": 135,
+     "input_tokens": 223993,
+     "output_tokens": 51071,
+     "cost_usd": 0.958696,
+     "summed_request_seconds": 433.77,
+     "attempts": {
+      "1": 135
+     },
+     "stops": {
+      "end_turn": 135
+     },
+     "models": {
+      "claude-sonnet-5-6": 135
+     }
+    }
+   }
+  },
+  "3": {
+   "calls": 213,
+   "input_tokens": 509421,
+   "output_tokens": 109537,
+   "cost_usd": 2.114212,
+   "summed_request_seconds": 828.765,
+   "attempts": {
+    "1": 213
+   },
+   "stops": {
+    "end_turn": 213
+   },
+   "models": {
+    "claude-sonnet-5-6": 213
+   },
+   "by_role": {
+    "reader": {
+     "calls": 79,
+     "input_tokens": 287366,
+     "output_tokens": 59935,
+     "cost_usd": 1.174082,
+     "summed_request_seconds": 408.799,
+     "attempts": {
+      "1": 79
+     },
+     "stops": {
+      "end_turn": 79
+     },
+     "models": {
+      "claude-sonnet-5-6": 79
+     }
+    },
+    "critic": {
+     "calls": 134,
+     "input_tokens": 222055,
+     "output_tokens": 49602,
+     "cost_usd": 0.94013,
+     "summed_request_seconds": 419.966,
+     "attempts": {
+      "1": 134
+     },
+     "stops": {
+      "end_turn": 134
+     },
+     "models": {
+      "claude-sonnet-5-6": 134
+     }
+    }
+   }
+  }
+ },
+ "three_passes": {
+  "calls": 640,
+  "input_tokens": 1529200,
+  "output_tokens": 328417,
+  "cost_usd": 6.34257,
+  "summed_request_seconds": 2496.533,
+  "attempts": {
+   "1": 640
+  },
+  "stops": {
+   "end_turn": 640
+  },
+  "models": {
+   "claude-sonnet-5-6": 640
+  },
+  "by_role": {
+   "reader": {
+    "calls": 237,
+    "input_tokens": 862098,
+    "output_tokens": 178639,
+    "cost_usd": 3.510586,
+    "summed_request_seconds": 1216.552,
+    "attempts": {
+     "1": 237
+    },
+    "stops": {
+     "end_turn": 237
+    },
+    "models": {
+     "claude-sonnet-5-6": 237
+    }
+   },
+   "critic": {
+    "calls": 403,
+    "input_tokens": 667102,
+    "output_tokens": 149778,
+    "cost_usd": 2.831984,
+    "summed_request_seconds": 1279.981,
+    "attempts": {
+     "1": 403
+    },
+    "stops": {
+     "end_turn": 403
+    },
+    "models": {
+     "claude-sonnet-5-6": 403
+    }
+   }
+  },
+  "started_utc": "2026-12-29T19:15:21Z",
+  "ended_utc": "2026-12-29T19:26:14Z",
+  "elapsed_seconds": 653
+ }
+}
