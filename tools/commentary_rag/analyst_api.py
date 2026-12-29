@@ -478,6 +478,25 @@ def _documented(records: dict[str, dict], passages) -> dict[str, dict]:
     return {pid: {**r, "document_sha256": of[pid]} for pid, r in records.items()}
 
 
+_HEADINGS: dict[str, tuple[section_reader.Heading, ...]] = {}  # per document SHA-256, read once
+
+
+def _for_a_model(records: dict[str, dict], approved: holdout.Approved) -> dict[str, dict]:
+    """The records as a model is given them: those of a chapter of refused applications say so
+    (passage_links.under_refused). The headings are read from the checked bytes of the document each
+    passage was cut from; where those cannot be had, the server's log says so and the passages of
+    that document are given as they stand."""
+    for sha256 in {r["document_sha256"] for r in records.values()} - _HEADINGS.keys():
+        try:
+            data, _ = DOCUMENTS.verified(sha256, approved)
+        except _Refusal as exc:
+            _TERMINAL.warning("Headings of the document %s not read, a chapter of refused applications "
+                              "is not named to the model: %s", sha256[:12], exc.title)
+            continue
+        _HEADINGS[sha256] = tuple(section_reader.headings(data))
+    return passage_links.under_refused(records, _HEADINGS)
+
+
 def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
     """Why the passages cannot be cited, if one of them names a document this installation does
     not serve (an earlier file of its edition): a citation opens the page of its own document."""
@@ -2119,6 +2138,7 @@ def _agent_run(
                 retriever = _Serialized(
                     retrieval.Retriever(loaded.built.passages, product_index.embedder(loaded.e5))
                 )
+        records = _for_a_model(records, approved)
         condition = evidence_agent.CONDITIONS["agent"]
         with trace.span(
             "retrieval.initial",
@@ -3809,7 +3829,7 @@ def _agent_search(
             question=change_brief.brief_question(current, date.fromisoformat(inputs["end"])),
             editions=editions,
             initial=initial,
-            records=inputs["records"],
+            records=_for_a_model(inputs["records"], approved),
             rank=rank,
             send=agent_search.sender(client),
             count=agent_search.counter(client),

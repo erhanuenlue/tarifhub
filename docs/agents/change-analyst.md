@@ -238,6 +238,11 @@ change as one sentence the code confirms, the supplied passage that dates the ch
 sources, restrictions and reasons. Their version is in the run's evidence (`facts_version`), with the positions whose dating
 passage found no place among the five starting passages (`dates_without_place`).
 
+Every model that reads a passage of a chapter of refused applications («Abgelehnte Anträge») is told so: where the passage's own
+text does not hold the chapter's heading, the heading stands before the section's title (`passage_links.under_refused`, read from
+the headings the document prints). The index, its ranking and every other passage stay byte for byte what they were. The section
+reading of an import gets the same title, so the one section concerned is read once more at the next import.
+
 The rest is "Nicht übernommen": the API and the console give its number, a mark and a plain reason, never its wording. Entries the
 model lists as missing evidence are only counted. The raw answer, every verdict with its judge and probability, and the
 gate's decision per statement stay in the run record (`TARIFHUB_ANALYST_RUNS/<run_id>.json`).

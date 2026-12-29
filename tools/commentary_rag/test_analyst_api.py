@@ -36,6 +36,7 @@ import generation
 import local_provider
 import product_evidence
 import second_check
+import section_reader
 from test_change_brief import JAN, JUL, _tree
 from test_change_brief import brief as cli_brief
 from test_change_brief import env  # noqa: F401 - the shared repository fixture
@@ -486,6 +487,44 @@ def test_a_fresh_local_answer_is_booked_in_the_product_books_and_recorded(
     assert ledger[0]["event"] == "books" and ledger[0]["budget_usd"] == 0.0
     assert {e["event"] for e in ledger[1:]} == {"reserve", "settle"}
     assert record["kind"] == "agent" and record["record"]["outcome"] == "answer"
+
+
+def test_a_passage_under_the_refused_applications_reaches_the_model_and_the_page_with_that_heading(
+    api, monkeypatch
+):
+    """The chapter's heading stands with one passage of the chapter or, as here, with none: the model
+    read of a refused application like of a change (passage_links.under_refused)."""
+    ollama = CitingOllama()
+    monkeypatch.setattr(analyst_api, "_LOADED", {})
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    chapter = section_reader.Heading(1, "2", "2. Abgelehnte Anträge")
+    monkeypatch.setattr(section_reader, "headings", lambda data: [chapter] if b"2.5 Position" in data else [])
+    original = local_provider.client
+    monkeypatch.setattr(
+        analyst_api.local_provider,
+        "client",
+        lambda url, **options: original(url, upstream=httpx.MockTransport(ollama), **options),
+    )
+    run = api.post("/api/v1/agent-runs", json={"positions": ["1368.00"], "from": JAN, "to": JUL}).json()
+    assert run["outcome"] == "answer"
+    given = re.findall(r'<passage id="([^"]+)"[^>]*abschnittstitel="([^"]*)"', ollama.requests[-1]["messages"][1]["content"])
+    of_july = [title for pid, title in given if pid.startswith(JUL)]
+    assert of_july and all(title.startswith("Abgelehnte Anträge: ") for title in of_july)
+    assert not any("Abgelehnte" in title for pid, title in given if pid.startswith(JAN))
+    assert {p["section_title"] for p in run["passages"] if p["passage_id"].startswith(JUL)} <= set(of_july)
+
+
+def test_the_headings_of_a_document_that_cannot_be_read_stop_no_run_and_the_log_says_so(monkeypatch, caplog):
+    def gone(sha256, approved):
+        raise analyst_api._Refusal(503, "Quelle nicht verfügbar", "k.pdf is not on this installation")
+
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    monkeypatch.setattr(analyst_api, "DOCUMENTS", SimpleNamespace(verified=gone))
+    records = {"p": {"document_sha256": "ab" * 32, "section": "3.1", "section_title": "GAAD", "text": "Kein Nutzen."}}
+    with caplog.at_level("WARNING", logger="uvicorn.error"):
+        assert analyst_api._for_a_model(records, None)["p"] is records["p"]
+    assert "abababababab" in caplog.text and "Quelle nicht verfügbar" in caplog.text
+    assert analyst_api._HEADINGS == {}  # read at the next question
 
 
 def test_the_claude_route_needs_a_key_and_a_limit(api, monkeypatch):

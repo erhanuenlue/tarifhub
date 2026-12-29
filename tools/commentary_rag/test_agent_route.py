@@ -36,6 +36,7 @@ import evidence_queries
 import generation
 import run_question
 import second_check
+import section_reader
 from test_analyst_import_api import api, wait_for_job  # noqa: F401 - the shared fixtures
 from test_change_brief import (
     JUL,
@@ -143,6 +144,22 @@ def test_the_agent_searches_by_code_and_its_words_reach_no_field_trace_or_ledger
     for text in (response.text, ledger, json.dumps(traced, ensure_ascii=False, default=str)):
         assert "99.9" not in text and "rückwirkend" not in text
     assert provider.bodies[0]["tool_choice"] == {"type": "auto", "disable_parallel_tool_use": True}
+
+
+def test_the_agent_is_told_which_passages_stand_under_the_refused_applications(api, asked, monkeypatch, tmp_path):  # noqa: F811
+    """The agent reads the chapter's heading; the answer's cards keep the section's own title."""
+    provider = Provider(searching("Auftragstaxe", "toolu_1"), searching("Tarif", "toolu_2"))
+    monkeypatch.setattr(analyst_api, "_provider", provider.configured(tmp_path))
+    first = asked(["4700.00", "1368.00"])
+    simple = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/search").json()
+    monkeypatch.setattr(analyst_api, "_HEADINGS", {})
+    chapter = section_reader.Heading(1, "2", "2. Abgelehnte Anträge")
+    monkeypatch.setattr(section_reader, "headings", lambda data: [chapter] if b"2.5 Position" in data else [])
+    response = api.post(f"/api/v1/evidence-answers/{first['answer_id']}/agent")
+    assert response.status_code == 200, response.text
+    said = json.dumps(provider.bodies, ensure_ascii=False)
+    assert "Abgelehnte Anträge: " in said
+    assert response.json()["answer"]["positions"] == simple["positions"] and "Abgelehnte" not in response.text
 
 
 def test_without_a_provider_the_cards_stand_and_the_agent_says_so(api, asked, monkeypatch):  # noqa: F811
