@@ -51,9 +51,9 @@ Three adapters were trained on V2 and compared with three V1 adapters, trained a
 
 The decision above does not change: the extractor remains an experiment outside the value path. The causes of the wrong labels are corrected by hand in V2 and not in the code ([issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). Evidence: [data set V2](../evidence/2026-12-23-z3-dataset-v2.md).
 
-## Addendum of <<DATE>>: the causes of the wrong labels
+## Addendum of 29 December 2026: the causes of the wrong labels
 
-A second build of the training records no longer makes the mistakes that V2 corrects by hand ([`extractor_records.py`](../../tools/commentary_rag/extractor_records.py), [issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). It stands beside the first one. V1, V2, the frozen split, the adapters and every number above are unchanged and can still be rebuilt.
+A second build of the training records no longer has the four causes of wrong labels that V2 corrects by hand ([`extractor_records.py`](../../tools/commentary_rag/extractor_records.py), [issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). It stands beside the first one. V1, V2, the frozen split, the adapters and every number above are unchanged and can still be rebuilt.
 
 No adapter was trained on the new records, so the decision and the results above do not change. A training on them needs a split version and marks of its own first. Evidence: [the training records](../evidence/2026-12-29-known-faults-repaired.md#the-training-records).
 

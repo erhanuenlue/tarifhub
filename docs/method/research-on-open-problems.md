@@ -141,7 +141,7 @@ Both causes fit the results. Neither has been tested, so neither is a finding.
 
 **Decided.** The PDF reader stays, and every value is checked against the official workbook ([ADR-032](../adr/032-intake-parser-routing.md)). In the answer, a sentence of the commentary appears only after Erhan has approved it, and it links to its place in the original.
 
-**Open.** The check for wrong joins in the training material (issue #257). Added <<DATE>>: a second build of the training records joins neither across a page nor across a heading ([the training records](../evidence/2026-12-29-known-faults-repaired.md#the-training-records)).
+**Open.** The check for wrong joins in the training material (issue #257). Added 29 December 2026: a second build of the training records joins neither across a page nor across a heading ([the training records](../evidence/2026-12-29-known-faults-repaired.md#the-training-records)).
 
 ## 6. Nobody notices what is missing from a list
 
