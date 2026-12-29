@@ -176,6 +176,8 @@ The product keeps 120 s of a question for its checks. No call of the passes took
 - **The bar was set after a look at these data.** The author's second reading was known when the candidates were drafted.
 - **The heading differs in one attribute.** The product gives a passage the whole heading of its section, `texts.json` only the heading's first line. Development and measurement read `texts.json`. The rest of the request is
   the same byte for byte, and the first passage of each section prints the whole heading in both.
+- **The author has seen development figures.** On 29 December, before he judges the new statements, two progress messages of the session that built the check gave him the counts of the passes, how the development cases are made up and which of the
+  known statements were missed. On the same day he asked for reports without any of this. He has seen no result on a new statement.
 - **«Ja» is one model's reading.** It is asked for a quoted tie, and code checks that the quote is there, not that it is a tie.
 
 ## Run it again
