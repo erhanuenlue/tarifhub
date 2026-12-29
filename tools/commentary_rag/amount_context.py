@@ -91,6 +91,21 @@ _ACTUAL = re.compile(
     r"(?:Empfehlung|Vorschlag|Antrag)|\b(?:beschloss|entschied|beschlossen|entschieden|umgesetzt)\b",
     re.IGNORECASE,
 )
+# A recommendation can be the object of an implementation or a refusal.
+_IMPLEMENTED = re.compile(
+    r"\b(?:setzt(?:en?)?\b.*\bum(?!\s*(?:CHF|Fr\.|\d))|tritt\b.*\bin Kraft|umgesetzt|beschlossen|vollzogen)\b",
+    re.IGNORECASE,
+)
+_REJECTED = re.compile(
+    r"\b(?:gegen|abgelehnt|verworfen|nicht (?:um(?!\s*(?:CHF|Fr\.|\d))|in Kraft|umgesetzt|beschlossen|vollzogen))\b",
+    re.IGNORECASE,
+)
+# «... gesenkt, wie empfohlen» reports an actual cut, unlike «eine Senkung wurde empfohlen».
+_POSTSCRIPT = re.compile(
+    r"\b(?:reduziert|gesenkt|gekürzt|senkt|kürzt|sinkt|senkte|kürzte)\b.*(?:,\s*wie\b|\()"
+    r".*(?:empfohlen|vorgeschlagen|Empfehlung|Vorschlag)",
+    re.IGNORECASE,
+)
 _FORECAST = re.compile(r"\b(?:soll(?:en|te[n]?)?|werde|sei|Ziel|angestrebt\w*|erwartet\w*|geschätzt\w*)\b", re.IGNORECASE)
 _FEE = re.compile(r"\bfees? for service\b|gebühr", re.IGNORECASE)
 _RISES = re.compile(r"steig|stieg|erhöh|\bmehr|\banheb|angehoben|\banhebung|zusätzlich", re.IGNORECASE)
@@ -210,9 +225,15 @@ def _only_proposed(text: str, sources: Sequence[str], previous: str) -> bool:
 
 def _reports_proposal(part: str) -> bool:
     """A proposal word must describe the amount, not the reason a decision was made."""
-    if _AS_PROPOSED.search(part):
+    if _REJECTED.search(part):
+        return True
+    if _IMPLEMENTED.search(part):
         return False
-    if _ACTUAL.search(part) and not re.search(r"\bgegen\b", part, re.IGNORECASE):
+    if _FORECAST.search(part) and _KEPT_APART.search(part):
+        return True
+    if _AS_PROPOSED.search(part) or _ACTUAL.search(part):
+        return False
+    if _POSTSCRIPT.search(part):
         return False
     return bool(_KEPT_APART.search(part))
 

@@ -20,7 +20,8 @@ CUT, MARK = "cut", "mark"
 
 # a passage number («2026-07-01/p4/s2.4/2»), a tag of the prompt, or its attribute without the tag
 _MARK = re.compile(
-    r"\d{4}-\d{2}-\d{2}/p\d+|</?\s*(?:passage|tabellenkopf|chunk)\b|\bpassage[ _]id\b|\bchunk[ _]id\b", re.IGNORECASE
+    r"\d{4}-\d{2}-\d{2}/p\d+|</?\s*(?:passagen?|tabellenkopf|chunk|frage|ausgaben|suchergebnis|bereits_geliefert)\b"
+    r"|\b(?:passage|chunk)[ _]id\b", re.IGNORECASE
 )
 # a sentence ends at its mark, or at the dash of a round amount («um CHF 5.-»), before what closes it
 _END = re.compile(r"(?:[.!?…]|\.[-–])[\s»“”\"'’)\]]*$")

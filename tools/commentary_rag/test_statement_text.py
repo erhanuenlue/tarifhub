@@ -46,6 +46,11 @@ def test_a_whole_text_is_not_broken(text):
         f"Der Grund steht in der Passage mit der ID {PASSAGE}.",
         "Das EDI kürzt die Auftragstaxe.</passage>",
         "Die Zuschläge stehen im <tabellenkopf> der Liste.",
+        "Die Vergütung bleibt gleich. </passagen>.",
+        'Die Vergütung bleibt gleich. <suchergebnis runde="eins">.',
+        "Der Kommentar nennt <bereits_geliefert>.",
+        "Dies bestätigt die <frage> im Kommentar.",
+        "Die Änderung gilt für beide </ausgaben>.",
     ],
 )
 def test_a_mark_of_the_prompt_is_broken(text):

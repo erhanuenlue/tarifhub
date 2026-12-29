@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import answer_gate
 import claim_verifier as cv
+import passage_replay
 import product_evidence as pe
 import second_check
 from test_brief_confirmation import ANCHORS, JAN, JUL, RUN2_CLAIM_1, SCREENING, TAXE, _check
@@ -660,8 +661,6 @@ def test_a_named_position_cannot_borrow_the_tariff_of_another_test(monkeypatch):
 
 
 def test_removing_a_broken_subject_cannot_undo_a_section_veto(monkeypatch):
-    import passage_replay
-
     monkeypatch.setattr(sys.modules[__name__], "RECORDS", passage_replay.inputs()["after"])
     claims = [
         claim("Für die Auftragstaxe gilt nun (<passage id=", S24_3),

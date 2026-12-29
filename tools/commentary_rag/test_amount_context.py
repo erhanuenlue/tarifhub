@@ -300,3 +300,23 @@ def test_a_forecast_cannot_turn_into_an_implemented_cut(decision):
     proposal = "Der Runde Tisch empfahl eine Senkung der Auftragstaxe um CHF 10.-."
     assert held([(f"{proposal} {decision}", ROUND_TABLE)], "4700.00") == {0: PROPOSED}
     assert held([(proposal, ROUND_TABLE), (decision, ROUND_TABLE)], "4700.00") == {1: PROPOSED}
+
+
+@pytest.mark.parametrize(
+    ("text", "reported"),
+    [
+        ("Die Auftragstaxe wird um CHF 10.- gekürzt, wie vom Runden Tisch empfohlen.", False),
+        ("Die Auftragstaxe wurde um CHF 10.- reduziert (Empfehlung des Runden Tisches).", False),
+        ("Die Auftragstaxe sollte nach dem Vorschlag des Runden Tisches um CHF 10.- sinken.", True),
+        ("Wie vom Runden Tisch empfohlen, sollte die Auftragstaxe um CHF 10.- sinken.", True),
+        ("Die vorgeschlagene Reduktion der Auftragstaxe um CHF 10.- wurde nicht beschlossen.", True),
+        ("Das EDI setzte die vorgeschlagene Kürzung um CHF 10.- nicht um.", True),
+        ("Das EDI setzte die vorgeschlagene Kürzung um CHF 10.- um.", False),
+        ("Die empfohlene Kürzung der Auftragstaxe um CHF 10.- tritt in Kraft.", False),
+        ("Die empfohlene Kürzung der Auftragstaxe um CHF 10.- tritt nicht in Kraft.", True),
+        ("Die vorgeschlagene Kürzung der Auftragstaxe um CHF 10.- wird umgesetzt.", False),
+        ("Die vorgeschlagene Kürzung der Auftragstaxe um CHF 10.- wird nicht umgesetzt.", True),
+    ],
+)
+def test_a_recommendation_and_its_implementation_are_different_claims(text, reported):
+    assert held([(text, ROUND_TABLE, DECISION)], "4700.00") == ({} if reported else {0: PROPOSED})
