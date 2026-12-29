@@ -174,8 +174,9 @@ key or with a limit of 0 an agent run answers 503 "Claude nicht freigegeben". Th
 were opened with: when the setting differs from it, no model is called and the product page says «Kostengrenze geändert, die
 Kostenbücher gelten noch für die alte». When the books cannot be written (a full disk, a folder without the right to write), no model
 is called either: the product page says «Kostenbücher nicht beschreibbar», and a call already sent stays booked at its reservation.
-The main page and the comparison page say the same sentences under «Lauf verweigert» (status 409); the API's terminal names the cause
-(`budget_changed`, `books_unwritable`, `books_unreadable` or `ledger_damaged`). The
+The main page and the comparison page say the same sentences, under «Lauf verweigert» (status 409) or, where a line cannot be written
+after a run has begun, as its end «Keine Antwort»; the API's terminal names the cause (for example `budget_changed`,
+`books_unwritable`, `ledger_damaged` or `reservation_not_saved`). The
 import's section reading still uses
 the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
 `qwen3:4b-instruct-2507-q4_K_M` and the network.

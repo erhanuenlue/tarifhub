@@ -2559,8 +2559,13 @@ def _agent_run(
             "geliefert (keine Aussage, nichts belegt). Sie wird nicht als Antwort gezeigt. Alle "
             "Versuche sind verbucht."
         )
-    elif result.outcome == "refused" and result.detail in _BOOKS_REFUSE:
+    elif result.detail in _BOOKS_REFUSE and result.outcome == "refused":
         notice = f"Lauf verweigert: {_books_say(result.detail)}"
+    elif result.detail in _BOOKS_REFUSE and result.outcome == "persistence_error":
+        notice = (
+            f"Keine Antwort: {_books_say(result.detail)} "
+            "Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+        )
     response = FreshAgentRun(
         run_id=run_id,
         brief_run_id=body.brief_run_id,
@@ -3847,23 +3852,22 @@ def _route_lock(books: evidence_agent.ProductBooks, route: str) -> Path:
 def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route:
     """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
     one lock: the product ledger, each model step's ledger and the comparison page's hold. A hold
-    that could not be given back when its attempt ended is given back here, once the books can be
-    written again, also after a restart: no attempt lasts as long as twice a question's time."""
-    kept = agent_search.Route(
+    that could not be given back when its attempt ended is given back by the route's next booking or
+    reading, under its one lock, also after a restart: no attempt lasts as long as twice a question's time."""
+    ledgers = _route_ledgers(books, route)
+
+    def ended() -> dict[str, set[str]]:
+        waiting = {case for held, case in tuple(_NOT_GIVEN_BACK) if held == ledgers[_HOLD]}  # a copy: another run may add one
+        return {_HOLD: waiting | agent_search.unsettled(ledgers[_HOLD], older_than_s=2 * QUESTION_S)}
+
+    return agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
         lock=_route_lock(books, route),
         limit_usd=books.limit_usd,
-        ledgers=_route_ledgers(books, route),
+        ledgers=ledgers,
         product=lambda: agent_search.product_books(books),
+        ended=ended,
     )
-    ledger = kept.ledgers[_HOLD]
-    ended = {case for held, case in tuple(_NOT_GIVEN_BACK) if held == ledger}  # a copy: another run may add one meanwhile
-    ended |= agent_search.unsettled(ledger, older_than_s=2 * QUESTION_S)  # of a process that is gone
-    for case in ended:
-        if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
-            break  # each one would wait for the books' lock again
-        _NOT_GIVEN_BACK.discard((ledger, case))
-    return kept
 
 
 def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.RouteBooks:
@@ -3872,9 +3876,10 @@ def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> ag
     return _route(books, route).books(step)
 
 
-# why the books refuse a comparison run, by the word its refusal opens with or the detail of its outcome "refused", as the
-# product page's model steps say it; "locked": another process does not let go of the books
+# why the books refuse a comparison run or stop one, by the word its refusal opens with or the detail of its outcome
+# ("refused", "persistence_error"), as the product page's model steps say it; "locked": another process does not let go
 _BOOKS_REFUSE = {
+    **dict.fromkeys(("books_not_saved", "reservation_not_saved", "release_not_saved", "settlement_not_saved"), "books_unwritable"),
     "books_unwritable": "books_unwritable", "locked": "books_unwritable", "books_unreadable": "books_unreadable",
     "ledger_damaged": "books_unreadable", "budget_changed": "books_other_limit", "budget": "budget",
     "admission_budget": "budget",
@@ -3882,11 +3887,11 @@ _BOOKS_REFUSE = {
 
 
 def _books_say(refused: str) -> str:
-    """The fixed German sentence for books that refuse a run, else ``refused`` as it is; the server's log keeps the cause."""
+    """The fixed German sentence for books that refuse or stop a run, else ``refused`` as it is; the server's log keeps the cause."""
     outcome = _BOOKS_REFUSE.get(refused.partition(":")[0])
     if outcome is None:
         return refused
-    _TERMINAL.warning("The run was refused: %s", refused)
+    _TERMINAL.warning("The books stopped a run: %s", refused)
     return agent_search.OUTCOMES[outcome] + "."
 
 

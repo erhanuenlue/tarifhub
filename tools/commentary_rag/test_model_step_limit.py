@@ -11,6 +11,7 @@ cache write, 20 per million output tokens, times 1.1 for US inference).
 
 from __future__ import annotations
 
+import contextlib
 import fcntl
 import json
 import sys
@@ -253,19 +254,49 @@ def test_a_hold_whose_service_ended_is_given_back_once_no_attempt_can_still_run(
     assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == held
 
 
-def test_holds_that_wait_to_be_given_back_keep_a_question_no_longer_than_one_wait_for_the_books(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
-    product = analyst_api._provider()[3]
+def _waiting_holds(product, monkeypatch, *cases):
+    """Holds of ended runs that could not be given back, and the list of every take of the route's lock."""
     kept = analyst_api._route(product, "claude")
-    for case in ("c1", "c2", "c3", "c4"):
+    for case in cases:
         kept.hold("comparison-hold", case, 0, 0.5, [])
-    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", {(kept.ledgers["comparison-hold"], f"c{n}") for n in (1, 2, 3, 4)})
-    monkeypatch.setattr(analyst_api.agent_search, "LOCK_WAIT_S", 0.3)
+    monkeypatch.setattr(analyst_api, "_NOT_GIVEN_BACK", {(kept.ledgers["comparison-hold"], case) for case in cases})
+    taken, take = [], analyst_api.agent_search._locked
+    monkeypatch.setattr(analyst_api.agent_search, "_locked", lambda lock: taken.append(lock) or take(lock))
+    return kept, taken
+
+
+def test_holds_that_wait_to_be_given_back_cost_a_question_one_wait_for_the_books_in_all(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    kept, taken = _waiting_holds(analyst_api._provider()[3], monkeypatch, "c1", "c2", "c3", "c4")
+    monkeypatch.setattr(analyst_api.agent_search, "LOCK_WAIT_S", 0.05)
     with kept.lock.open("a") as other:
         fcntl.flock(other.fileno(), fcntl.LOCK_EX)  # another process holds the books
-        began = time.monotonic()
-        analyst_api._route(product, "claude")
-        assert time.monotonic() - began < 0.6
-    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
+        refused = api.post("/api/v1/agent-runs", json=ASKED)
+        assert refused.json()["detail"] == "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf."
+    assert taken == [kept.lock]
+    # all four are given back where the next reading takes the lock anyway
+    assert analyst_api._route(analyst_api._provider()[3], "claude").committed(["comparison-hold"]) == 0.0
+    assert taken == [kept.lock] * 2
+
+
+def test_two_runs_at_once_give_a_waiting_hold_back_once(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above
+    product = analyst_api._provider()[3]
+    _waiting_holds(product, monkeypatch, "c1")
+    both, take = threading.Barrier(2, timeout=10), analyst_api.agent_search._locked
+
+    def together(lock):  # both have seen the open hold before either takes the lock
+        with contextlib.suppress(threading.BrokenBarrierError):
+            both.wait()
+            both.abort()
+        return take(lock)
+
+    monkeypatch.setattr(analyst_api.agent_search, "_locked", together)
+    runs = [threading.Thread(target=lambda: analyst_api._route(product, "claude").committed(["comparison-hold"])) for _ in range(2)]
+    for run in runs:
+        run.start()
+    for run in runs:
+        run.join()
+    ledger = (claude / "analyst-claude-comparison-hold-ledger.jsonl").read_text().splitlines()
+    assert [e["event"] for e in map(json.loads, ledger)] == ["reserve", "settle"]
 
 
 def test_a_run_that_ends_while_another_reads_the_open_holds_does_not_stop_it(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above

@@ -111,10 +111,12 @@ the two points left open above, and one fault another session met, are repaired:
 | --- | --- | --- |
 | When the general change arrived between the list and the answer, one of the two moved by 32 pixels: the ninth point above, and in a window of common height the answer. | The line has its place from the start, so neither moves. | `e2e/agent-search.spec.ts`: «neither the list nor the answer moves when the general change arrives between them» |
 | When the cost books refuse a run, the main page and the comparison page showed the service's English text. For a cut line in the books it was the message of the JSON reader. | They say the sentence of the product page. The API's terminal names the cause. | `test_model_step_limit.py`: `test_a_comparison_whose_books_cannot_be_written_…`, `test_a_comparison_whose_books_are_damaged_…` |
-| Where the cost limit left no room for a run, both pages showed the code `refused (admission_budget)`, and so for other refusals the run met only after it had begun. | They say «Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf.», or the sentence that fits, also in the list of attempts. | `test_analyst_api.py`: `test_a_run_its_books_refuse_says_so_…`; `agent-claude-route.test.tsx` |
-| While another process held the books, a question waited ten seconds for each hold that was still to be given back, not once. | It waits once. | `test_model_step_limit.py`: `test_holds_that_wait_to_be_given_back_…` |
+| Where the books stopped a run after it had begun, both pages showed a code: `refused (admission_budget)` where the limit left no room, `persistence_error (reservation_not_saved)` where a line could not be written. | They say «Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf.», or the sentence that fits, also in the list of attempts and at the end of the run's searches. Where a line could not be written they add that the run is not booked whole. | `test_analyst_api.py`: `test_a_run_its_books_refuse_says_so_…`; `agent-claude-route.test.tsx` |
+| While another process held the books, a question waited ten seconds for each hold that was still to be given back, not once. Two runs at once could write the same return twice. | It waits once in all: the holds are given back under the same lock as the booking that follows, and each once. | `test_model_step_limit.py`: `test_holds_that_wait_to_be_given_back_…`, `test_two_runs_at_once_…` |
 | A run that ended without giving its hold back could stop another one that was reading the open holds just then. | It cannot. | `test_model_step_limit.py`: `test_a_run_that_ends_while_another_reads_the_open_holds_…` |
 | A download from the BAG often lost its end. After three such attempts the installation gave up, on 29 December in a run of the notebook on Windows. The library behind it asks the server to close the connection after its answer. Of ten downloads of the list of 1 July 2026 (12.9 MB) that asked for it, six ended short, of ten that did not, none. | The request no longer asks for it. A cut download cannot be continued, because the server answers with the whole file again: each of the three attempts still begins anew, and a file counts only with its SHA-256. | `test_missing_originals.py`: `test_the_server_is_not_asked_to_close_the_connection_…` |
+
+Three tests of the judge runner turned red on a machine that stood still for a moment, one of them in CI on 29 December. Their clock was a hundred times as fast as the wall. It moves only while the runner sleeps now, so they do not depend on the machine. The runner itself is unchanged.
 
 The ten downloads each way were made from a machine in the cloud. On the author's Mac the same two commands were run in pairs later that day, and both ways brought the whole file every time. So the fault depends on the connection, and the request without the header is right for both.
 
@@ -126,12 +128,12 @@ It stands beside the one [data set V2](2026-12-23-z3-dataset-v2.md) and its pred
 | What was wrong in the records | What the new build does |
 | --- | --- |
 | A sentence that runs over the end of a page ended at the page number. | It reads a commentary as one text, without the printed page numbers and the footnote links. |
-| Where the number of a heading stood on a line of its own, the sentence before it and the next section became one sentence. | Such a line begins a section, if its number goes on with the count. The report names a heading that the contents page has and the text does not. |
+| Where the number of a heading stood on a line of its own, the sentence before it and the next section became one sentence. | Such a line begins a section, if its number goes on with the count. The report names every heading that the text or the contents page has alone. |
 | Only the German sheet of the list was compared, so a text changed in Italian alone counted as unchanged. | It compares all three sheets, and the record says in which languages the text changed. The amendment documents are German and print no such change, so it needs none. |
 | A new position was missed where the amendment document prints column heads before its code. | It knows these heads. |
 | A reason in the sentence became the label, also where it explains an earlier decision. | It looks at the date the statement names beside the reason. If that lies before the edition, the reason is set aside and marked for the author to judge. |
 | Some reasons carry no word such as «da» or «weil», and the rule did not see them. | A statement that the old text is «nicht korrekt» or «nicht gebräuchlich», or that something could not be done and a decision follows, is a reason too. |
-| The counts read every sentence and looked at its role afterwards. | It drops the sections of the test families before it cuts a sentence. The old build missed headings longer than a line, so the text behind them stands under the section before. A test section therefore reaches to the next heading the split knows, or to the next chapter. |
+| The counts read every sentence and looked at its role afterwards. | It drops the sections of the test families before it cuts a sentence. The old build missed headings longer than a line, so the text behind them stands under the section before. A test section therefore reaches to the next heading the split knows, or to the next chapter. If the headings of such a commentary are not those of its contents page, nothing of it is cut. |
 
 `test_extractor_records.py` builds one invented edition with both builds and shows the wrong record beside the right one. On the 132 training and development rows the author judged by hand, counted by the build with the 53 documents of `inputs.json`:
 
@@ -143,6 +145,8 @@ It stands beside the one [data set V2](2026-12-23-z3-dataset-v2.md) and its pred
 | Reason the rule did not see | 5, 6, 115, 116, 130, 131, 132 | none |
 | Reason that is none of this change, for another cause than its date | 97 | 97, 98 |
 
+The first line counts the rows the author corrected or discarded for the join. Rows 15, 16, 59, 60, 65 and 93 stood in a joined sentence as well, with the right kind of change. The build looks for the footer of a page and the number of a heading inside every sentence: in the old build this finds these ten rows and no other of the 132, in the new one no sentence at all.
+
 Rows 97 and 98 stand in one sentence. Its clause with «um» says what a treatment is for, not why the position changed. The old build did not read row 98 as a change, so it had no reason there.
 
 **The count.** A record is one sentence and one position in it. The old build has 221 of training and development sentences, and the new build has a counterpart for each. In 158 the sentence is the same. In the other 63 it is cut in another way: a page number, a footnote or a heading stood in it, or it ran over a page. The labels are the same in 211 records and differ in 10:
@@ -151,7 +155,7 @@ in 8 a text changed in French or Italian alone, in 2 the amendment document of 1
 **What the 53 documents showed.** The code was written before it had read them. Seven of their forms needed a correction, each with a test on invented text that failed first. What a reader of the records should know:
 
 - The list of 1 January 2021 has a German sheet alone. For the edition of 1 February 2021 a change in French or Italian alone cannot be seen, and the report says so.
-- The headings found are exactly those of the contents page, in every commentary that numbers them.
+- The headings found are exactly those of the contents page, in every commentary that numbers them. The build compares them and says so.
 - In the first run text of the test families would have stood under a heading the split does not know. The second check, on their positions, kept it out and said so, and the reach of a test section was corrected. The new records share no sequence of six words with the sentences the split gives to the test families, apart from wording other sentences have too. A program counted that and printed numbers alone.
 
 On the commentary of 1 July 2026, which has no role in the split, all 178 records of the old build have the same labels in the new one. One of its sentences no longer ends with the footer of its page, and one sentence is there that the old build

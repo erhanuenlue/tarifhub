@@ -88,7 +88,18 @@ _HEADING = re.compile(
     + r")\b)(?=[A-ZÄÖÜ«„\"]|\d{4}[.:]\d\d))",
     re.M,
 )
-_CONTENTS = re.compile(r"^\s*(\d\.(?:\d{1,2})?)\.?(?=\s|$)", re.M)  # "3" alone may be a page
+_NUMBERED = re.compile(r"^(\d{1,2})(\.\d{1,2})?\.?(?=\s)", re.M)
+_CONTENTS = re.compile(  # "2.1", "2." or "2 Tarife"; "3" alone may be a page, "1. Juli" is a date
+    r"^\s*(\d(?:\.\d{1,2}(?=\.?(?:\s|$))|(?=\.(?:\s|$))|(?= +[A-ZÄÖÜ«„])))(?!\.? +(?:"
+    + "|".join(_MONTHS)
+    + r")\b)",
+    re.M,
+)
+_JOINED = re.compile(  # the footer of a page or the number of a heading behind the first words of a sentence
+    r"\S\s+(?:Seite \d{1,2} (?:von|/) \d{1,2}\b"
+    r"|\d\.\d{1,2}\.?\s+(?!TP\b|Taxpunkt|Prozent|CHF\b|Franken\b|Mio)(?=[A-ZÄÖÜ«„\"]|\d{4}[.:]\d\d))"
+)
+_COLON = re.compile(r"(?<![\d.:])(\d{4}):(\d\d)(?!\d)")  # "3093:00", as one commentary prints 3093.00
 _NUMBER_ALONE = re.compile(r"\d\.\d{1,2}\.?")
 _POSITION_TITLE = re.compile(r"Position(?:en)? \d{4}[.:]\d\d\b")
 _ENDS = re.compile(r"[.!?:][»“\")]?\s*$")
@@ -115,6 +126,18 @@ def norm(text: str) -> str:
     """Text as every record holds it: NFC, one space between words."""
 
     return " ".join(unicodedata.normalize("NFC", text).split())
+
+
+def codes_of(sentence: str) -> list[str]:
+    """The positions a sentence names, each once and in order."""
+
+    return sorted({code for code, _, _ in ce.mentions(_COLON.sub(r"\1.\2", sentence))})
+
+
+def joined(sentence: str) -> bool:
+    """Whether the footer of a page or the number of a heading stands inside a sentence."""
+
+    return _JOINED.search(sentence) is not None
 
 
 @dataclass(frozen=True)
@@ -206,28 +229,35 @@ def _body(number: int, page: str) -> str:
 def _sections(text: str) -> list[tuple[str, int, int]]:
     """The numbered sections of a commentary: number, start and end. A heading begins a line after a
     blank line, another heading or the end of a sentence, and its number goes on with the count, with
-    room for one or two that were missed. So "2 Positionen" inside a sentence is none."""
+    room for one or two that were missed. So "2 Positionen" inside a sentence is none, and neither is an
+    item of a list, which counts from 1 within its section."""
 
     out = [(FRONT, 0, 0)]
     chapter, last = 0, (0, 0)  # the last heading without and with a part number
     behind = 0  # the end of the last heading's own line
-    for found in _HEADING.finditer(text):
-        whole, _, part = found[1].partition(".")
-        before = text[: found.start()]
+    item = 0  # the last item of a list in this section
+    for line in _NUMBERED.finditer(text):
+        now = (int(line[1]), int((line[2] or ".0")[1:]))
+        part = line[2] is not None
+        if item and not part and now[0] == item + 1:
+            item += 1
+            continue
+        found = _HEADING.match(text, line.start())
+        before = text[: line.start()]
         apart = not before or before.endswith("\n\n") or _ENDS.search(before[-200:])
-        now = (int(whole), int(part or 0))
         if part:
             goes_on = 0 < now[1] - (last[1] if now[0] == last[0] else 0) <= 3 and now[0] >= last[0]
         else:
             goes_on = 0 < now[0] - max(chapter, last[0]) <= 2
-        if not goes_on or not (apart or behind == found.start() - 1):
+        if not found or not goes_on or not (apart or behind == line.start() - 1):
+            item = 1 if now == (1, 0) and not part else item
             continue
         if part:
             last = now
         else:
             chapter = now[0]
-        out.append((found[1], found.start(), 0))
-        behind = text.find("\n", found.end())
+        out.append((found[1], line.start(), 0))
+        behind, item = text.find("\n", found.end()), 0
     ends = [start for _, start, _ in out[1:]] + [len(text)]
     return [(number, start, end) for (number, start, _), end in zip(out, ends, strict=True)]
 
@@ -244,31 +274,42 @@ def _read(pages: Sequence[str]) -> tuple[str, list[int], list[tuple[str, int, in
     return text, starts, _sections(text)
 
 
-def not_found(pages: Sequence[str], numbers: Sequence[str]) -> list[str]:
-    """The headings of a commentary that were not seen: the numbers its contents page names, and those
-    the count of ``numbers`` leaves out."""
+def _contents(pages: Sequence[str]) -> set[str]:
+    """The numbers of the headings the contents page names; empty where a commentary has none."""
 
-    contents = "\n".join(page for page in pages if not _body(0, page))
-    out = {number.rstrip(".") for number in _CONTENTS.findall(contents)}
-    chapter, part = 0, 0
+    return {n for page in pages if not _body(0, page) for n in _CONTENTS.findall(page)}
+
+
+def unlike(pages: Sequence[str], numbers: Sequence[str]) -> tuple[list[str], list[str]]:
+    """The headings of a commentary that were not seen, by its contents page and by the count of
+    ``numbers``, and those its contents page does not name."""
+
+    contents = _contents(pages)
+    missing, chapter, part = contents.difference(numbers), 0, 0
     for number in numbers[1:]:
         whole, _, own = number.partition(".")
         part = part if int(whole) == chapter else 0
-        out |= {str(n) for n in range(chapter + 1, int(whole))}
-        out |= {f"{whole}.{n}" for n in range(part + 1, int(own or 0))}
+        missing |= {str(n) for n in range(chapter + 1, int(whole))}
+        missing |= {f"{whole}.{n}" for n in range(part + 1, int(own or 0))}
         chapter, part = int(whole), int(own or 0)
-    return sorted(out.difference(numbers))
+    return sorted(missing), sorted(set(numbers[1:]) - contents) if contents else []
 
 
 def sentences(pages: Sequence[str], test: Withheld = Withheld()) -> tuple[list[Sentence], int]:
     """The sentences of a commentary in reading order, without a section of a test family, and how many
-    more were left out because they name a position of a test family of this edition."""
+    more were left out because they name a position of a test family of this edition. Where a commentary
+    holds a test section, nothing is cut unless the headings are those of its contents page: else it is
+    not certain where that section ends."""
 
     text, starts, parts = _read(pages)
     found = [number for number, _, _ in parts]
     if missing := test.sections.difference(found):
         raise ds.RoleRefused(
             f"{test.source}: no heading for the test sections {sorted(missing)} among {found}"
+        )
+    if test.sections and (contents := _contents(pages)) and contents != set(found[1:]):
+        raise ds.RoleRefused(
+            f"{test.source}: the headings {found[1:]} are not those of its contents page {sorted(contents)}"
         )
     out, left = [], 0
     for (section, start, end), held in zip(parts, test.reach(found), strict=True):
@@ -277,7 +318,7 @@ def sentences(pages: Sequence[str], test: Withheld = Withheld()) -> tuple[list[S
             for a, b in ce.split_sentences(piece[0].replace("\n", " ")):
                 page = bisect_right(starts, at + a)
                 sentence = Sentence(page, section, norm(text[at + a : at + b]))
-                if any(code in test.codes for code, _, _ in ce.mentions(sentence.text)):
+                if not test.codes.isdisjoint(codes_of(sentence.text)):
                     left += 1
                     continue
                 out.append(sentence)
@@ -423,7 +464,7 @@ def records(
     shared = [sheets.get(e, {}) for e in SHARED.get(source, ())]
     one_pair = source in SHARED or any(source in others for others in SHARED.values())
     for number, sentence in enumerate(whole, 1):
-        codes = sorted({code for code, _, _ in ce.mentions(sentence.text)})
+        codes = codes_of(sentence.text)
         why, earlier = reason(sentence.text, source[:10])
         for code in codes:
             found, languages = changes(*(books[e] for e in pair), code)
@@ -477,7 +518,8 @@ def against_v2(rows: Sequence[Mapping], built: Sequence[Mapping]) -> dict:
     belongs to the record with the same sentence and position. If the sentence is cut in another way now,
     it belongs to the only other record of the position on that page; to the one in the same place, where
     there are as many records as rows; or to the last one of the page before, whose sentence runs on.
-    Rows that are one sentence now are judged together."""
+    Rows that are one sentence now are judged together. ``satz_verbunden`` names the rows whose sentence
+    still holds a footer or a heading inside (:func:`joined`)."""
 
     same = {(_sha(r["sentence"]), r["code"]): r for r in built}
     known = {(row["satz_sha256"], row["position"]) for row in rows}
@@ -489,7 +531,7 @@ def against_v2(rows: Sequence[Mapping], built: Sequence[Mapping]) -> dict:
         if (row["satz_sha256"], row["position"]) not in same:
             source, page, _ = row["satz_id"].split("/")
             changed[source, int(page[1:]), row["position"]].append(row["zeile"])
-    out: dict = {key: [] for key in ("satz_anders_geschnitten", "satz_nicht_gefunden")}
+    out: dict = {key: [] for key in ("satz_anders_geschnitten", "satz_nicht_gefunden", "satz_verbunden")}
     out |= {key: [] for key in ("verworfener_satz_noch_da", "aenderung_anders", "grund_fehlt")}
     out |= {key: [] for key in ("grund_zu_viel", "grund_zurueckgestellt")}
     now: dict[int, dict] = {}
@@ -507,6 +549,8 @@ def against_v2(rows: Sequence[Mapping], built: Sequence[Mapping]) -> dict:
         if new and row["v2"] is None:
             out["verworfener_satz_noch_da"].append(row["zeile"])
         new = new or now.get(row["zeile"])
+        if new and joined(new["sentence"]):
+            out["satz_verbunden"].append(row["zeile"])
         if new and row["v2"]:
             judged[_sha(new["sentence"]), new["code"]].append(row)
     for key, group in judged.items():
@@ -566,14 +610,15 @@ def build(
     built: list[dict] = []
     left_out: Counter = Counter()
     unseen: dict[str, list[str]] = {}
-    missed, held_back = [], []
+    missed, surplus, held_back = [], [], []
     for e in plan["commentaries"]:
         source, to = e["edition"], e["pair_to"]
         pair = (order[order.index(to) - 1], to)
         pages, test = pages_of(paths[source, e["name"]]), Withheld.of(source, split)
         whole, held = sentences(pages, test)
         numbers = [number for number, _, _ in _read(pages)[2]]
-        missed += [f"{source} {n}" for n in not_found(pages, numbers)]
+        for names, unseen_or_new in zip((missed, surplus), unlike(pages, numbers), strict=True):
+            names += [f"{source} {n}" for n in unseen_or_new]
         held_back += [
             f"{source} {n}" for n, h in zip(numbers, test.reach(numbers), strict=True) if h
         ]
@@ -609,6 +654,8 @@ def build(
         "ausgelassen": dict(sorted(left_out.items())),
         "zurueckgehaltene_abschnitte": held_back,
         "ueberschriften_nicht_gefunden": missed,
+        "ueberschriften_nicht_im_inhaltsverzeichnis": surplus,
+        "verbundene_saetze": sorted({r["sentence_id"] for r in built if joined(r["sentence"])}),
         "abschnitte_des_splits_ohne_eintrag": sorted(
             {f"{e} {title.split()[0]}" for e, title in known} - {f"{e} {n}" for e, n in named}
         ),

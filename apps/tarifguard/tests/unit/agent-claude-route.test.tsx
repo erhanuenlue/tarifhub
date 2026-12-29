@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { cleanup, screen, within } from "@testing-library/react";
 
 import { MARK_MEANING } from "@/lib/analyst";
 
@@ -65,6 +65,21 @@ describe("the Claude route's attempts and notice", () => {
       "Versuch 6: Effort low · Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf · USD 0.0000",
       "Versuch 7: Effort low · refused (already_run) · USD 0.0000",
     ]);
+  });
+
+  it("says that the books could not be written, and so does the end of the run beside its searches", async () => {
+    const stopped = (detail: string) => ({ effort: "high", outcome: "persistence_error", detail, cost_usd: 0, searches: 0 });
+    const search = { source: "passage_index", revision: 1, database: "postgresql" };
+    const run = { ...MOCK.low_retry, evidence: { ...MOCK.low_retry.evidence, search } };
+    await answer({ ...run, outcome: "refused", detail: "admission_budget", answer: null, attempts: ["books_not_saved", "reservation_not_saved", "release_not_saved", "settlement_not_saved", "response_not_saved"].map(stopped) });
+    const says = "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf";
+    expect(texts("agent-attempt")).toEqual([
+      ...[1, 2, 3, 4].map((n) => `Versuch ${n}: Effort high · ${says} · USD 0.0000`), "Versuch 5: Effort high · persistence_error (response_not_saved) · USD 0.0000",
+    ]);
+    expect(screen.getByTestId("agent-search-source").textContent).toContain("Ende des Laufs: Kostengrenze erreicht: kein weiterer Modellaufruf");
+    cleanup();
+    await answer(run); // any other end keeps its word
+    expect(screen.getByTestId("agent-search-source").textContent).toMatch(/Ende des Laufs: answer$/);
   });
 
   it("shows the notice instead of an empty answer", async () => {

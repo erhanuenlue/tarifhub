@@ -33,7 +33,7 @@ import json
 import math
 import os
 import time
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -394,6 +394,7 @@ class Route:
     limit_usd: float  # the limit this process is configured with
     ledgers: Mapping[str, Path]  # the model steps' ledgers and the hold, by name
     product: Callable[[], tuple[float | None, float]] = lambda: (None, 0.0)  # pinned limit, committed USD
+    ended: Callable[[], Mapping[str, Collection[str]]] = dict  # by ledger, the runs that ended and may still be open in it
 
     def books(self, name: str) -> RouteBooks:
         """The books of one of the route's ledgers, as a model step reserves and settles them."""
@@ -405,6 +406,7 @@ class Route:
         books are kept under another limit, or they cannot be read or written."""
         try:
             with _locked(self.lock):
+                self._give_back()
                 try:
                     recorded, committed = self._check()
                 except _OtherLimit:
@@ -441,9 +443,20 @@ class Route:
         """The route's lock; books that cannot be written under it are refused as such."""
         try:
             with _locked(self.lock):
+                self._give_back()
                 yield
         except OSError as exc:
             raise ValueError("books_unwritable: the route's books cannot be written") from exc
+
+    def _give_back(self) -> None:
+        """Under the lock of the booking or the reading that follows: settle at nothing what runs that ended
+        (``ended``) still hold. It is read again here, so of two runs at once the first writes and the second
+        finds nothing open. What cannot be written stays booked, the higher amount, until the next time."""
+        for name, runs in self.ended().items():
+            with contextlib.suppress(OSError):
+                for run in sorted(unsettled(self.ledgers[name], older_than_s=-math.inf).intersection(runs)):
+                    _append(self.ledgers[name], {"event": "settle", "run": run, "step": 0, "cost_usd": 0.0,
+                                                 "basis": "freigegeben", "usage": None})
 
     def settle(self, name: str, run: str, step: int, cost: float, basis: str,  # noqa: PLR0913 - one settlement's fields
                usage: dict | None) -> bool:

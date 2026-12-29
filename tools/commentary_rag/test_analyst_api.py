@@ -1428,11 +1428,14 @@ def test_a_second_attempt_that_no_longer_fits_the_limit_is_refused_unbooked_and_
     ("admission_budget", "Kostengrenze erreicht"), ("budget", "Kostengrenze erreicht"),
     ("budget_changed", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte"),
     ("ledger_damaged", "Kostenbücher nicht lesbar"), ("books_unreadable", "Kostenbücher nicht lesbar"),
-    ("locked", "Kostenbücher nicht beschreibbar"), ("already_run", None),
+    ("locked", "Kostenbücher nicht beschreibbar"), ("already_run", None), ("request_not_saved", None),
+    ("reservation_not_saved", "Kostenbücher nicht beschreibbar"), ("books_not_saved", "Kostenbücher nicht beschreibbar"),
+    ("release_not_saved", "Kostenbücher nicht beschreibbar"), ("settlement_not_saved", "Kostenbücher nicht beschreibbar"),
 ])
 def test_a_run_its_books_refuse_says_so_in_the_words_of_the_product_page(api, monkeypatch, caplog, detail, says):
     """The loop reads the books itself and ends with the outcome ``refused``: the reader gets the product
-    page's sentence, the server's log the cause. Any other refusal keeps its code."""
+    page's sentence, the server's log the cause. A line that cannot be written ends a run that has begun, so the
+    reader also learns that it is not booked whole. Any other end keeps its code."""
     claude = ThinkingClaude(exhausted=set(), searches={})
     _claude(monkeypatch, claude)
     monkeypatch.setenv("TARIFHUB_ANALYST_LIMIT_USD", "1")  # one attempt's worst case is USD 4.4352
@@ -1441,14 +1444,19 @@ def test_a_run_its_books_refuse_says_so_in_the_words_of_the_product_page(api, mo
     def refused(*args, **kwargs):
         ended = call(*args, **kwargs)
         assert (ended.outcome, ended.detail) == ("refused", "admission_budget")
-        return replace(ended, detail=detail)
+        return replace(ended, outcome=outcome, detail=detail)
 
+    outcome = "persistence_error" if detail.endswith("_not_saved") else "refused"
     monkeypatch.setattr(analyst_api.evidence_agent, "run_case", refused)
     with caplog.at_level("WARNING", logger="uvicorn.error"):
         run = api.post("/api/v1/agent-runs", json=ASKED).json()
-    assert (run["outcome"], run["detail"], run["cost_usd"], claude.efforts) == ("refused", detail, 0, [])
-    assert run["notice"] == (says and f"Lauf verweigert: {says}: kein weiterer Modellaufruf.")
-    assert (f"The run was refused: {detail}" in caplog.text) == (says is not None)
+    assert (run["outcome"], run["detail"], run["cost_usd"], claude.efforts) == (outcome, detail, 0, [])
+    told = f"{says}: kein weiterer Modellaufruf."
+    assert run["notice"] == (says and (
+        f"Lauf verweigert: {told}" if outcome == "refused"
+        else f"Keine Antwort: {told} Der Lauf ist nicht vollständig verbucht und aufgezeichnet."
+    ))
+    assert (f"The books stopped a run: {detail}" in caplog.text) == (says is not None)
 
 
 def test_an_answer_lost_to_thinking_twice_ends_with_a_stated_outcome_not_an_empty_one(

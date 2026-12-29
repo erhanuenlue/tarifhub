@@ -191,6 +191,39 @@ def test_a_heading_whose_position_is_printed_with_a_colon_is_a_heading() -> None
     ]
 
 
+def test_a_position_printed_with_a_colon_is_the_position() -> None:
+    header = ["Kapitel", "Pos.-Nr.", "TP"]
+    books = {
+        e: {s: {"header": header, "rows": {"1234.56": [["A", "1234.56", tp]]}} for s in HEADERS}
+        for e, tp in (("alt", "5"), ("neu", "6"))
+    }
+    whole, _ = er.sentences(["2.2. 1234:56 «Alpha»: Neu\nSie gilt.\n"])
+
+    built, _ = er.records("2024-07-01", ("alt", "neu"), whole, books, {"2024-07-01": {"1234.56": ["6"]}})
+    assert [(r["code"], r["labels"]) for r in built] == [("1234.56", [["tp_change", "5", "6"]])]
+    assert built[0]["sentence"].startswith("2.2. 1234:56 «Alpha»")  # as it is printed
+    test = er.Withheld(frozenset(), frozenset({"1234.56"}))
+    assert er.sentences(["1 Eins\n\nDie 1234:56 gilt.\n"], test) == ([], 1)
+
+
+@pytest.mark.parametrize(
+    ("sentence", "joined"),
+    [
+        ("Der Stand von Wissenschaft und Seite 3 von 5", True),
+        ("Sie gilt ab dem 1. Januar 2024. 2.3. 1234:56 «Alpha»: Neu", True),
+        ("Sie gilt. 2.6 Änderung der Position 1234.56", True),
+        ("Position 1234.56: Fälle, die verrechnet werden 2.3 Da sie veraltet ist", True),
+        ("2.6 Änderung der Position 1234.56", False),
+        ("Der Tarif steigt von 2.5 TP auf 3.5 Taxpunkte und um 1.2 Prozent.", False),
+        ("Sie gilt gemäss Kapitel 2.3 der Liste.", False),
+    ],
+)
+def test_a_sentence_that_holds_a_footer_or_a_heading_inside_is_joined(
+    sentence: str, joined: bool
+) -> None:
+    assert er.joined(sentence) is joined
+
+
 def test_the_title_page_does_not_run_into_the_text_behind_the_contents_page() -> None:
     """A commentary without a numbered heading, as those of February and July 2021."""
 
@@ -229,15 +262,21 @@ def test_a_heading_that_was_not_seen_is_named_in_the_report(
     stub_pdftotext: None,  # noqa: F811
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """One the count of the numbers leaves out, and one only the contents page knows of."""
+    """One the count of the numbers leaves out, and two only the contents page knows of, however it prints
+    their numbers. One the text alone has is named as well."""
 
-    contents = "Inhaltsverzeichnis\n\n1.\n\nEinleitung\n\n3\n\n2 Änderungen\n\n2.4 Verborgenes\n\n3.\n\n3.1\n\nEnde\n"
+    contents = (
+        "Inhaltsverzeichnis\n\n1.\n\nEinleitung\n\n3\n\n2 Änderungen\n\n2.1 Position\n\n2.4 Verborgenes\n\n"
+        "3.\n\n3.1\n\nEnde\n\n4 Anhang\n\nStand\n\n1. Juli 2024\n"
+    )
     pages = [contents, PAGES[0], PAGES[1].replace("2.2\n", ""), PAGES[2]]
     monkeypatch.setitem(globals(), "PAGES", pages)
     raw = tmp_path / "in"
 
-    report = er.build(invented_plan(raw), [raw], SPLIT, [], tmp_path / "next")
-    assert report["ueberschriften_nicht_gefunden"] == [f"{EDITION} 2.2", f"{EDITION} 3.1"]
+    split = {"families": [f for f in SPLIT["families"] if f["role"] != "test"]}
+    report = er.build(invented_plan(raw), [raw], split, [], tmp_path / "next")
+    assert report["ueberschriften_nicht_gefunden"] == [f"{EDITION} {n}" for n in ("2.2", "3.1", "4")]
+    assert report["ueberschriften_nicht_im_inhaltsverzeichnis"] == [f"{EDITION} 2.3"]
 
 
 def test_a_text_that_changed_in_the_italian_sheet_alone_is_a_change_and_says_so(
@@ -256,6 +295,8 @@ def test_a_text_that_changed_in_the_italian_sheet_alone_is_a_change_and_says_so(
     assert report["text_nur_in_anderer_sprache"] == 1
     assert report["sprachen_nicht_verglichen"] == {}
     assert report["ueberschriften_nicht_gefunden"] == []
+    assert report["ueberschriften_nicht_im_inhaltsverzeichnis"] == []
+    assert report["verbundene_saetze"] == []
 
 
 def test_a_change_the_german_document_cannot_print_is_not_given_to_one_of_two_editions() -> None:
@@ -450,17 +491,44 @@ def test_a_position_of_a_test_family_on_its_page_is_left_out_under_any_heading()
     assert ([s.text for s in kept], left) == (["Die Position 1234.56 gilt."], 1)
 
 
-def test_a_numbered_list_in_a_test_section_that_runs_over_a_page_gives_no_sentence() -> None:
-    """Item 3 looks like the heading of chapter 3, and its sentence begins a page before the position."""
+def test_a_numbered_list_in_a_test_section_is_read_as_a_list_and_no_sentence_of_it_is_cut(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Item 3 looks like the heading of chapter 3. It runs over a page and also names other positions."""
 
     pages = [
-        "2.1 Verborgenes\n\nEs gilt:\n\n1. Alpha.\n\n2. Beta.\n\n3. Die folgenden Positionen gelten:\n\n1\n",
-        "8888.01, 1234.56.\n\n3 Schluss\n\nDie Position 1234.56 bleibt.\n\n2\n",
+        "2.1 Verborgenes\n\nEs gilt:\n\n1. Alpha.\n\n2. beta.\n\n3. Verborgene Positionen gelten:\n\n1\n",
+        "8888.01, 1234.56. Verborgen bleibt auch 1234.56.\n\n3 Schluss\n\nDie Position 1234.56 bleibt.\n\n2\n",
     ]
+    cut = ce.split_sentences
 
+    def unread(text: str) -> list[tuple[int, int]]:
+        assert "erborgen" not in text, "a sentence of a test family was read"
+        return cut(text)
+
+    monkeypatch.setattr(ce, "split_sentences", unread)
     kept, left = er.sentences(pages, er.Withheld(frozenset({"2.1"}), frozenset({"8888.01"})))
-    assert not [s for s in kept if "8888.01" in s.text]
-    assert left == 1
+    assert ([(s.section, s.text) for s in kept], left) == (
+        [("3", "3 Schluss Die Position 1234.56 bleibt.")],
+        0,
+    )
+
+
+CONTENTS = "Inhaltsverzeichnis\n\n1.\n\nEins\n\n3\n\n1.1 Verborgenes\n\n2 Zwei\n"
+
+
+@pytest.mark.parametrize("body", ["1 Eins\n\n1.1 Verborgenes\n\nA.\n", "1 Eins\n\n1.1 Verborgenes\n\nA.\n\n1.2 Neu\n\nB.\n\n2 Zwei\n"])
+def test_a_commentary_with_a_test_section_is_not_cut_when_its_headings_are_not_those_of_the_contents_page(
+    body: str,
+) -> None:
+    """One that is missed, or one too many, and it is not certain where the test section ends."""
+
+    test = er.Withheld(frozenset({"1.1"}), source=EDITION)
+
+    with pytest.raises(ds.RoleRefused, match=rf"{EDITION}: .*contents page"):
+        er.sentences([CONTENTS, body], test)
+    whole, _ = er.sentences([CONTENTS, "1 Eins\n\n1.1 Verborgenes\n\nA.\n\n2 Zwei\n\nB.\n"], test)
+    assert [s.text for s in whole] == ["1 Eins", "2 Zwei B."]
 
 
 def test_the_records_go_outside_the_repository_and_an_old_folder_stays(
@@ -503,6 +571,7 @@ def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone
         judged(10, "der Rest 1111.19.", "1111.19", text, page=2),
         judged(11, "Neun. 2.2 Zehn", "1111.20", text),
         judged(12, "Elf und 3", "1111.20", text),
+        judged(13, "Zwölf und Seite 3 von 5", "1111.21", text),
     ]
     built = [
         made("Eins 1111.11.", "1111.11", grund_frueher=True, **label),
@@ -517,12 +586,14 @@ def test_the_records_are_held_against_the_authors_judgements_by_row_number_alone
         made("Acht 1111.19 und der Rest 1111.19.", "1111.19", grund=(0, 4), **label),
         made("2.2 Zehn", "1111.20", **label),
         made("Elf und Technik.", "1111.20", **label),
+        made("Zwölf. 2.3 Position 1111.21", "1111.21", **label),  # cut in another way, joined again
     ]
 
     assert er.against_v2(rows, built) == {
-        "zeilen": 12,
+        "zeilen": 13,
         # 9 and 10 are one sentence over a page now, judged together; 11 and 12 follow one another
-        "satz_anders_geschnitten": [4, 6, 9, 10, 11, 12],
+        "satz_anders_geschnitten": [4, 6, 9, 10, 11, 12, 13],
+        "satz_verbunden": [13],
         "satz_nicht_gefunden": [7, 8],  # on another page, and two that may be meant
         "verworfener_satz_noch_da": [5],
         "aenderung_anders": [2],

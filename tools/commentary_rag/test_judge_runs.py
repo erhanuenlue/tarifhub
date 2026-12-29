@@ -7,7 +7,7 @@ import json
 import sys
 from contextlib import nullcontext
 from pathlib import Path
-from threading import Event
+from threading import Event, Lock
 from time import monotonic, sleep
 
 import httpx
@@ -424,22 +424,31 @@ def test_a_run_records_its_settings_beside_the_log(bench, monkeypatch):
     assert jr.spent()["google"] > 0  # the record is no log: the cost is read from the log alone
 
 
-class FastClock:
-    """The runner's clock, a hundred times as fast as the wall: its seconds stay the real ones."""
+class Clock:
+    """The runner's clock, which moves only while the runner sleeps: no test hangs on how fast the machine
+    is. A held job looks twice a second (``LOOK_S``); ``looks_move`` says whether that lets time pass, so a
+    test can keep it still until what has to come first has come."""
 
-    def __init__(self, monkeypatch) -> None:
+    def __init__(self, monkeypatch, looks_move=lambda: True) -> None:
         self.waits: list[float] = []
+        self.looks_move, self._time, self._turn = looks_move, 0.0, Lock()
+        self._gives_up = monotonic() + 60  # of the wall: a hold that nothing ends fails, it does not hang
         monkeypatch.setattr(jr, "monotonic", self.now)
         monkeypatch.setattr(jr, "sleep", self.sleep)
 
     def now(self) -> float:
         """The moment, in the runner's seconds."""
-        return monotonic() * 100
+        return self._time
 
     def sleep(self, seconds: float) -> None:
-        """Wait, and keep what was asked for."""
+        """Let the time pass, and keep what was asked for."""
+        began = self._time
+        if seconds > jr.LOOK_S or self.looks_move():
+            with self._turn:
+                self._time = max(self._time, began + seconds)
         self.waits.append(seconds)
-        sleep(seconds / 100)
+        assert monotonic() < self._gives_up, "nothing ended the hold"
+        sleep(0.001)  # the other threads get their turn
 
 
 def until(true, within_s: float = 30.0) -> None:
@@ -456,7 +465,8 @@ def overloaded() -> httpx.Response:
 
 def test_no_new_job_starts_between_a_failed_attempt_and_the_end_of_the_hold(bench, monkeypatch):
     few(monkeypatch, 4)
-    clock, seen = FastClock(monkeypatch), []
+    seen: list = []
+    clock = Clock(monkeypatch, looks_move=lambda: len(seen) > 1)  # the others look on once the retry is out
 
     def fails_once(sent, number):
         seen.append((sent["input"], clock.now()))
@@ -466,7 +476,7 @@ def test_no_new_job_starts_between_a_failed_attempt_and_the_end_of_the_hold(benc
     done = bench(Provider(fails_once), **config, hold_after_failed_attempt_s=90)
 
     (failing, failed_at), (retried, retried_at), *others = seen
-    assert retried == failing and 5 <= retried_at - failed_at < 90  # the frozen wait, not the hold
+    assert retried == failing and retried_at - failed_at == 5  # the frozen wait, not the hold
     assert len(others) == 3 and failing not in [job for job, _ in others]
     assert min(at for _, at in others) >= failed_at + 5 + 90
     assert done["asked"] == 4 and not done["stopped"] and done["holds"] == {"google": 1}
@@ -476,11 +486,12 @@ def test_no_new_job_starts_between_a_failed_attempt_and_the_end_of_the_hold(benc
 
 def test_a_provider_that_refuses_new_requests_costs_one_call_under_the_hold(bench, monkeypatch):
     few(monkeypatch, 12)
-    clock = FastClock(monkeypatch)
+    refused: list = []
+    clock = Clock(monkeypatch, looks_move=lambda: not refused)  # after a refusal only the retries take time
     config = dict(names=["V2a"], passes=(1,), workers=4, google_start_gap_s=1, stop_after_lost=1)
 
     def refuses_from_the_fourth_on(*, others_begin: bool):
-        refused = []
+        refused.clear()
         clock.waits.clear()
 
         def reply(sent, number):
@@ -493,14 +504,14 @@ def test_a_provider_that_refuses_new_requests_costs_one_call_under_the_hold(benc
 
         return Provider(reply)
 
-    provider, began = refuses_from_the_fourth_on(others_begin=False), clock.now()
+    provider = refuses_from_the_fourth_on(others_begin=False)
     held = bench(provider, **config, hold_after_failed_attempt_s=90)
 
     assert held["lost"] == {"google": 1} and held["stopped"] == {"google": "calls_lost"}
     after = [sent["input"] for sent in provider.bodies[3:]]
     assert len(after) == 3 and len(set(after)) == 1  # the lost call's attempts and nothing else
     assert held["asked"] == 4 and held["holds"] == {"google": 2}
-    assert clock.now() - began < 5 + 20 + 90  # the stop ended the hold
+    assert clock.now() < 5 + 20 + 90  # the stop ended the hold: its end never came
 
     (jr.RAW / "s1.jsonl").unlink()
     unheld = bench(refuses_from_the_fourth_on(others_begin=True), **config)
@@ -510,7 +521,7 @@ def test_a_provider_that_refuses_new_requests_costs_one_call_under_the_hold(benc
 @pytest.mark.parametrize("hold", [0, 90])
 def test_the_hold_leaves_the_frozen_waits_and_the_three_attempts(bench, monkeypatch, hold):
     few(monkeypatch, 1)
-    clock, provider = FastClock(monkeypatch), Provider(lambda sent, number: overloaded())
+    clock, provider = Clock(monkeypatch), Provider(lambda sent, number: overloaded())
 
     bench(provider, names=["V2a"], passes=(1,), workers=1, hold_after_failed_attempt_s=hold)
 
@@ -524,27 +535,27 @@ def test_the_hold_leaves_the_frozen_waits_and_the_three_attempts(bench, monkeypa
 
 def test_a_pause_during_a_hold_ends_it_and_starts_nothing(bench, monkeypatch):
     few(monkeypatch)
-    clock = FastClock(monkeypatch)
+    clock = Clock(monkeypatch, looks_move=lambda: False)
 
     def pauses_on_the_retry(sent, number):
         if number == 1:
             return overloaded()
         jr.PAUSE.touch()
 
-    provider, began = Provider(pauses_on_the_retry), clock.now()
+    provider = Provider(pauses_on_the_retry)
     config = dict(names=["V2a"], passes=(1,), workers=2, google_start_gap_s=40)
     done = bench(provider, **config, hold_after_failed_attempt_s=90)
 
     assert done["stopped"] == {"google": "paused"} and done["asked"] == 1
     assert len({sent["input"] for sent in provider.bodies}) == 1 and len(provider.bodies) == 2
-    assert clock.now() - began < 90  # the pause ended the hold
+    assert clock.now() == 5  # the retry's wait: the pause ended the hold, not its end
     assert [wait for wait in clock.waits if wait > 0.5] == [5]  # a held job looks twice a second
     assert len(jr.missing("s1", ["V2a"], (1,))) == 2
 
 
 def test_a_run_records_its_hold_and_how_often_it_began(bench, monkeypatch):
     few(monkeypatch, 1)
-    FastClock(monkeypatch)
+    Clock(monkeypatch)
     provider = Provider(lambda sent, number: overloaded() if number < 3 else None)
 
     bench(provider, names=["V2a"], passes=(1,), workers=1, hold_after_failed_attempt_s=90)
