@@ -23,10 +23,10 @@ from __future__ import annotations
 
 import hashlib
 import json
-import re
+import logging
 import time
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor, wait
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from functools import cache
@@ -144,39 +144,25 @@ class Prepared:
         return hashlib.sha256(json.dumps(self.body, ensure_ascii=False).encode("utf-8")).hexdigest()
 
 
-_REFUSED = re.compile(r"(?<![\d.])(\d+)\.\s+Abgelehnte Anträge")
-
-
-def _title(record: Mapping, refused: Mapping[str, set[str]]) -> str:
-    """The section title as a model reads it: in a chapter of refused applications behind that heading, unless the
-    passage prints the heading itself."""
-    title, chapter = record.get("section_title") or "", (record["section"] or "").split(".")[0]
-    if chapter in refused.get(record["edition"], ()) and chapter not in _REFUSED.findall(record["text"]):
-        return f"Abgelehnte Anträge: {title}"
-    return title
-
-
 def prepare(case: Case, records: Mapping[str, Mapping], asked: Question | None = None) -> Prepared:
-    """The class of a case and the request about it. ``records`` is the whole commentary by passage ID. The envelope is the
-    answering model's own, with the edition, page, section and title of the passage; the document's title and printed page
-    label stay empty, so the request is the same wherever the passages come from. A citation without a record is an error:
-    nobody could read it."""
+    """The class of a case and the request about it. ``records`` is the whole commentary by passage ID, as a model is given
+    it: a passage of a chapter of refused applications names that chapter in its section title
+    (``passage_links.under_refused``). The envelope is the answering model's own, with the edition, page, section and title
+    of the passage; the document's title and printed page label stay empty, so the request is the same wherever the
+    passages come from. A citation without a record is an error: nobody could read it."""
     asked = asked or question()
     cited = tuple(dict.fromkeys(case.citations))
     if missing := [pid for pid in cited if pid not in records]:
         raise KeyError(f"{case.id}: no passage {missing[0]}")
     positions = [{"bag_code": code, "designation": " ".join(name.split())} for code, name in case.positions]
     tie = position_tie.together(cited, positions, records)
-    refused: dict[str, set[str]] = {}
-    for r in records.values():
-        refused.setdefault(r["edition"], set()).update(_REFUSED.findall(r["text"]))
-    envelopes = {pid: _envelope(pid, records[pid], refused) for pid in (*cited, *tie.evidence)}
+    envelopes = {pid: _envelope(pid, records[pid]) for pid in (*cited, *tie.evidence)}
     return Prepared(case, tie.kind, tie.how, envelopes, _body(asked, case.text, cited, positions, envelopes))
 
 
-def _envelope(pid: str, record: Mapping, refused: Mapping[str, set[str]]) -> str:
-    kept = {k: record.get(k) for k in ("edition", "page", "section", "context", "text")}
-    return generation._passage({**kept, "passage_id": pid, "section_title": _title(record, refused)})
+def _envelope(pid: str, record: Mapping) -> str:
+    kept = {k: record.get(k) for k in ("edition", "page", "section", "section_title", "context", "text")}
+    return generation._passage({**kept, "passage_id": pid})
 
 
 def _body(
@@ -453,6 +439,15 @@ def configured(
     return PositionCheck(mode, _Model(env.get(judge().key) or None, client or cv.shared_client(), sleep, left), about)
 
 
+_LOG = logging.getLogger("uvicorn.error")  # the server's own, as in analyst_api
+
+
+def _late(statement: str, call: Future) -> None:
+    """What a call cost that was still on its way when its question ended: no run holds it."""
+    reading, _ = call.result()
+    _LOG.warning("Position check: the call about %s ended after its question, USD %.6f, not in the run's cost", statement, reading.cost_usd)
+
+
 @dataclass(frozen=True)
 class _Model:
     """The model behind its key: one call per statement, side by side. Whatever goes wrong is a technical outcome."""
@@ -465,15 +460,29 @@ class _Model:
     def __call__(self, calls: Sequence[Prepared]) -> dict[str, tuple[Reading, tuple[Reply, ...]]]:
         if self.key is None:
             return {p.case.id: (Reading("technical", "no_key"), ()) for p in calls}
+        begun: dict[str, tuple[float, list[Reply]]] = {}  # when each call was begun, and what came back so far
         pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
-        running = {p.case.id: pool.submit(self._one, p) for p in calls}
+        running = {p.case.id: pool.submit(self._one, p, begun) for p in calls}
         done, _ = wait(running.values(), timeout=None if self.left is None else max(0.0, self.left()))
         pool.shutdown(wait=False, cancel_futures=True)  # nobody waits for a call that is too late
-        late = (Reading("technical", "timeout"), ())
-        return {name: call.result() if call in done else late for name, call in running.items()}
+        out = {}
+        for name, call in running.items():
+            if call in done:
+                out[name] = call.result()
+                continue
+            attempts: tuple[Reply, ...] = ()
+            if name in begun:  # on its way: sent, so the record holds it; the log says what it cost
+                at, came = begun[name]
+                now = datetime.now(UTC).isoformat(timespec="seconds")
+                attempts = (*came, Reply(len(came) + 1, now, round(time.monotonic() - at, 3), None, "timeout", None))
+                call.add_done_callback(lambda ended, name=name: _late(name, ended))
+            out[name] = (Reading("technical", "timeout"), attempts)
+        return out
 
-    def _one(self, p: Prepared) -> tuple[Reading, tuple[Reply, ...]]:
+    def _one(self, p: Prepared, begun: dict[str, tuple[float, list[Reply]]]) -> tuple[Reading, tuple[Reply, ...]]:
         replies: list[Reply] = []
+        if self.left is None or self.left() > 0:
+            begun[p.case.id] = (time.monotonic(), replies)
         try:
             ask(p, self.key, self.client, keep=replies.append, sleep=self.sleep, left=self.left)
             return read(replies[-1] if replies else Reply(1, "", 0.0, None, "timeout", None), p.envelopes), tuple(replies)

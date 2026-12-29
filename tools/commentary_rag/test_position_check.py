@@ -10,7 +10,9 @@ import httpx
 import pytest
 
 import judge_v2 as jv
+import passage_links
 import position_check as pc
+import section_reader
 from test_judge_v2 import answer as v1b
 from test_judge_v2 import chat
 
@@ -92,7 +94,11 @@ def test_the_other_candidate_is_v1bs_request_about_the_statement_behind_a_prefix
 
 
 def test_a_passage_of_a_refused_application_says_so_unless_its_own_text_does():
-    message = told(pc.prepare(case(cited=(NO_2,), positions=(OTHER,)), RECORDS))
+    """The product hands over its records with the chapter named (analyst_api._for_a_model); the title goes in as it is."""
+    records = {pid: r | {"document_sha256": "a" * 64} for pid, r in RECORDS.items()}
+    printed = {"a" * 64: [section_reader.Heading(6, "3", "3. Abgelehnte Anträge")]}
+    given = passage_links.under_refused(records, printed)
+    message = told(pc.prepare(case(cited=(NO_2,), positions=(OTHER,)), given))
     assert 'abschnittstitel="Abgelehnte Anträge: Sternenlicht im Praxislabor"' in message["zitiert"][NO_2]
     assert 'abschnittstitel="Sternenlicht im Praxislabor"' in message["weitere"][NO_1]
 
@@ -331,6 +337,28 @@ def test_nobody_waits_for_a_call_when_the_time_of_the_question_is_over():
     assert took < 5
     assert ("claims", 0) in found.withheld
     assert found.protocol["statements"][0]["error"] == "timeout"
+
+
+def test_a_call_still_on_its_way_stands_in_the_record_and_one_never_begun_does_not(monkeypatch):
+    """One worker: the first call hangs, the second one never begins. The first was sent, so the record holds it."""
+    monkeypatch.setitem(pc.load(), "workers", 1)
+    held, asked = threading.Event(), []
+
+    def slow():
+        asked.append(1)
+        held.wait(20)
+        return chat(says())
+
+    ends = time.monotonic() + 0.3
+    check = pc.configured({**KEY, pc.SWITCH: "enforced"}, "claude", client=client(slow)[0], left=lambda: ends - time.monotonic())
+    two = {"claims": [{"text": TIED, "citations": [MOON_2]}, {"text": "Gilt auch sonst.", "citations": [MOON_2]}]}
+    found = check.read(two, ROWS[:2], POSITIONS, RECORDS)
+    held.set()
+    first, second = found.protocol["statements"]
+    assert ([a["error"] for a in first["attempts"]], second["attempts"]) == (["timeout"], [])
+    assert (first["error"], second["error"], len(found.withheld)) == ("timeout", "timeout", 2)
+    time.sleep(0.2)
+    assert len(asked) == 1
 
 
 def test_an_answer_without_a_statement_for_it_is_not_asked():

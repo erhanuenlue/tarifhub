@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 import threading
 from collections.abc import Callable, Mapping, Sequence
@@ -27,7 +28,9 @@ EVIDENCE = FOLDER.parent
 ROOT = EVIDENCE.parents[1]
 sys.path.insert(0, str(ROOT / "tools/commentary_rag"))
 
-import position_check as pc  # noqa: E402 - after the path
+import passage_links  # noqa: E402 - after the path
+import position_check as pc  # noqa: E402
+import section_reader  # noqa: E402
 
 CASES = FOLDER / "dev-cases.json"
 REQUESTS = FOLDER / "requests.json"
@@ -40,18 +43,26 @@ def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
+_CHAPTER = re.compile(r"(?<![\d.])(\d+)\. Abgelehnte Anträge(?= )")  # as the first passage below it prints it
+
+
 def commentary() -> dict[str, dict]:
-    """Every passage of the six commentaries as texts.json holds them, with the title of its section."""
+    """Every passage of the six commentaries as texts.json holds them, with the title of its section, and a chapter of
+    refused applications named as the product names it to a model. The product reads that heading from the BAG's
+    document; here it stands in the text of the chapter's first passage."""
     path = EVIDENCE / "2026-12-25-search-questions/texts.json"
-    out = {}
+    out, printed = {}, {}
     for edition, of in json.loads(path.read_text(encoding="utf-8"))["editions"].items():
         titles = {s["number"]: s["title"] for s in of["sections"]}
+        printed[of["source_sha256"]] = [
+            section_reader.Heading(p["page"], m[1], m[0]) for p in of["product_passages"] for m in _CHAPTER.finditer(p["text"])
+        ]
         for p in of["product_passages"]:
             out[p["id"]] = {
                 "edition": edition, "page": p["page"], "section": p["section"], "context": p["context"],
-                "section_title": titles.get(p["section"]), "text": p["text"],
+                "section_title": titles.get(p["section"]), "text": p["text"], "document_sha256": of["source_sha256"],
             }  # fmt: skip
-    return out
+    return dict(passage_links.under_refused(out, printed))
 
 
 def development(asked: pc.Question) -> list[pc.Prepared]:
