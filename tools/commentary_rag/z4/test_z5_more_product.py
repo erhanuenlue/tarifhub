@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -19,7 +20,7 @@ import second_check
 import section_reader
 import z5_more as zm
 import z5_more_product as zp
-from test_z5_more import another_session
+from test_z5_more import _until, another_session
 
 PASSAGE = "2026-07-01/p3/s2.1/3"
 SELECTIONS = [{"id": f"p{n:02d}", "route": "local", "positions": ["1234.00"], "designation": "Erfunden"} for n in (1, 2, 3)]
@@ -97,6 +98,59 @@ def test_an_answer_the_product_kept_is_not_asked_again_after_an_interruption(tmp
     assert asked == ["p01", "p02"]
     done = zp.results(tmp_path, SELECTIONS[:2])
     assert done["p01"]["recovered"] and done["p01"]["record"]["run_id"] == "run-1"
+
+
+PRODUCT_AT_WORK = """
+import contextlib, json, sys, time
+from pathlib import Path
+sys.path[:0] = [sys.argv[1], str(Path(sys.argv[1]).parent)]
+import z5_more as zm, z5_more_product as zp
+folder = Path(sys.argv[2])
+zm.FILES, zm.RUN, zm.COPY, zp.FOLDER = folder, folder / "run", folder / "copy", folder / "run/product"
+zm.SHARED_LOCK, zp.comparison = folder / "shared.lock", lambda client: "c"
+
+@contextlib.contextmanager
+def api(route, runs):
+    (folder / f"api-{route}").write_text("")
+    yield None, 0
+
+def ask_one(client, selection, key, runs):
+    (folder / "asks").write_text("")
+    while not (folder / "go").exists():
+        time.sleep(0.01)
+    return {"status": 200, "error": None, "record": {"outcome": "answer"}, "seconds": 1.0}
+
+zp.api, zp.ask_one = api, ask_one
+sys.exit(zp.main(["ask", "--route", sys.argv[3]]))
+"""
+
+
+@pytest.mark.parametrize("second", ["claude", "local"])
+def test_one_process_asks_the_product_whatever_its_route(tmp_path: Path, second: str) -> None:
+    (tmp_path / "auswahlen-p.json").write_text(json.dumps([
+        {"id": "p01", "route": r, "positions": ["1"], "designation": "x", "reserve": False} for r in ("claude", "local")]))  # fmt: skip
+    folder = tmp_path / "run/product"
+    folder.mkdir(parents=True)
+    for route in ("claude", "local"):  # both probes have passed
+        (folder / f"probe-{route}.try1.json").write_text(json.dumps(_run(_protocol({}))))
+
+    def start(route: str) -> subprocess.Popen:
+        return subprocess.Popen([sys.executable, "-c", PRODUCT_AT_WORK, str(Path(__file__).parent), str(tmp_path), route],
+                                stdout=subprocess.PIPE)  # fmt: skip
+
+    first = start("claude")
+    try:
+        _until(tmp_path / "asks")
+        (tmp_path / "api-claude").unlink()
+        other = start(second)
+        out, _ = other.communicate(timeout=30)
+        assert other.returncode == 2 and b"another process is at work with product" in out
+        assert not list(tmp_path.glob("api-*"))  # refused before its API started
+        assert not list(folder.glob("p01.*.json"))
+    finally:
+        (tmp_path / "go").write_text("")
+        assert first.wait(30) == 0
+    assert (folder / "p01.try1.json").is_file()
 
 
 def test_a_probe_takes_no_position_of_the_measurement(tmp_path: Path, monkeypatch, capsys) -> None:

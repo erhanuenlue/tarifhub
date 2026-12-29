@@ -323,6 +323,72 @@ def test_a_run_killed_in_the_middle_asks_no_question_twice(tmp_path: Path, monke
     assert zm.tries(_writer(tmp_path, provider, 5, name).ledger.rows) == Counter()
 
 
+SECOND_WRITER = """
+import json, sys, time
+from pathlib import Path
+sys.path[:0] = [sys.argv[1], str(Path(sys.argv[1]).parent)]
+import test_z5_more as t
+folder = Path(sys.argv[2])
+
+class Slow(t.Provider):
+    def handle_request(self, request):
+        (folder / "asks").write_text("")
+        while not (folder / "go").exists():
+            time.sleep(0.01)
+        return super().handle_request(request)
+
+print(sorted(t._writer(folder, Slow(), 3, sys.argv[3]).run().values()))
+"""
+
+
+def _until(there: Path) -> None:
+    for _ in range(3_000):
+        if there.exists():
+            return
+        time.sleep(0.01)
+    raise AssertionError(f"{there.name} never came")
+
+
+@pytest.mark.parametrize("name", [zm.CLAUDE, zm.LOCAL])
+def test_a_second_process_writes_nothing_while_the_first_is_at_work(tmp_path: Path, name: str) -> None:
+    first = subprocess.Popen(
+        [sys.executable, "-c", SECOND_WRITER, str(Path(__file__).parent), str(tmp_path), name], stdout=subprocess.PIPE)  # fmt: skip
+    try:
+        _until(tmp_path / "asks")  # it holds its folder and waits for a reply
+        provider = Provider()
+        before = (tmp_path / "run/answers-x.jsonl").read_bytes()
+        with pytest.raises(zm.Refused, match="another process is at work with answers-x"):
+            _writer(tmp_path, provider, 3, name).run()
+        assert provider.bodies == [] and (tmp_path / "run/answers-x.jsonl").read_bytes() == before
+    finally:
+        (tmp_path / "go").write_text("")
+        out, _ = first.communicate(timeout=30)
+    assert out.decode().strip() == str([zm.ANSWER] * 3) and first.returncode == 0
+    writer = _writer(tmp_path, provider, 3, name)
+    assert len(writer.run()) == 3 and provider.bodies == []  # free again, and everything is there
+    assert Counter(r["answer"] for r in writer.ledger.rows if r["kind"] == "reply") == {
+        f"main-q0{i}": 1 for i in (1, 2, 3)}  # fmt: skip
+
+
+def test_a_stopped_wait_for_the_shared_lock_is_no_call(tmp_path: Path) -> None:
+    @contextlib.contextmanager
+    def stopped():
+        raise KeyboardInterrupt
+        yield
+
+    provider = Provider()
+    writer = _writer(tmp_path, provider, 2, zm.LOCAL, lock=stopped)
+    with pytest.raises(KeyboardInterrupt):
+        writer.run()
+    assert writer.ledger.rows == [] and provider.bodies == []
+    provider = Provider({2: [KeyboardInterrupt(), GOOD]})  # stopped while a call is out: that is one
+    with pytest.raises(KeyboardInterrupt):
+        _writer(tmp_path, provider, 2, zm.LOCAL).run()
+    writer = _writer(tmp_path, provider, 2, zm.LOCAL)
+    writer.run()
+    assert zm.booked(writer.folder) == {"calls": 3, "cut_off_by_a_stop": 1}
+
+
 def test_a_slice_ends_by_itself_and_the_next_one_goes_on(tmp_path: Path) -> None:
     provider = Provider()
     assert _writer(tmp_path, provider, minutes=0).run() == {}

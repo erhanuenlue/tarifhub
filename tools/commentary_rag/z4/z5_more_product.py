@@ -554,6 +554,11 @@ def _designations(selection: Mapping) -> list[str]:
 
 
 def _ask(args: argparse.Namespace) -> None:
+    with zm.alone(FOLDER):  # both routes: they share a port. Before the API starts and anything is asked
+        _ask_alone(args)
+
+
+def _ask_alone(args: argparse.Namespace) -> None:
     runs = FOLDER / f"api-{args.route}"
     chosen = selections(args.route, reserve=args.reserve)
     folder = FOLDER

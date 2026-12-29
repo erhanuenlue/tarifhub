@@ -341,6 +341,21 @@ def pending_stop(rows: Sequence[Mapping], wanted: Sequence[Asked], supplied: Map
 
 
 @contextlib.contextmanager
+def alone(folder: Path) -> Iterator[None]:
+    """One process at a time at work in this folder; refused at once when another holds it. A second
+    one would ask for an answer whose reply the first is just waiting for, or take a booked call for a
+    failure that never happened."""
+
+    folder.mkdir(parents=True, exist_ok=True)
+    with (folder / "lock").open("a", encoding="utf-8") as held:
+        try:
+            fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as taken:
+            raise Refused(f"another process is at work with {folder.name}") from taken
+        yield
+
+
+@contextlib.contextmanager
 def heavy() -> Iterator[None]:
     """The lock all sessions share for heavy local work, held for one question."""
 
@@ -629,15 +644,15 @@ class Writer:
     def ask(self, one: Asked) -> str:
         """One question: ``answer``, the class it falls out for, or ``no reply``."""
 
-        rows = self.ledger.rows
-        if one.question_id in replies(rows):
-            raise Refused("an answer that has a reply is not asked again")
-        sends = sum(r["kind"] == "sent" and r["answer"] == one.question_id for r in rows)
-        cell = f"more/{one.question_id}/A/r{sends + 1}/{self.generator.model}"
-        self.wire.expect(one.question_id, self.listed[one.question_id])
-        self.ledger.keep({"kind": "sent", "answer": one.question_id, "at": zr._now()})
         record: dict = {"outcome": None}
-        with self.lock():
+        with self.lock():  # everything from here on, so that a stopped wait is no call
+            rows = self.ledger.rows
+            if one.question_id in replies(rows):
+                raise Refused("an answer that has a reply is not asked again")
+            sends = sum(r["kind"] == "sent" and r["answer"] == one.question_id for r in rows)
+            cell = f"more/{one.question_id}/A/r{sends + 1}/{self.generator.model}"
+            self.wire.expect(one.question_id, self.listed[one.question_id])
+            self.ledger.keep({"kind": "sent", "answer": one.question_id, "at": zr._now()})
             try:
                 with self.books.session() as session:
                     record = _route(self.generator, one, self.kept, session, self.folder, cell)
@@ -685,13 +700,14 @@ class Writer:
         return True
 
     def run(self) -> dict[str, str]:
-        """Every question that is not finished, the ones without a reply once more at the end. The
-        shared lock is free when it returns, however it ends."""
+        """Every question that is not finished, the ones without a reply once more at the end. One
+        writer per ledger at a time. The shared lock is free when it returns, however it ends."""
 
-        try:
-            return self._run()
-        finally:
-            getattr(self.lock, "release", lambda: None)()
+        with alone(self.folder):
+            try:
+                return self._run()
+            finally:
+                getattr(self.lock, "release", lambda: None)()
 
     def _run(self) -> dict[str, str]:
         ends = None if self.minutes is None else time.monotonic() + 60 * self.minutes
@@ -756,7 +772,6 @@ def summary(rows: Sequence[Mapping], generator: str) -> dict:
     messages = [message_of(generator, row["raw"]) for row in held]
     seconds = sorted(row["seconds"] for row in held)
     return {
-        "calls": sum(r["kind"] == "sent" for r in rows),
         "replies": len(held),
         "without_a_reply": dict(Counter(r["class"] for r in rows if r["kind"] == "failure")),
         "models": dict(Counter(m.get("model") for m in messages)),
@@ -771,6 +786,15 @@ def summary(rows: Sequence[Mapping], generator: str) -> dict:
         "seconds": {"median": seconds[len(seconds) // 2], "max": seconds[-1],
                     "sum": round(sum(seconds))} if seconds else None,
     }  # fmt: skip
+
+
+def booked(folder: Path) -> dict:
+    """The calls of a generator as its books hold them: each was reserved right before it was sent, and
+    one without a settlement was cut off when its process was stopped."""
+
+    path = folder / "books" / zb.LEDGER
+    events = Counter(e["event"] for e in zb.read(path)) if path.exists() else Counter()
+    return {"calls": events["reserve"], "cut_off_by_a_stop": events["reserve"] - events["settle"] - events["release"]}
 
 
 def _live(name: str, ledger: str, wanted: Sequence[Asked], listed: Mapping, minutes) -> Writer:
@@ -839,7 +863,8 @@ def _answers(args: argparse.Namespace) -> None:
         _live(args.generator, ledger.name, mine, listed, args.minutes).run()
     done = outcomes(ledger.rows, mine, _supplied(mine))
     print(json.dumps({"finished": len(done), "of": len(mine), "outcomes": dict(Counter(done.values())),
-                      **summary(ledger.rows, args.generator)}, ensure_ascii=False, indent=1))  # fmt: skip
+                      **booked(RUN / f"answers-{args.generator}"), **summary(ledger.rows, args.generator)},
+                     ensure_ascii=False, indent=1))  # fmt: skip
 
 
 def _supplied(wanted: Sequence[Asked]) -> dict[str, list[str]]:
@@ -1342,18 +1367,10 @@ class Bench:
                 "reply": reply, "failure": failure, "call": call or {}, "sent_at": sent_at,
                 "answered_at": zr._now()}  # fmt: skip
 
-    @contextlib.contextmanager
-    def alone(self) -> Iterator[None]:
+    def alone(self) -> contextlib.AbstractContextManager:
         """One process at a time with this judge under this instruction; another judge has a folder and
-        a lock of its own. A second one would find a booked call without its reply and take it for a
-        failure that never happened."""
-
-        with (self.folder / "lock").open("a", encoding="utf-8") as held:
-            try:
-                fcntl.flock(held, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError as taken:
-                raise Refused(f"another process is at work with {self.folder.name}") from taken
-            yield
+        a lock of its own."""
+        return alone(self.folder)
 
     def notes(self) -> list[dict]:
         """What was noted about its passes: a discarded one, or a cause after which it went on."""
@@ -1945,7 +1962,7 @@ def written_counts(held: Mapping) -> dict:
         out[MODELS[name]] = {
             **{kind: {"asked": len(ids), "fell_out": {c: sum(done[i] == c for i in ids) for c in CLASSES}}
                for kind, ids in parts.items()},
-            **summary(rows, name),
+            **booked(RUN / f"answers-{name}"), **summary(rows, name),
             "causes_noted": [r["text"] for r in rows if r["kind"] == "cause"],
             "outages": sum(r["kind"] == "outage" for r in rows),
             "cost_micro_usd": rj.zb._committed(books),
