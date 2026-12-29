@@ -1,0 +1,153 @@
+{
+ "_provenance": "Written by tools/commentary_rag/test_position_link.py with WRITE_SOURCE_LINES=1: position_link.links for the passages each statement of the stored run V02 cites, no model.",
+ "lines": {
+  "2026-07-01/p6/s2.5/5": [
+   {
+    "positions": [
+     "4700.00",
+     "1368.00"
+    ],
+    "kind": "number",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 und 1368.00 an der zitierten Stelle."
+   }
+  ],
+  "2026-07-01/p7/s2.5/1": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "other_heading",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 nennt 4700.00 an einer anderen Stelle (S. 6), nicht an der zitierten (S. 7). Der Titel nennt 1368.00, nicht 4700.00."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "number",
+    "passage_id": "2026-07-01/p7/s2.5/1",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 7) nennt 1368.00 an der zitierten Stelle."
+   }
+  ],
+  "2026-07-01/p4/s2.4/1 2026-07-01/p6/s2.5/3": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p4/s2.4/1",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "number",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 1368.00 an der zitierten Stelle."
+   }
+  ],
+  "2026-07-01/p4/s2.4/2 2026-07-01/p6/s2.5/4": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p4/s2.4/2",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p6/s2.5/4",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 1368.00 an der zitierten Stelle, mit dem Namen «Neugeborenen-Screening»."
+   }
+  ],
+  "2026-07-01/p5/s2.4/2": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p5/s2.4/2",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 5) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "none",
+    "passage_id": "2026-07-01/p5/s2.4/2",
+    "text": "Zur Quelle, nicht zur Aussage: In Abschnitt 2.4 (S. 5) findet der Code 1368.00 nicht."
+   }
+  ],
+  "2026-07-01/p4/s2.4/3": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p4/s2.4/3",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.4 (S. 4) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "none",
+    "passage_id": "2026-07-01/p4/s2.4/3",
+    "text": "Zur Quelle, nicht zur Aussage: In Abschnitt 2.4 (S. 4) findet der Code 1368.00 nicht."
+   }
+  ],
+  "2026-07-01/p6/s2.5/3": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "number",
+    "passage_id": "2026-07-01/p6/s2.5/3",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 1368.00 an der zitierten Stelle."
+   }
+  ],
+  "2026-07-01/p6/s2.5/4": [
+   {
+    "positions": [
+     "4700.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p6/s2.5/4",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 an der zitierten Stelle, mit dem Namen «Auftragstaxe»."
+   },
+   {
+    "positions": [
+     "1368.00"
+    ],
+    "kind": "name",
+    "passage_id": "2026-07-01/p6/s2.5/4",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 1368.00 an der zitierten Stelle, mit dem Namen «Neugeborenen-Screening»."
+   }
+  ],
+  "2026-07-01/p6/s2.5/5 2026-07-01/p7/s2.5/1": [
+   {
+    "positions": [
+     "4700.00",
+     "1368.00"
+    ],
+    "kind": "number",
+    "passage_id": "2026-07-01/p6/s2.5/5",
+    "text": "Zur Quelle, nicht zur Aussage: Abschnitt 2.5 (S. 6) nennt 4700.00 und 1368.00 an der zitierten Stelle."
+   }
+  ]
+ }
+}

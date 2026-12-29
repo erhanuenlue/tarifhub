@@ -4,7 +4,7 @@ import path from "node:path";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 
 import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
-import { OrderView } from "@/components/analyst/OrderView";
+import { OrderLine, OrderView } from "@/components/analyst/OrderView";
 import type { EvidenceAnswer } from "@/lib/evidence";
 import { ORDER_EVALUATION, ORDER_STATUS, ORDER_UNREADABLE, type OrderFacts, parseOrderFacts, sameContent } from "@/lib/evidence-order";
 
@@ -82,6 +82,8 @@ describe("the order's facts and content", () => {
     ["local", "books_other_limit", "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["claude", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["local", "books_unreadable", "Kostenbücher nicht lesbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["claude", "books_unwritable", "Kostenbücher nicht beschreibbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
+    ["local", "books_unwritable", "Kostenbücher nicht beschreibbar: feste Reihenfolge (technischer Fehler, kein Ergebnis)"],
     ["claude", "input_too_long", "Anfrage zu lang: feste Reihenfolge"],
   ] as const)("on the route %s says why no call was admitted: %s", (route, status, text) => {
     const refused = {
@@ -96,6 +98,15 @@ describe("the order's facts and content", () => {
     expect(screen.getByTestId("order-status").textContent).toBe(text);
     expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
     expect(screen.queryByTestId("order-step")).toBeNull();
+  });
+
+  it("one line above the answer names the origin before the order arrives and after, and leads to the facts", () => {
+    const { rerender } = render(<OrderLine facts={null} />);
+    expect(screen.getByTestId("order-origin").textContent).toBe("Feste Reihenfolge (Code)");
+    const parsed = parseOrderFacts(facts(swapped(second)));
+    rerender(<OrderLine facts={parsed} />);
+    expect(screen.getByTestId("order-line").textContent).toBe("Reihenfolge vom Modell geordnet · Einzelheiten");
+    expect(screen.getByRole("link").getAttribute("href")).toBe("#reihenfolge");
   });
 
   // review recheck point 4: the total is the step's cost to the micro-dollar, in whole micro-dollars
@@ -212,6 +223,9 @@ describe("the product page's order", () => {
     expect(screen.getByTestId("order-facts").closest(".ai-content")).not.toBeNull();
     expect(screen.getByTestId("order-evaluation").textContent).toBe(
       "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
+    );
+    expect(screen.getByTestId("order-since").textContent).toBe(
+      "Seither bleiben Sätze zusammen, die aufeinander verweisen. Keine der drei Reihenfolgen entstünde heute so.",
     );
     expect(approvals()).not.toEqual(before);
     expect([...approvals()].sort()).toEqual([...before].sort());

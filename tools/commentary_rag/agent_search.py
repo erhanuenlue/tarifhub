@@ -19,7 +19,9 @@ or shown: the evidence answer is built before them and stays the same.
 The ledger (``Books``) holds one reservation before each model call (the call's ceiling at the
 dearest input rate, the whole output allowance and the US multiplier) and one settlement after it
 (the priced usage, or the reservation kept when the usage cannot be priced). A call is sent only
-while every reservation and settlement so far, plus its ceiling, stays within the limit.
+while every reservation and settlement so far, plus its ceiling, stays within the limit. Books
+that cannot be written admit no call; a call already sent whose settlement cannot be written stays
+booked at its reservation, and the run ends there.
 """
 
 from __future__ import annotations
@@ -30,6 +32,7 @@ import html
 import json
 import math
 import os
+import time
 from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -63,6 +66,7 @@ OUTCOMES = {
     "budget": "Kostengrenze erreicht: kein weiterer Modellaufruf",
     "books_other_limit": "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf",
     "books_unreadable": "Kostenbücher nicht lesbar: kein weiterer Modellaufruf",
+    "books_unwritable": "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf",
     "input_too_long": "Anfrage zu lang: kein weiterer Modellaufruf",
     "timeout": "Zeitlimit erreicht",
     "provider_error": "Modell nicht erreichbar",
@@ -73,16 +77,18 @@ OUTCOMES = {
 }
 TECHNICAL = frozenset({
     "timeout", "provider_error", "model_mismatch", "not_configured", "search_model_unavailable",
-    "books_other_limit", "books_unreadable",
+    "books_other_limit", "books_unreadable", "books_unwritable",
 })
 Outcome = Literal[
     "finished", "searches_used", "not_configured", "search_model_unavailable", "search_unavailable",
-    "budget", "books_other_limit", "books_unreadable", "input_too_long", "timeout", "provider_error",
-    "model_mismatch", "incomplete", "refused_by_model", "protocol_error",
+    "budget", "books_other_limit", "books_unreadable", "books_unwritable", "input_too_long", "timeout",
+    "provider_error", "model_mismatch", "incomplete", "refused_by_model", "protocol_error",
 ]
 # Why the books admit no call: the call does not fit the limit, they are kept under another limit
-# than the configured one, or they cannot be read (damaged books included).
-Refusal = Literal["budget", "books_other_limit", "books_unreadable"]
+# than the configured one, they cannot be read (damaged books included), or they cannot be written
+# (a full disk, a folder without the right to write, a lock that cannot be opened or that another
+# process does not let go).
+Refusal = Literal["budget", "books_other_limit", "books_unreadable", "books_unwritable"]
 # One search's status: a closed list, each with its fixed text.
 SEARCH_STATUS = {
     "ranked": "ausgeführt",
@@ -206,12 +212,24 @@ class Settings:
     window: int = WINDOW
 
 
+LOCK_WAIT_S = 10.0  # the books' lock is held for one read and one line: longer, and they cannot be written
+
+
 @contextlib.contextmanager
 def _locked(lock: Path) -> Iterator[None]:
-    """An exclusive file lock, across threads and processes."""
+    """An exclusive file lock, across threads and processes; ``TimeoutError``, an ``OSError``, when
+    another holder does not let go within ``LOCK_WAIT_S``."""
     lock.parent.mkdir(parents=True, exist_ok=True)
     with lock.open("a") as handle:
-        fcntl.flock(handle.fileno(), fcntl.LOCK_EX)
+        until = time.monotonic() + LOCK_WAIT_S
+        while True:
+            try:
+                fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+                break
+            except BlockingIOError:
+                if time.monotonic() >= until:
+                    raise TimeoutError("another process holds the lock of the books") from None
+                time.sleep(0.02)
         try:
             yield
         finally:
@@ -266,11 +284,35 @@ def _committed(events: list[dict]) -> float:
     return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
 
 
+def unsettled(path: Path, *, older_than_s: float) -> set[str]:
+    """The runs whose first step a ledger reserved so long ago and never settled; none where the ledger
+    cannot be read, which every booking refuses by itself."""
+    try:
+        events = _ledger(path, pinned=False)[1]
+        settled = {e["run"] for e in events if e["event"] == "settle"}
+        now = datetime.now(UTC)
+        return {
+            e["run"]
+            for e in events
+            if e["run"] not in settled and (now - datetime.fromisoformat(e["at"])).total_seconds() > older_than_s
+        }
+    except (OSError, ValueError, KeyError, TypeError):
+        return set()
+
+
 def _append(path: Path, event: dict) -> None:
+    """Add one line, whole or not at all: after a failure (``OSError``) the ledger is as it was, a
+    new one gone again, for half a line or an emptied file reads as damaged books."""
     path.parent.mkdir(parents=True, exist_ok=True)
     event = {**event, "at": datetime.now(UTC).isoformat(timespec="seconds")}
-    with path.open("a", encoding="utf-8") as out:
-        out.write(json.dumps(event, sort_keys=True) + "\n")
+    size = path.stat().st_size if path.exists() else None
+    try:
+        with path.open("a", encoding="utf-8") as out:
+            out.write(json.dumps(event, sort_keys=True) + "\n")
+    except OSError:
+        with contextlib.suppress(OSError):
+            path.unlink(missing_ok=True) if size is None else os.truncate(path, size)
+        raise
 
 
 @dataclass
@@ -300,31 +342,39 @@ class Books:
     def book(self, run: str, step: int, ceiling: float) -> Refusal | None:
         """Reserve one call's ceiling; None when it is booked, else the reason (nothing written): it
         does not fit the limit beside what ``elsewhere`` commits, the books were opened with another
-        limit, or they cannot be read. New books are opened with their limit first."""
-        with _locked(self._lock()):
-            try:
-                pinned = self.pinned()
-                committed = self.committed() + self.elsewhere()
-            except Exception:  # noqa: BLE001 - books that cannot be read admit no call
-                return "books_unreadable"
-            if pinned is not None and pinned != self.limit_usd:
-                return "books_other_limit"  # the limit is pinned with the books: a changed one admits nothing
-            if committed + ceiling > self.limit_usd + 1e-9:
-                return "budget"
-            if pinned is None:
-                _append(self.path, {"event": "books", "limit_usd": self.limit_usd})
-            _append(self.path, {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
-            return None
+        limit, or they cannot be read or written. New books are opened with their limit first."""
+        try:
+            with _locked(self._lock()):
+                try:
+                    pinned = self.pinned()
+                    committed = self.committed() + self.elsewhere()
+                except Exception:  # noqa: BLE001 - books that cannot be read admit no call
+                    return "books_unreadable"
+                if pinned is not None and pinned != self.limit_usd:
+                    return "books_other_limit"  # the limit is pinned with the books: a changed one admits nothing
+                if committed + ceiling > self.limit_usd + 1e-9:
+                    return "budget"
+                if pinned is None:
+                    _append(self.path, {"event": "books", "limit_usd": self.limit_usd})
+                _append(self.path, {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
+                return None
+        except OSError:  # the lock, or a line: what is not booked is not sent
+            return "books_unwritable"
 
     def reserve(self, run: str, step: int, ceiling: float) -> bool:
         """Whether ``book`` booked the call."""
         return self.book(run, step, ceiling) is None
 
-    def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
-        """Record what one reserved call cost (its usage priced, or the reservation kept)."""
-        with _locked(self._lock()):
-            _append(self.path, {"event": "settle", "run": run, "step": step, "cost_usd": cost, "basis": basis,
-                                "usage": usage})
+    def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> bool:
+        """Record what one reserved call cost (its usage priced, or the reservation kept); False when
+        the books cannot be written, which leaves the call booked at its reservation."""
+        try:
+            with _locked(self._lock()):
+                _append(self.path, {"event": "settle", "run": run, "step": step, "cost_usd": cost,
+                                    "basis": basis, "usage": usage})
+        except OSError:
+            return False
+        return True
 
 
 @dataclass(frozen=True)
@@ -336,7 +386,8 @@ class Route:
     route's books carry (the product ledger's pin; the first line of a step ledger opened before
     the record existed) and what each book commits. A configured limit other than the one the
     books carry is refused (``budget_changed``) and writes nothing; books that carry two limits,
-    or cannot be read, are refused as damaged. The first booking of a route records its limit."""
+    or cannot be read, are refused as damaged; books that cannot be written are refused by a reason
+    of their own (``books_unwritable``). The first booking of a route records its limit."""
 
     record: Path
     lock: Path
@@ -351,25 +402,28 @@ class Route:
     def book(self, name: str, run: str, step: int, ceiling: float) -> Refusal | None:
         """Reserve one call's ceiling in ``name``'s ledger; None when it is booked, else the reason
         (nothing written): it does not fit the route's limit beside everything its books commit, the
-        books are kept under another limit, or they cannot be read."""
-        with _locked(self.lock):
-            try:
-                recorded, committed = self._check()
-            except _OtherLimit:
-                return "books_other_limit"
-            except Exception:  # noqa: BLE001 - books that cannot be read admit no call
-                return "books_unreadable"
-            if sum(committed.values()) + ceiling > self.limit_usd + 1e-9:
-                return "budget"
-            self._open(recorded)
-            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
-            return None
+        books are kept under another limit, or they cannot be read or written."""
+        try:
+            with _locked(self.lock):
+                try:
+                    recorded, committed = self._check()
+                except _OtherLimit:
+                    return "books_other_limit"
+                except Exception:  # noqa: BLE001 - books that cannot be read admit no call
+                    return "books_unreadable"
+                if sum(committed.values()) + ceiling > self.limit_usd + 1e-9:
+                    return "budget"
+                self._open(recorded)
+                _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": ceiling})
+                return None
+        except OSError:  # the lock, the route's record or a line: what is not booked is not sent
+            return "books_unwritable"
 
     def hold(self, name: str, run: str, step: int, amount: float, beside: Sequence[str]) -> float:
         """Book ``amount`` in ``name``'s ledger whatever the limit: a comparison run's worst case,
         held back while it runs and given back by ``settle``. Returns what the ``beside`` ledgers
         commit as it is booked; raises ``ValueError`` for refused books, writing nothing."""
-        with _locked(self.lock):
+        with self._held():
             recorded, committed = self._check()
             self._open(recorded)
             _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
@@ -378,20 +432,41 @@ class Route:
     def committed(self, names: Sequence[str]) -> float:
         """What the named ledgers commit, in USD, read under the lock with the route's limit
         checked; raises ``ValueError`` for refused books."""
-        with _locked(self.lock):
+        with self._held():
             committed = self._check()[1]
         return round(sum(committed[n] for n in names), 6)
 
+    @contextlib.contextmanager
+    def _held(self) -> Iterator[None]:
+        """The route's lock; books that cannot be written under it are refused as such."""
+        try:
+            with _locked(self.lock):
+                yield
+        except OSError as exc:
+            raise ValueError("books_unwritable: the route's books cannot be written") from exc
+
     def settle(self, name: str, run: str, step: int, cost: float, basis: str,  # noqa: PLR0913 - one settlement's fields
-               usage: dict | None) -> None:
-        """Record what one reserved call cost (its usage priced, or the reservation kept)."""
-        with _locked(self.lock):
-            _append(self.ledgers[name], {"event": "settle", "run": run, "step": step, "cost_usd": cost,
-                                         "basis": basis, "usage": usage})
+               usage: dict | None) -> bool:
+        """Record what one reserved call cost (its usage priced, or the reservation kept); False when
+        the books cannot be written, which leaves the call booked at its reservation."""
+        try:
+            with _locked(self.lock):
+                _append(self.ledgers[name], {"event": "settle", "run": run, "step": step, "cost_usd": cost,
+                                             "basis": basis, "usage": usage})
+        except OSError:
+            return False
+        return True
 
     def _check(self) -> tuple[bool, dict[str, float]]:
         """Under the lock: whether the route's limit is recorded, and what each book commits;
-        ``ValueError`` when the books are damaged or carry a limit other than the configured one."""
+        ``ValueError`` when the books are damaged, cannot be read or carry a limit other than the
+        configured one."""
+        try:
+            return self._read()
+        except OSError as exc:
+            raise ValueError("books_unreadable: the route's books cannot be read") from exc
+
+    def _read(self) -> tuple[bool, dict[str, float]]:
         recorded = self._recorded()
         pin, product = self.product()
         limits = {limit for limit in (recorded, pin) if limit is not None}
@@ -426,10 +501,15 @@ class Route:
             return
         self.record.parent.mkdir(parents=True, exist_ok=True)
         aside = self.record.with_name(self.record.name + ".new")
-        aside.write_text(json.dumps({"event": "route", "limit_usd": self.limit_usd,
-                                     "at": datetime.now(UTC).isoformat(timespec="seconds")}, sort_keys=True) + "\n",
-                         encoding="utf-8")
-        os.replace(aside, self.record)
+        try:
+            aside.write_text(json.dumps({"event": "route", "limit_usd": self.limit_usd,
+                                         "at": datetime.now(UTC).isoformat(timespec="seconds")}, sort_keys=True) + "\n",
+                             encoding="utf-8")
+            os.replace(aside, self.record)
+        except OSError:
+            with contextlib.suppress(OSError):
+                aside.unlink(missing_ok=True)
+            raise
 
 
 @dataclass(frozen=True)
@@ -448,9 +528,9 @@ class RouteBooks:
         """Whether ``book`` booked the call."""
         return self.book(run, step, ceiling) is None
 
-    def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> None:
-        """Record what one reserved call cost."""
-        self.route.settle(self.name, run, step, cost, basis, usage)
+    def settle(self, run: str, step: int, cost: float, basis: str, usage: dict | None) -> bool:
+        """Record what one reserved call cost, or False, as ``Route.settle`` does."""
+        return self.route.settle(self.name, run, step, cost, basis, usage)
 
 
 def product_books(books: evidence_agent.ProductBooks) -> tuple[float | None, float]:
@@ -737,7 +817,7 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
         else:  # sent, not priceable (lost, timed out, refused or unreadable): the provider may
             # have billed it, so its ceiling stays committed; only a call never sent is released
             cost, basis = reserved, "nicht messbar"
-        books.settle(run_id, number, cost, basis, usage)
+        settled = books.settle(run_id, number, cost, basis, usage)
         raw_usage = data.get("usage") if isinstance(data, dict) and isinstance(data.get("usage"), dict) else None
         steps.append(
             Step(
@@ -753,6 +833,8 @@ def run(  # noqa: PLR0913 - the run's inputs, each from one place
                 stop=_stop(data) if isinstance(data, dict) else "none",
             )
         )
+        if not settled:  # the call stays booked at its reservation; no other is sent
+            return finish("books_unwritable")
         if reply.failure == "timeout":
             return finish("timeout")
         if reply.failure is not None:

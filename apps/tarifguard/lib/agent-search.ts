@@ -26,6 +26,7 @@ export const OUTCOMES = {
   budget: "Kostengrenze erreicht: kein weiterer Modellaufruf",
   books_other_limit: "Kostengrenze geändert, die Kostenbücher gelten noch für die alte: kein weiterer Modellaufruf",
   books_unreadable: "Kostenbücher nicht lesbar: kein weiterer Modellaufruf",
+  books_unwritable: "Kostenbücher nicht beschreibbar: kein weiterer Modellaufruf",
   input_too_long: "Anfrage zu lang: kein weiterer Modellaufruf",
   timeout: "Zeitlimit erreicht",
   provider_error: "Modell nicht erreichbar",
@@ -45,6 +46,7 @@ export const TECHNICAL: ReadonlySet<Outcome> = new Set<Outcome>([
   "search_model_unavailable",
   "books_other_limit",
   "books_unreadable",
+  "books_unwritable",
 ]);
 
 /** One search's status: a closed list, each code with its fixed text. */

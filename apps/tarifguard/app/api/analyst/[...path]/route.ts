@@ -177,7 +177,7 @@ function evidencePath(path: string[]): EvidenceStep | null {
   }
   return null;
 }
-const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU-only host can take minutes
+const AGENT_TIMEOUT_MS = 900_000; // a local model on a CPU-only host can take minutes; a question ends before (QUESTION_S, analyst_api.py)
 
 /**
  * One JSON POST with an idle limit of `timeoutMs`. Node's global fetch stops waiting for the

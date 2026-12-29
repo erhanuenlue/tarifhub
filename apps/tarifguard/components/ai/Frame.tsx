@@ -94,7 +94,7 @@ export function Head({ title, about, children }: { title: ReactNode; about: Reac
         {title}
         <p className="mt-1 text-base text-body">{about}</p>
       </div>
-      {children ? <div className="flex min-h-12 items-center gap-[26px] wide:absolute wide:right-0 wide:top-0">{children}</div> : null}
+      {children ? <div className="flex min-h-12 items-center gap-[26px] wide:absolute wide:right-0 wide:top-0 wide:max-xl:gap-2.5">{children}</div> : null}
     </section>
   );
 }

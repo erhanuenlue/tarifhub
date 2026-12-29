@@ -63,7 +63,7 @@ export interface ExpectedCard {
   sources: ExpectedSource[];
   /** the closed part of its block it stands in: the history, or one of its other headings; without it the card stands open */
   part?: string;
-  /** the frozen records its official values come from, each a line of chips in sight */
+  /** the frozen records its official values come from, each a line of chips under its «Belege», or in sight in a stored answer */
   frozen?: string[];
   /** what stands in this order outside every closed part of the card: a statement or a sentence and what restricts it */
   sight?: string[];
@@ -405,7 +405,7 @@ export interface ShownCard {
   sources: ExpectedSource[];
   /** the heading of the closed part of its block it stands in, as the line that opens it says it; null where it stands open */
   part: string | null;
-  /** the frozen records whose chips stand outside every closed part */
+  /** the frozen records whose chips stand under the card's own «Belege», or in sight where it has none */
   frozen: string[];
   /** its text without what stands in a closed part of it; the card's own text where nothing is closed */
   sight: string;
@@ -426,7 +426,7 @@ export function mismatches(shown: ShownCard[], expected: ExpectedCard[]): string
     // a statement is read as a whole: no word more than the server's text, its label and its position
     if (want.kind === "statement" && got.text !== want.texts[0]) out.push(`card ${i}: «${got.text}» shown, «${want.texts[0]}» expected`);
     if (got.part !== (want.part ?? null)) out.push(`card ${i}: in the closed part «${got.part}», «${want.part ?? null}» expected`);
-    if (got.frozen.join() !== (want.frozen ?? []).join()) out.push(`card ${i}: frozen records ${got.frozen} in sight, ${want.frozen} expected`);
+    if (got.frozen.join() !== (want.frozen ?? []).join()) out.push(`card ${i}: frozen records ${got.frozen} under its «Belege», ${want.frozen} expected`);
     // a statement or a sentence and what restricts it: all of it in sight, in this order
     let from = 0;
     for (const text of want.sight ?? []) {
@@ -478,7 +478,7 @@ export function readCards(root: ParentNode): ShownCard[] {
       return open.textContent ?? "";
     })(),
     frozen: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="frozen-record"]'))
-      .filter((r) => !r.closest("details") && r.textContent?.includes(String(r.dataset.hash).slice(0, 12)))
+      .filter((r) => r.closest("details") === el.querySelector(':scope > details[data-testid="overview-sources"]') && r.textContent?.includes(String(r.dataset.hash).slice(0, 12)))
       .map((r) => `${r.dataset.edition} v${r.dataset.version} ${r.dataset.hash}`),
     bridges: Array.from(el.querySelectorAll<HTMLElement>('[data-testid="bridge"]')).map(
       (b) => b.querySelector('[data-testid="bridge-text"]')?.textContent ?? null,

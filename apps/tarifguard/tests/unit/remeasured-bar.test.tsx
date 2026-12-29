@@ -21,7 +21,7 @@ describe("the bar measured later", () => {
     expect(text).toBe("gpt-6.3-astra, nachgemessen0.72");
     expect(fill.style.width).toBe("72%");
     expect(fill.className).toContain("bg-navy");
-    expect(screen.getAllByTestId("limit")[0]).toHaveTextContent("Nachgemessen wurde, als die vier Werte bekannt waren. Drei Durchgänge: 0.72, 0.65, 0.61.");
+    expect(screen.getAllByTestId("limit")[0]).toHaveTextContent("Dreimal nachgemessen, als die vier Werte bekannt waren: 0.72, 0.65, 0.61.");
     expect(screen.getByTestId("measurement")).toHaveTextContent("11. Dezember 2026. Nachgemessen: 29. Dezember 2026");
   });
 
@@ -33,6 +33,12 @@ describe("the bar measured later", () => {
     const { text, fill } = shown([-0.15, 0, 0.1], 0);
     expect(text).toBe("gpt-6.3-astra, nachgemessen-0.15");
     expect(fill.style.width).toBe("0%");
+  });
+
+  it("says beside the bars what they do not show: how many wrong answers neither model called wrong", () => {
+    shown([0.95, 0.95, 0.95], 3);
+    expect(screen.getAllByTestId("limit")[0]).toHaveTextContent(`Die ${MEASURED.check.missed.answers} falschen Antworten erkannte kein astra-Modell als falsch.`);
+    expect(MEASURED.check.missed.answers).toBe(MEASURED.check.claude.author[2]);
   });
 
   it("changes neither the four bars of December nor the title and the tile", () => {

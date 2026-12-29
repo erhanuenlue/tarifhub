@@ -139,14 +139,19 @@ const RUNS = {
 };
 export const LIVE_RUNS = Object.keys(RUNS);
 
-/** The steps a run tells and how it ends, from the stored run V02. */
-export function liveRun(name, stored) {
+/** Every fresh run says of each cited section where it names the asked position; a claim that cites others than V02 gets no line. */
+const sourceLines = (run, lines) => (run.answer?.claims ?? []).flatMap((c) => (lines[c.citations.join(" ")] ? [{ index: c.index, lines: lines[c.citations.join(" ")] }] : []));
+
+/** The steps a run tells and how it ends, from the stored run V02 and the service's own lines about the passages it cites
+ * (fixtures/analyst-source-lines.json, written and held by tools/commentary_rag/test_position_link.py). */
+export function liveRun(name, stored, lines) {
   const made = RUNS[name];
   const base = structuredClone(stored.served.run);
   delete base.replay;
   base.run_id = "ca-20261228T140500Z-00000001";
   if (made.problem) return { steps: made.steps(), problem: made.problem, silent: false };
   const run = made.change(base);
+  run.position_links = sourceLines(run, lines);
   const byId = new Map(run.passages.map((p) => [p.passage_id, p]));
   const own = run.searches.filter((s) => s.attempt === undefined || s.attempt === run.evidence.searches.attempts);
   const rounds = run.evidence.agent_search_rounds;

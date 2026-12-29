@@ -99,8 +99,122 @@ def sequence(answer: evidence_answer.EvidenceAnswer) -> list[list[str]]:
     return [[getattr(e, "approval", e.kind) for e in b.elements] for b in blocks]
 
 
+def recorded(name: str) -> evidence_answer.EvidenceAnswer:
+    """Revision 2 of an answer the real API recorded for the console."""
+    return evidence_answer.EvidenceAnswer.model_validate(json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8"))[1])
+
+
+def openings(answer: evidence_answer.EvidenceAnswer, role: str) -> list[str]:
+    return [" ".join(e.text.split()[:2]) for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
+
+
+@pytest.mark.parametrize(("name", "role", "fixed", "turned"), [
+    ("changed-6203.56", "beschreibung",
+     ["Die aktualisierten", "Neu sind", "Patienten und", "Auch der", "In der"],
+     ["Patienten und", "Auch der", "In der", "Neu sind", "Die aktualisierten"]),
+    ("real-1368.00", "vorgeschichte",
+     ["Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening", "Der Runde",
+      "Bezugnehmend auf", "Nicht alle", "Ein erhöhter", "Ebenso weisen", "Die Geburtenzahlen", "Mit sinkenden"],
+     # «Nicht alle geforderten Tariferhöhungen» speaks of the demand in the sentence before it
+     ["Mit sinkenden", "Die Geburtenzahlen", "Ein erhöhter", "Ebenso weisen", "Der Runde", "Bezugnehmend auf", "Nicht alle",
+      "Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening"]),
+    # «Der Fehler wird ... behoben»: the error stands under the reasons, in section 4.1, not in the sentence of section 2.3 before it
+    ("changed-6500.56", "beschreibung",
+     ["Die aktualisierten", "Neu sind", "Patienten und", "Auch der", "In der", "Der Fehler"],
+     ["Patienten und", "Auch der", "In der", "Neu sind", "Die aktualisierten", "Der Fehler"]),
+    # the first two lean on what stands above them («In diesem Zusammenhang», «Mit dieser Massnahme»): they keep their place
+    ("real-4700.00", "vorgeschichte",
+     ["In diesem", "Mit dieser", "Das Neugeborenen-Screening", "Der Runde"],
+     ["In diesem", "Mit dieser", "Der Runde", "Das Neugeborenen-Screening"]),
+])
+def test_a_sentence_that_points_back_stays_behind_the_one_it_speaks_of(name, role, fixed, turned, tmp_path):
+    """The approved sentences of the recorded answers, put into the reverse order by the model."""
+    answer = recorded(name)
+    assert openings(answer, role) == fixed
+    model = Model(reverse)
+    ordered, facts = order(answer, model, tmp_path)
+    assert facts.status == "ordered" and openings(ordered, role) == turned
+    assert evidence_order.content_sha256(ordered) == evidence_order.content_sha256(answer)
+    # the model reads the bound sentences as one text, each in its approved words
+    said = json.loads(model.bodies[0]["messages"][0]["content"].split("<gruppen>")[1].split("</gruppen>")[0])
+    (group,) = [g for g in said if g["role"] == role]
+    whole = [e.text for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
+    assert " ".join(i["text"] for i in group["items"]) in " ".join(whole)
+
+
+def test_a_word_inside_a_sentence_points_back_as_well():
+    """4700.00 under «Folge»: «Die Kosteneinsparungen ... werden in Zukunft ebenfalls monitorisiert werden» says not what else is, so it stays
+    behind the sentence before it, and «Gleichzeitig ...» with it. «Aufgrund der Tarifkürzung ... wird zudem ...» names what it adds to and
+    may move."""
+    answer = recorded("real-4700.00")
+    assert openings(answer, "folge") == ["Aufgrund der", "Die Kosteneinsparungen", "Gleichzeitig läuft", "Basierend auf"]
+    units = {g["role"]: [len(unit) for unit in g["units"]] for g in evidence_order.groups(answer)}
+    assert units["folge"] == [3, 1]
+    # «..., was ebenfalls zu Einsparungen ... führt» adds to its own sentence, not to the one before
+    assert "Nach Anhören" in openings(answer, "grund")
+    assert units["grund"] == [2, 1, 1]
+
+
+def test_none_of_the_three_orders_the_author_compared_could_be_made_today():
+    """What the console says beside his verdicts (``ORDER_SINCE``): on 26 December the model could still part sentences that
+    point back to each other, and in each of his three comparisons it did. The verdicts stay as he gave them."""
+    page = CONSOLE.parents[2] / "docs" / "evidence" / "2026-12-26-model-order"
+    orders = json.loads((page / "orders.json").read_text(encoding="utf-8"))
+    compared = json.loads((page / "sides.json").read_text(encoding="utf-8"))["comparisons"]
+    parted = {}
+    for name, comparison in compared.items():
+        answer = recorded("real-" + comparison["answer"])
+        offered = {(g["position"], g["role"]): g["units"] for g in evidence_order.groups(answer)}
+        (cell,) = [c for c in orders["cells"] if (c["answer"], c["route"]) == (comparison["answer"], comparison["routes"][0])]
+        for block, elements in evidence_order._blocks(answer):
+            for role in {e.role for e in elements if e.kind == "commentary"}:
+                fixed = orders["fixed"][comparison["answer"]].get(f"{block}/{role}")
+                if fixed is None:
+                    continue  # one sentence alone
+                cards = [i for i, e in enumerate(elements) if e.kind == "commentary" and e.role == role and e.list_text is None]
+                sentence = dict(zip(cards, fixed, strict=True))
+                units = [[sentence[i] for i in unit] for unit in offered.get((block, role), [])]
+                kept = [z for z in fixed if z not in sum(units, [])]
+                order = cell["groups"][f"{block}/{role}"]
+                whole = all(any(order[i:i + len(unit)] == unit for i in range(len(order))) for unit in units)
+                if order[:len(kept)] != kept or not whole:
+                    parted.setdefault(name, set()).add(f"{block}/{role}")
+    assert parted == {
+        "K1": {"1368.00/vorgeschichte", "4700.00/vorgeschichte"},
+        "K2": {"4700.00/vorgeschichte"},
+        "K3": {"1368.00/grund", "1368.00/vorgeschichte"},
+    }
+    assert "Keine der drei Reihenfolgen entstünde heute so." in (CONSOLE / "evidence-order.ts").read_text(encoding="utf-8")
+
+
+def test_two_sentences_of_which_the_second_points_back_are_offered_to_no_model(tmp_path):
+    """1779.00: «Da dieses Screening ...» speaks of the test in the sentence before it."""
+    answer = recorded("changed-1779.00")
+    assert openings(answer, "grund") == ["Das EDI", "Da dieses"]
+    model = Model(reverse)
+    ordered, _ = order(answer, model, tmp_path)
+    assert openings(ordered, "grund") == ["Das EDI", "Da dieses"] and "Da dieses Screening" not in str(model.bodies)
+
+
+@pytest.mark.parametrize(("text", "back"), [
+    ("Auch der Umgang mit Varianten wurde präzisiert.", True),
+    ("Ebenso weisen die Antragstellenden einen hohen Anteil aus.", True),
+    ("Nebst den Skaleneffekten profitieren diese Analysen am stärksten.", True),
+    ("Die Begründung dafür ist, dass die Argumente nicht zutreffen: • Als einziger Anbieter.", True),
+    ("Die neue Position 3489.00 tritt per 1. Januar 2026 in Kraft. Diese Analyse ersetzt die Kultur.", False),
+    ("Die Position 1779.00 ist beschränkt. Sie muss verordnet werden.", False),
+    ("Neu sind unter anderem klarere Vorgaben.", False),
+    ("Der Tarif per 1. Juli 2026 gilt für diese Analysen.", True),
+    ("Daten aus der Erhebung zeigen eine Zunahme.", False),
+    ("Erhöht wird der Tarif der Position 1368.00.", False),
+])
+def test_what_points_back_is_read_from_the_cards_first_sentence(text, back):
+    assert evidence_order._points_back(text) is back
+
+
 @pytest.mark.parametrize("selection", SELECTIONS)
-def test_a_complete_permutation_reorders_within_position_and_role_and_the_content_stays_the_same(selection, tmp_path):
+def test_a_complete_permutation_reorders_within_position_and_role_and_the_content_stays_the_same(selection, tmp_path, monkeypatch):
+    monkeypatch.setattr(evidence_order, "_points_back", lambda text: False)  # every second card may move
     answer = doubled(selection)
     ordered, facts = order(answer, Model(reverse), tmp_path)
     assert (facts.status, facts.origin) == ("ordered", "model")
@@ -258,6 +372,22 @@ def test_an_ordering_sent_and_not_answered_keeps_its_reservation(tmp_path, failu
     assert (facts.origin, facts.steps[0].cost_usd, facts.cost_usd, facts.cost_complete) == ("fixed", None, 0.0, False)
     # 990 input tokens (the count of 900 and its 10 % margin) at USD 8 per million and 32,000
     # output tokens at USD 20 per million, times 1.1: USD 0.712712
+    assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0).committed() == 0.712712
+
+
+def test_an_ordering_whose_settlement_cannot_be_written_keeps_the_fixed_order_and_its_facts(tmp_path, monkeypatch):
+    def full(event: dict, name: str = "settle") -> None:
+        if event["event"] == name:
+            raise OSError(28, "No space left on device")
+
+    write = agent_search._append
+    monkeypatch.setattr(agent_search, "_append", lambda path, event: (full(event), write(path, event)))
+    answer = doubled("pair-a")
+    ordered, facts = order(answer, Model(reverse), tmp_path)
+    assert (ordered, facts.status, facts.technical) == (answer, "books_unwritable", True)
+    assert facts.status_text == "Kostenbücher nicht beschreibbar: feste Reihenfolge"
+    assert (facts.cost_usd, facts.cost_complete) == (0.0048, True)  # what the provider reported is kept
+    # the books keep the call at its reservation
     assert agent_search.Books(path=tmp_path / "ledger.jsonl", limit_usd=100.0).committed() == 0.712712
 
 

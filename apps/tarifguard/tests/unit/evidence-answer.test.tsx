@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
+import { TERMS } from "@/components/analyst/terms";
 import { type EvidenceAnswer, EvidenceAnswerSchema, footnoteWords, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";
 
 import {
@@ -378,9 +379,15 @@ describe("the overview at the top of the answer", () => {
     expect(closed.filter((d) => d.open)).toEqual([]);
     expect(new Set(closed.map((d) => d.dataset.testid))).toEqual(new Set(["overview-sources", "history", "proof", "answer-details"]));
     const open = (selector: string) => Array.from(container.querySelectorAll(selector)).filter((e) => !e.closest("details"));
-    // notices, the state of the sheet and the chips of each frozen record stay in sight
+    // notices and the state of the sheet stay in sight, the version codes stand under the «Belege» of their value
     expect(open('[data-kind="notice"], [data-kind="check"]')).toHaveLength(container.querySelectorAll('[data-kind="notice"], [data-kind="check"]').length);
-    expect(open('[data-testid="frozen-record"]')).toHaveLength(4);
+    expect(open('[data-testid="frozen-record"]')).toEqual([]);
+    const values = Array.from(container.querySelectorAll('[data-kind="value"]'));
+    expect(values).toHaveLength(2);
+    for (const value of values) {
+      expect(value.querySelectorAll(':scope > [data-testid="overview-sources"] [data-testid="frozen-record"]')).toHaveLength(2);
+      expect(value.querySelectorAll(".value-certified")).toHaveLength(2);
+    }
     // and so do the sentence and its original, of every sentence that is no history
     const quotes = Array.from(container.querySelectorAll('[data-kind="commentary"]')).filter((e) => e.getAttribute("data-role") !== "vorgeschichte");
     expect(quotes.length).toBeGreaterThan(2);
@@ -793,7 +800,37 @@ describe("the view of the evidence answer", () => {
     expect(details.textContent).not.toMatch(/Kandidat|offen|gesperrt|blockiert/i);
   });
 
-  it("shows each official value in navy mono with the version and hash chips of its frozen records", () => {
+  it("explains the words a layperson cannot know at the word itself, one press away, and leaves every text as the server gave it", () => {
+    const answer = FIXTURES["real-pair-a"][1];
+    const container = show(answer);
+    const said = container.textContent;
+    check(container, answer);
+    const terms = () => Array.from(container.querySelectorAll<HTMLElement>('[data-testid="term"]'));
+    expect(new Set(terms().map((t) => t.dataset.term))).toEqual(new Set(["Auftragstaxe", "Evaluation", "transAL-2", "Freigabebogen"]));
+    // only in the lines the code writes: no quote of the BAG carries one
+    for (const term of terms()) expect(term.closest('[data-testid="commentary-text"], [data-testid="commentary-line"], [data-testid="source"]')).toBeNull();
+    expect(container.querySelector('[data-testid="term-note"]')).toBeNull();
+    for (const term of ["Auftragstaxe", "Evaluation", "transAL-2", "Freigabebogen"] as const) {
+      const word = terms().find((t) => t.dataset.term === term)!;
+      expect(word.getAttribute("aria-expanded")).toBe("false");
+      fireEvent.click(word);
+      const notes = container.querySelectorAll('[data-testid="term-note"]');
+      expect(Array.from(notes).map((n) => n.textContent)).toEqual([TERMS[term]]);
+      expect([word.getAttribute("aria-expanded"), word.getAttribute("aria-controls")]).toEqual(["true", notes[0].id]);
+      expect(word.parentElement!.nextElementSibling).toBe(notes[0]);
+      fireEvent.click(word);
+    }
+    expect(container.textContent).toBe(said);
+  });
+
+  it("opens one explanation of a line at a time", () => {
+    const line = within(show(FIXTURES["real-pair-a"][1]).querySelector('[data-form="evaluation"]') as HTMLElement);
+    fireEvent.click(line.getByRole("button", { name: "Evaluation" }));
+    fireEvent.click(line.getByRole("button", { name: "transAL-2" }));
+    expect(line.getAllByTestId("term-note").map((n) => n.textContent)).toEqual([TERMS["transAL-2"]]);
+  });
+
+  it("shows each official value in navy mono with the version and hash chips of its frozen records under «Belege»", () => {
     for (const name of ["test-4700.00", "test-1012.00"]) {
       const answer = FIXTURES[name][1];
       const value = answer.positions[0].elements.find((e) => e.kind === "value") as { frozen: { edition: string; version: number; record_hash: string }[] };

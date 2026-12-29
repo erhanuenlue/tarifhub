@@ -105,3 +105,6 @@ nur über seinen Text, nicht mehr über seine Rolle.
 - **Mit «Agent» wurde am echten Stand nicht gefragt,** weil dafür ein Modell laufen müsste. Geprüft sind die Test-API und der gespeicherte Lauf P04.
 - **In V04 gab die Prüfung keinen Satz des Modells frei.** Auch dort steht am Anfang, dass ein Sprachmodell die Antwort geschrieben hat.
 - **Die Pixel gelten für ein Fenster von 1280 x 720.** In einem kleineren passt weniger hinein.
+
+*Nachtrag vom 29. Dezember 2026:* Drei der Grenzen gelten nicht mehr ([Belegseite](2026-12-29-known-faults-repaired.md)). «Auftragstaxe», «Evaluation», «transAL-2» und «Freigabebogen» erklärt die Seite auf einen Klick in je
+einem Satz. Mit «Modell ordnet» rutscht die Antwort nicht mehr. Version und `record_hash` stehen in einer neuen Antwort unter «Belege». Die übrigen Grenzen bleiben.
