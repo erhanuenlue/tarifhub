@@ -1,0 +1,614 @@
+[
+ {
+  "id": "p01",
+  "route": "claude",
+  "position": "1006.00",
+  "positions": [
+   "1006.00"
+  ],
+  "designation": "Vitamin D",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p02",
+  "route": "claude",
+  "position": "1245.00",
+  "positions": [
+   "1245.00"
+  ],
+  "designation": "C-reaktives Protein (CRP)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p03",
+  "route": "claude",
+  "position": "1446.10",
+  "positions": [
+   "1446.10"
+  ],
+  "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung ein",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p04",
+  "route": "claude",
+  "position": "1718.10",
+  "positions": [
+   "1718.10"
+  ],
+  "designation": "Thyreotropin (TSH)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p05",
+  "route": "claude",
+  "position": "3333.00",
+  "positions": [
+   "3333.00"
+  ],
+  "designation": "Urin, nativ oder konserviert inkl. Keimzählung",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p06",
+  "route": "claude",
+  "position": "1777.00",
+  "positions": [
+   "1777.00"
+  ],
+  "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "kind": "2.1",
+  "reason": "neue Position 1779.00 und ihre Nachbarn, Abschnitt 2.1",
+  "reserve": false
+ },
+ {
+  "id": "p07",
+  "route": "claude",
+  "position": "1779.00",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": "Placental Growth Factor (PlGF)",
+  "kind": "2.1",
+  "reason": "neue Position 1779.00 und ihre Nachbarn, Abschnitt 2.1",
+  "reserve": false
+ },
+ {
+  "id": "p08",
+  "route": "claude",
+  "position": "1013.00",
+  "positions": [
+   "1013.00"
+  ],
+  "designation": "ABO-Blutgruppen und RH1 (D) - Antigen Bestimmung inkl. Ausschluss schwaches RH1 (D) - Anti",
+  "kind": "2.2",
+  "reason": "Referenzdokument Immunhämatologie, Abschnitt 2.2",
+  "reserve": false
+ },
+ {
+  "id": "p09",
+  "route": "claude",
+  "position": "1762.00",
+  "positions": [
+   "1762.00"
+  ],
+  "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p10",
+  "route": "claude",
+  "position": "6500.50",
+  "positions": [
+   "6500.50"
+  ],
+  "designation": "Pharmakogenetische Analyse",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p11",
+  "route": "claude",
+  "position": "6205.56",
+  "positions": [
+   "6205.56"
+  ],
+  "designation": "SCID",
+  "kind": "2.3",
+  "reason": "Position steht nur in Fussnote 1 von Abschnitt 2.3",
+  "reserve": false
+ },
+ {
+  "id": "p12",
+  "route": "claude",
+  "position": "3396.00, 6500.51",
+  "positions": [
+   "3396.00",
+   "6500.51"
+  ],
+  "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim; Pharmakogenetische Analyse",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": false
+ },
+ {
+  "id": "p13",
+  "route": "local",
+  "position": "1006.00",
+  "positions": [
+   "1006.00"
+  ],
+  "designation": "Vitamin D",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p14",
+  "route": "local",
+  "position": "1245.00",
+  "positions": [
+   "1245.00"
+  ],
+  "designation": "C-reaktives Protein (CRP)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p15",
+  "route": "local",
+  "position": "1314.00",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": "Ferritin",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p16",
+  "route": "local",
+  "position": "1374.00",
+  "positions": [
+   "1374.00"
+  ],
+  "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leuk",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p17",
+  "route": "local",
+  "position": "1446.10",
+  "positions": [
+   "1446.10"
+  ],
+  "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung ein",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p18",
+  "route": "local",
+  "position": "1718.10",
+  "positions": [
+   "1718.10"
+  ],
+  "designation": "Thyreotropin (TSH)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p19",
+  "route": "local",
+  "position": "1727.10",
+  "positions": [
+   "1727.10"
+  ],
+  "designation": "Holotranscobalamin (Holo TC)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p20",
+  "route": "local",
+  "position": "1749.00",
+  "positions": [
+   "1749.00"
+  ],
+  "designation": "Vitamin B12 bzw. Cobalamin",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p21",
+  "route": "local",
+  "position": "3333.00",
+  "positions": [
+   "3333.00"
+  ],
+  "designation": "Urin, nativ oder konserviert inkl. Keimzählung",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p22",
+  "route": "local",
+  "position": "3396.00",
+  "positions": [
+   "3396.00"
+  ],
+  "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": false
+ },
+ {
+  "id": "p23",
+  "route": "local",
+  "position": "1777.00",
+  "positions": [
+   "1777.00"
+  ],
+  "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "kind": "2.1",
+  "reason": "neue Position 1779.00 und ihre Nachbarn, Abschnitt 2.1",
+  "reserve": false
+ },
+ {
+  "id": "p24",
+  "route": "local",
+  "position": "1779.00",
+  "positions": [
+   "1779.00"
+  ],
+  "designation": "Placental Growth Factor (PlGF)",
+  "kind": "2.1",
+  "reason": "neue Position 1779.00 und ihre Nachbarn, Abschnitt 2.1",
+  "reserve": false
+ },
+ {
+  "id": "p25",
+  "route": "local",
+  "position": "1013.00",
+  "positions": [
+   "1013.00"
+  ],
+  "designation": "ABO-Blutgruppen und RH1 (D) - Antigen Bestimmung inkl. Ausschluss schwaches RH1 (D) - Anti",
+  "kind": "2.2",
+  "reason": "Referenzdokument Immunhämatologie, Abschnitt 2.2",
+  "reserve": false
+ },
+ {
+  "id": "p26",
+  "route": "local",
+  "position": "1288.00",
+  "positions": [
+   "1288.00"
+  ],
+  "designation": "Erythrozyten-Alloantikörper, Suchtest",
+  "kind": "2.2",
+  "reason": "Referenzdokument Immunhämatologie, Abschnitt 2.2",
+  "reserve": false
+ },
+ {
+  "id": "p27",
+  "route": "local",
+  "position": "1762.00",
+  "positions": [
+   "1762.00"
+  ],
+  "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p28",
+  "route": "local",
+  "position": "6217.55",
+  "positions": [
+   "6217.55"
+  ],
+  "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p29",
+  "route": "local",
+  "position": "6500.50",
+  "positions": [
+   "6500.50"
+  ],
+  "designation": "Pharmakogenetische Analyse",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p30",
+  "route": "local",
+  "position": "6500.53",
+  "positions": [
+   "6500.53"
+  ],
+  "designation": "Pharmakogenetische Analyse",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p31",
+  "route": "local",
+  "position": "6500.56",
+  "positions": [
+   "6500.56"
+  ],
+  "designation": "Pharmakogenetische Analyse",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": false
+ },
+ {
+  "id": "p32",
+  "route": "local",
+  "position": "6230.56",
+  "positions": [
+   "6230.56"
+  ],
+  "designation": "Porphyrien",
+  "kind": "2.3",
+  "reason": "Position steht nur in Fussnote 1 von Abschnitt 2.3",
+  "reserve": false
+ },
+ {
+  "id": "p33",
+  "route": "local",
+  "position": "1727.10, 1749.00",
+  "positions": [
+   "1727.10",
+   "1749.00"
+  ],
+  "designation": "Holotranscobalamin (Holo TC); Vitamin B12 bzw. Cobalamin",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": false
+ },
+ {
+  "id": "p34",
+  "route": "local",
+  "position": "1245.00, 1777.00",
+  "positions": [
+   "1245.00",
+   "1777.00"
+  ],
+  "designation": "C-reaktives Protein (CRP); Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": false
+ },
+ {
+  "id": "p35",
+  "route": "local",
+  "position": "1314.00, 1288.00",
+  "positions": [
+   "1314.00",
+   "1288.00"
+  ],
+  "designation": "Ferritin; Erythrozyten-Alloantikörper, Suchtest",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": false
+ },
+ {
+  "id": "p36",
+  "route": "local",
+  "position": "3396.00, 6500.51",
+  "positions": [
+   "3396.00",
+   "6500.51"
+  ],
+  "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim; Pharmakogenetische Analyse",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": false
+ },
+ {
+  "id": "p37",
+  "route": "claude",
+  "position": "1314.00",
+  "positions": [
+   "1314.00"
+  ],
+  "designation": "Ferritin",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": true
+ },
+ {
+  "id": "p38",
+  "route": "claude",
+  "position": "1727.10",
+  "positions": [
+   "1727.10"
+  ],
+  "designation": "Holotranscobalamin (Holo TC)",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": true
+ },
+ {
+  "id": "p39",
+  "route": "claude",
+  "position": "1374.00",
+  "positions": [
+   "1374.00"
+  ],
+  "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leuk",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": true
+ },
+ {
+  "id": "p40",
+  "route": "claude",
+  "position": "1749.00",
+  "positions": [
+   "1749.00"
+  ],
+  "designation": "Vitamin B12 bzw. Cobalamin",
+  "kind": "2.4",
+  "reason": "Tarifkürzung, Abschnitt 2.4 handelt zugleich von der Auftragstaxe",
+  "reserve": true
+ },
+ {
+  "id": "p41",
+  "route": "claude",
+  "position": "1281.10",
+  "positions": [
+   "1281.10"
+  ],
+  "designation": "Erythrozyten, direkter Anti-Humanglobulintest",
+  "kind": "2.2",
+  "reason": "Referenzdokument Immunhämatologie, Abschnitt 2.2",
+  "reserve": true
+ },
+ {
+  "id": "p42",
+  "route": "claude",
+  "position": "1245.00, 1777.00",
+  "positions": [
+   "1245.00",
+   "1777.00"
+  ],
+  "designation": "C-reaktives Protein (CRP); Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p43",
+  "route": "local",
+  "position": "1006.00, 1779.00",
+  "positions": [
+   "1006.00",
+   "1779.00"
+  ],
+  "designation": "Vitamin D; Placental Growth Factor (PlGF)",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p44",
+  "route": "local",
+  "position": "1374.00, 1446.10",
+  "positions": [
+   "1374.00",
+   "1446.10"
+  ],
+  "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leuk; Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung ein",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p45",
+  "route": "local",
+  "position": "1718.10, 3333.00",
+  "positions": [
+   "1718.10",
+   "3333.00"
+  ],
+  "designation": "Thyreotropin (TSH); Urin, nativ oder konserviert inkl. Keimzählung",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p46",
+  "route": "local",
+  "position": "1749.00, 1762.00",
+  "positions": [
+   "1749.00",
+   "1762.00"
+  ],
+  "designation": "Vitamin B12 bzw. Cobalamin; Zell-/Zellbestandteil- Separation (Percoll-Test)",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p47",
+  "route": "local",
+  "position": "1281.10",
+  "positions": [
+   "1281.10"
+  ],
+  "designation": "Erythrozyten, direkter Anti-Humanglobulintest",
+  "kind": "2.2",
+  "reason": "Referenzdokument Immunhämatologie, Abschnitt 2.2",
+  "reserve": true
+ },
+ {
+  "id": "p48",
+  "route": "local",
+  "position": "6500.51",
+  "positions": [
+   "6500.51"
+  ],
+  "designation": "Pharmakogenetische Analyse",
+  "kind": "4.1",
+  "reason": "redaktionelle Änderung, Abschnitt 4.1",
+  "reserve": true
+ },
+ {
+  "id": "p49",
+  "route": "local",
+  "position": "1006.00, 1718.10",
+  "positions": [
+   "1006.00",
+   "1718.10"
+  ],
+  "designation": "Vitamin D; Thyreotropin (TSH)",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ },
+ {
+  "id": "p50",
+  "route": "local",
+  "position": "1245.00, 3396.00",
+  "positions": [
+   "1245.00",
+   "3396.00"
+  ],
+  "designation": "C-reaktives Protein (CRP); Chlamydia trachomatis, 1 Keim oder 1. Keim",
+  "kind": "pair",
+  "reason": "zwei Positionen aus verschiedenen Abschnitten oder Zeilen",
+  "reserve": true
+ }
+]

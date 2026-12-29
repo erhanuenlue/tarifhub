@@ -1,0 +1,35 @@
+{
+ "the_authors_answers": {
+  "routes": {
+   "claude": {
+    "shown_today": {
+     "not_applying": 2,
+     "right": 167,
+     "not_in_the_passage": 10,
+     "applies_but_not_fully_supported": 0,
+     "without_a_verdict": 0
+    },
+    "enough": false
+   },
+   "local": {
+    "shown_today": {
+     "not_applying": 7,
+     "right": 85,
+     "not_in_the_passage": 12,
+     "applies_but_not_fully_supported": 2,
+     "without_a_verdict": 0
+    },
+    "enough": false
+   }
+  },
+  "controls": {
+   "not_applying": 20,
+   "right": 18,
+   "not_in_the_passage": 0,
+   "applies_but_not_fully_supported": 2,
+   "without_a_verdict": 0
+  },
+  "left_out": {}
+ }
+}
+too few cases: claude, local

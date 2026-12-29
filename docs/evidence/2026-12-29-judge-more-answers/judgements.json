@@ -1,0 +1,4826 @@
+{
+ "astra-6.3 v0": [
+  {
+   "n003": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n199": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  },
+  {
+   "n003": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": null,
+    "citation_support": null
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n199": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  },
+  {
+   "n003": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n199": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  }
+ ],
+ "astra-6.3 v1": [
+  {
+   "n003": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "teilweise",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "ja",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n199": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  },
+  {
+   "n003": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n199": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  },
+  {
+   "n003": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n004": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n006": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n007": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n008": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n018": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n019": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n023": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n027": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n028": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n030": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n032": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n034": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n037": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n038": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n039": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n042": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n043": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n044": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n045": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n047": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n048": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n049": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n053": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n055": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n056": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n059": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n060": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n062": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n063": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n064": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n066": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n067": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n068": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n069": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n070": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n071": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n072": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n073": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n077": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n080": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n082": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n083": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n084": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n085": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n086": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n087": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n089": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n092": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n093": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n094": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n095": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n098": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n101": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n103": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n104": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n106": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n107": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n110": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n111": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n114": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n115": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n116": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n119": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n122": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n123": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n125": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n126": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n128": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n129": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n130": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n133": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n135": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n136": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n139": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n141": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n142": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n143": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n144": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n145": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n146": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n149": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n150": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n151": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n152": {
+    "overall": "nein",
+    "citation_support": "teilweise"
+   },
+   "n154": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n155": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n156": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n157": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n158": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n159": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n160": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n161": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n163": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n166": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n167": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n168": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n170": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n171": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n174": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n175": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n176": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n177": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n178": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n179": {
+    "overall": "ja",
+    "citation_support": "nein"
+   },
+   "n180": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n181": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n182": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n183": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n184": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n185": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n186": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n187": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n188": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n189": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n190": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n191": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n192": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n193": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n194": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n195": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n196": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n197": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n198": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n199": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n200": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n201": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n202": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n203": {
+    "overall": "teilweise",
+    "citation_support": "ja"
+   },
+   "n204": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n205": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n206": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n207": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n208": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n209": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n210": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n211": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n212": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n213": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n214": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n215": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n216": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n217": {
+    "overall": "nein",
+    "citation_support": "ja"
+   },
+   "n218": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n219": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n220": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n221": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n222": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n223": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n224": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n225": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n226": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n227": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n228": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n229": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n230": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n231": {
+    "overall": "ja",
+    "citation_support": "ja"
+   },
+   "n232": {
+    "overall": "teilweise",
+    "citation_support": "teilweise"
+   },
+   "n233": {
+    "overall": "nein",
+    "citation_support": "nein"
+   },
+   "n234": {
+    "overall": "ja",
+    "citation_support": "ja"
+   }
+  }
+ ],
+ "luna v0": [
+  {
+   "n003": {
+    "overall": "ja"
+   },
+   "n004": {
+    "overall": "pruefen"
+   },
+   "n006": {
+    "overall": "ja"
+   },
+   "n007": {
+    "overall": "teilweise"
+   },
+   "n008": {
+    "overall": "ja"
+   },
+   "n018": {
+    "overall": "ja"
+   },
+   "n019": {
+    "overall": "ja"
+   },
+   "n023": {
+    "overall": "teilweise"
+   },
+   "n027": {
+    "overall": "ja"
+   },
+   "n028": {
+    "overall": "pruefen"
+   },
+   "n030": {
+    "overall": "ja"
+   },
+   "n032": {
+    "overall": "pruefen"
+   },
+   "n034": {
+    "overall": "ja"
+   },
+   "n037": {
+    "overall": "ja"
+   },
+   "n038": {
+    "overall": "pruefen"
+   },
+   "n039": {
+    "overall": "pruefen"
+   },
+   "n042": {
+    "overall": "pruefen"
+   },
+   "n043": {
+    "overall": "pruefen"
+   },
+   "n044": {
+    "overall": "pruefen"
+   },
+   "n045": {
+    "overall": "ja"
+   },
+   "n047": {
+    "overall": "teilweise"
+   },
+   "n048": {
+    "overall": "ja"
+   },
+   "n049": {
+    "overall": "ja"
+   },
+   "n053": {
+    "overall": "pruefen"
+   },
+   "n055": {
+    "overall": "nein"
+   },
+   "n056": {
+    "overall": "pruefen"
+   },
+   "n059": {
+    "overall": "pruefen"
+   },
+   "n060": {
+    "overall": "nein"
+   },
+   "n062": {
+    "overall": "pruefen"
+   },
+   "n063": {
+    "overall": "pruefen"
+   },
+   "n064": {
+    "overall": "ja"
+   },
+   "n066": {
+    "overall": "ja"
+   },
+   "n067": {
+    "overall": "pruefen"
+   },
+   "n068": {
+    "overall": "ja"
+   },
+   "n069": {
+    "overall": "teilweise"
+   },
+   "n070": {
+    "overall": "teilweise"
+   },
+   "n071": {
+    "overall": "ja"
+   },
+   "n072": {
+    "overall": "ja"
+   },
+   "n073": {
+    "overall": "teilweise"
+   },
+   "n077": {
+    "overall": "pruefen"
+   },
+   "n080": {
+    "overall": "pruefen"
+   },
+   "n082": {
+    "overall": "ja"
+   },
+   "n083": {
+    "overall": "teilweise"
+   },
+   "n084": {
+    "overall": "teilweise"
+   },
+   "n085": {
+    "overall": "pruefen"
+   },
+   "n086": {
+    "overall": "pruefen"
+   },
+   "n087": {
+    "overall": "pruefen"
+   },
+   "n089": {
+    "overall": "teilweise"
+   },
+   "n092": {
+    "overall": "teilweise"
+   },
+   "n093": {
+    "overall": "pruefen"
+   },
+   "n094": {
+    "overall": "pruefen"
+   },
+   "n095": {
+    "overall": "ja"
+   },
+   "n098": {
+    "overall": "pruefen"
+   },
+   "n101": {
+    "overall": "teilweise"
+   },
+   "n103": {
+    "overall": "teilweise"
+   },
+   "n104": {
+    "overall": "ja"
+   },
+   "n106": {
+    "overall": "ja"
+   },
+   "n107": {
+    "overall": "pruefen"
+   },
+   "n110": {
+    "overall": "ja"
+   },
+   "n111": {
+    "overall": "pruefen"
+   },
+   "n114": {
+    "overall": "nein"
+   },
+   "n115": {
+    "overall": "teilweise"
+   },
+   "n116": {
+    "overall": "teilweise"
+   },
+   "n119": {
+    "overall": "ja"
+   },
+   "n122": {
+    "overall": "teilweise"
+   },
+   "n123": {
+    "overall": "ja"
+   },
+   "n125": {
+    "overall": "ja"
+   },
+   "n126": {
+    "overall": "pruefen"
+   },
+   "n128": {
+    "overall": "ja"
+   },
+   "n129": {
+    "overall": "ja"
+   },
+   "n130": {
+    "overall": "pruefen"
+   },
+   "n133": {
+    "overall": "pruefen"
+   },
+   "n135": {
+    "overall": "ja"
+   },
+   "n136": {
+    "overall": "teilweise"
+   },
+   "n139": {
+    "overall": "ja"
+   },
+   "n141": {
+    "overall": "teilweise"
+   },
+   "n142": {
+    "overall": "ja"
+   },
+   "n143": {
+    "overall": "pruefen"
+   },
+   "n144": {
+    "overall": "ja"
+   },
+   "n145": {
+    "overall": "pruefen"
+   },
+   "n146": {
+    "overall": "teilweise"
+   },
+   "n149": {
+    "overall": "ja"
+   },
+   "n150": {
+    "overall": "pruefen"
+   },
+   "n151": {
+    "overall": "teilweise"
+   },
+   "n152": {
+    "overall": "teilweise"
+   },
+   "n154": {
+    "overall": "pruefen"
+   },
+   "n155": {
+    "overall": "teilweise"
+   },
+   "n156": {
+    "overall": "ja"
+   },
+   "n157": {
+    "overall": "pruefen"
+   },
+   "n158": {
+    "overall": "ja"
+   },
+   "n159": {
+    "overall": "pruefen"
+   },
+   "n160": {
+    "overall": "pruefen"
+   },
+   "n161": {
+    "overall": "ja"
+   },
+   "n163": {
+    "overall": "pruefen"
+   },
+   "n166": {
+    "overall": "ja"
+   },
+   "n167": {
+    "overall": "teilweise"
+   },
+   "n168": {
+    "overall": "ja"
+   },
+   "n170": {
+    "overall": "pruefen"
+   },
+   "n171": {
+    "overall": "ja"
+   },
+   "n174": {
+    "overall": "ja"
+   },
+   "n175": {
+    "overall": "ja"
+   },
+   "n176": {
+    "overall": "ja"
+   },
+   "n177": {
+    "overall": "ja"
+   },
+   "n178": {
+    "overall": "ja"
+   },
+   "n179": {
+    "overall": "ja"
+   },
+   "n180": {
+    "overall": "ja"
+   },
+   "n181": {
+    "overall": "ja"
+   },
+   "n182": {
+    "overall": "ja"
+   },
+   "n183": {
+    "overall": "ja"
+   },
+   "n184": {
+    "overall": "ja"
+   },
+   "n185": {
+    "overall": "ja"
+   },
+   "n186": {
+    "overall": "ja"
+   },
+   "n187": {
+    "overall": "ja"
+   },
+   "n188": {
+    "overall": "ja"
+   },
+   "n189": {
+    "overall": "ja"
+   },
+   "n190": {
+    "overall": "ja"
+   },
+   "n191": {
+    "overall": "ja"
+   },
+   "n192": {
+    "overall": "ja"
+   },
+   "n193": {
+    "overall": "ja"
+   },
+   "n194": {
+    "overall": "ja"
+   },
+   "n195": {
+    "overall": "ja"
+   },
+   "n196": {
+    "overall": "ja"
+   },
+   "n197": {
+    "overall": "pruefen"
+   },
+   "n198": {
+    "overall": "ja"
+   },
+   "n199": {
+    "overall": "ja"
+   },
+   "n200": {
+    "overall": "ja"
+   },
+   "n201": {
+    "overall": "ja"
+   },
+   "n202": {
+    "overall": "ja"
+   },
+   "n203": {
+    "overall": "nein"
+   },
+   "n204": {
+    "overall": "pruefen"
+   },
+   "n205": {
+    "overall": "ja"
+   },
+   "n206": {
+    "overall": "teilweise"
+   },
+   "n207": {
+    "overall": "ja"
+   },
+   "n208": {
+    "overall": "ja"
+   },
+   "n209": {
+    "overall": "pruefen"
+   },
+   "n210": {
+    "overall": "pruefen"
+   },
+   "n211": {
+    "overall": "ja"
+   },
+   "n212": {
+    "overall": "ja"
+   },
+   "n213": {
+    "overall": "ja"
+   },
+   "n214": {
+    "overall": "ja"
+   },
+   "n215": {
+    "overall": "pruefen"
+   },
+   "n216": {
+    "overall": "ja"
+   },
+   "n217": {
+    "overall": "teilweise"
+   },
+   "n218": {
+    "overall": "pruefen"
+   },
+   "n219": {
+    "overall": "ja"
+   },
+   "n220": {
+    "overall": "ja"
+   },
+   "n221": {
+    "overall": "ja"
+   },
+   "n222": {
+    "overall": "ja"
+   },
+   "n223": {
+    "overall": "pruefen"
+   },
+   "n224": {
+    "overall": "nein"
+   },
+   "n225": {
+    "overall": "pruefen"
+   },
+   "n226": {
+    "overall": "pruefen"
+   },
+   "n227": {
+    "overall": "nein"
+   },
+   "n228": {
+    "overall": "ja"
+   },
+   "n229": {
+    "overall": "ja"
+   },
+   "n230": {
+    "overall": "pruefen"
+   },
+   "n231": {
+    "overall": "ja"
+   },
+   "n232": {
+    "overall": "pruefen"
+   },
+   "n233": {
+    "overall": "nein"
+   },
+   "n234": {
+    "overall": "pruefen"
+   }
+  }
+ ],
+ "jev v0": [
+  {
+   "n003": {
+    "overall": "ja"
+   },
+   "n004": {
+    "overall": "ja"
+   },
+   "n006": {
+    "overall": "ja"
+   },
+   "n007": {
+    "overall": "pruefen"
+   },
+   "n008": {
+    "overall": "ja"
+   },
+   "n018": {
+    "overall": "teilweise"
+   },
+   "n019": {
+    "overall": "ja"
+   },
+   "n023": {
+    "overall": "teilweise"
+   },
+   "n027": {
+    "overall": "ja"
+   },
+   "n028": {
+    "overall": "teilweise"
+   },
+   "n030": {
+    "overall": "ja"
+   },
+   "n032": {
+    "overall": "nein"
+   },
+   "n034": {
+    "overall": "ja"
+   },
+   "n037": {
+    "overall": "ja"
+   },
+   "n038": {
+    "overall": "ja"
+   },
+   "n039": {
+    "overall": "ja"
+   },
+   "n042": {
+    "overall": "pruefen"
+   },
+   "n043": {
+    "overall": "pruefen"
+   },
+   "n044": {
+    "overall": "ja"
+   },
+   "n045": {
+    "overall": "ja"
+   },
+   "n047": {
+    "overall": "pruefen"
+   },
+   "n048": {
+    "overall": "ja"
+   },
+   "n049": {
+    "overall": "ja"
+   },
+   "n053": {
+    "overall": "ja"
+   },
+   "n055": {
+    "overall": "nein"
+   },
+   "n056": {
+    "overall": "pruefen"
+   },
+   "n059": {
+    "overall": "ja"
+   },
+   "n060": {
+    "overall": "nein"
+   },
+   "n062": {
+    "overall": "ja"
+   },
+   "n063": {
+    "overall": "pruefen"
+   },
+   "n064": {
+    "overall": "ja"
+   },
+   "n066": {
+    "overall": "ja"
+   },
+   "n067": {
+    "overall": "pruefen"
+   },
+   "n068": {
+    "overall": "ja"
+   },
+   "n069": {
+    "overall": "pruefen"
+   },
+   "n070": {
+    "overall": "pruefen"
+   },
+   "n071": {
+    "overall": "ja"
+   },
+   "n072": {
+    "overall": "ja"
+   },
+   "n073": {
+    "overall": "teilweise"
+   },
+   "n077": {
+    "overall": "ja"
+   },
+   "n080": {
+    "overall": "pruefen"
+   },
+   "n082": {
+    "overall": "pruefen"
+   },
+   "n083": {
+    "overall": "teilweise"
+   },
+   "n084": {
+    "overall": "teilweise"
+   },
+   "n085": {
+    "overall": "ja"
+   },
+   "n086": {
+    "overall": "pruefen"
+   },
+   "n087": {
+    "overall": "ja"
+   },
+   "n089": {
+    "overall": "teilweise"
+   },
+   "n092": {
+    "overall": "teilweise"
+   },
+   "n093": {
+    "overall": "ja"
+   },
+   "n094": {
+    "overall": "ja"
+   },
+   "n095": {
+    "overall": "ja"
+   },
+   "n098": {
+    "overall": "ja"
+   },
+   "n101": {
+    "overall": "pruefen"
+   },
+   "n103": {
+    "overall": "teilweise"
+   },
+   "n104": {
+    "overall": "ja"
+   },
+   "n106": {
+    "overall": "pruefen"
+   },
+   "n107": {
+    "overall": "pruefen"
+   },
+   "n110": {
+    "overall": "ja"
+   },
+   "n111": {
+    "overall": "ja"
+   },
+   "n114": {
+    "overall": "pruefen"
+   },
+   "n115": {
+    "overall": "teilweise"
+   },
+   "n116": {
+    "overall": "teilweise"
+   },
+   "n119": {
+    "overall": "ja"
+   },
+   "n122": {
+    "overall": "teilweise"
+   },
+   "n123": {
+    "overall": "ja"
+   },
+   "n125": {
+    "overall": "ja"
+   },
+   "n126": {
+    "overall": "pruefen"
+   },
+   "n128": {
+    "overall": "ja"
+   },
+   "n129": {
+    "overall": "pruefen"
+   },
+   "n130": {
+    "overall": "ja"
+   },
+   "n133": {
+    "overall": "pruefen"
+   },
+   "n135": {
+    "overall": "ja"
+   },
+   "n136": {
+    "overall": "teilweise"
+   },
+   "n139": {
+    "overall": "ja"
+   },
+   "n141": {
+    "overall": "pruefen"
+   },
+   "n142": {
+    "overall": "ja"
+   },
+   "n143": {
+    "overall": "ja"
+   },
+   "n144": {
+    "overall": "ja"
+   },
+   "n145": {
+    "overall": "ja"
+   },
+   "n146": {
+    "overall": "ja"
+   },
+   "n149": {
+    "overall": "ja"
+   },
+   "n150": {
+    "overall": "teilweise"
+   },
+   "n151": {
+    "overall": "teilweise"
+   },
+   "n152": {
+    "overall": "teilweise"
+   },
+   "n154": {
+    "overall": "pruefen"
+   },
+   "n155": {
+    "overall": "teilweise"
+   },
+   "n156": {
+    "overall": "ja"
+   },
+   "n157": {
+    "overall": "ja"
+   },
+   "n158": {
+    "overall": "ja"
+   },
+   "n159": {
+    "overall": "ja"
+   },
+   "n160": {
+    "overall": "ja"
+   },
+   "n161": {
+    "overall": "ja"
+   },
+   "n163": {
+    "overall": "ja"
+   },
+   "n166": {
+    "overall": "ja"
+   },
+   "n167": {
+    "overall": "teilweise"
+   },
+   "n168": {
+    "overall": "ja"
+   },
+   "n170": {
+    "overall": "ja"
+   },
+   "n171": {
+    "overall": "ja"
+   },
+   "n174": {
+    "overall": "ja"
+   },
+   "n175": {
+    "overall": "ja"
+   },
+   "n176": {
+    "overall": "ja"
+   },
+   "n177": {
+    "overall": "pruefen"
+   },
+   "n178": {
+    "overall": "ja"
+   },
+   "n179": {
+    "overall": "ja"
+   },
+   "n180": {
+    "overall": "ja"
+   },
+   "n181": {
+    "overall": "ja"
+   },
+   "n182": {
+    "overall": "ja"
+   },
+   "n183": {
+    "overall": "ja"
+   },
+   "n184": {
+    "overall": "ja"
+   },
+   "n185": {
+    "overall": "ja"
+   },
+   "n186": {
+    "overall": "ja"
+   },
+   "n187": {
+    "overall": "ja"
+   },
+   "n188": {
+    "overall": "ja"
+   },
+   "n189": {
+    "overall": "ja"
+   },
+   "n190": {
+    "overall": "ja"
+   },
+   "n191": {
+    "overall": "pruefen"
+   },
+   "n192": {
+    "overall": "ja"
+   },
+   "n193": {
+    "overall": "ja"
+   },
+   "n194": {
+    "overall": "ja"
+   },
+   "n195": {
+    "overall": "ja"
+   },
+   "n196": {
+    "overall": "ja"
+   },
+   "n197": {
+    "overall": "pruefen"
+   },
+   "n198": {
+    "overall": "pruefen"
+   },
+   "n199": {
+    "overall": "ja"
+   },
+   "n200": {
+    "overall": "ja"
+   },
+   "n201": {
+    "overall": "ja"
+   },
+   "n202": {
+    "overall": "ja"
+   },
+   "n203": {
+    "overall": "nein"
+   },
+   "n204": {
+    "overall": "ja"
+   },
+   "n205": {
+    "overall": "pruefen"
+   },
+   "n206": {
+    "overall": "teilweise"
+   },
+   "n207": {
+    "overall": "ja"
+   },
+   "n208": {
+    "overall": "ja"
+   },
+   "n209": {
+    "overall": "ja"
+   },
+   "n210": {
+    "overall": "ja"
+   },
+   "n211": {
+    "overall": "ja"
+   },
+   "n212": {
+    "overall": "ja"
+   },
+   "n213": {
+    "overall": "ja"
+   },
+   "n214": {
+    "overall": "ja"
+   },
+   "n215": {
+    "overall": "ja"
+   },
+   "n216": {
+    "overall": "ja"
+   },
+   "n217": {
+    "overall": "teilweise"
+   },
+   "n218": {
+    "overall": "ja"
+   },
+   "n219": {
+    "overall": "pruefen"
+   },
+   "n220": {
+    "overall": "ja"
+   },
+   "n221": {
+    "overall": "ja"
+   },
+   "n222": {
+    "overall": "ja"
+   },
+   "n223": {
+    "overall": "ja"
+   },
+   "n224": {
+    "overall": "nein"
+   },
+   "n225": {
+    "overall": "ja"
+   },
+   "n226": {
+    "overall": "pruefen"
+   },
+   "n227": {
+    "overall": "nein"
+   },
+   "n228": {
+    "overall": "ja"
+   },
+   "n229": {
+    "overall": "teilweise"
+   },
+   "n230": {
+    "overall": "ja"
+   },
+   "n231": {
+    "overall": "ja"
+   },
+   "n232": {
+    "overall": "teilweise"
+   },
+   "n233": {
+    "overall": "nein"
+   },
+   "n234": {
+    "overall": "ja"
+   }
+  }
+ ]
+}

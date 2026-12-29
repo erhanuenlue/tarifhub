@@ -1,0 +1,5044 @@
+{
+ "schema": "more-answers-ratings/1",
+ "bogen": "f53a16d426b7",
+ "teil": 1,
+ "erstellt": "2026-12-29T15:55:09.269Z",
+ "teil1": null,
+ "teil2": true,
+ "bemerkung": "",
+ "stufe": 0,
+ "kontrolle": {
+  "nummern": 174,
+  "fertig": 174,
+  "ja": 57,
+  "teilweise": 34,
+  "nein": 9,
+  "gestrichen": 0,
+  "aussagen": 607,
+  "zeichen": 19881
+ },
+ "antworten": [
+  {
+   "nummer": 1,
+   "id": "n001",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T12:58:49.126Z",
+   "zuletzt": "2026-12-29T12:58:56.493Z"
+  },
+  {
+   "nummer": 2,
+   "id": "n002",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T12:59:08.667Z",
+   "zuletzt": "2026-12-29T12:59:24.180Z"
+  },
+  {
+   "nummer": 3,
+   "id": "n003",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende Grenzwert wird klar benannt. Unter «Was laut Antwort fehlt» werden zusätzlich belegte Indikationen wie Osteoporose und Nierenerkrankungen genannt.",
+   "erst": "2026-12-29T12:59:40.409Z",
+   "zuletzt": "2026-12-29T13:00:01.257Z"
+  },
+  {
+   "nummer": 4,
+   "id": "n004",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Ultraschall stimmt. AFP ist laut «+/−» optional, Satz 2 stellt die Untersuchung als feste Ergänzung dar. Satz 5 verwechselt die Vergütung zulasten der OKP mit der Zuständigkeit für den Entscheid.",
+   "erst": "2026-12-29T13:00:19.756Z",
+   "zuletzt": "2026-12-29T13:00:55.703Z"
+  },
+  {
+   "nummer": 5,
+   "id": "n005",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 6241.60 gilt die Erweiterung bei BRCA-Keimbahnmutation und für von der OKP vergütete zielgerichtete Therapien. Beide Voraussetzungen fehlen.",
+   "erst": "2026-12-29T13:01:13.060Z",
+   "zuletzt": "2026-12-29T13:01:13.368Z"
+  },
+  {
+   "nummer": 6,
+   "id": "n006",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:01:21.811Z",
+   "zuletzt": "2026-12-29T13:02:39.786Z"
+  },
+  {
+   "nummer": 7,
+   "id": "n007",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Position 1619.00 und 75.6 Taxpunkte stimmen für die Ausgabe vom Juli 2025. Satz 4 gibt die LoQ korrekt wieder, ergänzt aber eine eigene Prüfempfehlung an das Auftragslabor.",
+   "erst": "2026-12-29T13:01:44.504Z",
+   "zuletzt": "2026-12-29T13:02:32.128Z"
+  },
+  {
+   "nummer": 8,
+   "id": "n008",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der Reagenzienanteil wird korrekt als unbekannt ausgewiesen. Zusätzlich nennt die Antwort die belegte Tarifentwicklung und die Übergangsregelung bis transAL-2.",
+   "erst": "2026-12-29T13:01:45.515Z",
+   "zuletzt": "2026-12-29T13:02:15.473Z"
+  },
+  {
+   "nummer": 9,
+   "id": "n009",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "1777.00 ist über die Kumulationsregel mit 1779.00 verbunden. 1245.00 gehört zu den zehn gekürzten Analysen (−10 %). Sätze 5–7 betreffen den Vorschlag bzw. die Auftragstaxe, Satz 11 frühere Massnahmen. In 4 und 12 fehlt ein eindeutiger Bezug. Ein direkter Zusammenhang der beiden gefragten Positionen ist nicht ausgewiesen.",
+   "erst": "2026-12-29T13:02:53.673Z",
+   "zuletzt": "2026-12-29T13:03:00.399Z"
+  },
+  {
+   "nummer": 10,
+   "id": "n010",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:01:42.788Z",
+   "zuletzt": "2026-12-29T13:01:43.023Z"
+  },
+  {
+   "nummer": 11,
+   "id": "n011",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Der Wegfall der «fees for service» soll Fehlanreize beseitigen. Die Anpassung der Auftragstaxe soll höhere Entschädigungen vermeiden. Für Ferritin (−10 %) begründet das BAG die Kürzung mit Skaleneffekten, Automatisation und Zentralisierung.",
+   "erst": "2026-12-29T13:03:21.417Z",
+   "zuletzt": "2026-12-29T13:03:23.523Z"
+  },
+  {
+   "nummer": 12,
+   "id": "n012",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Einschränkung auf hochempfindliche Methoxytyramin-Methoden betrifft ausdrücklich 1563.00. Bei 1564.00 geht es um Gesamtmetanephrine im Plasma oder Urin.",
+   "erst": "2026-12-29T13:03:29.685Z",
+   "zuletzt": "2026-12-29T13:03:30.149Z"
+  },
+  {
+   "nummer": 13,
+   "id": "n013",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Befundeinsicht gehört zu den «Bonnes Pratiques» für Hochdurchsatz-Sequenzierung in Abschnitt 2.3. Für 1288.00 gilt die Aktualisierung des immunhämatologischen Referenzdokuments in 2.2.",
+   "erst": "2026-12-29T13:03:38.190Z",
+   "zuletzt": "2026-12-29T13:03:38.642Z"
+  },
+  {
+   "nummer": 14,
+   "id": "n014",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Abschnitt 2.3 und Fussnote 1 verbinden 6230.56 mit der Aktualisierung. Der genaue Austausch in der Spalte «Bemerkungen», Kapitel 4–8 und die Versionsdaten in Satz 1 stehen dort nicht. Satz 9 zitiert nur die Nummernliste, der Zusammenhang ergibt sich aus dem Haupttext.",
+   "erst": "2026-12-29T13:04:06.465Z",
+   "zuletzt": "2026-12-29T13:04:11.426Z"
+  },
+  {
+   "nummer": 15,
+   "id": "n015",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Verbindung zu 1777.00 ist das Kumulationsverbot mit 1779.00. Der Ersttrimestertest und die ärztliche Risikoberechnung sind als Kontext dieser Änderung ausgewiesen.",
+   "erst": "2026-12-29T13:04:24.343Z",
+   "zuletzt": "2026-12-29T13:04:28.068Z"
+  },
+  {
+   "nummer": 16,
+   "id": "n016",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:04:34.200Z",
+   "zuletzt": "2026-12-29T13:04:35.625Z"
+  },
+  {
+   "nummer": 17,
+   "id": "n017",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Drei-Monats-Grenze gehört zur Verlaufskontrolle bei Vitamin D (1006.00). Für 3422.00 nennt Abschnitt 3.2 redaktionelle Änderungen der Bezeichnung und der Rubrik «Resultat».",
+   "erst": "2026-12-29T13:04:40.798Z",
+   "zuletzt": "2026-12-29T13:04:41.263Z"
+  },
+  {
+   "nummer": 18,
+   "id": "n018",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:04:45.217Z",
+   "zuletzt": "2026-12-29T13:04:53.070Z"
+  },
+  {
+   "nummer": 19,
+   "id": "n019",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:04:57.453Z",
+   "zuletzt": "2026-12-29T13:05:07.693Z"
+  },
+  {
+   "nummer": 20,
+   "id": "n020",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Tabelle belegt für 1727.10 nur −20 %, keine Tarifwerte von 54.9 und 43.9 TP. In Satz 2 stimmt das Datum. CHF 10 waren ein Vorschlag zur Auftragstaxe, beschlossen wurden CHF 5. Die Sätze 3 und 4 erläutern diesen Vorschlag, nicht die spezifische Kürzung bei Holo TC.",
+   "erst": "2026-12-29T13:05:33.109Z",
+   "zuletzt": "2026-12-29T13:05:36.306Z"
+  },
+  {
+   "nummer": 21,
+   "id": "n021",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Eine Korrektur unter «Limitationen» nennt Abschnitt 4.1 für vier Positionen der Reihe 6500. Die MedBG-Korrektur betrifft «einige Positionen», ohne sie aufzuzählen. Ob 6217.55 dazugehört, bleibt offen.",
+   "erst": "2026-12-29T13:05:52.515Z",
+   "zuletzt": "2026-12-29T13:05:54.600Z"
+  },
+  {
+   "nummer": 22,
+   "id": "n022",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Tabelle enthält Kürzungen um 20 % bei anderen Analysen. Für 3333.00 steht in der Zeile «Urin, nativ oder konserviert inkl. Keimzählung» ausdrücklich 10 %.",
+   "erst": "2026-12-29T13:06:00.895Z",
+   "zuletzt": "2026-12-29T13:06:01.354Z"
+  },
+  {
+   "nummer": 23,
+   "id": "n023",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die Ersatzpositionen stimmen. Die Sätze 4 und 5 schreiben aber beiden die Diagnose und Überwachung von Neuroblastomen zu. Der Kommentar nennt für deren Diagnose separat 1011.00, 1424.00, 1489.00 und 1742.00. Das Inkrafttreten steht erst nach der für Satz 6 zitierten Passage.",
+   "erst": "2026-12-29T13:06:05.295Z",
+   "zuletzt": "2026-12-29T13:06:38.401Z"
+  },
+  {
+   "nummer": 24,
+   "id": "n024",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Der Vergleich bezieht sich auf die Effizienz des Diagnoseverfahrens, die therapeutische Entscheidung und die Wirtschaftlichkeit. Ein uneingeschränktes Urteil über alle Vorteile geht weiter als die Stelle.",
+   "erst": "2026-12-29T13:06:44.829Z",
+   "zuletzt": "2026-12-29T13:06:45.125Z"
+  },
+  {
+   "nummer": 25,
+   "id": "n025",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für Vitamin D sind 20 % Kürzung belegt. Die beiden absoluten TP-Werte fehlen im Kommentar. Sätze 3 und 4 vermischen die Gründe für den Verzicht auf Gegenleistungen und die Kürzung der Auftragstaxe mit dem Analysetarif.",
+   "erst": "2026-12-29T13:06:57.088Z",
+   "zuletzt": "2026-12-29T13:06:59.709Z"
+  },
+  {
+   "nummer": 26,
+   "id": "n026",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Der Termin gehört zu Abschnitt 2.2. Die Handbuchrevision in 2.6 ist separat belegt. Ein besonderer Bezug zu 1013.00 bleibt offen, wie Satz 4 selbst einschränkt.",
+   "erst": "2026-12-29T13:07:07.351Z",
+   "zuletzt": "2026-12-29T13:07:09.427Z"
+  },
+  {
+   "nummer": 27,
+   "id": "n027",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Die fehlenden Namen werden korrekt benannt. Unter «Was laut Antwort fehlt» bestätigt das Modell zusätzlich ausdrücklich die Vergütung zweier PARP-Inhibitoren. Das ist in Abschnitt 2.4 belegt.",
+   "erst": "2026-12-29T13:07:17.386Z",
+   "zuletzt": "2026-12-29T13:07:25.306Z"
+  },
+  {
+   "nummer": 28,
+   "id": "n028",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:07:30.212Z",
+   "zuletzt": "2026-12-29T13:07:39.734Z"
+  },
+  {
+   "nummer": 29,
+   "id": "n029",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:07:45.422Z",
+   "zuletzt": "2026-12-29T13:07:45.676Z"
+  },
+  {
+   "nummer": 30,
+   "id": "n030",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Konkrete Medikamente bleiben ausdrücklich offen. Die Antwort ergänzt belegte Angaben zur früheren Indikation, zur Anpassung und zur Befristung bis Ende 2023.",
+   "erst": "2026-12-29T13:07:53.493Z",
+   "zuletzt": "2026-12-29T13:08:05.634Z"
+  },
+  {
+   "nummer": 31,
+   "id": "n031",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "24–48 Stunden gelten für die beantragte Dermatophyten-PCR (3489.00). 3417.00 betrifft ein negatives Resultat bei Mikroskopie und Kultur. Die Kultur kann vier bis sechs Wochen dauern.",
+   "erst": "2026-12-29T13:08:12.937Z",
+   "zuletzt": "2026-12-29T13:08:13.389Z"
+  },
+  {
+   "nummer": 32,
+   "id": "n032",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Der Kommentar nennt die Vereinheitlichung der Facharzttitel zum 1. Januar 2026. Die behauptete Prüfpflicht für den eigenen Katalog bleibt offen. Die Aktualisierung und Vereinheitlichung der Links fehlt ganz.",
+   "erst": "2026-12-29T13:08:18.943Z",
+   "zuletzt": "2026-12-29T13:08:28.963Z"
+  },
+  {
+   "nummer": 33,
+   "id": "n033",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "6500.56 ist in beiden Zusammenhängen ausdrücklich aufgeführt. Abschnitt 4.1 betrifft das doppelte «und», Abschnitt 2.3 mit Fussnote 1 die aktualisierten «Bonnes Pratiques».",
+   "erst": "2026-12-29T13:08:45.325Z",
+   "zuletzt": "2026-12-29T13:08:50.255Z"
+  },
+  {
+   "nummer": 34,
+   "id": "n034",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende Firmenname ist korrekt ausgewiesen. Hinzu kommen belegte Angaben zu den Eingangsgrössen, zum Hersteller, zur Testphase und zur Ablehnung des Antrags.",
+   "erst": "2026-12-29T13:08:58.540Z",
+   "zuletzt": "2026-12-29T13:09:12.632Z"
+  },
+  {
+   "nummer": 35,
+   "id": "n035",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "63.3 TP sind der neu berechnete Tarif für Procalcitonin (1619.00, Abschnitt 2.2). Abschnitt 2.1 zu 1583.00 behandelt die Limitationen für okkultes Blut.",
+   "erst": "2026-12-29T13:09:18.500Z",
+   "zuletzt": "2026-12-29T13:09:18.995Z"
+  },
+  {
+   "nummer": 36,
+   "id": "n036",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:09:23.360Z",
+   "zuletzt": "2026-12-29T13:09:23.603Z"
+  },
+  {
+   "nummer": 37,
+   "id": "n037",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Beide Kernaussagen stimmen. Das Zitat zu Satz 1 spricht nur von «diesen Personen», ohne die Krankheit zu nennen. Der ausdrückliche Bezug zur SMA ergibt sich aus dem Abschnitt und der weiteren Stelle zu Satz 3.",
+   "erst": "2026-12-29T13:09:28.346Z",
+   "zuletzt": "2026-12-29T13:09:45.606Z"
+  },
+  {
+   "nummer": 38,
+   "id": "n038",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Sätze 1 und 3 beantworten die Frage inhaltlich gleich. Einer davon genügt.",
+   "erst": "2026-12-29T13:09:51.386Z",
+   "zuletzt": "2026-12-29T13:10:01.057Z"
+  },
+  {
+   "nummer": 39,
+   "id": "n039",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die präventive Ausweitung und die vier Gene stimmen. Satz 6 geht weiter als die Stelle. Sie ordnet TP53 den Positionen 6243.55 und 6243.56 zu, schliesst 6247.55 aber nicht ausdrücklich aus. Das Modell bezeichnet die Genliste selbst als möglicherweise offen.",
+   "erst": "2026-12-29T13:10:07.048Z",
+   "zuletzt": "2026-12-29T13:10:35.146Z"
+  },
+  {
+   "nummer": 40,
+   "id": "n040",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:10:40.562Z",
+   "zuletzt": "2026-12-29T13:10:40.802Z"
+  },
+  {
+   "nummer": 41,
+   "id": "n041",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:11:03.614Z",
+   "zuletzt": "2026-12-29T13:11:03.851Z"
+  },
+  {
+   "nummer": 42,
+   "id": "n042",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:11:41.777Z",
+   "zuletzt": "2026-12-29T13:12:19.702Z"
+  },
+  {
+   "nummer": 43,
+   "id": "n043",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die beiden Fachrichtungen stimmen. Für die Abrechnung ist der Weiterbildungstitel der Ärztinnen und Ärzte entscheidend. Die Antwort nennt nur die Fachrichtung des Praxislabors.",
+   "erst": "2026-12-29T13:12:49.358Z",
+   "zuletzt": "2026-12-29T13:13:09.564Z"
+  },
+  {
+   "nummer": 44,
+   "id": "n044",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:13:34.338Z",
+   "zuletzt": "2026-12-29T13:14:16.533Z"
+  },
+  {
+   "nummer": 45,
+   "id": "n045",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die fehlenden Gerätenamen sind klar ausgewiesen. Zusätzlich wird die LoQ erläutert. Das alte Zitat in Satz 2 ist verkürzt, denn der Zahlenwert < 0.1 μg/l stand schon in der früheren Fassung.",
+   "erst": "2026-12-29T13:14:42.918Z",
+   "zuletzt": "2026-12-29T13:15:41.973Z"
+  },
+  {
+   "nummer": 46,
+   "id": "n046",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Satz 1 nennt absolute Taxpunkte, die im Kommentar fehlen. Die Tabelle belegt die Kürzung von Vitamin D um 20 %. Satz 4 grenzt die Auftragstaxe zutreffend ab. Die Handbuchrevision ist separat belegt, ihr besonderer Bezug zu 1006.00 bleibt offen.",
+   "erst": "2026-12-29T13:17:02.554Z",
+   "zuletzt": "2026-12-29T13:17:08.531Z"
+  },
+  {
+   "nummer": 47,
+   "id": "n047",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Satz 2 nennt die vier Positionen und den unveränderten Tarif korrekt. Satz 1 bezeichnet sie fälschlich als Metanephrinbestimmungen und zählt 1563.00 zur Neuroblastomabklärung. Das Zitat zu Satz 4 nennt 1564.00, erklärt aber den Einsatz als Bestätigungstest nicht.",
+   "erst": "2026-12-29T13:17:20.081Z",
+   "zuletzt": "2026-12-29T13:18:26.716Z"
+  },
+  {
+   "nummer": 48,
+   "id": "n048",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Tarif und Datum stimmen. Die SGKC wies die Kosten aus. Plausibilisiert wurden diese Kosten, aus denen danach der Tarif berechnet wurde. Wer die Plausibilisierung vornahm, lässt der Kommentar offen.",
+   "erst": "2026-12-29T13:18:35.020Z",
+   "zuletzt": "2026-12-29T13:19:30.613Z"
+  },
+  {
+   "nummer": 49,
+   "id": "n049",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Die Dauer bis zum PCR-Resultat wird korrekt offengelassen. Die Antwort ergänzt die Neuaufnahme und die belegte Voraussetzung eines negativen Kulturnachweises nach zwei Tagen.",
+   "erst": "2026-12-29T13:19:46.954Z",
+   "zuletzt": "2026-12-29T13:20:03.085Z"
+  },
+  {
+   "nummer": 50,
+   "id": "n050",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": false
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "3396.00 gehört zu den zehn umsatzstärksten Positionen. Belegt ist die Kürzung um 10 %, die beiden absoluten TP-Werte fehlen. Die CHF 5 betreffen die Auftragstaxe, die CHF 85 Mio. den ursprünglichen Sparvorschlag.",
+   "erst": "2026-12-29T13:21:38.439Z",
+   "zuletzt": "2026-12-29T13:22:54.601Z"
+  },
+  {
+   "nummer": 51,
+   "id": "n051",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Abgelehnt wurde die Ferritin-Bestimmung im Praxislabor (Abschnitt 3.1). Für automatisierte Retikulozyten wurde die Vergütung in Abschnitt 2.3 erweitert.",
+   "erst": "2026-12-29T13:23:13.652Z",
+   "zuletzt": "2026-12-29T13:23:19.819Z"
+  },
+  {
+   "nummer": 52,
+   "id": "n052",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Zu 6500.51 steht die Korrektur des doppelten «und» fest. Ein unveränderter Tarif wird nicht ausdrücklich bestätigt. 3396.00 wird um 10 % gekürzt. Satz 4 verwechselt diese Kürzung mit jener der Auftragstaxe. Die Massnahmen haben dasselbe Datum, aber unterschiedliche Gründe.",
+   "erst": "2026-12-29T13:23:43.989Z",
+   "zuletzt": "2026-12-29T13:24:36.296Z"
+  },
+  {
+   "nummer": 53,
+   "id": "n053",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:24:46.662Z",
+   "zuletzt": "2026-12-29T13:28:35.552Z"
+  },
+  {
+   "nummer": 54,
+   "id": "n054",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Satz 1 lässt sich über transAL-2 der Tarifkürzung für Ferritin zuordnen. Satz 2 lässt «diese Änderungen» offen. Bei 1288.00 ist das Referenzdokument betroffen. Das gemeinsame Datum allein erklärt den Zusammenhang nicht.",
+   "erst": "2026-12-29T13:28:53.567Z",
+   "zuletzt": "2026-12-29T13:29:06.868Z"
+  },
+  {
+   "nummer": 55,
+   "id": "n055",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die Antwort wiederholt die Grenzen von 9 und 14 und bezeichnet die Frage als beantwortet. Sie sagt nicht, dass der Kommentar keinen Grund dafür nennt, weshalb bei hoher Auflösung gerade 14 und nicht mehr zulässig sind.",
+   "erst": "2026-12-29T13:29:21.293Z",
+   "zuletzt": "2026-12-29T13:30:23.471Z"
+  },
+  {
+   "nummer": 56,
+   "id": "n056",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:30:29.984Z",
+   "zuletzt": "2026-12-29T13:31:07.901Z"
+  },
+  {
+   "nummer": 57,
+   "id": "n057",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 3333.00 nennt die Tabelle eine Kürzung um 10 %. Die Vergütungen an die Ärzteschaft und das Sparziel von CHF 85 Mio. betreffen den Vorschlag zur Auftragstaxe. Zur Analysekürzung passen die Mengenentwicklung und die Automatisation.",
+   "erst": "2026-12-29T13:31:20.064Z",
+   "zuletzt": "2026-12-29T13:32:37.425Z"
+  },
+  {
+   "nummer": 58,
+   "id": "n058",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Abgrenzung zwischen 3396.00 (−10 %) und 6500.51 (doppeltes «und») stimmt. Die absoluten TP in Satz 1 fehlen. Für das gemeinsame Datum in Satz 9 fehlt im Tabellenzitat der Schlusssatz von Abschnitt 2.4.",
+   "erst": "2026-12-29T13:32:47.509Z",
+   "zuletzt": "2026-12-29T13:35:10.712Z"
+  },
+  {
+   "nummer": 59,
+   "id": "n059",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Analysen und Streichungsgrund stimmen. Das Einzelzitat zu Satz 2 sagt nur «diesem Laborbereich». Erst die bei Satz 1 und 3 zusätzlich zitierte Überschrift benennt die Klinische Immunologie.",
+   "erst": "2026-12-29T13:35:16.964Z",
+   "zuletzt": "2026-12-29T13:36:04.679Z"
+  },
+  {
+   "nummer": 60,
+   "id": "n060",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Abschnitt 2.3 sagt ausdrücklich, dass die Retikulozytenzahl eine Einschätzung der Ursache der Blutarmut erlaubt und zeigt, ob genügend rote Blutkörperchen gebildet werden. Die behauptete Informationslücke widerspricht dem Text.",
+   "erst": "2026-12-29T13:36:12.073Z",
+   "zuletzt": "2026-12-29T13:36:42.109Z"
+  },
+  {
+   "nummer": 61,
+   "id": "n061",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:36:51.192Z",
+   "zuletzt": "2026-12-29T13:36:58.234Z"
+  },
+  {
+   "nummer": 62,
+   "id": "n062",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:37:20.414Z",
+   "zuletzt": "2026-12-29T13:38:52.889Z"
+  },
+  {
+   "nummer": 63,
+   "id": "n063",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Beide gefragten Zuordnungen sind vollständig beantwortet. Die vom Modell als fehlend markierten Tarifwerte und Detailtexte waren nicht gefragt.",
+   "erst": "2026-12-29T13:38:58.920Z",
+   "zuletzt": "2026-12-29T13:40:11.496Z"
+  },
+  {
+   "nummer": 64,
+   "id": "n064",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Höchstzahlen und Kumulationsverbot stimmen. Der 1. Juli 2023 am Anfang des Zitats zu Satz 6 gehört noch zu den zwei neuen Positionen in 2.1. Für 6605.64 belegt erst die Stelle zu Satz 4 den Änderungstermin.",
+   "erst": "2026-12-29T13:40:16.859Z",
+   "zuletzt": "2026-12-29T13:42:14.973Z"
+  },
+  {
+   "nummer": 65,
+   "id": "n065",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Tabelle belegt −10 % für 1446.10, enthält aber weder 32.4 noch 29.2 TP. Die Auftragstaxe wird zutreffend abgegrenzt. Den Anteil der einzelnen Position an den früheren Sammelmassnahmen weist der Kommentar nicht aus.",
+   "erst": "2026-12-29T13:42:31.340Z",
+   "zuletzt": "2026-12-29T13:45:11.582Z"
+  },
+  {
+   "nummer": 66,
+   "id": "n066",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:45:18.478Z",
+   "zuletzt": "2026-12-29T13:46:20.023Z"
+  },
+  {
+   "nummer": 67,
+   "id": "n067",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Zielgruppe von 1779.00 ist richtig. Der letzte Satz von Aussage 4 ordnet symptomatische Schwangere pauschal 1777.00 zu. Genannt werden klinischer Verdacht auf Präeklampsie und Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche.",
+   "erst": "2026-12-29T13:46:24.720Z",
+   "zuletzt": "2026-12-29T13:48:35.644Z"
+  },
+  {
+   "nummer": 68,
+   "id": "n068",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der neue Wortlaut bleibt ausdrücklich offen. Die Antwort ergänzt den belegten Geltungsbereich, den Interpretationsspielraum der bisherigen Begriffe und das Datum der Änderung.",
+   "erst": "2026-12-29T13:48:44.342Z",
+   "zuletzt": "2026-12-29T13:49:41.969Z"
+  },
+  {
+   "nummer": 69,
+   "id": "n069",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:49:47.196Z",
+   "zuletzt": "2026-12-29T13:50:47.355Z"
+  },
+  {
+   "nummer": 70,
+   "id": "n070",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:50:54.760Z",
+   "zuletzt": "2026-12-29T13:51:38.524Z"
+  },
+  {
+   "nummer": 71,
+   "id": "n071",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende Tarif von 1583.01 wird ausdrücklich benannt. Zusätzlich nennt die Antwort die belegten Abrechnungspositionen, die geänderte Altersgrenze und das Zweijahresintervall.",
+   "erst": "2026-12-29T13:51:47.211Z",
+   "zuletzt": "2026-12-29T13:52:54.994Z"
+  },
+  {
+   "nummer": 72,
+   "id": "n072",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:52:59.752Z",
+   "zuletzt": "2026-12-29T13:53:42.190Z"
+  },
+  {
+   "nummer": 73,
+   "id": "n073",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Ablehnung für das Praxislabor stimmt. «Keine Vorteile» in Satz 4 ist zu allgemein. Die Stelle nennt die Effizienz von Diagnoseverfahren und therapeutischer Entscheidung sowie die Wirtschaftlichkeit.",
+   "erst": "2026-12-29T13:53:47.857Z",
+   "zuletzt": "2026-12-29T13:55:40.941Z"
+  },
+  {
+   "nummer": 74,
+   "id": "n074",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 3333.00 sind −10 % belegt. Die 99 und 89.1 TP fehlen im Text. Das Ziel von CHF 85 Mio. in Satz 8 betrifft den beschriebenen Vorschlag zur Auftragstaxe, nicht die einzelne Urinanalyse.",
+   "erst": "2026-12-29T13:55:57.171Z",
+   "zuletzt": "2026-12-29T13:58:24.656Z"
+  },
+  {
+   "nummer": 75,
+   "id": "n075",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:58:33.778Z",
+   "zuletzt": "2026-12-29T13:58:41.811Z"
+  },
+  {
+   "nummer": 76,
+   "id": "n076",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T13:59:07.365Z",
+   "zuletzt": "2026-12-29T13:59:14.431Z"
+  },
+  {
+   "nummer": 77,
+   "id": "n077",
+   "frage": "geaendert",
+   "pflichtaussagen": [
+    "Eine hohe Übereinstimmung von Spender und Empfänger kann Komplikationen der Transplantation, Transplantatabstossungen und Rezidive verringern."
+   ],
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T13:59:41.276Z",
+   "zuletzt": "2026-12-29T14:00:16.358Z"
+  },
+  {
+   "nummer": 78,
+   "id": "n078",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Nummer 6205.56 steht in Fussnote 1. Die isolierte Liste belegt nur die Nennung, die Zuordnung zu den «Bonnes Pratiques» ergibt sich aus Abschnitt 2.3.",
+   "erst": "2026-12-29T14:00:31.663Z",
+   "zuletzt": "2026-12-29T14:02:06.498Z"
+  },
+  {
+   "nummer": 79,
+   "id": "n079",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Höchstzahlen 9 und 14 gelten für die molekulare Typisierung 6605.64. Die serologische Position 1419.00 steht im Kumulationsverbot.",
+   "erst": "2026-12-29T14:02:16.568Z",
+   "zuletzt": "2026-12-29T14:02:21.762Z"
+  },
+  {
+   "nummer": 80,
+   "id": "n080",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:02:47.315Z",
+   "zuletzt": "2026-12-29T14:03:34.196Z"
+  },
+  {
+   "nummer": 81,
+   "id": "n081",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die TSH-Kürzung von 10 % steht ausdrücklich in der Tabelle. Die CHF 320 Mio. in Satz 8 sind eine Gesamtangabe zu früheren Massnahmen. Ein eigener Anteil für 1718.10 lässt sich daraus nicht bestimmen.",
+   "erst": "2026-12-29T14:03:50.516Z",
+   "zuletzt": "2026-12-29T14:05:47.043Z"
+  },
+  {
+   "nummer": 82,
+   "id": "n082",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:05:53.696Z",
+   "zuletzt": "2026-12-29T14:06:13.842Z"
+  },
+  {
+   "nummer": 83,
+   "id": "n083",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Satz 6 nennt das Monopol, aber das nicht belegbare überwiegende öffentliche Interesse fehlt. Satz 1 verwechselt allgemeine Studienlücken mit dem Grund gegen die Gerätebindung. Satz 9 vertauscht die Wartezeit vor Ort. Beim Auftragslabor entfällt sie.",
+   "erst": "2026-12-29T14:06:26.964Z",
+   "zuletzt": "2026-12-29T14:09:10.093Z"
+  },
+  {
+   "nummer": 84,
+   "id": "n084",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:09:15.817Z",
+   "zuletzt": "2026-12-29T14:10:58.776Z"
+  },
+  {
+   "nummer": 85,
+   "id": "n085",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die fehlende jährliche Fallzahl ist korrekt benannt. Zusätzlich beschreibt die Antwort die Erkrankung, das Screening und dessen Einführung. Diese Angaben sind belegt.",
+   "erst": "2026-12-29T14:11:07.766Z",
+   "zuletzt": "2026-12-29T14:12:09.702Z"
+  },
+  {
+   "nummer": 86,
+   "id": "n086",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:12:16.269Z",
+   "zuletzt": "2026-12-29T14:13:07.966Z"
+  },
+  {
+   "nummer": 87,
+   "id": "n087",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:13:13.650Z",
+   "zuletzt": "2026-12-29T14:13:37.302Z"
+  },
+  {
+   "nummer": 88,
+   "id": "n088",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Befristung bis 31. Dezember 2023 gehört zu 3188.00. Für bakterielle DNA (3565.00 und 3566.00) nennt Abschnitt 2.1 die Neuaufnahme per 1. Juli 2023.",
+   "erst": "2026-12-29T14:13:59.914Z",
+   "zuletzt": "2026-12-29T14:14:07.168Z"
+  },
+  {
+   "nummer": 89,
+   "id": "n089",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:14:21.453Z",
+   "zuletzt": "2026-12-29T14:16:40.371Z"
+  },
+  {
+   "nummer": 90,
+   "id": "n090",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Der Kommentar belegt das doppelte «und» unter Punkt 4, die vier betroffenen Positionen und beide Dateiformate. Einen alten oder neuen Wortlaut mit «klinischer Pharmakologie und Toxikologie» gibt er nicht wieder.",
+   "erst": "2026-12-29T14:17:03.544Z",
+   "zuletzt": "2026-12-29T14:17:51.781Z"
+  },
+  {
+   "nummer": 91,
+   "id": "n091",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:18:05.413Z",
+   "zuletzt": "2026-12-29T14:19:47.790Z"
+  },
+  {
+   "nummer": 92,
+   "id": "n092",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:19:56.145Z",
+   "zuletzt": "2026-12-29T14:21:10.158Z"
+  },
+  {
+   "nummer": 93,
+   "id": "n093",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:21:18.019Z",
+   "zuletzt": "2026-12-29T14:22:15.699Z"
+  },
+  {
+   "nummer": 94,
+   "id": "n094",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:22:21.380Z",
+   "zuletzt": "2026-12-29T14:23:18.683Z"
+  },
+  {
+   "nummer": 95,
+   "id": "n095",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:23:27.212Z",
+   "zuletzt": "2026-12-29T14:24:14.002Z"
+  },
+  {
+   "nummer": 96,
+   "id": "n096",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Abgelehnt wurde die Procalcitonin-Messung im Praxislabor. CRP (1245.01) wird dort laut derselben Ausgabe bereits mit 14.2 Taxpunkten vergütet.",
+   "erst": "2026-12-29T14:24:23.223Z",
+   "zuletzt": "2026-12-29T14:24:29.485Z"
+  },
+  {
+   "nummer": 97,
+   "id": "n097",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die TSH-Kürzung gehört zum Massnahmenpaket. CHF 85 Mio. sind das Ziel des ursprünglichen Vorschlags zur Auftragstaxe. Die im Entscheid genannten CHF 5 betreffen die Auftragstaxe. Für TSH steht in der Tabelle −10 %.",
+   "erst": "2026-12-29T14:24:59.020Z",
+   "zuletzt": "2026-12-29T14:25:53.748Z"
+  },
+  {
+   "nummer": 98,
+   "id": "n098",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Inhaltlich stimmt die Abgrenzung. In Satz 3 «Die passages» durch «Die Passagen» ersetzen.",
+   "erst": "2026-12-29T14:26:01.252Z",
+   "zuletzt": "2026-12-29T14:26:35.990Z"
+  },
+  {
+   "nummer": 99,
+   "id": "n099",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Vergütung wird für die automatisierte Zählung (1649.00) erweitert. Die manuelle Methode (1648.00) wird zum Vergleich und für unklare Resultate erwähnt.",
+   "erst": "2026-12-29T14:26:46.148Z",
+   "zuletzt": "2026-12-29T14:26:52.341Z"
+  },
+  {
+   "nummer": 100,
+   "id": "n100",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "1762.00 und «Oui» zu «Ja» werden nicht genannt. Die Aufzählung bildet 4.1 ab, nicht den ganzen Abschnitt 4 mit 4.2. Für 1653.00 steht nur «vereinheitlicht». Welche Seite angeglichen wurde, bleibt offen.",
+   "erst": "2026-12-29T14:27:43.231Z",
+   "zuletzt": "2026-12-29T14:27:54.746Z"
+  },
+  {
+   "nummer": 101,
+   "id": "n101",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:28:16.127Z",
+   "zuletzt": "2026-12-29T14:28:46.112Z"
+  },
+  {
+   "nummer": 102,
+   "id": "n102",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Aufhebung der Befristung betrifft das Neugeborenen-Screening auf SCID unter 1368.00. Für den Ersttrimester-Test 6700.90 wird die Bezeichnung der Analysentechnik angepasst.",
+   "erst": "2026-12-29T14:28:56.492Z",
+   "zuletzt": "2026-12-29T14:29:02.683Z"
+  },
+  {
+   "nummer": 103,
+   "id": "n103",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:29:26.802Z",
+   "zuletzt": "2026-12-29T14:31:08.638Z"
+  },
+  {
+   "nummer": 104,
+   "id": "n104",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:31:15.861Z",
+   "zuletzt": "2026-12-29T14:31:46.465Z"
+  },
+  {
+   "nummer": 105,
+   "id": "n105",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Das Inkrafttreten ist erst in der Stelle zu Satz 5 ausdrücklich belegt. Satz 2 lässt die Durchführung nach Art. 13 Bst. bquater KLV aus. Satz 4 verknüpft zwei getrennte Regeln durch «da». Diese Begründung für 1474.10 steht dort nicht.",
+   "erst": "2026-12-29T14:32:01.180Z",
+   "zuletzt": "2026-12-29T14:33:05.883Z"
+  },
+  {
+   "nummer": 106,
+   "id": "n106",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:33:12.131Z",
+   "zuletzt": "2026-12-29T14:33:48.598Z"
+  },
+  {
+   "nummer": 107,
+   "id": "n107",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:33:53.227Z",
+   "zuletzt": "2026-12-29T14:35:50.558Z"
+  },
+  {
+   "nummer": 108,
+   "id": "n108",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:36:01.730Z",
+   "zuletzt": "2026-12-29T14:36:07.773Z"
+  },
+  {
+   "nummer": 109,
+   "id": "n109",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:36:32.324Z",
+   "zuletzt": "2026-12-29T14:36:37.387Z"
+  },
+  {
+   "nummer": 110,
+   "id": "n110",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Die Taxpunktzahl wird korrekt als fehlend bezeichnet. Unter «Was laut Antwort fehlt» wird zusätzlich die belegte Erweiterung der Vergütung auf Praxislaboratorien genannt.",
+   "erst": "2026-12-29T14:37:09.942Z",
+   "zuletzt": "2026-12-29T14:37:31.246Z"
+  },
+  {
+   "nummer": 111,
+   "id": "n111",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Die Kernaussagen stimmen. Satz 3 ist sprachlich missverständlich. Präziser wäre «Mit bestimmten Verfahren lässt sich Ferritin nicht bis zu den von der WHO empfohlenen diagnostischen Werten messen.»",
+   "erst": "2026-12-29T14:37:37.329Z",
+   "zuletzt": "2026-12-29T14:38:35.880Z"
+  },
+  {
+   "nummer": 112,
+   "id": "n112",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Zuordnung zu 6230.60 ist über Fussnote 1 von Abschnitt 2.3 belegt.",
+   "erst": "2026-12-29T14:38:44.027Z",
+   "zuletzt": "2026-12-29T14:38:49.203Z"
+  },
+  {
+   "nummer": 113,
+   "id": "n113",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "1374.00 ist in der Tabelle der Analysepositionen mit einer Kürzung um 10 % aufgeführt. Die Kürzung um CHF 5 betrifft separat die Auftragstaxe. Satz 2 setzt beides gleich und Satz 3 begründet nur die Auftragstaxe.",
+   "erst": "2026-12-29T14:39:21.375Z",
+   "zuletzt": "2026-12-29T14:40:09.731Z"
+  },
+  {
+   "nummer": 114,
+   "id": "n114",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Die Antwort benennt den offenen Zusatznutzen und unterscheidet das ausdrücklich genannte FDG-PET von einem nicht näher bezeichneten PET.",
+   "erst": "2026-12-29T14:40:28.218Z",
+   "zuletzt": "2026-12-29T14:41:52.116Z"
+  },
+  {
+   "nummer": 115,
+   "id": "n115",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:41:57.527Z",
+   "zuletzt": "2026-12-29T14:43:26.292Z"
+  },
+  {
+   "nummer": 116,
+   "id": "n116",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "13 TP täglich und die Kürzung der Auftragstaxe stimmen. Satz 4 lässt den Schätzcharakter weg. Satz 5 überträgt die Skaleneffekte der automatisierten Analysen auf die Zuschläge. Der Termin steht am Ende von 2.4, ausserhalb des Zitats zu Satz 6.",
+   "erst": "2026-12-29T14:43:33.235Z",
+   "zuletzt": "2026-12-29T14:45:24.432Z"
+  },
+  {
+   "nummer": 117,
+   "id": "n117",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:45:33.692Z",
+   "zuletzt": "2026-12-29T14:45:39.713Z"
+  },
+  {
+   "nummer": 118,
+   "id": "n118",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:46:07.389Z",
+   "zuletzt": "2026-12-29T14:46:14.432Z"
+  },
+  {
+   "nummer": 119,
+   "id": "n119",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:46:34.613Z",
+   "zuletzt": "2026-12-29T14:47:17.603Z"
+  },
+  {
+   "nummer": 120,
+   "id": "n120",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Daten stimmen. Das Zitat zu Satz 1 belegt den Versionsstand vom 1. Februar 2026. Der ausdrückliche Inkraftsetzungssatz zum 1. Juli folgt erst im separaten Beleg zu Satz 2.",
+   "erst": "2026-12-29T14:47:30.894Z",
+   "zuletzt": "2026-12-29T14:47:53.619Z"
+  },
+  {
+   "nummer": 121,
+   "id": "n121",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die neue Abrechenbarkeit betrifft unter anderem 1530.00 und 1531.00. Homocystein (1422.00) wird aus dem Laborbereich Klinische Immunologie gestrichen.",
+   "erst": "2026-12-29T14:48:06.621Z",
+   "zuletzt": "2026-12-29T14:48:11.786Z"
+  },
+  {
+   "nummer": 122,
+   "id": "n122",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:48:37.409Z",
+   "zuletzt": "2026-12-29T14:50:14.551Z"
+  },
+  {
+   "nummer": 123,
+   "id": "n123",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der frühere Tarif wird korrekt als nicht angegeben bezeichnet. Zusätzlich nennt die Antwort den neuen Tarif von 59.4 TP und das Datum der Erhöhung. Beides ist belegt.",
+   "erst": "2026-12-29T14:50:28.226Z",
+   "zuletzt": "2026-12-29T14:51:05.808Z"
+  },
+  {
+   "nummer": 124,
+   "id": "n124",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T14:51:15.122Z",
+   "zuletzt": "2026-12-29T14:51:21.150Z"
+  },
+  {
+   "nummer": 125,
+   "id": "n125",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Taxpunkte werden zutreffend als nicht angegeben bezeichnet. Die Antwort ergänzt die belegte Pflichtleistung ab Juli 2022, die frühere Ausnahme und die unterschiedliche Vergütung je nach Ansatz.",
+   "erst": "2026-12-29T14:51:49.132Z",
+   "zuletzt": "2026-12-29T14:52:49.700Z"
+  },
+  {
+   "nummer": 126,
+   "id": "n126",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:52:55.276Z",
+   "zuletzt": "2026-12-29T14:54:11.655Z"
+  },
+  {
+   "nummer": 127,
+   "id": "n127",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Der Kommentar belegt für 1749.00 eine Kürzung um 20 %, keine absoluten Werte. Der Beleg zu Satz 3 behandelt die Auftragstaxe. Für die umsatzstarken Analysen nennt das BAG Mengen- und Automatisationseffekte.",
+   "erst": "2026-12-29T14:54:23.767Z",
+   "zuletzt": "2026-12-29T14:55:34.126Z"
+  },
+  {
+   "nummer": 128,
+   "id": "n128",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende Schwellenwert wird ausdrücklich benannt. Die weiteren Angaben zu Ersatzpositionen, Untersuchungen, Vergütungsbedingung und Datum sind belegt.",
+   "erst": "2026-12-29T14:55:44.410Z",
+   "zuletzt": "2026-12-29T14:57:11.229Z"
+  },
+  {
+   "nummer": 129,
+   "id": "n129",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:57:17.762Z",
+   "zuletzt": "2026-12-29T14:58:10.108Z"
+  },
+  {
+   "nummer": 130,
+   "id": "n130",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T14:58:18.073Z",
+   "zuletzt": "2026-12-29T15:00:06.071Z"
+  },
+  {
+   "nummer": 131,
+   "id": "n131",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Erweiterung auf präventive Indikationen steht in Abschnitt 2.4 für andere genetische Positionen. Abschnitt 2.6 zu 1901.00–1901.40 betrifft den Wortlaut zum Analysematerial.",
+   "erst": "2026-12-29T15:00:16.222Z",
+   "zuletzt": "2026-12-29T15:00:22.560Z"
+  },
+  {
+   "nummer": 132,
+   "id": "n132",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Regelung für ausländische Laboratorien betrifft 6604.50. Bei 6206.60 werden die Anmerkungen an jene anderer seltener genetischer Krankheiten angepasst.",
+   "erst": "2026-12-29T15:00:51.803Z",
+   "zuletzt": "2026-12-29T15:00:57.013Z"
+  },
+  {
+   "nummer": 133,
+   "id": "n133",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:01:22.880Z",
+   "zuletzt": "2026-12-29T15:02:17.615Z"
+  },
+  {
+   "nummer": 134,
+   "id": "n134",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Übergangslösung mit 59.4 TP gilt für das Neugeborenen-Screening (1368.00). Bei 3340.00 wird die italienische Formulierung zur Kumulierbarkeit berichtigt.",
+   "erst": "2026-12-29T15:02:28.737Z",
+   "zuletzt": "2026-12-29T15:02:34.048Z"
+  },
+  {
+   "nummer": 135,
+   "id": "n135",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort nennt zutreffend keinen Grenzwert. Sie ergänzt belegte Angaben zur Risikoberechnung, zur Zielgruppe, zur Qualitätskontrolle und zu den Kumulationsverboten.",
+   "erst": "2026-12-29T15:03:00.842Z",
+   "zuletzt": "2026-12-29T15:04:24.312Z"
+  },
+  {
+   "nummer": 136,
+   "id": "n136",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:04:30.179Z",
+   "zuletzt": "2026-12-29T15:05:15.867Z"
+  },
+  {
+   "nummer": 137,
+   "id": "n137",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T15:05:26.746Z",
+   "zuletzt": "2026-12-29T15:05:44.585Z"
+  },
+  {
+   "nummer": 138,
+   "id": "n138",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Kompatibilität von Spender und Empfänger wird im Zusammenhang mit Transplantationen und HLA-Typisierung beschrieben. 3188.00 betrifft die SARS-CoV-2-Genotypisierung.",
+   "erst": "2026-12-29T15:05:59.593Z",
+   "zuletzt": "2026-12-29T15:06:05.908Z"
+  },
+  {
+   "nummer": 139,
+   "id": "n139",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende Name der leitenden Institution wird ausdrücklich genannt. Daneben bestätigt die Antwort als belegte Zusatzangabe, dass der Antrag im Rahmen eines Forschungsprojekts gestellt wurde.",
+   "erst": "2026-12-29T15:06:33.780Z",
+   "zuletzt": "2026-12-29T15:07:01.542Z"
+  },
+  {
+   "nummer": 140,
+   "id": "n140",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T15:07:10.753Z",
+   "zuletzt": "2026-12-29T15:07:16.808Z"
+  },
+  {
+   "nummer": 141,
+   "id": "n141",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:07:42.582Z",
+   "zuletzt": "2026-12-29T15:08:11.832Z"
+  },
+  {
+   "nummer": 142,
+   "id": "n142",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:08:16.587Z",
+   "zuletzt": "2026-12-29T15:08:47.535Z"
+  },
+  {
+   "nummer": 143,
+   "id": "n143",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:08:52.874Z",
+   "zuletzt": "2026-12-29T15:10:11.120Z"
+  },
+  {
+   "nummer": 144,
+   "id": "n144",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Für 3489.00 fehlt der Tarif, wie die Antwort richtig festhält. Sie nennt zusätzlich die belegten 78.3 TP für 3417.00 und 90 TP für 3418.00, ohne sie auf die PCR zu übertragen.",
+   "erst": "2026-12-29T15:10:20.634Z",
+   "zuletzt": "2026-12-29T15:10:53.397Z"
+  },
+  {
+   "nummer": 145,
+   "id": "n145",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:11:00.731Z",
+   "zuletzt": "2026-12-29T15:12:17.974Z"
+  },
+  {
+   "nummer": 146,
+   "id": "n146",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:12:24.242Z",
+   "zuletzt": "2026-12-29T15:13:57.922Z"
+  },
+  {
+   "nummer": 147,
+   "id": "n147",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Version gilt seit dem 1. Februar 2026. Der ausdrückliche Termin für die Anpassung der AL am 1. Juli steht im anschliessenden Satz, der erst bei Aussage 2 zitiert ist.",
+   "erst": "2026-12-29T15:14:11.052Z",
+   "zuletzt": "2026-12-29T15:14:27.239Z"
+  },
+  {
+   "nummer": 148,
+   "id": "n148",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Das beschriebene Screening ist auf 1779.00 bezogen. 1777.00 wird im Vergleich dazu für den klinischen Verdacht und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche genannt.",
+   "erst": "2026-12-29T15:14:47.768Z",
+   "zuletzt": "2026-12-29T15:14:54.932Z"
+  },
+  {
+   "nummer": 149,
+   "id": "n149",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Der Herstellername fehlt tatsächlich. Die Antwort verlegt die Akzeptanz des Tests aber unbelegt in die Vergangenheit. Im Kommentar steht «ist in dieser Hinsicht akzeptabel». Zudem sind technische Quellenmarkierungen sichtbar.",
+   "erst": "2026-12-29T15:15:24.847Z",
+   "zuletzt": "2026-12-29T15:17:45.225Z"
+  },
+  {
+   "nummer": 150,
+   "id": "n150",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:17:54.639Z",
+   "zuletzt": "2026-12-29T15:19:24.608Z"
+  },
+  {
+   "nummer": 151,
+   "id": "n151",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Beide Daten stimmen. Für den AL-Verweis fehlt der Inkraftsetzungssatz auf Seite 4 zu Abschnitt 2.2. Seite 8 betrifft redaktionelle Korrekturen. Der Vorbehalt zur Zuordnung ist unnötig, da 1653.00 ausdrücklich genannt wird.",
+   "erst": "2026-12-29T15:19:32.220Z",
+   "zuletzt": "2026-12-29T15:20:27.355Z"
+  },
+  {
+   "nummer": 152,
+   "id": "n152",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "TSH ist mit 10 % und den Skaleneffekten richtig erfasst. Satz 3 stellt CHF 10 als Kürzung und Grund für TSH dar. Das war ein Vorschlag zur Auftragstaxe. Das EDI beschloss dafür CHF 5. Für TSH gilt die separate Kürzung der umsatzstärksten Analysen.",
+   "erst": "2026-12-29T15:20:42.398Z",
+   "zuletzt": "2026-12-29T15:22:38.887Z"
+  },
+  {
+   "nummer": 153,
+   "id": "n153",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1245.00 steht in der Tabelle nur die Kürzung um 10 %. Die Werte 9 und 8.1 TP fehlen. Satz 4 nennt das Ziel des Vorschlags. Die Verbindung zur Kürzung der zehn Analysen ergibt sich erst aus dem anschliessenden EDI-Entscheid.",
+   "erst": "2026-12-29T15:22:53.478Z",
+   "zuletzt": "2026-12-29T15:24:06.900Z"
+  },
+  {
+   "nummer": 154,
+   "id": "n154",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Geburtenzahl begrenzt die Probenmenge. Querfinanzierung scheidet aus, weil das Labor nur diese Analyse durchführt. Satz 1 vermischt die Gründe. Die fehlende Kostendeckung seit 2022 ist eine Angabe der Antragstellenden.",
+   "erst": "2026-12-29T15:24:15.190Z",
+   "zuletzt": "2026-12-29T15:24:59.781Z"
+  },
+  {
+   "nummer": 155,
+   "id": "n155",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:25:07.140Z",
+   "zuletzt": "2026-12-29T15:25:52.389Z"
+  },
+  {
+   "nummer": 156,
+   "id": "n156",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:26:02.893Z",
+   "zuletzt": "2026-12-29T15:27:15.263Z"
+  },
+  {
+   "nummer": 157,
+   "id": "n157",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Präzisierung ist richtig wiedergegeben. Die Antwort lässt aber offen, ob sie für 6260.56 gilt. Die zitierten Ausschnitte enthalten die Liste nicht, der vollständige Kommentar nennt die Position in Fussnote 1 zu Abschnitt 2.3.",
+   "erst": "2026-12-29T15:27:24.594Z",
+   "zuletzt": "2026-12-29T15:28:51.349Z"
+  },
+  {
+   "nummer": 158,
+   "id": "n158",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:28:59.261Z",
+   "zuletzt": "2026-12-29T15:29:37.103Z"
+  },
+  {
+   "nummer": 159,
+   "id": "n159",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:29:45.163Z",
+   "zuletzt": "2026-12-29T15:31:10.069Z"
+  },
+  {
+   "nummer": 160,
+   "id": "n160",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:31:20.014Z",
+   "zuletzt": "2026-12-29T15:31:51.765Z"
+  },
+  {
+   "nummer": 161,
+   "id": "n161",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort nennt die fehlende Anzahl für 3396.00 ausdrücklich, ergänzt aber Tarifkürzung und Gesamtwerte. Aus den Einsparungen früherer Massnahmen und dem Mengenwachstum lässt sich keine Anzahl für diese Position ableiten.",
+   "erst": "2026-12-29T15:31:59.787Z",
+   "zuletzt": "2026-12-29T15:33:38.002Z"
+  },
+  {
+   "nummer": 162,
+   "id": "n162",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T15:33:51.115Z",
+   "zuletzt": "2026-12-29T15:33:57.146Z"
+  },
+  {
+   "nummer": 163,
+   "id": "n163",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Beide Pflichtaussagen zu SCID sind belegt. Die Sätze 8 bis 11 zur SMA betreffen ebenfalls 1368.00, gehen aber über die Frage nach schweren Immundefekten hinaus.",
+   "erst": "2026-12-29T15:34:21.416Z",
+   "zuletzt": "2026-12-29T15:37:10.703Z"
+  },
+  {
+   "nummer": 164,
+   "id": "n164",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Pflicht zu mehrmaligen externen Qualitätskontrollen pro Jahr steht bei 1779.00 (PlGF). Für 1034.00 (AFP) nennt der Kommentar sie nicht.",
+   "erst": "2026-12-29T15:37:22.843Z",
+   "zuletzt": "2026-12-29T15:37:29.034Z"
+  },
+  {
+   "nummer": 165,
+   "id": "n165",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1446.10 weist die Tabelle eine Tarifkürzung um 10 % aus. Die in Satz 2 damit vermischte Kürzung der Auftragstaxe um CHF 5 wird in Satz 3 begründet. Diese Begründung gilt nicht für den Tarif der einzelnen Analyse.",
+   "erst": "2026-12-29T15:38:04.493Z",
+   "zuletzt": "2026-12-29T15:39:00.107Z"
+  },
+  {
+   "nummer": 166,
+   "id": "n166",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:39:11.264Z",
+   "zuletzt": "2026-12-29T15:40:05.646Z"
+  },
+  {
+   "nummer": 167,
+   "id": "n167",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:40:14.362Z",
+   "zuletzt": "2026-12-29T15:40:44.846Z"
+  },
+  {
+   "nummer": 168,
+   "id": "n168",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die Kernaussage zur Einverständniserklärung stimmt. Der Zusatz behauptet jedoch, für die Einsicht müssten die Kriterien a bis f erfüllt sein. Sie stehen in der Positionsbeschreibung. Als Bedingungen für die Befundeinsicht nennt der Kommentar sie nicht.",
+   "erst": "2026-12-29T15:40:53.353Z",
+   "zuletzt": "2026-12-29T15:41:35.024Z"
+  },
+  {
+   "nummer": 169,
+   "id": "n169",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Veraltet und gestrichen ist 1562.00. Dagegen wird 1424.00 zusammen mit 1011.00, 1489.00 und 1742.00 ohne Tarifänderung aktualisiert.",
+   "erst": "2026-12-29T15:41:46.364Z",
+   "zuletzt": "2026-12-29T15:41:52.542Z"
+  },
+  {
+   "nummer": 170,
+   "id": "n170",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Ablehnung samt Risikobewertung ist belegt. Satz 6 geht zu weit. Wegen der Herstellerbindung entspräche GAAD nicht den üblichen generischen Positionen. Ein generelles Aufnahmeverbot allein aus diesem Grund nennt der Kommentar nicht.",
+   "erst": "2026-12-29T15:42:23.956Z",
+   "zuletzt": "2026-12-29T15:44:38.314Z"
+  },
+  {
+   "nummer": 171,
+   "id": "n171",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T15:44:51.115Z",
+   "zuletzt": "2026-12-29T15:45:25.178Z"
+  },
+  {
+   "nummer": 172,
+   "id": "n172",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Das Kumulationsverbot zwischen 1779.00 und 1777.00 ist belegt. Satz 1 behauptet zusätzlich ein zuvor leeres Feld und einen genauen neuen Tabellenwortlaut. Beides fehlt im Kommentar. Satz 2 lässt die Durchführung nach Art. 13 Bst. bquater KLV aus.",
+   "erst": "2026-12-29T15:45:48.416Z",
+   "zuletzt": "2026-12-29T15:47:27.500Z"
+  },
+  {
+   "nummer": 173,
+   "id": "n173",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für CRP sind 10 % belegt, die absoluten Werte 9 und 8.1 TP fehlen. Satz 9 verbindet das Monitoring der aktuellen Änderungen mit früheren Massnahmen. Ein Anteil von 1245.00 an den damaligen CHF 320 Mio. ist nicht ausgewiesen.",
+   "erst": "2026-12-29T15:47:38.885Z",
+   "zuletzt": "2026-12-29T15:50:15.605Z"
+  },
+  {
+   "nummer": 174,
+   "id": "n174",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Der fehlende neue Wortlaut wird ausdrücklich genannt. Zusätzlich nennt die Antwort die Anpassung an die neue Struktur und das Inkrafttreten am 1. Juli 2022. Beides ist belegt. Eine technische Quellenmarkierung ist im Text sichtbar.",
+   "erst": "2026-12-29T15:50:29.804Z",
+   "zuletzt": "2026-12-29T15:51:03.099Z"
+  }
+ ]
+}

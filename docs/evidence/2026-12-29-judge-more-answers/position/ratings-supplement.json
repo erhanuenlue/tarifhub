@@ -1,0 +1,665 @@
+{
+ "schema": "more-answers-ratings/1",
+ "bogen": "3811cd93595c",
+ "teil": 1,
+ "erstellt": "2026-12-29T17:47:01.184Z",
+ "teil1": null,
+ "teil2": false,
+ "bemerkung": "",
+ "stufe": 0,
+ "kontrolle": {
+  "nummern": 14,
+  "fertig": 14,
+  "ja": 0,
+  "teilweise": 0,
+  "nein": 0,
+  "gestrichen": 0,
+  "aussagen": 95,
+  "zeichen": 3575
+ },
+ "antworten": [
+  {
+   "nummer": 1,
+   "id": "n001",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "",
+   "erst": "2026-12-29T17:34:25.832Z",
+   "zuletzt": "2026-12-29T17:35:06.739Z"
+  },
+  {
+   "nummer": 2,
+   "id": "n002",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Zu Satz 1 nennt die Tabelle in Abschnitt 2.4 für 1374.00 nur die Kürzung um 10 %. Weder 13.1 noch 11.8 TP stehen im Kommentar. Ohne Ausgangswert lässt sich das Wertepaar nicht herleiten.",
+   "erst": "2026-12-29T17:35:22.771Z",
+   "zuletzt": "2026-12-29T17:36:22.551Z"
+  },
+  {
+   "nummer": 3,
+   "id": "n003",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1245.00 nennt Abschnitt 2.4 eine Senkung um 10 %. Die Werte 9 und 8.1 TP in Satz 1 fehlen im Kommentar. Der Bezug zu 1777.00 ergibt sich in Abschnitt 2.1 aus der Nichtkumulierbarkeit mit 1779.00.",
+   "erst": "2026-12-29T17:36:31.683Z",
+   "zuletzt": "2026-12-29T17:37:17.733Z"
+  },
+  {
+   "nummer": 4,
+   "id": "n004",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Sätze 1 und 2 nennen absolute Tarife, die in der Tabelle fehlen. Belegt sind 20 % Kürzung für 1006.00 und 10 % für 1718.10. In Satz 7 bleibt «dieser Massnahme» unklar. Die 85 Mio. CHF beziehen sich im Zitat auf den Vorschlag zur Auftragstaxe. Das EDI verteilt die Einsparung auf zwei Massnahmen zu je 42,5 Mio. CHF.",
+   "erst": "2026-12-29T17:37:31.793Z",
+   "zuletzt": "2026-12-29T17:38:10.371Z"
+  },
+  {
+   "nummer": 5,
+   "id": "n005",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Abschnitt 2.4 nennt für 1374.00 und 1446.10 je 10 % Kürzung. Die vier absoluten TP-Werte in den Sätzen 1 und 2 fehlen. In Satz 7 bleibt der Bezug unklar. Die 85 Mio. CHF betreffen im Zitat den Vorschlag zur Auftragstaxe. Für alle zehn Analysepositionen zusammen nennt der EDI-Entscheid rund 42,5 Mio. CHF.",
+   "erst": "2026-12-29T17:38:24.374Z",
+   "zuletzt": "2026-12-29T17:38:58.099Z"
+  },
+  {
+   "nummer": 6,
+   "id": "n006",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Tabelle belegt je 10 % Kürzung für 1245.00 und 3396.00. Die absoluten Taxpunkte der Sätze 1 und 2 stehen dort und im übrigen Kommentar nicht. Satz 4 zitiert die Empfehlung zur Auftragstaxe. Erst der folgende EDI-Entscheid in Abschnitt 2.4 verbindet sie mit den Kürzungen bei den zehn Analysepositionen.",
+   "erst": "2026-12-29T17:39:09.756Z",
+   "zuletzt": "2026-12-29T17:39:46.308Z"
+  },
+  {
+   "nummer": 7,
+   "id": "n007",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Tabelle nennt für Ferritin eine Kürzung um 10 %, aber keine absoluten Werte von 7.1 und 6.4 TP. Satz 5 ist erst zusammen mit dem folgenden Absatz vollständig belegt. Darin nennt das EDI die Kürzung der zehn umsatzstärksten Analysen.",
+   "erst": "2026-12-29T17:39:58.143Z",
+   "zuletzt": "2026-12-29T17:40:42.798Z"
+  },
+  {
+   "nummer": 8,
+   "id": "n008",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Beide Daten stimmen. Das Zitat zu Satz 1 auf Seite 3 nennt die seit 1. Februar gültige Version. Der 1. Juli als Inkrafttreten der AL-Änderung steht erst im Folgesatz auf Seite 4, den Satz 2 zitiert. Die beiden Stellen gehören zu Abschnitt 2.2.",
+   "erst": "2026-12-29T17:40:51.753Z",
+   "zuletzt": "2026-12-29T17:41:05.777Z"
+  },
+  {
+   "nummer": 9,
+   "id": "n009",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Die Aktualisierung betrifft ausdrücklich 1281.10. Abschnitt 2.2 belegt in Satz 1 den Dokumenttitel und das Versionsdatum. Die Testbezeichnung, unveränderte Taxpunkte und die Einschränkung auf die Spalte «Bemerkungen» stehen nicht im Kommentar. Satz 4 belegt beide Daten mit den Seiten 3 und 4.",
+   "erst": "2026-12-29T17:41:16.779Z",
+   "zuletzt": "2026-12-29T17:41:41.323Z"
+  },
+  {
+   "nummer": 10,
+   "id": "n010",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Satz 2 braucht zusätzlich den EDI-Entscheid zur Umsetzung. In Satz 3 begründet die Schätzung zu den «fees for service» die Kürzung der Auftragstaxe, die Skaleneffekte betreffen die Analysen. Satz 4 macht aus «kann verbessert werden» eine sichere Wirkung. In Satz 5 sind beide Regeln belegt und 1474.10 ist mit 1779.00 verknüpft. Das «da» behauptet jedoch einen unbelegten Grund.",
+   "erst": "2026-12-29T17:41:52.554Z",
+   "zuletzt": "2026-12-29T17:42:31.208Z"
+  },
+  {
+   "nummer": 11,
+   "id": "n011",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Satz 1 nennt 54.9 und 43.9 TP. Der Kommentar belegt für 1727.10 nur die Kürzung um 20 %. Die Vergleichswerte in Prozent in Satz 2 stimmen. Für Satz 5 fehlt im Zitat der nachfolgende EDI-Entscheid, der die Kürzung der Analysepositionen einschliesst.",
+   "erst": "2026-12-29T17:42:41.406Z",
+   "zuletzt": "2026-12-29T17:43:32.051Z"
+  },
+  {
+   "nummer": 12,
+   "id": "n012",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1749.00 sind 20 % Kürzung belegt. 22.5 TP fehlen, und die einzige Angabe von 18 TP bezeichnet die bisherige Tagesgrenze der Zuschläge 4707.10 und 4707.20. Das Wertepaar in Satz 1 lässt sich daraus nicht ableiten.",
+   "erst": "2026-12-29T17:43:45.277Z",
+   "zuletzt": "2026-12-29T17:44:23.966Z"
+  },
+  {
+   "nummer": 13,
+   "id": "n013",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1749.00 sind 20 % Kürzung belegt, keine absoluten TP-Werte. 1762.00 fehlt tatsächlich im ganzen Kommentar. Die zitierte Tabelle zeigt nur, dass die Position dort nicht aufgeführt ist, und belegt die Testbezeichnung nicht. Satz 5 verwechselt den Vorschlag von CHF 10 für die Auftragstaxe mit der Umsetzung. Beschlossen wurden CHF 5 für die Auftragstaxe und prozentuale Kürzungen für die Analysen.",
+   "erst": "2026-12-29T17:44:35.626Z",
+   "zuletzt": "2026-12-29T17:45:08.696Z"
+  },
+  {
+   "nummer": 14,
+   "id": "n014",
+   "frage": null,
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "nein",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": null,
+   "bemerkung": "Für 1718.10 und 3333.00 nennt die Tabelle je 10 % Kürzung. Die absoluten TP-Werte in den Sätzen 1 und 2 stehen nicht im Kommentar. Für die Verbindung zu den Analysentarifen in Satz 4 muss zusätzlich der EDI-Entscheid im nächsten Absatz zitiert werden.",
+   "erst": "2026-12-29T17:45:21.270Z",
+   "zuletzt": "2026-12-29T17:45:47.720Z"
+  }
+ ]
+}

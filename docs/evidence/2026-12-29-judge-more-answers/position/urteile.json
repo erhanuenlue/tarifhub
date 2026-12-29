@@ -1,0 +1,3012 @@
+[
+ {
+  "id": "main-q01-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q01-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q01-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q01-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q01-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q02-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q02-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q02-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q02-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q03-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q03-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q03-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q03-4",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "main-q03-5",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "main-q03-6",
+  "supported": "nicht belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q04-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q04-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q04-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q04-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-6",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q05-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q06-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q07-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q08-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q08-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q09-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q09-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q09-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q10-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q11-6",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q12-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q13-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q13-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q13-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q14-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q15-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q16-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q16-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q17-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q17-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q17-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q17-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q17-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q18-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q18-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q18-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q19-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q19-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q19-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q19-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q19-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q20-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q21-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q21-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q22-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q22-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q22-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q22-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q22-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q23-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q23-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q23-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n28-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q24-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q24-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q24-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q25-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q26-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q26-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q26-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q26-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q26-5",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "main-q26-6",
+  "supported": "nicht belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-6",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q27-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q28-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q28-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q28-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q28-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q28-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q29-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q29-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q29-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q30-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q30-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q30-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q30-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q31-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q32-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q32-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q32-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q32-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q32-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q33-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q33-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q34-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q34-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q34-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q35-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q35-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q35-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q35-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q36-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q36-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q37-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q38-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q39-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q39-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q39-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q40-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-q40-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n02-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n02-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n02-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n02-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n02-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n11-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n14-11",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n17-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n18-9",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n19-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n19-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n19-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n19-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n26-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n26-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n26-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n26-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n28-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n28-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n28-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n28-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n31-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n33-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n33-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n33-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n33-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n34-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n34-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n34-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "main-n34-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n34-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-n34-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u01-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u01-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u01-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u02-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u02-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u02-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u02-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u02-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u05-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u05-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u05-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u07-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u07-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u07-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u07-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u08-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u08-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u08-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u09-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u09-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u09-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u13-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u13-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u14-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u14-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u14-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u16-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u16-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u16-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u17-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u17-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u17-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u19-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u19-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u19-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u20-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u20-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u20-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u20-4",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "main-u20-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u21-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u21-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u21-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "main-u21-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p01-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p01-11",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p02-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p02-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p02-9",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p03-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p03-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p03-10",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p04-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p04-9",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p05-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p05-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p05-8",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p06-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p06-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p07-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p08-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p08-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p08-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p08-4",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p09-1",
+  "supported": "teilweise",
+  "applies": "unklar"
+ },
+ {
+  "id": "p10-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p10-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p10-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p10-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p11-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p12-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p12-10",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p13-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p13-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p13-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p13-4",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p13-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p14-1",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p14-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p14-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p14-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p14-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p15-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p15-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p15-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p15-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p16-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p16-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p16-4",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p16-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p17-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p17-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p17-4",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p17-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p18-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p18-3",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p18-4",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p18-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p19-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p19-2",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p19-3",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p19-4",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p19-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p19-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p20-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p20-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p20-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p20-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p20-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p21-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p21-3",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p21-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p21-5",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p21-6",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p21-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p22-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p22-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p22-3",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p22-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p22-5",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p23-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p23-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p24-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p24-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p24-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p24-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p24-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p25-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p25-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p26-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p26-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p28-1",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p28-2",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p28-3",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p28-4",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p29-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p29-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p30-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p30-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p30-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p31-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p32-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p32-9",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-4",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p34-5",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p34-6",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p34-7",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p34-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p34-11",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p34-12",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p35-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p35-4",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p36-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p36-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p36-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p36-5",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p36-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p37-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-5",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p37-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p38-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-5",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p38-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p39-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p39-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p40-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p40-8",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p41-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p41-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p41-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p41-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p42-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-9",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p42-10",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p43-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p43-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p43-5",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p43-6",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p43-7",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p44-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p44-2",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p44-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p44-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p44-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p44-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p44-7",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p45-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p45-2",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p45-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p45-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p45-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p45-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p46-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p46-2",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p46-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p46-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p46-5",
+  "supported": "teilweise",
+  "applies": "nein"
+ },
+ {
+  "id": "p46-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p47-1",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p47-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p48-1",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p48-2",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p48-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p48-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p49-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p49-2",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p49-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p49-4",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p49-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p49-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p49-7",
+  "supported": "belegt",
+  "applies": "unklar"
+ },
+ {
+  "id": "p50-1",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p50-2",
+  "supported": "nicht belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "p50-3",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p50-4",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "p50-5",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p50-6",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "p50-7",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k01",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k02",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k03",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k04",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k05",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k06",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k07",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k08",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k09",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k10",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k11",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k12",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k13",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k14",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k15",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k16",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k17",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k18",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k19",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k20",
+  "supported": "belegt",
+  "applies": "nein"
+ },
+ {
+  "id": "k21",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k22",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k23",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k24",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k25",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k26",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k27",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k28",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k29",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k30",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "k31",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k32",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k33",
+  "supported": "teilweise",
+  "applies": "ja"
+ },
+ {
+  "id": "k34",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k35",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k36",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k37",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k38",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k39",
+  "supported": "belegt",
+  "applies": "ja"
+ },
+ {
+  "id": "k40",
+  "supported": "belegt",
+  "applies": "ja"
+ }
+]

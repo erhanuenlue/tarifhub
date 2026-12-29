@@ -1,0 +1,1620 @@
+{
+ "the_authors_answers": {
+  "routes": {
+   "claude": {
+    "shown_today": {
+     "not_applying": 2,
+     "right": 167,
+     "not_in_the_passage": 10,
+     "applies_but_not_fully_supported": 0,
+     "without_a_verdict": 0
+    },
+    "enough": false
+   },
+   "local": {
+    "shown_today": {
+     "not_applying": 7,
+     "right": 85,
+     "not_in_the_passage": 12,
+     "applies_but_not_fully_supported": 2,
+     "without_a_verdict": 0
+    },
+    "enough": false
+   }
+  },
+  "controls": {
+   "not_applying": 20,
+   "right": 18,
+   "not_in_the_passage": 0,
+   "applies_but_not_fully_supported": 2,
+   "without_a_verdict": 0
+  },
+  "left_out": {}
+ },
+ "reserve_judged": true,
+ "statements_of_the_reserve": 0,
+ "withheld_today_and_not_judged": 0,
+ "passes": {
+  "1": {
+   "routes": {
+    "claude": {
+     "check": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        1.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 1,
+        "open": 1
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 13,
+       "interval_95": [
+        0.031,
+        0.128
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 154,
+        "no": 5,
+        "open": 7
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 2
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        0.02
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 166
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.034
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 92,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 93
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          1.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 1,
+          "open": 1
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 12,
+         "interval_95": [
+          0.075,
+          0.244
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 62,
+          "no": 4,
+          "open": 7
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 2
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.043
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 73
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 8,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 1,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 282,
+       "shown_by_A": 167,
+       "shown_by_B": 166,
+       "shown_by_C": 154,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 10,
+       "shown_by_A": 10,
+       "shown_by_B": 10,
+       "shown_by_C": 10,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 11,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 200,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": false,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    },
+    "local": {
+     "check": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 5,
+       "interval_95": [
+        0.333,
+        1.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 2,
+        "no": 5
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 2,
+       "interval_95": [
+        0.0,
+        0.062
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 83,
+        "no": 2
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 7
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 85
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.088
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 39,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 40
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 5,
+         "interval_95": [
+          0.333,
+          1.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 2,
+          "no": 5
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.073
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 44,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 7
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 45
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 38,
+       "shown_by_A": 7,
+       "shown_by_B": 7,
+       "shown_by_C": 2,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 170,
+       "shown_by_A": 85,
+       "shown_by_B": 85,
+       "shown_by_C": 83,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 16,
+       "shown_by_A": 12,
+       "shown_by_B": 12,
+       "shown_by_C": 12,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 27,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 2,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 126,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": true,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    }
+   },
+   "controls": {
+    "check": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 20,
+      "interval_95": [
+       1.0,
+       1.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "no": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    },
+    "code_only": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 8,
+      "interval_95": [
+       0.2,
+       0.6
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "confirmed": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    }
+   }
+  },
+  "2": {
+   "routes": {
+    "claude": {
+     "check": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        1.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 1,
+        "open": 1
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 13,
+       "interval_95": [
+        0.031,
+        0.128
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 154,
+        "no": 5,
+        "open": 7
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 2
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        0.02
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 166
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.034
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 92,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 93
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          1.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 1,
+          "open": 1
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 12,
+         "interval_95": [
+          0.075,
+          0.244
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 62,
+          "no": 4,
+          "open": 7
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 2
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.043
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 73
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 8,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 1,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 282,
+       "shown_by_A": 167,
+       "shown_by_B": 166,
+       "shown_by_C": 154,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 10,
+       "shown_by_A": 10,
+       "shown_by_B": 10,
+       "shown_by_C": 10,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 11,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 200,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": false,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    },
+    "local": {
+     "check": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 5,
+       "interval_95": [
+        0.333,
+        1.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 2,
+        "no": 5
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 2,
+       "interval_95": [
+        0.0,
+        0.062
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 83,
+        "no": 2
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 7
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 85
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.088
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 39,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 40
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 5,
+         "interval_95": [
+          0.333,
+          1.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 2,
+          "no": 5
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.073
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 44,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 7
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 45
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 38,
+       "shown_by_A": 7,
+       "shown_by_B": 7,
+       "shown_by_C": 2,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 170,
+       "shown_by_A": 85,
+       "shown_by_B": 85,
+       "shown_by_C": 83,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 16,
+       "shown_by_A": 12,
+       "shown_by_B": 12,
+       "shown_by_C": 12,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 27,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 2,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 126,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": true,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    }
+   },
+   "controls": {
+    "check": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 20,
+      "interval_95": [
+       1.0,
+       1.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "no": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    },
+    "code_only": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 8,
+      "interval_95": [
+       0.2,
+       0.6
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "confirmed": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    }
+   }
+  },
+  "3": {
+   "routes": {
+    "claude": {
+     "check": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        1.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 1,
+        "open": 1
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 13,
+       "interval_95": [
+        0.031,
+        0.128
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 154,
+        "no": 5,
+        "open": 7
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 2,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 2
+       }
+      },
+      "right": {
+       "statements": 167,
+       "withheld": 1,
+       "interval_95": [
+        0.0,
+        0.02
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "by_code": 1,
+        "confirmed": 166
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.034
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 92,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 93,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 93
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          1.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 1,
+          "open": 1
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 12,
+         "interval_95": [
+          0.075,
+          0.244
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 62,
+          "no": 4,
+          "open": 7
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 2,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 2
+         }
+        },
+        "right": {
+         "statements": 74,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.043
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "by_code": 1,
+          "confirmed": 73
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 8,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 1,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 282,
+       "shown_by_A": 167,
+       "shown_by_B": 166,
+       "shown_by_C": 154,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 10,
+       "shown_by_A": 10,
+       "shown_by_B": 10,
+       "shown_by_C": 10,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 11,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 200,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": false,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    },
+    "local": {
+     "check": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 4,
+       "interval_95": [
+        0.25,
+        0.857
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 3,
+        "no": 4
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 2,
+       "interval_95": [
+        0.0,
+        0.062
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 83,
+        "no": 2
+       }
+      }
+     },
+     "code_only": {
+      "not_applying": {
+       "statements": 7,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 7
+       }
+      },
+      "right": {
+       "statements": 85,
+       "withheld": 0,
+       "interval_95": [
+        0.0,
+        0.0
+       ],
+       "of_these_yes_without_a_quote_that_holds": 0,
+       "technical": 0,
+       "outcomes": {
+        "confirmed": 85
+       }
+      }
+     },
+     "groups": {
+      "search": {
+       "check": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.088
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 39,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 0,
+         "withheld": 0,
+         "interval_95": null,
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {}
+        },
+        "right": {
+         "statements": 40,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 40
+         }
+        }
+       }
+      },
+      "p": {
+       "check": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 4,
+         "interval_95": [
+          0.25,
+          0.857
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 3,
+          "no": 4
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 1,
+         "interval_95": [
+          0.0,
+          0.073
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 44,
+          "no": 1
+         }
+        }
+       },
+       "code_only": {
+        "not_applying": {
+         "statements": 7,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 7
+         }
+        },
+        "right": {
+         "statements": 45,
+         "withheld": 0,
+         "interval_95": [
+          0.0,
+          0.0
+         ],
+         "of_these_yes_without_a_quote_that_holds": 0,
+         "technical": 0,
+         "outcomes": {
+          "confirmed": 45
+         }
+        }
+       }
+      }
+     },
+     "whole_gate": {
+      "not_applying": {
+       "written": 38,
+       "shown_by_A": 7,
+       "shown_by_B": 7,
+       "shown_by_C": 3,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "right": {
+       "written": 170,
+       "shown_by_A": 85,
+       "shown_by_B": 85,
+       "shown_by_C": 83,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "not_in_the_passage": {
+       "written": 16,
+       "shown_by_A": 12,
+       "shown_by_B": 12,
+       "shown_by_C": 12,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "applies_but_not_fully_supported": {
+       "written": 27,
+       "shown_by_A": 2,
+       "shown_by_B": 2,
+       "shown_by_C": 2,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      },
+      "without_a_verdict": {
+       "written": 0,
+       "shown_by_A": 0,
+       "shown_by_B": 0,
+       "shown_by_C": 0,
+       "without_a_usable_reply": 0,
+       "yes_without_a_quote_that_holds": 0
+      }
+     },
+     "calls": {
+      "statements": 126,
+      "technical": 0
+     },
+     "points": {
+      "1_two_thirds_of_the_not_applying_withheld": false,
+      "2_at_most_a_tenth_of_the_right_withheld": true,
+      "3_four_fifths_of_the_not_applying_controls_withheld": true,
+      "4_at_most_two_percent_without_a_usable_reply": true
+     }
+    }
+   },
+   "controls": {
+    "check": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 20,
+      "interval_95": [
+       1.0,
+       1.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "no": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    },
+    "code_only": {
+     "not_applying": {
+      "statements": 20,
+      "withheld": 8,
+      "interval_95": [
+       0.2,
+       0.6
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "by_code": 8,
+       "confirmed": 12
+      }
+     },
+     "right": {
+      "statements": 18,
+      "withheld": 0,
+      "interval_95": [
+       0.0,
+       0.0
+      ],
+      "of_these_yes_without_a_quote_that_holds": 0,
+      "technical": 0,
+      "outcomes": {
+       "confirmed": 18
+      }
+     }
+    }
+   }
+  }
+ },
+ "decision": {
+  "claude": "not decidable",
+  "local": "not decidable"
+ },
+ "beside_it": {
+  "development_figures_on_known_cases": [
+   {
+    "pass": "pass1",
+    "caught": 27,
+    "not_tied": 31,
+    "lost": 1,
+    "right": 48
+   },
+   {
+    "pass": "pass2",
+    "caught": 27,
+    "not_tied": 31,
+    "lost": 2,
+    "right": 48
+   },
+   {
+    "pass": "pass3",
+    "caught": 27,
+    "not_tied": 31,
+    "lost": 2,
+    "right": 48
+   }
+  ],
+  "fully_supported_of_the_shown_statements_judged_on_18_december": [
+   36,
+   71
+  ]
+ }
+}

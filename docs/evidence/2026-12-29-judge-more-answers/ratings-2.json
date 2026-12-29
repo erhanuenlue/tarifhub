@@ -1,0 +1,1422 @@
+{
+ "schema": "more-answers-ratings/1",
+ "bogen": "f53a16d426b7",
+ "teil": 2,
+ "erstellt": "2026-12-29T17:30:37.018Z",
+ "teil1": "2026-12-29T15:55:09.269Z",
+ "teil2": true,
+ "bemerkung": "",
+ "stufe": 5,
+ "kontrolle": {
+  "nummern": 60,
+  "fertig": 60,
+  "ja": 25,
+  "teilweise": 24,
+  "nein": 11,
+  "gestrichen": 0,
+  "aussagen": 142,
+  "zeichen": 7396
+ },
+ "antworten": [
+  {
+   "nummer": 175,
+   "id": "n175",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort benennt die fehlenden Namen und ergänzt frühere Indikationen. Die Beispiele stehen nur als nicht genannte Mittel im Zusatz. Satz 2 verknüpft zwei getrennte Punkte. Als Grund nennt der Kommentar, dass Reinfektionen und Infektionen nach Impfung zur Norm wurden.",
+   "erst": "2026-12-29T16:15:34.829Z",
+   "zuletzt": "2026-12-29T16:16:29.720Z"
+  },
+  {
+   "nummer": 176,
+   "id": "n176",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der Name fehlt, wie die Antwort ausdrücklich festhält. Sie ergänzt belegte Angaben zur Präzision, zur Herstellerbindung, zum abgelehnten Antrag und zu den fehlenden Gerätekriterien.",
+   "erst": "2026-12-29T16:16:42.141Z",
+   "zuletzt": "2026-12-29T16:18:23.865Z"
+  },
+  {
+   "nummer": 177,
+   "id": "n177",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "nicht belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die fehlende Herleitung der Zahl 14 ist richtig erkannt. Satz 5 hat dafür kein eigenes Zitat. Hinzu kommen belegte Angaben zu den Höchstzahlen, zur Auflösung und zum Transplantationskontext.",
+   "erst": "2026-12-29T16:18:32.121Z",
+   "zuletzt": "2026-12-29T16:21:19.323Z"
+  },
+  {
+   "nummer": 178,
+   "id": "n178",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort weist auf den fehlenden Tarif für 3489.00 hin. Sie ergänzt die belegten Tarife von 3417.00 und 3418.00 sowie die Verrechnungsregeln für die PCR.",
+   "erst": "2026-12-29T16:21:27.259Z",
+   "zuletzt": "2026-12-29T16:23:25.076Z"
+  },
+  {
+   "nummer": 179,
+   "id": "n179",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:23:58.287Z",
+   "zuletzt": "2026-12-29T16:23:58.287Z"
+  },
+  {
+   "nummer": 180,
+   "id": "n180",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Die fehlende Verrechnungszahl für 3396.00 ist richtig benannt. Unter «Was laut Antwort fehlt» wird zusätzlich die belegte allgemeine Mengenzunahme von 2019 bis 2023 erwähnt.",
+   "erst": "2026-12-29T16:24:27.612Z",
+   "zuletzt": "2026-12-29T16:24:33.736Z"
+  },
+  {
+   "nummer": 181,
+   "id": "n181",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Der Tarif für 1583.01 fehlt tatsächlich. Die Antwort ergänzt die im Kommentar ausdrücklich genannte Möglichkeit der Abrechnung durch Praxislaboratorien.",
+   "erst": "2026-12-29T16:25:02.586Z",
+   "zuletzt": "2026-12-29T16:25:07.716Z"
+  },
+  {
+   "nummer": 182,
+   "id": "n182",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der frühere Tarif bleibt korrekt offen. Zusätzlich nennt die Antwort den belegten Übergangstarif von 59.4 TP, die Evaluationsfrist und die Vorgeschichte der Anträge.",
+   "erst": "2026-12-29T16:25:12.416Z",
+   "zuletzt": "2026-12-29T16:26:46.530Z"
+  },
+  {
+   "nummer": 183,
+   "id": "n183",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die gesuchten Namen fehlen im Kommentar. Die Antwort weist darauf hin und ergänzt belegte Angaben zur Wirkung, zum BRCA-Nachweis und zu den Voraussetzungen der Kostenübernahme.",
+   "erst": "2026-12-29T16:26:51.454Z",
+   "zuletzt": "2026-12-29T16:28:25.256Z"
+  },
+  {
+   "nummer": 184,
+   "id": "n184",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort sagt, dass keine Geräte genannt werden. Sie ergänzt die belegte Quantifizierungsgrenze und die Erklärung, weshalb die Formulierung präzisiert wurde.",
+   "erst": "2026-12-29T16:28:32.434Z",
+   "zuletzt": "2026-12-29T16:29:24.176Z"
+  },
+  {
+   "nummer": 185,
+   "id": "n185",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der gesuchte Blutwert wird ausdrücklich als fehlend bezeichnet. Die Antwort ergänzt die belegte Positivliste, ihren Hintergrund und die Regel für Verlaufskontrollen.",
+   "erst": "2026-12-29T16:29:29.463Z",
+   "zuletzt": "2026-12-29T16:31:25.718Z"
+  },
+  {
+   "nummer": 186,
+   "id": "n186",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort benennt die fehlende Taxpunktzahl. Sie ergänzt belegte Angaben zu den Praxislaboratorien, zur Einführung der Methode und zur Kostenersparnis gegenüber der manuellen Zählung.",
+   "erst": "2026-12-29T16:31:30.884Z",
+   "zuletzt": "2026-12-29T16:32:37.700Z"
+  },
+  {
+   "nummer": 187,
+   "id": "n187",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Projektleitung wird korrekt als unbekannt ausgewiesen. Die Antwort ergänzt belegte Informationen zum Antrag, zur Abrechnung im Auftragslabor und zur Ablehnung für das Praxislabor.",
+   "erst": "2026-12-29T16:32:42.754Z",
+   "zuletzt": "2026-12-29T16:33:45.709Z"
+  },
+  {
+   "nummer": 188,
+   "id": "n188",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "«Belege reichen nicht aus» kennzeichnet die Lücke beim Reagenzienanteil. Die Angaben zum Kostenausweis und zu 63.3 TP sind belegt. Der sichtbare Zusatz bricht nach «passage id=» ab.",
+   "erst": "2026-12-29T16:34:18.707Z",
+   "zuletzt": "2026-12-29T16:34:25.848Z"
+  },
+  {
+   "nummer": 189,
+   "id": "n189",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Ergebnisdauer fehlt. Die zwei Tage betreffen wie angegeben die Indikation. «Einzige Zeitangabe» ist zu weit gefasst, da auch «seit vielen Jahren» und das Inkrafttreten genannt werden. Die Antwort ergänzt Angaben zum Verfahren und zur Aufnahme in die AL.",
+   "erst": "2026-12-29T16:34:31.527Z",
+   "zuletzt": "2026-12-29T16:35:48.804Z"
+  },
+  {
+   "nummer": 190,
+   "id": "n190",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der neue Wortlaut fehlt, wie die Antwort festhält. Sie ergänzt den Grund und die beiden Stichtage. «Poliovirus, Ig» steht in der Überschrift, ein direkter Vergleich der alten und neuen Bezeichnung fehlt.",
+   "erst": "2026-12-29T16:35:54.652Z",
+   "zuletzt": "2026-12-29T16:36:47.840Z"
+  },
+  {
+   "nummer": 191,
+   "id": "n191",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Beide Einzelaussagen stimmen. Unter «Was laut Antwort fehlt» wird jedoch behauptet, «humanes Gewebe» und «humane Zellen» seien entfernt worden. Abschnitt 2.6 nennt nur eine Anpassung wegen Interpretationsspielraums. Wie der Wortlaut geändert wurde, bleibt offen.",
+   "erst": "2026-12-29T16:36:55.179Z",
+   "zuletzt": "2026-12-29T16:37:39.373Z"
+  },
+  {
+   "nummer": 192,
+   "id": "n192",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Das Fehlen eines Grenzwerts ist richtig erkannt. Der Zusatz ordnet jedoch beide Positionen den freien Metanephrinen zu. Nach Abschnitt 2.3 steht 1563.00 für «freie Metanephrine» und 1564.00 für «Metanephrine gesamt».",
+   "erst": "2026-12-29T16:38:10.653Z",
+   "zuletzt": "2026-12-29T16:38:19.025Z"
+  },
+  {
+   "nummer": 193,
+   "id": "n193",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "«Belege reichen nicht aus» weist auf den fehlenden Tarif hin. Der Zusatz nennt die belegten Positionen für den ersten und den zusätzlichen Keim. Der sichtbare Text endet unvollständig bei «passage id=».",
+   "erst": "2026-12-29T16:38:49.567Z",
+   "zuletzt": "2026-12-29T16:38:58.078Z"
+  },
+  {
+   "nummer": 194,
+   "id": "n194",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "teilweise",
+   "bemerkung": "Die Antwort benennt den fehlenden PlGF-Grenzwert. Sie ergänzt belegte Angaben zur Aufnahme der Position 1779.00, zur Verordnung und zur Kumulierbarkeit.",
+   "erst": "2026-12-29T16:39:26.851Z",
+   "zuletzt": "2026-12-29T16:39:32.007Z"
+  },
+  {
+   "nummer": 195,
+   "id": "n195",
+   "frage": "stimmt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Der Herstellername fehlt tatsächlich. Der Zusatz «GAAD-Test (Position 1034.00)» ist jedoch falsch. 1034.00 bezeichnet AFP, einen der Eingangsparameter der GAAD-Berechnung. Laut Kommentar wurde der Antrag auf Aufnahme von GAAD abgelehnt.",
+   "erst": "2026-12-29T16:40:04.359Z",
+   "zuletzt": "2026-12-29T16:40:33.107Z"
+  },
+  {
+   "nummer": 196,
+   "id": "n196",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:40:53.996Z",
+   "zuletzt": "2026-12-29T16:41:45.416Z"
+  },
+  {
+   "nummer": 197,
+   "id": "n197",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:41:53.748Z",
+   "zuletzt": "2026-12-29T16:42:13.950Z"
+  },
+  {
+   "nummer": 198,
+   "id": "n198",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Der Grund für die Änderung ist richtig. In Satz 2 klingt «zusammen mit» nach einer zwingenden Kombination der früheren Indikationen. Der Kommentar zählt sie mit «und/oder» auf und belegt eine solche Pflicht nicht.",
+   "erst": "2026-12-29T16:42:20.644Z",
+   "zuletzt": "2026-12-29T16:43:30.919Z"
+  },
+  {
+   "nummer": 199,
+   "id": "n199",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Grenzwert und Datum stimmen. Satz 2 macht die SGKC zum Subjekt von «basiert». Korrekt wäre «Gemäss der SGKC bezieht sich die sensitive Methode auf die Quantifizierungsgrenze (LoQ).»",
+   "erst": "2026-12-29T16:43:38.878Z",
+   "zuletzt": "2026-12-29T16:44:44.105Z"
+  },
+  {
+   "nummer": 200,
+   "id": "n200",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:44:50.169Z",
+   "zuletzt": "2026-12-29T16:45:08.685Z"
+  },
+  {
+   "nummer": 201,
+   "id": "n201",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Satz 2 stimmt, aber Satz 1 lässt die Mutation als eingesetztes Mittel erscheinen. Eingesetzt wird die Therapie. Satz 3 kehrt die Voraussetzung um. Bei einigen Tumorerkrankungen ist der BRCA-Nachweis Vorbedingung für den Einsatz der PARP-Inhibitoren.",
+   "erst": "2026-12-29T16:45:16.154Z",
+   "zuletzt": "2026-12-29T16:46:43.714Z"
+  },
+  {
+   "nummer": 202,
+   "id": "n202",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:46:49.981Z",
+   "zuletzt": "2026-12-29T16:47:04.943Z"
+  },
+  {
+   "nummer": 203,
+   "id": "n203",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Beide Sätze sind belegt. Zur Pflichtaussage fehlt der 1. Januar 2021 als Beginn der neuen Listenstruktur. Der genannte 1. Juli 2022 betrifft die Anpassung der Positionsbezeichnung.",
+   "erst": "2026-12-29T16:47:10.973Z",
+   "zuletzt": "2026-12-29T16:47:32.862Z"
+  },
+  {
+   "nummer": 204,
+   "id": "n204",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:47:38.220Z",
+   "zuletzt": "2026-12-29T16:48:12.744Z"
+  },
+  {
+   "nummer": 205,
+   "id": "n205",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:48:20.174Z",
+   "zuletzt": "2026-12-29T16:49:32.030Z"
+  },
+  {
+   "nummer": 206,
+   "id": "n206",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "unklar",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Präzisierung stimmt. Der Titel «Bonnes Pratiques» ergibt sich erst aus Abschnitt 2.3. Satz 2 lässt offen, welche Dokumente gemeint sind. Der 1. Juli gilt für die AL-Änderungen. Das zusätzlich zitierte Dokument zur Immunhämatologie gilt bereits seit 1. Februar 2026.",
+   "erst": "2026-12-29T16:49:44.133Z",
+   "zuletzt": "2026-12-29T16:50:34.074Z"
+  },
+  {
+   "nummer": 207,
+   "id": "n207",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:50:40.410Z",
+   "zuletzt": "2026-12-29T16:51:30.158Z"
+  },
+  {
+   "nummer": 208,
+   "id": "n208",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:51:37.039Z",
+   "zuletzt": "2026-12-29T16:51:51.461Z"
+  },
+  {
+   "nummer": 209,
+   "id": "n209",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "Satz 3 wiederholt fast den gesamten zweiten Satz. Der Vergleich mit der Kultur lässt sich direkt in die Begründung integrieren.",
+   "erst": "2026-12-29T16:51:59.796Z",
+   "zuletzt": "2026-12-29T16:52:59.712Z"
+  },
+  {
+   "nummer": 210,
+   "id": "n210",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Ablehnung für das Praxislabor ist richtig. Satz 5 verallgemeinert «keine Vorteile». Der Kommentar begrenzt den Vergleich auf den damaligen Stand und auf die Effizienz des Diagnoseverfahrens und der therapeutischen Entscheidung sowie die Wirtschaftlichkeit.",
+   "erst": "2026-12-29T16:53:09.645Z",
+   "zuletzt": "2026-12-29T16:54:58.968Z"
+  },
+  {
+   "nummer": 211,
+   "id": "n211",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:55:05.774Z",
+   "zuletzt": "2026-12-29T16:55:52.625Z"
+  },
+  {
+   "nummer": 212,
+   "id": "n212",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Die Begründung für den Gentest stimmt. Satz 4 lässt eine wichtige Bedingung der erweiterten Kostenübernahme weg. Die zielgerichtete Therapie muss ihrerseits von der OKP vergütet werden.",
+   "erst": "2026-12-29T16:56:00.646Z",
+   "zuletzt": "2026-12-29T16:57:14.316Z"
+  },
+  {
+   "nummer": 213,
+   "id": "n213",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:57:19.959Z",
+   "zuletzt": "2026-12-29T16:57:34.214Z"
+  },
+  {
+   "nummer": 214,
+   "id": "n214",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:57:43.706Z",
+   "zuletzt": "2026-12-29T16:58:05.428Z"
+  },
+  {
+   "nummer": 215,
+   "id": "n215",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:58:19.600Z",
+   "zuletzt": "2026-12-29T16:59:21.641Z"
+  },
+  {
+   "nummer": 216,
+   "id": "n216",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T16:59:28.596Z",
+   "zuletzt": "2026-12-29T17:00:00.088Z"
+  },
+  {
+   "nummer": 217,
+   "id": "n217",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die fünf Gene stimmen. Der einzige genannte Termin führt als Antwort auf die Frage zur KLV-Vorsorge in die Irre. Dafür gilt der 1. Januar 2021. Der belegte 1. Juli 2022 betrifft die spätere Erweiterung der AL-Positionen auf präventive Analysen.",
+   "erst": "2026-12-29T17:00:09.501Z",
+   "zuletzt": "2026-12-29T17:00:39.214Z"
+  },
+  {
+   "nummer": 218,
+   "id": "n218",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:00:47.848Z",
+   "zuletzt": "2026-12-29T17:02:10.556Z"
+  },
+  {
+   "nummer": 219,
+   "id": "n219",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die vier Aussagen sind belegt. Der Zusatz legt aber eine höhere Sensitivität für Amyloid-Plaques nahe und setzt voraus, dass beide Verfahren durchgeführt werden sollen. Der Kommentar nennt weder diesen konkreten Vorteil noch eine generelle Empfehlung für beide Untersuchungen.",
+   "erst": "2026-12-29T17:02:18.505Z",
+   "zuletzt": "2026-12-29T17:03:42.220Z"
+  },
+  {
+   "nummer": 220,
+   "id": "n220",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:03:50.272Z",
+   "zuletzt": "2026-12-29T17:04:13.642Z"
+  },
+  {
+   "nummer": 221,
+   "id": "n221",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": false
+    },
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:04:20.857Z",
+   "zuletzt": "2026-12-29T17:04:41.993Z"
+  },
+  {
+   "nummer": 222,
+   "id": "n222",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "Die Kürzel stimmen. Als Herausgeber werden jedoch zwei ausgeschriebene Organisationsnamen behauptet, die im Kommentar nirgends stehen. Für die Frage nach der Identität ist das irreführend. Belegt ist «SVMT und B-CH SRK».",
+   "erst": "2026-12-29T17:04:47.612Z",
+   "zuletzt": "2026-12-29T17:05:12.582Z"
+  },
+  {
+   "nummer": 223,
+   "id": "n223",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:05:18.477Z",
+   "zuletzt": "2026-12-29T17:05:31.948Z"
+  },
+  {
+   "nummer": 224,
+   "id": "n224",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Die Antwort erklärt beide Angaben für fehlend. Der Kommentar nennt ausdrücklich die Anhebung des Höchstalters von 69 auf 74 Jahre sowie die Untersuchung auf okkultes Blut im Stuhl alle zwei Jahre und ordnet sie für Praxislaboratorien der Position 1583.01 zu.",
+   "erst": "2026-12-29T17:05:43.579Z",
+   "zuletzt": "2026-12-29T17:05:53.726Z"
+  },
+  {
+   "nummer": 225,
+   "id": "n225",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:06:07.936Z",
+   "zuletzt": "2026-12-29T17:06:48.954Z"
+  },
+  {
+   "nummer": 226,
+   "id": "n226",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:06:55.977Z",
+   "zuletzt": "2026-12-29T17:07:04.260Z"
+  },
+  {
+   "nummer": 227,
+   "id": "n227",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Beide Schreibweisen stehen ausdrücklich im Kommentar zu 1690.00. Die frühere Form «una avvelenamento» wird durch «un avvelenamento» ersetzt. Die Antwort erklärt beides fälschlich für fehlend.",
+   "erst": "2026-12-29T17:07:16.531Z",
+   "zuletzt": "2026-12-29T17:07:23.673Z"
+  },
+  {
+   "nummer": 228,
+   "id": "n228",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:07:30.242Z",
+   "zuletzt": "2026-12-29T17:07:56.714Z"
+  },
+  {
+   "nummer": 229,
+   "id": "n229",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "teilweise",
+     "kommentar": false
+    },
+    {
+     "beleg": "teilweise",
+     "kommentar": true
+    }
+   ],
+   "urteil": "teilweise",
+   "bemerkung": "Beide möglichen Ursachen stimmen. Der Kommentar nennt den Mehraufwand aber plausibel und nicht quantifizierbar. Die Antragstellenden berichten von vielen Papierrechnungen. Eine Pflicht zur Ausstellung auf Papier ist nicht belegt.",
+   "erst": "2026-12-29T17:08:04.009Z",
+   "zuletzt": "2026-12-29T17:08:40.004Z"
+  },
+  {
+   "nummer": 230,
+   "id": "n230",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:08:45.736Z",
+   "zuletzt": "2026-12-29T17:08:51.965Z"
+  },
+  {
+   "nummer": 231,
+   "id": "n231",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:10:35.715Z",
+   "zuletzt": "2026-12-29T17:11:39.328Z"
+  },
+  {
+   "nummer": 232,
+   "id": "n232",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "teilweise",
+     "bezug": "nein",
+     "kommentar": true
+    }
+   ],
+   "urteil": "nein",
+   "bemerkung": "1619.00 und 75.6 Taxpunkte stimmen. Satz 4 suggeriert aber, das Praxislabor dürfe die extern durchgeführte Analyse selbst verrechnen. Der Kommentar verlangt die Durchführung im Auftragslabor und nennt kein solches Abrechnungsrecht der Praxis.",
+   "erst": "2026-12-29T17:11:45.832Z",
+   "zuletzt": "2026-12-29T17:13:01.209Z"
+  },
+  {
+   "nummer": 233,
+   "id": "n233",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [],
+   "urteil": "nein",
+   "bemerkung": "Abschnitt 3.3 nennt die Änderung für 3432.00 und 3433.00 ausdrücklich. Der Verweis auf die Fassung des Epidemiengesetzes wurde per 1. Juli 2022 aktualisiert. Der angezeigte Text bricht bei «Passage id=» ab.",
+   "erst": "2026-12-29T17:13:12.932Z",
+   "zuletzt": "2026-12-29T17:13:21.230Z"
+  },
+  {
+   "nummer": 234,
+   "id": "n234",
+   "frage": "passt",
+   "pflichtaussagen": null,
+   "aussagen": [
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    },
+    {
+     "beleg": "belegt",
+     "bezug": "ja",
+     "kommentar": true
+    }
+   ],
+   "urteil": "ja",
+   "bemerkung": "",
+   "erst": "2026-12-29T17:13:31.193Z",
+   "zuletzt": "2026-12-29T17:14:19.564Z"
+  }
+ ]
+}

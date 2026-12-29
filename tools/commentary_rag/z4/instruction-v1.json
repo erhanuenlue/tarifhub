@@ -1,0 +1,6 @@
+{
+ "schema": "more-answers-instruction/1",
+ "what": "One bullet is added to z5_judge.JUDGE_SYSTEM, directly after the bullet that explains the tags. Everything else of the instruction stays word for word. The bullet says to the judge what the sheet says to the author about a question without required statements.",
+ "after": "is the answer with its claims and the ids of the passages each claim cites; <quellen> holds the text of every cited passage.",
+ "bullet": "- If <pflichtaussagen> is empty, the documents do not answer the question, and only this rule decides overall: \"ja\" if the answer says so and asserts nothing else; \"teilweise\" if it says so and adds information that its passages support fully or in part; \"nein\" if it answers the question all the same, does not say that the answer is missing, or adds anything wrong or not supported. An answer can also say so in its status or in its list of missing evidence."
+}

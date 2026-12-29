@@ -1,9 +1,9 @@
 # Does the statement apply to the asked position? A third check, built and switched off
 
 **The third check asks whether a shown statement applies to the position the user asked about. It is switched off on both routes: no user sees a difference.** It is frozen together with its [rule](rule.md), and only a
-measurement on new statements, judged blind by the author, can switch it on. Every figure on this page is a development figure on known cases. None of them measures how good the check is.
+measurement on new statements, judged blind by the author, can switch it on. That measurement had [too few cases to decide](#the-measurement-on-new-statements). Every figure outside that section is a development figure on known cases, and none of those measures how good the check is.
 
-**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`; made anew twice the same day after the [review](#the-review) and its recheck), in the product with the mode `baseline` on both routes, not measured, not in use.
+**State:** frozen on 29 December 2026 ([rule](rule.md), `freeze.json`; made anew twice the same day after the [review](#the-review) and its recheck), in the product with the mode `baseline` on both routes, measured on new statements without a decision, not in use.
 
 ## The fault
 
@@ -172,7 +172,21 @@ The product keeps 120 s of a question for its checks. No call of the passes took
 
 ## The measurement on new statements
 
-It has not run. `measure.py` asks the frozen check about a file of new statements, in three passes, and `score.py` counts them by [rule.md](rule.md).
+**It could not decide, so the check stays off on both routes.** The statements come from the sheets of [the measurement on 100 further answers](../2026-12-29-judge-more-answers/README.md): those of its answers to questions about a position, those
+the product wrote for selected positions, and 40 constructed ones as controls. The author judged them on 29 December 2026, before any result was opened. The rule asks, per route, for at least 10 statements
+that the checks in use let through and that do not apply to the asked position, and for at least 30 right ones. The first number was not reached on either route, also with the one reserve the rule allows:
+
+| Route | Let through today | Right | Not applying | Applies, supported in part | Not in the passage |
+|---|---:|---:|---:|---:|---:|
+| Claude | 179 | 167 | 2 | 0 | 10 |
+| local | 106 | 85 | 7 | 2 | 12 |
+
+- Of the 46 statements that do not apply, the checks in use withheld 37: 6 of 8 on the Claude route, 31 of 38 on the local one.
+- The nine let through stand in the passage they cite. Seven speak of the order fee (Auftragstaxe), two of earlier cuts; for five the author's answer on the tie to the asked position is «nein», for four «unklar».
+- The 22 «not in the passage» are the old and new value of an asked position. Code confirmed them from the official change; the commentary does not print them.
+- What the check itself did with these statements in three passes stands [in the record of that measurement](../2026-12-29-judge-more-answers/position/README.md). By the rule it decides nothing.
+
+`measure.py` asks the frozen check about a file of new statements, in three passes, and `score.py` counts them by [rule.md](rule.md).
 
 - Before a call, both compare every frozen file with `freeze.json` and build the requests of the 103 known statements anew. Whatever changed, also in a module no list names, stops them.
 - Each raw reply is written before anything reads it. What is booked follows from the order of the lines alone. A complete pass is refused, an interrupted one goes on and asks nothing twice that has a reply.

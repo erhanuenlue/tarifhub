@@ -58,6 +58,10 @@ nichts ([Evidenzseite](2026-12-28-reason-review.md)).
 (Eintrag 48). In einem zweiten Versuch neben dem Produkt schrieb ein Modell vor jede Stelle der Kommentare, wohin sie gehört. Damit waren bei 25 von 59 Fragen weniger Stellen zu lesen als mit der
 Suche heute, bei 7 mehr. Am Produkt ändert sich dadurch nichts ([Evidenzseite](2026-12-29-context-search.md)).
 
+**An 100 neuen Antworten verfehlt das Prüfmodell beide Schwellen klar.** Am 29. Dezember beurteilte Erhan 100 neue Antworten blind, dazu 60 aus einer Reserve (Eintrag 49). `gpt-6.3-astra`, mit der Anweisung vom Dezember,
+erreicht gemessen an ihm ein Kappa von 0.26, 0.39 und 0.33, verlangt sind 0.6. Von 20 Antworten mit «nein» nahm es 14, 12 und 12 an, erlaubt ist eine von fünf. Eine zusätzliche Regel in der Anweisung brachte nach dem
+vorher festgelegten Test keine gesicherte Verbesserung ([Evidenzseite](2026-12-29-judge-more-answers/README.md)).
+
 **Auf der lokalen Route verfehlt die zweite Prüfung eine ihrer Regeln.** Am 24. Dezember beurteilte Erhan 45 Aussagen des neuen lokalen
 Modells, ohne zu sehen, welches Modell sie schrieb und was die Prüfungen sagten. Unter 36 freigegebenen fand er 7 nur teilweise belegt.
 Davon liess die zweite Prüfung in drei Durchgängen 2, 1 und 2 von 7 durch, erlaubt ist höchstens ein Viertel. Voll belegte hielt sie keine
@@ -206,6 +210,7 @@ belegt», die Stufe ist dieselbe. Die Zahlen der Einträge lassen sich nicht add
 | 46 | 27. Dez. | das Paar 4700.00 mit 1368.00 mit denselben Sätzen, die Sätze zu jeder Position eingeklappt, neu beurteilt | 1 Antwort | 1 von 1 Antwort brauchbar, 1 von 1 vollständig | Entwicklung |
 | 47 | 28. Dez. | Gründe im Kommentar zu Änderungen aus zehn Fassungen, als Massstab für den Versuch mit Leser und Gegenleser | 56 Änderungen, 404 Paare aus Satz und Änderung | 93 Gründe; zu 47 von 56 Änderungen mindestens einer; 0 nicht entscheidbar | Entwicklung und, bei 30 Änderungen, Messung |
 | 48 | 28. Dez. | Fragen und Belegsätze für den Versuch mit der Kontextzeile | 60 Fragen zu neun Kommentaren, 143 markierte Belegsätze | 59 von 60 Fragen zählen; 45 Vorschläge: 34 unverändert, 10 umformuliert, 1 gestrichen | Messung |
+| 49 | 29. Dez. | neue Antworten auf 100 Fragen, als Massstab für die Prüfmodelle, blind; dazu Aussagen des Produkts und ein Zusatz | 100 und 60 Antworten mit 372 und 142 Aussagen, 34 Antworten des Produkts mit 195 Aussagen, 40 konstruierte Aussagen; Zusatz: 14 Antworten mit 95 Aussagen | die 100: 57 ja, 34 teilweise, 9 nein; die 60: 25 ja, 24 teilweise, 11 nein | Messung |
 
 ## Antworten lesen während der Entwicklung
 
@@ -1395,6 +1400,32 @@ Erhan.
 - **Grenzen:** Dieselbe Person, sieben Tage Abstand. Übereinstimmung mit sich selbst belegt nicht, dass ein Urteil richtig ist. Die andere Wiederholung in diesem Inventar ist der zweite Durchgang zu Eintrag 12 am selben Tag, 44 von 45 gleich. Beide
   stehen für sich.
 
+## Mehr Antworten für die Prüfmodelle
+
+### 49 · 160 neue Antworten und die Aussagen dazu (29. Dezember 2026)
+
+- **Datei:** seine Exporte, unverändert ([Teil 1](2026-12-29-judge-more-answers/ratings-1.json), [Teil 2](2026-12-29-judge-more-answers/ratings-2.json), [Zusatz](2026-12-29-judge-more-answers/position/ratings-supplement.json)),
+  [die Regel](2026-12-29-judge-more-answers/rule.md) und die [Evidenzseite](2026-12-29-judge-more-answers/README.md). Bogen `f53a16d426b7`, Zusatz `3811cd93595c`.
+- **Umfang:** Teil 1 mit 174 Nummern: 100 Antworten auf 100 Fragen mit 372 Aussagen, 34 Antworten des Produkts mit 195 Aussagen und 40 konstruierte Aussagen. Teil 2 mit 60 weiteren Antworten auf dieselben Fragen, 142 Aussagen. Der Zusatz mit
+  14 Antworten des Produkts, 95 Aussagen. 79 der Fragen stammen aus den Einträgen 35 und 36, 21 entwarf ein Modell; darauf antwortet der gefragte Kommentar nicht.
+- **Kriterien:** Zuerst entschied er, ob die Pflichtaussagen zur Frage passen. Erst dann erschien die Antwort. Zu jeder Aussage zwei Fragen: «Steht das so in der zitierten Stelle?» und, wenn die Frage eine Position nennt, «Passt der Satz zur
+  gefragten Position?» Danach ein Urteil über die ganze Antwort. Er sah weder das Modell noch eine Prüfung, noch dass einige Aussagen konstruiert waren.
+- **Ergebnis:** Keine der 100 Fragen strich er, bei 1 Frage schrieb er die Pflichtaussage um. Die 100 Antworten: 57 ja, 34 teilweise, 9 nein. Die 60 weiteren: 25 ja, 24 teilweise, 11 nein.
+
+  | Aussagen | belegt | teilweise | nicht belegt | belegt, aber nicht zur gefragten Position |
+  |---|---|---|---|---|
+  | der 100 Antworten | 344 | 26 | 2 | 1 |
+  | der 60 weiteren | 127 | 14 | 1 | 0 |
+  | des Produkts | 160 | 25 | 10 | 16 |
+  | konstruiert | 38 | 2 | 0 | 20 |
+  | des Zusatzes | 69 | 12 | 14 | 0 |
+
+- **Folge:** An diesen Urteilen gemessen verfehlt `gpt-6.3-astra` mit der Anweisung vom Dezember beide Schwellen klar: Kappa 0.26, 0.39 und 0.33 in drei Durchgängen, und 14, 12 und 12 der 20 Antworten mit «nein» angenommen.
+  Die Anweisung bleibt, am Produkt ändert sich nichts. Die dritte Prüfung des Produkts, die nach der gefragten Position fragt, wurde an seinen Urteilen über die Aussagen gemessen: Es gab zu wenige Fälle für einen Entscheid, sie bleibt ausgeschaltet
+  ([Evidenzseite dazu](2026-12-29-judge-more-answers/position/README.md)).
+- **Grenzen:** Ein Urteil, vom Autor. Das Kriterium für Fragen ohne Antwort im Kommentar ist feiner als im Dezember; er legte es am 28. Dezember fest, bevor es eine dieser Antworten gab. Teil 2 öffnete sich, weil Teil 1 weniger als 20 «nein»
+  enthielt, und ist keine faire Mischung. 20 der konstruierten Aussagen passen absichtlich nicht zur gefragten Position. Darum wird keine Zeile der Tabelle zu einer anderen gezählt.
+
 ## Was in keinem Eintrag beurteilt ist
 
 - **19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41. Eintrag 45 betrifft 40 davon noch einmal.
@@ -1432,6 +1463,7 @@ Die Zahlen der Einträge dürfen nicht zusammengezählt werden:
   hier für zehn andere Tarifsenkungen und für 4707.10 und 4707.20.
 - Eintrag 47 betrifft andere Änderungen als Eintrag 30. Der Versuch braucht beide: die zehn aus Eintrag 30 nur zum Lernen, nicht zum Messen.
 - Eintrag 48 enthält neue Fragen, aber auch Abschnitte aus den sechs Kommentaren der Einträge 35 und 36. Dort zählte eine Frage nur in ihrer Ausgabe, hier sucht der Versuch über alle neun.
+- Eintrag 49 stellt 79 Fragen aus den Einträgen 35 und 36, dort ging es um ihre Belegsätze, hier um neue Antworten darauf. Teil 2 beantwortet Fragen aus Teil 1 ein zweites Mal, mit dem anderen Modell.
 - Eintrag 31 enthält keine Aussage, die mit denselben Worten und Zitaten schon in den Einträgen 9 bis 16, 24 oder 25 steht. Gefragt wurde teils nach denselben
   Positionen, und die Passagen stammen aus demselben Kommentar.
 - Eintrag 33 stellt fünf Fragen aus Eintrag 32 noch einmal. Mit N8 entscheidet er auch zwei Zeilen aus Eintrag 17 neu, Z26 und Z28, nur in der Rolle.
@@ -1475,6 +1507,7 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 30 | Grund, Beschreibung, beides oder keines | allen Sätzen eines Abschnitts des BAG-Kommentars |
 | 47 | Grund oder nicht | allen Sätzen eines Abschnitts des BAG-Kommentars, mit der gedruckten Seite daneben |
 | 48 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze in einer oder zwei Auswahlen | den nummerierten Sätzen der neun BAG-Kommentare |
+| 49 | ja, teilweise, nein für die ganze Antwort; je Aussage belegt, teilweise, nicht belegt und ja, unklar, nein | dem ganzen BAG-Kommentar, die Pflichtaussagen daneben |
 | 32 und 33 | ja, nein, unsicher | dem Satz, seiner Rolle und den Positionen, bei denen er erscheinen soll |
 | 34 | ja, nein, unsicher, oder eine von zwei Fassungen | dem genauen Wortlaut, seiner Stelle und den Positionen |
 | 35 und 36 | übernommen, umformuliert oder gestrichen, dazu die markierten Sätze | dem Abschnitt des BAG-Kommentars, aus dem die Frage stammt |
@@ -1484,13 +1517,14 @@ hat nur die Antworten in Eintrag 45 beurteilt.
 | 43 | dieselben Stufen wie 14, auf dem Bogen erklärt | den gezeigten Belegen, mit Frage, Position und aufklappbarer ganzer Seite |
 
 **Kleine, verwandte Mengen.** Die Einträge 9 bis 17, 21 bis 28, 30 bis 34, 37 bis 43 und 46 betreffen alle dieselbe Änderung vom 1. Januar zum 1. Juli 2026.
-Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026. Eintrag 47 betrifft zehn Kommentare von 2021 bis 2026. Eintrag 48 betrifft neun Kommentare von 2022 bis 2026.
+Die Zahlen beschreiben die gelesenen Fälle und lassen sich nicht auf andere Fragen übertragen. Die Einträge 35 und 36 betreffen sechs Kommentare von 2022 bis 2026. Eintrag 47 betrifft zehn Kommentare von 2021 bis 2026. Eintrag 48 betrifft neun Kommentare von 2022 bis 2026. Eintrag 49 betrifft
+die sechs Kommentare der Einträge 35 und 36, seine Aussagen des Produkts nur die Änderung vom Juli 2026.
 
 ## Nachzählen
 
 Das Skript zählt die eingecheckten Bögen der Einträge 9 bis 17 und 21 bis 28, zu Eintrag 16 auch das Protokoll der drei Durchgänge vom
 25. Dezember samt der [Evidenzseite](2026-12-25-causal-judges.md), die Markendatei zu Eintrag 29, die Antworten zu Eintrag 30, die
-Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
+Urteile zu Eintrag 31 mit den Antworten der zweiten Prüfung, die drei Bögen der Einträge 32 bis 34, die zwei Exporte der Einträge 35 und 36, das Ergebnis zu Eintrag 37, die vier Exporte der Einträge 38 bis 40 und 42, die Antworten zu Eintrag 41, den Export zu Eintrag 43, den Wortlaut zu Eintrag 46 und den Export zu Eintrag 47, ebenso den Export zu Eintrag 48 und die drei Exporte zu Eintrag 49, und vergleicht das Ergebnis mit dieser Seite. Es braucht nur Python ab 3.10. Weicht ein Kreuz oder eine gezählte Zahl ab, endet es mit 1. Was nicht in
 diesen Dateien steht, zählt es nicht, zum Beispiel die Annahmen der Prüfmodelle zu den Einträgen 7 bis 14.
 
 ```bash
