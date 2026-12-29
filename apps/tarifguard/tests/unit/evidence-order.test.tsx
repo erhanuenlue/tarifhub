@@ -224,6 +224,9 @@ describe("the product page's order", () => {
     expect(screen.getByTestId("order-evaluation").textContent).toBe(
       "Am 26. Dezember 2026 vom Autor verglichen, ohne Angabe der Herkunft: In 2 von 3 Vergleichen war die Reihenfolge des Modells besser lesbar, in 1 die feste, in 0 gab es keinen Unterschied. Wenige Fälle, ein Bewerter. Die feste Reihenfolge bleibt die Vorgabe. Der Inhalt bleibt gleich.",
     );
+    expect(screen.getByTestId("order-since").textContent).toBe(
+      "Seither bleiben Sätze zusammen, die aufeinander verweisen. Keine der drei Reihenfolgen entstünde heute so.",
+    );
     expect(approvals()).not.toEqual(before);
     expect([...approvals()].sort()).toEqual([...before].sort());
   });

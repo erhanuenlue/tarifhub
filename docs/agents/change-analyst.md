@@ -438,8 +438,11 @@ Around the answer, never in it ([2026-12-27](../evidence/2026-12-27-plain-consol
 - `WhoWrites.tsx` stands above every evidence answer, a stored one too: code builds it, why code (the two numbers from `lib/why-panel.json`), what a tax point is
   worth. With «Agent» it adds what the model decides, and a link to «Suchentscheid» once a decision stands. After a failed request, a technical failure or without
   any model step it shows nothing of a model but keeps the place, and above an answer withheld whole it stands not at all. The block opts out of the browser's
-  scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Known limit: someone who scrolled back up while the model
-  still orders sees it move down (101 px at 1280 px width), as before 27 December. Erhan approved the words: change none without asking him.
+  scroll anchoring, so the answer stays where it is after the jump when the order of a model arrives. Erhan approved the words: change none without asking him.
+- The line on the order above a live answer is one line high from the start (`OrderLine`); its facts stand below the answer (`OrderView`). Put nothing above the answer that grows when
+  the order arrives: until 28 December it moved the answer by 101 px at 1280 px width, by 181 at 320.
+- «Auftragstaxe», «Evaluation», «transAL-2» and «Freigabebogen» are buttons in the page's own texts and headings, each with one sentence under it (`components/analyst/terms.tsx`, with the
+  sources). The text itself stays the same character by character. Never put them into a sentence of the BAG that Erhan approved in its exact form. A new word needs a source and his yes.
 - In «Suchentscheid» the passage IDs of each search are closed under the line that gives its status, and durations stand in seconds (the API's fields stay in
   milliseconds). «Hier arbeitet ein Sprachmodell (KI).» stands only where a model was asked. Result, further searches, cost and run ID are never closed.
 
@@ -478,8 +481,8 @@ own cards, the console draws them and computes nothing. A stored answer has no `
   block, per sentence «Zuordnung und Suche» (bridges and search hit), and the originals of the overview. In a pair whose part «Beide Positionen» quotes the
   BAG, a position that quotes more than three sentences (`SHORT_PART`) closes its other roles as well, each under its own heading with the number of its
   sentences: what joins the two stands above, and the page of that pair was 6278 px high instead of 4177. Of the prepared questions that is
-  4700.00 with 1368.00 alone. Values, texts, notices, the state of the sheet and the version and `record_hash` chips are never closed, and the original of a
-  sentence always stands with it. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
+  4700.00 with 1368.00 alone. Values, texts, notices and the state of the sheet are never closed, and the original of a
+  sentence always stands with it. The version and `record_hash` chips stand under «Belege» of their value, one click away. A stored answer closes nothing. Evidence: [2026-12-23](../evidence/2026-12-23-reader-first.md),
   [2026-12-27](../evidence/2026-12-27-plain-console.md).
 
 Where the text of a bridge equals the text of a commentary card that stands above it in the same block, the console shows
@@ -521,7 +524,7 @@ All of them run with the commentary venv and the API's `TARIFHUB_ANALYST_STORE_U
   Evidence: [2026-12-22](../evidence/2026-12-22-missing-sentences.md), 2026-12-23 ([section 2.4](../evidence/2026-12-23-section-sentences.md),
   [section 2.5](../evidence/2026-12-23-section-2-5.md), [two of its rows decided again](../evidence/2026-12-23-two-sentences.md)).
 - The page says what was measured of the two model steps: `AGENT_NOT_EVALUATED` (`lib/agent-search.ts`) at every search decision, `ORDER_EVALUATION`
-  (`lib/evidence-order.ts`) at every order a model was asked for, `NOT_MEASURED` (`lib/evidence.ts`) beside every position outside the six questions. Unit tests hold the first two to the
+  (`lib/evidence-order.ts`) at every order a model was asked for, with `ORDER_SINCE` on what a model may no longer part, `NOT_MEASURED` (`lib/evidence.ts`) beside every position outside the six questions. Unit tests hold the first two to the
   recorded files. Erhan confirmed the wording: after a new measurement ask him, and never set a count of Claude beside one of another day.
 - The sheet is not the whole commentary. A sentence comes on it by a hit of the position's brief, by a passage that names
   both numbers of a pair, or by an entry in `approval_sheet.SECTION_SENTENCES`. To add one, append an entry (position,
@@ -630,6 +633,7 @@ changed ones (`NumberLookup.tsx`).
   without a printed page that needs it: a wrong reading must not look like two equal texts.
 - The first request after a start reads the PDFs of both editions (about 3 s each); what was read is kept by the file's SHA-256, a failed reading is not kept. That the files
   are there with their SHA-256 is checked on every request, those of the general change as well.
+- What is marked in a printed page is found by its words (`mark_text` in `analyst_api.py`); the signs that stand alone get their boxes afterwards and never decide a match.
 - The texts of the notice and of the general change are Erhan's (`lib/list-check.ts`, `GENERAL` in `list_check.py`). To change a word, ask him.
 
 ```bash

@@ -1,6 +1,6 @@
 import { AiContent } from "@/components/brand";
 import { ROUTE_LABELS, usd } from "@/lib/agent-search";
-import { ORDER_EVALUATION, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
+import { ORDER_EVALUATION, ORDER_SINCE, ORIGINS, type OrderFacts } from "@/lib/evidence-order";
 
 /**
  * The one line above a live answer: who ordered its sentences, with the way to the facts below it. It is one line high before the
@@ -59,6 +59,7 @@ export function OrderView({ facts }: { facts: OrderFacts | null }) {
           </p>
         ) : null}
         <p data-testid="order-evaluation">{ORDER_EVALUATION}</p>
+        <p data-testid="order-since">{ORDER_SINCE}</p>
         <p className="font-mono" data-testid="order-content" title={facts.content_sha256}>
           Inhalt SHA-256 {facts.content_sha256.slice(0, 16)}…
         </p>

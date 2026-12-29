@@ -82,6 +82,7 @@ The table lists every record that a page of this documentation refers to: first 
 | 2026-12-27 | [Does an instruction inside a BAG passage steer the product's models?](2026-12-27-planted-instructions.md) |
 | 2026-12-28 | [28. Dezember 2026 · Eine Seite zeigt, wie das KI-System arbeitet](2026-12-28-ai-engineering-console.md) |
 | 2026-12-28 | [gpt-6.3-astra judges the answers of December again](2026-12-28-judge-remeasure/README.md) |
+| 2026-12-29 | [29 December 2026 · Known faults repaired before the documentation is finished](2026-12-29-known-faults-repaired.md) |
 
 <!-- evidence-records:end -->
 

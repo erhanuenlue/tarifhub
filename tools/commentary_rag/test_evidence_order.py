@@ -137,6 +137,38 @@ def test_a_sentence_that_points_back_stays_behind_the_one_it_speaks_of(name, rol
     assert " ".join(whole).endswith(" ".join(i["text"] for i in group["items"]))
 
 
+def test_none_of_the_three_orders_the_author_compared_could_be_made_today():
+    """What the console says beside his verdicts (``ORDER_SINCE``): on 26 December the model could still part sentences that
+    point back to each other, and in each of his three comparisons it did. The verdicts stay as he gave them."""
+    page = CONSOLE.parents[2] / "docs" / "evidence" / "2026-12-26-model-order"
+    orders = json.loads((page / "orders.json").read_text(encoding="utf-8"))
+    compared = json.loads((page / "sides.json").read_text(encoding="utf-8"))["comparisons"]
+    parted = {}
+    for name, comparison in compared.items():
+        answer = recorded("real-" + comparison["answer"])
+        offered = {(g["position"], g["role"]): g["units"] for g in evidence_order.groups(answer)}
+        (cell,) = [c for c in orders["cells"] if (c["answer"], c["route"]) == (comparison["answer"], comparison["routes"][0])]
+        for block, elements in evidence_order._blocks(answer):
+            for role in {e.role for e in elements if e.kind == "commentary"}:
+                fixed = orders["fixed"][comparison["answer"]].get(f"{block}/{role}")
+                if fixed is None:
+                    continue  # one sentence alone
+                cards = [i for i, e in enumerate(elements) if e.kind == "commentary" and e.role == role and e.list_text is None]
+                sentence = dict(zip(cards, fixed, strict=True))
+                units = [[sentence[i] for i in unit] for unit in offered.get((block, role), [])]
+                kept = [z for z in fixed if z not in sum(units, [])]
+                order = cell["groups"][f"{block}/{role}"]
+                whole = all(any(order[i:i + len(unit)] == unit for i in range(len(order))) for unit in units)
+                if order[:len(kept)] != kept or not whole:
+                    parted.setdefault(name, set()).add(f"{block}/{role}")
+    assert parted == {
+        "K1": {"1368.00/vorgeschichte", "4700.00/vorgeschichte"},
+        "K2": {"4700.00/vorgeschichte"},
+        "K3": {"1368.00/grund", "1368.00/vorgeschichte"},
+    }
+    assert "Keine der drei Reihenfolgen entstünde heute so." in (CONSOLE / "evidence-order.ts").read_text(encoding="utf-8")
+
+
 def test_two_sentences_of_which_the_second_points_back_are_offered_to_no_model(tmp_path):
     """1779.00: «Da dieses Screening ...» speaks of the test in the sentence before it."""
     answer = recorded("changed-1779.00")
