@@ -89,7 +89,7 @@ The tests ask no model. So each page was used once in a browser with the real se
 - **«Modell ordnet» with Claude:** the answer moved by 0 pixels in every run. No sentence stood without the one it points back to. Two of the six runs repeat an earlier one, because the first look at the position came only after the order.
 - **The local model** gave no complete order. The page kept the fixed one and said so. In this run the answer moved, because the list above it came late: the fault in the table above. After the correction the first question after a start was asked again at both widths, without a model, and the answer stayed.
 - **The explained words, «Belege» and an original with «%»** open as described, at 4700.00 and 1368.00.
-- **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`.
+- **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`. Since the [follow-up](#follow-up-after-the-landing) it says it in German too.
 
 ## The review
 
@@ -101,10 +101,54 @@ The one recheck read these corrections alone and reported nine points, two of th
 are corrected with a test that failed before, and so are the six of the second class. **No reviewer has read these last corrections:** one recheck is all the review contract allows. The ninth point stays as it is. In a very tall window, where someone reads the list
 of the positions while the start of the answer is in the upper half, one of the two has to move by 32 pixels when the general change arrives, and it is the list.
 
+## Follow-up after the landing
+
+Added <<DATE>>. The corrections no reviewer had read were read and tried after the landing (commit `6925c886`), in a session of its own that had not written them. No fault of the highest class was found. Each of the six Python commits of that
+part was taken back once, and its tests failed. An index was built with the code before this change and opened with the code after it: the sealed document came out of no revision, a corrected one stayed readable. What that reading found,
+and the two points left open above, are repaired:
+
+| What was wrong | What holds now | Test |
+| --- | --- | --- |
+| When the general change arrived between the list and the answer, one of the two moved by 32 pixels: the ninth point above, and in a window of common height the answer. | The line has its place from the start, so neither moves. | `e2e/agent-search.spec.ts`: «neither the list nor the answer moves when the general change arrives between them» |
+| When the cost books refuse a run, the main page and the comparison page showed the service's English text. For a cut line in the books it was the message of the JSON reader. | They say the sentence of the product page. The API's terminal names the cause. | `test_model_step_limit.py`: `test_a_comparison_whose_books_cannot_be_written_…`, `test_a_comparison_whose_books_are_damaged_…` |
+| While another process held the books, a question waited ten seconds for each hold that was still to be given back, not once. | It waits once. | `test_model_step_limit.py`: `test_holds_that_wait_to_be_given_back_…` |
+| A run that ended without giving its hold back could stop another one that was reading the open holds just then. | It cannot. | `test_model_step_limit.py`: `test_a_run_that_ends_while_another_reads_the_open_holds_…` |
+
+### The training records
+
+[Issue #257](https://github.com/erhanuenlue/tarifhub/issues/257) names four causes of wrong labels in the code behind the training data of the LoRA experiment, and one rule for the next build. `tools/commentary_rag/extractor_records.py` is that build.
+It stands beside the one [data set V2](2026-12-23-z3-dataset-v2.md) and its predecessor were made with. The four scripts of that one, the split, the marks, the data sets, the adapters and every number stay as they are and can still be rebuilt.
+
+| What was wrong in the records | What the new build does |
+| --- | --- |
+| A sentence that runs over the end of a page ended at the page number. | It reads a commentary as one text, without the printed page numbers and the footnote links. |
+| Where the number of a heading stood on a line of its own, the sentence before it and the next section became one sentence. | Such a line begins a section, if its number goes on with the count. |
+| Only the German sheet of the list was compared, so a text changed in Italian alone counted as unchanged. | It compares all three sheets, and the record says in which languages the text changed. |
+| A new position was missed where the amendment document prints column heads before its code. | It knows these heads. |
+| A reason in the sentence became the label, also where it explains an earlier decision. | It looks at the date the statement names beside the reason. If that lies before the edition, the reason is set aside and marked for the author to judge. |
+| The counts read every sentence and looked at its role afterwards. | It drops the sections of the test families before it cuts a sentence. |
+
+`test_extractor_records.py` builds one invented edition with both builds and shows the wrong record beside the right one. On the 132 training and development rows the author judged by hand, counted by the build with the 53 documents of `inputs.json`:
+
+| | Rows wrong in the old build | Wrong in the new build |
+| --- | --- | --- |
+| Sentence joined over a page or a heading | 17, 18, 22, 23 | <<CUTS>> |
+| Kind of change | 98, 101, 130, 131, 132 | <<KINDS>> |
+| Reason that explains an earlier decision | 83, 93 | <<REASONS>> |
+
+<<COUNT>>
+
+On the commentary of 1 July 2026, which has no role in the split, all 178 records of the old build have the same labels in the new one. One of its sentences no longer ends with the footer of its page, and one sentence is there that the old build
+had taken for a table of contents, because it holds the word «Inhaltsverzeichnis».
+
+These records are no data set yet. Other cuts give other sentences, so they need a split version and marks of their own before anything is trained on them. No adapter was trained, and the result of the experiment does not change.
+
 ## Not repaired here
 
 The training data of the LoRA experiment were corrected by hand on 23 December, and the code still derives the old labels
 ([issue #257](https://github.com/erhanuenlue/tarifhub/issues/257)). This touches files a freeze holds and has no effect on the product. It gets a pull request of its own.
+
+Added <<DATE>>: that is this follow-up, and no frozen file changes ([the training records](#the-training-records)).
 
 ## Repeat
 
