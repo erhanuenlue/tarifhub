@@ -6,11 +6,16 @@ Previous: [TarifHub: documentation of the project work](../index.md) · [Content
 
 <!-- page-navigation-top:end -->
 
-The Change Analyst answers one kind of question about official documents: what changed at a position, and why. It does so with a pipeline of AI steps. Code cuts the official commentaries into passages, and a search model turns them into vectors. For a question on the main page, code picks the first passages; a language model reads them, decides whether to search further and writes a draft; code and other models check each statement of it.
+The Change Analyst answers one kind of question about official documents: what changed at a position, one entry of the Swiss list of laboratory analyses, and why. It does so with a pipeline of AI steps. Code cuts the official commentaries into passages, and a search model turns them into vectors. For a question on the main page, code picks the first passages; a language model reads them, decides whether to search further and writes a draft; code and other models check each statement of it.
 
-What each step was measured to do, each on its own path: the hybrid search of the product had all the evidence for 73 of 76 easy questions among its first five passages; the agent of the pilot, an earlier program without a page, solved 18 of 19 cases, as many as a fixed search with ten passages; of 71 statements that had passed every check of the comparison arm, 36 were fully supported in the author's reading; and one of four judge models, `gpt-6.2-astra`, agreed closely enough with him on whole answers (kappa 0.69, and 0.36 against a specialist), although it called none of five further answers wrong that he had rated wrong.
+What each step was measured to do, each on a path of its own:
 
-So a statement that passed the checks can still go further than its source. Most often the cited passage left open whether the sentence holds for the position asked about. The valid answer is therefore built by code, from official values and from sentences the author approved ([ADR-037](../adr/037-evidence-answer.md)).
+- **Search:** all the evidence among the first five passages for 73 of 76 easy test questions. This is the hybrid search of the product, not the choice of the first passages on the main page.
+- **Agent:** 18 of 19 test cases solved, as many as one fixed search with ten passages (the pilot, an earlier program on the command line).
+- **Draft:** 36 of 71 statements fully supported that had passed every check (the comparison arm, the path on which a model writes; the main page runs it too).
+- **Check:** on whole answers one of four judge models, `gpt-6.2-astra`, agreed closely enough with the author (kappa 0.69, where 0.6 was required; 0.36 against a specialist). He had rated five further answers wrong, and it called none of these five wrong; neither did `gpt-6.3-astra`, the version in use today.
+
+So a statement that passed the checks can still go further than its source. Most often the cited passage left open whether the sentence holds for the position asked about. The valid answer is therefore built by code, from official values and from sentences of the commentary that the author approved ([ADR-037](../adr/037-evidence-answer.md)).
 
 This chapter says what a user gets from it, which qualities drive the design and which goals the project work set itself. It also shows in which phases the work was done and where the topics of the module appear in it. Every later chapter builds on the words introduced here; [chapter 12](12-glossary.md) explains each of them.
 

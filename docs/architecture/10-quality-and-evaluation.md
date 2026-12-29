@@ -1009,7 +1009,7 @@ On 14 December 2026 a fixed rule chose the thresholds and the pair luna and astr
 
 Three sheets hold statements that a model wrote in live runs and that the author judged. The chart shows the first of them; the table holds all three, each row for its own sheet.
 
-![71 released statements, read against the original by the author on 19 December 2026: 36 were fully supported, 31 partly, 4 not. In three of six selections all 24 were fully supported, in the other three 12 of 47. In 33 of the 35 not fully supported a clear tie to the position asked about was missing. In a second reading of 18 of them, nine moved from partly to fully supported.](../diagrams/released-statements.svg)
+![71 released statements, read against the original by the author on 19 December 2026: 36 were fully supported, 31 partly, 4 not. In three of six selections all 24 were fully supported, in the other three 12 of 47. In 33 of the 35 not fully supported a clear tie to the position asked about was missing. In a second reading of 32 of the 71, nine moved from partly to fully supported.](../diagrams/released-statements.svg)
 
 *All 71 statements had passed the checks of the comparison arm, 35 were not fully supported. Sources: [the filled sheet, in German](../evidence/2026-12-18-pair-b/label-sheet-erhan.md) and [entry 14 of the ratings, in German](../evidence/human-ratings.md#14-71-freigegebene-aussagen-bogen-zu-paar-b-19-dezember-2026), 19 December 2026.*
 

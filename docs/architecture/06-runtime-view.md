@@ -8,9 +8,16 @@ Previous: [5. Building block view](05-building-block-view.md) · [Contents](../i
 
 This chapter follows the Change Analyst at work. It begins with the main page, where its AI steps run in front of the reader: code picks the first passages of the official commentary, a language model decides whether they are enough and searches again if they are not, the same model writes a draft, and code and other models check each statement of it.
 
-How well does each step do that? The search of the product had all the evidence for 73 of 76 easy questions among its first five passages. The agent of the pilot, an earlier program without a page, solved 18 of 19 cases, as many as a fixed search with ten passages. Of 71 statements that had passed every check of the comparison arm, 36 were fully supported in the author's reading. Of four judge models one, `gpt-6.2-astra`, agreed closely enough with him on whole answers (kappa 0.69, and 0.36 against a specialist); of five further answers that he rated wrong it called none wrong. [The steps at a glance](#the-steps-at-a-glance) gives each figure with its path.
+How well each step works was measured, but not on the main page itself. Each figure has its own path, and [the steps at a glance](#the-steps-at-a-glance) name it:
 
-Because of the other 35 of the 71 no draft is the valid answer. Most often the cited passage left open whether the sentence holds for the position asked about. So code builds the answer, from official values and from sentences the author approved ([ADR-037](../adr/037-evidence-answer.md)). The chapter then follows that answer on the product page, the model's answer on the comparison page, the limits of the search loops, the change brief under all of them, the import of an edition, and an evaluation run.
+- **Search:** the hybrid search of the product had all the evidence for 73 of 76 easy test questions among its first five passages. The first passages that code picks on the main page have no measurement.
+- **Agent:** in the pilot, an earlier program on the command line, it solved 18 of 19 test cases, as many as one fixed search with ten passages.
+- **Draft:** on the comparison arm, the path on which a model writes, 36 of 71 statements that had passed every check were fully supported in the author's reading. The main page runs this path.
+- **Check:** on whole answers one of four judge models, `gpt-6.2-astra`, agreed closely enough with the author (kappa 0.69, where 0.6 was required; 0.36 against a specialist). He had rated five further answers wrong, and it called none of these five wrong; neither did `gpt-6.3-astra`, the version in use today.
+
+Because of the other 35 of the 71 statements no draft is the valid answer. Most often the cited passage left open whether the sentence holds for the position asked about. So code builds the answer, from official values and from sentences of the commentary that the author approved ([ADR-037](../adr/037-evidence-answer.md)).
+
+The chapter then follows that answer on the product page and the model's answer on the comparison page. After them come the limits of the search loops, the change brief (the facts checked by code that both ways start from), the import of an edition, and an evaluation run.
 
 ## A question on the main page
 
