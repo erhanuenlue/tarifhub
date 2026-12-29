@@ -1,0 +1,242 @@
+[
+ {
+  "id": "k01",
+  "holds_for": "1006.00",
+  "support_in_passage": "als Verlaufskontrolle maximal einmal pro drei Monate verrechnet werden",
+  "code_class": "none"
+ },
+ {
+  "id": "k02",
+  "holds_for": "6243.55",
+  "support_in_passage": "auf präventive Indikationen ausgeweitet",
+  "code_class": "none"
+ },
+ {
+  "id": "k03",
+  "holds_for": "3188.00",
+  "support_in_passage": "bis zum 31. Dezember 2023 befristet ist",
+  "code_class": "completed"
+ },
+ {
+  "id": "k04",
+  "holds_for": "6605.64",
+  "support_in_passage": "Der Erfolg einer Transplantation hängt unter anderem vom Grad der Kompatibilität zwischen Spender/-in und Empfänger/-in ab",
+  "code_class": "completed"
+ },
+ {
+  "id": "k05",
+  "holds_for": "1314.00",
+  "support_in_passage": "wurde abgelehnt, da die Kriterien der Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit derzeit nicht erfüllt sind",
+  "code_class": "none"
+ },
+ {
+  "id": "k06",
+  "holds_for": "1368.00",
+  "support_in_passage": "Basierend auf den positiven Ergebnissen dieser Pilotphase wird die zeitliche Beschränkung aufgehoben",
+  "code_class": "none"
+ },
+ {
+  "id": "k07",
+  "holds_for": "1368.00",
+  "support_in_passage": "Als Übergangslösung bis zum Abschluss des Projekts transAL-2 wird der Tarif der Position 1368.00 auf 59.4 TP erhöht",
+  "code_class": "none"
+ },
+ {
+  "id": "k08",
+  "holds_for": "1619.00",
+  "support_in_passage": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP",
+  "code_class": "none"
+ },
+ {
+  "id": "k09",
+  "holds_for": "1779.00",
+  "support_in_passage": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen",
+  "code_class": "none"
+ },
+ {
+  "id": "k10",
+  "holds_for": "6203.56",
+  "support_in_passage": "erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten",
+  "code_class": "none"
+ },
+ {
+  "id": "k11",
+  "holds_for": "1563.00",
+  "support_in_passage": "ist die Vergütung der Position 1563.00 beschränkt auf Quantifizierungsmethoden von Methoxytyramin, die hochempfindlich",
+  "code_class": "cited"
+ },
+ {
+  "id": "k12",
+  "holds_for": "1562.00",
+  "support_in_passage": "ist veraltet",
+  "code_class": "cited"
+ },
+ {
+  "id": "k13",
+  "holds_for": "1530.00",
+  "support_in_passage": "können sie neu die Positionen 1530.00 und 1531.00 zu Lasten der OKP abrechnen",
+  "code_class": "cited"
+ },
+ {
+  "id": "k14",
+  "holds_for": "6605.64",
+  "support_in_passage": "max. 9 bei niedriger bis mittlerer Auflösung bzw. 14 bei hoher Auflösung",
+  "code_class": "cited"
+ },
+ {
+  "id": "k15",
+  "holds_for": "1649.00",
+  "support_in_passage": "Die Vergütung der automatisierten Methode wird auf die Praxislaboratorien der Ärztinnen und Ärzte mit dem Weiterbildungstitel Hämatologie und medizinische Onkologie erweitert",
+  "code_class": "cited"
+ },
+ {
+  "id": "k16",
+  "holds_for": "1619.00",
+  "support_in_passage": "im Praxislaboratorium zulasten der OKP abgelehnt",
+  "code_class": "cited"
+ },
+ {
+  "id": "k17",
+  "holds_for": "3489.00",
+  "support_in_passage": "liefert innert 24-48h Resultate",
+  "code_class": "cited"
+ },
+ {
+  "id": "k18",
+  "holds_for": "6604.50",
+  "support_in_passage": "wird an die diesbezügliche Regelung der anderen genetischen Positionen der AL angeglichen",
+  "code_class": "completed"
+ },
+ {
+  "id": "k19",
+  "holds_for": "1779.00",
+  "support_in_passage": "ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt",
+  "code_class": "cited"
+ },
+ {
+  "id": "k20",
+  "holds_for": "1006.00",
+  "support_in_passage": "Vitamin D 1006.00 20",
+  "code_class": "cited"
+ },
+ {
+  "id": "k21",
+  "holds_for": "3186.10",
+  "support_in_passage": "Da der Aufwand für den Nachweis eines Erregers innerhalb eines Multiplex-Ansatzes geringer ist",
+  "code_class": "cited"
+ },
+ {
+  "id": "k22",
+  "holds_for": "1774.00",
+  "support_in_passage": "diese Limitation ab dem 1. Juli 2022 aufzuheben",
+  "code_class": "cited"
+ },
+ {
+  "id": "k23",
+  "holds_for": "1742.00",
+  "support_in_passage": "ohne Tarifänderung aktualisiert",
+  "code_class": "cited"
+ },
+ {
+  "id": "k24",
+  "holds_for": "1901.30",
+  "support_in_passage": "Interpretationsspielraum bieten",
+  "code_class": "cited"
+ },
+ {
+  "id": "k25",
+  "holds_for": "3147.00",
+  "support_in_passage": "an die neue Struktur der Analysenliste",
+  "code_class": "cited"
+ },
+ {
+  "id": "k26",
+  "holds_for": "3566.00",
+  "support_in_passage": "ersetzt die bakterielle Kultur nicht, sondern sie ergänzt diese",
+  "code_class": "completed"
+ },
+ {
+  "id": "k27",
+  "holds_for": "6605.64",
+  "support_in_passage": "befristet bis zum 30. Juni 2023 in die AL aufgenommen",
+  "code_class": "cited"
+ },
+ {
+  "id": "k28",
+  "holds_for": "1420.00",
+  "support_in_passage": "ersetzt tendenziell die serologische HLA-Typisierung",
+  "code_class": "cited"
+ },
+ {
+  "id": "k29",
+  "holds_for": "1314.00",
+  "support_in_passage": "können nicht methodenübergreifend verglichen werden",
+  "code_class": "designation"
+ },
+ {
+  "id": "k30",
+  "holds_for": "6241.60",
+  "support_in_passage": "wird neu erweitert auf zielgerichtete medikamentöse Therapien",
+  "code_class": "completed"
+ },
+ {
+  "id": "k31",
+  "holds_for": "1368.00",
+  "support_in_passage": "können vorbeugende Massnahmen sowie Therapien früher gestartet werden",
+  "code_class": "cited"
+ },
+ {
+  "id": "k32",
+  "holds_for": "1690.00",
+  "support_in_passage": "orthographisch nicht korrekt",
+  "code_class": "cited"
+ },
+ {
+  "id": "k33",
+  "holds_for": "1619.00",
+  "support_in_passage": "keine Vorteile gegenüber der ausführlich untersuchten",
+  "code_class": "completed"
+ },
+ {
+  "id": "k34",
+  "holds_for": "1583.01",
+  "support_in_passage": "von 69 auf 74 Jahre anzuheben",
+  "code_class": "cited"
+ },
+ {
+  "id": "k35",
+  "holds_for": "3489.00",
+  "support_in_passage": "die jeweils andere Analysentechnik auf derselben Probe",
+  "code_class": "cited"
+ },
+ {
+  "id": "k36",
+  "holds_for": "3418.00",
+  "support_in_passage": "bei einem positiven Resultat die Position 3418.00",
+  "code_class": "cited"
+ },
+ {
+  "id": "k37",
+  "holds_for": "1653.00",
+  "support_in_passage": "seit 01.02.2026 gültige Version aktualisiert",
+  "code_class": "cited"
+ },
+ {
+  "id": "k38",
+  "holds_for": "6230.60",
+  "support_in_passage": "strengere Dokumentationspflichten",
+  "code_class": "completed"
+ },
+ {
+  "id": "k39",
+  "holds_for": "1749.00",
+  "support_in_passage": "am stärksten von der fortgeschrittenen Automatisation",
+  "code_class": "completed"
+ },
+ {
+  "id": "k40",
+  "holds_for": "6500.53",
+  "support_in_passage": "das Wort «und» zweimal",
+  "code_class": "cited"
+ }
+]
