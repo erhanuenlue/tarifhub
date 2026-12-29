@@ -260,13 +260,15 @@ def readings(protocol: Mapping) -> list[dict]:
     return out
 
 
-def named_answers(held: Mapping) -> dict[str, dict]:
-    """The accepted main answers to the questions that name a position; refused while one is open."""
+def named_answers(held: Mapping, *, every: bool = True) -> dict[str, dict]:
+    """The accepted main answers to the questions that name a position; refused while one of the 161
+    is open, unless those that are there will do."""
 
     named = {c["id"] for c in held["cases"] if c["position"]}
     wanted = [w for w in zm.asked(held) if w.question_id.startswith("main-") and zm._ranked_as(w) in named]
     ledgers = {g: zm.Ledger(f"answers-{g}.jsonl").rows for g in (zm.CLAUDE, zm.LOCAL)}
-    zm.ready_for_the_sheet(ledgers, zm.asked(held), zm._supplied(zm.asked(held)))
+    if every:
+        zm.ready_for_the_sheet(ledgers, zm.asked(held), zm._supplied(zm.asked(held)))
     return zm.written(ledgers, wanted, zm._supplied(wanted))
 
 
@@ -317,7 +319,7 @@ def _check(_args: argparse.Namespace) -> None:
     import second_check  # noqa: PLC0415
 
     held, kept = zm.cases(), zm.ranking()
-    answers = named_answers(held)
+    answers = named_answers(held, every=False)  # the others follow with the next call
     wanted = [w for w in zm.asked(held) if w.question_id in answers]
     position = {f"main-{c['id']}": c["position"] for c in held["cases"]}
     done = zm.Ledger("main-checks.jsonl")
