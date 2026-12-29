@@ -16,7 +16,7 @@ import {
   roleQuotes,
   ROLE_TITLES,
 } from "@/lib/analyst";
-import { judgedText } from "@/lib/section-reader";
+import { judgedText, type Mark, MARK_TEXTS, reasonMark } from "@/lib/section-reader";
 
 import { ReasonBadge } from "./ComparisonOverview";
 
@@ -33,7 +33,7 @@ import { ReasonBadge } from "./ComparisonOverview";
  * a button that opens it in the hash-checked original. How a change is linked (the section names
  * the position or its designation, the change's content, or the sentence before) is shown.
  * `judged` is the API's answer for the whole stored comparison: only beside the reading Erhan judged
- * does the header say how many of its reasons he confirmed.
+ * does the header say how many of its reasons he confirmed, and each judged sentence what he found.
  */
 export function ReasonPanel({
   position,
@@ -64,7 +64,7 @@ export function ReasonPanel({
         </div>
         {reason.changes.length === 0 ? <p className="text-sm">Für diese Position ist keine Änderung gruppiert worden.</p> : null}
         {reason.changes.map((change) => (
-          <Change key={change.gid} change={change} position={position} onOpen={onOpen} />
+          <Change key={change.gid} change={change} position={position} judged={judged} onOpen={onOpen} />
         ))}
       </AiContent>
     </section>
@@ -77,10 +77,12 @@ const EXPLAINED = new Set(["documented", "described"]);
 function Change({
   change,
   position,
+  judged,
   onOpen,
 }: {
   change: ChangeReason;
   position: string;
+  judged?: boolean;
   onOpen: (anchor: Anchor) => void;
 }) {
   const link = linkLabel(change.linked_by, change.matched);
@@ -103,7 +105,8 @@ function Change({
       ) : null}
       {REASON_ROLES.map((role) => {
         const quotes = roleQuotes(change, role);
-        return quotes.length ? <Quotes key={role} role={role} quotes={quotes} position={position} onOpen={onOpen} /> : null;
+        const mark = (q: ReasonQuote) => (role === "reasons" ? reasonMark(judged, position, q) : undefined);
+        return quotes.length ? <Quotes key={role} role={role} quotes={quotes} mark={mark} position={position} onOpen={onOpen} /> : null;
       })}
       {EXPLAINED.has(change.status) && dropped.length ? (
         <p className="text-xs" data-testid="reason-dropped">
@@ -114,14 +117,27 @@ function Change({
   );
 }
 
+/** The author's finding beside a judged sentence; the words carry it, the colour only repeats it. */
+function JudgedMark({ mark }: { mark?: Mark }) {
+  if (!mark) return null;
+  const tone = mark === "confirmed" ? "bg-success/10 text-success" : "bg-warning/10 text-warning";
+  return (
+    <p className={"rounded-md px-3 py-1 text-xs font-medium " + tone} data-testid="reason-mark" data-mark={mark}>
+      {MARK_TEXTS[mark]}
+    </p>
+  );
+}
+
 function Quotes({
   role,
   quotes,
+  mark,
   position,
   onOpen,
 }: {
   role: ReasonRole;
   quotes: ReasonQuote[];
+  mark: (quote: ReasonQuote) => Mark | undefined;
   position: string;
   onOpen: (anchor: Anchor) => void;
 }) {
@@ -132,6 +148,7 @@ function Quotes({
         {quotes.map((q) => (
           <li key={q.section + q.sid} className="space-y-1" data-testid="reason-quote">
             <blockquote className="rounded-md border-l-4 border-line bg-card px-3 py-2 text-sm text-body">{q.text}</blockquote>
+            <JudgedMark mark={mark(q)} />
             <p className="flex flex-wrap items-center gap-2 text-xs">
               {q.rule ? <span data-testid="quote-rule">Regel: {q.rule}</span> : null}
               <span>
