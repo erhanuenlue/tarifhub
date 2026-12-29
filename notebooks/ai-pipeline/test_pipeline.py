@@ -542,6 +542,12 @@ def test_the_stored_outputs_and_the_notebook_come_from_this_code(tmp_path, monke
     assert claude.pop() in outputs
 
 
+def _without_the_moment(label: dict[str, str]) -> dict[str, str]:
+    """A label without its time, system and run ID, which are those of the process that made it."""
+    moment = r"\d\d\.\d\d\.\d{4}, \d\d:\d\d Uhr \(UTC[+-]\d\d:\d\d\) · [^·<\n]+?(?= · )"
+    return {kind: re.sub(r"Lauf-ID: [\w-]+", "Lauf-ID", re.sub(moment, "Zeit · System", text)) for kind, text in label.items()}
+
+
 def test_the_notebook_shows_exactly_what_this_code_makes_of_the_stored_steps(monkeypatch):
     """Every label, table, text and picture, byte for byte, in the state of the author's kernel."""
     import IPython.display  # noqa: PLC0415
@@ -558,7 +564,7 @@ def test_the_notebook_shows_exactly_what_this_code_makes_of_the_stored_steps(mon
             p.STATE.results[step[1]].show()
         elif cell["id"] == "zwei-laeufe":
             p.show_two_runs()
-            del made[0], saved[0]  # its label holds the time of that moment
+            made[0], saved[0] = _without_the_moment(made[0]), _without_the_moment(saved[0])
         else:  # the start and the end say what this very process sees
             assert not any("text/html" in s for s in saved), cell["id"]
             continue

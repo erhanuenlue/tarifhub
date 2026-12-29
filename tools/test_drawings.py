@@ -5,15 +5,20 @@ uv run --python 3.12 --no-project --with-requirements tools/drawings/requirement
 
 import base64
 import json
+import re
 import sys
 import unittest
 from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "drawings"))
+import decision
 import draw
+import equal
 import evidence
+import index
 import judges
+import measure
 
 RUN = f"{evidence.RUNS}/V02.json"
 AGAIN = "docs/evidence/2026-12-28-judge-remeasure/results.json"
@@ -87,6 +92,51 @@ class Drawings(unittest.TestCase):
         fig = judges.build()
         fig.b = [line for line in fig.b if "0.83, 0.69, 0.69" not in line]
         self.assertTrue(any(fault.startswith("not in the drawing") for fault in evidence.judges(judges).faults(fig)))
+
+    def test_two_figures_that_change_places_are_a_fault(self):
+        for rel, one, two in (
+            (f"{draw.DOCS}/released-statements.svg", "36", "31"),  # the legend
+            (f"{draw.DOCS}/pdf-to-vector.svg", "8", "6"),  # page_count and page in the rows of the tables
+            (f"{draw.DOCS}/ai-pipeline.svg", "21.6", "16.6"),  # the old and the new value of a position
+            (f"{draw.DOCS}/agent-equal-passages.svg", "109 of 114", "112 of 114"),  # two rows under the plot
+        ):
+            with self.subTest(rel):
+                script, build = draw.DRAWINGS[rel]
+                fig = build()
+                other = {f">{one}</text>": f">{two}</text>", f">{two}</text>": f">{one}</text>"}
+                fig.b, before = [re.sub("|".join(map(re.escape, other)), lambda m, to=other: to[m[0]], x) for x in fig.b], fig.b
+                self.assertNotEqual(fig.b, before)
+                self.assertNotEqual(evidence.FACTS[Path(rel).stem](script).faults(fig), [])
+
+    def test_a_line_that_leaves_a_quotation_is_a_fault(self):
+        fig = index.build(index.EN)
+        fig.b = [line for line in fig.b if index.QUOTE[5] not in line]
+        self.assertNotEqual(evidence.index(index).faults(fig), [])
+
+    def test_a_judge_under_another_models_name_is_a_fault(self):
+        (first, second, *others) = judges.ROWS
+        swapped = ((first[0], second[1], *first[2:]), (second[0], first[1], *second[2:]), *others)
+        with mock.patch.object(judges, "ROWS", swapped):
+            self.assertNotEqual(faults("judge-models"), [])
+
+    def test_a_curve_that_is_not_the_counted_one_is_a_fault(self):
+        x, day, curve, *rest = equal.P[0]
+        other = ((x, day, [curve[0], curve[0], *curve[2:]], *rest), *equal.P[1:])
+        with mock.patch.object(equal, "P", other):
+            self.assertNotEqual(faults("agent-equal-passages"), [])
+
+    def test_a_selection_under_the_wrong_heading_is_a_fault(self):
+        rows = list(measure.ROWS)
+        rows[2], rows[3] = rows[3], rows[2]
+        with mock.patch.object(measure, "ROWS", rows):
+            self.assertNotEqual(faults("released-statements"), [])
+
+    def test_a_missing_mark_of_a_statement_or_a_passage_is_a_fault(self):
+        for kind, mark in (("a statement", "<circle "), ("a passage", 'stroke-width="3"')):
+            with self.subTest(kind):
+                fig = decision.build()
+                del fig.b[max(i for i, line in enumerate(fig.b) if mark in line)]
+                self.assertNotEqual(evidence.decision(decision).faults(fig), [])
 
     def test_the_judges_without_the_second_rating_name_no_second_person(self):
         fig = judges.build(second=False)
