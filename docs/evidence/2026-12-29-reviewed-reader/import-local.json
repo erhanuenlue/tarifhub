@@ -1,0 +1,104 @@
+{
+ "schema": "one-import/1",
+ "edition": "2026-07-01",
+ "status": "done",
+ "seconds": 57.3,
+ "steps": {
+  "tariffs": {
+   "status": "done",
+   "seconds": 0.8,
+   "counts": {
+    "records_added": 1280
+   }
+  },
+  "comparison": {
+   "status": "done",
+   "seconds": 1.2,
+   "counts": {
+    "from": "2026-01-01",
+    "to": "2026-07-01",
+    "counts": {
+     "added": 1,
+     "removed": 0,
+     "changed": 12,
+     "unchanged": 1267
+    },
+    "text_counts": {
+     "positions_compared": 1279,
+     "positions_with_text_changes": 161,
+     "positions_in_changed": 0,
+     "cells_changed": 174
+    },
+    "text_coverage": "complete",
+    "affected": 174,
+    "text_only": 161
+   }
+  },
+  "index": {
+   "status": "done",
+   "seconds": 4.2,
+   "counts": {
+    "published": true,
+    "revision": 1,
+    "embedded": 42,
+    "documents": [
+     {
+      "action": "added",
+      "edition": "2026-01-01",
+      "role": "kommentar",
+      "passages": 12
+     },
+     {
+      "action": "added",
+      "edition": "2026-07-01",
+      "role": "kommentar",
+      "passages": 31
+     }
+    ],
+    "not_indexed": 6
+   }
+  },
+  "briefs": {
+   "status": "done",
+   "seconds": 10.1,
+   "counts": {
+    "positions": 174
+   }
+  },
+  "reading": {
+   "status": "done",
+   "seconds": 31.3,
+   "counts": {
+    "sections": 10,
+    "cache_hits": 0,
+    "model_calls": 10,
+    "failed": [],
+    "footnotes": 4,
+    "groups": 24
+   }
+  },
+  "reasons": {
+   "status": "done",
+   "seconds": 0.2,
+   "counts": {
+    "briefs_written": 174,
+    "documented": 160,
+    "described": 12,
+    "not_found": 1,
+    "mixed": 1
+   }
+  }
+ },
+ "model_calls": 10,
+ "reader_cost_usd": null,
+ "error": null,
+ "comparison_key": "c0df10eba5501262df47c730f049c6c635e1afc8eda8bfc49eaefbd3a72c0fb6",
+ "from_this_import": true,
+ "reading_judged": true,
+ "reader": null,
+ "model": "ollama/qwen3:4b-instruct-2507-q4_K_M",
+ "readings": 10,
+ "unread": [],
+ "tokens_in": 22861,
+ "tokens_out": 666
+}
