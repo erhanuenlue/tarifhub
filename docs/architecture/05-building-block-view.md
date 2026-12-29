@@ -200,7 +200,7 @@ What a model decided or wrote stands on a marked surface of its own, apart from 
 
 ### Stored runs of 20 December 2026
 
-Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date. The main page opens one of them, V02, for the pair 4700.00 and 1368.00. There the run comes from its file as everywhere, and the answer beside it is built anew by code, from the store ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
+Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date. The main page opens one of them, V02, for the pair 4700.00 and 1368.00. There the run comes from its file as everywhere; when a comparison is stored, code builds the answer beside it anew ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
 
 - `stored_runs.py` serves the runs and says when one is not shown, for example because a sentence in it is no longer approved as on that day.
 - `stored_shape.py` holds the form that the answers had on that day, so a later change of the product cannot alter them.
