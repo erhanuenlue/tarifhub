@@ -23,8 +23,24 @@ E5_LIMIT = 512  # tokens; e5 cuts off the rest without a word
 MONTHS = ("Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember")
 
 
+HELD: dict[Path, bytes] = {}  # during the measuring run: the bytes run.py has checked
+
+
+def read(path: Path) -> bytes:
+    """A file from the disk; during the measuring run only what run.py has read and checked, never the disk."""
+    if not HELD:
+        return path.read_bytes()
+    if path not in HELD:
+        raise SystemExit(f"refused: {path.name} is read but not frozen")
+    return HELD[path]
+
+
+def there(path: Path) -> bool:
+    return path in HELD if HELD else path.exists()
+
+
 def load(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(read(path))
 
 
 def save(path: Path, body) -> None:
@@ -32,7 +48,7 @@ def save(path: Path, body) -> None:
 
 
 def sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(read(path)).hexdigest()
 
 
 def day(edition: str) -> str:

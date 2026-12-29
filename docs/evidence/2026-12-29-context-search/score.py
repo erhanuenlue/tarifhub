@@ -12,25 +12,26 @@ import hashlib
 import json
 import statistics
 import sys
+import types
 from fractions import Fraction
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
-EXPERIMENT = ROOT / "experiments/context-search"
-sys.path.insert(0, str(EXPERIMENT))
+WILCOXON, PLACES = "experiments/context-search/wilcoxon.py", "experiments/context-search/data/places.json"
+COUNTED_WITH = ("docs/evidence/2026-12-29-context-search/score.py", WILCOXON, PLACES)  # what decides a number after the run
+if missing := [name for name in COUNTED_WITH if not (ROOT / name).is_file()]:
+    raise SystemExit(f"refused: missing, and nothing works without it: {', '.join(missing)}")
+READ = {name: (ROOT / name).read_bytes() for name in COUNTED_WITH}  # read once: compared with rule.md and computed from
 
-from wilcoxon import CAP, wilcoxon  # noqa: E402
+_test = types.ModuleType("wilcoxon")
+exec(compile(READ[WILCOXON], WILCOXON, "exec"), _test.__dict__)  # from these bytes, not from a stored .pyc
+CAP, wilcoxon = _test.CAP, _test.wilcoxon
 
 LEVEL = Fraction(5, 100)
 FEWEST = 30  # with fewer questions nothing is tested
 KINDS = ("alltag", "abgelehnt", "zeit", "verlauf")
 MEASURED = ("T", "U", "K")
-COUNTED_WITH = (  # what decides a number after the run; rule.md holds their SHA-256
-    "docs/evidence/2026-12-29-context-search/score.py",
-    "experiments/context-search/wilcoxon.py",
-    "experiments/context-search/data/places.json",
-)
 
 
 # --- one question ------------------------------------------------------------------------------------------
@@ -169,19 +170,18 @@ def score(rankings: dict, export: dict, places: dict) -> dict:
     }
 
 
-def changed(rule: str, root: Path = ROOT) -> list[str]:
+def changed(rule: str) -> list[str]:
     """The files of this count that are not as rule.md froze them."""
     frozen = rule.splitlines()
-    return [name for name in COUNTED_WITH if f"{hashlib.sha256((root / name).read_bytes()).hexdigest()}  {name}" not in frozen]
+    return [name for name, data in READ.items() if f"{hashlib.sha256(data).hexdigest()}  {name}" not in frozen]
 
 
 def main(write: bool) -> None:
-    files = {"export": HERE / "export.json", "places": EXPERIMENT / "data/places.json", "rule": HERE / "rule.md"}
-    raw = {name: file.read_bytes() for name, file in files.items()}
+    raw = {"export": (HERE / "export.json").read_bytes(), "places": READ[PLACES], "rule": (HERE / "rule.md").read_bytes()}
     rankings = json.loads((HERE / "rankings.json").read_text(encoding="utf-8"))
     for name, data in raw.items():
         if hashlib.sha256(data).hexdigest() != rankings["inputs_sha256"][name]:
-            raise SystemExit(f"refused: the rankings belong to another {files[name].name}")
+            raise SystemExit(f"refused: the rankings belong to another {name}")
     if other := changed(raw["rule"].decode()):
         raise SystemExit(f"refused: not as rule.md froze it: {', '.join(other)}")
     results = score(rankings, json.loads(raw["export"]), json.loads(raw["places"]))

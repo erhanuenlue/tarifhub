@@ -78,6 +78,8 @@ Described arms get counts and no test.
 
 ## The run
 
+The runner reads every file of the list below once and computes only from the bytes whose SHA-256 it has compared. The files of multilingual-e5 (`e5/` in the list, they lie in the cache of the computer and not in Git) it compares directly before the library loads them. Before anything is stored it compares all of them once more, and the commit and the working tree with those at the start; if one differs, nothing is stored.
+
 It runs once and stores the full ranking of every arm and question. No run is repeated for a nicer number. If a defect forces a second run, the first is kept and the change is named. `score.py` computes every number from the stored rankings, the export and `places.json`, without a model; it refuses if the export, `places.json`, `wilcoxon.py`, this file or itself is not what the run and the list below name.
 
 ## What is frozen
@@ -93,17 +95,27 @@ multilingual-e5-large at revision `3d7cfbdacd47fdda877c5cd8a79fbcc4f2a574f3`; th
 3900b0bdee1ecd74fbb02c23fbf65727b54e6cdfdbd3433b01fa9fcc062f3a5c  experiments/context-search/data/choice.json
 c88d80b58d8d2ba2dcd4fcc40516fa9ab5ef4c8fbe011b2e5f066ebfbbb9ce09  experiments/context-search/data/line-instruction.txt
 1e487105564441e1668e426ad03b257bf7d37596a63dc5a5eeffdbab66d40a41  experiments/context-search/data/published-instruction.txt
-fa5734abac662f816658f0d5d05923a6d562f67a7742e41a95a802edf8c0b8f0  experiments/context-search/common.py
-4a13b6f71f2e333d215d49c80aed1baa6876d0b0ceda087c574bd5ca298bfae5  experiments/context-search/arms.py
+43d3f9d05d56cf0e3ef57112e9b07d8d718d148a4773d7c6b6ad57a5ac412009  experiments/context-search/common.py
+99900d084252121b3cc8f0b6c3ac2ce9dd682303fb82df4ef86174ceda29318f  experiments/context-search/arms.py
 898a00bc08188b96f06f4e7f509fe3012a40da85d8ac008db49237f1e052165d  experiments/context-search/lines.py
-e92615a490bf30765098a2f89bef32a774bf439df809439f0f3e76d5adfb5dad  experiments/context-search/run.py
+4d0aecfec39f40f917bceffaab7d39faf99992bab6380ad0cbac97fffbf63f8a  experiments/context-search/run.py
 45eeb3ec89967e303909b846acc0332b71de96c7c9430aaa0aefe04ccdd23c86  experiments/context-search/wilcoxon.py
-fb351b52f30b3d280a963e7c3e02ce67a70dc747d52fd510716e73bbd0f84a4f  docs/evidence/2026-12-29-context-search/score.py
+3c4b02e2fe1b521a51fcdc2fa155f56ed8a0d9ed661858954b399c941ad5e236  docs/evidence/2026-12-29-context-search/score.py
 7803c83d4f0a3a9e4bcdb94450587878b64d715fd6d77e8176fc50b9f3cf0d5a  tools/commentary_rag/retrieval.py
 2eee3d471606a7a685b6191ce2f209bc372a7db59152d0ad38f9a33482d9430c  tools/commentary_rag/run_eval.py
 2feff87ab40a2f8b6da60596c116a8e93a0fb2d06984ebdc26b427687ceb2fa3  services/ingestion/src/tarifhub_ingest/embeddings/embedder.py
 4fd451e9ad84122e95cf3ae2fa3d6db967184f5aa5498336848591b1682bec0a  experiments/context-search/data/lines-local.json
 e7d2d356a71979e08582a44119520b3f9eb3d15f21914474a85be55bd32203ca  experiments/context-search/data/lines-ours.json
 3413e6687526fae9f7508cf1c59fa407843063dcacd2815b126a3c96861601d7  experiments/context-search/data/lines-published.json
+56c469dba9e31869bb7dfceb9b3d76ac06549d1ba869509d8eb4e8aeb31d62d1  e5/1_Pooling/config.json
+7d7af14813a22388e183b0ac3276e13887c7eb644d0a13af7c6252217066e43f  e5/README.md
+e42d98d0c211928d788467aa951000391017f647c76ca8ce2ef6dd8d0c9ce5ca  e5/config.json
+020afdebf2762b29fcaf286629a96c3b3b65af241f6a08226b1cfee60a21def6  e5/model.safetensors
+c6e29747481e8b5dd2b58401966aeac910de39092f90cda9a704b1545f902b04  e5/modules.json
+948201d8329907aae938fa62f9ceeed53f5694dacc2b87b9f3b78b37ee986529  e5/sentence_bert_config.json
+cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865  e5/sentencepiece.bpe.model
+06e405a36dfe4b9604f484f6a1e619af1a7f7d09e34a8555eb0b77b66318067f  e5/special_tokens_map.json
+62c24cdc13d4c9952d63718d6c9fa4c287974249e16b7ade6d5a85e7bbb75626  e5/tokenizer.json
+efb5c0d09722e5fe59a462cd2a9976ee216d55b037597d997cd3fe833216da15  e5/tokenizer_config.json
 ```
 <!-- /frozen files -->

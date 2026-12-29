@@ -38,7 +38,7 @@ Only one step ever needs a key: writing the lines (`lines.py ours` and `lines.py
 | `lines.py` | asks for the lines, one request after the other; code checks each one |
 | `arms.py` | the arms: the same passages and the product's own ranking, another text in front |
 | `prepare.py` | once before the freeze: today's arm against the stored rankings of 25 December 2026, and the choice between the two instructions |
-| `run.py` | the measuring run; it refuses if anything differs from `rule.md` |
+| `run.py` | the measuring run; it refuses if anything differs from `rule.md`, and asks the GitHub API (`gh`) whether the freeze commit is in this repository |
 | `wilcoxon.py` | the exact test, standard library only |
 | `page/`, `page_data.py`, `serve.py` | the page, its stored data and its small server |
 | `tests/` | offline: no key, no network, no model |

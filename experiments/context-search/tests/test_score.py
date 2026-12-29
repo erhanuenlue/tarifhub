@@ -2,6 +2,8 @@
 
 import copy
 import json
+import os
+import py_compile
 import shutil
 import subprocess
 import sys
@@ -132,15 +134,44 @@ def test_the_exact_test_on_small_cases_by_hand():
     assert float(wilcoxon([1, 1, 1, 1, 1, 1])[0]) == 0.03125  # ties: 2 of 64
 
 
-def test_a_changed_script_of_the_count_is_named(tmp_path):
-    rule = (score.HERE / "rule.md").read_text(encoding="utf-8")
-    for name in score.COUNTED_WITH:
+@pytest.fixture
+def folder(tmp_path):
+    """The files of the count in a folder of their own."""
+    for name in (*score.COUNTED_WITH, "docs/evidence/2026-12-29-context-search/rule.md"):
         (tmp_path / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(score.ROOT / name, tmp_path / name)
-    assert score.changed(rule, tmp_path) == []
-    cap = tmp_path / "experiments/context-search/wilcoxon.py"
+    return tmp_path
+
+
+def ask(folder, code):
+    """The count of that folder as a program of its own."""
+    start = "import sys; sys.path.insert(0, 'docs/evidence/2026-12-29-context-search'); import score; " + code
+    return subprocess.run([sys.executable, "-c", start], cwd=folder, capture_output=True, text=True, check=False)
+
+
+def test_a_changed_script_of_the_count_is_named(folder):
+    named = "print(score.changed((score.HERE / 'rule.md').read_text(encoding='utf-8')))"
+    assert ask(folder, named).stdout.strip() == "[]"
+    cap = folder / score.WILCOXON
     cap.write_text(cap.read_text(encoding="utf-8").replace("CAP = 30", "CAP = 25"), encoding="utf-8")
-    assert score.changed(rule, tmp_path) == ["experiments/context-search/wilcoxon.py"]
+    assert ask(folder, named).stdout.strip() == f"['{score.WILCOXON}']"
+
+
+def test_the_count_runs_what_it_has_read_and_no_stored_compiled_file(folder):
+    cap = folder / score.WILCOXON
+    true, when = cap.read_text(encoding="utf-8"), cap.stat().st_mtime
+    cap.write_text(true.replace("CAP = 30", "CAP = 25"), encoding="utf-8")
+    os.utime(cap, (when, when))
+    py_compile.compile(str(cap))
+    cap.write_text(true, encoding="utf-8")
+    os.utime(cap, (when, when))
+    assert ask(folder, "print(score.CAP)").stdout.strip() == "30"
+
+
+@pytest.mark.parametrize("name", [score.WILCOXON, score.PLACES])
+def test_a_missing_file_of_the_count_is_named_in_one_sentence(folder, name):
+    (folder / name).unlink()
+    assert ask(folder, "").stderr == f"refused: missing, and nothing works without it: {name}\n"
 
 
 def test_the_file_belongs_to_its_export(tmp_path, monkeypatch):
@@ -148,7 +179,7 @@ def test_the_file_belongs_to_its_export(tmp_path, monkeypatch):
     for name in ("export.json", "rule.md"):
         (tmp_path / name).write_text("{}", encoding="utf-8")
     (tmp_path / "rankings.json").write_text(json.dumps({"inputs_sha256": {"export": "0", "places": "0", "rule": "0"}}), encoding="utf-8")
-    with pytest.raises(SystemExit, match=r"another export\.json"):
+    with pytest.raises(SystemExit, match="another export"):
         score.main(write=False)
 
 

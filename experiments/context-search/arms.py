@@ -12,7 +12,7 @@ import re
 import sys
 from dataclasses import dataclass
 
-from common import DATA, E5_LIMIT, EMBEDDER, EMBEDDER_REVISION, MONTHS, PRODUCT, load, passages
+from common import DATA, E5_LIMIT, EMBEDDER, EMBEDDER_REVISION, MONTHS, PRODUCT, load, passages, there
 
 sys.path.insert(0, str(PRODUCT))
 
@@ -45,7 +45,7 @@ class Text:
 
 def present() -> list[str]:
     """The arms whose text exists: without lines of the local model there is no arm K-local."""
-    return [arm for arm, (front, _, _) in ARMS.items() if front != "local line" or (DATA / "lines-local.json").exists()]
+    return [arm for arm, (front, _, _) in ARMS.items() if front != "local line" or there(DATA / "lines-local.json")]
 
 
 def lines(name: str) -> dict[str, str]:
