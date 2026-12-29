@@ -55,6 +55,8 @@ Until 2026-12-19 the status read: Proposed, evaluated once. The bounds, the book
 
 *2026-12-27: this ADR describes the loop of the comparison arm. The answer on the product page `/change-analyst` is built by code; [ADR-037](037-evidence-answer.md) records that decision.*
 
+*2026-12-29: a framework with two agents was tried beside the product. In [`experiments/reason-review`](../../experiments/reason-review/README.md) a LangGraph graph runs a reader, a check in code, a critic and a halt for a person and saves every step, and DSPy's GEPA rewrote the reader's instruction. On 30 changes used for nothing else the larger reader read 23 error-free, the small one 7 and the small one with the critic 13; GEPA found no better instruction than the one written by hand ([record](../evidence/2026-12-28-reason-review.md)). The product keeps its own loop: the loop of this ADR and the answer built by code ([ADR-037](037-evidence-answer.md)) are unchanged, and the product imports nothing from the experiment. What the framework gave the experiment is a saved state after every step, so a killed run went on without asking a model twice. What it cost is a second environment with its own dependencies.*
+
 <!-- page-navigation-end:start -->
 
 Previous: [ADR-025: Retrieve BAG commentary passages and generate cited explanations in `tools/`, outside the tariff services](025-commentary-retrieval.md) · [Contents](../index.md) · [Decision register](README.md) · Next: [ADR-027: Make the evidence-seeking agent's coverage decision explicit (Phase 4, condition D)](027-coverage-decision.md)

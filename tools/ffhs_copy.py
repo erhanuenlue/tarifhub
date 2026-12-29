@@ -1797,6 +1797,7 @@ DESCRIPTIONS = {
     "data/": "datierte Manifeste der BAG-Dokumente mit SHA-256",
     "db/": "Datenbankschema",
     "docs/": "Dokumentation der Projektarbeit: Architektur, ADR, Nachweise, Bilder",
+    "experiments/": "Versuch neben dem Produkt: Leser, Gegenleser und Mensch suchen den Grund einer Tarifänderung",
     "notebooks/": "ausgeführtes Notebook Z6 mit seinen Eingaben",
     "scripts/": "Startskripte",
     "services/": "Dienste der Plattform",
@@ -1836,6 +1837,9 @@ PROJECT_WORK = """\
 - Das getrennte **Experiment zum Fine-Tuning** (LoRA, Z3), nicht Teil des Produkts
   ([`change_extractor.py`](tools/commentary_rag/change_extractor.py),
   [Nachweis](docs/evidence/2026-12-03-z3-change-extractor.md)).
+- Der **Versuch mit zwei Agenten** ([`experiments/reason-review/`](experiments/reason-review/README.md)), nicht Teil des
+  Produkts: Ein Leser sucht den Grund einer Tarifänderung, ein Gegenleser prüft ihn, ein Mensch entscheidet
+  ([Regel der Messung](docs/evidence/2026-12-28-reason-review/rule.md)).
 - Der datierte Import mehrerer Ausgaben
   ([`manifest.py`](services/ingestion/src/tarifhub_ingest/ingestion/manifest.py)) und der Ausgabenvergleich
   ([`edition_comparison.py`](services/ingestion/src/tarifhub_ingest/ingestion/edition_comparison.py)).

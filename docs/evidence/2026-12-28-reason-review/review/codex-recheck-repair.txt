@@ -1,0 +1,23 @@
+The freeze and search-restart defects can affect the measurement, and live critic responses are not fully retained.
+1: No defect, all seven checksums match both commits.
+3: No defect, all reading paths use the same required-key schema.
+4: No defect, both parsers agreed on all 112 repaired readings and the unreadable-answer tests passed.
+6: No defect found, the repair evidence contains only learn/select requests and invented material, with no untouched judgements used for tuning.
+7: The stale search state can affect SG alone; otherwise the readers share the schema, S and SG share the call, and SC reuses S pass by pass.
+
+Full review comments:
+
+- [P1] Reject pre-repair answers before starting any arm — experiments/reason-review/reason_review/runner.py:72-74
+  Criterion 5 fails when an earlier arm's answers are uncommitted. `freeze.check()` excludes the answers directory from the dirty-tree check, and `asker` checks the call hash only when reusing a particular answer. In `test_a_stored_answer_of_another_call_is_refused`, replace the final `go("S", tmp_path, Sender())` with `go("L", tmp_path, Sender())`: L proceeds despite the existing S answers having no call hash. Validate all stored arm answers against the frozen call before sending any request, not just the answers the selected arm borrows.
+
+- [P1] Check for answers removed before the call freeze — experiments/reason-review/reason_review/freeze.py:115-117
+  Criterion 5 requires the repair to precede the first stored untouched answer. `git ls-tree` checks only the snapshot that added `call-v2.md`, not whether an answer existed earlier. Reproduce with `test_freeze.history(tmp_path, monkeypatch, ("rule", "judgement", "answers"))`, remove `S.jsonl` and commit that removal, then commit the matching call table alone as in `history`. `freeze.check()` passes. Check the preceding history for stored arm answers so that removing or archiving them cannot reopen the freeze.
+
+- [P1] Isolate GEPA checkpoints from the discarded search — docs/evidence/2026-12-28-reason-review/discarded-search/README.md:4-5
+  Criterion 8 is not guaranteed by archiving the evidence. `optimise.main()` still passes `config.RUNS / "gepa"` to GEPA, which resumes from the ignored `gepa_state.bin` if it survives the discarded run. I reproduced this with the pinned GEPA and `test_optimise.Sender(BETTER)`: run 30 calls with the test's S1 gold, then run 60 calls with fresh answer caches and a sender always returning S1. Reusing the log directory retained candidate 1 and the old hand score of 0.667; a fresh directory selected candidate 0 with 1.0. Give the repaired search a separate checkpoint directory while preserving resume within that search.
+
+- [P1] Key GEPA answer caches by the repaired call — experiments/reason-review/reason_review/optimise.py:53-54
+  Criterion 8 also fails if the discarded JSONL books remain in the search's working directory. `_stored()` keys answers by text and seed alone, which did not change with the schema. To reproduce without a model, point `optimise.FOLDER` at `config.EVIDENCE / "discarded-search"` and call `optimise.read(config.instruction("hand"), "c001", Mock())`. I observed zero sends and S6 marked, whereas the repaired `after.jsonl` marks S2. All 30 overlapping hand requests collide, and 18 have different markings. Separate or validate both reader and writer caches by call version.
+
+- [P2] Persist complete critic responses in live page runs — experiments/reason-review/reason_review/models.py:174-174
+  Criterion 2 requires every response to be stored. The provider now returns `response`, but the live page's `run.py:35-36` passes it straight to `flow.py:115-118`, which retains only the parsed verdict and call metadata. Unlike the runner, the page has no separate answer ledger. I reproduced this with `Script` on A09 marking S2 and a critic answer carrying `response.id = "MSG_UNIQUE"`: after `flow.advance`, none of the five checkpoints from `app.get_state_history()` contained that ID, although the stop reason survived. Persist the original critic responses, including unreadable attempts, in the saved run without exposing them in telemetry.

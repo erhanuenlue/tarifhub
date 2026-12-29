@@ -1,0 +1,128 @@
+/* Colours and type: docs/brand. Navy, filled, is code and what counts; a dashed slate outline is a language model;
+   sky points at the one thing that happens now and carries no text. Sizes: 14, 16, 20, 28. */
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrainsmono-latin.woff2") format("woff2"); font-weight: 100 800; }
+:root { --navy: #0C4A6E; --text: #475569; --ink: #0F172A; --sky: #0EA5E9; --blue: #2563EB; --line: #E2E8F0; --hell: #F0F9FF; --mark: #E0F2FE; --grau: #F8FAFC; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 16px; }
+body { margin: 0; background: #fff; color: var(--text); font: 400 16px/1.5 "Inter", "Helvetica Neue", Arial, sans-serif; }
+.breite { max-width: 1184px; margin: 0 auto; padding: 0 32px; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; padding: 0; }
+h1, h2, h3, strong { color: var(--navy); }
+h1 { font-size: 16px; font-weight: 600; }
+h2 { font-size: 28px; line-height: 36px; font-weight: 700; letter-spacing: -.02em; }
+h3 { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+ol, ul { list-style: none; }
+a { color: var(--blue); text-underline-offset: 3px; }
+.wert { font-family: "JetBrains Mono", monospace; font-variant-numeric: tabular-nums; color: var(--navy); }
+.klein { font-size: 14px; line-height: 20px; }
+.sprung { position: absolute; left: -999px; }
+.sprung:focus { left: 16px; top: 8px; background: #fff; padding: 8px; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 4px; }
+main:focus { outline: none; }
+
+header { border-bottom: 1px solid var(--line); }
+header .breite { display: flex; flex-wrap: wrap; align-items: center; column-gap: 24px; min-height: 56px; }
+.marke { font-size: 20px; }
+.marke i { font-weight: 300; font-style: normal; color: var(--navy); }
+.marke b { font-weight: 700; color: #0284C7; }
+nav { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-left: auto; }
+nav a { padding: 16px 0 13px; border-bottom: 3px solid transparent; color: var(--text); text-decoration: none; }
+nav a:hover { color: var(--navy); }
+nav a[aria-current] { color: var(--navy); font-weight: 600; border-color: var(--navy); }
+
+main.breite { padding-top: 32px; padding-bottom: 64px; }
+.einleitung { max-width: 920px; margin-top: 8px; }
+.leiste { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin: 20px 0 24px; }
+button, select { font: inherit; min-height: 40px; padding: 7px 16px; border-radius: 6px; border: 1px solid var(--text); background: #fff; color: var(--navy); }
+select { padding-left: 8px; width: 408px; max-width: 100%; }
+button { font-weight: 600; cursor: pointer; }
+button.haupt { background: var(--navy); border-color: var(--navy); color: #fff; }
+button:hover:not(:disabled) { border-color: var(--navy); background: var(--hell); }
+button.haupt:hover:not(:disabled) { background: #083a57; }
+button:disabled { border-color: var(--line); background: var(--grau); color: #64748B; cursor: default; }
+.herkunft { padding: 3px 10px; border: 1px solid var(--text); border-radius: 4px; font-size: 14px; line-height: 20px; }
+.herkunft.live { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.zwei { display: grid; grid-template-columns: minmax(0, 1fr) 376px; gap: 48px; align-items: start; }
+.zwei > aside { position: sticky; top: 16px; }
+.block { margin-top: 28px; }
+.block:first-child { margin-top: 0; }
+h3 + p, h3 + div, h3 + ul { margin-top: 4px; }
+.klein + h3 { margin-top: 2px; }
+.fuss { margin-top: 12px; }
+.titelzeile { display: flex; justify-content: space-between; gap: 16px; align-items: baseline; }
+.jetzt { margin-top: 20px; padding: 10px 16px; border-left: 4px solid var(--sky); background: var(--hell); color: var(--ink); min-height: 44px; }
+
+.saetze { margin-top: 12px; }
+.saetze li { display: grid; grid-template-columns: 28px minmax(0, 1fr); padding: 6px 12px 6px 8px; border-left: 4px solid transparent; }
+.saetze .nr { font: 500 14px/24px "JetBrains Mono", monospace; color: var(--text); }
+.saetze .notiz { grid-column: 2; font-size: 14px; line-height: 20px; margin-top: 2px; }
+.saetze li.marke-leser { background: var(--mark); color: var(--ink); }
+.saetze li.bleibt { background: var(--mark); color: var(--ink); border-left-color: var(--navy); }
+.saetze li.weg { background: var(--grau); }
+.saetze li.weg .satz { text-decoration: line-through; }
+.saetze li.offen { background: var(--grau); border-left-color: var(--text); border-left-style: dashed; }
+.saetze li + li { margin-top: 2px; }
+.notiz b, .wahl b { color: var(--navy); font-weight: 600; }
+
+h3 + .weg-liste, h3 + .verlauf { margin-top: 12px; }
+.weg-liste li { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; min-height: 56px; padding: 6px 14px; border-radius: 6px; }
+.weg-liste li + li { margin-top: 16px; }
+.weg-liste li + li::before { content: ""; position: absolute; left: 24px; top: -17px; height: 16px; border-left: 2px solid var(--line); }
+.weg-liste .modell { border: 2px dashed var(--text); }
+.weg-liste .code { background: var(--navy); border: 2px solid var(--navy); color: #fff; }
+.weg-liste .code b { color: #fff; }
+.weg-liste .mensch { border: 2px solid var(--navy); }
+.weg-liste b { display: block; color: var(--navy); font-weight: 600; }
+.weg-liste .laeuft { box-shadow: none; outline: 4px solid var(--sky); outline-offset: 2px; }
+.weg-liste span { font-size: 14px; line-height: 20px; }
+
+.wahl { margin-bottom: 28px; padding: 16px; border: 2px solid var(--navy); border-radius: 6px; }
+.wahl dl { margin-top: 8px; }
+.wahl dt { font-weight: 600; color: var(--navy); margin-top: 8px; }
+.wahl dd { font-size: 14px; line-height: 20px; }
+.wahl dd + dd { margin-top: 4px; }
+.kurz { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.knoepfe { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.kosten { margin-top: 8px; font-size: 14px; line-height: 20px; }
+.kosten li { padding: 8px 0; border-top: 1px solid var(--line); }
+.kosten li:last-child { border-bottom: 1px solid var(--line); }
+.kosten b { color: var(--navy); font-weight: 600; }
+.kosten .wert { overflow-wrap: anywhere; }
+.kosten .zahlen { display: grid; grid-template-columns: 1fr 1.4fr 1fr; margin-top: 2px; }
+.kosten .zahlen span:nth-child(2) { text-align: center; }
+.kosten .zahlen span:last-child { text-align: right; }
+
+.verlauf li { display: grid; grid-template-columns: 88px minmax(0, 1fr); padding: 8px 0; border-bottom: 1px solid var(--line); }
+.verlauf li.schnitt { background: var(--hell); color: var(--navy); font-weight: 600; }
+.verlauf .wert { font-size: 14px; line-height: 24px; padding-left: 8px; }
+
+.anweisung { white-space: pre-line; padding: 16px 20px; background: var(--grau); border: 1px solid var(--line); border-radius: 6px; }
+.nebeneinander { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; margin-top: 24px; align-items: start; }
+.anweisung del { text-decoration: line-through; color: var(--text); }
+.anweisung ins { text-decoration: none; background: var(--mark); color: var(--ink); border-bottom: 2px solid var(--navy); }
+.nebeneinander .klein { margin: 4px 0 12px; }
+
+.frage { padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 48px; }
+.frage:last-of-type { border-bottom: 1px solid var(--line); }
+.paar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.paar .wert { display: block; font-size: 28px; line-height: 36px; font-weight: 600; }
+.regel { max-width: 760px; margin-top: 28px; }
+.regel p + p { margin-top: 12px; }
+.fehler { color: #B91C1C; }
+
+@media (max-width: 1000px) {
+  .zwei, .nebeneinander, .frage { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .zwei > aside { position: static; }
+  nav { margin-left: 0; }
+  nav a { padding: 8px 0 5px; }
+  header .breite { padding-top: 12px; padding-bottom: 4px; }
+}
+@media (max-width: 500px) {
+  .breite { padding: 0 16px; }
+  .verlauf li { grid-template-columns: 76px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .saetze li, .weg-liste li { transition: background-color .3s, border-color .3s; }
+}

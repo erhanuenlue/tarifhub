@@ -1,0 +1,60 @@
+a) Die Sperre kann während des Wartens veralten (`models.py:98–104`); GEPA und die Fallauswahl sperren untouched (`optimise.py:46–47`, `server.py:59–61`); b) die Zählung weicht ab (`score.py:196–206`); c) Opus kann über die Rollenwahl fremde Gruppen erhalten (`models.py:29–33`); d) die Regel ist erst ab dem Urteilscommit verankert (`freeze.py:63–66`). e) Die regulären Vergleichsarme verwenden denselben Anfrageaufbau (`flow.py:87–94`, `runner.py:23–26`); der Kritiker kann keine Satznummer hinzufügen (`flow.py:66`); f) Herkunft und Freigabe sind nicht durchgehend korrekt (`app.js:225–234`, `live_page.py:56`); g) kein direkter Schlüsselabfluss im geprüften Datenpfad erkennbar (`models.py:126–128`, `trace.py:53–64`, `server.py:120–125`). Kriterium 7 ist erfüllt; geprüft wurden ausschliesslich der angegebene Diff und isolierte In-Memory-Nachweise mit erlaubten Metadaten, ohne Modellaufrufe, Dateiänderungen oder vollständigen Testlauf.
+
+Full review comments:
+
+- [P1] Beschränke das Schreibermodell in models.send auf learn — experiments/reason-review/reason_review/models.py:29-33
+  Frage c, `rule.md:75–77`: Die Zugriffskontrolle unterscheidet nicht nach Modell. `run.py:24` akzeptiert `reader: writer` als Schalter, und `flow.py:78` löst dies über `config.MODELS` auf. Mit einem abgefangenen Modellaufruf erreichten alle 12 select-Fälle den Opus-Aufruf, obwohl die Freeze-Prüfung verweigert hätte. Nach dem Freeze wäre auch untouched möglich. Verweigere für `config.WRITER` grundsätzlich jede andere Gruppe als learn und beschränke die Rollen des Live-Laufs auf die vorgesehenen Modelle.
+
+- [P1] Prüfe den Freeze nach dem Warten auf das lokale Modell erneut — experiments/reason-review/reason_review/models.py:98-104
+  Kriterium 3, Frage a: Zwischen `freeze.check()` und dem Versand kann der Prozess beliebig lange auf die gemeinsame Sperre warten. Wird währenddessen eine eingefrorene Datei geändert oder das Urteil entfernt, geht die Anfrage trotzdem hinaus. Im isolierten Nachweis erreichte eine Anfrage mit gepinnter untouched-ID den abgefangenen Transport, nachdem der simulierte Baum beim Sperrerwerb schmutzig geworden war. Prüfe den Freeze unmittelbar vor dem Versand nach dem Sperrerwerb erneut.
+
+- [P1] Verankere die Regel vor dem ersten Urteilscommit — experiments/reason-review/reason_review/freeze.py:63-66
+  Frage d, `rule.md:3–4`: Als Referenz für die Regel dient erst der Commit, der das Urteil einführt. Werden nach Erhalt der Urteile beispielsweise die Zählgrenze in `score.py` und deren SHA-256 in `rule.md` zusammen mit `judgement.json` eingecheckt, bestehen beide Vergleiche. Damit kann sich entscheidender Code nach Kenntnis der Urteile ändern. Vergleiche die Regel zusätzlich mit der bereits vor der Urteilsaufnahme festgelegten Version.
+
+- [P1] Schliesse die Testfolge bei einem fehlenden Vergleich — docs/evidence/2026-12-28-reason-review/score.py:198-203
+  Kriterium 4, Frage b, `rule.md:87–95`: Bei einem fehlenden Vergleich bleibt `go_on` unverändert. Mit 30 gepinnten Änderungen, künstlichen Urteilen und vollständigen Antworten nur für S und SG meldete `count()` A3 als gezeigt, obwohl weder A1 noch A2 vorlag. Auch bei gezeigtem A1 und fehlendem SC passiert das. Schliesse die Testfolge bei jedem fehlenden Vorgänger; spätere Vergleiche dürfen dann nur Hinweise sein.
+
+- [P1] Halte erfundene Satznummern aus dem Seitenzustand heraus — experiments/reason-review/reason_review/request.py:118-119
+  Kriterium 1: Die Fehlermeldung übernimmt die erfundene Nummer wörtlich. `flow.py:101` speichert sie in `path`, `view.py:12–13` gibt diesen Pfad weiter und `app.js:68` zeigt ihn an. Mit dem bereits vorhandenen Testfall A07 und einer zusätzlichen S99 enthielt der exportierte Seitenzustand tatsächlich S99. Gib an die Seite nur einen Fehlercode oder eine Meldung ohne die unbekannten Nummern weiter.
+
+- [P1] Verhindere Entscheidungen zum falschen Live-Fall — experiments/reason-review/page/app.js:210-213
+  Kriterien 1 und 6, Frage f: Während der erste POST noch aussteht, bleibt die Fallauswahl aktiv. Startet man A09 und wechselt vor der Antwort zu A07, übernimmt `send()` anschliessend den A09-Lauf in die A07-Ansicht. Das liess sich mit einer verzögerten API-Antwort reproduzieren. Satznummern, Text und die Entscheidung betreffen dann unterschiedliche Fälle. Sperre die Auswahl ab dem Absenden und verwirf Antworten, die nicht mehr zur aktuellen Auswahl gehören.
+
+- [P1] Sichere die Antwortablage auch zwischen Runner-Prozessen — experiments/reason-review/reason_review/runner.py:69-80
+  Kriterium 5: Zwei überlappende Runner lesen jeweils einen eigenen Stand von `Answers.found`. Selbst wenn der erste seine Antwort bereits gespeichert hat, fragt der zweite mit seinem alten Stand nochmals. Zwei vorab erzeugte `Answers`-Instanzen lieferten im isolierten Nachweis zwei Schreibvorgänge für denselben Schlüssel. `score.py:193–194` verweigert diese Ablage anschliessend. Sperre den Arm prozessübergreifend vor dem Einlesen und halte die Sperre bis zum Ende des Laufs.
+
+- [P2] Unterscheide einen fehlenden SG-Lauf vom GEPA-Gleichstand — docs/evidence/2026-12-28-reason-review/score.py:203-206
+  Kriterium 4, Frage b, `rule.md:81–83`: Sobald eine Suche vorliegt, aber SG fehlt, behauptet die Auswertung, GEPA habe nichts Besseres gefunden. Mit `winner: 1`, einem höheren Kandidatenscore und vollständigen S- und L-Antworten lieferte `count()` genau diese falsche Aussage. Verwende sie nur bei `winner == 0`; bei einem anderen Gewinner ist SG noch ausstehend oder unvollständig.
+
+- [P2] Prüfe die Vollständigkeit eines Arms vor dem Ausschluss von Fällen — docs/evidence/2026-12-28-reason-review/score.py:196-197
+  Kriterium 4, `rule.md:50`: Die Vollständigkeitsprüfung erreicht nur beurteilte Änderungen. Mit einer als unentscheidbar markierten Änderung und 89 statt 90 S-Antworten akzeptierte `count()` den Arm, wenn die fehlende Antwort zu dieser Änderung gehörte. Prüfe die erforderlichen Antworten eines gestarteten Arms für alle 30 Änderungen und beschränke erst die Kennzahlen und Kosten auf die gezählten Änderungen.
+
+- [P2] Validiere den Urteilsexport auch beim unabhängigen Nachzählen — docs/evidence/2026-12-28-reason-review/score.py:231-234
+  Kriterien 3 und 4: `score.py` liest nur `tasks` und verwirft Schema, Blattkennung und Fallhash ungeprüft. Unbekannte Änderungen werden ignoriert, unbekannte Satznummern als echte Referenz gezählt. Ein künstliches Urteil mit S99 ergab auf den gepinnten Fällen drei fälschlich verpasste Sätze statt einer Ablehnung. Prüfe vor `count()` dieselben Exportmerkmale und Satzzuordnungen wie `judgement.load()`.
+
+- [P2] Behandle zusätzliche JSON-Felder als Schemafehler — docs/evidence/2026-12-28-reason-review/score.py:67-71
+  Kriterium 4, `rule.md:44–47`: Beide Schemas verbieten zusätzliche Felder, aber die Prüfungen in `request.py:107–125,133–137` und `score.py` akzeptieren sie. Die künstliche Kritikerantwort aus `test_flow.py:106` mit einer zusätzlichen Satznummer wurde von beiden Prüfungen als lesbar gewertet. Der Kritiker fügt dadurch zwar keinen Satz hinzu, aber die vorgeschriebene Wiederholung entfällt. Prüfe in beiden Implementierungen auch die exakten Schlüsselmengen.
+
+- [P2] Stoppe weitere Modellaufträge beim ersten Transportfehler — experiments/reason-review/reason_review/runner.py:109-111
+  Frage b, `rule.md:48`: `pool.map()` reicht alle Aufträge ein und liefert Fehler in Auftragsreihenfolge. Ist der erste Auftrag langsam und scheitert der zweite, arbeiten die übrigen Threads weiter. Im isolierten Nachweis starteten nach dem Fehler noch 88 der 90 Aufträge. Stoppe die Vergabe beim ersten Fehler über ein gemeinsames Abbruchsignal und deaktiviere auch die vier automatischen SDK-Wiederholungen in `models.py:127`, wenn jeder Transportfehler den Lauf beenden soll.
+
+- [P2] Wende den gemeinsamen Kostenstopp auf alle Läufe an — experiments/reason-review/reason_review/models.py:34-41
+  Frage b, `rule.md:113–114`: Der Kostenstopp liegt ausschliesslich im Zweig der kostenpflichtigen Modelle. Mit `spent()` auf USD 40 erreichte eine Anfrage für das kleine Modell weiterhin den abgefangenen Transport. Damit laufen S, SG und lokale GEPA-Lesungen trotz des festgelegten Stopps weiter. Prüfe die gemeinsame Grenze vor der Modellverzweigung.
+
+- [P2] Prüfe den eingefrorenen GEPA-Gewinner gegen seinen Commit — experiments/reason-review/reason_review/optimise.py:216-221
+  Frage d, `rule.md:78–79,111`: `check_winner()` vertraut dem veränderbaren Gewinnerindex in `answers/gepa/candidates.json`. Wird nach dem ersten Gewinnercommit die Anweisung durch einen anderen Kandidaten ersetzt, eingecheckt und der Index unter `answers/` passend geändert, akzeptiert der Runner die neue Anweisung. Prüfe den ursprünglichen, ausschliesslich die Gewinnerdatei hinzufügenden Commit sowie den frühesten Kandidaten mit dem höchsten gespeicherten Score.
+
+- [P2] Verhindere die Live-Kennzeichnung fehlender gespeicherter Läufe — experiments/reason-review/page/app.js:225-230
+  Kriterium 6, Frage f: Die Auswahl bietet auch in der Unterbrechungsansicht Fälle anhand ihrer nicht unterbrochenen Läufe an. Gibt es für einen solchen Fall keinen unterbrochenen Lauf, liefert `find()` nichts und `herkunft()` zeigt offline «live». Mit zwei normalen Läufen und nur einem unterbrochenen Lauf liess sich zusätzlich beim Start ein Zugriff auf fehlende `steps` reproduzieren. Filtere die Auswahl mit derselben Bedingung wie `find()` und behandle fehlende Aufzeichnungen ausdrücklich.
+
+- [P2] Ermögliche den Neustart nach einer unlesbaren Leserantwort — experiments/reason-review/page/app.js:304-304
+  Kriterium 1: Bei einer unlesbaren ersten Antwort speichert der Code `marked: null` und pausiert trotzdem nach dem Prüfschritt. Die Unterbrechungsansicht ruft dann `saetze(null)` auf. Mit diesem gespeicherten Zustand brach die Darstellung beim Zugriff auf `length` ab, bevor die Schaltflächen zum Beenden und Neustarten erschienen. Zeige bei `marked == null` stattdessen den ausstehenden Wiederholungsversuch an.
+
+- [P2] Trenne frühere Kritikerurteile vom endgültigen Entscheid — experiments/reason-review/reason_review/flow.py:62-68
+  Kriterium 6, Frage f: Wenn der Kritiker S1 zuerst offenlässt oder streicht und S1 nach dem zweiten Lesen behält, steht dieselbe Nummer gleichzeitig in `shown` und `open` beziehungsweise `struck`. Das liess sich mit A07 und zwei künstlichen Urteilen reproduzieren. `app.js:143–146` zeigt beide Aussagen ohne Rundennummer im Entscheidungsfeld. Verwende dort nur das letzte Urteil je Satz und bewahre frühere Urteile im Verlauf auf.
+
+- [P2] Vermeide automatische menschliche Freigaben im Live-Check — experiments/reason-review/tests/live_page.py:56-57
+  Kriterium 6, Frage f: Der separat gestartete Live-Check klickt ohne menschliche Prüfung auf Bestätigen. Er verwendet den normalen Server und damit dessen Live-Datenbank, in der `run.py:40` die Entscheidung ausdrücklich als «Mensch» speichert. Das Ausführen des beschriebenen Checks erzeugt somit eine echte bestätigte Entscheidung ohne Person. Beende den Check am offenen Entscheid oder nutze eine getrennte, als Test gekennzeichnete Ablage.
+
+- [P2] Ordne Modellspans auch nach einem Prozessabbruch dem Lauf zu — experiments/reason-review/reason_review/trace.py:50-57
+  Kriterium 6: Nur der äussere Workflow-Span trägt die Laufkennung. Wird sein Prozess nach einem gespeicherten Modellschritt mit SIGKILL beendet, wird dieser Span nicht mehr exportiert. Nach dem Neustart enthält die Seite weiterhin die früheren Aufrufe, während die Zuordnung in `tests/live_page.py:24–34` deren Trace nicht mehr findet. Hinterlege die Laufkennung auch auf jedem abgeschlossenen Modellspan und verwende sie beim Abgleich.

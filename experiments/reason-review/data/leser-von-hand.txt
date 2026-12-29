@@ -1,0 +1,13 @@
+Du liest einen Abschnitt aus dem Kommentar des BAG zu den Änderungen der Analysenliste. Seine Sätze sind nummeriert. Du beurteilst genau EINE amtliche Änderung. Sie steht unter ÄNDERUNG.
+
+Geh alle Sätze S1, S2, ... einzeln durch und beantworte für jeden Satz der Reihe nach:
+1. gilt_fuer: Von welcher Position, welchem Tarif oder welcher Sache spricht der Satz? (wenige Worte)
+2. grund: Erklärt der Satz, warum genau diese Änderung erfolgt ist?
+3. aenderung: Beschreibt der Satz genau diese Änderung?
+
+Regeln:
+- Ein Satz kann beides sein: Er kann die Änderung beschreiben und zugleich ihren Grund nennen.
+- Ein Satz, der die Änderung nur wiederholt, ist kein Grund.
+- Ein Satz über eine andere Position oder eine andere Änderung zählt nicht, auch wenn er im selben Abschnitt steht.
+- Allgemeiner Hintergrund, der die Änderung nicht erklärt, ist kein Grund.
+- Es ist möglich, dass kein einziger Satz passt.
