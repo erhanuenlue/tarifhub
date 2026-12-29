@@ -1,4 +1,4 @@
-"""Counts the committed sheets behind entries 9 to 17, 21 to 43 and 46 and compares them with the page.
+"""Counts the committed sheets behind entries 9 to 17, 21 to 43, 46 and 47 and compares them with the page.
 
     python3 docs/evidence/human-ratings/recount.py
 
@@ -24,7 +24,7 @@ Entry 37 is counted from his pasted result with the script of the comparison, wh
 sides are held to the hashes committed before the verdict.
 Entries 38 to 40 and 42 are counted by the recount of their evidence page, which holds each export to the draw, to the hashes of that round and to the numbers
 in his message. Entry 41 is counted from his answers to the sheet of sentences, entry 43 by the recount of its page, which runs the rule's own script again.
-Entry 46 is counted like entry 28, from the one line of his verdict.
+Entry 46 is counted like entry 28, from the one line of his verdict. Entry 47 is counted from his export beside the cases of the experiment.
 """
 
 from __future__ import annotations
@@ -61,6 +61,8 @@ SECOND = EVIDENCE / "2026-12-25-second-round-fixes"
 ANSWERS = EVIDENCE / "2026-12-26-product-answers"
 FORTY = EVIDENCE / "2026-12-26-forty-sentences"
 PLAIN = EVIDENCE / "2026-12-27-plain-console"
+REVIEW = EVIDENCE / "2026-12-28-reason-review"
+CASES = EVIDENCE.parents[1] / "experiments/reason-review/data/cases.json"
 PLACES = EVIDENCE / "2026-12-16-source-place"
 FRESH = EVIDENCE / "2026-12-17-judge-v2-evaluation/live"
 S2 = JUDGE / "erhan/facts-guard-mixed-erhan-final.md"
@@ -1223,7 +1225,32 @@ def entry_46():
     yield from on_one_line(46, PLAIN, ["Paar 4700.00 + 1368.00"])
 
 
-ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46)}
+def entry_47():
+    answers, cases = data(REVIEW / "judgement.json")["tasks"], data(CASES)
+    changes = {c["id"]: c for c in cases["changes"]}
+    sentences = {(s["edition"], s["section"]): len(s["sentences"]) for s in cases["sections"]}
+    at = {n: (changes[n]["edition"], changes[n]["section"]) for n in answers}
+    same("entry 47: changes read in full", {a["gelesen"] for a in answers.values()}, {True})
+    measured = {n: a for n, a in answers.items() if changes[n]["group"] == "untouched"}
+
+    def reasons(of: dict) -> int:
+        return sum(len(a["grund"]) for a in of.values())
+
+    def found(of: dict) -> str:
+        return f"{sum(bool(a['grund']) for a in of.values())} von {len(of)} Änderungen"
+
+    yield BOTH, f"{len(answers)} Änderungen, {sum(sentences[p] for p in at.values())} Paare aus Satz und Änderung"
+    yield SECTION, f"{sum(sentences[p] for p in set(at.values()))} verschiedene Sätze aus {len(set(at.values()))} Abschnitten"
+    yield SECTION, f"{len(measured)} der Änderungen dienen der Messung, {len(answers) - len(measured)} dem Schreiben"
+    yield BOTH, f"{reasons(answers)} Gründe"
+    yield BOTH, f"u {found(answers)}"
+    yield ROW, f"{sum(a['nicht_entscheidbar'] for a in answers.values())} nicht entscheidbar"
+    yield SECTION, f"{sum(a['nicht_entscheidbar'] for a in answers.values())} waren nicht entscheidbar"
+    yield SECTION, f"{reasons(measured)} Gründe zu {found(measured)}"
+    yield SECTION, f"Zu {sum(bool(a['bemerkung'].strip()) for a in answers.values())} Änderungen schrieb er eine Bemerkung"
+
+
+ENTRIES = {n: globals()[f"entry_{n}"] for n in (*range(9, 18), *range(21, 44), 46, 47)}
 
 
 # --- the comparison ----------------------------------------------------------------------------------
