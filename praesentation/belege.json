@@ -82,7 +82,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -123,9 +123,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 174,
+     "line": 178,
      "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze",
@@ -145,7 +145,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "freeze"
@@ -193,13 +193,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 47,
      "quote": "**Five families, not 20 questions.** The questions of a family share their evidence, one commentary section of one edition.",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     }
    ],
    "reread_after": "phase 2"
@@ -277,9 +277,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 166,
+     "line": 170,
      "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -591,9 +591,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 181,
+     "line": 185,
      "quote": "| 21 | 21. Dez. | Vergleich der zwei Suchwege | 36 Einheiten, 6 Antworten, 81 Paare aus Frage und Passage | 27 von 27 Einheiten mit Quelle belegt; 6 von 6 Antworten brauchbar, 3 von 6 vollständig; bei 3 von 81 Paaren fehlt etwas in der Antwort (Version 1: 5)",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "stable"
@@ -605,9 +605,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 187,
+     "line": 191,
      "quote": "| 27 | 23. Dez. | dieselben zwei Antworten, nach dem zweiten Entscheid zu Z48 und Z53 neu beurteilt | 2 Antworten | 0 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "stable"
@@ -619,9 +619,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 188,
+     "line": 192,
      "quote": "| 28 | 23. Dez. | dieselben zwei Antworten mit denselben Sätzen, das Ergebnis zuerst, neu beurteilt | 2 Antworten | 2 von 2 Antworten brauchbar, 2 von 2 vollständig",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -780,7 +780,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 73,
      "quote": "So the comparison of the three variants within this run stands as a description, with the limits of the first row of the table (no test of a difference).",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -835,9 +835,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 338,
+     "line": 345,
      "quote": "| run on 9 to 11 December 2026:",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "freeze"
@@ -1157,7 +1157,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1171,13 +1171,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "\"Unexposed\" says only that no recorded model run and no development snapshot held a test family's text (ADR-036, Consequences).",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1191,13 +1191,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "ZB1, 3.2 (Table 2, Z5) and 4.1: at least 20 answers rated blind by two people",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 43,
      "quote": "14 of 20 verdicts are the same, Cohen's kappa 0.45; over the 40 answers rated by both it is 32 of 40 and 0.64",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -1229,7 +1229,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 41,
      "quote": "**Changed: variant C ran the regex arm, not a trained extractor.**",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1243,7 +1243,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 28,
      "quote": "An own loop with one search tool, bounded in code to two searches and three model calls per attempt (ADR-026).",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1257,7 +1257,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 37,
      "quote": "300 to 500 change records from a teacher model, a teacher pilot of 30 records checked by hand",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1285,7 +1285,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "\"H2 is not decidable on the pre-2026 test families alone (enumerations only)\" (ADR-034, Consequences)",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1299,7 +1299,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 39,
      "quote": "ZB1, 4.1: 30 development and 50 held-out test records for the extractor evaluation",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1313,13 +1313,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 3,
      "quote": "Diese Datei trennt die **übernommene Basis (Commit 530f850)** von der **Projektarbeit**.",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     }
    ],
    "reread_after": "phase 2"
@@ -1333,7 +1333,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     }
    ],
    "reread_after": "phase 2"
@@ -1347,7 +1347,7 @@
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     }
    ],
    "reread_after": "phase 2"
@@ -1361,7 +1361,7 @@
      "path": "ABGRENZUNG.md",
      "line": 132,
      "quote": "git diff --shortstat --no-renames --diff-filter=AM 530f850..main -- services/mcp",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     }
    ],
    "reread_after": "phase 2"
@@ -1436,7 +1436,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "freeze"
@@ -1448,9 +1448,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 364,
+     "line": 403,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "freeze"
@@ -1462,9 +1462,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 226,
+     "line": 257,
      "quote": "| Claude API route: agent, model order and comparison arm | `claude-opus-5-5` | the same three roles |",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -1476,9 +1476,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 225,
+     "line": 256,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -1496,9 +1496,9 @@
     },
     {
      "path": "README.md",
-     "line": 225,
+     "line": 256,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "freeze"
@@ -1510,9 +1510,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 228,
+     "line": 259,
      "quote": "| Embedding of the commentary passages | `intfloat/multilingual-e5-large`, revision",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -1524,15 +1524,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 229,
+     "line": 260,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 105,
      "quote": "The thresholds and the pair were chosen on 2026-12-14 by a fixed rule on the first half of 23 local runs (12 runs).",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2"
@@ -1544,9 +1544,9 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 229,
+     "line": 260,
      "quote": "| First check of the comparison arm, the source check, with `OPENAI_API_KEY` | `openai/gpt-6-luna` and `openai/gpt-6.3-astra` by default, `typesafe/jev-1.14.0` on request |",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -1598,7 +1598,7 @@
      "path": "README.md",
      "line": 38,
      "quote": "manifests/              NEW        address and SHA-256 of every BAG document in use",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -1610,9 +1610,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 287,
+     "line": 292,
      "quote": "- **Ergebnis:** 20 Fragen freigegeben und am selben Tag eingefroren, vor jedem Lauf auf diesen Fragen.",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -1623,15 +1623,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 70,
+     "line": 223,
      "quote": "A Swiss laboratory may bill an analysis only as the **Analysenliste** allows.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "README.md",
-     "line": 364,
+     "line": 403,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2",
@@ -1692,7 +1692,7 @@
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 88,
      "quote": "*2026-12-23: the BAG published the final documents for 1 January 2027.* Its",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     }
    ],
    "derived": {
@@ -1710,19 +1710,19 @@
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 99,
      "quote": "- **Z4 is not affected.** `z4-primary-v1` was frozen on 8 December 2026 and asks on no 2027 family; its run read",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 100,
      "quote": "an index of the commentaries of 2021 to 2025.",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 165,
+     "line": 169,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "derived": {
@@ -1740,13 +1740,13 @@
      "path": "ABGRENZUNG.md",
      "line": 9,
      "quote": "- **Übernommene Basis:** der Commit `530f8501a288f8e99cb7480ace326d42bef9a9c8` vom 3. Juli 2026. Was die Kopie",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     },
     {
      "path": "ABGRENZUNG.md",
      "line": 11,
      "quote": "- **Projektarbeit:** die Commits im Bereich `530f850..main`, also alles, was danach hinzukam oder geändert wurde.",
-     "sha256": "8084fea33accd3c572086b09f000d421f7b2b5d91f391a646ef334d18c330aec"
+     "sha256": "5262ef06f8c14418788360cde6c8dd4d58f3d19ac66d2eb836dd66d7178875e4"
     }
    ],
    "derived": {
@@ -1781,15 +1781,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 74,
+     "line": 225,
      "quote": "**No language model computes or changes a tariff value.** Values come from the official workbook through plain code.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "README.md",
-     "line": 252,
+     "line": 281,
      "quote": "A frozen record carries a SHA-256 hash over its content, and each change adds a version. A test in CI fails as soon as code on the path of a value can import a client for a language model.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "services/serving/tests/test_serving_boundary.py",
@@ -2353,13 +2353,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 61,
      "quote": "Text of two of them stands verbatim in tracked code since 23 November 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "phase 2",
@@ -2449,15 +2449,15 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 208,
+     "line": 212,
      "quote": "| 48 | 28. Dez. | Fragen und Belegsätze für den Versuch mit der Kontextzeile |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1400,
+     "line": 1431,
      "quote": "**19 der 60 Antworten aus Z4:** Die Einträge 6, 8 und 44 umfassen 41.",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -2492,15 +2492,15 @@
     },
     {
      "path": "README.md",
-     "line": 230,
+     "line": 261,
      "quote": "| Second check of the comparison arm, both routes, with `OPENAI_API_KEY` | `gpt-6.3-astra`, effort `high` (variant V1b) |",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 305,
+     "line": 310,
      "quote": "| astra (`gpt-6.2-astra`) | 0.90 | 0.69 | 0 |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -2529,9 +2529,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 174,
+     "line": 178,
      "quote": "| 14 | 19. Dez. | freigegebene Aussagen, Bogen zu Paar B | 71 Aussagen | 36 belegt, 31 teilweise, 4 nicht belegt; 35 von 71 nicht voll belegt | Entwicklung |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -2556,13 +2556,13 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 105,
      "quote": "Over both halves, 166 shown statements (146 true, 13 false in a detail, 7 false), luna and astra together made 2 errors, luna alone 9, jev alone 7, astra alone 3",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 165,
+     "line": 169,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "phase 2"
@@ -2651,9 +2651,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 191,
+     "line": 195,
      "quote": "| 31 | 24. Dez. | Aussagen des neuen Modells der lokalen Route, Blatt 45, blind | 45 Aussagen | 33 belegt, 11 teilweise, 1 unbelegt; 7 von 36 freigegebenen Aussagen nicht voll belegt, 4 von 9 anderen voll belegt",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -2670,9 +2670,9 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 879,
+     "line": 884,
      "quote": "#201 wird nicht durchgeführt (Erhan, 23. Dezember 2026).",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "phase 2"
@@ -2683,15 +2683,15 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 237,
+     "line": 268,
      "quote": "The providers called are Anthropic (the Claude API route and the Z4 answers), OpenAI (both checks of the comparison arm and two Z4 judges), TypeSafe (a Z4 judge, and the first check when a setting names it) and Google (a Z4 judge only).",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 165,
+     "line": 169,
      "quote": "| 5 | 8. Dez. | die Fragen für Z4 | 20 Fragen in 5 Familien | 20 Fragen freigegeben und eingefroren | Test |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     },
     {
      "path": "docs/evidence/2026-12-16-judge-v2.md",
@@ -2703,7 +2703,7 @@
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 160,
      "quote": "The product asks models about a statement twice, in the source check and in the second check. Both read it beside the passages it cites, and neither is t",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/adr/037-evidence-answer.md",
@@ -2720,21 +2720,21 @@
    "sources": [
     {
      "path": "README.md",
-     "line": 225,
+     "line": 256,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "README.md",
-     "line": 203,
+     "line": 202,
      "quote": "both checks of the comparison arm, on either route; without it that page shows only what code confirms",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "README.md",
-     "line": 237,
+     "line": 268,
      "quote": "On the local route without a key for the checks nothing leaves the machine, because Ollama runs locally.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -2812,9 +2812,9 @@
     },
     {
      "path": "README.md",
-     "line": 225,
+     "line": 256,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     },
     {
      "path": "docs/evidence/2026-12-24-local-model-switch.md",
@@ -2848,9 +2848,9 @@
     },
     {
      "path": "README.md",
-     "line": 225,
+     "line": 256,
      "quote": "| Local route (the default): agent, model order and comparison arm | `qwen3.5:9b-q4_K_M` (Qwen3.5-9B through Ollama), since 24 December 2026",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -2926,9 +2926,9 @@
    "sources": [
     {
      "path": "apps/tarifguard/lib/analyst.ts",
-     "line": 746,
+     "line": 758,
      "quote": "/** The model's hints at missing evidence: counted, never shown (no check reads them as facts). */",
-     "sha256": "8c1100bc8cc722973e0c7b8cdcabe77270a3850250dd2b4ccc19fe5e322b4a45"
+     "sha256": "2f94cdddfb375a39164d8821ad2f08a20c5e0050742db71f1de40ddd824c6aa1"
     },
     {
      "path": "tools/commentary_rag/product_evidence.py",
@@ -3164,9 +3164,9 @@
     },
     {
      "path": "README.md",
-     "line": 364,
+     "line": 403,
      "quote": "The console is a small demonstration without a login and without patient data. It is no billing system, and an answer is no legal advice.",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "reread_after": "phase 2"
@@ -3257,9 +3257,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 1174,
+     "line": 1179,
      "quote": "Ich empfehle als Zusatz «Der BAG-Kommentar nennt eine Kürzung um 10 %. Das ergibt 11.79 Taxpunkte, auf eine Dezimalstelle gerundet 11.8.»",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "derived": {
@@ -4184,7 +4184,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 79,
      "quote": "**Three of four Z4 judges below the threshold.**",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/evidence/2026-12-11-z4-primary-run.md",
@@ -4513,7 +4513,7 @@
      "path": "docs/architecture/06-runtime-view.md",
      "line": 35,
      "quote": "The release gate reads every statement. Code compares numbers, dates and positions, and judge models read the statement beside its passages.",
-     "sha256": "91d77872ac43f13bf7ea7ad81ab01317028c77eaa0079a72d013b454013c5e0f"
+     "sha256": "687b9a343757da7c8061be01df3e6b5fa3db309493084c96261754198acfb56c"
     }
    ],
    "reread_after": "freeze"
@@ -4763,9 +4763,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 199,
+     "line": 203,
      "quote": "| 39 | 25. Dez. |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -4973,13 +4973,13 @@
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 47,
      "quote": "Z4 on this set is five case studies: no interval and no significance statement is made over questions",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions in 5 families, four per family, frozen on 8 Dec 2026",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     },
     {
      "path": "docs/evidence/2026-12-26-second-rating/README.md",
@@ -5042,7 +5042,7 @@
      "path": "README.md",
      "line": 26,
      "quote": "The documentation and literature behind a decision are cited in its ADR",
-     "sha256": "f09532e69bdd67b2b9a52a9eb9a44e6258be7039fbf580aa053f44f7e60a9c64"
+     "sha256": "01de76c9f74b74c52f21282e10708ce56b079a879bf86865ff1988ad22c355e5"
     }
    ],
    "derived": {
@@ -5783,7 +5783,7 @@
      "path": "docs/method/changes-since-interim-reports.md",
      "line": 22,
      "quote": "30 held-out questions over at least 8 change families | 20 questions i",
-     "sha256": "a6edc6585d33072b7e08ea0dfef27f73b7e4141cc036812cf06bd5a66356d441"
+     "sha256": "2596fe5099686e2712cfc17f72d508efeb6a6303429f045278badb2061740d24"
     }
    ],
    "reread_after": "freeze"
@@ -5862,15 +5862,15 @@
    "sources": [
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 166,
+     "line": 170,
      "quote": "| 6 | 11. Dez. | Antworten aus Z4, Referenz E1 | 20 Antworten | 16 ja, 4 teilweise, 0 nein | Test |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 204,
+     "line": 208,
      "quote": "| 44 | 26. Dez. | 20 weitere Antworten aus Z4 | 20 Antworten | 13 ja, 2 teilweise, 5 nein | Test |",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -5894,9 +5894,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 693,
+     "line": 742,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "f7a33a45e120284226da823bda34c84bb48eec2fc82b56270f84eab570f74b52"
+     "sha256": "3b9611650f9c267b847e3a561cbf109d187bf9fc76c183cb41997a6f85d41566"
     }
    ],
    "reread_after": "freeze"
@@ -6012,7 +6012,7 @@
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 38,
      "quote": "The same line stands on the main page beside the source",
-     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
+     "sha256": "af0f3a450ce748474b7e7602077db7dc304ab7dc4eb7d88cb77a0f22ac42c39a"
     }
    ],
    "reread_after": "freeze"
@@ -6116,7 +6116,7 @@
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 25,
      "quote": "| One question could take up to 1200 seconds, while the console waits 900.",
-     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
+     "sha256": "af0f3a450ce748474b7e7602077db7dc304ab7dc4eb7d88cb77a0f22ac42c39a"
     }
    ],
    "reread_after": "freeze"
@@ -6148,9 +6148,9 @@
     },
     {
      "path": "docs/evidence/human-ratings.md",
-     "line": 342,
+     "line": 347,
      "quote": "**Ergebnis:** Die nachgelesene Antwort erhielt ein «nein».",
-     "sha256": "a3bc7deeca634fc4ed4737cbc1a46db65186b0bd0c72b76ca58a0b4fe9c7d722"
+     "sha256": "57efa92aac1463f1279eee6391dde3b4f286ebe852bf8e5c5b479a2201625650"
     }
    ],
    "reread_after": "freeze"
@@ -6310,19 +6310,19 @@
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 160,
      "quote": "So a sentence that stands in its passage is released even where the commentary does not say it about that position.",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/adr/036-evaluation-data-and-judges.md",
      "line": 164,
      "quote": "**It is switched off on both routes.**",
-     "sha256": "ae649fce52029b203baaaf048473a158629d5f45374d0e27b12c4fa16345137d"
+     "sha256": "8c14dd890a7ea3fa6885ada9733640b749dbc2ad12d5baf1cf021573529c7b0f"
     },
     {
      "path": "docs/evidence/2026-12-29-known-faults-repaired.md",
      "line": 38,
      "quote": "The same line stands on the main page beside the source: what the section names, not whether the statement is right.",
-     "sha256": "fb981c0764129be47124754d389270219b0c23b4ab7619777ce8092853912e55"
+     "sha256": "af0f3a450ce748474b7e7602077db7dc304ab7dc4eb7d88cb77a0f22ac42c39a"
     }
    ],
    "reread_after": "freeze"
@@ -6333,9 +6333,9 @@
    "sources": [
     {
      "path": "docs/agents/change-analyst.md",
-     "line": 693,
+     "line": 742,
      "quote": "on the route the API is set to. **On the Claude route each click costs money** (about USD 0.60 to 0.80 for the pair 4700.00 and 1368.00).",
-     "sha256": "f7a33a45e120284226da823bda34c84bb48eec2fc82b56270f84eab570f74b52"
+     "sha256": "3b9611650f9c267b847e3a561cbf109d187bf9fc76c183cb41997a6f85d41566"
     }
    ],
    "reread_after": "freeze"
@@ -6413,7 +6413,7 @@
      "path": "apps/tarifguard/lib/section-reader.ts",
      "line": 35,
      "quote": "not_the_reason: \"Vom Autor geprüft: nicht der Grund dieser Änderung\",",
-     "sha256": "632a3ce6033f764b80ca1bb8a2c500ab8ec11a1d8d08a353b82d500bd404e4c6"
+     "sha256": "81a5d1ae954d1ea393b19a63df7eef9780e780b8bfa5c075a603892a57d6809a"
     }
    ],
    "reread_after": "freeze"
@@ -7022,9 +7022,9 @@
     },
     {
      "path": "docs/architecture/10-quality-and-evaluation.md",
-     "line": 918,
+     "line": 937,
      "quote": "The answers held more approved sentences than on 21 December",
-     "sha256": "192f116216866c019198f764b3f2f74d39d0f355ddf803f51dbb0d0c991f0829"
+     "sha256": "2e3bfb8a2c27994b14554c0614be9de39fec868c3bd7b75013eeb965d9be1b62"
     },
     {
      "path": "docs/evidence/2026-12-21-search-ways/README.md",
@@ -7084,7 +7084,7 @@
      "path": "docs/architecture/10-quality-and-evaluation.md",
      "line": 129,
      "quote": "by astra's verdicts B 19, A 18, C 16 `ja` of 20; no difference shown | 9 and 10 December 2026",
-     "sha256": "192f116216866c019198f764b3f2f74d39d0f355ddf803f51dbb0d0c991f0829"
+     "sha256": "2e3bfb8a2c27994b14554c0614be9de39fec868c3bd7b75013eeb965d9be1b62"
     }
    ],
    "reread_after": "freeze"
