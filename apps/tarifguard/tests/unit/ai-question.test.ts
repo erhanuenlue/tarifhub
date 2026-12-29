@@ -18,6 +18,12 @@ describe("a run without a draft", () => {
     });
   });
 
+  it("says why its books refused it, as when they refuse before it begins", () => {
+    expect(failed({ outcome: "refused", detail: "admission_budget", notice: "Lauf verweigert: Kostengrenze erreicht: kein weiterer Modellaufruf." })).toMatchObject({
+      state: "failed", title: "Lauf verweigert", detail: "Kostengrenze erreicht: kein weiterer Modellaufruf.",
+    });
+  });
+
   it("claims no decision when the model wrote an answer without a statement", () => {
     const run = settled(cases.empty as unknown as AgentRunResponse, new Date(0));
     expect(run).toMatchObject({ state: "failed", title: "Keine Antwort", view: { chose: "unknown", written: null } });

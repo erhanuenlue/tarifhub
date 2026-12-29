@@ -22,15 +22,19 @@ Steps:
    `git ls-files --others --ignored --exclude-standard | grep -E '(^|/)\.env|^tools/commentary_rag/local/'` prints a path,
    stop and ask for a clean worktree of the head commit.
 3. Write the review brief to a new file outside the repository (`mktemp`). It holds, in this order: the request to review
-   `git diff <base> <head>` and nothing else; the acceptance criteria; the reporting rules, copied in full; and the read
-   limit (nothing outside this repository, no `.env*` file, nothing under `tools/commentary_rag/local/`). It holds no
-   earlier finding or verdict. A recheck is a new run of yours whose brief names the one correction to check.
+   the change `git diff <base> <head>`, with findings about this change alone; the permission to read every tracked file
+   (`git ls-files`) the change rests on or touches and to run commands that write nothing, because a diff alone does not show
+   what calls the code or whether a claim holds; the acceptance criteria; the reporting rules, copied in full; and the read
+   limit (nothing outside this repository, no file Git does not track, no `.env*` file, nothing under
+   `tools/commentary_rag/local/`, no holdout content and nothing of the 2027 test material). It holds no earlier finding or
+   verdict. A command that fails because the sandbox forbids writing is no finding. A recheck is a new run of yours whose
+   brief names the one correction to check.
 4. Run Codex once, from the repository root, in its read-only sandbox:
 
    ```sh
    codex review -c sandbox_mode=read-only \
      -c model=gpt-6.3-astra -c review_model=gpt-6.3-astra \
-     -c model_reasoning_effort=ultra -c features.memories=false - < "$REVIEW_BRIEF"
+     --effort ultra -c features.memories=false - < "$REVIEW_BRIEF"
    ```
 
 5. Report, in this order: the findings exactly as Codex wrote them; the model and reasoning effort that Codex itself

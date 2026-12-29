@@ -245,7 +245,7 @@ Paid, with `OPENAI_API_KEY`, only for a new candidate: `develop.py probe <wordin
 |---|---|
 | [rule.md](rule.md), `freeze.json` | the rule of the measurement, and the SHA-256 of everything that decides an outcome or a figure |
 | `dev-cases.json`, `requests.json` | the 103 statements, and per statement its class and the SHA-256 of its request |
-| `runs/` | one ledger per pass: every raw reply, written the moment it arrived |
+| `runs/` | one ledger per pass: every raw reply, written the moment it arrived. K1: `k1-v1-probe.jsonl`, `k1-v1-pass1.jsonl`, `k1-v1-pass2.jsonl`, `k1-v1-pass3.jsonl`; K2: `k2-v1-probe.jsonl`, `k2-v1-pass1.jsonl`, `k2-v1-pass2.jsonl`, `k2-v1-pass3.jsonl` |
 | `results.json`, [errors.md](errors.md) | the counts from the ledgers, and every error word for word |
 | `wording/` | the instruction and answer form of K1, the prefix of K2 |
 | `scripts/measure.py`, `scripts/score.py` | the measurement on new statements, and its count by the rule |

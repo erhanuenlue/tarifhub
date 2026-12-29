@@ -6,15 +6,34 @@ Next: [1. Introduction and goals](architecture/01-introduction-and-goals.md)
 
 <!-- page-navigation-top:end -->
 
-The Change Analyst answers one question about the Analysenliste, the official Swiss list of laboratory analyses and their tax points: what changed at a position between two dated editions, why, and on which page of the official document it stands. On the product page `/change-analyst`, code builds the answer from the official values and from sentences of the official commentary that Erhan Ünlü, the author, approved; no model writes, checks or releases anything in it ([ADR-037](adr/037-evidence-answer.md)). The comparison page `/change-analyst/vergleichsarm` keeps the earlier path: a model writes the answer, and a release gate shows only what its checks confirm ([ADR-026](adr/026-commentary-evidence-search.md), [ADR-030](adr/030-change-analyst-api.md)).
+The Change Analyst answers one kind of question about official documents (what changed at a position, and why) with a pipeline of AI steps, and this documentation shows for each step how it works and what it was measured to do. A position is one entry of the Analysenliste, the official Swiss list of laboratory analyses and their tariffs. Code cuts the commentaries of the Swiss Federal Office of Public Health (BAG) on this list into passages, and a search model turns them into vectors. For a question on the main page, code picks the first passages, at most five. A language model reads them, decides whether to search further, by word and by meaning, and writes a draft. Code and other models check each statement of it. Of 71 statements from six selections of positions that had passed every check, the author found 35 not fully supported, most often because the cited passage left open whether the sentence holds for the position asked about. The valid answer is therefore built by code, from official values and from sentences of the official commentary that he approved.
 
-The Change Analyst is the project work in the CAS AI Engineering at FFHS and stands on an inherited base (commit 530f850); [ABGRENZUNG.md](../ABGRENZUNG.md) shows, in German, what belongs to which. The working repository is github.com/erhanuenlue/tarifhub.
+A user can now ask why a tariff changed and gets the reason with the page of the official commentary, or a notice where the commentary gives none. The inherited base, the platform this project builds on, compares values and holds no commentary, so it can show that a value changed and not why. The author reads the answers beside the originals and judges whether they are correct, complete and useful; [chapter 10](architecture/10-quality-and-evaluation.md) gives every count with its limits.
+
+**What each step was measured to do.** Each figure belongs to the path it was measured on, and none is added to another. Where a person rated, it was the author, who also builds the system, unless another person is named.
+
+- **Search:** for 73 of 76 test questions, which were easy, all the evidence stood among the first five passages found (hybrid search of the product, which joins a ranking by word and one by meaning, 25 December 2026). This does not measure the first passages of the main page, because there code picks them.
+- **Agent:** it solved 18 of 19 test cases, as many as one fixed search that hands over ten passages, so no advantage is shown (the pilot, an earlier program on the command line, 29 November 2026).
+- **Draft:** 36 of 71 statements that had passed the checks were fully supported (19 December 2026). They come from the comparison arm, the path on which a model writes, kept beside the answer that code builds. The main page runs the same path, so this is the nearest measure of the draft it shows.
+- **Check:** four models were tried as judges of 20 whole answers. One of them, `gpt-6.2-astra`, agreed closely enough with the author: Cohen's kappa, the agreement beyond chance, was 0.69, and at least 0.6 was required. Against a specialist with tariff experience it was 0.36, below that limit. The version in use today, `gpt-6.3-astra`, was measured later, when these results were known: 0.83, 0.69 and 0.69 against the author in three passes. Among other answers of the same test the author had rated five wrong, and neither version recognised one of these five as wrong. On the comparison arm two judge models read single statements, not whole answers, and they are not told which position was asked about.
+- **Answer built by code:** the author judged whole answers on the product page, in samples chosen on purpose ([results](architecture/10-quality-and-evaluation.md#answers-of-the-product-page)). Nobody has judged the excerpt that the main page shows.
+
+**Three pages show it.**
+
+- **The main page** `/change-analyst` lets one of six prepared questions run through five visible steps: search (retrieval), agent (tool use), draft (generation), check (models as judges) and answer. The statements that passed the checks stand there as a labelled draft and, apart from them, an excerpt of the answer that code builds.
+- **The product page** `/change-analyst/alle-aenderungen` gives the whole answer built by code, for each of the 174 positions that changed between the lists of 1 January and 1 July 2026. No sentence a model wrote stands on it ([ADR-037](adr/037-evidence-answer.md)).
+- **The comparison page** `/change-analyst/vergleichsarm` runs the comparison arm on any position of an imported comparison ([ADR-026](adr/026-commentary-evidence-search.md), [ADR-030](adr/030-change-analyst-api.md)).
+
+[The steps at a glance](architecture/06-runtime-view.md#the-steps-at-a-glance) lists the whole way in ten steps: four that prepare a document, five that answer a question, and the measurement. Each has its code, its decision and its result.
+
+The Change Analyst is the project work in the CAS AI Engineering at FFHS and stands on the inherited base (commit 530f850); [ABGRENZUNG.md](../ABGRENZUNG.md) shows, in German, what belongs to which. The working repository is github.com/erhanuenlue/tarifhub.
 
 ## Where to start
 
-- **To understand it:** [chapter 1](architecture/01-introduction-and-goals.md) says what the Change Analyst is for and what was to be reached, and [chapter 4](architecture/04-solution-strategy.md) how it is built and why. After them [ADR-037](adr/037-evidence-answer.md) records why code builds the answer of the product page and no model writes it; the [decision register](adr/README.md) leads to every other decision.
+- **To run the pipeline:** start with the [notebook of the pipeline](../notebooks/ai-pipeline/README.md). It takes one question through the same ten steps on the project's own code; its README gives the three commands, the downloads and the costs. Without a key it runs too, and the steps that need a language model then show the stored output of a real run.
+- **To start the application with its pages:** the [README of the repository](../README.md) describes the way. Behind it stand [chapter 7](architecture/07-deployment-view.md) with the processes, the three routes and the ports, and [the commands of the Change Analyst](agents/change-analyst.md) with the settings and the tests.
+- **To understand it:** [chapter 6](architecture/06-runtime-view.md) follows a question through the steps, [chapter 4](architecture/04-solution-strategy.md) says how each step was decided and why, and [chapter 1](architecture/01-introduction-and-goals.md) what was to be reached. [ADR-037](adr/037-evidence-answer.md) records why code builds the valid answer; the [decision register](adr/README.md) leads to every other decision.
 - **To check a result:** [chapter 10, "Results at a glance"](architecture/10-quality-and-evaluation.md#results-at-a-glance) lists every measurement with its count and its date, and [chapter 11](architecture/11-risks-and-limits.md) says what these results do not show. Behind them the [evidence records](evidence/README.md) hold each measurement with its limits, and the [human ratings](evidence/human-ratings.md) hold the author's judgements, in German.
-- **To run it:** the [README of the repository](../README.md) describes the start, [chapter 7](architecture/07-deployment-view.md) the processes, the three routes and the ports, and [the commands of the Change Analyst](agents/change-analyst.md) hold the steps, the settings and the tests.
 
 ## Contents
 
@@ -45,7 +64,6 @@ The Change Analyst is the project work in the CAS AI Engineering at FFHS and sta
     - [Sources](architecture/03-context-and-scope.md#sources)
 - [4. Solution strategy](architecture/04-solution-strategy.md)
     - [Decisions at a glance](architecture/04-solution-strategy.md#decisions-at-a-glance)
-    - [Comparison and change brief](architecture/04-solution-strategy.md#comparison-and-change-brief)
     - [Retrieval](architecture/04-solution-strategy.md#retrieval)
     - [Agent](architecture/04-solution-strategy.md#agent)
     - [Answer of the product page](architecture/04-solution-strategy.md#answer-of-the-product-page)
@@ -53,9 +71,11 @@ The Change Analyst is the project work in the CAS AI Engineering at FFHS and sta
     - [Model routes](architecture/04-solution-strategy.md#model-routes)
     - [LoRA beside the product](architecture/04-solution-strategy.md#lora-beside-the-product)
     - [Evaluation design](architecture/04-solution-strategy.md#evaluation-design)
+    - [Comparison and change brief](architecture/04-solution-strategy.md#comparison-and-change-brief)
     - [Sources](architecture/04-solution-strategy.md#sources)
 - [5. Building block view](architecture/05-building-block-view.md)
     - [Overview](architecture/05-building-block-view.md#overview)
+    - [Main page](architecture/05-building-block-view.md#main-page)
     - [Product page](architecture/05-building-block-view.md#product-page)
     - [Comparison arm](architecture/05-building-block-view.md#comparison-arm)
     - [Edition comparison and import](architecture/05-building-block-view.md#edition-comparison-and-import)
@@ -65,10 +85,11 @@ The Change Analyst is the project work in the CAS AI Engineering at FFHS and sta
     - [Map of the commentary tool](architecture/05-building-block-view.md#map-of-the-commentary-tool)
     - [Sources](architecture/05-building-block-view.md#sources)
 - [6. Runtime view](architecture/06-runtime-view.md)
-    - [Change brief for two editions](architecture/06-runtime-view.md#change-brief-for-two-editions)
+    - [A question on the main page](architecture/06-runtime-view.md#a-question-on-the-main-page)
     - [A question on the product page](architecture/06-runtime-view.md#a-question-on-the-product-page)
     - [A question on the comparison arm](architecture/06-runtime-view.md#a-question-on-the-comparison-arm)
     - [Search loops and their limits](architecture/06-runtime-view.md#search-loops-and-their-limits)
+    - [Change brief for two editions](architecture/06-runtime-view.md#change-brief-for-two-editions)
     - [Edition import from the browser](architecture/06-runtime-view.md#edition-import-from-the-browser)
     - [Evaluation run](architecture/06-runtime-view.md#evaluation-run)
     - [Sources](architecture/06-runtime-view.md#sources)

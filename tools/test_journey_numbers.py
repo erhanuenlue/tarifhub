@@ -1,8 +1,6 @@
 """Tests of tools/journey_numbers.py: python3 -m unittest tools/test_journey_numbers.py"""
 
-import copy
 import json
-import re
 import sys
 import tempfile
 import unittest
@@ -74,39 +72,32 @@ class JourneyNumbers(unittest.TestCase):
         self.assertIsNone(journey.summed(found, [date(2026, 12, 20)], SINCE, UNTIL))  # a landing without a session: nothing before it is complete
         self.assertIsNone(journey.summed({}, [], SINCE, UNTIL))
 
-    def test_every_chart_matches_the_counted_numbers(self):
+    def test_the_page_prints_the_counted_numbers(self):
+        """The table of docs/journey.md, row by row, with totals(); a million is rounded as the page rounds it."""
+        page = (journey.ROOT / "docs/journey.md").read_text(encoding="utf-8")
+        rows = {cells[1].strip(): cells[2].strip() for line in page.splitlines() if (cells := line.split("|"))[1:] and len(cells) == 5}
         numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8"))
-        for name, make in journey.CHARTS.items():
-            with self.subTest(name):
-                self.assertEqual((journey.charts.OUT / f"{name}.svg").read_text(encoding="utf-8"), make(numbers))
+        n = journey.totals(numbers)
+        december = sum(count for week, count in numbers["pull_requests"].items() if week >= "2026-11-30")
+        since = f"since {date.fromisoformat(n['sessions counted from']):%-d %B}"
+        millions = lambda name: f"{n[name] / 1e6:,.0f} million"
+        for row, told in {
+            "Pull requests landed": f"{n['pull requests']}, {december} of them from 30 November on",
+            **{f"Lines of {name}": f"{n[f'lines, {name}, until']:,} (base: {n[f'lines, {name}, since']:,})" for name in ("code", "tests", "documentation")},
+            "Recorded runs of the answer paths": f"{n['runs']}: {n['runs, ca']} of a change brief with its answer, {n['runs, as']} of the agent's search, {n['runs, eo']} of a model's ordering",
+            "Issues": f"{n['issues opened']} opened, {n['issues closed']} closed, {n['issues open']} still open",
+            "Coding sessions": f"at least {n['sessions']} {since}",
+            "Their running time": f"at least {n['hours']} hours {since}",
+            "Tokens (pieces of text) the models read in them": f"at least {millions('new_tokens')} new ones and {millions('cached_tokens')} read again, {since}",
+        }.items():
+            with self.subTest(row):
+                self.assertEqual(rows[row], told)
+        self.assertIn(f"Another {journey.ELSEWHERE} ran in other copies of the repository", page)
+        self.assertIn(journey.UNTIL[:8], page)
 
-    def test_the_chart_of_the_lines_says_that_not_every_file_is_counted(self):
-        svg = journey.lines_chart(json.loads(journey.NUMBERS.read_text(encoding="utf-8")))
-        self.assertIsNone(journey.kind("docs/cockpit/README.md"))
-        self.assertNotIn("every Markdown file", svg)
-        self.assertIn("working material", svg)
-
-    def test_the_sums_of_the_sessions_are_drawn_as_minimum_numbers(self):
-        numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8"))
-        figures, svg = journey.totals(numbers), journey.weeks_chart(numbers)
-        since = journey.day(numbers["sessions"]["from"])
-        self.assertIn(f"at least {figures['sessions']:,} since {since}", svg)
-        self.assertIn(f"hours, at least {figures['hours']:,} since {since}", svg)
-        self.assertIn(f"{journey.ELSEWHERE} more sessions", " ".join(re.sub("<[^>]*>", " ", svg).split()))
-
-    def test_without_transcripts_the_chart_shows_the_pull_requests_alone(self):
+    def test_without_transcripts_the_sums_leave_the_sessions_out(self):
         numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8")) | {"sessions": None}
-        self.assertNotIn("Coding sessions", journey.weeks_chart(numbers))
         self.assertNotIn("sessions", journey.totals(numbers))
-
-    def test_a_title_the_numbers_no_longer_carry_stops_the_run(self):
-        numbers = json.loads(journey.NUMBERS.read_text(encoding="utf-8"))
-        few, early = copy.deepcopy(numbers), copy.deepcopy(numbers)
-        few["lines"]["until"]["tests"] = 10
-        early["pull_requests"]["2026-10-26"] = 500
-        for make, wrong in ((journey.lines_chart, few), (journey.weeks_chart, early)):
-            with self.subTest(make.__name__), self.assertRaisesRegex(SystemExit, "no longer carries the title"):
-                make(wrong)
 
 
 if __name__ == "__main__":

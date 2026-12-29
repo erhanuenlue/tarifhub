@@ -222,6 +222,7 @@ class Excluded(Case):
             ".claude/skills/grill/SKILL.md": "skill\n",
             "docs/diagrams/change-analyst-request-path.html": "<html></html>\n",
             "docs/diagrams/change-analyst-request-path.png": b"\x89PNG\r\n\x1a\n",
+            "docs/diagrams/ai-pipeline.svg": "<svg/>\n",
         })
         out = self.tmp / "out"
         out.mkdir()
@@ -229,8 +230,10 @@ class Excluded(Case):
         self.assertEqual(findings, [])
         self.assertFalse((out / ".claude/skills").exists())
         self.assertFalse((out / "docs/diagrams/change-analyst-request-path.html").exists())
-        self.assertTrue((out / "docs/diagrams/change-analyst-request-path.png").exists())
-        self.assertEqual({p: n for p, n in excluded.items() if n}, {".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1})
+        self.assertFalse((out / "docs/diagrams/change-analyst-request-path.png").exists())
+        self.assertTrue((out / "docs/diagrams/ai-pipeline.svg").exists())
+        self.assertEqual({p: n for p, n in excluded.items() if n}, {
+            ".claude/skills": 1, "docs/diagrams/change-analyst-request-path.html": 1, "docs/diagrams/change-analyst-request-path.png": 1})
 
     def test_a_folder_holding_an_exclusion_fails(self):
         copy = self.folder({".claude/skills/grill/SKILL.md": "skill\n", ".claude/agents/a.md": "agent\n"})
@@ -260,11 +263,10 @@ class Excluded(Case):
 
     @unittest.skipUnless(HISTORY, "the history of the repository is not here")
     def test_what_a_page_shows_and_todays_new_files_stay(self):
-        new = [f"docs/diagrams/{name}.{ending}" for ending in ("svg", "html") for name in (
-            "project-overview", "answer-path", "comparison-arm", "search-loop", "context", "native-deployment", "evaluation",
-            "measurement-search", "architecture-overview", "z4-evaluation")]
-        new += ["docs/architecture/09-architecture-decisions.md", "docs/journey.md", "docs/diagrams/fonts/a.woff2", "tools/docs_navigation.py",
-                "tools/docs_hook.py", "tools/measurement_charts.py", "tools/embed_diagram_fonts.py", "docs/diagrams/change-analyst-request-path.png",
+        new = [f"docs/diagrams/{name}.svg" for name in (
+            "ai-pipeline", "pdf-to-vector", "agent-decision", "judge-models", "released-statements", "agent-equal-passages")]
+        new += ["docs/architecture/09-architecture-decisions.md", "docs/journey.md", "tools/drawings/fonts/a.woff2", "tools/docs_navigation.py",
+                "tools/docs_hook.py", "tools/drawings/draw.py", "tools/drawings/evidence.py",
                 "docs/img/change-analyst/02-brief.png", "docs/brand/tokens.css", "docs/brand/assets/logo-header.svg", "docs/brand/assets/logo-primary.svg"]
         self.assertEqual([path for path in new if any(fc.under(path, entry) for entry in fc.EXCLUDE)], [])
 

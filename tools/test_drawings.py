@@ -4,6 +4,7 @@ uv run --python 3.12 --no-project --with-requirements tools/drawings/requirement
 """
 
 import base64
+import itertools
 import json
 import re
 import sys
@@ -107,6 +108,100 @@ class Drawings(unittest.TestCase):
                 fig.b, before = [re.sub("|".join(map(re.escape, other)), lambda m, to=other: to[m[0]], x) for x in fig.b], fig.b
                 self.assertNotEqual(fig.b, before)
                 self.assertNotEqual(evidence.FACTS[Path(rel).stem](script).faults(fig), [])
+
+    def test_figures_that_change_places_between_tables_panels_or_marks_are_a_fault(self):
+        """Each figure still stands beside words that fit it somewhere in the drawing, but not here."""
+        for name, *pairs in (
+            ("pdf-to-vector", (("fe1856df…", 1), ("e9b02f4b…", 0))),  # the two checksums of the passage table
+            ("agent-equal-passages", (("109 of 114", 0), ("177 of 210", 0))),  # one row of the two panels
+            ("released-statements", (("36", 0), ("31", 0)), (("fully supported", 0), ("partly", 0))),  # the legend
+        ):
+            with self.subTest(name):
+                script, build = draw.DRAWINGS[f"{draw.DOCS}/{name}.svg"]
+                fig = build()
+                at = lambda words, nth, fig=fig: [k for k, x in enumerate(fig.b) if f">{words}</text>" in x][nth]
+                for (one, i), (two, j) in pairs:
+                    a, b = at(one, i), at(two, j)
+                    fig.b[a] = fig.b[a].replace(f">{one}<", f">{two}<")
+                    fig.b[b] = fig.b[b].replace(f">{two}<", f">{one}<")
+                self.assertNotEqual(evidence.FACTS[name](script).faults(fig), [])
+
+    def test_no_two_texts_of_a_drawing_can_change_places_unseen(self):
+        """Every pair, in all eight drawings. Two full lines, such as the title and a note, may: each says all it means itself."""
+        for rel, (script, build) in draw.DRAWINGS.items():
+            with self.subTest(rel):
+                units, facts = evidence.texts(build()), evidence.FACTS[Path(rel).stem](script)
+                self.assertEqual(facts.misplaced(units), [])
+                unseen = []
+                for (i, one), (j, two) in itertools.combinations(enumerate(units), 2):
+                    if one != two and min(len(one), len(two)) <= 45:
+                        other = [*units]
+                        other[i], other[j] = two, one
+                        if not facts.misplaced(other):
+                            unseen.append((one, two))
+                self.assertEqual(unseen, [])
+
+    def test_a_mark_that_shows_another_value_is_a_fault(self):
+        """What is drawn is read back: a point through its ticks, a box through the legend, a curve through its two ends."""
+        for name, old, new in (
+            ("agent-equal-passages", "L162.4 221.1", "L162.4 211.1"),  # one point of the curve
+            ("agent-equal-passages", 'cx="162.429" cy="221.053"', 'cx="162.429" cy="211.053"'),  # one dot on it
+            ("agent-equal-passages", 'cx="280.071"', 'cx="290.071"'),  # the median of the agent
+            ("released-statements", '"f-half s-ink" x="215.301"', '"f-ground s-ink" x="215.301"'),  # one of the legend
+            ("released-statements", '"f-half s-ink" x="485.1"', '"f-ground s-ink" x="485.1"'),  # one statement
+            ("judge-models", 'cx="439.1"', 'cx="449.1"'),  # kappa of one judge
+            ("ai-pipeline", "M480 457C536 457", "M480 442C536 442"),  # one citation
+            ("pdf-to-vector", '"s-mark" d="M770.6 ', '"s-line" d="M770.6 '),  # the place of the passage in a ranking
+        ):
+            with self.subTest(f"{name}: {old}"):
+                script, build = draw.DRAWINGS[f"{draw.DOCS}/{name}.svg"]
+                fig = build()
+                fig.b, before = [line.replace(old, new) for line in fig.b], fig.b
+                self.assertNotEqual(fig.b, before, "the test looks for a mark that is no longer there")
+                self.assertNotEqual(evidence.FACTS[name](script).faults(fig), [])
+
+    def test_a_text_or_a_mark_at_another_place_on_the_sheet_is_a_fault(self):
+        """The order of drawing stays, only the place changes: two figures trade their rows, a line starts at another passage."""
+        place = re.compile(r' x="[^"]+" y="[^"]+"')
+        for name, one, two in (
+            ("agent-equal-passages", ">109 of 114</text>", ">112 of 114</text>"),
+            ("released-statements", ">10 of 10</text>", ">8 of 8</text>"),
+            ("ai-pipeline", 'd="M138 373H424"', 'd="M138 382H424"'),  # from the first passages to the model
+        ):
+            with self.subTest(name):
+                rel = f"{draw.DOCS}/{name}.svg"
+                script, build = draw.DRAWINGS[rel]
+                fig = build()
+                i = next(k for k, line in enumerate(fig.b) if one in line)
+                if one.startswith(">"):
+                    j = next(k for k, line in enumerate(fig.b) if two in line)
+                    a, b = place.search(fig.b[i])[0], place.search(fig.b[j])[0]
+                    self.assertNotEqual(a, b)
+                    fig.b[i], fig.b[j] = fig.b[i].replace(a, b), fig.b[j].replace(b, a)
+                else:
+                    fig.b[i] = fig.b[i].replace(one, two)
+                with mock.patch.dict(draw.DRAWINGS, {rel: (script, lambda fig=fig: fig)}):
+                    self.assertNotEqual(draw.drawing(rel)[1], [])
+
+    def test_a_label_and_its_figure_that_trade_places_in_a_script_are_a_fault(self):
+        """What a script calls a figure comes from the evidence too: the script swaps two of its own words, and the check sees it."""
+        words = index.EN
+        swapped = words | dict(numbers=words["waynote"][2], waynote=(*words["waynote"][:2], words["numbers"]))
+        with mock.patch.object(index, "EN", swapped):
+            self.assertNotEqual(evidence.index(index).faults(index.build(index.EN)), [])
+        (one, topic, *a), (two, other, *b) = measure.ROWS[0], measure.ROWS[-1]
+        with mock.patch.object(measure, "ROWS", [(one, other, *a), *measure.ROWS[1:-1], (two, topic, *b)]):
+            self.assertNotEqual(evidence.measure(measure).faults(measure.build()), [])
+        fig = equal.build()
+        fig.d = fig.d.replace("Claude 112", "·").replace("Qwen3.5-9B 153", "Claude 112").replace("·", "Qwen3.5-9B 153")
+        self.assertNotEqual(evidence.equal(equal).faults(fig), [])
+
+    def test_a_picture_nobody_has_looked_at_is_a_fault(self):
+        """Any changed word, also one without a figure: the names of two tables of the index."""
+        rel = f"{draw.DOCS}/pdf-to-vector.svg"
+        first, second, *rest = index.EN["about"]
+        with mock.patch.object(index, "EN", index.EN | dict(about=(second, first, *rest))):
+            self.assertNotEqual(draw.drawing(rel)[1], [])
 
     def test_a_line_that_leaves_a_quotation_is_a_fault(self):
         fig = index.build(index.EN)

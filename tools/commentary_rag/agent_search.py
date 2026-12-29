@@ -33,7 +33,7 @@ import json
 import math
 import os
 import time
-from collections.abc import Callable, Iterator, Mapping, Sequence
+from collections.abc import Callable, Collection, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -284,20 +284,21 @@ def _committed(events: list[dict]) -> float:
     return round(sum(settled.get(k, v) for k, v in reserved.items()), 6)
 
 
-def unsettled(path: Path, *, older_than_s: float) -> set[str]:
-    """The runs whose first step a ledger reserved so long ago and never settled; none where the ledger
-    cannot be read, which every booking refuses by itself."""
+def unsettled(path: Path, *, older_than_s: float) -> dict[str, int | None]:
+    """The runs whose first step a ledger reserved so long ago and never settled, each with the process that
+    holds it (None where the line names none); none where the ledger cannot be read, which every booking
+    refuses by itself."""
     try:
         events = _ledger(path, pinned=False)[1]
         settled = {e["run"] for e in events if e["event"] == "settle"}
         now = datetime.now(UTC)
         return {
-            e["run"]
+            e["run"]: e.get("pid")
             for e in events
             if e["run"] not in settled and (now - datetime.fromisoformat(e["at"])).total_seconds() > older_than_s
         }
     except (OSError, ValueError, KeyError, TypeError):
-        return set()
+        return {}
 
 
 def _append(path: Path, event: dict) -> None:
@@ -394,6 +395,7 @@ class Route:
     limit_usd: float  # the limit this process is configured with
     ledgers: Mapping[str, Path]  # the model steps' ledgers and the hold, by name
     product: Callable[[], tuple[float | None, float]] = lambda: (None, 0.0)  # pinned limit, committed USD
+    ended: Callable[[], Mapping[str, Collection[str]]] = dict  # by ledger, the runs that ended and may still be open in it
 
     def books(self, name: str) -> RouteBooks:
         """The books of one of the route's ledgers, as a model step reserves and settles them."""
@@ -405,6 +407,7 @@ class Route:
         books are kept under another limit, or they cannot be read or written."""
         try:
             with _locked(self.lock):
+                self._give_back()
                 try:
                     recorded, committed = self._check()
                 except _OtherLimit:
@@ -426,7 +429,8 @@ class Route:
         with self._held():
             recorded, committed = self._check()
             self._open(recorded)
-            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount})
+            _append(self.ledgers[name], {"event": "reserve", "run": run, "step": step, "reserved_usd": amount,
+                                         "pid": os.getpid()})
             return round(sum(committed[n] for n in beside), 6)
 
     def committed(self, names: Sequence[str]) -> float:
@@ -441,9 +445,20 @@ class Route:
         """The route's lock; books that cannot be written under it are refused as such."""
         try:
             with _locked(self.lock):
+                self._give_back()
                 yield
         except OSError as exc:
             raise ValueError("books_unwritable: the route's books cannot be written") from exc
+
+    def _give_back(self) -> None:
+        """Under the lock of the booking or the reading that follows: settle at nothing what runs that ended
+        (``ended``) still hold. It is read again here, so of two runs at once the first writes and the second
+        finds nothing open. What cannot be written stays booked, the higher amount, until the next time."""
+        for name, runs in self.ended().items():
+            with contextlib.suppress(OSError):
+                for run in sorted(set(unsettled(self.ledgers[name], older_than_s=-math.inf)).intersection(runs)):
+                    _append(self.ledgers[name], {"event": "settle", "run": run, "step": 0, "cost_usd": 0.0,
+                                                 "basis": "freigegeben", "usage": None})
 
     def settle(self, name: str, run: str, step: int, cost: float, basis: str,  # noqa: PLR0913 - one settlement's fields
                usage: dict | None) -> bool:
@@ -465,6 +480,12 @@ class Route:
             return self._read()
         except OSError as exc:
             raise ValueError("books_unreadable: the route's books cannot be read") from exc
+        except _OtherLimit:
+            raise
+        except (ValueError, KeyError, TypeError) as exc:  # a cut line, an event without its amount: damaged as well
+            said = str(exc)
+            raise ValueError(said if said.startswith(("ledger_damaged", "books_unreadable"))
+                             else "ledger_damaged: the route's books hold a line that cannot be read") from exc
 
     def _read(self) -> tuple[bool, dict[str, float]]:
         recorded = self._recorded()
