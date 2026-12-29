@@ -14,9 +14,9 @@ The valid answer is therefore built by other parts, which hold no language model
 
 ## Overview
 
-![One stored run on positions 4700.00 and 1368.00 in five steps. Code picks 5 of the 31 passages of the commentary. The model finds them not enough, searches by word and meaning in its own words and gets 5 more. It writes 15 statements, each tied to passages. Code and two judge models let 12 pass and hold 3 back. Apart from this draft, code builds the answer from the official values and from sentences a person approved.](../diagrams/ai-pipeline.svg)
+![A question on positions 4700.00 and 1368.00 in five steps: a stored run of a model and, apart from it, the answer by code. Code picks 5 of the 31 passages of the commentary. The model finds them not enough, searches by word and meaning in its own words and gets 5 more. It writes 15 statements, each tied to passages. Code and two judge models let 12 pass and hold 3 back. Apart from this draft, code builds the answer from the official values and from sentences a person approved.](../diagrams/ai-pipeline.svg)
 
-*A model searches and writes, code builds the answer: one run with Claude Opus 5.5 on the comparison arm, the loop that the main page runs too. Source: [stored run V02](../evidence/2026-12-20-agent-live/README.md), 20 December 2026.*
+*A model searches and writes, code builds the answer. Left of the vertical line one run with Claude Opus 5.5 on the comparison arm, the loop that the main page runs too; source: [stored run V02](../evidence/2026-12-20-agent-live/README.md), 20 December 2026. Right of it the answer as code builds it; source: step 9 of the [notebook of the pipeline](../../notebooks/ai-pipeline/README.md), 28 December 2026.*
 
 The example is the Swiss list of laboratory analyses, the Analysenliste, which the Federal Office of Public Health (BAG) publishes in dated editions. The Change Analyst answers what changed between two of them, and what the BAG's own commentary says about it. Its parts stand in five places of the repository, beside or inside parts of the inherited base (commit 530f850). The picture leaves out the inherited base; the last column of the table says which part of it each part uses. The LoRA experiment stands outside every path to an answer ([below](#experiment-outside-the-answer-path)).
 
@@ -200,7 +200,7 @@ What a model decided or wrote stands on a marked surface of its own, apart from 
 
 ### Stored runs of 20 December 2026
 
-Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date. The main page opens one of them, V02, for the pair 4700.00 and 1368.00 ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
+Twelve live runs of that day can be opened again: eight of the product page and four of the comparison arm. They come from files in the repository, each pinned by its SHA-256. Opening one asks no model, no judge and no store, and each run is labelled «GESPEICHERT» with its route, model and date. The main page opens one of them, V02, for the pair 4700.00 and 1368.00. There the run comes from its file as everywhere, and the answer beside it is built anew by code, from the store ([the runs and their record, in German](../evidence/2026-12-20-agent-live/README.md)).
 
 - `stored_runs.py` serves the runs and says when one is not shown, for example because a sentence in it is no longer approved as on that day.
 - `stored_shape.py` holds the form that the answers had on that day, so a later change of the product cannot alter them.

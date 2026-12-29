@@ -183,6 +183,26 @@ class Drawings(unittest.TestCase):
                 with mock.patch.dict(draw.DRAWINGS, {rel: (script, lambda fig=fig: fig)}):
                     self.assertNotEqual(draw.drawing(rel)[1], [])
 
+    def test_a_label_and_its_figure_that_trade_places_in_a_script_are_a_fault(self):
+        """What a script calls a figure comes from the evidence too: the script swaps two of its own words, and the check sees it."""
+        words = index.EN
+        swapped = words | dict(numbers=words["waynote"][2], waynote=(*words["waynote"][:2], words["numbers"]))
+        with mock.patch.object(index, "EN", swapped):
+            self.assertNotEqual(evidence.index(index).faults(index.build(index.EN)), [])
+        (one, topic, *a), (two, other, *b) = measure.ROWS[0], measure.ROWS[-1]
+        with mock.patch.object(measure, "ROWS", [(one, other, *a), *measure.ROWS[1:-1], (two, topic, *b)]):
+            self.assertNotEqual(evidence.measure(measure).faults(measure.build()), [])
+        fig = equal.build()
+        fig.d = fig.d.replace("Claude 112", "·").replace("Qwen3.5-9B 153", "Claude 112").replace("·", "Qwen3.5-9B 153")
+        self.assertNotEqual(evidence.equal(equal).faults(fig), [])
+
+    def test_a_picture_nobody_has_looked_at_is_a_fault(self):
+        """Any changed word, also one without a figure: the names of two tables of the index."""
+        rel = f"{draw.DOCS}/pdf-to-vector.svg"
+        first, second, *rest = index.EN["about"]
+        with mock.patch.object(index, "EN", index.EN | dict(about=(second, first, *rest))):
+            self.assertNotEqual(draw.drawing(rel)[1], [])
+
     def test_a_line_that_leaves_a_quotation_is_a_fault(self):
         fig = index.build(index.EN)
         fig.b = [line for line in fig.b if index.QUOTE[5] not in line]

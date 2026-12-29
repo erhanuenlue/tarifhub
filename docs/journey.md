@@ -22,7 +22,7 @@ A review by a model is no audit by a person. Nearly all [verdicts](evidence/huma
 
 ## The work in numbers
 
-Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with [`tools/journey_numbers.py`](../tools/journey_numbers.py), which writes [`tools/journey_numbers.json`](../tools/journey_numbers.json). The figures for each week stand in that file. What landed later is not in them.
+Counted from the inherited base (commit 530f850) to commit e493352e of 27 December 2026 with [`tools/journey_numbers.py`](../tools/journey_numbers.py), which writes [`tools/journey_numbers.json`](../tools/journey_numbers.json). The figures for each week stand in that file, the running time in minutes and the tokens as new and read again. What landed later is not in them.
 
 | What | Number | How it was counted |
 |---|---|---|

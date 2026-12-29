@@ -38,6 +38,14 @@ TOPICS = {
     "de": {"4700.00": "Auftragstaxe", "1368.00": "Neugeborenen- Screening"},
 }
 MODELS = {"claude-opus-5-5": "Claude Opus 5.5"}
+SELECTIONS = {  # what the positions on the sheet of 19 December are about, in English
+    "1474.10": "cytokines",
+    "1012.00 + 1745.00": "blood group serology",
+    "1653.00 + 1744.00": "blood group serology",
+    "4700.00 + 1368.00": "order fee, newborn screening",
+    "4707.10 + 4707.20": "surcharges",
+    "6203.56": "genetic sequencing",
+}
 
 
 def text(path):
@@ -406,7 +414,7 @@ def _index(m, L, language):
         *("document", about[0], "document_sha256", document),
         *("edition", doc["edition"], "page_count", doc["page_count"]),
         *("passage", about[1], "document_sha256", document, *place, "text", L["text_"], "indexed_sha256", indexed),
-        *("embedding", about[2], "vector", L["numbers"], "model", model, "indexed_sha256", indexed),
+        *("embedding", about[2], "vector", f"{k} {'Zahlen' if de else 'numbers'}", "model", model, "indexed_sha256", indexed),
         *("revision", about[3], "revision_id", rev["revision_id"], "created_at", rev["created_at"][:10]),
         *("settings_sha256", short(P + "revision", "settings_sha256")),
         *("1", "n", "n", "1"),  # one document, many passages; many passages, one vector
@@ -446,9 +454,10 @@ def _index(m, L, language):
         )
         months = ("January", "July")
     ranked = [t for way, p in zip(ways, places) for t in (way, f"{p} {of} {whole}")]
+    asked = (*L["waynote"][:-1], f"{both}.")
     drawn = [t for (term, name, _), told in zip(L["tiles"], tiles) for t in (term, name, told)]
     numbers = [s.replace("-", "−") for s in m.NUM]
-    e.follows(*drawn, *months, loc, *m.QUOTE, *numbers, more, *ranked, *L["waynote"])  # the upper half, whole
+    e.follows(*drawn, *months, loc, *m.QUOTE, *numbers, more, *ranked, *asked)  # the upper half, whole
     e.marks(
         "the marks of the passage",
         readback.followed,
@@ -745,7 +754,7 @@ def measure(m):
             {r[0]: [words[kind] for kind in kinds for _ in range(count[r[0], kind])] for r in m.ROWS},
         ),
     )
-    under = lambda group: [t for r in group for t in (r[0], r[1], f"{r[2]} of {sum(r[2:])}")]
+    under = lambda group: [t for r in group for t in (r[0], SELECTIONS[r[0]], f"{r[2]} of {sum(r[2:])}")]
     e.follows(
         *(full, words["belegt"], partly, words["teilweise"], none, words["nicht belegt"]),
         *(f"{EN[len(clean)].capitalize()} selections: {ok} of {ok} fully supported", *under(clean)),
@@ -816,7 +825,8 @@ def equal(m):
         agents = {name: (float(a[4]), float(a[7])) for name, a in zip(named, (first, second))}
         wholes.append(of)
         seen.append(dict(line=line, dots=line, range=ends) | agents)
-        e.says(f"{short}, of {of}: {body[0]}, {body[1]}", f"{name} {first[7]}", first[0], second[0])
+        each = "" if seen[1:] else " in each run"  # said once, for the first day
+        e.says(f"{short}, of {of}: {body[0]}, {body[1]}{each}, {name} {first[7]}.", first[0], second[0])
         e.claim(f"{when}: with more passages the simple search finds more than with ten", int(first[8]) > curve[0])
         e.claim(f"{when}: at equal count the simple search beats Qwen3-4B", int(second[8]) > int(second[7]))
         e.sentences.append(f"{second[8]} to {second[7]}")

@@ -73,7 +73,7 @@ Notes to the table:
 
 ### Every place where a model works
 
-This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). On the product page no model writes, checks or releases a sentence. The three rows of the comparison arm, its answer and its two checks, also run for each question on the main page.
+This table names each model step, where it runs and what it was evaluated on. The Claude route calls the Claude API, the local route calls a model on the user's own computer through Ollama. Both are described in [chapter 4, "Model routes"](04-solution-strategy.md#model-routes). On the product page no model writes, checks or releases a sentence. The three rows of the comparison arm, its answer and its two checks, also run for a question on the main page: the answer when a model is configured, the two checks when their key is there.
 
 | Model step | Where it runs | Model | Evaluated | On what | Section |
 |---|---|---|---|---|---|
@@ -99,7 +99,7 @@ This table names each model step, where it runs and what it was evaluated on. Th
 
 A third check of the comparison arm, which is told the position asked about, is built, frozen and switched off on both routes, and it was not measured on new statements ([the check on the asked position](../evidence/2026-12-29-position-check/README.md)); every figure of this chapter comes from before it.
 
-**The state before the repairs of 29 December 2026.** The figures of this chapter also come from before those repairs, which changed two things that touch a measurement. Three passages of the July commentary now carry the heading of their chapter, «Abgelehnte Anträge», when a model reads them; what it gets of all others is the same byte for byte. And one time now holds for a whole question of the comparison arm; nothing measured with one attempt ran under another limit. The section reader asks Ollama in another way since then, and its ten sections of the July import, asked in both ways, were linked alike ([known faults repaired](../evidence/2026-12-29-known-faults-repaired.md)).
+**The state before the repairs of 29 December 2026.** All measurements of this chapter come from before those repairs, except two single runs and one count that carry that date. The repairs changed two things that touch a measurement. Three passages of the July commentary now carry the heading of their chapter, «Abgelehnte Anträge», when a model reads them; what it gets of all others is the same byte for byte. And one time now holds for a whole question of the comparison arm; nothing measured with one attempt ran under another limit. The section reader asks Ollama in another way since then, and its ten sections of the July import, asked in both ways, were linked alike ([known faults repaired](../evidence/2026-12-29-known-faults-repaired.md)).
 
 A figure always belongs to the model and the date in its row. The two days of the search decision asked different versions of the page and are no comparison of models. Models of the inherited base are not part of this evaluation: [chapter 2, "Inherited base"](02-constraints-and-boundary.md#inherited-base).
 
@@ -861,7 +861,7 @@ What the page does with these passages is described in [chapter 6, "A question o
 
 Three things were measured on the product page: both search ways on 21 December 2026, the local model that took over on 24 December 2026, and the order by a model on 26 December 2026. The chart shows the first two, by the number of passages read.
 
-![Sentences of the commentary found, by number of passages read. 21 December 2026, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December 2026, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153. The curve of the simple search rises with every passage read, to 114 of 114 with nineteen passages.](../diagrams/agent-equal-passages.svg)
+![Sentences of the commentary found, by number of passages read. 21 December 2026, of 114: simple search 87 with ten passages, 109 with as many as the agent in each run, agent with Claude 112. 24 December 2026, of 210: simple search 129 with ten passages, 177 with as many as the agent, agent with Qwen3.5-9B 153. The curve of the simple search rises with the number of passages, with level stretches between; on 21 December it reaches 114 of 114 with nineteen passages.](../diagrams/agent-equal-passages.svg)
 
 *The agent of the product page («Agent», which starts with ten passages and only searches) beside the simple search, by the number of passages read. Six development questions, three runs each. Source: [equal_amount.py](../evidence/2026-12-21-search-ways/scripts/equal_amount.py), counted from the stored runs of 21 and 24 December 2026.*
 
