@@ -27,6 +27,7 @@ import analyst_store
 import local_provider
 import product_index
 import run_question
+import section_reader
 from test_analyst_api import CitingOllama
 import test_change_brief
 from test_change_brief import JAN, JUL
@@ -157,6 +158,36 @@ def test_a_fresh_import_s_key_is_the_one_of_before_the_agent_s_switch(api, monke
         keys.append(job["report"]["comparison_key"])
     assert local_provider.AGENT_DEFAULT_MODEL == local_provider.DEFAULT_MODEL  # the state of before
     assert keys[0] == keys[1]
+
+
+def test_a_sentence_is_shown_without_the_rest_of_its_heading_and_stored_with_it(api, monkeypatch):
+    """The heading's second line stands at the start of the stored sentence: the route gives what the page
+    shows beside it, and the stored sentence where the document cannot be read."""
+    assert api.post("/api/v1/imports", json={"edition": JUL}).status_code == 202
+    key = wait_for_job(api)["report"]["comparison_key"]
+
+    def quote() -> dict:
+        monkeypatch.setattr(analyst_api, "_PRINTED", {})
+        answer = api.get(f"/api/v1/comparisons/{key}/positions/1368.00")
+        assert answer.status_code == 200, answer.text
+        return answer.json()["reason"]["changes"][0]["reasons"][0]
+
+    stored = quote()  # the fixture's heading has one line
+    assert "shown" not in stored and stored["text"].startswith("Der Tarif für die Position 1368.00")
+    title = f"2.5 {stored['section_title']}"
+    two_lines = analyst_api.shown_sentence.Printed((section_reader.Heading(2, "2.5", f"{title} Der Tarif"),), ())
+    monkeypatch.setattr(analyst_api.shown_sentence, "printed", lambda data: two_lines)
+    assert quote() == {
+        **stored,
+        "shown": stored["text"].removeprefix("Der Tarif "),
+        "shown_title": f"{stored['section_title']} …",
+    }
+
+    def unread(data):
+        raise FileNotFoundError("pdftotext not found")
+
+    monkeypatch.setattr(analyst_api.shown_sentence, "printed", unread)
+    assert quote() == stored
 
 
 def test_only_a_listed_later_edition_can_be_imported(api):

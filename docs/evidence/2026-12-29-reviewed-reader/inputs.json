@@ -1,0 +1,2507 @@
+{
+ "schema": "reviewed-reader-inputs/1",
+ "steps": [
+  {
+   "before": "2025-07-01",
+   "edition": "2026-01-01",
+   "groups": [
+    {
+     "gid": "G1",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "75.6",
+     "after": "63.3",
+     "positions": [
+      "1619.00"
+     ],
+     "designation": "Procalcitonin",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G2",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Gerinnungfaktor XIII, Funktion",
+     "after": "Gerinnungsfaktor XIII, Funktion",
+     "positions": [
+      "1345.00"
+     ],
+     "designation": "Gerinnungsfaktor XIII, Funktion",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G3",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Dogues, analyses de confirmation",
+     "after": "Drogues, analyses de confirmation",
+     "positions": [
+      "1683.10"
+     ],
+     "designation": "Suchtstoffe, Bestätigungsanalytik",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G4",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, Ig oder IgG",
+     "after": "Zytomegalievirus, Ig oder IgG",
+     "positions": [
+      "3008.00"
+     ],
+     "designation": "Zytomegalievirus, Ig oder IgG",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G5",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, Ig oder IgG",
+     "after": "Zytomegalievirus, Ig oder IgG",
+     "positions": [
+      "3009.00"
+     ],
+     "designation": "Zytomegalievirus, Ig oder IgG",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G6",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, IgM",
+     "after": "Zytomegalievirus, IgM",
+     "positions": [
+      "3010.00"
+     ],
+     "designation": "Zytomegalievirus, IgM",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G7",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, IgG-Avidität",
+     "after": "Zytomegalievirus, IgG-Avidität",
+     "positions": [
+      "3012.00"
+     ],
+     "designation": "Zytomegalievirus, IgG-Avidität",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G8",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, Antigen-Nachweis",
+     "after": "Zytomegalievirus, Antigen-Nachweis",
+     "positions": [
+      "3014.00"
+     ],
+     "designation": "Zytomegalievirus, Antigen-Nachweis",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G9",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, Isolierung",
+     "after": "Zytomegalievirus, Isolierung",
+     "positions": [
+      "3015.00"
+     ],
+     "designation": "Zytomegalievirus, Isolierung",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G10",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, 1 Keim oder 1. Keim",
+     "after": "Zytomegalievirus, 1 Keim oder 1. Keim",
+     "positions": [
+      "3017.00"
+     ],
+     "designation": "Zytomegalievirus, 1 Keim oder 1. Keim",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G11",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, zusätzlicher Keim",
+     "after": "Zytomegalievirus, zusätzlicher Keim",
+     "positions": [
+      "3017.10"
+     ],
+     "designation": "Zytomegalievirus, zusätzlicher Keim",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G12",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, 1 Keim oder 1. Keim",
+     "after": "Zytomegalievirus, 1 Keim oder 1. Keim",
+     "positions": [
+      "3018.00"
+     ],
+     "designation": "Zytomegalievirus, 1 Keim oder 1. Keim",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G13",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Cytomegalievirus, 1 zusätzlicher Keim",
+     "after": "Zytomegalievirus, 1 zusätzlicher Keim",
+     "positions": [
+      "3018.10"
+     ],
+     "designation": "Zytomegalievirus, 1 zusätzlicher Keim",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G14",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Kallman-Syndrom",
+     "after": "Kallmann-Syndrom",
+     "positions": [
+      "6235.56"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G15",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Syndrome de Kallman",
+     "after": "Syndrome de Kallmann",
+     "positions": [
+      "6235.56"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G16",
+     "kind": "field",
+     "field": "designation.it",
+     "before": "Sindrome di Kallman",
+     "after": "Sindrome di Kallmann",
+     "positions": [
+      "6235.56"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G17",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Kallman-Syndrom",
+     "after": "Kallmann-Syndrom",
+     "positions": [
+      "6235.61"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G18",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Syndrome de Kallman",
+     "after": "Syndrome de Kallmann",
+     "positions": [
+      "6235.61"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G19",
+     "kind": "field",
+     "field": "designation.it",
+     "before": "Sindrome di Kallman",
+     "after": "Sindrome di Kallmann",
+     "positions": [
+      "6235.61"
+     ],
+     "designation": "Kallmann-Syndrom",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G20",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Art. 12d Bst. f KLV.\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "after": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "positions": [
+      "6247.55"
+     ],
+     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G21",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Art. 12d Bst. f KLV.\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "after": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV.\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "positions": [
+      "6247.56"
+     ],
+     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch und/oder erlaubt die Ermittlung der Trägerschaft bei Verdacht auf das Vorliegen einer Prädisposition für eine familiäre Krebskrankheit nach Artikel 12d Buchstabe f KLV.\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G22",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Friedreich’sche Ataxie",
+     "after": "Friedreich-Ataxie",
+     "positions": [
+      "6255.54"
+     ],
+     "designation": "Friedreich-Ataxie",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G23",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Friedreich’sche Ataxie",
+     "after": "Friedreich-Ataxie",
+     "positions": [
+      "6255.55"
+     ],
+     "designation": "Friedreich-Ataxie",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G24",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Friedreich’sche Ataxie",
+     "after": "Friedreich-Ataxie",
+     "positions": [
+      "6255.56"
+     ],
+     "designation": "Friedreich-Ataxie",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G25",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Friedreich’sche Ataxie",
+     "after": "Friedreich-Ataxie",
+     "positions": [
+      "6255.59"
+     ],
+     "designation": "Friedreich-Ataxie",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G26",
+     "kind": "field",
+     "field": "designation.de",
+     "before": "Friedreich’sche Ataxie",
+     "after": "Friedreich-Ataxie",
+     "positions": [
+      "6255.60"
+     ],
+     "designation": "Friedreich-Ataxie",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G27",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition)\nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition)\nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.50"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease), welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G28",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.51"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G29",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.54"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G30",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.55"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G31",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.56"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheiten 1:2000 oder seltener\nb. Monogene Krankheiten mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheiten beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheiten, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G32",
+     "kind": "field",
+     "field": "designation.fr",
+     "before": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est claire-ment défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "after": "Maladie génétique rare (maladie orpheline) présentant les critères suivants: \na. Prévalence génétique de la maladie égale ou inférieure à 1/2000 \nb. Maladie monogénique référencée dans le catalogue OMIM (Online Mendelian Inheritance in Man) \nc. La maladie génétique porte clairement préjudice à la santé \nd. Le diagnostic clinico-génétique de suspicion est clairement défini \ne. L’analyse de génétique moléculaire est diagnostique (et non présymptomatique ou prédictive, pas de polymorphismes pour prédisposition) \nf. La sensibilité diagnostique (taux d’identification des mutations) pour la mise en évidence spécifique de la maladie rare, en particulier en cas d’hétérogénéité marquée, se situe dans un intervalle acceptable",
+     "positions": [
+      "6299.59"
+     ],
+     "designation": "Seltene genetische Krankheiten (Orphan Disease) welche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G33",
+     "kind": "added",
+     "field": null,
+     "before": null,
+     "after": null,
+     "positions": [
+      "3489.00"
+     ],
+     "designation": "Dermatophyten",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G34",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: 1. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. 2. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die…",
+     "after": "…Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: 1. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. 2. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die…",
+     "positions": [
+      "6206.55",
+      "6217.55",
+      "6237.55",
+      "6247.55",
+      "6264.55",
+      "6272.50",
+      "6272.55",
+      "6279.55",
+      "6287.55",
+      "6299.50",
+      "6299.51",
+      "6299.54",
+      "6299.55",
+      "6299.59"
+     ],
+     "designation": null,
+     "removed": "Absatz 1 und 4 KVV unter folgenden Bedingungen 1 Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden 2 Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs",
+     "inserted": "Absätze 1 und 4 KVV unter folgenden Bedingungen 1 Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden 2 Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz"
+    },
+    {
+     "gid": "G35",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die…",
+     "after": "…Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die…",
+     "positions": [
+      "6217.60",
+      "6237.60",
+      "6264.60",
+      "6272.60",
+      "6279.60",
+      "6287.60",
+      "6299.60",
+      "6299.61",
+      "6299.62"
+     ],
+     "designation": null,
+     "removed": "Absatz 1 und 4 KVV unter folgenden Bedingungen a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs",
+     "inserted": "Absätze 1 und 4 KVV unter folgenden Bedingungen a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz"
+    },
+    {
+     "gid": "G36",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die…",
+     "after": "…Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die…",
+     "positions": [
+      "6206.56",
+      "6237.56",
+      "6247.56",
+      "6264.56",
+      "6272.56",
+      "6279.56",
+      "6287.56",
+      "6299.56"
+     ],
+     "designation": null,
+     "removed": "Absatz 1 und 4 KVV unter folgenden Bedingungen a Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs",
+     "inserted": "Absätze 1 und 4 KVV unter folgenden Bedingungen a Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz"
+    },
+    {
+     "gid": "G37",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…eine Untersuchung des unmittelbaren Genprodukts nach Art. 3 Bst. c GUMG durch, benötigt es eine Bewilligung nach Art. 28 GUMG. 3. Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst. 4. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden…",
+     "after": "…eine Untersuchung des unmittelbaren Genprodukts nach Artikel 3 Buchstabe c GUMG durch, benötigt es eine Bewilligung nach Artikel 28 GUMG. 3. Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst. 4. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden…",
+     "positions": [
+      "1900.00",
+      "1900.10",
+      "1900.20",
+      "1900.30",
+      "1900.40",
+      "1900.50",
+      "1900.60"
+     ],
+     "designation": null,
+     "removed": "Art 3 Bst c GUMG durch benötigt es eine Bewilligung nach Art 28 GUMG 3 Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst 4 Durchführung der Analysen im Ausland nach Artikel 36 Absatz",
+     "inserted": "Artikel 3 Buchstabe c GUMG durch benötigt es eine Bewilligung nach Artikel 28 GUMG 3 Die Durchführung der biochemischen Metaboliten-Bestimmungen zur Verlaufskontrolle wird vom GUMG nicht erfasst 4 Durchführung der Analysen im Ausland nach Artikel 36 Absätze"
+    },
+    {
+     "gid": "G38",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…eine Untersuchung des unmittelbaren Genprodukts nach Art. 3 Bst. c GUMG durch, benötigt es eine Bewilligung nach Art. 28 GUMG. 3. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden…",
+     "after": "…eine Untersuchung des unmittelbaren Genprodukts nach Artikel 3 Buchstabe c GUMG durch, benötigt es eine Bewilligung nach Artikel 28 GUMG. 3. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden…",
+     "positions": [
+      "1901.00",
+      "1901.10",
+      "1901.20",
+      "1901.30",
+      "1901.40"
+     ],
+     "designation": null,
+     "removed": "Art 3 Bst c GUMG durch benötigt es eine Bewilligung nach Art 28 GUMG 3 Durchführung der Analysen im Ausland nach Artikel 36 Absatz",
+     "inserted": "Artikel 3 Buchstabe c GUMG durch benötigt es eine Bewilligung nach Artikel 28 GUMG 3 Durchführung der Analysen im Ausland nach Artikel 36 Absätze"
+    },
+    {
+     "gid": "G39",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…kann im Ausland nach Artikel 36 Absatz 1 und 4 KVV erfolgen, unter der Bedingung, dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können; a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die…",
+     "after": "…kann im Ausland nach Artikel 36 Absätze 1 und 4 KVV erfolgen, unter der Bedingung, dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können; a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die…",
+     "positions": [
+      "6603.50",
+      "6603.51",
+      "6603.54"
+     ],
+     "designation": null,
+     "removed": "Absatz 1 und 4 KVV erfolgen unter der Bedingung dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs",
+     "inserted": "Absätze 1 und 4 KVV erfolgen unter der Bedingung dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz"
+    },
+    {
+     "gid": "G40",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Bundesamtes für Gesundheit im Sinne des Art. 16 Abs. 1 des Epidemiengesetzes vom 28. September…",
+     "after": "…Bundesamtes für Gesundheit im Sinne des Artikel 16 Absatz 1 des Epidemiengesetzes vom 28. September…",
+     "positions": [
+      "3432.00",
+      "3433.00"
+     ],
+     "designation": null,
+     "removed": "Art 16 Abs",
+     "inserted": "Artikel 16 Absatz"
+    },
+    {
+     "gid": "G41",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: 1. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. 2. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. 3. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+     "after": "1. Die Analysen müssen gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte).",
+     "positions": [
+      "6246.60"
+     ],
+     "designation": "Retinoblastom, Gen RB1",
+     "removed": "Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen 1 Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden 2 Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen 3 Die Organisation der Untersuchung der Probenversand die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV",
+     "inserted": "1 Die Analysen müssen gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden Das Dokument ist einsehbar unter www.bag.admin.ch/ref 2 Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5 Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl Resultaterstellung für 1-10 Gene (540 Taxpunkte)"
+    },
+    {
+     "gid": "G42",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b. Hinsichtlich Qualifikation des ausländischen Laboratoriums, Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14. Februar 2007 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. c. Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV.",
+     "after": "…Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl. Resultaterstellung für 1-10 Gene (540 Taxpunkte)",
+     "positions": [
+      "6206.60"
+     ],
+     "designation": "Seltene Krankheiten von Blut, Gerinnung, Immunsystem\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen a Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b Hinsichtlich Qualifikation des ausländischen Laboratoriums Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14 Februar 2007 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden c Die Organisation der Untersuchung der Probenversand die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV",
+     "inserted": "Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5 Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen c) Die Organisation der Untersuchung der Probenversand die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV 6 Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl Resultaterstellung für 1-10 Gene (540 Taxpunkte)"
+    },
+    {
+     "gid": "G43",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art. 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Art. 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art. 6 Bst. c GUMG und Art. 3 Abs. 2 Bst. b und c sowie Abs. 4 GUMV genügen; die für die…",
+     "after": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a. Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b. Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die…",
+     "positions": [
+      "6217.56"
+     ],
+     "designation": "Seltene Krankheit Haut, Bindegewebe oder Knochen \nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden Das Dokument ist einsehbar unter www.bag.admin.ch/ref 2 Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen a Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Art 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Art 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Art 6 Bst c GUMG und Art 3 Abs 2 Bst b und c sowie Abs",
+     "inserted": "Hochdurchsatz-Sequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden Das Dokument ist einsehbar unter www.bag.admin.ch/ref 2 Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen a Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz"
+    },
+    {
+     "gid": "G44",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie) 2. Sind mehrere Analysen Teil einer voraussichtlicher Serie von Analysen, die sich über eine Nacht, einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil, Verlauf der Troponinwerte), so entsprechen sie einem einzigen Auftrag 3. Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden, darf dieses die Position 4706.00 zusätzlich verrechnen. Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium, darf nur letzteres die Position 4706.00 verrechnen",
+     "after": "…Hämatologie, klinische Immunologie, med. Genetik, med. Mikrobiologie). 2. Sind mehrere Analysen Teil einer voraussichtlicher Serie von Analysen, die sich über eine Nacht, einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil, Verlauf der Troponinwerte), so entsprechen sie einem einzigen Auftrag. 3. Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden, darf dieses die Position 4706.00 zusätzlich verrechnen. Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium, darf nur letzteres die Position 4706.00 verrechnen.",
+     "positions": [
+      "4706.00"
+     ],
+     "designation": "Zuschlag für Nacht (19:00 bis 07:00 Uhr), Sonn- und Feiertage",
+     "removed": "Mikrobiologie) 2 Sind mehrere Analysen Teil einer voraussichtlicher Serie von Analysen die sich über eine Nacht einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil Verlauf der Troponinwerte) so entsprechen sie einem einzigen Auftrag 3 Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden darf dieses die Position 4706.00 zusätzlich verrechnen Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium darf nur letzteres die Position 4706.00 verrechnen",
+     "inserted": "Mikrobiologie) 2 Sind mehrere Analysen Teil einer voraussichtlicher Serie von Analysen die sich über eine Nacht einen Sonntag und/oder einen Feiertag erstrecken (z.B.Glukose-Tagesprofil Verlauf der Troponinwerte) so entsprechen sie einem einzigen Auftrag 3 Muss ein Teil des Auftrags an ein externes Laboratorium weitergeleitet werden darf dieses die Position 4706.00 zusätzlich verrechnen Bei Weiterleitung des ganzen Auftrags an ein externes Laboratorium darf nur letzteres die Position 4706.00 verrechnen"
+    },
+    {
+     "gid": "G45",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach San-ger mit der Position 6013.58 verrechnet werden.…",
+     "after": "…der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden.…",
+     "positions": [
+      "6230.60"
+     ],
+     "designation": "Porphyrien",
+     "removed": "San-ger",
+     "inserted": "Sanger"
+    },
+    {
+     "gid": "G46",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…elterlicher Antigenkonstellation mit Risiko für eine fetomaternale Alloimmunisierung oder bei Ansteigen der Antikörper bei der Mutter 3. Die Durchführung der Analysen der Antigene KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka) HPA-1a, HPA-5b, und anderer fötalen Antigene kann im Ausland nach Artikel 36 Absatz 1 und 4 KVV erfolgen, unter der Bedingung, dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können; a) Hinsichtlich Qualifikation des ausländischen Laboratoriums, Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14. Februar 2007 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. b) Die Organisation der Untersuchung, der…",
+     "after": "…elterlicher Antigenkonstellation mit Risiko für eine klinisch relevante fetomaternale Alloimmunisierung oder bei Ansteigen der Antikörper bei der Mutter. 3. Die Durchführung der Analysen der Antigene KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), HPA-1a, HPA-5b, und anderer fötalen Antigene kann im Ausland nach Artikel 36 Absätze 1 und 4 KVV erfolgen, unter der Bedingung, dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können; a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. b) Die Organisation der Untersuchung, der…",
+     "positions": [
+      "6604.50"
+     ],
+     "designation": "Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), \nRH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene",
+     "removed": "fetomaternale Alloimmunisierung oder bei Ansteigen der Antikörper bei der Mutter 3 Die Durchführung der Analysen der Antigene KEL1 (K) RH2 (C) Rh3 (E) Rh4 (c) JK1 (Jka) HPA-1a HPA-5b und anderer fötalen Antigene kann im Ausland nach Artikel 36 Absatz 1 und 4 KVV erfolgen unter der Bedingung dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können a) Hinsichtlich Qualifikation des ausländischen Laboratoriums Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14 Februar 2007 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden",
+     "inserted": "klinisch relevante fetomaternale Alloimmunisierung oder bei Ansteigen der Antikörper bei der Mutter 3 Die Durchführung der Analysen der Antigene KEL1 (K) RH2 (C) Rh3 (E) Rh4 (c) JK1 (Jka) HPA-1a HPA-5b und anderer fötalen Antigene kann im Ausland nach Artikel 36 Absätze 1 und 4 KVV erfolgen unter der Bedingung dass diese Analysen nicht in einem schweizerischen Laboratorium nach KVG durchgeführt werden können a) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen"
+    },
+    {
+     "gid": "G47",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…durchgeführt werden. Das Dokument ist einsehbar unter www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums, Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14. Februar 2007 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV. 6. Der Tarif setzt sich zusammen…",
+     "after": "…durchgeführt werden. Das Dokument ist einsehbar unter: www.bag.admin.ch/ref. 2. Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden. 3. Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden. 4. Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden, muss das Labor, das den ärztlichen Auftrag erhält, ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl. Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer). 5. Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen: a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden. b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15. Juni 2018 über genetische Untersuchungen beim Menschen (GUMG, SR 810.12) und Artikel 28 der Verordnung vom 23. September 2022 über genetische Untersuchungen beim Menschen (GUMV, SR 810.122.1) eingehalten werden. Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen; die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen. c) Die Organisation der Untersuchung, der Probenversand, die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV 6. Der Tarif setzt sich zusammen…",
+     "positions": [
+      "6247.60"
+     ],
+     "designation": "Seltene erbliche Tumorkrankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener \nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man) \nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit \nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben \ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition) \nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "unter www.bag.admin.ch/ref 2 Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5 Durchführung der Analysen im Ausland nach Artikel 36 Absatz 1 und 4 KVV unter folgenden Bedingungen a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b) Hinsichtlich Qualifikation des ausländischen Laboratoriums Information des verordnenden Arztes oder der verordnenden Ärztin und des Datenschutzes müssen die Bedingungen von Artikel 21 der Verordnung vom 14 Februar 2007 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden c) Die Organisation der Untersuchung der Probenversand die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV",
+     "inserted": "unter www.bag.admin.ch/ref 2 Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5 Durchführung der Analysen im Ausland nach Artikel 36 Absätze 1 und 4 KVV unter folgenden Bedingungen a) Die Analysen können in einem schweizerischen Laboratorium nach KVG nicht durchgeführt werden b) Hinsichtlich Qualifikation des ausländischen Laboratoriums und Information des verordnenden Arztes oder der verordnenden Ärztin müssen die Bedingungen von Artikel 29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28 der Verordnung vom 23 September 2022 über genetische Untersuchungen beim Menschen (GUMV SR 810.122.1) eingehalten werden Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen c) Die Organisation der Untersuchung der Probenversand die Weiterleitung des Untersuchungsbefundes mit allfälliger Übersetzung sowie die abschliessende Rechnung erfolgt durch ein schweizerisches Laboratorium nach Artikel 54 Absatz 3 KVV"
+    },
+    {
+     "gid": "G48",
+     "kind": "text",
+     "field": "Kumulierbarkeit",
+     "before": "",
+     "after": "Kumulierbar mit 3489.00 nur im Falle eines nicht interpretierbaren Resultats.",
+     "positions": [
+      "3418.00"
+     ],
+     "designation": "Dermatophyten",
+     "removed": "",
+     "inserted": "Kumulierbar mit 3489.00 nur im Falle eines nicht interpretierbaren Resultats"
+    },
+    {
+     "gid": "G49",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "after": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "positions": [
+      "6107.35",
+      "6203.60",
+      "6204.60",
+      "6205.61",
+      "6206.55",
+      "6206.56",
+      "6206.60",
+      "6207.61",
+      "6207.62",
+      "6210.61",
+      "6212.61",
+      "6214.60",
+      "6215.60",
+      "6216.61",
+      "6217.55",
+      "6217.56",
+      "6217.60",
+      "6218.61",
+      "6218.62",
+      "6221.60",
+      "6223.60",
+      "6224.61",
+      "6225.60",
+      "6227.61",
+      "6228.60",
+      "6231.60",
+      "6233.60",
+      "6234.60",
+      "6235.61",
+      "6236.60",
+      "6237.55",
+      "6237.56",
+      "6238.61",
+      "6238.62",
+      "6243.60",
+      "6244.60",
+      "6247.55",
+      "6247.56",
+      "6247.60",
+      "6248.61",
+      "6248.62",
+      "6252.60",
+      "6253.61",
+      "6255.60",
+      "6256.60",
+      "6258.60",
+      "6259.60",
+      "6260.61",
+      "6261.62",
+      "6262.60",
+      "6263.60",
+      "6264.55",
+      "6264.56",
+      "6264.60",
+      "6265.61",
+      "6265.62",
+      "6268.60",
+      "6269.60",
+      "6270.60",
+      "6271.60",
+      "6272.50",
+      "6272.55",
+      "6272.56",
+      "6272.60",
+      "6273.61",
+      "6273.62",
+      "6277.60",
+      "6278.60",
+      "6279.55",
+      "6279.56",
+      "6279.60",
+      "6280.61",
+      "6280.62",
+      "6283.61",
+      "6283.62",
+      "6284.60",
+      "6285.60",
+      "6286.60",
+      "6287.55",
+      "6287.56",
+      "6287.60",
+      "6288.61",
+      "6288.62",
+      "6299.50",
+      "6299.51",
+      "6299.54",
+      "6299.55",
+      "6299.56",
+      "6299.59",
+      "6299.60",
+      "6299.61",
+      "6299.62",
+      "6501.60"
+     ],
+     "designation": null,
+     "removed": "\"Medizinische Genetik\"",
+     "inserted": "in Medizinischer Genetik"
+    },
+    {
+     "gid": "G50",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Für die zielgerichtete…",
+     "after": "…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Für die zielgerichtete…",
+     "positions": [
+      "6241.55",
+      "6241.56",
+      "6242.55",
+      "6242.56",
+      "6243.55",
+      "6243.56",
+      "6245.55",
+      "6245.56",
+      "6246.55",
+      "6246.56"
+     ],
+     "designation": null,
+     "removed": "Art 12d Bst",
+     "inserted": "Artikel 12d Buchstabe"
+    },
+    {
+     "gid": "G51",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren)..",
+     "after": "…Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren).",
+     "positions": [
+      "3087.10",
+      "3126.10",
+      "3396.10"
+     ],
+     "designation": null,
+     "removed": "Pathogenitätsfaktoren)",
+     "inserted": "Pathogenitätsfaktoren)"
+    },
+    {
+     "gid": "G52",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…präventive Indikation zur Früherkennung des Kolonkarzinoms: alle 2 Jahre im Alter von 50 bis 69 Jahren gemäss Art. 12e Bst. d KLV.",
+     "after": "…präventive Indikation zur Früherkennung des Kolonkarzinoms: gemäss Artikel 12e Buchstabe d KLV.",
+     "positions": [
+      "1583.00",
+      "1583.01"
+     ],
+     "designation": null,
+     "removed": "alle 2 Jahre im Alter von 50 bis 69 Jahren gemäss Art 12e Bst",
+     "inserted": "gemäss Artikel 12e Buchstabe"
+    },
+    {
+     "gid": "G53",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…1. Januar 2000, revidiert am 16. dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: Referenzdokumente zur Verordnung über die Krankenversicherung (KVV) und zur Krankenpflege-Leistungsverordnung (KLV) und deren Anhänge (admin.ch) 3. Bei einem Mini-Mental-Status-Test (MMST) von…",
+     "after": "…1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 3. Bei einem Mini-Mental-Status-Test (MMST) von…",
+     "positions": [
+      "1774.00",
+      "1776.00"
+     ],
+     "designation": null,
+     "removed": "dezember 2021) nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) Das Dokument ist einsehbar unter Referenzdokumente zur Verordnung über die Krankenversicherung (KVV) und zur Krankenpflege-Leistungsverordnung (KLV) und deren Anhänge (admin.ch)",
+     "inserted": "Dezember 2021) nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) Das Dokument ist einsehbar unter www.bag.admin.ch/ref"
+    },
+    {
+     "gid": "G54",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel \"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), a. muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art. 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art. 4 FMedV durchgeführt werden. 2. Darf…",
+     "after": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), a. muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden. 2. Darf…",
+     "positions": [
+      "1762.00"
+     ],
+     "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+     "removed": "\"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) a muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art",
+     "inserted": "in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) a muss der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b muss die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel"
+    },
+    {
+     "gid": "G55",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel \"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss a. der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art. 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art. 4 FMedV durchgeführt werden.",
+     "after": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss a. der Facharzt / die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden.",
+     "positions": [
+      "1674.00"
+     ],
+     "designation": "Spermiocytogramm",
+     "removed": "\"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) muss a der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art",
+     "inserted": "in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) muss a der Facharzt / die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel"
+    },
+    {
+     "gid": "G56",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel \"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss a. der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art. 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art. 4 FMedV durchgeführt werden.",
+     "after": "…Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11), muss a. der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV; SR 810.112.2) erfüllen; und b. die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel 4 FMedV durchgeführt werden.",
+     "positions": [
+      "1177.10"
+     ],
+     "designation": "Autoantikörper gegen Spermien (Immunglobulin IgA, Immunglobulin IgG)",
+     "removed": "\"Gynäkologie und Geburtshilfe\" nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) muss a der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Art 2 Abs.1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Art",
+     "inserted": "in Gynäkologie und Geburtshilfe nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) muss a der Facharzt/ die Fachärztin die gesetzlichen Vorgaben nach Artikel 2 Absatz 1 der Fortpflanzungsmedizinverordnung (FMedV SR 810.112.2) erfüllen und b die Analyse in einem fortpflanzungsmedizinischen Laboratorium nach Artikel"
+    },
+    {
+     "gid": "G57",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 4. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab",
+     "after": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 4. Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers, der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt. Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch). Letzterer oder Letztere gibt, gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16. Dezember 2021 (www.bag.admin.ch/ref), eine Empfehlung ab.",
+     "positions": [
+      "6237.60"
+     ],
+     "designation": "Seltene metabolische und endokrine Krankheiten\nwelche folgende Kriterien aufweisen:\na. Genbasierte Prävalenz der Krankheit 1:2000 oder seltener\nb. Monogene Krankheit mit einem Eintrag in OMIM (Online Mendelian Inheritance in Man)\nc. Die genetische Krankheit beeinträchtigt eindeutig die Gesundheit\nd. Die klinisch-genetische Verdachtsdiagnose ist klar umschrieben\ne. Die molekulargenetische Analyse ist diagnostisch (nicht präsymptomatisch oder prädiktiv, keine Polymorphismen für Prädisposition)\nf. Die diagnostische Sensitivität (Mutationserfassungsrate) zum spezifischen Nachweis der seltenen Krankheit, insbesondere bei ausgeprägter Heterogenität, liegt in einem akzeptablen Bereich",
+     "removed": "\"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 4 Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch) Letzterer oder Letztere gibt gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16 Dezember 2021 (www.bag.admin.ch/ref) eine Empfehlung ab",
+     "inserted": "in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 4 Kostenübernahme nur auf vorgängige besondere Gutsprache des Versicherers der die Empfehlung des Vertrauensarztes oder der Vertrauensärztin berücksichtigt Im Falle einer negativen Beurteilung des Antrags um Kostengutsprache durch den Vertrauensarzt oder die Vertrauensärztin zieht dieser oder diese einen Experten oder eine Expertin der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) hinzu (www.sgmg.ch) Letzterer oder Letztere gibt gestützt auf das Formular „Antrag zur Verrechnung unter einer Orphan Disease-Position der Analysenliste“ vom 16 Dezember 2021 (www.bag.admin.ch/ref) eine Empfehlung ab"
+    },
+    {
+     "gid": "G58",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 5. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertig anerkannten Weiterbildungstitel verfügt.",
+     "after": "…Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 5. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen Weiterbildungstitel verfügt.",
+     "positions": [
+      "6230.60"
+     ],
+     "designation": "Porphyrien",
+     "removed": "\"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 5 Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden wenn sie unter der Verantwortung einer Person durchgeführt wird welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertig anerkannten",
+     "inserted": "in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 5 Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden wenn sie unter der Verantwortung einer Person durchgeführt wird welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen"
+    },
+    {
+     "gid": "G59",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…als 14 Mal durchgeführt werden müsste. 3.Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" nach dem Bundesgesetz vom 23. Juni…",
+     "after": "…als 14 Mal durchgeführt werden müsste. 3. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik nach dem Bundesgesetz vom 23. Juni…",
+     "positions": [
+      "6213.61"
+     ],
+     "designation": "Osteogenesis imperfecta",
+     "removed": "3.Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\"",
+     "inserted": "3 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik"
+    },
+    {
+     "gid": "G60",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…und Frauen vor und im gebärfähigen Alter",
+     "after": "…und Frauen vor und im gebärfähigen Alter.",
+     "positions": [
+      "6600.52"
+     ],
+     "designation": "Molekulare Genotypisierung humaner erythrozytärer Antigene (human erythrocyte antigen HEA)",
+     "removed": "Alter",
+     "inserted": "Alter"
+    },
+    {
+     "gid": "G61",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Darf nur verrechnet werden, wenn die Position 6242.56 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "after": "…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Darf nur verrechnet werden, wenn die Position 6242.56 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "positions": [
+      "6242.60"
+     ],
+     "designation": "Lynch-Syndrom, Gene MLH1, MSH2, MSH6, PMS2",
+     "removed": "Art 12d Bst f KLV 3 Darf nur verrechnet werden wenn die Position 6242.56 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\"",
+     "inserted": "Artikel 12d Buchstabe f KLV 3 Darf nur verrechnet werden wenn die Position 6242.56 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik"
+    },
+    {
+     "gid": "G62",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Darf nur verrechnet werden, wenn die Position 6245.55 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "after": "…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Darf nur verrechnet werden, wenn die Position 6245.55 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "positions": [
+      "6245.60"
+     ],
+     "designation": "Polyposis coli oder attenuierte Form der Polyposis coli, Gen APC",
+     "removed": "Art 12d Bst f KLV 3 Darf nur verrechnet werden wenn die Position 6245.55 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\"",
+     "inserted": "Artikel 12d Buchstabe f KLV 3 Darf nur verrechnet werden wenn die Position 6245.55 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik"
+    },
+    {
+     "gid": "G63",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Darf nur verrechnet werden, wenn die Position 6246.56 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "after": "…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Darf nur verrechnet werden, wenn die Position 6246.56 mehr als 13 Mal durchgeführt werden müsste. 4. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "positions": [
+      "6246.60"
+     ],
+     "designation": "Retinoblastom, Gen RB1",
+     "removed": "Art 12d Bst f KLV 3 Darf nur verrechnet werden wenn die Position 6246.56 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\"",
+     "inserted": "Artikel 12d Buchstabe f KLV 3 Darf nur verrechnet werden wenn die Position 6246.56 mehr als 13 Mal durchgeführt werden müsste 4 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik"
+    },
+    {
+     "gid": "G64",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Für die zielgerichtete Therapie mit einem Arzneimittel, welches bei Vorliegen einer Keimbahnmutation der Gene BRCA1 und BRCA 2 eingesetzt wird und von der obligatorischen Krankenpflegeversicherung vergütet wird. 4. Darf nur verrechnet werden, wenn die Position 6241.56 mehr als 13 Mal durchgeführt werden müsste. 5. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "after": "…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Für die zielgerichtete Therapie mit einem Arzneimittel, welches bei Vorliegen einer Keimbahnmutation der Gene BRCA1 und BRCA 2 eingesetzt wird und von der obligatorischen Krankenpflegeversicherung vergütet wird. 4. Darf nur verrechnet werden, wenn die Position 6241.56 mehr als 13 Mal durchgeführt werden müsste. 5. Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem…",
+     "positions": [
+      "6241.60"
+     ],
+     "designation": "Hereditärer Brust- und Eierstockkrebs, Gene BRCA1 und BRCA2",
+     "removed": "Art 12d Bst f KLV 3 Für die zielgerichtete Therapie mit einem Arzneimittel welches bei Vorliegen einer Keimbahnmutation der Gene BRCA1 und BRCA 2 eingesetzt wird und von der obligatorischen Krankenpflegeversicherung vergütet wird 4 Darf nur verrechnet werden wenn die Position 6241.56 mehr als 13 Mal durchgeführt werden müsste 5 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\"",
+     "inserted": "Artikel 12d Buchstabe f KLV 3 Für die zielgerichtete Therapie mit einem Arzneimittel welches bei Vorliegen einer Keimbahnmutation der Gene BRCA1 und BRCA 2 eingesetzt wird und von der obligatorischen Krankenpflegeversicherung vergütet wird 4 Darf nur verrechnet werden wenn die Position 6241.56 mehr als 13 Mal durchgeführt werden müsste 5 Verordnung nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik"
+    },
+    {
+     "gid": "G65",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Personen mit symptomatischer nachgewiesener Erkrankung gemäss Art. 12d Bst. g KLV 2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 3. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertig anerkannten Weiterbildungstitel verfügt.",
+     "after": "…Personen mit symptomatischer nachgewiesener Erkrankung gemäss Artikel 12d Buchstabe g KLV 2. Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). 3. Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden, wenn sie unter der Verantwortung einer Person durchgeführt wird, welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen Weiterbildungstitel verfügt.",
+     "positions": [
+      "6230.56"
+     ],
+     "designation": "Porphyrien",
+     "removed": "Art 12d Bst g KLV 2 Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel \"Medizinische Genetik\" oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 3 Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden wenn sie unter der Verantwortung einer Person durchgeführt wird welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertig anerkannten",
+     "inserted": "Artikel 12d Buchstabe g KLV 2 Verordnung der Analysen nur durch Ärzte und Ärztinnen mit eidgenössischem Weiterbildungstitel in Medizinischer Genetik oder einem eidgenössischen Weiterbildungstitel in engstem fachlichem Zusammenhang mit der untersuchten Krankheit nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) 3 Die in einem klinisch-chemischen Laboratorium mittels Hochdurchsatz-Sequenzierung durchgeführte Analyse kann nur dann verrechnet werden wenn sie unter der Verantwortung einer Person durchgeführt wird welche über einen Weiterbildungstitel in Labormedizin in medizinischer Genetik der durch den Schweizerischen Verband «Die medizinischen Laboratorien der Schweiz» (FAMH) erteilt wurde oder über einen gleichwertigen eidgenössischen"
+    },
+    {
+     "gid": "G66",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitäts-faktoren). 3. Nur bei Symptomen, die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind. Die Position darf nicht für epidemiologische (Überwachung, Bekämpfung) bzw. spitalhygienische Untersuchungen verrechnet wer-den.",
+     "after": "…Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren). 3. Nur bei Symptomen, die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind. Die Position darf nicht für epidemiologische (Überwachung, Bekämpfung) bzw. spitalhygienische Untersuchungen verrechnet werden.",
+     "positions": [
+      "3191.10"
+     ],
+     "designation": "Affenpockenvirus (Monkeypox virus), zusätzlicher Keim",
+     "removed": "Pathogenitäts-faktoren) 3 Nur bei Symptomen die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind Die Position darf nicht für epidemiologische (Überwachung Bekämpfung) bzw spitalhygienische Untersuchungen verrechnet wer-den",
+     "inserted": "Pathogenitätsfaktoren) 3 Nur bei Symptomen die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind Die Position darf nicht für epidemiologische (Überwachung Bekämpfung) bzw spitalhygienische Untersuchungen verrechnet werden"
+    },
+    {
+     "gid": "G67",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…thrombocytopenia FNAITP) Refraktärzustand gegenüber Thrombozytentransfusion, Posttransfusionelle Purpura",
+     "after": "…thrombocytopenia FNAITP) Refraktärzustand gegenüber Thrombozytentransfusion, Posttransfusionelle Purpura.",
+     "positions": [
+      "6601.52"
+     ],
+     "designation": "Molekulare Genotypisierung humaner thrombozytärer Antigene (human platelet antigen HPA)",
+     "removed": "Purpura",
+     "inserted": "Purpura"
+    },
+    {
+     "gid": "G68",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "1. Ab der 20. Schwangerschaftswoche 2. Bei Verdacht auf Präeklampsie und bei manifester Präeklampsie zur Verlaufskontrolle 3. Nicht zum Screening asymptomatischer Schwangeren 4. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit anerkanntem Weiterbildungstitel Gynäkologie und Geburtshilfe nach dem Bundesgesetz…",
+     "after": "1. Ab der 20. Schwangerschaftswoche. 2. Bei Verdacht auf Präeklampsie und bei manifester Präeklampsie zur Verlaufskontrolle. 3. Nicht zum Screening asymptomatischer Schwangeren. 4. Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in Gynäkologie und Geburtshilfe nach dem Bundesgesetz…",
+     "positions": [
+      "1777.00"
+     ],
+     "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+     "removed": "Schwangerschaftswoche 2 Bei Verdacht auf Präeklampsie und bei manifester Präeklampsie zur Verlaufskontrolle 3 Nicht zum Screening asymptomatischer Schwangeren 4 Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit anerkanntem Weiterbildungstitel",
+     "inserted": "Schwangerschaftswoche 2 Bei Verdacht auf Präeklampsie und bei manifester Präeklampsie zur Verlaufskontrolle 3 Nicht zum Screening asymptomatischer Schwangeren 4 Verordnung der Analysen nur durch Fachärzte und Fachärztinnen mit eidgenössischem Weiterbildungstitel in"
+    },
+    {
+     "gid": "G69",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…1. Januar 2000, revidiert am 16. dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter:Referenzdokumente zur Verordnung über die Krankenversicherung (KVV) und zur Krankenpflege-Leistungsverordnung (KLV) und deren Anhänge (admin.ch) 3. Bei einem Mini-Mental-Status-Test (MMST) von…",
+     "after": "…1. Januar 2000, revidiert am 16. Dezember 2021) nach dem Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11). Das Dokument ist einsehbar unter: www.bag.admin.ch/ref 3. Bei einem Mini-Mental-Status-Test (MMST) von…",
+     "positions": [
+      "1775.00"
+     ],
+     "designation": "Gesamt Tau-Protein (T-Tau)",
+     "removed": "dezember 2021) nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) Das Dokument ist einsehbar unter:Referenzdokumente zur Verordnung über die Krankenversicherung (KVV) und zur Krankenpflege-Leistungsverordnung (KLV) und deren Anhänge (admin.ch)",
+     "inserted": "Dezember 2021) nach dem Bundesgesetz vom 23 Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz MedBG SR 811.11) Das Dokument ist einsehbar unter www.bag.admin.ch/ref"
+    },
+    {
+     "gid": "G70",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…6600.52) keine Identifizierung des HEA Antigens erlaubt",
+     "after": "…6600.52) keine Identifizierung des HEA Antigens erlaubt.",
+     "positions": [
+      "6600.57"
+     ],
+     "designation": "Sequenzierung humaner erythrozytärer Antigenen (human erythrocyte antigen HEA)",
+     "removed": "erlaubt",
+     "inserted": "erlaubt"
+    },
+    {
+     "gid": "G71",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Verdacht auf TRALI (transfusion associated lung injury)",
+     "after": "…Verdacht auf TRALI (transfusion associated lung injury).",
+     "positions": [
+      "6602.52"
+     ],
+     "designation": "Molekulare Genotypisierung humaner neutrophiler Antigene (human neutrophil antigen HNA)",
+     "removed": "injury)",
+     "inserted": "injury)"
+    },
+    {
+     "gid": "G72",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…Keim bei einem Reaktionsansatz zum Nachweis mehre-rer Keime. 2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehre-rer Keime. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Patho-genitätsfaktoren). 3. Nur bei Symptomen, die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind. Die Position darf nicht für epidemiologische (Überwachung, Bekämpfung) bzw. spitalhygienische Untersuchungen verrechnet wer-den.",
+     "after": "…Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. 2. Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1. Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime. Pro Reaktionsansatz dürfen maximal 5 Keime, Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim, Resistenzgen und/oder Pathogenitätsfaktor als 1. Keim, Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime, Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime, Resistenzgene oder Pathogenitätsfaktoren). 3. Nur bei Symptomen, die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind. Die Position darf nicht für epidemiologische (Überwachung, Bekämpfung) bzw. spitalhygienische Untersuchungen verrechnet werden.",
+     "positions": [
+      "3191.00"
+     ],
+     "designation": "Affenpockenvirus (Monkeypox virus), 1 Keim oder 1. Keim",
+     "removed": "mehre-rer Keime 2 Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1 Keim bei einem Reaktionsansatz zum Nachweis mehre-rer Keime Pro Reaktionsansatz dürfen maximal 5 Keime Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim Resistenzgen und/oder Pathogenitätsfaktor als 1 Keim Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime Resistenzgene oder Patho-genitätsfaktoren) 3 Nur bei Symptomen die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind Die Position darf nicht für epidemiologische (Überwachung Bekämpfung) bzw spitalhygienische Untersuchungen verrechnet wer-den",
+     "inserted": "mehrerer Keime 2 Bei Nachweis von 1 Keim pro Reaktionsansatz oder als 1 Keim bei einem Reaktionsansatz zum Nachweis mehrerer Keime Pro Reaktionsansatz dürfen maximal 5 Keime Resistenzgene und/oder Pathogenitätsfaktoren verrechnet werden (1 Keim Resistenzgen und/oder Pathogenitätsfaktor als 1 Keim Resistenzgen oder Pathogenitätsfaktor und maximal 4 Keime Resistenzgene und/oder Pathogenitätsfaktoren als zusätzliche Keime Resistenzgene oder Pathogenitätsfaktoren) 3 Nur bei Symptomen die mit einer durch Affenpockenvirus verursachten Erkrankung vereinbar sind Die Position darf nicht für epidemiologische (Überwachung Bekämpfung) bzw spitalhygienische Untersuchungen verrechnet werden"
+    }
+   ],
+   "sections": [
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "1",
+     "title": "Einleitung",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen."
+      },
+      {
+       "sid": "S4",
+       "page": 3,
+       "text": "Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK)."
+      },
+      {
+       "sid": "S5",
+       "page": 3,
+       "text": "Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen."
+      }
+     ]
+    },
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "2.1",
+     "title": "Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "Artikel 12e Buchstabe d KLV Das Alter ist ein wichtiger Risikofaktor für Darmkrebs."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Die entsprechende Änderung von Artikel 12e Buchstabe d KLV ist am 1. Juli 2025 in Kraft getreten."
+      },
+      {
+       "sid": "S4",
+       "page": 3,
+       "text": "Eine der Methoden zur Früherkennung von Darmkrebs ist die Untersuchung auf okkultes Blut im Stuhl alle zwei Jahre."
+      },
+      {
+       "sid": "S5",
+       "page": 3,
+       "text": "Diese Untersuchung kann von medizinischen Laboratorien über die Position 1583.00 und von Praxislaboratorien über die Position 1583.01 zu Lasten der OKP abgerechnet werden."
+      },
+      {
+       "sid": "S6",
+       "page": 3,
+       "text": "Die Limitationen der Positionen werden gemäss der Änderung von Artikel 12e Buchstabe d KLV angepasst."
+      },
+      {
+       "sid": "S7",
+       "page": 3,
+       "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "2.2",
+     "title": "Position 1619.00 «Procalcitonin»: Tarifrevision",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "Die Position 1619.00 «Procalcitonin» findet sich seit vielen Jahren auf der Analysenliste (AL) und kann unter anderem zur Unterscheidung von bakteriellen und viralen Infekten bei Verdacht auf untere Atemwegsinfektionen, Blutvergiftungen oder andere schwergradige Infektionen zulasten der OKP verrechnet werden."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Der Tarif der Position 1619.00 wurde zuletzt per 1. August 2022 im Rahmen der linearen Senkung um 10% von 84 Taxpunkten (TP) auf 75.6 TP reduziert."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Aufgrund von Anhaltspunkten, dass die Position 1619.00 übertarifiert ist, hat die Schweizerische Gesellschaft für Klinische Chemie die detaillierten Kosten transparent ausgewiesen."
+      },
+      {
+       "sid": "S4",
+       "page": 3,
+       "text": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP."
+      },
+      {
+       "sid": "S5",
+       "page": 3,
+       "text": "Bei dieser Tarifanpassung handelt sich um eine Übergangslösung bis zum Zeitpunkt des Inkrafttretens der im Rahmen des Projekts transAL-2 überarbeiteten Tarife aller Positionen der AL."
+      },
+      {
+       "sid": "S6",
+       "page": 3,
+       "text": "Diese Änderung tritt per 1. Januar 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "2.3",
+     "title": "Position 3489.00 Dermatophyten",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "Dermatophyten sind Pilze, welche Haut, Haare und Nägel von Menschen und Tieren befallen können."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Die Krankheitslast ist abhängig von den betroffenen Körperstellen: während es bei der häufig vorkommenden Onychomykose (Nagelpilz) vordergründig um ästhetische Veränderungen geht, sind bei der Tinea capitis (Pilzinfektion der Kopfhaut) Haarausfall, Juckreiz und Abszesse bis hin zu Narbenbildung nach Abheilung möglich."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Grundsätzlich ist bei Infektionen mit Dermatophyten keine erhöhte Mortalität zu erwarten."
+      },
+      {
+       "sid": "S4",
+       "page": 4,
+       "text": "Wenn die Kopfhaut und Haare betroffen sind, erfolgt die Therapie primär oral, was mit entsprechenden Risiken und Nebenwirkungen einher geht."
+      },
+      {
+       "sid": "S5",
+       "page": 4,
+       "text": "Das zurzeit zu Lasten der OKP verrechenbare diagnostische Verfahren besteht aus der Kombination von Mikroskopie und Kultur: bei einem negativen Resultat kann die AL-Position 3417.00 Dermatophyten mit 78.3 TP verrechnet werden, bei einem positiven Resultat die Position 3418.00 Dermatophyten mit 90 TP."
+      },
+      {
+       "sid": "S6",
+       "page": 4,
+       "text": "Im Vergleich mit diesem Verfahren weist der beantragte molekularbiologische Nachweis von Dermatophyten (sogenannte Dermatophyten-PCR, Position 3489.00) vergleichbar häufig oder häufiger Dermatophyten nach."
+      },
+      {
+       "sid": "S7",
+       "page": 4,
+       "text": "Die verwendeten Test-Kits für die Dermatophyten-PCR sind als Ganzes einsetzbar und weisen 5 oder mehr Dermatophytenspezies nach."
+      },
+      {
+       "sid": "S8",
+       "page": 4,
+       "text": "Die Dermatophyten-PCR liefert innert 24-48h Resultate, ungleich schneller zur Kultur, welche 4-6 Wochen dauern kann."
+      },
+      {
+       "sid": "S9",
+       "page": 4,
+       "text": "Der diagnostische Prozess ist deutlich beschleunigt, was einen raschen und gezielten Therapiebeginn, reduzierten Leidensdruck, verringerte Nebenwirkungen, sowie eine frühe Identifikation von Erreger-Reservoirs ermöglicht und so zur schnellen Unterbrechung von Übertragungsketten führen kann."
+      },
+      {
+       "sid": "S10",
+       "page": 4,
+       "text": "Es ist zu erwarten, dass die Dermatophyten-PCR die Kultur in einer grossen Anzahl von Fällen ersetzen wird."
+      },
+      {
+       "sid": "S11",
+       "page": 4,
+       "text": "Da PCR und Kultur zum Teil ergänzend wirken, ist in den Positionen definiert, dass bei unklaren und negativen Resultaten die jeweils andere Analysentechnik auf derselben Probe zu Lasten der OKP verrechnet werden kann."
+      },
+      {
+       "sid": "S12",
+       "page": 4,
+       "text": "Aufgrund der grösseren Krankheitslast und der Notwendigkeit einer oralen Therapie, welche entsprechende Risiken und Nebenwirkungen mit sich zieht, kann bei Pilzinfektionen der Haut und Haare der Therapieerfolg nach Abschluss der Behandlung nicht nur klinisch, sondern auch laborseitig bestätigt werden und mittels der Position 3489.00 zulasten der OKP verrechnet werden."
+      },
+      {
+       "sid": "S13",
+       "page": 4,
+       "text": "Bei Nagelpilzen wird der klinische Nachweis des Therapieerfolgs als zweckmässig angesehen."
+      },
+      {
+       "sid": "S14",
+       "page": 4,
+       "text": "Die Position 3489.00 darf somit bei einer Onychomykose nicht zur Therapieerfolgskontrolle zulasten der OKP verrechnet werden."
+      },
+      {
+       "sid": "S15",
+       "page": 4,
+       "text": "Die neue Position 3489.00 tritt per 1. Januar 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "3.1",
+     "title": "Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 4,
+       "text": "Die einleitenden Bemerkungen zur Analysenliste wurden redaktionell überarbeitet und an die geltenden gesetzlichen Bestimmungen angepasst."
+      },
+      {
+       "sid": "S2",
+       "page": 4,
+       "text": "In den Positionen zu seltenen genetischen Krankheiten wird der Verweis auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV; SR 810.122.1) korrigiert."
+      },
+      {
+       "sid": "S3",
+       "page": 4,
+       "text": "Die Regelung zu ausländischen Laboratorien der Position 6604.50 Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene wird an die diesbezügliche Regelung der anderen genetischen Positionen der AL angeglichen."
+      },
+      {
+       "sid": "S4",
+       "page": 4,
+       "text": "Die Anmerkungen zur Hochdurchsatz-Sequenzierungsposition 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem … werden auf diejenigen der Hochdurchsatz-Sequenzierungspositionen für seltene genetische Krankheiten anderer Gewebe abgestimmt."
+      },
+      {
+       "sid": "S5",
+       "page": 4,
+       "text": "Weitere redaktionelle Änderungen werden vorgenommen, darunter eine Vereinheitlichung der Facharzttitel, die Angleichung von Rechtszitaten, die Aktualisierung von Krankheitsbezeichnungen, die Aktualisierung und Vereinheitlichung der Links zu Referenzdokumenten, die Vereinheitlichung des Inhaltsverzeichnisses sowie Korrekturen an Rechtschreibung, Grammatik und Formatierung."
+      },
+      {
+       "sid": "S6",
+       "page": 4,
+       "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-01-01",
+     "document_sha256": "0d335bd46adec0254a91e260cebe976f86fd0cfb54bb97ea8ecf98cadfd7e4fc",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/0qHwQnPwQLSf/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.01.26.pdf",
+     "number": "3.2",
+     "title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 5,
+       "text": "Spitallaboratorien, die für den Eigenbedarf des Spitals Analysen durchführen und Laboratorien, die im Auftrag eines anderen zugelassenen Leistungserbringers neben den Analysen der Grundversorgung weitere Analysen durchführen, sind nur zugelassen, wenn sie unter der Leitung einer spezifisch ausgebildeten Person stehen (Art. 54 Abs. 2 und 3 Bst. a der Verordnung über die Krankenversicherung [KVV; SR 832.102])."
+      },
+      {
+       "sid": "S2",
+       "page": 5,
+       "text": "Die Anforderungen an diese Hochschulausbildung sind in Artikel 42 Absatz 1 KLV zu finden."
+      },
+      {
+       "sid": "S3",
+       "page": 5,
+       "text": "Sie basieren unter anderem auf dem Reglement und Weiterbildungsprogramm 1 zur Spezialistin/zum Spezialisten für Labormedizin der FAMH."
+      },
+      {
+       "sid": "S4",
+       "page": 5,
+       "text": "Neu wird im Weiterbildungsreglement präzisiert (Anpassung per 1. Juli 2024), dass die Hochschulausbildung einen konsekutiven Master-Abschluss in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences umfassen muss."
+      },
+      {
+       "sid": "S5",
+       "page": 5,
+       "text": "Die Ausweitung dieser Aufzählung betreffend Master-Abschlüsse bedingt eine Anpassung von Artikel 42 Absatz 1 und das Einfügen eines neuen Absatzes 1bis in der KLV."
+      },
+      {
+       "sid": "S6",
+       "page": 5,
+       "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+      },
+      {
+       "sid": "F1",
+       "page": 5,
+       "text": "Das Reglement und Weiterbildungsprogramm ist hier einsehbar: www.famh.ch > Weiter- und Fortbildung > Weiterbildungsreglement."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "before": "2026-01-01",
+   "edition": "2026-07-01",
+   "groups": [
+    {
+     "gid": "G1",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "38.2",
+     "positions": [
+      "1006.00"
+     ],
+     "designation": "Vitamin D",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G2",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "9",
+     "after": "8.1",
+     "positions": [
+      "1245.00"
+     ],
+     "designation": "C-reaktives Protein (CRP)",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G3",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "7.1",
+     "after": "6.4",
+     "positions": [
+      "1314.00"
+     ],
+     "designation": "Ferritin",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G4",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "59.4",
+     "after": "64.4",
+     "positions": [
+      "1368.00"
+     ],
+     "designation": "Neugeborenen-Screening auf Phenylketonurie, Galaktosämie, Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G5",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "13.1",
+     "after": "11.8",
+     "positions": [
+      "1374.00"
+     ],
+     "designation": "Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G6",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "32.4",
+     "after": "29.2",
+     "positions": [
+      "1446.10"
+     ],
+     "designation": "Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G7",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "8.1",
+     "after": "7.3",
+     "positions": [
+      "1718.10"
+     ],
+     "designation": "Thyreotropin (TSH)",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G8",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "54.9",
+     "after": "43.9",
+     "positions": [
+      "1727.10"
+     ],
+     "designation": "Holotranscobalamin (Holo TC)",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G9",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "22.5",
+     "after": "18",
+     "positions": [
+      "1749.00"
+     ],
+     "designation": "Vitamin B12 bzw. Cobalamin",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G10",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "99",
+     "after": "89.1",
+     "positions": [
+      "3333.00"
+     ],
+     "designation": "Urin, nativ oder konserviert inkl. Keimzählung",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G11",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "47.7",
+     "after": "42.9",
+     "positions": [
+      "3396.00"
+     ],
+     "designation": "Chlamydia trachomatis, 1 Keim oder 1. Keim",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G12",
+     "kind": "tax_points",
+     "field": "tax_points",
+     "before": "21.6",
+     "after": "16.6",
+     "positions": [
+      "4700.00"
+     ],
+     "designation": "Auftragstaxe",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G13",
+     "kind": "added",
+     "field": null,
+     "before": null,
+     "after": null,
+     "positions": [
+      "1779.00"
+     ],
+     "designation": "Placental Growth Factor (PlGF)",
+     "removed": "",
+     "inserted": ""
+    },
+    {
+     "gid": "G14",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…mittels Hochdurchsatzsequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…",
+     "after": "…mittels Hochdurchsatzsequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…",
+     "positions": [
+      "6203.56",
+      "6203.60",
+      "6204.56",
+      "6204.60",
+      "6205.56",
+      "6205.61",
+      "6206.56",
+      "6206.60",
+      "6207.61",
+      "6207.62",
+      "6210.61",
+      "6211.56",
+      "6212.56",
+      "6212.61",
+      "6213.56",
+      "6213.61",
+      "6214.56",
+      "6214.60",
+      "6215.56",
+      "6215.60",
+      "6216.56",
+      "6216.61",
+      "6217.56",
+      "6217.60",
+      "6218.61",
+      "6218.62",
+      "6221.56",
+      "6221.60",
+      "6222.56",
+      "6223.56",
+      "6223.60",
+      "6224.61",
+      "6225.60",
+      "6226.56",
+      "6227.61",
+      "6228.60",
+      "6229.56",
+      "6230.60",
+      "6231.60",
+      "6232.56",
+      "6233.56",
+      "6233.60",
+      "6234.56",
+      "6234.60",
+      "6235.56",
+      "6235.61",
+      "6236.56",
+      "6236.60",
+      "6237.60",
+      "6238.61",
+      "6238.62",
+      "6241.56",
+      "6241.60",
+      "6242.56",
+      "6242.60",
+      "6243.56",
+      "6243.60",
+      "6244.56",
+      "6244.60",
+      "6245.56",
+      "6245.60",
+      "6246.56",
+      "6246.60",
+      "6247.60",
+      "6248.61",
+      "6248.62",
+      "6252.56",
+      "6252.60",
+      "6253.56",
+      "6253.61",
+      "6255.56",
+      "6255.60",
+      "6256.56",
+      "6256.60",
+      "6258.56",
+      "6258.60",
+      "6259.56",
+      "6259.60",
+      "6260.56",
+      "6260.61",
+      "6261.62",
+      "6262.56",
+      "6262.60",
+      "6263.56",
+      "6263.60",
+      "6264.60",
+      "6265.61",
+      "6265.62",
+      "6268.56",
+      "6268.60",
+      "6269.56",
+      "6269.60",
+      "6270.56",
+      "6270.60",
+      "6271.56",
+      "6271.60",
+      "6272.60",
+      "6273.61",
+      "6273.62",
+      "6277.56",
+      "6277.60",
+      "6278.56",
+      "6278.60",
+      "6279.60",
+      "6280.61",
+      "6280.62",
+      "6283.56",
+      "6283.61",
+      "6283.62",
+      "6284.56",
+      "6284.60",
+      "6285.56",
+      "6285.60",
+      "6286.56",
+      "6286.60",
+      "6287.60",
+      "6288.61",
+      "6288.62",
+      "6299.60",
+      "6299.61",
+      "6299.62",
+      "6500.56",
+      "6501.56",
+      "6501.60"
+     ],
+     "designation": null,
+     "removed": "„Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)",
+     "inserted": "Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026"
+    },
+    {
+     "gid": "G15",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2022, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "after": "…molekularen Untersuchungen an Patientenblutproben\", gültig ab 01.02.2026, das Dokument ist einsehbar unter www.bag.admin.ch/ref.",
+     "positions": [
+      "1012.00",
+      "1013.00",
+      "1281.10",
+      "1288.00",
+      "1653.00",
+      "1744.00",
+      "1745.00"
+     ],
+     "designation": null,
+     "removed": "01.02.2022",
+     "inserted": "01.02.2026"
+    },
+    {
+     "gid": "G16",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…",
+     "after": "1. Bei Durchführung der Analysen mittels Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…",
+     "positions": [
+      "6237.56",
+      "6247.56",
+      "6264.56",
+      "6272.56",
+      "6279.56",
+      "6287.56",
+      "6299.56"
+     ],
+     "designation": null,
+     "removed": "Hochdurchsatz-sSequenzierung müssen sie gemäss den „Bonnes Pratiques“ vom Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)",
+     "inserted": "Hochdurchsatz-Sequenzierung müssen sie gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026"
+    },
+    {
+     "gid": "G17",
+     "kind": "text",
+     "field": "Bemerkungen",
+     "before": "…Hochdurchsatz-Sequenzierung müssen die Analysen gemäss den „Bonnes Pratiques“ von Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) durchgeführt werden. Das Dokument ist einsehbar…",
+     "after": "…Hochdurchsatz-Sequenzierung müssen die Analysen gemäss den Kapiteln 4 bis 8 der „Bonnes Pratiques“, der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG), Version 2 vom Januar 2026, durchgeführt werden. Das Dokument ist einsehbar…",
+     "positions": [
+      "6230.56"
+     ],
+     "designation": "Porphyrien",
+     "removed": "„Bonnes Pratiques“ von Dezember 2014 der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG)",
+     "inserted": "Kapiteln 4 bis 8 der „Bonnes Pratiques“ der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) Version 2 vom Januar 2026"
+    },
+    {
+     "gid": "G18",
+     "kind": "text",
+     "field": "Gynäkologie und Geburtshilfe",
+     "before": "Oui",
+     "after": "Ja",
+     "positions": [
+      "1762.00"
+     ],
+     "designation": "Zell-/Zellbestandteil- Separation (Percoll-Test)",
+     "removed": "Oui",
+     "inserted": "Ja"
+    },
+    {
+     "gid": "G19",
+     "kind": "text",
+     "field": "Kumulierbarkeit",
+     "before": "Kumulierbar mit 4707.20 bis maximal 18 Taxpunkte pro Tag",
+     "after": "Kumulierbar mit 4707.20 bis maximal 13 Taxpunkte pro Tag",
+     "positions": [
+      "4707.10",
+      "4707.20"
+     ],
+     "designation": null,
+     "removed": "18",
+     "inserted": "13"
+    },
+    {
+     "gid": "G20",
+     "kind": "text",
+     "field": "Kumulierbarkeit",
+     "before": "",
+     "after": "Nicht kumulierbar mit 1779.00",
+     "positions": [
+      "1777.00"
+     ],
+     "designation": "Soluble fms-like Tyrosinkinase-1-Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)",
+     "removed": "",
+     "inserted": "Nicht kumulierbar mit 1779.00"
+    },
+    {
+     "gid": "G21",
+     "kind": "text",
+     "field": "Kumulierbarkeit",
+     "before": "Nicht kumulierbar mit 1525.00 und 1526.00",
+     "after": "Nicht kumulierbar mit 1525.00, 1526.00 und 1779.00",
+     "positions": [
+      "1474.10"
+     ],
+     "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+     "removed": "1525.00 und 1526.00",
+     "inserted": "1525.00 1526.00 und 1779.00"
+    },
+    {
+     "gid": "G22",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 11.11).",
+     "after": "…die universitären Medizinalberufe (Medizinalberufegesetz, MedBG, SR 811.11).",
+     "positions": [
+      "6107.35",
+      "6206.55",
+      "6206.56",
+      "6217.55",
+      "6217.56",
+      "6237.55",
+      "6237.56",
+      "6247.55",
+      "6247.56",
+      "6264.55",
+      "6264.56",
+      "6272.50",
+      "6272.55",
+      "6272.56",
+      "6279.55",
+      "6279.56",
+      "6287.55",
+      "6287.56",
+      "6299.51",
+      "6299.54",
+      "6299.55",
+      "6299.56",
+      "6299.59",
+      "6299.61",
+      "6299.62"
+     ],
+     "designation": null,
+     "removed": "11.11)",
+     "inserted": "811.11)"
+    },
+    {
+     "gid": "G23",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni…",
+     "after": "…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni…",
+     "positions": [
+      "6500.50",
+      "6500.51",
+      "6500.53",
+      "6500.56"
+     ],
+     "designation": null,
+     "removed": "und",
+     "inserted": ""
+    },
+    {
+     "gid": "G24",
+     "kind": "text",
+     "field": "Limitationen",
+     "before": "",
+     "after": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren.",
+     "positions": [
+      "1474.10"
+     ],
+     "designation": "Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren",
+     "removed": "",
+     "inserted": "Nicht zur Bestimmung des Placental Growth Factors (PlGF) zum Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren"
+    }
+   ],
+   "sections": [
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "1",
+     "title": "Einleitung",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "In der Krankenpflege-Leistungsverordnung (KLV, SR 832.112.31) und deren Anhänge werden die von der obligatorischen Krankenpflegeversicherung (OKP) vergüteten Leistungen bezeichnet."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Das Eidgenössische Departement des Innern (EDI) hat die Kompetenz, die KLV und deren Anhänge jeweils den neuen Gegebenheiten anzupassen."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Das EDI berücksichtigt dabei die Beurteilungen und Empfehlungen der zuständigen beratenden Kommissionen."
+      },
+      {
+       "sid": "S4",
+       "page": 3,
+       "text": "Dabei handelt es sich um die Eidgenössische Kommission für allgemeine Leistungen und Grundsatzfragen (ELGK), die Eidgenössische Kommission für Analysen, Mittel und Gegenstände (EAMGK) bzw. deren Ausschüsse für Mittel und Gegenstände (EAMGK-MiGeL) sowie Analysen (EAMGK-AL) sowie die Eidgenössische Arzneimittelkommission (EAK)."
+      },
+      {
+       "sid": "S5",
+       "page": 3,
+       "text": "Dieses Dokument enthält Erläuterungen zu den im Titel genannten Änderungen."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.1",
+     "title": "Position 1779.00 Placental Growth Factor (PlGF) für den Ersttrimestertest auf",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "Präeklampsie Präeklampsie ist eine häufige Schwangerschaftskomplikation, welche zwischen 2 und 4 Prozent der schwangeren Frauen in der Schweiz betrifft."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Insbesondere die Frühform der Präeklampsie ist mit einem erhöhten Risiko für fetomaternale Morbidität und Mortalität verbunden."
+      },
+      {
+       "sid": "S3",
+       "page": 3,
+       "text": "Dank der Früherkennung von Schwangeren mit Präeklampsie-Risiko kann der Schwangerschaftsverlauf für Mutter und Fötus verbessert werden."
+      },
+      {
+       "sid": "S4",
+       "page": 3,
+       "text": "Prophylaktische therapeutische Massnahmen wie die Verabreichung von niedrig dosiertem Aspirin können die Krankheits- und Sterblichkeitslast senken."
+      },
+      {
+       "sid": "S5",
+       "page": 3,
+       "text": "Das EDI hat entschieden, dass die Kosten für den Ersttrimestertest auf Präeklampsie von der obligatorischen Krankenpflegeversicherung (OKP) übernommen werden, weshalb der Test nun in Artikel 13 Buchstabe bquater KLV aufgeführt ist."
+      },
+      {
+       "sid": "S6",
+       "page": 3,
+       "text": "Da dieses Screening unter anderem den Blutspiegel des plazentaren Wachstumshormons (Placental Growth Factor, PlGF) umfasst, wird die Position 1779.00 «Placental Growth Factor (PlGF)» in die Analysenliste (AL) aufgenommen."
+      },
+      {
+       "sid": "S7",
+       "page": 3,
+       "text": "Die Position 1779.00 ist auf das Screening auf Präeklampsie im ersten Trimester bei asymptomatischen Schwangeren beschränkt."
+      },
+      {
+       "sid": "S8",
+       "page": 3,
+       "text": "Sie muss nach Artikel 13 Buchstabe bquater KLV verordnet und durchgeführt werden."
+      },
+      {
+       "sid": "S9",
+       "page": 3,
+       "text": "Das Labor muss jährlich mehrmals an externen Qualitätskontrollen teilnehmen."
+      },
+      {
+       "sid": "S10",
+       "page": 3,
+       "text": "Die Position 1779.00 ist nicht kumulierbar mit der Position 1777.00 «Soluble fms-like Tyrosinkinase-1Receptor / Placental Growth Factor Ratio (sFlt-1 / PlGF)», die bei klinischem Verdacht auf Präeklampsie und zur Verlaufskontrolle bei manifester Präeklampsie ab der 20. Schwangerschaftswoche vorgesehen ist."
+      },
+      {
+       "sid": "S11",
+       "page": 3,
+       "text": "Sie ist auch nicht mit der Position 1474.10 «Zytokine/Adhäsionsmoleküle/-Rezeptoren/-Inhibitoren» kumulierbar."
+      },
+      {
+       "sid": "S12",
+       "page": 3,
+       "text": "Die Position 1474.10 kann nicht mehr für PlGF zu Lasten der OKP verrechnet werden."
+      },
+      {
+       "sid": "S13",
+       "page": 3,
+       "text": "Die Risikoberechnung für die Präeklampsie wird im Rahmen der medizinischen Leistung der Gynäkologin oder des Gynäkologen durchgeführt und kann nicht über eine Position der AL zu Lasten der OKP verrechnet werden."
+      },
+      {
+       "sid": "S14",
+       "page": 3,
+       "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.2",
+     "title": "Positionen betreffend Immunhämatologie 1012.00, 1013.00, 1281.10, 1288.00,",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 3,
+       "text": "1653.00, 1744.00, 1745.00: Aktualisierung des Referenzdokumentes Das Referenzdokument «Transfusionsmedizinische Laboruntersuchungen an Patientenproben."
+      },
+      {
+       "sid": "S2",
+       "page": 3,
+       "text": "Empfehlungen der SVMT und der B-CH SRK für Fachpersonen, Laboratorien und medizinische Institutionen zu immunhämatologischen und molekularen Untersuchungen an Patientenblutproben» zu den immunhämatologischen Positionen 1012.00, 1013.00, 1281.10, 1288.00, 1653.00, 1744.00 und 1745.00 wird auf die neue seit 01.02.2026 gültige Version aktualisiert."
+      },
+      {
+       "sid": "S3",
+       "page": 4,
+       "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.3",
+     "title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 4,
+       "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+      },
+      {
+       "sid": "S2",
+       "page": 4,
+       "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+      },
+      {
+       "sid": "S3",
+       "page": 4,
+       "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+      },
+      {
+       "sid": "S4",
+       "page": 4,
+       "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+      },
+      {
+       "sid": "S5",
+       "page": 4,
+       "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+      },
+      {
+       "sid": "S6",
+       "page": 4,
+       "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+      },
+      {
+       "sid": "S7",
+       "page": 4,
+       "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+      },
+      {
+       "sid": "S8",
+       "page": 4,
+       "text": "In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst."
+      },
+      {
+       "sid": "S9",
+       "page": 4,
+       "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+      },
+      {
+       "sid": "F1",
+       "page": 4,
+       "text": "6203.56, 6203.60, 6204.56, 6204.60, 6205.56, 6205.61, 6206.56, 6206.60, 6207.61, 6207.62, 6210.61, 6211.56, 6212.56, 6212.61, 6213.56, 6213.61, 6214.56, 6214.60, 6215.56, 6215.60, 6216.56, 6216.61, 6217.56, 6217.60, 6218.61, 6218.62, 6221.56, 6221.60, 6222.56, 6223.56, 6223.60, 6224.61, 6225.60, 6226.56, 6227.61, 6228.60, 6229.56, 6230.56, 6230.60. 6231.60, 6232.56, 6233.56, 6233.60, 6234.56, 6234.60, 6235.56, 6235.61, 6236.56, 6236.60, 6237.56, 6237.60, 6238.61, 6238.62, 6241.56, 6241.60, 6242.56, 6242.60, 6243.56, 6243.60, 6244.56, 6244.60, 6245.56, 6245.60, 6246.56, 6246.60, 6247.56, 6247.60, 6248.61, 6248.62, 6252.56, 6252.60, 6253.56, 6253.61, 6255.56, 6255.60, 6256.56, 6256.60, 6258.56, 6258.60, 6259.56, 6259.60, 6260.56, 6260.61, 6261.62, 6262.56, 6262.60, 6263.56, 6263.60, 6264.56, 6264.60, 6265.61, 6265.62, 6268.56, 6268.60, 6269.56, 6269.60, 6270.56, 6270.60, 6271.56, 6271.60, 6272.56, 6272.60, 6273.61, 6273.62, 6277.56, 6277.60, 6278.56, 6278.60, 6279.56, 6279.60, 6280.61, 6280.62, 6283.56, 6283.61, 6283.62, 6284.56, 6284.60, 6285.56, 6285.60, 6286.56, 6286.60, 6287.56, 6287.60, 6288.61, 6288.62, 6299.56, 6299.60, 6299.61, 6299.62, 6500.56, 6501.56, 6501.60"
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.4",
+     "title": "Tarifanpassung Analysenliste aufgrund Empfehlung Runder Tisch Kostendämpfung",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 4,
+       "text": "Mit Blick auf die Einhaltung der Vorgaben des Bundesgesetzes über die Krankenversicherung haben sich die Mitglieder des auf Initiative von Bundesrätin Elisabeth Baume-Schneider durchgeführten Runden Tisches zur Kostendämpfung im Gesundheitswesen 2 und der Verband der medizinischen Laboratorien der Schweiz (FAMH) darauf geeinigt, dass ab dem 1. Juli 2026 auf die Bezahlung von «fees for service» durch Laboratorien an Ärzte und Ärztinnen im Zusammenhang mit Laboranalysen verzichtet wird."
+      },
+      {
+       "sid": "S2",
+       "page": 4,
+       "text": "Damit sollen potenzielle Fehlanreize, welche durch solche Gegenleistungen bestanden haben könnten, beseitigt werden."
+      },
+      {
+       "sid": "S3",
+       "page": 4,
+       "text": "In diesem Zusammenhang empfiehlt der Runde Tisch Kostendämpfung, den Tarif der Auftragstaxe zu überprüfen und entsprechend anzupassen, etwa mittels einer Reduktion per 1. Juli 2026 um CHF 10.-, um sicherzustellen, dass der Verzicht auf «fees for service» nicht zu höheren Entschädigungen der Laboratorien führt."
+      },
+      {
+       "sid": "S4",
+       "page": 4,
+       "text": "Mit dieser Massnahme sollen jährlich rund CHF 85 Millionen eingespart werden."
+      },
+      {
+       "sid": "S5",
+       "page": 4,
+       "text": "Nach Anhören der zuständigen ausserparlamentarischen Kommission (EAMGK-AL) hat das EDI entschieden, den Vorschlag aufzunehmen, die Umsetzung jedoch verursachergerechter zu gestalten: mittels Kürzung des Tarifs der Auftragstaxe um CHF 5.-, was zu Einsparungen von rund CHF 42,5 Millionen führt, sowie mittels Kürzung der Tarife der 10 umsatzstärksten Analysepositionen, was ebenfalls zu Einsparungen von rund CHF 42,5 Millionen führt."
+      },
+      {
+       "sid": "S6",
+       "page": 4,
+       "text": "Aufgrund der Tarifkürzung der Auftragstaxe wird zudem die maximale Kumulierbarkeit der Zuschläge 4707.10 und 4707.20 von 18 auf 13 Taxpunkte (TP) pro Tag angepasst."
+      },
+      {
+       "sid": "S7",
+       "page": 5,
+       "text": "Die folgenden umsatzstärksten Analysepositionen sind von der Kürzung betroffen: Bezeichnung Pos.-Nr. Kürzung um (in %) Vitamin D 1006.00 20 Holotranscobalamin (Holo TC) 1727.10 20 Vitamin B12 bzw. Cobalamin 1749.00 20 C-reaktives Protein (CRP) 1245.00 10 Ferritin 1314.00 10 Hämatogramm V: Erythrozyten, Hämoglobin, Hämatokrit, Indices, Leukozyten, 5 oder mehr Leukozyten-Subpopulationen und flowzytometrische Differenzierung der Leukozyten und Thrombozyten 1374.00 10 Spezifisches IgE oder IgG, Einzelallergene oder Allergenmischungen ohne Unterscheidung einzelner spezifischer IgE/IgG 1446.10 10 Thyreotropin (TSH) 1718.10 10 Urin, nativ oder konserviert inkl. Keimzählung 3333.00 10 Chlamydia trachomatis, 1 Keim oder 1. Keim 3396.00 10 Die Gründe für die Tarifsenkungen sind folgende:"
+      },
+      {
+       "sid": "S8",
+       "page": 5,
+       "text": "Vorsichtig geschätzt wird, dass bei rund der Hälfte der abgerechneten Auftragstaxen eine «fee for service» von rund CHF 8 bis 10.- vergütet wurde."
+      },
+      {
+       "sid": "S9",
+       "page": 5,
+       "text": "Unter Berücksichtigung des Gebots der Wirtschaftlichkeit und Billigkeit erscheint diesbezüglich eine Kürzung des Tarifs der Auftragstaxe um CHF 5.- sachgerecht."
+      },
+      {
+       "sid": "S10",
+       "page": 5,
+       "text": "Von 2019 3 bis 2023 nahmen die von Privat- und Spitallaboratorien durchgeführten Laboranalysen um 22,0 % respektive 28,5 % zu."
+      },
+      {
+       "sid": "S11",
+       "page": 5,
+       "text": "Die Skaleneffekte, welche sich durch diese Mengenausweitung bei den Laboranalysen ergeben, werden möglichst verursachergerecht bei den umsatzstärksten automatisierten Analysen abgebildet."
+      },
+      {
+       "sid": "S12",
+       "page": 5,
+       "text": "Nebst den Skaleneffekten profitieren diese Analysen am stärksten von der fortgeschrittenen Automatisation und der zunehmenden Zentralisierung der Laborlandschaft."
+      },
+      {
+       "sid": "S13",
+       "page": 5,
+       "text": "In den letzten Jahren wurden bei den Laboranalysen bereits mehrere tarifsenkende Massnahmen umgesetzt (Senkung des Tarifs für PCR-Analysen, Limitierung der Kostenübernahme bei den Vitamin-DAnalysen, lineare Senkung sämtlicher Tarifpositionen um 10 % mit Ausnahme der Schnellen Analysen), welche allein im Jahr 2023 bei einem Kostenvolumen der Analysenliste von knapp CHF 2 Milliarden zu Einsparungen von rund CHF 320 Millionen geführt haben."
+      },
+      {
+       "sid": "S14",
+       "page": 5,
+       "text": "Die Kosteneinsparungen der nun beschlossenen Änderungen werden in Zukunft ebenfalls monitorisiert werden."
+      },
+      {
+       "sid": "S15",
+       "page": 5,
+       "text": "Diese Änderungen, bei denen es sich um im Verhältnis zu transAL-2 vorgezogene Massnahmen handelt, treten per 1. Juli 2026 in Kraft."
+      },
+      {
+       "sid": "S16",
+       "page": 5,
+       "text": "Gleichzeitig läuft das Projekt transAL-2, bei den sämtlichen Positionen der Analysenliste (mit Ausnahme der Schnellen Analysen) neu tarifiert werden, planmässig weiter."
+      },
+      {
+       "sid": "F2",
+       "page": 4,
+       "text": "www.bag.admin.ch > Versicherungen > Krankenversicherung > Kostendämpfung > Runder Tisch Kostendämpfung"
+      },
+      {
+       "sid": "F3",
+       "page": 5,
+       "text": "2019 wird als Basisjahr verwendet, weil bei der letzten Tarifkürzung um 10% per 1. August 2022 die Mengenausweitung von 2012 bis 2019 als Grundlage diente."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.5",
+     "title": "Position 1368.00 « Neugeborenen-Screening auf Phenylketonurie, Galaktosämie,",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 6,
+       "text": "Biotinidasemangel, Adrenogenitales Syndrom, Kongenitale Hypothyreose, Medium-Chain-AcylCoADehydrogenase (MCAD)-Mangel, zystische Fibrose, Ahornsirupkrankheit (MSUD), Glutarazidurie Typ 1 (GA-1), schwere angeborene Immundefekte und Spinale Muskelatrophien »: Anpassung des Tarifs Seit über 50 Jahren besteht in der Schweiz ein Neugeborenen-Screening auf verschiedene angeborene Krankheiten."
+      },
+      {
+       "sid": "S2",
+       "page": 6,
+       "text": "Je früher die Erkrankungen erkannt werden, desto früher kann gezielt therapiert werden."
+      },
+      {
+       "sid": "S3",
+       "page": 6,
+       "text": "Dank des Neugeborenen-Screenings können zurzeit 11 Krankheiten bereits kurz nach der Geburt diagnostiziert und entsprechende Massnahmen frühzeitig eingeleitet werden, was zu deutlich reduzierter Krankheitslast und Sterblichkeit führt."
+      },
+      {
+       "sid": "S4",
+       "page": 6,
+       "text": "Das Neugeborenen-Screening Labor am Universitäts-Kinderspital in Zürich hat am 6. Dezember 2024 beantragt, dass der Tarif der Position 1368.00 «Neugeborenen-Screening» erhöht werde, da der damals gültige Tarif für die Position nicht kostendeckend und die flächendeckende Durchführung des Neugeborenen-Screenings in der Schweiz gefährdet sei."
+      },
+      {
+       "sid": "S5",
+       "page": 6,
+       "text": "Das Neugeborenen-Screening wird in der Schweiz einzig im Neugeborenen-Screening Labor angeboten, welches nur die Analyse «Neugeborenen-Screening» durchführt."
+      },
+      {
+       "sid": "S6",
+       "page": 6,
+       "text": "Diese Eigenheiten haben es ermöglicht, den am 1. Juli 2025 in Kraft getretenen Tarif von 59.4 Taxpunkten (TP) anhand der transparent ausgewiesenen Gesamtkosten des Laboratoriums zu kalkulieren."
+      },
+      {
+       "sid": "S7",
+       "page": 6,
+       "text": "Das Neugeborenen-Screening Labor kann pro Auftrag je einmal die Position 1368.00 zu 59.4 TP sowie die Position 4700.00 «Auftragstaxe» zu 21.6 TP zulasten der OKP verrechnen, was einer totalen Vergütung von CHF 81.- pro Analyse entspricht."
+      },
+      {
+       "sid": "S8",
+       "page": 6,
+       "text": "Der Runde Tisch zur Kostendämpfung im Gesundheitswesen hat empfohlen, die Auftragstaxe um CHF 10.- zu reduzieren und so CHF 85 Millionen jährlich einzusparen (Medienmitteilung vom 27. Oktober 2025 4)."
+      },
+      {
+       "sid": "S9",
+       "page": 6,
+       "text": "Bezugnehmend auf die entsprechende Medienmitteilung beantragte das NeugeborenenScreening Labor des Universitäts-Kinderspital in Zürich, eine Erhöhung des Tarifs der Position 1368.00, da bei einer Reduktion der Auftragstaxe um 10 TP der Fehlbetrag nicht gedeckt werden könne und von einer weiteren Durchführung des Neugeborenen-Screenings für die Schweiz und Liechtenstein abgesehen werden müsse."
+      },
+      {
+       "sid": "S10",
+       "page": 6,
+       "text": "Zusätzlich wurden weitere Tariferhöhungen beantragt."
+      },
+      {
+       "sid": "S11",
+       "page": 6,
+       "text": "Nicht alle geforderten Tariferhöhungen sind nachvollziehbar und plausibel."
+      },
+      {
+       "sid": "S12",
+       "page": 6,
+       "text": "Ein erhöhter Aufwand beim Neugeborenen-Screening bezüglich der Auftragstaxe scheint plausibel, jedoch nicht quantifizierbar: Neugeborene müssen für eine einmalige Analyse erfasst werden und haben häufig noch keine Vor- und manchmal keinen endgültigen Nachnamen, was zu Rückfragen führt."
+      },
+      {
+       "sid": "S13",
+       "page": 6,
+       "text": "Ebenso weisen die Antragstellenden einen hohen Anteil an Papierrechnungen zum Versand an die Eltern aus, da die Neugeborenen noch über keine Krankenversicherung verfügen."
+      },
+      {
+       "sid": "S14",
+       "page": 6,
+       "text": "Die Geburtenzahlen lagen gemäss Bundesamt für Statistik im Jahr 2019 bei rund 86'000 Lebendgeburten und 2024 bei rund 78'000 Lebendgeburten."
+      },
+      {
+       "sid": "S15",
+       "page": 6,
+       "text": "Mit sinkenden Geburtenzahlen steigen die Kosten pro Analyse für das Neugeborenen-Screening Labor."
+      },
+      {
+       "sid": "S16",
+       "page": 6,
+       "text": "Nach Anhörung des Ausschusses Analysenliste der Eidgenössischen Kommission für Analysen, Mittel und Gegenstände (EAMGK-AL) hat das EDI entschieden, den Tarif der Auftragstaxe um 5 TP und die Tarife der 10 umsatzstärksten Analysepositionen um 10, bzw. 20% zu reduzieren (siehe Abschnitt 2.4 dieses Dokuments)."
+      },
+      {
+       "sid": "S17",
+       "page": 6,
+       "text": "Basierend auf dem per 1. Juli 2025 in Kraft getretenen plausibilisierten Tarif von 59.4 TP für die Position 1368.00 sowie dem ursprünglichen Tarif von 21.6 TP für 4700.00, wird die gesamte Vergütung für das Neugeborenen-Screening Schweiz beibehalten, indem der Tarif für die Position 1368.00 von 59.4 TP auf 64.4 TP erhöht wird, da die Auftragstaxe um 5 TP von 21.6 TP auf 16.6 TP reduziert wird."
+      },
+      {
+       "sid": "S18",
+       "page": 6,
+       "text": "Die Begründung dafür ist, dass die Argumente zur Reduktion der Auftragstaxe im spezifischen Falle des Neugeborenen-Screenings nicht zutreffen:"
+      },
+      {
+       "sid": "S19",
+       "page": 7,
+       "text": "Als einziger Anbieter der Analyse ist davon auszugehen, dass das Laboratorium keine «fees for service» entrichtet."
+      },
+      {
+       "sid": "S20",
+       "page": 7,
+       "text": "Das Argument der Zentralisierung der Laborlandschaft trifft nicht zu, da das Laboratorium seit vielen Jahren das einzige in der Schweiz ist, welches die Analyse anbietet."
+      },
+      {
+       "sid": "S21",
+       "page": 7,
+       "text": "Der Tarif der Position 1368.00 bleibt bis 30. Juni 2028 in Evaluation und muss im Rahmen der Tarifrevision der Analysenliste (transAL-2) basierend auf dem neuen Tarifmodell neu berechnet werden."
+      },
+      {
+       "sid": "S22",
+       "page": 7,
+       "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      },
+      {
+       "sid": "F4",
+       "page": 6,
+       "text": "Medienmitteilung Kostendämpfung im Gesundheitswesen: Runder Tisch einigt sich auf Massnahmen > https://www.bag.admin.ch/de/newnsb/RxNnIGfBiQIRMoqCkJP-B"
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "2.6",
+     "title": "Handbuch zur Analysenliste: Aktualisierung",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 7,
+       "text": "Das Handbuch zur AL enthält die Informationen und Erläuterungen, die für die Verrechnung der Positionen der AL und deren Kontrolle relevant sind, und besteht seit 1. Januar 2021."
+      },
+      {
+       "sid": "S2",
+       "page": 7,
+       "text": "Es muss regelmässig aktualisiert werden."
+      },
+      {
+       "sid": "S3",
+       "page": 7,
+       "text": "Das EDI hat beschlossen es zu revidieren (Version 2.0), um den geltenden gesetzlichen Vorgaben und der geltenden Verwaltungspraxis Rechnung zu tragen."
+      },
+      {
+       "sid": "S4",
+       "page": 7,
+       "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "3.1",
+     "title": "Abgelehnte Anträge: GAAD (gender, age, AFP, DCP) zur Früherkennung des Hepatozellulären Karzinoms",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 7,
+       "text": "Das hepatozelluläre Karzinom (hepatocellular carcinoma, HCC) entsteht aus entarteten Leberzellen und ist ein bösartiger Tumor."
+      },
+      {
+       "sid": "S2",
+       "page": 7,
+       "text": "Meist entstehen HCC in Patientinnen und Patienten mit Leberzirrhose."
+      },
+      {
+       "sid": "S3",
+       "page": 7,
+       "text": "Eine Neuerkrankung mit HCC wird in der Schweiz jährlich bei knapp 900 Personen festgestellt."
+      },
+      {
+       "sid": "S4",
+       "page": 7,
+       "text": "Im Jahr 2021 schätzte das Bundesamt für Statistik die Anzahl an HCC erkrankten Personen auf rund 2'200 Personen."
+      },
+      {
+       "sid": "S5",
+       "page": 7,
+       "text": "HCC führt jährlich bei über 700 Personen zum Tod, obschon diverse Therapien zur Verfügung stehen."
+      },
+      {
+       "sid": "S6",
+       "page": 7,
+       "text": "Der medizinische Bedarf nach verbesserter Früherkennung von HCC ist unbestritten: die Diagnose von HCC in einem Frühstadium verlängert die Überlebenszeit der betroffenen Personen."
+      },
+      {
+       "sid": "S7",
+       "page": 7,
+       "text": "Kurative Therapien existieren und können eine komplette Remission ermöglichen."
+      },
+      {
+       "sid": "S8",
+       "page": 7,
+       "text": "Die Früherkennung des HCC wird in der Schweiz gemäss Guideline aktuell mittels Ultraschalls +/- der Analyse Alpha-Fetoprotein (AFP, Position 1034.00) bei Menschen mit Leberzirrhose oder -fibrose verschiedener Ursachen gemacht."
+      },
+      {
+       "sid": "S9",
+       "page": 7,
+       "text": "Die deutsche Guideline bezeichnet die Früherkennung mittels Ultraschalls als unbefriedigend und gemäss der europäischen sowie amerikanischen Guideline werden vielversprechende Biomarker-basierte Früherkennungs-Strategien aktuell erforscht."
+      },
+      {
+       "sid": "S10",
+       "page": 7,
+       "text": "Das zur Aufnahme in die AL beantragte GAAD zur Früherkennung des HCC, nimmt eine Risikobewertung vor."
+      },
+      {
+       "sid": "S11",
+       "page": 7,
+       "text": "Die Berechnung erfolgt basierend auf dem biologischen Geschlecht, dem Alter, sowie den Biomarkern AFP und DCP (Des-Gamma-Carboxy-Prothrombin)."
+      },
+      {
+       "sid": "S12",
+       "page": 7,
+       "text": "Neben Risikobewertungsalgorithmen, welche auf denselben Parametern basieren, wird auch an weiteren Algorithmen geforscht, welche eine Risikobewertung mittels zusätzlicher oder gänzlich unterschiedlicher Parameter vornehmen."
+      },
+      {
+       "sid": "S13",
+       "page": 7,
+       "text": "Das Kriterium der Wirksamkeit ist nicht erfüllt, da die Evidenz für die klinische Validität, den klinischen Nutzen, die Sicherheit, sowie die Wirksamkeit von GAAD unter Alltagsbedingungen im direkten Vergleich mit dem üblichen Verfahren fehlen."
+      },
+      {
+       "sid": "S14",
+       "page": 7,
+       "text": "Das Kriterium der Zweckmässigkeit ist nicht erfüllt, da GAAD nicht in der klinischen Routine in der Schweiz angekommen ist."
+      },
+      {
+       "sid": "S15",
+       "page": 7,
+       "text": "GAAD wird in einem einzigen Laboratorium angeboten und eine Testphase, welche in eine Studie überführt werden soll, läuft an einem Spital."
+      },
+      {
+       "sid": "S16",
+       "page": 7,
+       "text": "Es liegen keine Statements von betroffenen Fachgesellschaften zu GAAD vor."
+      },
+      {
+       "sid": "S17",
+       "page": 7,
+       "text": "Obschon vielversprechende erste Resultate zu Biomarkerbasierten Modellen wie GAAD vorliegen, geben Guidelines aufgrund fehlender abschliessender Evidenz keine Empfehlung zu deren Einbettung in der Früherkennung von HCC ab."
+      },
+      {
+       "sid": "S18",
+       "page": 7,
+       "text": "Ausserdem basiert GAAD unter anderem auf DCP, welches nicht auf der AL gelistet ist."
+      },
+      {
+       "sid": "S19",
+       "page": 7,
+       "text": "Darüber hinaus entspräche die Aufnahme"
+      },
+      {
+       "sid": "S20",
+       "page": 8,
+       "text": "von GAAD in die AL nicht den üblichen generischen Positionen der AL, da GAAD nur durch den Hersteller berechnet werden kann und für die dafür benötigten Biomarker nur die Reagenzien des Herstellers benutzt werden dürfen."
+      },
+      {
+       "sid": "S21",
+       "page": 8,
+       "text": "Das Kriterium der Wirtschaftlichkeit ist nicht erfüllt, da die Einbettung von GAAD in Programme zur Früherkennung von HCC aufgrund fehlender Guideline-Empfehlungen, Expertenmeinungen oder Aussagen von Fachgesellschaften unklar ist."
+      },
+      {
+       "sid": "S22",
+       "page": 8,
+       "text": "Angaben zur Beurteilung der Wirtschaftlichkeit fehlen."
+      },
+      {
+       "sid": "S23",
+       "page": 8,
+       "text": "Da die Kriterien Wirksamkeit, Zweckmässigkeit und Wirtschaftlichkeit nicht erfüllt sind, wird der Antrag auf Neuaufnahme von GAAD zur Früherkennung des HCC inklusive Risikobewertung zulasten der OKP abgelehnt."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "4.1",
+     "title": "Diverse Änderungen",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 8,
+       "text": "In der AL wurden verschiedene redaktionelle Änderungen vorgenommen:"
+      },
+      {
+       "sid": "S2",
+       "page": 8,
+       "text": "In einigen Positionen fehlte in der deutschen Fassung die Ziffer 8 in den Verweisen auf das Bundesgesetz vom 23. Juni 2006 über die universitären Medizinalberufe (Medizinalberufegesetz, MedBG; SR 811.11)."
+      },
+      {
+       "sid": "S3",
+       "page": 8,
+       "text": "In der deutschen und italienischen Fassung der AL weicht die Bezeichnung der Position 1653.00 im Inhaltsverzeichnis von der Bezeichnung der Position selbst ab."
+      },
+      {
+       "sid": "S4",
+       "page": 8,
+       "text": "Sie wurde vereinheitlicht."
+      },
+      {
+       "sid": "S5",
+       "page": 8,
+       "text": "In der deutschen Fassung der AL steht unter Punkt 4 der Limitationen der Positionen 6500.50, 6500.51, 6500.53, 6500.56 das Wort «und» zweimal."
+      },
+      {
+       "sid": "S6",
+       "page": 8,
+       "text": "Der Fehler wird im PDF- und im ExcelFormat der AL behoben."
+      },
+      {
+       "sid": "S7",
+       "page": 8,
+       "text": "Die Änderungen treten per 1. Juli 2026 in Kraft."
+      }
+     ]
+    },
+    {
+     "edition": "2026-07-01",
+     "document_sha256": "fe1856df9f7d0023aac52e13dc61a0055a7105b4810f18cc8822366625af5105",
+     "source_url": "https://www.bag.admin.ch/dam/de/sd-web/4UyRNXXha5kI/Kommentar%20zu%20den%20%C3%84nderungen%20des%20Anh.%203%20KLV%20per%2001.07.26_final.pdf",
+     "number": "4.2",
+     "title": "Artikel 28 Absatz 3 KLV",
+     "sentences": [
+      {
+       "sid": "S1",
+       "page": 8,
+       "text": "Die Änderung des KVG betreffend Massnahmen zur Kostendämpfung – Vorgabe von Kosten- und Qualitätszielen (AS 2025 769) ist seit 1. Januar 2026 in Kraft."
+      },
+      {
+       "sid": "S2",
+       "page": 8,
+       "text": "In diesem Rahmen wurde Artikel 48 KVG aufgehoben."
+      },
+      {
+       "sid": "S3",
+       "page": 8,
+       "text": "Der entsprechende Verweis in Artikel 28 Absatz 3 KLV und in der AL muss demzufolge angepasst werden."
+      },
+      {
+       "sid": "S4",
+       "page": 8,
+       "text": "Diese Änderung tritt per 1. Juli 2026 in Kraft."
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

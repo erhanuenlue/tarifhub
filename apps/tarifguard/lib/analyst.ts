@@ -279,6 +279,8 @@ export interface ComparisonSummary {
   reading: {
     model: string;
     prompt_version: string;
+    /** Who the reviewed reader was (reviewed_reader.identity); absent where the local model has read. */
+    reader?: { reader: string; model: string; critic_model: string };
     sections: { key: string; title: string; pages: number[]; sentences: number }[];
     readings: ReadingRecord[];
     problems: string[];
@@ -327,6 +329,10 @@ export interface ReasonQuote {
   document_sha256: string;
   source_url: string | null;
   names_position: boolean;
+  /** The sentence without the rest of a heading and without footnote digits, and the title without them and
+   * with " …" where its heading goes on (shown_sentence.py); absent where the stored text is already what is shown. */
+  shown?: string;
+  shown_title?: string;
   /** Why the sentence has its role (German, set by code); absent before 2026-12-03. */
   rule?: string;
   /** How its section is linked to the change: named, designation, content or context. */
@@ -366,6 +372,8 @@ export interface PositionReason {
   changes: ChangeReason[];
   /** The derivation that built it (edition_import.BRIEF_VERSION); absent before 2026-12-03. */
   brief_version?: number;
+  /** Who has read; absent for the local model. */
+  reader?: keyof typeof READERS;
 }
 
 export interface PositionView {
@@ -388,6 +396,9 @@ export interface PositionView {
  * The section reading's labels (Erhan's decision of 2026-12-03). The statuses and links are the
  * local model's assignments checked in code: AI output, shown only on the labelled AI surface.
  * -------------------------------------------------------------------------------------------- */
+
+/** Who assigned the sentences to the changes, as the page names it (import_reader.py). */
+export const READERS = { local: "lokales Modell", reviewed: "Claude mit Gegenleser" } as const;
 
 /** The reason statuses in the API's order (section_reader.STATUSES), then mixed. */
 export const REASON_ORDER = ["documented", "described", "not_found", "conflicting", "error", "mixed"] as const;
@@ -595,10 +606,10 @@ export function stepSummary(step: ImportStep): string {
     case "briefs":
       return step.status === "already_present" ? "Vergleich schon gespeichert: keine neuen Briefs" : c.positions !== undefined ? `${c.positions} Positionen` : "";
     case "reading":
-      if (step.status === "running") return `Abschnitt ${c.section} von ${c.sections}`;
+      if (step.status === "running") return c.pairs === undefined ? `Abschnitt ${c.section} von ${c.sections}` : `Lesung ${c.pair} von ${c.pairs}`;
       return c.sections === undefined
         ? ""
-        : `${c.sections} Abschnitte: ${n("model_calls")} Modellaufrufe, ${n("cache_hits")} aus dem Speicher` +
+        : `${c.sections} Abschnitte${c.pairs === undefined ? "" : `, ${c.pairs} Lesungen`}: ${n("model_calls")} Modellaufrufe, ${n("cache_hits")} aus dem Speicher` +
             ((c.failed as string[] | undefined)?.length ? `, nicht gelesen: ${(c.failed as string[]).join(", ")}` : "");
     case "reasons":
       return step.status === "already_present"

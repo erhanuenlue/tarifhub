@@ -101,6 +101,7 @@ import evidence_questions
 import evidence_search
 import generation
 import holdout
+import import_reader
 import judged_reading
 import list_check
 import local_provider
@@ -115,6 +116,7 @@ import run_progress
 import run_question
 import second_check
 import section_reader
+import shown_sentence
 import stored_runs
 from tarifhub_ingest.adapters import bag_eal
 from tarifhub_ingest.config import get_settings
@@ -498,6 +500,23 @@ def _for_a_model(records: dict[str, dict], approved: holdout.Approved) -> dict[s
             continue
         _HEADINGS[sha256] = tuple(section_reader.headings(data))
     return passage_links.under_refused(records, _HEADINGS)
+
+
+_PRINTED: dict[str, shown_sentence.Printed] = {}  # per document SHA-256, read once
+
+
+def _printed(sha256: str) -> shown_sentence.Printed | None:
+    """The headings and footnote calls of a commentary, from its checked bytes; None, with a line in the
+    server's log, where they cannot be had: its sentences are then shown as they are stored."""
+    if sha256 not in _PRINTED:
+        try:
+            data, _ = DOCUMENTS.verified(sha256)
+            _PRINTED[sha256] = shown_sentence.printed(data)
+        except (_Refusal, OSError, subprocess.SubprocessError, ET.ParseError) as exc:
+            _TERMINAL.warning("Word boxes of the document %s not read, its sentences are shown as stored: %s",
+                              sha256[:12], getattr(exc, "title", type(exc).__name__))
+            return None
+    return _PRINTED[sha256]
 
 
 def _not_served(records: dict[str, dict], by_sha: dict) -> str | None:
@@ -2942,6 +2961,10 @@ def _run_import(job_id: str, edition: date) -> None:
                 e5 = _embedder()
             index = _open_index(e5)
             reader = _reader()
+            answering = _answering()
+            chosen = import_reader.chosen(
+                os.environ, claude_ready=answering["route"] == "claude" and answering["configured"]
+            )
             started = True
             report = edition_import.run(
                 job_id,
@@ -2954,6 +2977,7 @@ def _run_import(job_id: str, edition: date) -> None:
                 model=reader.model_id,
                 payloads=_payloads,
                 e5_lock=_E5_LOCK,
+                chosen=chosen,
             )
             trace.annotate(root, **{"output.value": report.get("added")})
         except Exception as exc:  # noqa: BLE001 - recorded in the job; the thread ends
@@ -3154,7 +3178,9 @@ def comparison_position(
     key: Annotated[str, PathParam(pattern=r"^[0-9a-f]{64}$")],
     code: Annotated[str, PathParam(pattern=r"^\d{4}\.\d{2}$")],
 ) -> PositionView:
-    """The brief the import stored for one position (BAG notation)."""
+    """The brief the import stored for one position (BAG notation). A sentence of the commentary that holds
+    the rest of a heading or a footnote's digit carries beside its stored text what the page shows
+    (shown_sentence)."""
     with _store() as store, store.snapshot():
         found = store.comparison(key)
         _refuse_locked(found)
@@ -3169,7 +3195,7 @@ def comparison_position(
         anchors=payload["anchors"],
         records=payload["records"],
         excerpts=[tuple(x) for x in payload["excerpts"]],
-        reason=payload["reason"],
+        reason=shown_sentence.with_shown(payload["reason"], _printed),
         from_edition=payload["from"],
         to_edition=payload["to"],
         current=payload["reason"].get("brief_version") == edition_import.BRIEF_VERSION,

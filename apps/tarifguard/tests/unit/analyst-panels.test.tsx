@@ -52,6 +52,39 @@ describe("ComparisonOverview", () => {
     ]);
   });
 
+  it("names who has read, and counts a section once however many readings it has", () => {
+    const { container, unmount } = render(<ComparisonOverview view={VIEW} selected={null} onSelect={none} />);
+    expect(container.textContent).toContain("KI-Zuordnung (lokales Modell), je Status");
+    expect(container.textContent).toContain("lokales Modell qwen3:4b-instruct-2507-q4_K_M, ");
+    unmount();
+    const local = VIEW.comparison.summary;
+    const [first, second] = local.reading.sections.map((s) => s.key);
+    const one = { ...local.reading.readings[0], model: "anthropic/claude-sonnet-5-6", status: "read", prompt_tokens: 1000, output_tokens: 100 };
+    const reading = {
+      ...local.reading,
+      model: "anthropic/claude-sonnet-5-6",
+      reader: { reader: "reviewed", model: "anthropic/claude-sonnet-5-6", critic_model: "anthropic/claude-sonnet-5-6" },
+      readings: [{ ...one, section: first }, { ...one, section: first }, { ...one, section: second }],
+    };
+    const view = { ...VIEW, comparison: { ...VIEW.comparison, summary: { ...local, reading } } };
+    const { container: page } = render(<ComparisonOverview view={view} selected={null} onSelect={none} />);
+    expect(page.textContent).toContain("KI-Zuordnung (Claude mit Gegenleser), je Status");
+    expect(page.textContent).toContain(`2 von ${local.reading.sections.length} Abschnitten`);
+    expect(page.textContent).toContain(
+      `Claude Sonnet 5.6 mit Gegenleser, 3 Lesungen, ${(3300).toLocaleString("de-CH")} Tokens. Die übrigen Abschnitte nennen keine Änderung.`,
+    );
+    expect(page.textContent).not.toContain("lokales Modell");
+  });
+
+  it("never shows a reason as named that the author judged and did not confirm", () => {
+    const view = { ...VIEW, reading_judged: true };
+    render(<ComparisonOverview view={view} selected={null} onSelect={none} />);
+    const badge = within(screen.getByTestId("row-1006.00")).getByTestId("reason-badge");
+    expect(badge.textContent).toBe("Grund nicht bestätigt");
+    expect(badge.className).not.toContain("success");
+    expect(within(screen.getByTestId("row-1368.00")).getByTestId("reason-badge").textContent).toBe("Grund genannt");
+  });
+
   it("says when the comparison was built by an earlier derivation", () => {
     const view = { ...VIEW, comparison: { ...VIEW.comparison, current: false } };
     render(<ComparisonOverview view={view} selected={null} onSelect={none} />);
@@ -321,6 +354,23 @@ describe("PositionCard sentence printed twice on its page (F05)", () => {
       .getAllByRole("button", { name: /Stelle zeigen/ })
       .forEach((button) => button.click());
     expect(opened).toEqual([0, 1]);
+  });
+});
+
+describe("ReasonPanel sentences as printed", () => {
+  it("shows the sentence and the title without heading rest and footnote digit, and finds the page by the stored text", () => {
+    const p = position("1368.00");
+    const change = p.reason.changes.find((c) => c.reasons.length)!;
+    const stored = change.reasons[0];
+    const quote = { ...stored, shown: "Der Satz, wie er gedruckt ist.", shown_title: "Der Titel …" };
+    const opened: string[] = [];
+    const reason = { ...p.reason, changes: [{ ...change, reasons: [quote] }] };
+    render(<ReasonPanel position={p.code} reason={reason} onOpen={(a) => opened.push(...(a.find ?? []))} />);
+    const shown = within(screen.getByTestId("role-reasons")).getByTestId("reason-quote");
+    expect(shown.querySelector("blockquote")?.textContent).toBe("Der Satz, wie er gedruckt ist.");
+    expect(shown.textContent).toContain("«Der Titel …»");
+    within(shown).getByRole("button", { name: "Stelle zeigen" }).click();
+    expect(opened).toEqual([stored.text]);
   });
 });
 

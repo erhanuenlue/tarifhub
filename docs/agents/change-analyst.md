@@ -180,6 +180,7 @@ after a run has begun, as its end «Keine Antwort»; the API's terminal names th
 import's section reading still uses
 the local section reader (`_reader()` in `analyst_api.py` always asks Ollama), so route B needs Ollama, the model
 `qwen3:4b-instruct-2507-q4_K_M` and the network.
+A larger reader for the import on this route is built and switched off: [below](#the-reviewed-reader-of-the-import-built-switched-off).
 
 Set the limit with the comparison page in mind. Before one attempt there is sent, its worst case must fit the limit: three calls
 of USD 1.4784 each, USD 4.4352 together (`CONDITIONS["agent"].calls` times `_ceiling` at `MAX_INPUT_TOKENS`, `evidence_agent.py`),
@@ -308,6 +309,29 @@ nothing. The judges, their thresholds and the default set are in
   required certainty, or the second judge rated it otherwise) or "nicht geprüft" (no judge read it). The console says in plain words what each mark it used
   means; it names no judge and shows no probability. On the Claude route the console also lists each attempt (effort, how it
   ended, cost); a run that ends without an answer shows the API's notice in place of the answer.
+
+### The reviewed reader of the import (built, switched off)
+
+The import can let a larger model read the commentary in place of the small local one (`tools/commentary_rag/reviewed_reader.py`,
+[ADR-035](../adr/035-edition-import-section-reading.md)): `claude-sonnet-5-6` answers for one official change and one section whether each sentence
+gives the reason, and a second request, the critic, can strike a sentence it called a reason. `tools/commentary_rag/import_reader.json` holds the
+decision in its key `decision`: `local`, the small model, or `reviewed`. It stands on `local`. What decides is a rule written before the
+measurement: [2026-12-29](../evidence/2026-12-29-reviewed-reader.md).
+
+| Decision | Route the API runs | Who reads at an import |
+| --- | --- | --- |
+| `local` | either | the local model through Ollama, as before |
+| `reviewed` | Claude, set up (`TARIFHUB_ANALYST_PROVIDER=claude`, `ANTHROPIC_API_KEY`, `TARIFHUB_ANALYST_LIMIT_USD` above 0) | the reviewed reader |
+| `reviewed` | local, or Claude without a key or with a limit of 0 | the local model, and the page says «lokales Modell». A comparison the reviewed reader has read is kept, and nobody reads |
+
+- Switch for a trial on a copy of the data: `TARIFHUB_ANALYST_IMPORT_READER` (`local` or `reviewed`) in the API's environment goes before the file.
+  Any other value fails the import with `setup_failed`, before anything is read.
+- What leaves the machine when it reads: the official change as code tells it from the public lists, and the heading and the sentences of the public
+  commentary's section, to `api.anthropic.com`. No question, no record of a user, no approval. With `local`, or on the local route, nothing does.
+- The comparison key stays the one of the default local model, so the approvals and the stored runs hold under either reader. Who has read stands in the
+  stored comparison (`summary.reading.reader`) and on the page.
+- When Claude gives no answer, or the limit is reached, the import fails with `reader_unavailable`. The stored comparison stays as it is, and the
+  next import goes on with what has come. The limit holds for each import by itself, and the cost of each reading stands in the store (`model_call.cost_usd`).
 
 ### The second check (both routes, enforced)
 

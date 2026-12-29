@@ -1,0 +1,803 @@
+{
+ "schema": "reviewed-reader-cases/1",
+ "new": [
+  {
+   "id": "N01",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G50",
+     "key": "78e375e822ae67ed8e15fa396260902877702570e9087e48da560607f65d1853"
+    }
+   ],
+   "positions": [
+    "6241.55",
+    "6241.56",
+    "6242.55",
+    "6242.56",
+    "6243.55",
+    "6243.56",
+    "6245.55",
+    "6245.56",
+    "6246.55",
+    "6246.56"
+   ],
+   "title": "10 Positionen: anderer Text in der Spalte Limitationen",
+   "change": "In der Spalte Limitationen der Positionen ändert sich der Text: «Art 12d Bst» wird zu «Artikel 12d Buchstabe». Vorher: «…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Für die zielgerichtete…» Nachher: «…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Für die zielgerichtete…»"
+  },
+  {
+   "id": "N02",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G34",
+     "key": "6b7b3c514b0d4491f1825ea552dee918f5c2a79eb103991a29cc99756211fe88"
+    },
+    {
+     "gid": "G35",
+     "key": "6090148be1a4c1f72b8dea7992879e0dd163abd536ff634f57f3967fe8705dc6"
+    },
+    {
+     "gid": "G36",
+     "key": "548b42c7bb37581dc6ea973e0846c7a4dff0c3d61071e8583cf176d34d74f026"
+    },
+    {
+     "gid": "G39",
+     "key": "965e73b6d3254b95c3781e8be1d1c97c9dae9dd585065600c148880cb8c446ef"
+    }
+   ],
+   "positions": [
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.60",
+    "6237.55",
+    "6237.56",
+    "6237.60",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6264.60",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6272.60",
+    "6279.55",
+    "6279.56",
+    "6279.60",
+    "6287.55",
+    "6287.56",
+    "6287.60",
+    "6299.50",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6603.50",
+    "6603.51",
+    "6603.54"
+   ],
+   "title": "34 Positionen: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Positionen ändert sich der Text: «Absatz» wird zu «Absätze»; «Art» wird zu «Artikel»; «Art 6 Bst» wird zu «Artikel 6 Buchstabe»; «Art 3 Abs 2 Bst b und c sowie Abs» wird zu «Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz»."
+  },
+  {
+   "id": "N03",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G42",
+     "key": "714714403a0571231555d3c518de74f89c6c7aaf76094305dccc3bd18cc9c830"
+    }
+   ],
+   "positions": [
+    "6206.60"
+   ],
+   "title": "6206.60: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6206.60 «Seltene Krankheiten von Blut, Gerinnung, Immunsystem» ändert sich der Text: neu steht «Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5»; «Absatz» wird zu «Absätze»; «a» wird zu «a)»; «b» wird zu «b)»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; «c» wird zu «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen c)»; neu steht «6 Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl Resultaterstellung für 1-10 Gene (540 Taxpunkte)»."
+  },
+  {
+   "id": "N04",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G43",
+     "key": "b7607d1b2f0fed0f35b58af3f8400adc75e0f985d389b1f31238f63f49729039"
+    }
+   ],
+   "positions": [
+    "6217.56"
+   ],
+   "title": "6217.56: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6217.56 «Seltene Krankheit Haut, Bindegewebe oder Knochen» ändert sich der Text: «Hochdurchsatz-sSequenzierung» wird zu «Hochdurchsatz-Sequenzierung»; «Absatz» wird zu «Absätze»; «Art» wird zu «Artikel»; «Art 6 Bst» wird zu «Artikel 6 Buchstabe»; «Art 3 Abs 2 Bst b und c sowie Abs» wird zu «Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz»."
+  },
+  {
+   "id": "N05",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G46",
+     "key": "a396a1f25a43c8d0883bffa299a9bb91e9729392e601d9a59d879a656654b9b4"
+    }
+   ],
+   "positions": [
+    "6604.50"
+   ],
+   "title": "6604.50: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6604.50 «Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K),» ändert sich der Text: neu steht «klinisch relevante»; «Absatz» wird zu «Absätze»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; neu steht «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen»."
+  },
+  {
+   "id": "N06",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G47",
+     "key": "f7995d7c3013fb597a15f80ef110a019331e16cbf3b7bcf26bbdf086318dc25f"
+    }
+   ],
+   "positions": [
+    "6247.60"
+   ],
+   "title": "6247.60: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6247.60 «Seltene erbliche Tumorkrankheiten» ändert sich der Text: «Absatz» wird zu «Absätze»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; neu steht «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen»."
+  },
+  {
+   "id": "N07",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.1",
+   "groups": [
+    {
+     "gid": "G34",
+     "key": "6b7b3c514b0d4491f1825ea552dee918f5c2a79eb103991a29cc99756211fe88"
+    },
+    {
+     "gid": "G35",
+     "key": "6090148be1a4c1f72b8dea7992879e0dd163abd536ff634f57f3967fe8705dc6"
+    },
+    {
+     "gid": "G36",
+     "key": "548b42c7bb37581dc6ea973e0846c7a4dff0c3d61071e8583cf176d34d74f026"
+    },
+    {
+     "gid": "G39",
+     "key": "965e73b6d3254b95c3781e8be1d1c97c9dae9dd585065600c148880cb8c446ef"
+    }
+   ],
+   "positions": [
+    "6206.55",
+    "6206.56",
+    "6217.55",
+    "6217.60",
+    "6237.55",
+    "6237.56",
+    "6237.60",
+    "6247.55",
+    "6247.56",
+    "6264.55",
+    "6264.56",
+    "6264.60",
+    "6272.50",
+    "6272.55",
+    "6272.56",
+    "6272.60",
+    "6279.55",
+    "6279.56",
+    "6279.60",
+    "6287.55",
+    "6287.56",
+    "6287.60",
+    "6299.50",
+    "6299.51",
+    "6299.54",
+    "6299.55",
+    "6299.56",
+    "6299.59",
+    "6299.60",
+    "6299.61",
+    "6299.62",
+    "6603.50",
+    "6603.51",
+    "6603.54"
+   ],
+   "title": "34 Positionen: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Positionen ändert sich der Text: «Absatz» wird zu «Absätze»; «Art» wird zu «Artikel»; «Art 6 Bst» wird zu «Artikel 6 Buchstabe»; «Art 3 Abs 2 Bst b und c sowie Abs» wird zu «Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz»."
+  },
+  {
+   "id": "N08",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.1",
+   "groups": [
+    {
+     "gid": "G42",
+     "key": "714714403a0571231555d3c518de74f89c6c7aaf76094305dccc3bd18cc9c830"
+    }
+   ],
+   "positions": [
+    "6206.60"
+   ],
+   "title": "6206.60: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6206.60 «Seltene Krankheiten von Blut, Gerinnung, Immunsystem» ändert sich der Text: neu steht «Für die Bestätigung positiver Resultate der Hochdurchsatz-Sequenzierung muss die Sequenzierung nach Sanger mit der Position 6013.58 verrechnet werden 3 Für die notwendige Überprüfung bei Familienangehörigen muss die Position 6009.09 verrechnet werden 4 Falls die Arbeiten im Zusammenhang mit der Durchführung der Analyse aufgeteilt werden muss das Labor das den ärztlichen Auftrag erhält ein Leistungserbringer nach KVG sein und dessen Leitung trägt die Verantwortung für den ganzen Ablauf der Untersuchung inkl Resultaterstellung und Rechnungstellung an den Schuldner oder an die Schuldnerin der Vergütung (Patient/-in oder Krankenversicherer) 5»; «Absatz» wird zu «Absätze»; «a» wird zu «a)»; «b» wird zu «b)»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; «c» wird zu «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen c)»; neu steht «6 Der Tarif setzt sich zusammen aus der eigentlichen Sequenzierung (2070 Taxpunkte) und der bioinformatischen Auswertung inkl Resultaterstellung für 1-10 Gene (540 Taxpunkte)»."
+  },
+  {
+   "id": "N09",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.1",
+   "groups": [
+    {
+     "gid": "G43",
+     "key": "b7607d1b2f0fed0f35b58af3f8400adc75e0f985d389b1f31238f63f49729039"
+    }
+   ],
+   "positions": [
+    "6217.56"
+   ],
+   "title": "6217.56: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6217.56 «Seltene Krankheit Haut, Bindegewebe oder Knochen» ändert sich der Text: «Hochdurchsatz-sSequenzierung» wird zu «Hochdurchsatz-Sequenzierung»; «Absatz» wird zu «Absätze»; «Art» wird zu «Artikel»; «Art 6 Bst» wird zu «Artikel 6 Buchstabe»; «Art 3 Abs 2 Bst b und c sowie Abs» wird zu «Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz»."
+  },
+  {
+   "id": "N10",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.1",
+   "groups": [
+    {
+     "gid": "G46",
+     "key": "a396a1f25a43c8d0883bffa299a9bb91e9729392e601d9a59d879a656654b9b4"
+    }
+   ],
+   "positions": [
+    "6604.50"
+   ],
+   "title": "6604.50: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6604.50 «Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K),» ändert sich der Text: neu steht «klinisch relevante»; «Absatz» wird zu «Absätze»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; neu steht «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen»."
+  },
+  {
+   "id": "N11",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.1",
+   "groups": [
+    {
+     "gid": "G47",
+     "key": "f7995d7c3013fb597a15f80ef110a019331e16cbf3b7bcf26bbdf086318dc25f"
+    }
+   ],
+   "positions": [
+    "6247.60"
+   ],
+   "title": "6247.60: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Position 6247.60 «Seltene erbliche Tumorkrankheiten» ändert sich der Text: «Absatz» wird zu «Absätze»; neu steht «und»; «und des Datenschutzes» fällt weg; «21» wird zu «29 des Bundesgesetzes vom 15 Juni 2018 über genetische Untersuchungen beim Menschen (GUMG SR 810.12) und Artikel 28»; «14 Februar 2007» wird zu «23 September 2022»; neu steht «Die Aufklärung durch den verordnenden Arzt oder die verordnende Ärztin sowie die Übermittlung der Proben und Daten ins Ausland muss Artikel 6 Buchstabe c GUMG und Artikel 3 Absatz 2 Buchstaben c und d sowie Absatz 4 GUMV genügen die für die Übermittlung ins Ausland relevanten allgemeinen datenschutzrechtlichen Vorgaben sind zu berücksichtigen»."
+  },
+  {
+   "id": "N12",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.2",
+   "groups": [
+    {
+     "gid": "G38",
+     "key": "91df44a5b1eaf34d7f286146a871fe0bde24d388bf8c62aeef5f48c559faabbd"
+    }
+   ],
+   "positions": [
+    "1901.00",
+    "1901.10",
+    "1901.20",
+    "1901.30",
+    "1901.40"
+   ],
+   "title": "5 Positionen: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Positionen ändert sich der Text: «Art 3 Bst» wird zu «Artikel 3 Buchstabe»; «Art» wird zu «Artikel»; «Absatz» wird zu «Absätze»."
+  },
+  {
+   "id": "N13",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.2",
+   "groups": [
+    {
+     "gid": "G40",
+     "key": "b830501e53f88f14ddbe457ba194cf94d10072a08bb73662490b5f99d71d249e"
+    }
+   ],
+   "positions": [
+    "3432.00",
+    "3433.00"
+   ],
+   "title": "2 Positionen: anderer Text in der Spalte Bemerkungen",
+   "change": "In der Spalte Bemerkungen der Positionen ändert sich der Text: «Art 16 Abs» wird zu «Artikel 16 Absatz». Vorher: «…Bundesamtes für Gesundheit im Sinne des Art. 16 Abs. 1 des Epidemiengesetzes vom 28. September…» Nachher: «…Bundesamtes für Gesundheit im Sinne des Artikel 16 Absatz 1 des Epidemiengesetzes vom 28. September…»"
+  },
+  {
+   "id": "N14",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.2",
+   "groups": [
+    {
+     "gid": "G50",
+     "key": "78e375e822ae67ed8e15fa396260902877702570e9087e48da560607f65d1853"
+    }
+   ],
+   "positions": [
+    "6241.55",
+    "6241.56",
+    "6242.55",
+    "6242.56",
+    "6243.55",
+    "6243.56",
+    "6245.55",
+    "6245.56",
+    "6246.55",
+    "6246.56"
+   ],
+   "title": "10 Positionen: anderer Text in der Spalte Limitationen",
+   "change": "In der Spalte Limitationen der Positionen ändert sich der Text: «Art 12d Bst» wird zu «Artikel 12d Buchstabe». Vorher: «…der Trägerschaft sowie ärztlich verordnet nach Art. 12d Bst. f KLV. 3. Für die zielgerichtete…» Nachher: «…der Trägerschaft sowie ärztlich verordnet nach Artikel 12d Buchstabe f KLV. 3. Für die zielgerichtete…»"
+  },
+  {
+   "id": "N15",
+   "edition": "2026-01-01",
+   "before": "2025-07-01",
+   "section": "3.2",
+   "groups": [
+    {
+     "gid": "G52",
+     "key": "9f2fd4957a54ae9693d107c04aaf0e35288766b0e518ef45cfc364098c2a9997"
+    }
+   ],
+   "positions": [
+    "1583.00",
+    "1583.01"
+   ],
+   "title": "2 Positionen: anderer Text in der Spalte Limitationen",
+   "change": "In der Spalte Limitationen der Positionen ändert sich der Text: «alle 2 Jahre im Alter von 50 bis 69 Jahren gemäss Art 12e Bst» wird zu «gemäss Artikel 12e Buchstabe». Vorher: «…präventive Indikation zur Früherkennung des Kolonkarzinoms: alle 2 Jahre im Alter von 50 bis 69 Jahren gemäss Art. 12e Bst. d KLV.» Nachher: «…präventive Indikation zur Früherkennung des Kolonkarzinoms: gemäss Artikel 12e Buchstabe d KLV.»"
+  },
+  {
+   "id": "N16",
+   "edition": "2026-07-01",
+   "before": "2026-01-01",
+   "section": "2.3",
+   "groups": [
+    {
+     "gid": "G23",
+     "key": "d76d4845447e85b94f19d9605e711180a121629977f9287c257357335d0a8844"
+    }
+   ],
+   "positions": [
+    "6500.50",
+    "6500.51",
+    "6500.53",
+    "6500.56"
+   ],
+   "title": "4 Positionen: anderer Text in der Spalte Limitationen",
+   "change": "In der Spalte Limitationen der Positionen ändert sich der Text: «und» fällt weg. Vorher: «…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und und Toxikologie gemäss Bundesgesetz vom 23. Juni…» Nachher: «…eidgenössischem Weiterbildungstitel in klinischer Pharmakologie und Toxikologie gemäss Bundesgesetz vom 23. Juni…»"
+  }
+ ],
+ "known": [
+  {
+   "id": "c051",
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G52",
+     "key": "9f2fd4957a54ae9693d107c04aaf0e35288766b0e518ef45cfc364098c2a9997"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-28-reason-review/judgement.json"
+  },
+  {
+   "id": "c052",
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "groups": [
+    {
+     "gid": "G1",
+     "key": "b5dfaf6ee6370f05aa6e08813c344481bda685b10f8e915d327a71e9b876d935"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-28-reason-review/judgement.json"
+  },
+  {
+   "id": "c053",
+   "edition": "2026-01-01",
+   "section": "2.3",
+   "groups": [
+    {
+     "gid": "G33",
+     "key": "f34e27ad20155338d7af0eccb01dce59a5d2add8fc6d577a3d9196f1c9289d9f"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-28-reason-review/judgement.json"
+  },
+  {
+   "id": "A01",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G13",
+     "key": "42416ec0cbe1df22766e39f11f959631aad8c06195b1f5d121b633b4185f721d"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A02",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G20",
+     "key": "d71268e38f2498635ae07ed481ec4df469ab66d3b4a3d5efb7ba515a94777a5d"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A03",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G21",
+     "key": "3e0bb008bce05a3882b7c262650184f3b617856784737a943c9798dc8c27dc5d"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A04",
+   "edition": "2026-07-01",
+   "section": "2.1",
+   "groups": [
+    {
+     "gid": "G24",
+     "key": "729d2a19107aa6998f1d170c85e5798e1fefe286923f7862e1b2e56d1ec876d8"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A05",
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "groups": [
+    {
+     "gid": "G14",
+     "key": "3a2d6f3a3c55678483a49f952809256c9108285eed2c28878f3e602744fe2983"
+    },
+    {
+     "gid": "G16",
+     "key": "a6e3a3da42ef1821d837134a506888493c48ea2b902c1a13947847ee6980d7f1"
+    },
+    {
+     "gid": "G17",
+     "key": "b55b28dad05c2c54b0afc60ac95a9f7597900be7f9e10b1624499e985b09dc77"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A06",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "groups": [
+    {
+     "gid": "G1",
+     "key": "b1c47e05a75b23aac9a76d31fa2629aa76a49aba497e26a282cc1de7209899c3"
+    },
+    {
+     "gid": "G2",
+     "key": "5e0880babf24ed1ea1e845c6953cf19355fa479760767b36eae4c9e593b63550"
+    },
+    {
+     "gid": "G3",
+     "key": "e53a5bcd8de49162dc468660f7706416ee421759ed7b145392699802dd0a4d68"
+    },
+    {
+     "gid": "G5",
+     "key": "c9ae885c14eccebbc639b1ceb9c2733813fbd000e68a5acc831f8171e0bba877"
+    },
+    {
+     "gid": "G6",
+     "key": "eaec0041f4ea1a34e5d5ed044bd44cd694a64774425bf747600472bffe871583"
+    },
+    {
+     "gid": "G7",
+     "key": "9861fd5b71f861205f2248db942348f566f5398cd853cd49bf785fa6f3920f2d"
+    },
+    {
+     "gid": "G8",
+     "key": "042a10d5f68f1b29570f95a6b77040075e9386efda4fd713432bb3237df4a868"
+    },
+    {
+     "gid": "G9",
+     "key": "57449c2243e06d38035eb03031116f71e60ee38b498f2ccd285f4228c60b440a"
+    },
+    {
+     "gid": "G10",
+     "key": "5b1cf5f4a6e041fed1099bc1e53f7b90b84459946fd8ca3b98783d567da49127"
+    },
+    {
+     "gid": "G11",
+     "key": "40691c6f03fed33ca9556cd5cb7601d39e0ce0e0d85b9fc1c199cb06f16441ee"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A07",
+   "edition": "2026-07-01",
+   "section": "2.4",
+   "groups": [
+    {
+     "gid": "G19",
+     "key": "20326f1319b9653ce6c44d5e83519c4721ec5796ecd1eab8f0e7c445475fc5c0"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A08",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "groups": [
+    {
+     "gid": "G18",
+     "key": "920e42b662a404a299533bfebc0644cf027c48d32face400e548da6a51629495"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A09",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "groups": [
+    {
+     "gid": "G22",
+     "key": "18f8907269010a7dbc4421b79d4f6d639c7b856bdc72d5f5abdfd4dd64561297"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  },
+  {
+   "id": "A10",
+   "edition": "2026-07-01",
+   "section": "4.1",
+   "groups": [
+    {
+     "gid": "G23",
+     "key": "d76d4845447e85b94f19d9605e711180a121629977f9287c257357335d0a8844"
+    }
+   ],
+   "judgement": "docs/evidence/2026-12-24-section-reader/44-urteil-erhan.json"
+  }
+ ],
+ "sections": [
+  {
+   "edition": "2026-01-01",
+   "section": "2.1",
+   "title": "Positionen 1583.00 und 1583.01 Okkultes Blut: Änderung der Limitationen nach",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Artikel 12e Buchstabe d KLV Das Alter ist ein wichtiger Risikofaktor für Darmkrebs."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Aus diesem Grund hat das EDI beschlossen, das Höchstalter für die Darmkrebsvorsorge von 69 auf 74 Jahre anzuheben."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Die entsprechende Änderung von Artikel 12e Buchstabe d KLV ist am 1. Juli 2025 in Kraft getreten."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Eine der Methoden zur Früherkennung von Darmkrebs ist die Untersuchung auf okkultes Blut im Stuhl alle zwei Jahre."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Diese Untersuchung kann von medizinischen Laboratorien über die Position 1583.00 und von Praxislaboratorien über die Position 1583.01 zu Lasten der OKP abgerechnet werden."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Die Limitationen der Positionen werden gemäss der Änderung von Artikel 12e Buchstabe d KLV angepasst."
+    },
+    {
+     "sid": "S7",
+     "page": 3,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "2.2",
+   "title": "Position 1619.00 «Procalcitonin»: Tarifrevision",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 3,
+     "text": "Die Position 1619.00 «Procalcitonin» findet sich seit vielen Jahren auf der Analysenliste (AL) und kann unter anderem zur Unterscheidung von bakteriellen und viralen Infekten bei Verdacht auf untere Atemwegsinfektionen, Blutvergiftungen oder andere schwergradige Infektionen zulasten der OKP verrechnet werden."
+    },
+    {
+     "sid": "S2",
+     "page": 3,
+     "text": "Der Tarif der Position 1619.00 wurde zuletzt per 1. August 2022 im Rahmen der linearen Senkung um 10% von 84 Taxpunkten (TP) auf 75.6 TP reduziert."
+    },
+    {
+     "sid": "S3",
+     "page": 3,
+     "text": "Aufgrund von Anhaltspunkten, dass die Position 1619.00 übertarifiert ist, hat die Schweizerische Gesellschaft für Klinische Chemie die detaillierten Kosten transparent ausgewiesen."
+    },
+    {
+     "sid": "S4",
+     "page": 3,
+     "text": "Diese wurden plausibilisiert und resultieren in einem neu berechneten Tarif von 63.3 TP."
+    },
+    {
+     "sid": "S5",
+     "page": 3,
+     "text": "Bei dieser Tarifanpassung handelt sich um eine Übergangslösung bis zum Zeitpunkt des Inkrafttretens der im Rahmen des Projekts transAL-2 überarbeiteten Tarife aller Positionen der AL."
+    },
+    {
+     "sid": "S6",
+     "page": 3,
+     "text": "Diese Änderung tritt per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "3.1",
+   "title": "Anpassung der Referenzierung auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV) und redaktionelle Anpassungen",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Die einleitenden Bemerkungen zur Analysenliste wurden redaktionell überarbeitet und an die geltenden gesetzlichen Bestimmungen angepasst."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "In den Positionen zu seltenen genetischen Krankheiten wird der Verweis auf die Verordnung über genetische Untersuchungen beim Menschen (GUMV; SR 810.122.1) korrigiert."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Die Regelung zu ausländischen Laboratorien der Position 6604.50 Molekulare Genotypisierung der foetalen erythrozytären Antigene (HEA) RH1 (D), KEL1 (K), RH2 (C), Rh3 (E), Rh4 (c), JK1 (Jka), der foetalen thrombozytären Antigene HPA-1a, HPA-5b und anderer foetalen Antigene wird an die diesbezügliche Regelung der anderen genetischen Positionen der AL angeglichen."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Die Anmerkungen zur Hochdurchsatz-Sequenzierungsposition 6206.60 Seltene Krankheiten von Blut, Gerinnung, Immunsystem … werden auf diejenigen der Hochdurchsatz-Sequenzierungspositionen für seltene genetische Krankheiten anderer Gewebe abgestimmt."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Weitere redaktionelle Änderungen werden vorgenommen, darunter eine Vereinheitlichung der Facharzttitel, die Angleichung von Rechtszitaten, die Aktualisierung von Krankheitsbezeichnungen, die Aktualisierung und Vereinheitlichung der Links zu Referenzdokumenten, die Vereinheitlichung des Inhaltsverzeichnisses sowie Korrekturen an Rechtschreibung, Grammatik und Formatierung."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-01-01",
+   "section": "3.2",
+   "title": "Änderung von Artikel 42 KLV aufgrund BAG-Kriterien",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 5,
+     "text": "Spitallaboratorien, die für den Eigenbedarf des Spitals Analysen durchführen und Laboratorien, die im Auftrag eines anderen zugelassenen Leistungserbringers neben den Analysen der Grundversorgung weitere Analysen durchführen, sind nur zugelassen, wenn sie unter der Leitung einer spezifisch ausgebildeten Person stehen (Art. 54 Abs. 2 und 3 Bst. a der Verordnung über die Krankenversicherung [KVV; SR 832.102])."
+    },
+    {
+     "sid": "S2",
+     "page": 5,
+     "text": "Die Anforderungen an diese Hochschulausbildung sind in Artikel 42 Absatz 1 KLV zu finden."
+    },
+    {
+     "sid": "S3",
+     "page": 5,
+     "text": "Sie basieren unter anderem auf dem Reglement und Weiterbildungsprogramm 1 zur Spezialistin/zum Spezialisten für Labormedizin der FAMH."
+    },
+    {
+     "sid": "S4",
+     "page": 5,
+     "text": "Neu wird im Weiterbildungsreglement präzisiert (Anpassung per 1. Juli 2024), dass die Hochschulausbildung einen konsekutiven Master-Abschluss in Medizin, Zahnmedizin, Veterinärmedizin, Pharmazie, Chemie, Biologie, Mikrobiologie, Biochemie oder einem gleichwertigen Fach im Bereich der Life Sciences umfassen muss."
+    },
+    {
+     "sid": "S5",
+     "page": 5,
+     "text": "Die Ausweitung dieser Aufzählung betreffend Master-Abschlüsse bedingt eine Anpassung von Artikel 42 Absatz 1 und das Einfügen eines neuen Absatzes 1bis in der KLV."
+    },
+    {
+     "sid": "S6",
+     "page": 5,
+     "text": "Diese Änderungen treten per 1. Januar 2026 in Kraft."
+    }
+   ]
+  },
+  {
+   "edition": "2026-07-01",
+   "section": "2.3",
+   "title": "Konstitutionelle genetische Positionen 1 mittels Hochdurchsatz-Sequenzierung:",
+   "sentences": [
+    {
+     "sid": "S1",
+     "page": 4,
+     "text": "Aktualisierung des Referenzdokumentes «Bonnes Pratiques» Die «Bonnes Pratiques - Für die klinische Anwendung der Hochdurchsatz-Sequenzierung (HDS)» werden von der Schweizerischen Gesellschaft für Medizinische Genetik (SGMG) erstellt."
+    },
+    {
+     "sid": "S2",
+     "page": 4,
+     "text": "Eine Aktualisierung war notwendig, um den technologischen Fortschritten und gestiegenen Anforderungen seit 2014 gerecht zu werden."
+    },
+    {
+     "sid": "S3",
+     "page": 4,
+     "text": "Die aktualisierten Abschnitte legen erhöhte Qualitätsstandards, strengere Dokumentationspflichten, verbesserte Validierungsprozesse und einen verstärkten Datenschutz fest."
+    },
+    {
+     "sid": "S4",
+     "page": 4,
+     "text": "Dies gewährleistet eine höhere Genauigkeit und Zuverlässigkeit der genetischen Diagnostik, fördert die Einhaltung internationaler Standards und verbessert die Patientenversorgung."
+    },
+    {
+     "sid": "S5",
+     "page": 4,
+     "text": "Neu sind unter anderem klarere Vorgaben zu gesetzlichen Rahmenbedingungen, Labororganisation, Qualitätssicherung sowie einheitliche Berichtsformate mit strengeren Anforderungen an Rückverfolgbarkeit und Transparenz."
+    },
+    {
+     "sid": "S6",
+     "page": 4,
+     "text": "Patienten und Patientinnen erhalten auf Wunsch Einsicht in die Befunde, welche sie gemäss Einverständniserklärung erfahren möchten."
+    },
+    {
+     "sid": "S7",
+     "page": 4,
+     "text": "Auch der Umgang mit Varianten von unklarer klinischer Bedeutung und die Anforderungen an Datenspeicherung, -löschung und -schutz wurden präzisiert und an geltende Datenschutzgesetze angepasst."
+    },
+    {
+     "sid": "S8",
+     "page": 4,
+     "text": "In der AL wird die Referenzierung in den entsprechenden Positionen1 angepasst."
+    },
+    {
+     "sid": "S9",
+     "page": 4,
+     "text": "Diese Änderungen treten per 1. Juli 2026 in Kraft."
+    }
+   ]
+  }
+ ]
+}

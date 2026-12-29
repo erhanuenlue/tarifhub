@@ -44,7 +44,8 @@ import subprocess
 import sys
 import time
 from collections import Counter
-from collections.abc import Callable, Collection
+from collections.abc import Callable, Collection, Sequence
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import nullcontext
 from dataclasses import asdict
 from datetime import date
@@ -54,9 +55,11 @@ from typing import get_args
 import change_brief
 import corpus
 import holdout
+import import_reader
 import passage_index as pi
 import passage_links
 import product_index
+import reviewed_reader
 import section_reader
 from analyst_store import TABLES, Store
 from tarifhub_ingest.ingestion import manifest as manifest_io
@@ -123,6 +126,11 @@ ERRORS = {
     "index_failed": "Suchindex nicht aktualisiert ({exception})",
     "briefs_failed": "Briefs nicht erstellt ({exception})",
     "reading_failed": "Kommentar nicht gelesen ({exception})",
+    # the reviewed reader got no answer, or its limit is reached: nothing stored was touched
+    "reader_unavailable": (
+        "Kommentar nicht fertig gelesen: Claude hat nicht geantwortet, oder die Kostengrenze ist "
+        "erreicht. Der gespeicherte Vergleich ist unverändert. Ein neuer Import liest dort weiter"
+    ),
     "reasons_failed": "Begründungen nicht gespeichert ({exception})",
     "setup_failed": "Import nicht begonnen: Speicher, Suchindex oder Modell nicht bereit",
     "internal_error": "interner Fehler ausserhalb der Schritte des Imports",
@@ -298,7 +306,16 @@ _STEP_COUNTS = {
     "reading": _fields(
         {
             **dict.fromkeys(
-                ("section", "sections", "cache_hits", "model_calls", "footnotes", "groups"),
+                (
+                    "section",
+                    "sections",
+                    "pair",  # of a section and a change, as the reviewed reader is asked
+                    "pairs",
+                    "cache_hits",
+                    "model_calls",
+                    "footnotes",
+                    "groups",
+                ),
                 _keep(_integer),
             ),
             "current": _SECTION_KEY,
@@ -395,6 +412,7 @@ def public_job(job: dict) -> dict:
             ),
             "comparison_key": _keep(_matching(_SHA256)),
             "model_calls": _keep(_integer),
+            "reader_cost_usd": _keep(_number),  # of an import read by the reviewed reader
             "error": lambda error: _report_error(error, steps),
         }
     )(job.get("report"))
@@ -510,7 +528,9 @@ def comparison_key(
     revision (each schema counts its own from 1), the reading model, the prompt version and the
     brief version. A change to how briefs or reasons are built raises BRIEF_VERSION (or section_reader.PROMPT_VERSION); an edit that changes
     neither, such as a comment, keeps the stored comparison. The documents are those of the
-    job's approved manifest (holdout.Approved): its one parse, never the file read again."""
+    job's approved manifest (holdout.Approved): its one parse, never the file read again.
+    A comparison read by the reviewed reader keeps the key of the default local model
+    (import_reader.KEY_MODEL); who read it stands in its summary (stands)."""
     parsed = manifest.manifest
     documents = sorted(
         d.sha256
@@ -579,15 +599,16 @@ def _label(start: date, end: date) -> str:
     return f"zwischen {change_brief.long_date(start)} und {change_brief.long_date(end)}"
 
 
-def _reason_block(items: list[section_reader.ChangeReason]) -> dict:
+def _reason_block(items: list[section_reader.ChangeReason], reviewed: bool = False) -> dict:
     """The reading of one position: per change its roles and status, and the position's
-    status and counts (section_reader.position_summary)."""
+    status and counts (section_reader.position_summary); of the reviewed reader also its name."""
     summary = section_reader.position_summary(items)
     return {
         "status": summary["status"],
         "counts": summary["counts"],
         "changes": [asdict(item) for item in items],
         "brief_version": BRIEF_VERSION,
+        **({"reader": import_reader.REVIEWED} if reviewed else {}),
     }
 
 
@@ -595,6 +616,70 @@ def complete(summary: dict) -> bool:
     """A stored comparison whose every section was read (none failed)."""
     readings = (summary.get("reading") or {}).get("readings") or []
     return all(r.get("status") == "read" for r in readings)
+
+
+def _read_by(summary: dict) -> dict | None:
+    """The reviewed reader a stored comparison names (reviewed_reader.identity); none for one of
+    the local model."""
+    return (summary.get("reading") or {}).get("reader")
+
+
+def stands(summary: dict, chosen: import_reader.Chosen) -> bool:
+    """Whether a stored comparison is the one this import would build: complete, and read by the
+    reader now chosen, down to its model, settings and instructions (summary.reading.reader; none:
+    the local model). Where the decision is for the reviewed reader but Claude does not answer
+    here, any complete comparison stands: the local model never replaces what Claude has read."""
+    if not complete(summary):
+        return False
+    if chosen.claude is not None:
+        return _read_by(summary) == reviewed_reader.identity()
+    return chosen.decision == import_reader.REVIEWED or _read_by(summary) is None
+
+
+def _read_reviewed(
+    pairs: Sequence[tuple[section_reader.Section, section_reader.ChangeGroup]],
+    claude: reviewed_reader.Claude,
+    store: Store,
+    job_id: str,
+    heard: Callable[[str, int], None],
+) -> tuple[list[section_reader.Reading], int, int]:
+    """Every pair of a section and a change, read before or read now: the readings in the order of
+    ``pairs``, how many were stored and how many requests were sent. ``heard`` is told the section
+    of a reading that has come and how many have. No answer, or the limit reached, ends the step
+    (reader_unavailable); what has come by then is stored, so that the next import goes on there."""
+    readings: dict[int, section_reader.Reading] = {}
+    for n, pair in enumerate(pairs):
+        cached = store.reading(reviewed_reader.cache_key(*pair))
+        if cached is not None:
+            readings[n] = cached
+    hits, sent, missing = len(readings), 0, False
+    with ThreadPoolExecutor(max_workers=import_reader.WORKERS) as pool:
+        waiting = {
+            pool.submit(reviewed_reader.read_pair, *pair, claude.ask): n
+            for n, pair in enumerate(pairs)
+            if n not in readings
+        }
+        try:
+            for done in as_completed(waiting):
+                if done.cancelled():
+                    continue
+                try:
+                    reading = done.result()
+                except reviewed_reader.Unavailable:
+                    missing = True
+                    for other in waiting:
+                        other.cancel()
+                    continue
+                store.save_reading(reading, job_id)
+                readings[waiting[done]] = reading
+                sent += reading.review["calls"]
+                heard(reading.section, len(readings))
+        except BaseException:  # the job fails here: nothing more is asked
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
+    if missing:
+        raise ImportFailed("reader_unavailable")
+    return [readings[n] for n in sorted(readings)], hits, sent
 
 
 def run(  # noqa: PLR0913 - one job: its inputs and its six steps
@@ -609,10 +694,12 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
     model: str,
     payloads: Callable[[change_brief.Brief, date, date], dict[str, dict]],
     e5_lock=None,
+    chosen: import_reader.Chosen = import_reader.Chosen(),
 ) -> dict:
     """Run one import job to its end; returns its report (also stored with the job).
 
-    ``index`` is the product passage index, ``reader`` the model call of section_reader,
+    ``index`` is the product passage index, ``reader`` the model call of section_reader (used
+    where ``chosen`` holds no reviewed reader),
     ``payloads`` turns a built brief into one JSON payload per position (the API's anchors,
     frozen records and excerpts), and ``e5_lock`` guards the e5 tokenizer shared with the API.
     The manifest is approved once (holdout.approve: the frozen holdout's split first, then one
@@ -734,11 +821,15 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             },
         )
 
-        key = comparison_key(approved, start, edition, revision, model)
+        reviewed = chosen.claude is not None
+        key = comparison_key(
+            approved, start, edition, revision, import_reader.KEY_MODEL if reviewed else model
+        )
         stored = store.comparison(key)
-        # a comparison whose section reading failed is incomplete: a retry builds it again and
-        # replaces it; a complete one is never written twice
-        exists = stored is not None and complete(stored["summary"])
+        # a comparison whose section reading failed is incomplete, and one of another reader is
+        # not the one asked for: the import builds it again and replaces it; one that stands is
+        # never written twice
+        exists = stored is not None and stands(stored["summary"], chosen)
         repair = stored is not None and not exists
         current = "briefs"
         started = time.perf_counter()
@@ -798,8 +889,24 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             sections, problems = section_reader.sections(uncut, notes)
             sections = passage_links.sections_under_refused(sections, section_reader.headings(data))
             offered = section_reader.candidates(sections, groups)
-            hits = 0
-            for n, section in enumerate(sections, start=1):
+            hits = sent = 0
+            if reviewed:
+                pairs = reviewed_reader.asked(groups, sections)
+                step("reading", "running", counts={"pair": 0, "pairs": len(pairs)})
+                readings, hits, sent = _read_reviewed(
+                    pairs,
+                    chosen.claude,
+                    store,
+                    job_id,
+                    lambda section, n: step(
+                        "reading",
+                        "running",
+                        counts={"pair": n, "pairs": len(pairs), "current": section},
+                    ),
+                )
+            # where Claude's reading stands and Claude does not answer here, nobody reads
+            unread = [] if reviewed or (exists and _read_by(stored["summary"])) else sections
+            for n, section in enumerate(unread, start=1):
                 asked = offered[section.key]
                 key_n = section_reader.cache_key(model, section, asked)
                 cached = store.reading(key_n)
@@ -825,15 +932,17 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                     )
                     store.save_reading(reading, job_id)
                     readings.append(reading)
-            failed = [r.section for r in readings if r.status != "read"]
+                    sent += 1
+            failed = list(dict.fromkeys(r.section for r in readings if r.status != "read"))
             step(
                 "reading",
                 "done" if not failed else "partial",
                 seconds=round(time.perf_counter() - started, 1),
                 counts={
                     "sections": len(sections),
+                    **({"pairs": len(pairs)} if reviewed else {}),
                     "cache_hits": hits,
-                    "model_calls": len(sections) - hits,
+                    "model_calls": sent,
                     "failed": failed,
                     "footnotes": len(notes),
                     "groups": len(groups),
@@ -845,13 +954,34 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         started = time.perf_counter()
         if exists:
             step("reasons", "already_present", counts={"briefs_written": 0})
+        elif repair and complete(stored["summary"]) and any(r.status != "read" for r in readings):
+            # the other reader's comparison is whole and this one has a gap: the whole one stays
+            step("reasons", "partial", counts={"briefs_written": 0})
         else:
-            linked = section_reader.reasons(groups, sections, readings)
+            linked = (
+                section_reader.reasons(
+                    groups,
+                    sections,
+                    readings,
+                    hold=reviewed_reader.hold,
+                    role_of=reviewed_reader.roles,
+                )
+                if reviewed
+                else section_reader.reasons(groups, sections, readings)
+            )
+            read_with = (
+                {
+                    "model": reviewed_reader.MODEL_ID,
+                    "prompt_version": reviewed_reader.PROMPT_VERSION,
+                }
+                if reviewed
+                else {"model": model, "prompt_version": section_reader.PROMPT_VERSION}
+            )
             briefs = []
             by_code = payloads(built, start, edition)
             for item in built.positions:
                 items = linked.get(item.bag_code, [])
-                block = _reason_block(items)
+                block = _reason_block(items, reviewed)
                 payload = by_code[item.bag_code]
                 # the deterministic brief (payload["item"]) stays as built; the reading, an AI
                 # interpretation checked in code, lives apart in payload["reason"]
@@ -884,8 +1014,8 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                 "reasons_by_group": dict(by_group),
                 "derivation": {
                     "brief_version": BRIEF_VERSION,
-                    "prompt_version": section_reader.PROMPT_VERSION,
-                    "model": model,
+                    "prompt_version": read_with["prompt_version"],
+                    "model": read_with["model"],
                 },
                 "index": {
                     "schema": product_index.SCHEMA,
@@ -894,8 +1024,8 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
                     "not_indexed": indexed["not_indexed"],
                 },
                 "reading": {
-                    "model": model,
-                    "prompt_version": section_reader.PROMPT_VERSION,
+                    **read_with,
+                    **({"reader": reviewed_reader.identity()} if reviewed else {}),
                     "sections": [
                         {
                             "key": s.key,
@@ -948,6 +1078,9 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
             },
         }
         report["model_calls"] = len(store.calls(job_id))
+        if reviewed:  # one stored row is one reading, the critic's requests among it
+            report["model_calls"] = sum(s.get("counts", {}).get("model_calls", 0) for s in steps)
+            report["reader_cost_usd"] = round(chosen.claude.spent_usd, 6)
         status = "done" if all(r.status == "read" for r in readings) else "partial"
         store.update_job(job_id, steps, status=status, report=report)
         return report
@@ -957,5 +1090,7 @@ def run(  # noqa: PLR0913 - one job: its inputs and its six steps
         entry = next(s for s in steps if s["step"] == current)
         entry.update(status="failed", error=error, detail=describe(error))
         report["error"] = {"code": error["code"], "step": current}
+        if chosen.claude is not None:  # also what a reading cost that was cut short
+            report["reader_cost_usd"] = round(chosen.claude.spent_usd, 6)
         store.update_job(job_id, steps, status="failed", report=report)
         raise

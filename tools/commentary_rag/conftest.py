@@ -95,8 +95,9 @@ def _block_network() -> Iterator[None]:
 def _no_judge_keys(monkeypatch) -> None:
     """No judge key and no switch of a check from the shell: the source check stays off unless a
     test configures it and the second check is in its committed mode without a key, so no test can
-    reach a judge's provider."""
+    reach a judge's provider; the import reads with the reader import_reader.json names."""
     for name in (
+        "TARIFHUB_ANALYST_IMPORT_READER",
         "OPENAI_API_KEY",
         "TYPESAFE_API_KEY",
         "GEMINI_API_KEY",

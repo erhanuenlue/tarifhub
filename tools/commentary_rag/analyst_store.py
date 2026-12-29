@@ -232,12 +232,15 @@ class Store:
                         job_id,
                     ),
                 )
+            # the reviewed reader has one reading per section and change, and a price
+            review = reading.review
+            change = f"/{reading.offered[0]}" if review else ""
             self._db.execute(
                 "INSERT INTO {p}model_call (call_id, job_id, section, model, status, attempts, "
                 "prompt_tokens, output_tokens, seconds, cost_usd, created_at) "
                 "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
                 (
-                    f"{job_id}/{reading.section}",
+                    f"{job_id}/{reading.section}{change}",
                     job_id,
                     reading.section,
                     reading.model,
@@ -246,7 +249,7 @@ class Store:
                     reading.prompt_tokens,
                     reading.output_tokens,
                     reading.seconds,
-                    0.0,  # local inference: no charge
+                    review["cost_usd"] if review else 0.0,  # local inference: no charge
                     _now(),
                 ),
             )

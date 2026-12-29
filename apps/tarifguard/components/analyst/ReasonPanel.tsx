@@ -11,12 +11,13 @@ import {
   linkLabel,
   longDate,
   quoteAnchor,
+  READERS,
   REASON_ROLES,
   reasonCounts,
   roleQuotes,
   ROLE_TITLES,
 } from "@/lib/analyst";
-import { judgedText, type Mark, MARK_TEXTS, reasonMark } from "@/lib/section-reader";
+import { judgedText, type Mark, MARK_TEXTS, reasonMark, unconfirmed } from "@/lib/section-reader";
 
 import { ReasonBadge } from "./ComparisonOverview";
 
@@ -52,11 +53,11 @@ export function ReasonPanel({
         <div className="space-y-1" data-testid="reason-header">
           <h2 className="text-sm font-semibold">Begründung aus dem Kommentar, abschnittsweise gelesen</h2>
           <p className="flex flex-wrap items-center gap-2 text-sm">
-            <ReasonBadge status={reason.status} />
+            <ReasonBadge status={reason.status} unconfirmed={unconfirmed(judged, position)} />
             <span data-testid="reason-counts">{countsText(reasonCounts(reason))}</span>
           </p>
           <p className="text-xs">
-            KI-Zuordnung (lokales Modell), im Code geprüft · die Sätze sind wörtlich aus dem Kommentar · keine Tarifquelle
+            KI-Zuordnung ({READERS[reason.reader ?? "local"]}), im Code geprüft · die Sätze sind wörtlich aus dem Kommentar · keine Tarifquelle
           </p>
           <p className="text-xs" data-testid="reading-judged">
             {judgedText(judged)}
@@ -91,7 +92,7 @@ function Change({
     <div className="space-y-2 border-t border-line pt-3" data-testid="reason-change" data-gid={change.gid}>
       <p className="flex flex-wrap items-center gap-2 text-sm">
         <span className="font-medium">{change.label}</span>
-        <ReasonBadge status={change.status} />
+        <ReasonBadge status={change.status} unconfirmed={unconfirmed(judged, position, change.reasons)} />
       </p>
       {link ? (
         <p className="text-xs" data-testid="linked-by">
@@ -147,12 +148,12 @@ function Quotes({
       <ul className="space-y-2">
         {quotes.map((q) => (
           <li key={q.section + q.sid} className="space-y-1" data-testid="reason-quote">
-            <blockquote className="rounded-md border-l-4 border-line bg-card px-3 py-2 text-sm text-body">{q.text}</blockquote>
+            <blockquote className="rounded-md border-l-4 border-line bg-card px-3 py-2 text-sm text-body">{q.shown ?? q.text}</blockquote>
             <JudgedMark mark={mark(q)} />
             <p className="flex flex-wrap items-center gap-2 text-xs">
               {q.rule ? <span data-testid="quote-rule">Regel: {q.rule}</span> : null}
               <span>
-                Kommentar {longDate(q.edition)}, Abschnitt {q.section} «{q.section_title}», S. {q.page}
+                Kommentar {longDate(q.edition)}, Abschnitt {q.section} «{q.shown_title ?? q.section_title}», S. {q.page}
                 {q.sid.startsWith("F") ? ", Fussnote " + q.sid.slice(1) : ""}
               </span>
               <span className="font-mono" title={q.document_sha256}>
