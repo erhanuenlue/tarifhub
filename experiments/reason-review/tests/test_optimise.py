@@ -157,7 +157,11 @@ def test_only_the_stored_winner_may_join(folder, monkeypatch):
 
 
 def test_the_search_does_not_start_without_freeze_or_with_too_few_judged_changes(monkeypatch):
-    with pytest.raises(SystemExit, match="REFUSED"):
+    def not_frozen():  # whatever the state of this repository is
+        raise freeze.Refused("not frozen")
+
+    monkeypatch.setattr(freeze, "check", not_frozen)
+    with pytest.raises(SystemExit, match="REFUSED: not frozen"):
         optimise.main()
     monkeypatch.setattr(freeze, "check", lambda: None)
     monkeypatch.setattr(judgement, "load", lambda path: {})
