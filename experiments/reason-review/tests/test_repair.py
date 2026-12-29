@@ -78,7 +78,7 @@ def test_a_reading_of_the_new_form_becomes_the_rows_that_were_read_before():
 
 
 def test_an_entry_cannot_rename_its_sentence_and_a_field_beyond_the_schema_is_ignored():
-    odd = per_sentence(S1={"s": "S2", "gilt_fuer": "x", "grund": True, "aenderung": False, "warum": "weil"})
+    odd = per_sentence(S1={"s": "S2", "gilt_fuer": "x", "grund": True, "aenderung": False, "warum": "weil"}, bemerkung="eine")
     rows, _ = request.read_reader(stored(json.dumps(odd)), SIDS)
     assert [row["s"] for row in rows if row["grund"]] == ["S1"] and "warum" not in rows[0]
     assert score.marked(stored(json.dumps(odd)), SIDS) == ["S1"]
@@ -93,7 +93,8 @@ UNREADABLE = {
     "an entry without grund": (json.dumps(per_sentence(S1={"gilt_fuer": "x", "aenderung": False})), "nicht im verlangten Format"),
     "a word instead of yes or no": (json.dumps(per_sentence(S1={"gilt_fuer": "x", "grund": "ja", "aenderung": False})), "nicht im verlangten Format"),
     "a list": (json.dumps([per_sentence()]), "nicht im verlangten Format"),
-    "the old form": (json.dumps(reading(SIDS, ["S1"])), "nicht im verlangten Format"),
+    "the old form": (json.dumps(reading(SIDS, ["S1"])), "lässt Sätze aus"),
+    "no sentence at all": ("{}", "lässt Sätze aus"),
     "cut text": (json.dumps(per_sentence())[:-9], "kein lesbares JSON"),
     "nothing": ("", "kein lesbares JSON"),
 }

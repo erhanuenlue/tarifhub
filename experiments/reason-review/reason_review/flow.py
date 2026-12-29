@@ -89,9 +89,8 @@ def build(ask: Callable[..., dict], saver):
         )
         name = "Leser" if round_ == 1 else "Leser (zweiter Blick)"
         with _step(name, "invoke_agent", case, gen_ai__agent__name=name):
-            answer, record = call(
-                "reader", case["switches"]["reader"], text, request.READER_SCHEMA, case, {"round": round_, "attempt": attempt}
-            )
+            schema = request.reader_schema(cases.sids(case["change"]))
+            answer, record = call("reader", case["switches"]["reader"], text, schema, case, {"round": round_, "attempt": attempt})
         return {"round": round_, "answer": answer, "marked": None, "calls": [record], "path": [_at("reader")]}
 
     def code(case: Case) -> dict:

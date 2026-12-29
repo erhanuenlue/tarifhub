@@ -1,6 +1,9 @@
 """What was fixed before an untouched section was read, and the check that nothing of it differs.
 
-    python -m reason_review.freeze      prints the table of SHA-256 for rule.md
+    python -m reason_review.freeze      prints the table of SHA-256 of every frozen file
+
+rule.md fixes what is measured and how it is counted. call-v2.md fixes the model call as it was repaired afterwards, before
+any untouched section was read: it speaks for the files of REPAIRED and for no other.
 """
 
 import fcntl
@@ -14,6 +17,7 @@ from pathlib import Path
 from . import config, judgement
 
 RULE = config.EVIDENCE / "rule.md"
+CALL = config.EVIDENCE / "call-v2.md"
 JUDGEMENT = config.EVIDENCE / "judgement.json"
 PACKAGE = "experiments/reason-review/"
 FROZEN = (
@@ -29,6 +33,9 @@ FROZEN = (
     PACKAGE + "uv.lock",
     str((config.EVIDENCE / "score.py").relative_to(config.REPO)),
 )
+
+
+REPAIRED = tuple(PACKAGE + f"reason_review/{name}.py" for name in ("config", "flow", "freeze", "models", "optimise", "request", "runner"))
 
 
 class Refused(Exception):
@@ -56,9 +63,9 @@ def sha256(path: str) -> str:
     return hashlib.sha256(file.read_bytes()).hexdigest() if file.is_file() else "missing"
 
 
-def table() -> dict[str, str]:
-    """The files and SHA-256 that rule.md lists."""
-    text = RULE.read_text(encoding="utf-8") if RULE.is_file() else ""
+def table(file: Path) -> dict[str, str]:
+    """The files and SHA-256 that rule.md or call-v2.md lists."""
+    text = file.read_text(encoding="utf-8") if file.is_file() else ""
     return dict(re.findall(r"^\| `([^`]+)` \| `([0-9a-f]{64})` \|$", text, re.MULTILINE))
 
 
@@ -80,12 +87,15 @@ def commit() -> str:
 
 
 def check() -> None:
-    """Refuse while a frozen file differs, the judgement is missing or did not come in alone, or the tree is dirty."""
-    fixed = table()
+    """Refuse while a frozen file differs, the judgement is missing or did not come in alone, the repaired call did not
+    come in alone and before every stored answer, or the tree is dirty."""
+    fixed, repaired = table(RULE), table(CALL)
     if set(fixed) != set(FROZEN):
         raise Refused("rule.md is missing or does not list exactly the frozen files")
-    if changed := [path for path in FROZEN if sha256(path) != fixed[path]]:
-        raise Refused(f"differs from rule.md: {', '.join(changed)}")
+    if set(repaired) != set(REPAIRED):
+        raise Refused("call-v2.md is missing or does not list exactly the repaired files")
+    if changed := [path for path in FROZEN if sha256(path) != (fixed | repaired)[path]]:
+        raise Refused(f"differs from rule.md or call-v2.md: {', '.join(changed)}")
     if not JUDGEMENT.is_file():
         raise Refused("the judgement file is missing")
     judgement.load(JUDGEMENT)
@@ -96,6 +106,15 @@ def check() -> None:
     if files_of(added) != [names[1]]:  # so rule and frozen files are those of the commit before
         raise Refused("the commit that brought the judgement in changed other files too")
     stored = str(config.ANSWERS.relative_to(config.REPO)) + "/"
+    call = str(CALL.relative_to(config.REPO))
+    came = first_commit(call)
+    if not came or git("diff", "--quiet", came, "--", call).returncode:
+        raise Refused("call-v2.md differs from the commit that brought it in")
+    if files_of(came) != [call]:
+        raise Refused("the commit that brought call-v2.md in changed other files too")
+    held = git("ls-tree", "-r", "--name-only", came, "--", stored)
+    if held.returncode or held.stdout.strip():  # the call may change only while no answer exists; this commit is its last change
+        raise Refused("call-v2.md came in after an answer was stored")
     status = git("status", "--porcelain", "--untracked-files=all", "--no-renames")
     dirty = [line[3:] for line in status.stdout.splitlines() if not line[3:].strip('"').startswith(stored)]
     if status.returncode or dirty:

@@ -63,22 +63,22 @@ def source(arm: str, at: dict) -> str:
 
 def asker(arm: str, answers: Answers, send=models.send, errors: list | None = None):
     """``errors`` holds the first error of the run: after it nothing more is sent, also not by a case already under way."""
-    commit = freeze.commit()
+    commit, call = freeze.commit(), freeze.sha256(str(freeze.CALL.relative_to(config.REPO)))
 
     def ask(role, model, text, schema, change_id, seed, at) -> dict:
         origin = source(arm, at)
         key = answers.key(origin, change_id, at)
         request = hashlib.sha256(text.encode()).hexdigest()
         if stored := answers.found.get(key):
-            if (stored["request_sha256"], stored["model"]) != (request, model):
-                raise freeze.Refused(f"the stored answer {key} belongs to another request")
+            if (stored["request_sha256"], stored["model"], stored.get("call")) != (request, model, call):
+                raise freeze.Refused(f"the stored answer {key} belongs to another request or to another call")
             return stored
         if origin != arm:
             raise freeze.Refused(f"arm {origin} holds no answer {key}: run it first")
         if errors:
             raise freeze.Refused("stopped after an error")
         answer = send(model, text, schema, change_id=change_id, seed=seed)
-        record = {"arm": arm, "change": change_id, **at, "request_sha256": request, "commit": commit, **answer}
+        record = {"arm": arm, "change": change_id, **at, "request_sha256": request, "commit": commit, "call": call, **answer}
         answers.write(arm, record)
         answers.found[key] = record
         return record
@@ -98,7 +98,7 @@ def _run(arm: str, answers: Answers, send, say) -> None:
         optimise.check_winner()
     answers.folder.mkdir(parents=True, exist_ok=True)
     instruction = config.INSTRUCTIONS[given.get("instruction", "hand")]
-    files = {"cases": config.CASES, "rule": freeze.RULE, "reader": instruction, "critic": config.INSTRUCTIONS["critic"]}
+    files = {"cases": config.CASES, "rule": freeze.RULE, "call": freeze.CALL, "reader": instruction, "critic": config.INSTRUCTIONS["critic"]}
     hashes = {name: hashlib.sha256(file.read_bytes()).hexdigest() for name, file in files.items()}
     answers.write(arm, {"arm": arm, "start": {"commit": freeze.commit(), "sha256": hashes, "switches": given}})
     errors: list[BaseException] = []

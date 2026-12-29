@@ -24,3 +24,17 @@ answers, no file of a search.
 The four runs of the independent review stand word for word in [review](review/runs.json): the [review](review/codex-review.txt), the
 [recheck](review/codex-recheck.txt), the [recheck of the seven points](review/codex-recheck-seven.txt) and the
 [recheck of the one finding it brought](review/codex-recheck-a3.txt).
+
+## The model call, repaired afterwards
+
+The rule was never changed after the second freeze. What changed once more is the technical call, and it has a file of its own:
+[call-v2.md](call-v2.md).
+
+| | Commit in the pull request | Time (Swiss) | What it fixes | Reason |
+|---|---|---|---|---|
+| Repaired call | the commit that adds `call-v2.md` alone | 29 December 2026 | seven files of the code that asks, stores and guards; not the rule, the count, the cases, the judgement or an instruction | the first search had to be [discarded](discarded-search/README.md): 53 of 277 answers of the small reader were unreadable, for two reasons that lay in the call and in the answer form |
+
+`rule.md`, `score.py`, `cases.json`, `judgement.json` and the three instructions written by hand are byte for byte those of the
+second freeze; a test compares them with their SHA-256 from before the restart. The repair came after the judgement and before any
+arm had read an untouched change. Its reasons come from changes of the groups learn and select only. The runner accepts the seven
+repaired files only through `call-v2.md`, which must have come in by a commit of its own at a state without any stored answer.

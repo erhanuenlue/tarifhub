@@ -17,6 +17,8 @@ MODELS = {"small": SMALL, "large": LARGE}  # what a reader or critic may be; the
 
 OLLAMA = "http://127.0.0.1:11434"
 NUM_CTX = 8192
+NUM_PREDICT = 4096  # the most the small model may write: several times a long reading, and far from the end of the context
+SMALL_TURN = ("<|im_start|>user\n", "<|im_end|>\n<|im_start|>assistant\n")  # its own chat marks around one request
 EFFORT = {LARGE: "medium", WRITER: "high"}
 MAX_TOKENS = 16000
 USD_PER_MILLION = {LARGE: (2.0, 10.0), WRITER: (4.0, 20.0)}  # input, output; Anthropic's list prices of December 2026

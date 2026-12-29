@@ -50,7 +50,8 @@ def read(instruction: str, change_id: str, send: Callable = models.send) -> tupl
     text = request.reader_text(instruction, change_id)
     rows, problem = None, ""
     for attempt, seed in ((1, 1), (2, 101)):
-        answer = _stored("readings", {"change": change_id, "attempt": attempt}, config.SMALL, text, request.READER_SCHEMA, change_id, seed, send)
+        schema = request.reader_schema(cases.sids(change_id))
+        answer = _stored("readings", {"change": change_id, "attempt": attempt}, config.SMALL, text, schema, change_id, seed, send)
         rows, problem = request.read_reader(answer, cases.sids(change_id))
         if rows is not None:
             break

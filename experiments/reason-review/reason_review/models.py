@@ -9,7 +9,7 @@ import urllib.request
 from collections.abc import Callable
 from functools import cache
 
-from . import cases, config, freeze, trace
+from . import cases, config, freeze, request, trace
 
 
 def send(
@@ -21,7 +21,8 @@ def send(
     seed: int = 1,
     waiting: Callable[[bool], None] = lambda now: None,
 ) -> dict:
-    """Ask a model once and return its raw answer with model, stop reason, tokens, times and cost.
+    """Ask a model once and return its answer with model, stop reason, tokens, times and cost. ``response`` is everything
+    the provider sent, as it came. ``raw`` is the text of the answer; for a reading it is that text as rows (request.old_form).
 
     ``change_id`` None is the writer of instructions, which may see the group learn only. The group is taken from the
     change AND from the sentences found in the text itself. An untouched section passes only after freeze.check(). Freeze
@@ -47,6 +48,8 @@ def send(
             file.write(json.dumps({"model": model, "cost_usd": answer["cost_usd"], "at": answer["started_ns"]}) + "\n")
     else:
         answer = _ask_ollama(model, text, schema, seed, waiting, guard)
+    if request.for_sentences(schema):
+        answer["raw"] = request.old_form(answer["raw"])
     trace.chat(answer)
     return answer
 
@@ -91,10 +94,15 @@ def _digest(model: str) -> str:
 
 
 def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callable[[bool], None], guard: Callable[[], None]) -> dict:
-    options = {"temperature": 0, "seed": seed, "num_ctx": config.NUM_CTX}
+    options = {"temperature": 0, "seed": seed, "num_ctx": config.NUM_CTX, "num_predict": config.NUM_PREDICT}
     body = {
         "model": model,
-        "messages": [{"role": "user", "content": text}],
+        # The request and nothing else, between the model's own chat marks, sent to /api/generate. On /api/chat Ollama lets
+        # this model write a free block before the answer, also with think false; the schema binds only after it, and an
+        # instruction can make the model write there until the context is full (repair/cause.jsonl).
+        "prompt": text.join(config.SMALL_TURN),
+        "raw": True,
+        "think": False,
         "stream": False,
         "format": schema,
         "options": options,
@@ -110,7 +118,7 @@ def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callabl
         digest = _digest(model)
         guard()  # the last thing before the request
         started = time.time_ns()
-        data = _ollama("/api/chat", body)
+        data = _ollama("/api/generate", body)
         ended = time.time_ns()
     return _answer(
         model,
@@ -118,11 +126,12 @@ def _ask_ollama(model: str, text: str, schema: dict, seed: int, waiting: Callabl
         started,
         ended,
         (data["prompt_eval_count"], data["eval_count"]),
-        raw=data["message"]["content"],
+        raw=data["response"],
         stop=data["done_reason"],
         answered_by=data["model"],
         digest=digest,
-        parameters=options,
+        parameters=options | {"think": False},
+        response=data,
         waited_s=round((started - asked) / 1e9, 3),
         load_s=round(data.get("load_duration", 0) / 1e9, 3),
     )
@@ -162,4 +171,5 @@ def _ask_claude(model: str, text: str, schema: dict) -> dict:
         digest=None,
         parameters=parameters,
         waited_s=0.0,
+        response=message.to_dict(mode="json"),
     )

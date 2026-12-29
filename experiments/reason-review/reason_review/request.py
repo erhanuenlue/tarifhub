@@ -1,28 +1,14 @@
 """What a model is asked, and whether its answer can be read. The same text for every reader, measured or inside GEPA."""
 
 import json
+import re
 
 from . import cases
 
-READER_SCHEMA = {
+_ENTRY = {
     "type": "object",
-    "properties": {
-        "saetze": {
-            "type": "array",
-            "items": {
-                "type": "object",
-                "properties": {
-                    "s": {"type": "string"},
-                    "gilt_fuer": {"type": "string"},
-                    "grund": {"type": "boolean"},
-                    "aenderung": {"type": "boolean"},
-                },
-                "required": ["s", "gilt_fuer", "grund", "aenderung"],
-                "additionalProperties": False,
-            },
-        }
-    },
-    "required": ["saetze"],
+    "properties": {"gilt_fuer": {"type": "string"}, "grund": {"type": "boolean"}, "aenderung": {"type": "boolean"}},
+    "required": ["gilt_fuer", "grund", "aenderung"],
     "additionalProperties": False,
 }
 _YES_NO = {"type": "string", "enum": ["ja", "nein", "unklar"]}
@@ -37,6 +23,46 @@ CRITIC_SCHEMA = {
     "required": ["gilt_fuer", "trifft_zu", "erklaert_warum", "urteil"],
     "additionalProperties": False,
 }
+
+
+def reader_schema(sids: list[str]) -> dict:
+    """The form of every reading, for the small and the large reader alike: one required key per sentence of the section
+    and no other, so that an answer of this form cannot leave a sentence out or invent one."""
+    return {"type": "object", "properties": dict.fromkeys(sids, _ENTRY), "required": list(sids), "additionalProperties": False}
+
+
+def _numbered(key: str) -> bool:
+    return re.fullmatch(r"S\d+", key) is not None
+
+
+def for_sentences(schema: dict) -> bool:
+    """Whether a schema is that of a reading."""
+    keys = list(schema.get("properties", {}))
+    return bool(keys) and keys == schema.get("required") and all(map(_numbered, keys))
+
+
+class _Object(list):
+    """A JSON object as its pairs in the order they came, so that a key written twice is still there twice."""
+
+
+def _plain(value):
+    if isinstance(value, _Object):
+        return {key: _plain(inner) for key, inner in value}
+    return [_plain(inner) for inner in value] if isinstance(value, list) else value
+
+
+def old_form(text: str) -> str:
+    """A reading with one key per sentence, as the rows that read_reader and score.py read: one row per sentence number, in
+    the order the keys came, each under the number of its key. A key that is no sentence number is a field beyond the schema
+    and is left out, as the rule says. A text that is no JSON object stays as it came, and so stays unreadable."""
+    try:
+        data = json.loads(text, object_pairs_hook=_Object)
+    except ValueError:
+        return text
+    if not isinstance(data, _Object):
+        return text
+    rows = [(_plain(entry) if isinstance(entry, _Object) else {"eintrag": _plain(entry)}) | {"s": sid} for sid, entry in data if _numbered(sid)]
+    return json.dumps({"saetze": rows}, ensure_ascii=False)
 
 
 def _change_lines(change: dict) -> list[str]:
