@@ -1,0 +1,151 @@
+"""The passes of the third check over a list of statements: the ledger, going on after a stop, and what is booked. The
+scripts lie beside their evidence page. A stand-in for the provider, no network."""
+
+import json
+import sys
+import threading
+from pathlib import Path
+
+import httpx
+import pytest
+
+SCRIPTS = Path(__file__).resolve().parents[2] / "docs/evidence/2026-12-29-position-check/scripts"
+sys.path.insert(0, str(SCRIPTS))
+
+import position_check as pc  # noqa: E402 - after the path
+import runner  # noqa: E402
+from test_judge_v2 import chat  # noqa: E402
+from test_position_check import MOON, MOON_1, MOON_2, RECORDS, SAVES, refusal, says  # noqa: E402
+
+ABOUT = {"format": "test", "pass": 1}
+
+
+def statements(count, tied=True):
+    cited = (MOON_2,) if tied else (SAVES,)
+    return [pc.prepare(pc.Case(f"s{n:02}", f"Aussage {n}.", cited, (MOON,)), RECORDS, K1) for n in range(count)]
+
+
+K1 = pc.question("k1-v1")
+
+
+class Provider:
+    """Answers by the statement's text; ``sent`` holds every text it was asked about."""
+
+    def __init__(self, by_text=None, otherwise=None):
+        self.by_text, self.otherwise, self.sent = by_text or {}, otherwise or (lambda: chat(says())), []
+        self.lock = threading.Lock()
+
+    def client(self):
+        """An HTTP client that reaches only this stand-in."""
+        return httpx.Client(transport=httpx.MockTransport(self.handle))
+
+    def handle(self, request):
+        """One request: noted, then answered."""
+        text = json.loads(json.loads(request.content)["messages"][1]["content"])["aussage"]
+        with self.lock:
+            self.sent.append(text)
+        answer = self.by_text.get(text, self.otherwise)()
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+
+def run(path, provider, prepared, **more):
+    ledger = runner.Ledger(path, ABOUT)
+    return runner.run(prepared, K1, ledger, "sk-x", provider.client(), sleep=lambda s: None, **more), ledger
+
+
+def lines(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+@pytest.fixture(autouse=True)
+def _one_at_a_time(monkeypatch):
+    monkeypatch.setattr(runner, "WORKERS", 1)
+
+
+def test_a_reply_is_in_the_ledger_whole_also_when_nobody_can_read_it(tmp_path):
+    provider = Provider({"Aussage 1.": lambda: chat("{ not JSON"), "Aussage 2.": lambda: chat(json.dumps(says())[:30], finish="length")})
+    found, _ = run(tmp_path / "p.jsonl", provider, statements(3))
+    head, *rows = lines(tmp_path / "p.jsonl")
+    assert (head["pass"], [r["id"] for r in rows]) == (1, ["s00", "s01", "s02"])
+    assert json.loads(rows[1]["raw"])["choices"][0]["message"]["content"] == "{ not JSON"
+    assert json.loads(rows[2]["raw"])["choices"][0]["finish_reason"] == "length"
+    assert {k: r.outcome for k, r in found.readings.items()} == {"s00": "confirmed", "s01": "technical", "s02": "technical"}
+    assert found.complete
+
+
+def test_a_pass_goes_on_where_it_stopped_and_asks_nothing_twice(tmp_path):
+    provider, path = Provider({"Aussage 2.": lambda: chat("no JSON")}), tmp_path / "p.jsonl"
+    asked = iter([True, True, True, False])
+    first, _ = run(path, provider, statements(8), may_go_on=lambda: next(asked, False))
+    assert not first.complete
+    before = len(provider.sent)
+    second, _ = run(path, provider, statements(8))
+    assert second.complete
+    assert before < len(provider.sent) == len(set(provider.sent)) == 8  # an unreadable reply is a reply too
+    run(path, provider, statements(8))
+    assert len(provider.sent) == 8
+
+
+def test_without_a_tie_nobody_is_asked(tmp_path):
+    provider = Provider()
+    found, _ = run(tmp_path / "p.jsonl", provider, statements(2, tied=False))
+    assert ({r.outcome for r in found.readings.values()}, found.complete, provider.sent) == ({"by_code"}, True, [])
+
+
+def test_five_errors_in_a_row_stop_the_pass_and_none_of_them_is_booked(tmp_path):
+    path, down = tmp_path / "p.jsonl", Provider(otherwise=lambda: refusal(503))
+    down.by_text = {"Aussage 0.": lambda: chat(says()), "Aussage 1.": lambda: refusal(400)}
+    found, ledger = run(path, down, statements(9))
+    assert (found.stopped, found.complete) == (True, False)
+    assert list(found.readings) == ["s00"]
+    assert ledger.stops[0]["not_booked"] == ["s01", "s02", "s03", "s04", "s05"]
+    assert not ledger.booked
+    up = Provider()
+    found, ledger = run(path, up, statements(9))
+    assert found.complete
+    assert up.sent == [f"Aussage {n}." for n in range(1, 9)]
+    assert {r.outcome for r in found.readings.values()} == {"confirmed"}
+    assert len(ledger.stops) == 1  # the page names both times
+
+
+def test_errors_that_others_do_not_share_are_booked_as_technical_and_not_asked_again(tmp_path):
+    path = tmp_path / "p.jsonl"
+    provider = Provider({f"Aussage {n}.": (lambda: refusal(500)) for n in (0, 1, 2, 3, 5)} | {"Aussage 6.": lambda: httpx.ReadTimeout("x")})
+    found, ledger = run(path, provider, statements(8))
+    assert found.complete
+    assert not found.stopped
+    technical = {k: r.error for k, r in found.readings.items() if r.outcome == "technical"}
+    assert technical == {"s00": "busy", "s01": "busy", "s02": "busy", "s03": "busy", "s05": "busy", "s06": "timeout"}
+    assert len(ledger.replies["s00"]) == 3  # the retry rule
+    before = len(provider.sent)
+    run(path, provider, statements(8))
+    assert len(provider.sent) == before
+
+
+def test_a_ledger_belongs_to_one_pass_and_one_request(tmp_path):
+    path = tmp_path / "p.jsonl"
+    run(path, Provider(), statements(1))
+    with pytest.raises(SystemExit, match="another pass"):
+        runner.Ledger(path, ABOUT | {"pass": 2})
+    other = [pc.prepare(pc.Case("s00", "Eine andere Aussage.", (MOON_2,), (MOON,)), RECORDS, K1)]
+    with pytest.raises(SystemExit, match="another request"):
+        run(path, Provider(), other)
+
+
+def test_a_line_the_process_could_not_finish_is_dropped_and_asked_again(tmp_path):
+    path, provider = tmp_path / "p.jsonl", Provider()
+    run(path, provider, statements(2))
+    whole = path.read_text(encoding="utf-8")
+    path.write_text(whole[:-40], encoding="utf-8")
+    found, _ = run(path, provider, statements(2))
+    assert (found.complete, provider.sent) == (True, ["Aussage 0.", "Aussage 1.", "Aussage 1."])
+
+
+def test_side_by_side_every_statement_is_asked_once(tmp_path, monkeypatch):
+    monkeypatch.setattr(runner, "WORKERS", 8)
+    provider = Provider()
+    found, _ = run(tmp_path / "p.jsonl", provider, statements(40))
+    assert (found.complete, len(provider.sent), len(set(provider.sent))) == (True, 40, 40)
+    assert MOON_1 in statements(1)[0].envelopes
