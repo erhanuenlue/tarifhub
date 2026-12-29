@@ -1,5 +1,6 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 
+import { useTerms } from "@/components/analyst/terms";
 import { HashChip, VersionChip } from "@/components/brand";
 import { longDate } from "@/lib/analyst";
 import {
@@ -258,6 +259,7 @@ function StatementView({
   about?: string;
   onOpen: (source: SourceRef) => void;
 }) {
+  const { mark, note } = useTerms();
   return (
     <div
       className="space-y-1"
@@ -277,17 +279,20 @@ function StatementView({
       >
         {about ? <span className="font-medium">{about}: </span> : null}
         {/* the numbers of the earlier forms are official values; a position number or a computed result is none */}
-        {(APPROVED_FORMS.includes(statement.form) ? [statement.text] : statementParts(statement.text)).map((part, i) =>
-          i % 2 ? (
-            <span key={i} className="value-certified">
-              {part}
-            </span>
-          ) : (
-            part
-          ),
-        )}{" "}
+        {APPROVED_FORMS.includes(statement.form)
+          ? statement.text
+          : statementParts(statement.text).map((part, i) =>
+              i % 2 ? (
+                <span key={i} className="value-certified">
+                  {part}
+                </span>
+              ) : (
+                <Fragment key={i}>{mark(part)}</Fragment>
+              ),
+            )}{" "}
         {statement.label ? <span className="chip-version whitespace-nowrap">{statement.label}</span> : null}
       </p>
+      {note}
       {statement.before !== undefined ? (
         <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base" data-testid="statement-editions">
           <dt className="text-muted">{EARLIER}</dt>
@@ -450,11 +455,13 @@ function FrozenRecords({ records }: { records: FrozenRecord[] }) {
  * it stands closed under it. */
 function NameView({ name }: { name: PositionName }) {
   const long = name.text.length > LONG_NAME;
+  const { mark, note } = useTerms();
   return (
     <>
       <h4 className="text-sm font-semibold text-navy" data-testid="position-name">
-        {long ? shortDesignation(name.text) : name.text} <span className="font-mono font-normal">({name.position})</span>
+        {mark(long ? shortDesignation(name.text) : name.text)} <span className="font-mono font-normal">({name.position})</span>
       </h4>
+      {note}
       {long ? (
         <details data-testid="whole-name">
           <summary className="cursor-pointer text-xs text-blue">{WHOLE_NAME}</summary>
@@ -881,6 +888,7 @@ function NoticeCard({ notice, onOpen }: { notice: Notice | AnyNotice; onOpen: (s
  * count that is not zero, each with its fixed label (lib/evidence.ts CHECK_COUNTS, shared with the
  * server), and with the counts the line that this does not say whether the answer is complete. */
 function CheckView({ check }: { check: Check }) {
+  const { mark, note } = useTerms();
   const counts = check.counts;
   const shown = counts
     ? (Object.keys(CHECK_COUNTS) as CheckCountKey[]).filter((k) => k === "found" || counts[k] > 0)
@@ -892,7 +900,8 @@ function CheckView({ check }: { check: Check }) {
       data-kind="check"
       data-check={check.state}
     >
-      <p className="text-xs font-medium text-muted">{CHECK_HEADING}</p>
+      <p className="text-xs font-medium text-muted">{mark(CHECK_HEADING)}</p>
+      {note}
       <p className="text-body" data-testid="check-text">
         {check.text}
       </p>

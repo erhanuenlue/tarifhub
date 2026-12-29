@@ -3,6 +3,7 @@ import { act, fireEvent, render, screen, waitFor, within } from "@testing-librar
 import ChangeAnalystPage from "@/app/change-analyst/alle-aenderungen/page";
 import { EvidenceAnswerView } from "@/components/analyst/EvidenceAnswerView";
 import { EvidenceSourceViewer } from "@/components/analyst/EvidenceSourceViewer";
+import { TERMS } from "@/components/analyst/terms";
 import { type EvidenceAnswer, EvidenceAnswerSchema, footnoteWords, NOTICES, parseEvidenceAnswer, type SourceRef } from "@/lib/evidence";
 
 import {
@@ -797,6 +798,36 @@ describe("the view of the evidence answer", () => {
     const ranks = within(details).getAllByTestId("detail-rank").map((li) => li.textContent);
     expect(ranks).toEqual(answer.search.runs.flatMap((run) => run.ranks.map((r) => `${r.rank}. ${r.passage_id}`)));
     expect(details.textContent).not.toMatch(/Kandidat|offen|gesperrt|blockiert/i);
+  });
+
+  it("explains the words a layperson cannot know at the word itself, one press away, and leaves every text as the server gave it", () => {
+    const answer = FIXTURES["real-pair-a"][1];
+    const container = show(answer);
+    const said = container.textContent;
+    check(container, answer);
+    const terms = () => Array.from(container.querySelectorAll<HTMLElement>('[data-testid="term"]'));
+    expect(new Set(terms().map((t) => t.dataset.term))).toEqual(new Set(["Auftragstaxe", "Evaluation", "transAL-2", "Freigabebogen"]));
+    // only in the lines the code writes: no quote of the BAG carries one
+    for (const term of terms()) expect(term.closest('[data-testid="commentary-text"], [data-testid="commentary-line"], [data-testid="source"]')).toBeNull();
+    expect(container.querySelector('[data-testid="term-note"]')).toBeNull();
+    for (const term of ["Auftragstaxe", "Evaluation", "transAL-2", "Freigabebogen"] as const) {
+      const word = terms().find((t) => t.dataset.term === term)!;
+      expect(word.getAttribute("aria-expanded")).toBe("false");
+      fireEvent.click(word);
+      const notes = container.querySelectorAll('[data-testid="term-note"]');
+      expect(Array.from(notes).map((n) => n.textContent)).toEqual([TERMS[term]]);
+      expect([word.getAttribute("aria-expanded"), word.getAttribute("aria-controls")]).toEqual(["true", notes[0].id]);
+      expect(word.parentElement!.nextElementSibling).toBe(notes[0]);
+      fireEvent.click(word);
+    }
+    expect(container.textContent).toBe(said);
+  });
+
+  it("opens one explanation of a line at a time", () => {
+    const line = within(show(FIXTURES["real-pair-a"][1]).querySelector('[data-form="evaluation"]') as HTMLElement);
+    fireEvent.click(line.getByRole("button", { name: "Evaluation" }));
+    fireEvent.click(line.getByRole("button", { name: "transAL-2" }));
+    expect(line.getAllByTestId("term-note").map((n) => n.textContent)).toEqual([TERMS["transAL-2"]]);
   });
 
   it("shows each official value in navy mono with the version and hash chips of its frozen records under «Belege»", () => {
