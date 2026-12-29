@@ -208,6 +208,8 @@ def test_what_equals_a_development_case_or_stands_twice_is_left_out(tmp_path, ca
     counted, out = measure.sorted_out([same, *twice])
     assert [r["id"] for r in counted] == ["a", "c"]
     assert out == {"d": "development case", "b": "repeated"}
+    withheld_first = [row("a", "JA", shown_today=False), row("b", "JA", text="Satz a JA")]
+    assert [r["id"] for r in measure.sorted_out(withheld_first)[0]] == ["b"]  # the one a user sees counts
 
 
 def test_only_what_the_check_has_a_say_in_is_asked():

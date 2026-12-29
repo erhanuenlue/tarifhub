@@ -238,7 +238,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         raise SystemExit(f"refused: {len(unjudged)} statements without a verdict, the first is {unjudged[0]}")
     passes = [one_pass(rows, known, outcomes(args.answers, n, rows, records)) for n in measure.PASSES]
     text = json.dumps(
-        {"the_authors_answers": counts, "passes": dict(zip(("1", "2", "3"), passes, strict=True)),
+        {"the_authors_answers": counts, "reserve_judged": args.reserve_judged, "passes": dict(zip(("1", "2", "3"), passes, strict=True)),
          "decision": decide(passes, enough), "beside_it": beside()},
         ensure_ascii=False, indent=1,
     ) + "\n"  # fmt: skip

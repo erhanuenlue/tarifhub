@@ -10,7 +10,8 @@ answer it stands in.
 
 Asked is what the product shows today on the judges' word, and every control. What code confirmed needs no question, and
 what is withheld today stays withheld. A statement that equals a development case is left out, and the same text with the
-same citations and positions counts once per route. The model never learns the group, the route or another check's verdict.
+same citations and positions counts once per route: the first one shown today, else the first one. The model never learns
+the group, the route or another check's verdict.
 
 On screen stand only the statements put to the model, the calls, the technical failures, the seconds and the cost: the
 author may still be judging. What the check would show or withhold says ``score.py``.
@@ -113,18 +114,19 @@ def statements(path: Path, records: Mapping[str, Mapping]) -> list[dict]:
 
 
 def sorted_out(rows: Sequence[Mapping]) -> tuple[list[dict], dict[str, str]]:
-    """The statements that count, and why each other one does not: it equals a development case, or an earlier statement
-    of the same route (controls among themselves)."""
+    """The statements that count, and why each other one does not: it equals a development case, or another statement of
+    the same route (controls among themselves). Of equal ones the first that is shown today counts, else the first."""
     known = {identity(c) for c in json.loads(CASES.read_text(encoding="utf-8"))["cases"]}
-    counted, seen, out = [], set(), {}
+    first: dict[tuple, str] = {}
+    for row in sorted(rows, key=lambda r: not r["shown_today"]):  # stable: the file's order stays among equals
+        first.setdefault((is_control(row) or row["route"], identity(row)), row["id"])
+    counted, out = [], {}
     for row in rows:
-        same = (is_control(row) or row["route"], identity(row))
         if identity(row) in known:
             out[row["id"]] = "development case"
-        elif same in seen:
+        elif row["id"] not in first.values():
             out[row["id"]] = "repeated"
         else:
-            seen.add(same)
             counted.append(dict(row))
     return counted, out
 

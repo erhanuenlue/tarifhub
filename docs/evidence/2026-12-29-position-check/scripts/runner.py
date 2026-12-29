@@ -4,7 +4,8 @@ The ledger is a file of JSON lines. Its first line says what the pass is about. 
 the moment it arrives, before anything reads it: the raw reply, or the error. A statement with a reply is never asked
 again, so a pass that stopped goes on where it was. A call that ends in an error after the retry rule is booked in a
 line of its own, but only when it is clear that the provider answers others: five such calls in a row stop the pass, none
-of the five is booked, and the next start asks them again. A time-out is booked at once and ends such a row.
+of the five is booked, nor what fails behind them on its way, and the next start asks them again. A time-out is booked at
+once and ends such a row.
 """
 
 from __future__ import annotations
@@ -164,7 +165,7 @@ def run(  # noqa: PLR0913 - a list, a wording, a ledger and who is asked
             if row["request_sha256"] != p.sha256:
                 raise SystemExit(f"{p.case.id}: the ledger holds a reply to another request")
     todo = [p for p in prepared if p.kind != "none" and ledger.final(p.case.id) is None]
-    stop, waiting, row_of_errors = threading.Event(), {}, []
+    stop, waiting, row_of_errors, stopped = threading.Event(), {}, [], None
 
     def one(p: pc.Prepared) -> pc.Reply | None:
         if stop.is_set():
@@ -188,8 +189,7 @@ def run(  # noqa: PLR0913 - a list, a wording, a ledger and who is asked
                     row_of_errors.append((p.case.id, reply.error))
                     if len(row_of_errors) >= IN_A_ROW and not stop.is_set():
                         stop.set()
-                        names = [name for name, _ in row_of_errors]
-                        ledger.add({"stopped": now(), "not_booked": names, "error": reply.error})
+                        stopped = now()
                     continue
                 if not stop.is_set():
                     _book(ledger, row_of_errors)
@@ -197,7 +197,9 @@ def run(  # noqa: PLR0913 - a list, a wording, a ledger and who is asked
                     _book(ledger, [(p.case.id, reply.error)])
             if not may_go_on():
                 stop.set()
-    if not stop.is_set():
+    if stopped:
+        ledger.add({"stopped": stopped, "not_booked": [name for name, _ in row_of_errors], "error": row_of_errors[0][1]})
+    elif not stop.is_set():
         _book(ledger, row_of_errors)
     return result(prepared, asked, ledger, stopped=stop.is_set())
 
