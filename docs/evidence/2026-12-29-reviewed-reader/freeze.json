@@ -1,0 +1,33 @@
+{
+ "schema": "reviewed-reader-freeze/1",
+ "at": "2026-12-29T19:15:00+00:00",
+ "identity": {
+  "reader": "reviewed",
+  "model": "anthropic/claude-sonnet-5-6",
+  "critic_model": "anthropic/claude-sonnet-5-6",
+  "effort": "medium",
+  "max_tokens": 16000,
+  "tries": 2,
+  "prompt_version": "reviewed-reader-1",
+  "instruction_sha256": "8f55324740fd77e1d2763122b338e7c7df728f85e281504b4788c5ebd75d46ad",
+  "critic_instruction_sha256": "5a632c11939bccdb23b8a193c7567079ba449dad2d75cf9c1b545df253dfca84"
+ },
+ "sha256": {
+  "docs/evidence/2026-12-29-reviewed-reader/rule.md": "eac39c60c3b3cde486128b924be32be9962445abb56f2a4fa9a9e7e27906346a",
+  "docs/evidence/2026-12-29-reviewed-reader/cases.json": "d95dc768f1f9031af955220a9d2d9c4175d5439fa751e5a2ccd132c5d65df813",
+  "docs/evidence/2026-12-29-reviewed-reader/score.py": "6aae12aa021276c589274ebebd9bcb970cdefaec699cad3a5f5215c71337cf04",
+  "docs/evidence/2026-12-29-reviewed-reader/describe.py": "7b41991ed177ab37f463b3f7d2ee606530e7a64b8369d4df30506a3851783aff",
+  "docs/evidence/2026-12-29-reviewed-reader/demo_passages.py": "e0b73b3b98a189840399f2d7b3542e741dcf307d1b371a6e1bb4e16c32d1b3b5",
+  "docs/evidence/2026-12-29-reviewed-reader/inputs.json": "bc56bdba04e9b5e6a92d4361feb9b6c57188dd130c1aeeb978fe32d1dddd2e90",
+  "docs/evidence/2026-12-29-reviewed-reader/measure.py": "da91eb6f98934731d16e684a22a146b7e740cb7a355815f12936175927acce19",
+  "tools/commentary_rag/reviewed_reader.py": "c150b660b890e2f6dcff95255d7bf4a03e09eba4893fd5cbbf4ce9fff40d20a4",
+  "tools/commentary_rag/reviewed_change.py": "be1e5d6014e6f6e706cedea5ffdd59ed351cdadaa6c60c2b7b41e6be4974eafb",
+  "tools/commentary_rag/section_reader.py": "44692a727bf196715cf87b43222ef4692be3d67e1f6e1df750214d0416b30829",
+  "tools/commentary_rag/change_evidence.py": "a60b3515f9d79c15c6fd02c3be5df204b6fe3d86ce47811fc857840de9960400",
+  "tools/commentary_rag/corpus.py": "c60f85291fd13fd0c8a66cbd427fb31cfaca2fc6dd2e8e3fecaf9aedca410601",
+  "tools/commentary_rag/change_brief.py": "df94af70f324fd92a2b2e6d61b450ace0d76b6b93a3a7980d9561796ec481fcc",
+  "tools/commentary_rag/reviewed_reader_instruction.txt": "16f90b39dd9d069351640de202a40c2027d4cebecbbb5d8ec49df4c582be3643",
+  "tools/commentary_rag/reviewed_critic_instruction.txt": "1d610bf2aa1ff773a2d8d5bf8d44f52f77abad47ef58561f0e099b800f8771c9",
+  "experiments/reason-review/data/cases.json": "5d40801a499fe27f71a93edd1b206f774a9d72b1bd5c085a3dabcbb20de06481"
+ }
+}
