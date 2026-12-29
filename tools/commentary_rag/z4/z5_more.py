@@ -109,6 +109,7 @@ FIRST, FIRST_OUT = 20, 2  # two of a generator's first 20 stop it
 MOST_OUT = 0.05  # more than this share at the end: find the cause
 REJECTED = (400, 401, 403, 404, 422)  # the request itself is refused: an error of this command
 ROUNDS = 10  # after so many questions, look who else asks Ollama
+BLOCK_ANSWERS, BLOCK_S, BLOCK_PAUSE_S = 10, 600.0, 20.0  # the shared lock (the author, 29 December 2026)
 
 
 @dataclass(frozen=True)
@@ -345,6 +346,42 @@ def heavy() -> Iterator[None]:
     with open("/tmp/tarifhub-schwere-laeufe.lock", "w") as held:
         fcntl.flock(held, fcntl.LOCK_EX)
         yield
+
+
+class Blocks:
+    """The same lock taken for a block of answers: at most ten in a row and at most ten minutes, then
+    it is free for twenty seconds, so that a waiting run of another session gets its turn. A block ends
+    between two answers: before one that, taking as long as the longest of the block, would pass the
+    ten minutes."""
+
+    def __init__(self, take: Callable = heavy, clock: Callable[[], float] = time.monotonic,
+                 sleep: Callable[[float], None] = time.sleep) -> None:  # fmt: skip
+        self._take, self._clock, self._sleep = take, clock, sleep
+        self._held, self._free_since = None, None
+
+    @contextlib.contextmanager
+    def __call__(self) -> Iterator[None]:
+        """One answer of the block."""
+        if self._held is None:
+            if self._free_since is not None:
+                self._sleep(max(0.0, BLOCK_PAUSE_S - (self._clock() - self._free_since)))
+            held = self._take()
+            held.__enter__()
+            self._held, self._began, self._written, self._longest = held, self._clock(), 0, 0.0
+        started = self._clock()
+        try:
+            yield
+        finally:
+            now = self._clock()
+            self._written, self._longest = self._written + 1, max(self._longest, now - started)
+            if self._written >= BLOCK_ANSWERS or now - self._began + self._longest > BLOCK_S:
+                self.release()
+
+    def release(self) -> None:
+        """Ends the block, if there is one."""
+        if self._held is not None:
+            self._held.__exit__(None, None, None)
+            self._held, self._free_since = None, self._clock()
 
 
 def others(own: Sequence[int] = ()) -> list[str]:
@@ -730,11 +767,12 @@ def _live(name: str, ledger: str, wanted: Sequence[Asked], listed: Mapping, minu
     if os.environ.get("ANTHROPIC_API_KEY"):
         raise Refused("ANTHROPIC_API_KEY is set: it must not be")
     local = name == LOCAL
+    blocks = Blocks()
     return Writer(
         name=name, wanted=wanted, kept=ranking(), listed=listed, ledger=Ledger(ledger),
         inner=httpx.HTTPTransport(), api_key="none" if local else key,
-        turn=Turn(RUN) if local else None, lock=heavy if local else contextlib.nullcontext,
-        minutes=minutes,
+        turn=Turn(RUN, wait=lambda: (blocks.release(), wait_until_free())) if local else None,
+        lock=blocks if local else contextlib.nullcontext, minutes=minutes,
     )  # fmt: skip
 
 

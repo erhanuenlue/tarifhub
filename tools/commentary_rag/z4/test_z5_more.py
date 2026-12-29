@@ -3,6 +3,7 @@ model, no data of the measurement."""
 
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import json
 import subprocess
@@ -356,6 +357,68 @@ def test_every_ten_questions_somebody_else_goes_first(tmp_path: Path) -> None:
     assert waited == [0, 20]
     zm.Turn(tmp_path, look=lambda: [], wait=lambda: waited.append("again")).ready()
     assert waited == [0, 20]  # a next slice of the same turn does not wait anew
+
+
+class _Shared:
+    """An invented shared lock and an invented clock: who took it when, and for how long."""
+
+    def __init__(self) -> None:
+        self.now, self.log = 0.0, []
+
+    def clock(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.log.append(("wait", seconds))
+        self.now += seconds
+
+    @contextlib.contextmanager
+    def take(self):
+        """The lock."""
+        self.log.append(("taken", self.now))
+        yield
+        self.log.append(("free", self.now))
+
+
+def _blocks(seconds: list[float]) -> list[tuple[str, float]]:
+    shared = _Shared()
+    blocks = zm.Blocks(shared.take, shared.clock, shared.sleep)
+    for s in seconds:
+        with blocks():
+            assert shared.log[-1][0] == "taken"  # held during every answer
+            shared.now += s
+    blocks.release()
+    return shared.log
+
+
+def test_the_shared_lock_is_taken_for_ten_answers_and_then_free_for_twenty_seconds() -> None:
+    assert _blocks([20.0] * 23) == [
+        ("taken", 0.0), ("free", 200.0), ("wait", 20.0), ("taken", 220.0), ("free", 420.0), ("wait", 20.0),
+        ("taken", 440.0), ("free", 500.0)]  # fmt: skip
+
+
+def test_a_block_ends_after_ten_minutes_at_the_latest_and_between_two_answers() -> None:
+    assert _blocks([150.0] * 5) == [
+        ("taken", 0.0), ("free", 600.0), ("wait", 20.0), ("taken", 620.0), ("free", 770.0)]  # fmt: skip
+    assert _blocks([10.0, 290.0, 10.0])[1] == ("free", 310.0)  # another one like the longest just fits
+    assert _blocks([10.0, 310.0, 10.0])[1] == ("free", 320.0)  # another one like the longest would not
+    assert _blocks([900.0, 10.0])[1] == ("free", 900.0)  # one long answer is never cut
+
+
+def test_a_run_in_blocks_writes_every_answer_once_and_frees_the_lock_after_an_error(tmp_path: Path) -> None:
+    shared = _Shared()
+    blocks = zm.Blocks(shared.take, shared.clock, shared.sleep)
+    provider = Provider({14: 400})
+    with pytest.raises(zm.Refused, match="HTTP 400"):
+        _writer(tmp_path, provider, 23, zm.LOCAL, lock=blocks).run()
+    blocks.release()
+    assert [k for k, _ in shared.log] == ["taken", "free", "wait", "taken", "free"]
+    again = Provider()
+    ledger = tmp_path / "run/answers-x.jsonl"  # the refused call is an error of ours: taken out for this test
+    rows = [r for r in ledger.read_text().splitlines() if '"failure"' not in r]
+    ledger.write_text("\n".join(rows) + "\n")
+    done = _writer(tmp_path, again, 23, zm.LOCAL, lock=zm.Blocks(shared.take, shared.clock, shared.sleep)).run()
+    assert len(done) == 23 and provider.asked[:13] + again.asked == list(range(1, 24))
 
 
 def test_the_questions_and_the_reserve_are_161_answers() -> None:

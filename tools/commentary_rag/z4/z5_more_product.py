@@ -568,10 +568,10 @@ def _ask(args: argparse.Namespace) -> None:
         started = api(args.route, runs)
         client, pid = started.__enter__()
     try:
-        look = functools.partial(zm.others, [pid])
-        turn = zm.Turn(zm.RUN, look=look, wait=functools.partial(zm.wait_until_free, look)) if local else None
+        look, blocks = functools.partial(zm.others, [pid]), zm.Blocks()
+        turn = zm.Turn(zm.RUN, look=look, wait=lambda: (blocks.release(), zm.wait_until_free(look))) if local else None
         one = functools.partial(_asked, client, comparison(client), runs)
-        ask(chosen, one, folder, runs=runs, turn=turn, lock=zm.heavy if local or args.probe else contextlib.nullcontext,
+        ask(chosen, one, folder, runs=runs, turn=turn, lock=blocks if local or args.probe else contextlib.nullcontext,
             minutes=args.minutes)  # fmt: skip
     finally:
         started.__exit__(None, None, None)
