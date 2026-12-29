@@ -12,6 +12,7 @@ the fixture figures and the generated documents, never recomputed by the code un
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import re
@@ -1226,6 +1227,84 @@ def test_a_question_whose_time_went_by_waiting_is_refused_before_anything_is_sen
     assert refused.json()["detail"] == "Die Frage kann neu gestellt werden. Es ist nichts verbucht."
     assert (claude.efforts, given) == ([], [])
     assert not books.exists() or not [p for p in books.iterdir() if not p.name.endswith(".lock")]
+
+
+@pytest.mark.parametrize(("waited", "allowed"), [(500, [250]), (700, None)])
+def test_waiting_for_the_books_counts_as_time_of_the_question(api, monkeypatch, waited, allowed):
+    """Another process may hold the route's lock: what is left is read once the lock is there, not before."""
+    now, claude, given = _timed(monkeypatch, 1)
+    claude.exhausted = set()
+    hold = analyst_api._comparison_hold
+
+    @contextlib.contextmanager
+    def slow(*args):
+        with hold(*args) as beside:
+            now[0] += waited
+            yield beside
+
+    monkeypatch.setattr(analyst_api, "_comparison_hold", slow)
+    answered = api.post("/api/v1/agent-runs", json=ASKED)
+    assert (given or None) == allowed
+    if allowed is None:
+        assert (answered.status_code, answered.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+
+
+@pytest.mark.parametrize("lock", ["_BUILD_LOCK", "_E5_LOCK"])
+def test_an_import_that_holds_a_lock_keeps_no_question_past_its_time(api, monkeypatch, lock):
+    claude = ThinkingClaude(exhausted=set())
+    _claude(monkeypatch, claude)
+    monkeypatch.setattr(analyst_api, "QUESTION_S", analyst_api.CHECK_S + analyst_api.ATTEMPT_MIN_S + 0.2)
+    held, go = threading.Event(), threading.Event()
+
+    def importing():
+        with getattr(analyst_api, lock):
+            held.set()
+            go.wait(4)
+
+    other = threading.Thread(target=importing)
+    other.start()
+    held.wait(5)
+    began = time.monotonic()
+    refused = api.post("/api/v1/agent-runs", json=ASKED)
+    took = time.monotonic() - began
+    go.set()
+    other.join()
+    assert (refused.status_code, refused.json()["title"]) == (503, "Zu lange gewartet, das Modell wurde nicht gefragt")
+    assert took < 2 and claude.efforts == []
+
+
+def test_a_paid_answer_stays_when_its_settlement_cannot_be_written(api, monkeypatch, tmp_path):
+    """The books keep the call at its reservation, the higher amount, and the reader gets what was paid for."""
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
+    _claude(monkeypatch, ThinkingClaude(exhausted=set()))
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert run["outcome"] == "answer", run
+    ledger = (tmp_path / "books" / "analyst-claude-ledger.jsonl").read_text("utf-8").splitlines()
+    assert [json.loads(line)["event"] for line in ledger] == ["books", "reserve"]
+
+
+def test_a_search_whose_call_cannot_be_settled_sends_no_other_call(api, monkeypatch, tmp_path):
+    monkeypatch.setenv("TARIFHUB_ANALYST_BOOKS", str(tmp_path / "books"))
+    claude = ThinkingClaude(exhausted=set(), searches={"high": 1})
+    _claude(monkeypatch, claude)
+    write = generation._append
+
+    def full(path, event):
+        if event["event"] == "settle":
+            raise OSError(28, "No space left on device")
+        write(path, event)
+
+    monkeypatch.setattr(generation, "_append", full)
+    run = api.post("/api/v1/agent-runs", json=ASKED).json()
+    assert (run["outcome"], run["detail"], claude.efforts) == ("persistence_error", "settlement_not_saved", ["high"])
 
 
 def test_a_run_behind_another_one_waits_no_longer_than_its_question_has_time(api, monkeypatch):

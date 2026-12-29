@@ -133,6 +133,7 @@ class Material:
     """What the 13 files give. It stays in memory: nothing of it is printed or written."""
 
     paths: Mapping[str, Path]
+    sha256: Mapping[str, str]  # of each file, as it was read and checked
     first: Sequence[str]  # the 40 ordinary answers in packet order
     control: Sequence[str]  # the 20 answers with a planted error in packet order
     e1: Mapping[str, str]  # the author's registered verdicts
@@ -146,7 +147,14 @@ class Material:
 
     def packet_of(self, answer: str) -> Path:
         """The packet file that holds the answer."""
-        return self.paths["packet" if answer in self.first else "control_packet"]
+        return self.paths[self._packet_name(answer)]
+
+    def packet_sha256(self, answer: str) -> str:
+        """The SHA-256 that packet had when it was checked."""
+        return self.sha256[self._packet_name(answer)]
+
+    def _packet_name(self, answer: str) -> str:
+        return "packet" if answer in self.first else "control_packet"
 
 
 def load(paths_file: Path) -> Material:
@@ -182,6 +190,7 @@ def load(paths_file: Path) -> Material:
     rated = _ratings(paths["specialist"], "specialist", [*earlier, *later])
     return Material(
         paths=paths,
+        sha256={name: listed[name]["sha256"] for name in FILES},
         first=first,
         control=control,
         e1=e1,
@@ -510,11 +519,15 @@ def _withheld(reply: Mapping, model: str) -> str | None:
 
 def _ask(  # noqa: PLR0913 - one answer, its judge, its books and which call it is
     wire: Wire, judge: zj.Judge, packet: Path, answer: str, *, books: zb.Books, folder: Path,
-    repeat: int, digest: str,
+    repeat: int, digest: str, checked: str,
 ) -> dict:  # fmt: skip
-    """One answer judged through ``run_judge``: the row its pass keeps, raw reply included."""
+    """One answer judged through ``run_judge``: the row its pass keeps, raw reply included.
+    ``checked`` is the packet's SHA-256: the books name a call by it, so under other bytes the
+    same request could be booked, and sent, a second time."""
 
     parsed, packet_sha256 = zp._packet(packet)
+    if packet_sha256 != checked:
+        raise Refused("the packet is not the one that was checked: nothing was sent")
     cell = f"{packet_sha256[:16]}/{answer}/{judge.model}" + (f"/r{repeat}" if repeat > 1 else "")
     wire.expect(digest, lambda kind, what: _keep(folder, "replies", {"cell": cell, kind: what}))
     sent_at = zr._now()
@@ -650,7 +663,8 @@ def _probe(folder: Path, ask: Callable[..., dict], say: Callable[..., None]) -> 
         raise Refused("the invented answer was sent and not judged: the measurement ended there")
     packet = folder / "probe-packet.json"
     packet.write_bytes(zp.render({"format": zp.PACKET_FORMAT, "items": [PROBE]}))
-    row = ask(packet, PROBE["answer_id"], repeat=len(before) + 1, digest=request_sha256(PROBE))
+    row = ask(packet, PROBE["answer_id"], repeat=len(before) + 1, digest=request_sha256(PROBE),
+              checked=zp.sha256_file(packet))  # fmt: skip
     _keep(folder, "probe", row)
     if row["outcome"] != JUDGED:
         returned = (row["reply"] or {}).get("model")
@@ -701,6 +715,7 @@ def run(
                     answer,
                     repeat=number if attempt == 1 else number + AGAIN,
                     digest=checked[answer],
+                    checked=material.packet_sha256(answer),
                 )
                 _keep(folder, name, {**row, "attempt": attempt, "commit": head})
                 if row["outcome"] != JUDGED:

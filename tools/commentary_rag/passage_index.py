@@ -1860,6 +1860,23 @@ class PassageIndex:
             dates.update(json.loads(row["effective_dates"]))
         return dates
 
+    def _withdrawn(self, revision: int) -> set[str]:
+        """The documents of an earlier development revision that a lock has taken out since: the
+        current one holds neither them nor a later file of the same address. An index made before the
+        stated dates were kept lost the date that sealed them, but not this."""
+
+        current = self.current_revision("development")
+        if current in (None, revision) or self._revision(revision)["kind"] != "development":
+            return set()
+        rows = self._db.rows(
+            "SELECT m.document_sha256 FROM {p}revision_document m WHERE m.revision_id = %s "
+            "AND m.document_sha256 NOT IN (SELECT document_sha256 FROM {p}revision_document "
+            "WHERE revision_id = %s) AND m.document_sha256 NOT IN "
+            "(SELECT supersedes FROM {p}document WHERE supersedes IS NOT NULL)",
+            (revision, current),
+        )
+        return {r["document_sha256"] for r in rows}
+
     def _every_date(self, document: dict[str, Any]) -> tuple[str, ...]:
         """The dates a lock judges a stored document by, in every revision that holds it: those of its
         row in their order, then those stated since."""
@@ -2435,10 +2452,12 @@ class PassageIndex:
             "{p}document d ON d.document_sha256 = p.document_sha256 WHERE m.revision_id = %s",
             (revision,),
         )
+        withdrawn = self._withdrawn(revision)
         return sorted(
             r["document_sha256"]
             for r in rows
-            if permitted(r["document_sha256"], r["edition"], self._every_date(r))
+            if r["document_sha256"] not in withdrawn
+            and permitted(r["document_sha256"], r["edition"], self._every_date(r))
         )
 
     def counts(self) -> dict[str, int]:
@@ -2708,6 +2727,7 @@ class PassageIndex:
         for d in documents.values():
             starts_of.setdefault(d["role"], set()).add(json.loads(d["effective_dates"])[0])
         settings_sha = self._revision(revision)["settings_sha256"]
+        withdrawn = self._withdrawn(revision) if permitted is not None else set()
         out = []
         for sha, d in sorted(
             documents.items(),
@@ -2718,7 +2738,9 @@ class PassageIndex:
             ),
         ):
             dates = json.loads(d["effective_dates"])
-            if permitted is not None and not permitted(sha, d["edition"], self._every_date(d)):
+            if permitted is not None and (
+                sha in withdrawn or not permitted(sha, d["edition"], self._every_date(d))
+            ):
                 continue  # decided from its metadata: none of its rows is read
             later = sorted(s for s in starts_of[d["role"]] if s > max(dates))
             pages = [

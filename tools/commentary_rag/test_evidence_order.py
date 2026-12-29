@@ -118,10 +118,10 @@ def openings(answer: evidence_answer.EvidenceAnswer, role: str) -> list[str]:
      # «Nicht alle geforderten Tariferhöhungen» speaks of the demand in the sentence before it
      ["Mit sinkenden", "Die Geburtenzahlen", "Ein erhöhter", "Ebenso weisen", "Der Runde", "Bezugnehmend auf", "Nicht alle",
       "Das Neugeborenen-Screening", "Das Neugeborenen-Screening", "Diese Eigenheiten", "Das Neugeborenen-Screening"]),
-    # «Der Fehler wird ... behoben»: which error, no other sentence of this role says
+    # «Der Fehler wird ... behoben»: the error stands under the reasons, in section 4.1, not in the sentence of section 2.3 before it
     ("changed-6500.56", "beschreibung",
      ["Die aktualisierten", "Neu sind", "Patienten und", "Auch der", "In der", "Der Fehler"],
-     ["Patienten und", "Auch der", "In der", "Der Fehler", "Neu sind", "Die aktualisierten"]),
+     ["Patienten und", "Auch der", "In der", "Neu sind", "Die aktualisierten", "Der Fehler"]),
     # the first two lean on what stands above them («In diesem Zusammenhang», «Mit dieser Massnahme»): they keep their place
     ("real-4700.00", "vorgeschichte",
      ["In diesem", "Mit dieser", "Das Neugeborenen-Screening", "Der Runde"],
@@ -139,7 +139,7 @@ def test_a_sentence_that_points_back_stays_behind_the_one_it_speaks_of(name, rol
     said = json.loads(model.bodies[0]["messages"][0]["content"].split("<gruppen>")[1].split("</gruppen>")[0])
     (group,) = [g for g in said if g["role"] == role]
     whole = [e.text for b in answer.positions for e in b.elements if e.kind == "commentary" and e.role == role]
-    assert " ".join(whole).endswith(" ".join(i["text"] for i in group["items"]))
+    assert " ".join(i["text"] for i in group["items"]) in " ".join(whole)
 
 
 def test_a_word_inside_a_sentence_points_back_as_well():

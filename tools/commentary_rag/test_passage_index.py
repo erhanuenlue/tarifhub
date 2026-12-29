@@ -690,6 +690,21 @@ def test_a_document_sealed_by_a_later_stated_date_is_read_in_no_earlier_revision
     assert [(d.edition, d.valid_from, d.valid_to) for d in index.coverage(before).documents] == [(JAN, JAN, JUL), (JUL, JUL, None)]
 
 
+def test_an_index_made_before_the_dates_were_kept_hands_out_no_withdrawn_document(open_index, tmp_path):
+    """Such an index lost the later date, but not that a lock has taken the document out since."""
+    january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
+    index = open_index()
+    index.ingest([january, july], exclusions=SEAL)
+    before = index.current_revision()
+    index.ingest([january, replace(july, effective_dates=(JUL, SEALED))], exclusions=SEAL)
+    index._db.execute("DELETE FROM {p}stated_date", ())
+    seen = lambda sha256, edition, dates: max(dates) < SEALED  # noqa: E731 - the seal, as a reader asks it
+
+    assert {h.edition for h in index.search("Position Tarif", k=20, revision=before, permitted=seen).hits} == {JAN}
+    assert {row["edition"] for row in index.passages(before, permitted=seen)} == {JAN}
+    assert [d.edition for d in index.coverage(before, permitted=seen).documents] == [JAN]
+
+
 def test_a_seal_set_later_withdraws_a_document_by_a_date_only_an_ingest_stated(open_index, tmp_path):
     january, july = sources(tmp_path, "a.json", (JAN, JANUARY), (JUL, JULY))
     index = open_index()

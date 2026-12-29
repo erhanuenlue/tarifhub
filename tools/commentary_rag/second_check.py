@@ -20,11 +20,12 @@ runs. No request can. Only such a deliberate change leaves the release to today'
 from __future__ import annotations
 
 import json
+import logging
 import time
 from collections.abc import Callable, Mapping, Sequence
-from concurrent.futures import ThreadPoolExecutor, wait
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import asdict, dataclass, field, replace
-from functools import cache
+from functools import cache, partial
 from pathlib import Path
 
 import httpx
@@ -226,6 +227,15 @@ def configured(
     return SecondCheck(mode, _Judge(chosen, key, client or cv.shared_client(), sleep, left), about)
 
 
+_LOG = logging.getLogger("uvicorn.error")  # the server's own, as in analyst_api
+
+
+def _late(statement: str, reply: Future) -> None:
+    """What a call cost that was still on its way when its question ended: no run holds it."""
+    cost = sum(a.cost_usd for a in reply.result().attempts)
+    _LOG.warning("Second check: the call about %s ended after its question, USD %.6f, not in the run's cost", statement, cost)
+
+
 class _Over(Exception):
     """The question's time is over: a verdict would come too late to be read."""
 
@@ -244,14 +254,22 @@ class _Judge:
     def __call__(self, calls: Sequence[jv.Call], envelopes: Mapping[str, str]) -> dict[str, Asked]:
         """What came back per statement by the time the question's own is over: a call not begun by
         then is never sent, nor is a busy judge asked again after it; one still on its way has no verdict, and nobody waits for it."""
+        began = time.monotonic()
         pool = ThreadPoolExecutor(max_workers=min(load()["workers"], len(calls)))
         try:
             replies = {call.id: pool.submit(self._one, call, envelopes) for call in calls}
             wait(replies.values(), timeout=None if self.left is None else max(0.0, self.left()))
-            return {
-                key: reply.result() if reply.done() else self._failed("timeout")
-                for key, reply in replies.items()
-            }
+            out = {}
+            for key, reply in replies.items():
+                if reply.cancel():  # never begun
+                    out[key] = self._failed("timeout")
+                elif reply.done():
+                    out[key] = reply.result()
+                else:  # on its way: sent, so the record holds it; the log says what it cost
+                    sent = jv.Attempt(1, "timeout", None, True, False, round(time.monotonic() - began, 3), None, None)
+                    out[key] = replace(self._failed("timeout"), attempts=(sent,))
+                    reply.add_done_callback(partial(_late, key))
+            return out
         finally:
             pool.shutdown(wait=False, cancel_futures=True)
 
@@ -267,6 +285,8 @@ class _Judge:
             return self._failed("timeout")
         except Exception:  # noqa: BLE001 - a failed call is no verdict, never raised
             return self._failed("call_failed")
+        if self.left is not None and self.left() <= 0:  # it came, too late to count: its cost stays
+            return Asked(self._failed("timeout").verdict, tuple(attempts))
         last = attempts[-1]  # one that found the provider out of credit or busy has no verdict
         return Asked(last.verdict or self._failed(last.error).verdict, tuple(attempts))
 
@@ -279,6 +299,7 @@ class _Judge:
         """The wait before a busy judge is asked again."""
         self._within(seconds)
         self.sleep(seconds)
+        self._within(0.0)  # the thread may have been woken late
 
     def _failed(self, error: str) -> Asked:
         return Asked(jv.read(None, error, self.variant.form, {}))

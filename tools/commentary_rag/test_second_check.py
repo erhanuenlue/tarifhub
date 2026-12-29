@@ -231,7 +231,7 @@ def test_one_call_that_fails_is_named_beside_the_ones_that_ran():
     )
 
 
-def test_the_question_s_time_ends_the_check_whatever_the_provider_still_does():
+def test_the_question_s_time_ends_the_check_whatever_the_provider_still_does(caplog):
     """One reply is there in time, one call hangs, one is still waiting for a free line: the page gets
     its answer when the question's time is over, and only the first statement is confirmed."""
     release, begun = threading.Event(), threading.Event()
@@ -257,8 +257,17 @@ def test_the_question_s_time_ends_the_check_whatever_the_provider_still_does():
             started = time.monotonic()
             replies = second.ask(calls, envelopes)
             took = time.monotonic() - started
+            # the call on its way stands in the record as sent, the one never begun as not
+            assert [(a.error, a.final) for a in replies["b"].attempts] == [("timeout", True)] and replies["c"].attempts == ()
+            with caplog.at_level("WARNING", logger="uvicorn.error"):
+                release.set()
+                for _ in range(200):  # what it cost is told once it is through
+                    if caplog.records:
+                        break
+                    time.sleep(0.01)
     finally:
         release.set()
+    assert "USD 0.0" in caplog.text and COSTS not in caplog.text
     assert begun.is_set() and took < 5
     assert {k: r.verdict.error for k, r in replies.items()} == {"a": None, "b": "timeout", "c": "timeout"}
     assert replies["a"].verdict.answer is not None and replies["b"].verdict.answer is None
@@ -294,6 +303,38 @@ def test_a_busy_judge_is_asked_again_only_within_the_questions_time(left, asked)
     assert (len(sent), slept) == (asked, [5, 20][: max(0, asked - 1)])
     assert replies["a"].verdict.answer is None
     assert replies["a"].verdict.error == ("timeout" if asked < 3 else "busy")
+
+
+def test_a_wait_that_takes_longer_than_it_should_sends_nothing_after_the_questions_end():
+    now, sent = [0.0], []
+
+    def busy(request: httpx.Request) -> httpx.Response:
+        sent.append(now[0])
+        return httpx.Response(503, json={"error": {"message": "overloaded"}})
+
+    def sleep(seconds: float) -> None:
+        now[0] += seconds + 0.02  # the machine wakes the thread late
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=httpx.Client(transport=httpx.MockTransport(busy)),
+                           sleep=sleep, left=lambda: 5.01 - now[0])
+    replies = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})
+    assert sent == [0.0] and replies["a"].verdict.error == "timeout"
+
+
+def test_a_verdict_that_comes_after_the_questions_end_releases_nothing_and_its_cost_is_kept():
+    now = [0.0]
+
+    class Late(Provider):
+        """The question's time is over while the call is on its way."""
+
+        def handle(self, request):
+            now[0] = 10.01
+            return super().handle(request)
+
+    second = sc.configured({**KEY, sc.SWITCH: "enforced"}, "claude", client=Late().client, sleep=lambda s: None, left=lambda: 10.0 - now[0])
+    reply = second.ask([jv.Call("a", SAVES, (S24_3,))], {S24_3: generation._passage(RECORDS[S24_3])})["a"]
+    assert (reply.verdict.answer, reply.verdict.error) == (None, "timeout")
+    assert len(reply.attempts) == 1 and reply.attempts[0].cost_usd > 0
 
 
 def test_an_error_nobody_foresaw_is_no_verdict_either(monkeypatch):

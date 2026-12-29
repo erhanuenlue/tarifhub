@@ -133,8 +133,9 @@ None of the four occurred: the 13 local files had their SHA-256 again after the 
 - a rejection is kept the moment it arrives, like a reply, and a pass that goes on later reads it there;
 - the lock lies beside the run folders and no longer on the path list, so a second run is refused whichever list it names;
 - a pass without one measured time is counted, with `null` in place of its seconds.
+- the books name a call by the packet that was checked: under other bytes nothing is sent.
 
-No figure of this page changes: no answer was judged again, and `rule.md`, `results.json` and `specialist.json` are as they were. The version that measured is kept byte for byte as [as-measured/z5_rejudge.py](as-measured/z5_rejudge.py), and its SHA-256 is the one `rule.md` lists. The corrected `count` holds that file against the rule and gives the same bytes for the three passes. `run` holds itself against the rule, so it sends nothing any more under this one: another measurement needs a rule of its own.
+No figure of this page changes: no answer was judged again, and `rule.md`, `results.json` and `specialist.json` are as they were. The version that measured is kept byte for byte as [as-measured/z5_rejudge.py](as-measured/z5_rejudge.py), and its SHA-256 is the one `rule.md` lists. The corrected `count` holds that file against the rule and gives the same bytes for the three passes. `run` holds itself against the rule, so it sends nothing any more under this one: another measurement needs a rule of its own. On 29 December one independent read-only review by `gpt-6.3-astra` (effort `ultra`) read this correction: the last point of the list is its finding, and it noted that a call whose process ends before the reply is written is made once more, which is what `rule.md` says of it.
 
 ## Repeat
 

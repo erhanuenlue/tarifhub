@@ -151,12 +151,12 @@ export default function ChangeAnalystPage() {
   const result = useRef<HTMLDivElement>(null);
   const place = useRef<HTMLDivElement>(null);
   /** Draws what loads into the form above the answer: the list of positions and the general change. After a start of the API they can
-   * come later than the answer. For someone who has gone past that place the page scrolls by what was added, so the answer stays where
-   * it is read; someone still at the form sees them come in below. */
+   * come later than the answer. For someone who has gone past the start of that place to the answer, the page scrolls by what was added,
+   * so the answer stays where it is read; for someone still at the form, with the answer at most in the lower half, nothing moves. */
   const above = useCallback((draw: () => void) => {
     const top = () => result.current?.getBoundingClientRect().top ?? 0;
-    const past = result.current !== null && (place.current?.getBoundingClientRect().top ?? 0) < 0;
     const before = top();
+    const past = result.current !== null && before < window.innerHeight / 2 && (place.current?.getBoundingClientRect().top ?? 0) < 0;
     flushSync(draw);
     if (past && top() !== before) window.scrollBy(0, top() - before);
   }, []);

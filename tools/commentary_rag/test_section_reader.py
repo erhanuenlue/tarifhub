@@ -400,6 +400,7 @@ def test_the_model_answers_in_the_schema_from_the_first_token_and_a_lost_answer_
     assert (second.status, second.attempts) == ("read", 2)
     assert "empty (stop length, 7 tokens, 14 characters in the thinking field)" in second.problems[0]
     assert failed.status == "failed"
+    assert (second.output_tokens, failed.output_tokens) == (14, 14)  # a lost answer was computed too
     assert "cut (stop length, 7 tokens, 0 characters" in failed.problems[0]
     assert "empty (stop stop, 7 tokens, 0 characters" in failed.problems[1]
 

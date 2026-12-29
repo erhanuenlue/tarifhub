@@ -80,7 +80,8 @@ lost connection, an error response, missing or unreadable usage, another model o
 at its whole reservation, kept as committed exposure, not an invoice. A cost above the
 reservation (usage beyond the margin) is recorded in full and ends the case before any further
 call. Settling is separate from accepting: a late, invalid or rejected response is settled all
-the same and still never accepted. A failed write stops the case; a call that was sent, or whose
+the same and still never accepted. A failed write stops the case, but for one: a whole final answer to a product
+question goes on to its reader when only its settlement could not be written (``settled`` false in its call). A call that was sent, or whose
 release could not be saved, stays reserved, and the record claims a settlement or release only
 once the ledger holds it. A write error raised only after the whole line reached the ledger (on
 closing the file) leaves that line in force, a truthful settlement or release, while the case
@@ -1339,8 +1340,10 @@ def _case(task: AgentTask, *, client, retriever, passages: Mapping[str, Mapping]
                 "condition": chosen.name, **ident, "sent": True,
                 "cost_usd": cost, "cost_basis": basis, "above_reservation": above,
                 "usage": usage, "response_sha256": entry["response_sha256"],
-                "at": generation._now()})):
-            return end("persistence_error", "settlement_not_saved")  # stays reserved
+                "at": generation._now()})):  # stays reserved
+            if product is None or not isinstance(data, dict) or data.get("stop_reason") != "end_turn":
+                return end("persistence_error", "settlement_not_saved")
+            entry["settled"] = False  # a product answer that is paid and whole goes on to its reader
         entry.update(usage=usage, cost_usd=cost, cost_basis=basis, above_reservation=above)
         if error is not None:
             return failed(error, "after_generation")

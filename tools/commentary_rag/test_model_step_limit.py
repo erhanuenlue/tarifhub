@@ -214,6 +214,10 @@ def test_a_comparison_that_has_its_answer_keeps_it_when_its_hold_cannot_be_given
     assert answer == "paid"
     assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 4.4352
     assert "c1" in caplog.text and "4.4352" in caplog.text
+    # once the books can be written the hold is given back: else it would narrow the limit for good
+    monkeypatch.setattr(analyst_api.agent_search, "_append", write)
+    assert analyst_api._route(product, "claude").committed(["comparison-hold"]) == 0.0
+    assert [e["event"] for e in map(json.loads, (claude / "analyst-claude-comparison-hold-ledger.jsonl").read_text().splitlines())] == ["reserve", "settle"]
 
 
 def test_books_that_carry_two_limits_admit_nothing_under_either(api, claude, monkeypatch):  # noqa: F811 - the fixture imported above

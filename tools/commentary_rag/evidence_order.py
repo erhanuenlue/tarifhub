@@ -122,15 +122,23 @@ def _points_back(text: str) -> bool:
 
 def _units(elements: list, indexes: list[int]) -> list[list[int]]:
     """The cards of one role as they may move: each with the cards behind it that point back to it.
-    A first card that points back leans on what stands above the role and keeps its place, with what
-    leans on it."""
+    A card that points back and is the first of its role, or follows one of another section of the
+    commentary, leans on what stands elsewhere: it keeps its place, with what leans on it."""
     units: list[list[int]] = []
+    stay: list[bool] = []
     for i in indexes:
-        if units and _points_back(elements[i].text):
+        back = _points_back(elements[i].text)
+        if back and units and _section(elements[i]) == _section(elements[units[-1][-1]]):
             units[-1].append(i)
         else:
             units.append([i])
-    return units[1:] if _points_back(elements[indexes[0]].text) else units
+            stay.append(back)
+    return [unit for unit, stays in zip(units, stay, strict=True) if not stays]
+
+
+def _section(card: evidence_answer.CommentaryCard) -> tuple[str, str]:
+    """The section of the commentary a card quotes, with its document."""
+    return card.segments[0].document_sha256, card.segments[0].section
 
 
 def groups(answer: evidence_answer.EvidenceAnswer) -> list[dict]:

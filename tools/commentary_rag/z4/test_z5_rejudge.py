@@ -398,6 +398,22 @@ def test_a_packet_changed_between_the_check_and_the_first_call_is_not_sent(
     assert model.asked == ["probe", *SIXTY[:sent]]
 
 
+def test_a_packet_with_other_bytes_and_the_same_answers_is_not_sent_either(paths, monkeypatch) -> None:
+    """The books name a call by the packet's bytes: under other bytes the same request could be sent twice."""
+
+    packet, published = paths.parent / "z4-runs/primary/paket.json", rj.published
+
+    def meddling(rule_path) -> str:
+        packet.write_bytes(packet.read_bytes() + b"\n")
+        return published(rule_path)
+
+    monkeypatch.setattr(rj, "published", meddling)
+    model = _new()
+    with pytest.raises(rj.Refused, match="not the one that was checked"):
+        _run(paths, 1, model)
+    assert model.asked == ["probe"]
+
+
 def test_a_second_run_with_a_copy_of_the_path_list_is_refused(paths, monkeypatch) -> None:
     """Both are started at the same moment: the second one begins before the first has its folder."""
 

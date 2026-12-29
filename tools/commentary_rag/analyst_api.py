@@ -2089,6 +2089,17 @@ def _waits_at_most(arrived: float) -> float:
 
 
 @contextlib.contextmanager
+def _in_time(lock: threading.Lock | threading.RLock, arrived: float) -> Iterator[None]:
+    """``lock``, which an import may hold, waited for no longer than the question that came at ``arrived`` can."""
+    if not lock.acquire(timeout=_waits_at_most(arrived)):
+        raise _waited_too_long()
+    try:
+        yield
+    finally:
+        lock.release()
+
+
+@contextlib.contextmanager
 def _generating(heard: run_progress.Silent, within_s: float) -> Iterator[None]:
     """The one generation at a time, waited for at most ``within_s`` seconds."""
     try:
@@ -2156,8 +2167,8 @@ def _agent_run(
         quotes = []
         try:
             with (
-                _BUILD_LOCK,
-                _E5_LOCK,
+                _in_time(_BUILD_LOCK, arrived),
+                _in_time(_E5_LOCK, arrived),
                 trace.span(
                     "change_brief.build", "CHAIN", **{"tarifhub.run_id": run_id}
                 ),
@@ -2187,7 +2198,7 @@ def _agent_run(
     with _generating(heard, _waits_at_most(arrived)):
         if heard.on and not _search_model_ready():
             heard.add("loading")
-        with _E5_LOCK:
+        with _in_time(_E5_LOCK, arrived):
             loaded = _loaded(approved, split_lock.permitted(dates))
             try:
                 run_question._checked(loaded, question, editions)
@@ -2339,24 +2350,35 @@ def _agent_run(
         # run's own ID; the local route has no effort and asks once
         efforts = CLAUDE_EFFORTS if provider["route"] == "claude" else (None,)
         attempts: list[tuple[str | None, evidence_agent.CaseResult]] = []
+
+        def time_for_one() -> float | None:
+            """The seconds an attempt may take now; None when a lost answer is not asked again for want of time,
+            which the notice says. A question that never got to ask is refused."""
+            within = left() - CHECK_S
+            if within >= ATTEMPT_MIN_S:
+                return within
+            if not attempts:
+                raise _waited_too_long()
+            return None
+
         try:
             for effort in efforts:
                 case = (
                     run_id if not attempts else f"{run_id}-{effort}"
                 )  # one case ID per attempt
                 attempt = config if effort is None else replace(config, effort=effort)
-                within = left() - CHECK_S
-                if within < ATTEMPT_MIN_S:
-                    if attempts:
-                        break  # the lost answer stays lost; the notice says why it was not asked again
-                    raise _waited_too_long()
-                if attempts:
-                    heard.add("again")
+                if time_for_one() is None:
+                    break
                 with (
                     _comparison_hold(books, provider["route"], case, attempt) as steps,
                     trace.searches(evidence_search, attempt=len(attempts) + 1),
                     heard.searches(evidence_search, records),
                 ):
+                    within = time_for_one()  # read again: another process may have held the books' lock until now
+                    if within is None:
+                        break
+                    if attempts:
+                        heard.add("again")
                     result = evidence_agent.run_case(
                         replace(task, case_id=case),
                         client=client,
@@ -3790,6 +3812,7 @@ def _evidence_order(
 
 _MODEL_STEPS = ("agent-search", "evidence-order")  # the product page's model steps, one ledger each
 _HOLD = "comparison-hold"  # the comparison page's running worst case, where the model steps see it
+_NOT_GIVEN_BACK: set[tuple[Path, str]] = set()  # holds of ended attempts whose books could not be written: tried again
 
 
 def _route_ledgers(books: evidence_agent.ProductBooks, route: str) -> dict[str, Path]:
@@ -3803,14 +3826,20 @@ def _route_lock(books: evidence_agent.ProductBooks, route: str) -> Path:
 
 def _route(books: evidence_agent.ProductBooks, route: str) -> agent_search.Route:
     """The route's books under its one recorded limit (``analyst-<route>-limit.json``) and its
-    one lock: the product ledger, each model step's ledger and the comparison page's hold."""
-    return agent_search.Route(
+    one lock: the product ledger, each model step's ledger and the comparison page's hold. A hold
+    that could not be given back when its attempt ended is given back here, once the books can be
+    written again."""
+    kept = agent_search.Route(
         record=books.ledger.parent / f"analyst-{route}-limit.json",
         lock=_route_lock(books, route),
         limit_usd=books.limit_usd,
         ledgers=_route_ledgers(books, route),
         product=lambda: agent_search.product_books(books),
     )
+    for ledger, case in [h for h in _NOT_GIVEN_BACK if h[0] == kept.ledgers[_HOLD]]:
+        if kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            _NOT_GIVEN_BACK.discard((ledger, case))
+    return kept
 
 
 def _step_books(books: evidence_agent.ProductBooks, route: str, step: str) -> agent_search.RouteBooks:
@@ -3828,8 +3857,8 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
     given back when the attempt ends; a free route holds nothing and reads the steps' ledgers
     under the route's lock. Books the route refuses (damaged, or kept under another limit than
     the configured one, or not writable) raise ``ValueError`` before anything is written, which
-    refuses the run. A hold that cannot be given back stays booked, the higher amount: the run's
-    answer goes on, and the server's log names it."""
+    refuses the run. A hold that cannot be given back stays booked, the higher amount, until the
+    books can be written again (``_route``): the run's answer goes on, and the server's log names it."""
     kept = _route(books, route)
     worst = evidence_agent.CONDITIONS["agent"].calls * evidence_agent._ceiling(
         books.pricing, evidence_agent.MAX_INPUT_TOKENS, config) / 1_000_000
@@ -3841,6 +3870,7 @@ def _comparison_hold(books: evidence_agent.ProductBooks, route: str, case: str,
         yield beside
     finally:
         if not kept.settle(_HOLD, case, 0, 0.0, "freigegeben", None):
+            _NOT_GIVEN_BACK.add((kept.ledgers[_HOLD], case))
             _TERMINAL.warning("The books cannot be written: USD %s held for %s stay booked in %s",
                               worst, case, kept.ledgers[_HOLD].name)
 
