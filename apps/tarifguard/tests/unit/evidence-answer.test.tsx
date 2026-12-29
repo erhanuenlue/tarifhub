@@ -378,9 +378,15 @@ describe("the overview at the top of the answer", () => {
     expect(closed.filter((d) => d.open)).toEqual([]);
     expect(new Set(closed.map((d) => d.dataset.testid))).toEqual(new Set(["overview-sources", "history", "proof", "answer-details"]));
     const open = (selector: string) => Array.from(container.querySelectorAll(selector)).filter((e) => !e.closest("details"));
-    // notices, the state of the sheet and the chips of each frozen record stay in sight
+    // notices and the state of the sheet stay in sight, the version codes stand under the «Belege» of their value
     expect(open('[data-kind="notice"], [data-kind="check"]')).toHaveLength(container.querySelectorAll('[data-kind="notice"], [data-kind="check"]').length);
-    expect(open('[data-testid="frozen-record"]')).toHaveLength(4);
+    expect(open('[data-testid="frozen-record"]')).toEqual([]);
+    const values = Array.from(container.querySelectorAll('[data-kind="value"]'));
+    expect(values).toHaveLength(2);
+    for (const value of values) {
+      expect(value.querySelectorAll(':scope > [data-testid="overview-sources"] [data-testid="frozen-record"]')).toHaveLength(2);
+      expect(value.querySelectorAll(".value-certified")).toHaveLength(2);
+    }
     // and so do the sentence and its original, of every sentence that is no history
     const quotes = Array.from(container.querySelectorAll('[data-kind="commentary"]')).filter((e) => e.getAttribute("data-role") !== "vorgeschichte");
     expect(quotes.length).toBeGreaterThan(2);
@@ -793,7 +799,7 @@ describe("the view of the evidence answer", () => {
     expect(details.textContent).not.toMatch(/Kandidat|offen|gesperrt|blockiert/i);
   });
 
-  it("shows each official value in navy mono with the version and hash chips of its frozen records", () => {
+  it("shows each official value in navy mono with the version and hash chips of its frozen records under «Belege»", () => {
     for (const name of ["test-4700.00", "test-1012.00"]) {
       const answer = FIXTURES[name][1];
       const value = answer.positions[0].elements.find((e) => e.kind === "value") as { frozen: { edition: string; version: number; record_hash: string }[] };

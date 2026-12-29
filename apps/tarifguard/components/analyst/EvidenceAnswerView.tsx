@@ -300,9 +300,8 @@ function StatementView({
       {statement.heading ? (
         <Sources sources={statement.sources} live onOpen={onOpen} />
       ) : (
-        <ClosedSources sources={statement.sources} onOpen={onOpen} />
+        <ClosedSources sources={statement.sources} records={statement.frozen} onOpen={onOpen} />
       )}
-      <FrozenRecords records={statement.frozen} />
     </div>
   );
 }
@@ -317,14 +316,24 @@ function NoteView({ note, onOpen }: { note: FileNote; onOpen: (source: SourceRef
   );
 }
 
-/** The originals behind one line of the overview, closed: the cards below show theirs open. */
-function ClosedSources({ sources, onOpen }: { sources: SourceRef[]; onOpen: (source: SourceRef) => void }) {
-  if (!sources.length) return null;
+/** What one line of the overview rests on, closed: its originals, and under them the frozen records its official values come
+ * from (Erhan, 2026-12-23: the version codes belong under «Belege»). The cards below show their originals open. */
+function ClosedSources({
+  sources,
+  records,
+  onOpen,
+}: {
+  sources: SourceRef[];
+  records: FrozenRecord[];
+  onOpen: (source: SourceRef) => void;
+}) {
+  if (!sources.length && !records.length) return null;
   return (
     <details data-testid="overview-sources">
-      <summary className="cursor-pointer text-xs text-blue">{sources.length === 1 ? "Beleg" : `Belege (${sources.length})`}</summary>
-      <div className="mt-2">
+      <summary className="cursor-pointer text-xs text-blue">{sources.length > 1 ? `Belege (${sources.length})` : "Beleg"}</summary>
+      <div className="mt-2 space-y-2">
         <Sources sources={sources} live onOpen={onOpen} />
+        <FrozenRecords records={records} />
       </div>
     </details>
   );
@@ -411,7 +420,8 @@ function Closed({ role, count, children }: { role: Role; count: number; children
   );
 }
 
-/** The frozen records official values come from: per edition the version and the record hash, always visible. */
+/** The frozen records official values come from: per edition the version and the record hash. A live answer holds them under
+ * «Belege» of the value, a stored one shows them beside it. */
 function FrozenRecords({ records }: { records: FrozenRecord[] }) {
   if (!records.length) return null;
   return (
@@ -455,8 +465,8 @@ function NameView({ name }: { name: PositionName }) {
   );
 }
 
-/** `name` is what the position is called, in the overview. In a live answer the originals stand closed and the
- * chips of the frozen records, always visible, last. */
+/** `name` is what the position is called, in the overview. In a live answer the originals and the
+ * chips of the frozen records stand closed. */
 function ValueView({
   card,
   name,
@@ -468,7 +478,6 @@ function ValueView({
   live: boolean;
   onOpen: (source: SourceRef) => void;
 }) {
-  const frozen = <FrozenRecords records={card.frozen} />;
   return (
     <article
       className="space-y-2 rounded-md border border-line px-4 py-3"
@@ -488,7 +497,7 @@ function ValueView({
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.from_edition)} → Fassung {longDate(card.to_edition)}
       </p>
-      {live ? null : frozen}
+      {live ? null : <FrozenRecords records={card.frozen} />}
       {card.difference !== null ? (
         <p className="text-sm text-body" data-testid="value-difference">
           Differenz <span className="font-mono text-navy">{card.difference} {card.unit}</span>
@@ -496,11 +505,10 @@ function ValueView({
         </p>
       ) : null}
       {live ? (
-        <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+        <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} records={card.frozen} onOpen={onOpen} />
       ) : (
         <Sources sources={card.sources} live={false} onOpen={onOpen} />
       )}
-      {live ? frozen : null}
     </article>
   );
 }
@@ -525,7 +533,7 @@ function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; o
       <p className="text-xs text-body" data-testid="value-editions">
         Fassung {longDate(card.to_edition)}
       </p>
-      <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} onOpen={onOpen} />
+      <ClosedSources sources={[...card.sources, ...(name?.sources ?? [])]} records={card.frozen} onOpen={onOpen} />
       {card.cells ? (
         <details data-testid="row-cells">
           <summary className="cursor-pointer text-xs text-blue">
@@ -546,7 +554,6 @@ function NewView({ card, name, onOpen }: { card: NewCard; name?: PositionName; o
           </dl>
         </details>
       ) : null}
-      <FrozenRecords records={card.frozen} />
     </article>
   );
 }
