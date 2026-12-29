@@ -49,7 +49,7 @@ Evidence label: **reproduced, then tested**. Each fault was reproduced in code f
 | --- | --- | --- |
 | The section reader of an import asked Ollama on `/api/chat`. There Ollama 0.40.10 lets its model `qwen3:4b-instruct-2507` write a free block before the answer. The JSON schema holds only after it, and a whole answer can end in the thinking field. A parallel experiment got such an answer, also with `think` false. The section then counted as not read, and the message named only an unusable answer. | The reader asks `/api/generate` with `think` false, where the schema holds from the first token. An empty or cut answer names its cause. The product's sections, asked with the old and the new request: the ten sections of the import of July, on Ollama 0.40.10, each asked on the old way, on the new one and on the old one again. All ten are linked alike and were read at the first attempt. In one of them (2.5) the old request does not repeat itself: its first round linked other sentences than its second, which agrees with the new request and with the stored reading. | `test_section_reader.py`: `test_the_model_answers_in_the_schema_from_the_first_token_and_a_lost_answer_is_named` |
 | A date stated later for a document was judged once and then lost. A later import with the earlier dates alone could bring back a sealed document. | Every stated date is kept in a table of its own. No existing table, passage or vector changes ([ADR-031](../adr/031-passage-index.md), note of 29 December). | `test_passage_index.py`: `test_a_date_once_stated_is_not_taken_back_by_a_later_ingest` |
-| Found on the way: a stored comparison reads the revision it was built on. That revision still handed out a document that a later stated date seals, because the readers knew the dates of the first import alone. | Every reader goes by every stated date, in every revision. An index made before this change lost earlier later dates, but it still knows that a lock took a document out, and no reader gets such a document from an earlier revision. | `test_passage_index.py`: `test_a_document_sealed_by_a_later_stated_date_is_read_in_no_earlier_revision_either` |
+| Found on the way: a stored comparison reads the revision it was built on. That revision still handed out a document that a later stated date seals, because the readers knew the dates of the first import alone. | Every reader goes by every stated date, in every revision. An index made before this change has lost such dates, but its revisions still tell that a lock took a document out. When it is opened, that document gets a date after every seal, so neither a reader nor a later import brings it back. | `test_passage_index.py`: `test_a_document_sealed_by_a_later_stated_date_is_read_in_no_earlier_revision_either` |
 | After an upgrade of the search libraries an old index opened without a word. | An upgrade in the lock file fails a test until the [measurement of 23 December](2026-12-23-search-library.md) is repeated. | `test_search_library.py` |
 | The review of the [re-measurement](2026-12-28-judge-remeasure/README.md) left four findings in its command. | All four are corrected. The version that measured lies beside its rule, and the count gives the same result as before. | `z4/test_z5_rejudge.py` |
 
@@ -71,7 +71,7 @@ Evidence label: **reproduced, then tested**. Each fault was reproduced in code f
 - **The author's comparison of the two orders** (26 December, the model's order better in 2 of 3) was made with orders that parted such sentences, in each of the three at least once. None of them could be made today. His
   verdicts stay as he gave them, and the console says it in the next sentence. `test_none_of_the_three_orders_the_author_compared_could_be_made_today` reads it from the committed orders.
 - **The next import** reads the three passages under «Abgelehnte Anträge» as one more section reading with the heading, one model call. The stored comparison stays as it is.
-- **The recount of the re-measurement** gives the same result with the command before and after the correction: `results.json` and `specialist.json` are byte for byte those of 28 December, counted with the version that measured (`992eefdd`) and with the corrected one (`4d8c7f09`).
+- **The recount of the re-measurement** gives the same result with the command before and after the correction: `results.json` and `specialist.json` are byte for byte those of 28 December, counted with the version that measured (`992eefdd`) and with the corrected one (`56e59c9c`).
 
 ## Real runs on 29 December
 
@@ -79,23 +79,27 @@ The tests ask no model. So each page was used once in a browser with the real se
 
 | What was done | Model | Time | Cost in USD |
 | --- | --- | ---: | ---: |
-| Main page, 4700.00 with 1368.00 | `claude-opus-5-5`, with both checks | 59.7 s | 0.65 |
+| Main page, 4700.00 with 1368.00, at 1280 pixels | `claude-opus-5-5`, with both checks | 59.7 s | 0.65 |
+| The same at 390 pixels, after the corrections of the review | `claude-opus-5-5`, with both checks | 74.8 s | 0.91 |
 | Product page with «Modell ordnet», 4700.00 with 1368.00, three times | `claude-opus-5-5` | 5.9 to 10.4 s | 0.066 together |
 | Product page with «Modell ordnet», 6203.56, three times | `claude-opus-5-5` | 5.4 to 6.9 s | 0.025 together |
 | Product page with «Modell ordnet», 4700.00 with 1368.00, once | `qwen3.5:9b-q4_K_M`, local | 103.5 s | 0 |
 
-- **Main page:** progress from the first second, 15 statements written, 8 shown, the line beside the source, a normal end. The books hold both calls of the answering model at USD 0.146. The two checks cost the rest and stand in the run's record.
+- **Main page:** progress from the first second and a normal end, both times. At 1280 pixels 15 statements were written and 8 shown, with the line beside the source, at 390 pixels 20 and 15. The books hold both calls of the answering model of each run, USD 0.146 and 0.182. The two checks cost the rest and stand in the run's record. The two runs are no comparison: the question is the same, the model writes another answer each time.
 - **«Modell ordnet» with Claude:** the answer moved by 0 pixels in every run. No sentence stood without the one it points back to. Two of the six runs repeat an earlier one, because the first look at the position came only after the order.
 - **The local model** gave no complete order. The page kept the fixed one and said so. In this run the answer moved, because the list above it came late: the fault in the table above. After the correction the first question after a start was asked again at both widths, without a model, and the answer stayed.
 - **The explained words, «Belege» and an original with «%»** open as described, at 4700.00 and 1368.00.
 - **Cost books in a folder without the right to write:** no model was asked and nothing was written. The product page says it in German. The main page shows the title «Lauf verweigert» and below it the service's English text, `books_unwritable: the route's books cannot be written`.
-- **Main page at 390 pixels:** looked at with this refusal and with a recorded run of the test service, not with a second paid run.
 
 ## The review
 
 One independent read-only review by `gpt-6.3-astra` (effort `ultra`) read the whole change on 29 December. It found one point of the highest class: the time of an attempt was read before the lock of the books and not after it, so a question
-could start a paid call when the console no longer waited. It is corrected, and so are eleven of the twelve smaller points, each with a test that failed before, or in the words of this page where only they claimed too much. Its remaining point is a case
+could start a paid call when the console no longer waited. It is corrected, and so are eleven of the twelve smaller points, each with a test that failed before, or in the words of this page where only they claimed too much. The last of the twelve is a case
 `rule.md` of the re-measurement decides: a call whose process ends before its reply is written counts as a technical failure and is made once more. That rule is frozen, so the command keeps to it.
+
+The one recheck read these corrections alone and reported nine points, two of the highest class: the limit of an attempt could still move by the moments before it began, and an older index could bring a withdrawn document back at the next import. Both
+are corrected with a test that failed before, and so are the six of the second class. **No reviewer has read these last corrections:** one recheck is all the review contract allows. The ninth point stays as it is. In a very tall window, where someone reads the list
+of the positions while the start of the answer is in the upper half, one of the two has to move by 32 pixels when the general change arrives, and it is the list.
 
 ## Not repaired here
 
